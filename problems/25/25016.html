@@ -18,47 +18,90 @@
 <li>$1 \le Q \le 500\,000$</li>
 </ul></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (7 Points)</h3>
-<ul>
-<li>$N \le 15$</li>
-<li>$Q \le 15$</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (11 Points)</h3>
-<ul>
-<li>$N \le 3000$</li>
-<li>$Q \le 15$</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (5 Points)</h3>
-<ul>
-<li>$i$번 생명체의 부모 생명체는 $\lfloor \frac{i}{2} \rfloor$번 생명체다. $(2 \le i \le N+1)$</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (21 Points)</h3>
-<ul>
-<li>각 생명체의 자식 생명체는 최대 2개이다.</li>
-</ul>
+<h3>Subtask 4</h3>
+
 </section>
 <section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (15 Points)</h3>
-<ul>
-<li>$N \le 3000$</li>
-<li>$Q \le 3000$</li>
-</ul>
+<h3>Subtask 5</h3>
+
 </section>
 <section data-kind="subtask" data-index="6">
-<h3>Subtask 6 (41 Points)</h3>
+<h3>Subtask 6</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="implementatiaon">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 아래의 세 함수를 구현해야 한다.</p>
+<pre>
+void init()</pre>
 <ul>
-<li>추가적인 제약 조건이 없다.</li>
+<li>이 함수는 <code>observation</code> 함수 및 <code>analyze</code> 함수가 호출되기 전 단 한 번만 호출된다.</li>
+</ul>
+<pre>
+void observation(int P)</pre>
+<ul>
+<li>이 함수는 인자로 주어지는 정수 <code>P</code> 및 현재 발견된 생명체의 수 $T$에 대해, <code>P</code>번 생명체에서 진화하여 탄생하는 새로운 $T+1$번 생명체가 발견되었음을 의미한다.</li>
+</ul>
+<pre>
+int analyze(int R)</pre>
+<ul>
+<li>이 함수는 인자로 주어지는 정수 <code>R</code>에 대해, <code>R</code>번 생명체 에서 0번 이상의 진화를 거쳐 탄생하는 생명체들을 분석한다는 것을 의미한다.</li>
+<li>이 함수는 <code>R</code>번 생명체를 최초 생명체로 두어 만들어지는 진화 트리에 대해, 진화 트리의 진화 복잡도의 최솟값을 반환해야 한다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<h3>예제</h3>
+<p>그레이더는 다음 함수들을 순서대로 호출한다.</p>
+<pre>
+init()
+observation(1)
+observation(1)
+observation(2)
+observation(2)
+observation(2)
+observation(3)
+analyze(1) = 2
+observation(6)
+analyze(2) = 2
+observation(6)
+analyze(6) = 1
+analyze(1) = 2</pre>
+<p>아래 4개의 그림은 각 <code>analyze</code> 호출 시, 해당 분석에서 고려하는 진화 트리 및 최적의 분류 방법 중 하나를 의미한다. 주요 진화들이 굵게 표시되어 있다.</p>
+<p><img alt="" src="./assets/25016/7c3b92e7-30ce-4731-bed7-eb748f14a291"/> <img alt="" src="./assets/25016/ffee352f-0702-4214-847e-5f6fd1adcd36"/> <img alt="" src="./assets/25016/08a6b73a-15c5-48de-bc87-72a1a12d7f3e"/> <img alt="" src="./assets/25016/568658e8-7271-4bef-b017-3a09c21d45c9"/></p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line 1: $N'$</li>
+<li>Line 1 + $i$ $(1 \le i \le N')$: <code>observation</code> 함수가 호출될 경우 <code>1 P</code>, <code>analyze</code> 함수가 호출될 경우 <code>2 R</code></li>
+</ul>
+<p>$N' = N + Q$를 만족한다.</p>
+<p>Sample grader는 다음을 출력한다.</p>
+<ul>
+<li>Line $i$ $(1 \le i \le Q)$: $i$번째로 호출한 <code>analyze</code> 함수가 반환한 값</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>첨부</h3>
+<ul>
+<li>evolution_public.zip</li>
 </ul>
 </section>
-<section data-kind="attachment"><ul>
-<li>evolution_public.zip</li>
-</ul></section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2022 &gt; 1차 선발고사 1번</p><ul><li>문제를 만든 사람: moonrabbit2</li></ul></section>
 <section data-kind="judge-info"><ul>

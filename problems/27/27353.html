@@ -11,44 +11,87 @@
 <li>Let $Q$ be the number of calls to <code>goTo</code> which returned <code>false</code>. In what follows we outline constraints for $l$ and $Q$ that must be respected in order to earn score for each subtask.</li>
 </ul></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (21 Points)</h3>
-<ul>
-<li>$l ≤ N$</li>
-<li>$Q ≤ 2000$</li>
-<li>The score for the subtask will be $21$ if all tests have been solved correctly, and will be $0$ otherwise.</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (8 Points)</h3>
-<ul>
-<li>$l ≤ 20$</li>
-<li>$Q ≤ 2000$</li>
-<li>The tree is a star; i.e. there is a node $x$ ($1 ≤ x ≤ N$) which is connected to every other node.</li>
-<li>The score for the subtask will be $8$ if all tests have been solved correctly, and will be $0$ otherwise.</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (19 Points)</h3>
-<ul>
-<li>$l ≤ 20$</li>
-<li>$Q ≤ 2000$</li>
-<li>The degree of each node is at most $2$.</li>
-<li>The score for the subtask will be $19$ if all tests have been solved correctly, and will be $0$ otherwise.</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (12 Points)</h3>
-<ul>
-<li>$l ≤ 316$</li>
-<li>$Q ≤ 32000$</li>
-<li>The score for the subtask will be $12$ if all tests have been solved correctly, and will be $0$ otherwise.</li>
-</ul>
+<h3>Subtask 4</h3>
+
 </section>
 <section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (40 Points)</h3>
+<h3>Subtask 5</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="interaction">
+<p><strong>This is a two-interaction problem!</strong></p>
+<p>Your code will be run twice, one run for the first interaction (the <em>hint-setting phase</em>), and one run for the second interaction (the <em>speedrunning phase</em>).</p>
+<p>You must implement the following functions (and not <code>main</code>).</p>
+<pre>
+void assignHints (int subtask, int N, int A[], int B[]);
+void speedrun(int subtask, int N, int start);</pre>
+<p>Using the following callable functions:</p>
+<pre>
+void setHintLen (int l);
+void setHint(int i, int j, bool b);
+int getLength ();
+bool getHint(int j);
+bool goTo(int x);</pre>
+<p><strong>Hint-setting phase.</strong> This is the first run of your code. In this phase, the committee’s code will call the <code>assignHints</code> function exactly once. It will give it <em>subtask</em>, which is the index of the given <code>subtask</code>, and $N$ as parameters, and it will pass the edges of the tree in $A$ and $B$ as follows: for each $i = 1, \dots , N -1$, there will be an edge between $A[i]$ and $B[i]$. You must then call the <code>setHintLen</code> function exactly once, giving it the length of hints you have decided to use as a parameter. After you have called <code>setHintLen</code>, you may then call the <code>setHint(i, j, b)</code> function multiple times. This sets bit <code>j</code> of the hint for node <code>i</code> to <code>b</code>. The bits are indexed from $1$ to $l$. The hints are initially filled with zeroes. In this phase you must not call the <code>getLength</code>, <code>getHint</code> or <code>goTo</code> functions. Your code should exit from <code>assignHints</code> when you are done assigning hints.</p>
+<p><strong>Speedrunning phase.</strong> This is the second run of your code. In this phase, the committee’s code will call the <code>speedrun(subtask, N, start)</code> function exactly once, telling it the node <code>start</code> in which the speedrunner begins, as well as the value of $N$. Additionaly, you also receive the index of the subtask through the parameter <code>subtask</code>. You can then call the <code>getLength()</code> function, which returns $l$, the length of the hints set by your program in the first phase, the <code>getHint(j)</code> function which tells you bit $j$ of the hint for the node you are currently at, and the <code>goTo</code> function. If the parameter given to <code>goTo</code> is the index of a node with an edge to the current node, then the function returns <code>true</code> and you move to that node. Otherwise, it returns <code>false</code> and you do not move from the current node. In this phase you must not call the <code>setHint</code> or <code>setHintLen</code> functions. Your code should eventually exit from the <code>speedrun</code> function after you have visited all the nodes in the tree.</p>
+</section>
+<section data-kind="custom" data-custom-id="exampple">
+<p>In the first interaction (hint-setting phase), the contestant’s function will be called as follows:</p>
+<pre>
+assignHints (
+  /* subtask = */ 1,
+  /* N       = */ 5,
+  /* A       = */ {-, 1, 2, 3, 3},
+  /* B       = */ {-, 2, 3, 4, 5});</pre>
+<p>This function, in turn, might choose to set $l = 2$:</p>
+<pre>
+setHintLen (/* l = */ 2);</pre>
+<p>And then to leave all bits of the hints set to $0$, except for bit $1$ of node $2$, which it sets to $1$:</p>
+<pre>
+setHint(
+  /* i = */ 2,
+  /* j = */ 1,
+  /* b = */ 1);</pre>
+<p>Then, it exits. The first instance of the contestant’s program will now be terminated, hence any data being stored in memory by this program will be lost. By now, the hints are "<code>00</code>" for every node, except node $2$, which has the hint "<code>10</code>".</p>
+<p>In the second interaction (speedrunning phase), the contestant’s function will be called:</p>
+<pre>
+speedrun(
+  /* subtask = */ 1,
+  /* N       = */ 5,
+  /* start   = */ 1);</pre>
+<p>In reply, the function begins speedrunning the tree:</p>
+<pre>
+getLength (); // = 2
+getHint (1);  // = 0
+getHint (2);  // = 0
+goTo (2);     // = true
+getHint (1);  // = 1
+getHint (2);  // = 0</pre>
+<p>At this point, you were initially in node $1$, found out that $l = 2$ and that the hint of node $1$ is "<code>00</code>", then successfully moved to node $2$ and found out that the hint of node $2$ is "<code>10</code>". Execution can continue as follows:</p>
+<pre>
+goTo (2); // = false (you can not go from node 2 back to itself)
+goTo (5); // = false (there is no edge from node 2 to node 5)
+goTo (3); // = true
+goTo (4); // = true
+goTo (3); // = true
+goTo (5); // = true</pre>
+<p>At this point all nodes have been reached, and so the <code>speedrun</code> function may exit. The value of $Q = 2$, because $2$ calls to <code>goTo</code> have returned <code>false</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
 <ul>
-<li>$Q ≤ 2000$</li>
-<li>The score $s$ of each test is computed as follows. If $l &gt; 40$, then $s = 0$. If $l ≤ 20$, then $s = 40$. Otherwise, $s = 60 − l$. That is, if $l = 40$, you will receive half the points for the test, and if $l ≤ 20$, you will receive full score for the test. The score for the subtask will be the minimum of the values $s$ over all tests in the subtask.</li>
+<li>compile.sh grader.cpp speedrun.cpp speedrun.h</li>
 </ul>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Romanian Master of Informatics &gt; Romanian Master of Informatics 2021 3번</p></section>

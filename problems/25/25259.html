@@ -10,11 +10,68 @@
 <hr/>
 <p>* Definitely because of your distinctive writing style and not because you have a tendency to accidentally sign them with your name.</p></section>
 <section data-kind="constraint"><p>We always have $2 ≤ N ≤ 4\,000$.</p></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$N ≤ 6$</p>
+</td></tr><tr><td>2</td><td>15</td><td><p>$N ≤ 40$</p>
+</td></tr><tr><td>3</td><td>15</td><td><p>$N ≤ 250$</p>
+</td></tr><tr><td>4</td><td>15</td><td><p>$N ≤ 444$</p>
+</td></tr><tr><td>5</td><td>20</td><td><p>$N ≤ 2\,000$</p>
+</td></tr><tr><td>6</td><td>30</td><td><p>No further constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="communication">
+<p>This is a communication task. You must implement the function <code>void solve(int N)</code> where $N$ is as described above. For each testcase, this function is called exactly once. Inside <code>solve</code>, you can use the following other functions provided by the grader:</p>
+<ul>
+<li><code>int publish(std::vector&lt;int&gt; R)</code> publishes a ranking $R$ of the collections on the website. $R$ must be a permutation of the numbers $1$ to $N$ with the collections you guess to be more expensive first. The function returns the number of complaints you receive after publishing this ranking. You can call this function at most $4\,000$ times per testcase.</li>
+<li><code>void answer(std::vector&lt;int&gt; R)</code> states that you have found the correct ranking $R$ of the collections, in the same format as for <code>publish</code>. You must call <code>answer</code> exactly once; your program will be automatically terminated afterwards.</li>
+</ul>
+<p>If any of your function calls does not satisfy the above constraints, your program will be immediately terminated and judged as Not correct for the respective testcase. You must not write to standard output or read from standard input; otherwise you may receive the verdict Security violation!.</p>
+<p>You must include the file <code>art.h</code> in your source code. To test your program locally, you can link it with <code>sample_grader.cpp</code>, which can be found in the attachment for this task in CMS (see below for a description of the sample grader, and see <code>sample_grader.cpp</code> for instructions on how to run it with your program). The attachment also contains a sample implementation as <code>art_sample.cpp</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Consider a testcase with $N = 3$ where collection $1$ is the most expensive, followed by $3$, and then collection $2$ being the least expensive. First, the grader calls your function <code>solve</code> as <code>solve(3)</code>. Then, a possible interaction between your program and the grader could look as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Your program</th>
+<th>Return value</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>publish({1, 2, 3})</code></td>
+<td><code>1</code></td>
+<td>you get a single complaint from the owner of collection $3$</td>
+</tr>
+<tr>
+<td><code>publish({2, 3, 1})</code></td>
+<td><code>3</code></td>
+<td>you get two complaints from the owner of collection $1$ and one from the owner of collection $3$</td>
+</tr>
+<tr>
+<td><code>answer({1, 3, 2})</code></td>
+<td><code>—</code></td>
+<td>you are convinced that you have found the correct ranking your solution is correct and is accepted</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader first expects on standard input two lines. The first line should contain the integer $N$. The second line should contain a list of $N$ space-separated integers, the correct ranking of the collections in the same format as for <code>publish</code> and <code>answer</code>. Then, the grader calls <code>solve(N)</code> and writes to standard output a protocol of all grader functions called by your program. Upon termination, it writes one of the following messages to standard output:</p>
+<p><strong>Invalid input.</strong> The input to the grader via standard input was not of the above format.</p>
+<p><strong>Invalid published ranking.</strong> You called <code>publish</code> with invalid parameters.</p>
+<p><strong>Too many published rankings.</strong> You called <code>publish</code> more than $4\,000$ times.</p>
+<p><strong>No answer.</strong> The function <code>solve</code> terminated without calling <code>answer</code>.</p>
+<p><strong>Wrong answer.</strong> You called <code>answer</code> with an incorrect ranking.</p>
+<p><strong>Correct: $p$ published ranking(s).</strong> You called <code>answer</code> with the correct ranking and there were $p$ calls to <code>publish</code>.</p>
+<p>In contrast, the grader actually used to judge your program will only output <strong>Not correct</strong> (for any of the above errors) or <strong>Correct</strong>. Both the sample grader and the grader used to judge your program will terminate your program automatically whenever one of the above errors occurs or after your program calls <code>answer</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>art_sample.cpp</li>
 <li>art.h</li>
 <li>sample_grader.cpp</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2022 A번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

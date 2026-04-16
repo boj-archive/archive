@@ -9,7 +9,35 @@
 <li>$1 \leq T \leq 1000$,</li>
 <li>$-5 \times 10^8 \leq a[i], b[i] \leq 5 \times 10^8$.</li>
 </ul></section>
-<section data-kind="scoring"><p>Your score will be $0$ if the return value of <code>find_cup()</code> is incorrect for any of the scenarios. Otherwise, your score will be computed as below ($Q$ is the maximum number of questions asked among all scenarios).</p>
+<section data-kind="custom" data-custom-id="implementation">
+<p>There are $T$ different scenarios, numbered $0$ through $T-1$. The coordinates of the cup in scenario $i$ (for $0 \leq i \leq T-1$) is $(a[i], b[i])$. You should implement the following procedure:</p>
+<pre>
+<code>int[] find_cup()
+</code></pre>
+<ul>
+<li>This procedure will be called $T$ times, once for each scenario. </li>
+<li>In scenario $i$ (for $0 \leq i \leq T-1$), the procedure must return an array $c$ of length $2$, such that $c[0]=a[i]$ and $c[1]=b[i]$.</li>
+</ul>
+<p>To implement the above procedure, you can call the following procedure:</p>
+<pre>
+<code>int ask_shahrasb(int x, int y)
+</code></pre>
+<ul>
+<li>$x$ and $y$: the coordinates of the selected point. Both coordinates should be integer values in the range $[-10^9,10^9]$.</li>
+<li>This procedure returns the Katouzian distance between the cup and the point $(x, y)$.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Consider <code>find_cup()</code> is called, and the cup is hidden at the point $(1,3)$. The implementation of <code>find_cup()</code> makes the following procedure calls:</p>
+<ul>
+<li><code>ask_shahrasb(4, 1)</code> returns $1$.</li>
+<li><code>ask_shahrasb(0, 2)</code> returns $0$.</li>
+<li><code>ask_shahrasb(-1, 0)</code> returns $1$.</li>
+<li>Now the location of the cup is uniquely determined, and <code>find_cup()</code> returns $[1,3]$.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>Your score will be $0$ if the return value of <code>find_cup()</code> is incorrect for any of the scenarios. Otherwise, your score will be computed as below ($Q$ is the maximum number of questions asked among all scenarios).</p>
 <table>
 <thead>
 <tr>
@@ -43,13 +71,24 @@
 <td>$100$</td>
 </tr>
 </tbody>
-</table></section>
-<section data-kind="attachment"><ul>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $\;\;T$</li>
+<li>line $2 + i$ (for $0 \le i \le T-1$): $\;\;a[i]\;\;b[i]$</li>
+</ul>
+<p>For each scenario, the sample grader prints a single integer in a separate line: the number of calls to <code>ask_shahrasb()</code> in the scenario, or $-1$ if the return value of <code>find_cup()</code> was incorrect.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>cup.cpp</li>
 <li>cup.h</li>
 <li>grader.cpp</li>
 <li>01.in</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2017 &gt; Practice 2번</p></section>
 <section data-kind="judge-info"><ul>

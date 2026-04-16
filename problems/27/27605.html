@@ -19,9 +19,55 @@
 <li>모든 $i$에 대해 $0 \le U[i], V[i] \le N-1$; $U[i] \neq V[i]$ ($0 \le i \le N - 2$)</li>
 <li>모든 $i$에 대해 $1 \le W[i] \le 10^9$ ($0 \le i \le N - 2$)</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$N \le 300$</p>
+</td></tr><tr><td>2</td><td>6</td><td><p>$N \le 4\,000$</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>기지에 매겨진 번호는 $0$번 기지를 루트로 한 트리의 전위 순회 순서 (Preorder) 중 하나이다.</p>
+</td></tr><tr><td>4</td><td>26</td><td><p>각 기지에 연결된 통로가 최대 2개이다.</p>
+</td></tr><tr><td>5</td><td>53</td><td><p>추가적인 제약 조건이 없다.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="protocol">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 아래 함수를 구현해야 한다.</p>
+<pre>
+int maintenance_costs_sum(vector&lt;int&gt; U, vector&lt;int&gt; V, vector&lt;int&gt; W)</pre>
+<ul>
+<li>이 함수는 단 한 번만 호출된다.</li>
+<li>$U$, $V$, $W$: 크기가 $N-1$인 정수 배열. 모든 $i$ ($0 \le i \le N - 2$)에 대해, $U[i]$번 기지와 $V[i]$번 기지를 잇는 길이 $W[i]$ km의 통로가 있다.</li>
+<li>이 함수는 가능한 모든 ($i, j$) ($0 \le i \le j \le N - 1$) 쌍에 대해 $i, i+1, \dots, j$번 기지만 남겼을 때의 유지 비용을 모두 합한 값을 $1\,000\,000\,007$로 나눈 나머지를 반환해야 한다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="sample1">
+<h3>예제 1</h3>
+<p>$N = 5$, $U = [0, 2, 2, 0]$, $V = [2, 1, 4, 3]$, $W = [2, 3, 6, 5]$인 경우를 생각해 보자.</p>
+<p>그레이더는 다음 함수를 호출한다.</p>
+<pre>
+maintenance_costs_sum([0, 2, 2, 0], [2, 1, 4, 3], [2, 3, 6, 5])</pre>
+<p>아래 그림은 행성 X의 기지 및 통로의 배치를 나타낸다.</p>
+<p><img alt="" src="./assets/27605/415b5b1c-c2f5-44d8-ae64-daf3d7ba5005"/></p>
+<p>모든 가능한 $(i, j)$ 쌍에 대해 유지 비용을 각각 구해 보면 아래의 표와 같다.</p>
+<p><img alt="" src="./assets/27605/3376eb71-8405-4dcc-aea3-b47cef6dd329"/></p>
+<p>함수는 $98$을 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line 1: $N$</li>
+<li>Line $2+i$ $(0 \le i \le N - 2)$: $U[i]$ $V[i]$ $W[i]$</li>
+</ul>
+<p>Sample grader는 다음을 출력한다.</p>
+<ul>
+<li>Line 1: <code>maintenance_costs_sum</code>이 반환한 값</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>첨부</h3>
+<ul>
 <li>base.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2023 &gt; 2차 선발고사 1번</p><ul><li>문제를 만든 사람: koosaga</li></ul></section>
 <section data-kind="judge-info"><ul>

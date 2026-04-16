@@ -37,6 +37,14 @@ T<sub>Q</sub></pre></section>
 <li>どの町の間も，いくつかの道を通って行き来できる．</li>
 <li>入力される値はすべて整数である．</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>9</td><td><p>M = N - 1，(A<sub>i</sub>, B<sub>i</sub>) = (i, i + 1) (1 ≦ i ≦ M)，Q = 1，N ≦ 100，L ≦ 100．</p>
+</td></tr><tr><td>2</td><td>19</td><td><p>M = N - 1，(A<sub>i</sub>, B<sub>i</sub>) = (i, i + 1) (1 ≦ i ≦ M)，Q = 1．</p>
+</td></tr><tr><td>3</td><td>19</td><td><p>M = N - 1，(A<sub>i</sub>, B<sub>i</sub>) = (i, i + 1) (1 ≦ i ≦ M)．</p>
+</td></tr><tr><td>4</td><td>16</td><td><p>N ≦ 50 000，M ≦ 50 000，Q = 1，C<sub>i</sub> = 1 (1 ≦ i ≦ M)．</p>
+</td></tr><tr><td>5</td><td>20</td><td><p>N ≦ 50 000，M ≦ 50 000，Q = 1．</p>
+</td></tr><tr><td>6</td><td>12</td><td><p>N ≦ 50 000，M ≦ 50 000，Q ≦ 50 000．</p>
+</td></tr><tr><td>7</td><td>5</td><td><p>追加の制約はない．</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">7 6 1 10
@@ -50,6 +58,9 @@ T<sub>Q</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">10
 </pre>
+<div data-kind="sample-explain"><p>町 1 → 町 2 → 町 3 → 町 4 → 町 5 の経路で移動するならば，順に青，赤，青，赤のタクシーに乗ることになる．すると，最初に所持金が 10 円あった場合，所持金は 10 円 → 5 円 → 4 円 → 2 円 → 1 円となり，1 円以上を残した状態で町 5 に到着できる．</p>
+<p>一方，最初の所持金が 9 円以下の場合，1 円以上を残した状態で町 5 に到着することはできない．</p>
+<p>この入力例は小課題 1, 2, 3, 5, 6, 7 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">10 9 3 25
@@ -70,6 +81,9 @@ T<sub>Q</sub></pre></section>
 22
 4
 </pre>
+<div data-kind="sample-explain"><p>例えば，1 番目の質問について考えよう．</p>
+<p>町 1 から出発して町 10 に移動するとき，町 1 → 町 2 → … → 町 9 → 町 10 の経路をたどることになる．しかし，最初に L (= 25) 円持っていたとしても，タクシーを使うごとに所持金が 25 円 → 12 円 → 11 円 → 10 円 → … と減っていき，1 円以上を残して町 10 にたどり着くことはできない．よって，<code>Large</code> と出力しなければならない．</p>
+<p>この入力例は小課題 3, 6, 7 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">5 6 1 1000000000
@@ -83,6 +97,9 @@ T<sub>Q</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">4
 </pre>
+<div data-kind="sample-explain"><p>町 1 → 町 5 → 町 3 → 町 2 の経路で移動するならば，赤いタクシーに 3 回乗ることになる．すると，最初に所持金が 4 円あった場合，所持金は 4 円 → 3 円 → 2 円 → 1 円となり，1 円以上を残した状態で町 2 に到着できる．</p>
+<p>一方，最初の所持金が 3 円以下の場合，1 円以上を残した状態で町 2 に到着することはできない．</p>
+<p>この入力例は小課題 4, 5, 6, 7 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="4">
 <pre data-kind="sample-input">9 11 5 10
@@ -109,6 +126,7 @@ Large
 5
 3
 </pre>
+<div data-kind="sample-explain"><p>この入力例は小課題 6, 7 の制約を満たす．</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

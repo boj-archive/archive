@@ -16,45 +16,94 @@
 <li>0 ≤ <em>X</em>[<em>j</em>] &lt; <em>Y</em>[<em>j</em>] &lt; N.</li>
 </ul></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (6 Points)</h3>
-<ul>
-<li>Each city is an endpoint of at most two roads.</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (7 Points)</h3>
-<ul>
-<li><em>M</em> = <em>N</em> − 1.</li>
-<li><em>U</em>[<em>i</em>] = 0.</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (17 Points)</h3>
-<ul>
-<li><em>Q</em> ≤ 5.</li>
-<li><em>N</em> ≤ 1000.</li>
-<li><em>M</em> ≤ 2000.</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (20 Points)</h3>
-<ul>
-<li><em>Q</em> ≤ 5.</li>
-</ul>
+<h3>Subtask 4</h3>
+
 </section>
 <section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (23 Points)</h3>
-<ul>
-<li><em>M</em> = <em>N</em> - 1.</li>
-</ul>
+<h3>Subtask 5</h3>
+
 </section>
 <section data-kind="subtask" data-index="6">
-<h3>Subtask 6 (27 Points)</h3>
+<h3>Subtask 6</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="task">
+<h3>Task</h3>
+<p>You have to implement <code>init</code> and <code>getMinimumFuelCapacity</code> functions.</p>
 <ul>
-<li>No additional constraints.</li>
+<li><code>init(N, M, U, V, W)</code> - This function will be called by the grader exactly once before any <code>getMinimumFuelCapacity</code> calls.
+
+	<ul>
+<li><em>N</em>: An integer representing the number of cities.</li>
+<li><em>M</em>: An integer representing the number of roads.</li>
+<li><em>U</em>: An array of <em>M</em> integers representing the first endpoint of the roads.</li>
+<li><em>V</em>: An array of <em>M</em> integers representing the second endpoint of the roads.</li>
+<li><em>W</em>: An array of <em>M</em> integers representing the gas consumption of the roads.</li>
+</ul>
+</li>
+<li><code>getMinimumFuelCapacity(X, Y)</code> - This function will be called by the grader exactly <em>Q</em> times.
+	<ul>
+<li><em>X</em>: An integer representing the first city.</li>
+<li><em>Y</em>: An integer representing the second city.</li>
+<li>This function must return an integer representing the minimum unit of fuel capacity of the maximum fuel capacity of the two cars such that a representative from the <em>X</em>-th city can go to the <em>Y</em>-th city and a representative from the <em>Y</em>-th city can go to the <em>X</em>-th city following the rules explained in the problem statement, or -1 if it is impossible to do so.</li>
+</ul>
+</li>
 </ul>
 </section>
-<section data-kind="attachment"><p>The public grader, sample cases, and skeleton files for this problem is available here.</p></section>
+<section data-kind="custom" data-custom-id="example">
+<h3>Example</h3>
+<p>In the first example, <em>N</em> = 5, <em>M</em> = 6, <em>U</em> = [0, 0, 1, 1, 1, 2], <em>V</em> = [1, 2, 2, 3, 4, 3], <em>W</em> = [4, 4, 1, 2, 10, 3], <em>Q</em> = 3, <em>X</em> = [1, 2, 0], <em>Y</em> = [2, 4, 1]. The example is illustrated by the following image:</p>
+<p><img alt="" src="./assets/19619/e5f58c44-c3bf-4d45-8353-f9543099c1f6"/></p>
+<p>The grader will initially call <code>init(5, 6, [0, 0, 1, 1, 1, 2], [1, 2, 2, 3, 4, 3], [4, 4, 1, 2, 10, 3])</code>. After that, the grader will call the following:</p>
+<ul>
+<li><code>getMinimumFuelCapacity(1, 2)</code>. First, the car from the first city can go to the third city. Next, the car from the second city can go to the first city, and the car from the third city can go to the second city. Therefore, the maximum fuel capacity of the two cars is 3 units of fuel (required to go from the third city to the second city. There is no route that requires less fuel capacity, thus the function should return 3.</li>
+<li><code>getMinimumFuelCapacity(2, 4)</code>. Any car that goes to or from the fourth city should require 10 units of fuel capacity, thus the function should return 10.</li>
+<li><code>getMinimumFuelCapacity(0, 1)</code>. The function should return 4.</li>
+</ul>
+<p>In the second example, <em>N</em> = 3, <em>M</em> = 2, <em>U</em> = [0, 0], <em>V</em> = [1, 2], <em>W</em> = [5, 5], <em>Q</em> = 1, <em>X</em> = [1], <em>Y</em> = [2]. The example is illustrated by the following image:</p>
+<p><img alt="" src="./assets/19619/7a6aae0c-2211-49e8-9112-975727fe30f1"/></p>
+<p>The grader will initially call <code>init(3, 2, [0, 0], [1, 2], [5, 5])</code>. After that, the grader will call the following:</p>
+<ul>
+<li><code>getMinimumFuelCapacity(1, 2)</code>. It is impossible for the car in the first city to go to the second city without meeting the other car at some time, thus the function should return -1.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>Sample Grader</h3>
+<p>The sample grader reads the input in the following format:</p>
+<pre>
+N M
+U[0] V[0] W[0]
+U[1] V[1] W[1]
+.
+.
+.
+U[M-1] V[M-1] W[M-1]
+Q
+X[0] Y[0]
+X[1] Y[1]
+.
+.
+.
+X[Q-1] Y[Q-1]
+</pre>
+<p>For each <code>getMinimumFuelCapacity</code> call, the sample grader prints the value returned by the function.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>Attachment</h3>
+<p>The public grader, sample cases, and skeleton files for this problem is available here.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2020 B번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

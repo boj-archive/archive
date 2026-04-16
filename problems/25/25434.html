@@ -17,9 +17,99 @@
 <ul>
 <li>All the inputs given are the same as all $Q$ return values of <code>choose_cards</code> in random order.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$N ≤ 3$, $K = 2$</p>
+</td></tr><tr><td>2</td><td>11</td><td><p>$N ≤ 5$, $K = 3$</p>
+</td></tr><tr><td>3</td><td>24</td><td><p>$N ≤ 12$, $K = 6$</p>
+</td></tr><tr><td>4</td><td>60</td><td><p>$K = 8$</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implement">
+<p>You should implement the following procedures:</p>
+<pre>
+void init_assistant(int N, int K)</pre>
+<ul>
+<li>$N$: the number of cards in the trick.</li>
+<li>$K$: the number of cards chosen by the spectator.</li>
+<li>This procedure is called exactly once, before any calls to <code>choose_cards</code>.</li>
+</ul>
+<pre>
+int[] choose_cards(int[] cards)</pre>
+<ul>
+<li>$cards$: an array of length $K$, consisting of the card numbers chosen by the spectator in increasing order.</li>
+<li>This procedure should return the $K - 1$ cards left by Pak Ganesh on the table together with the order. All elements must be unique and exist in the <code>cards</code> array.</li>
+<li>This procedure is called exactly $Q$ times.</li>
+</ul>
+<pre>
+void init_magician(int N, int K)</pre>
+<ul>
+<li>$N$: the number of cards in the trick.</li>
+<li>$K$: the number of cards chosen by the spectator.</li>
+<li>This procedure is called exactly once, before any calls to <code>find_discarded_card</code>.</li>
+</ul>
+<pre>
+int find_discarded_card(int[] cards)</pre>
+<ul>
+<li>$cards$: an array of length $K - 1$ consisting of the card numbers left on the table in that order.</li>
+<li>This procedure should return the card number discarded by Pak Ganesh. This procedure is called exactly Q times.</li>
+</ul>
+<p>Each test case involves a single scenario of $N$ and $K$. A program that calls the above procedures is run exactly two times, as follows.</p>
+<p>During the first run of the program:</p>
+<ul>
+<li><code>init_assistant</code> is called exactly once before any calls to <code>choose_cards</code>;</li>
+<li><code>choose_cards</code> is called exactly $Q$ times. In each call, the returned chosen cards are stored in the grading system.</li>
+</ul>
+<p>During the second run of the program:</p>
+<ul>
+<li><code>init_magician</code> is called exactly once before any calls to <code>find_discarded_card</code>;</li>
+<li><code>find_discarded_card</code> is called exactly $Q$ times. In each call, an <strong>arbitrary</strong> play of the trick is chosen, and the cards returned by <code>choose_cards</code> are used as the inputs to <code>find_discarded_card</code>.</li>
+</ul>
+<p>In particular, any information saved to static or global variables in the first run of the program is not available in the second run of the program.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Consider the following call:</p>
+<pre>
+init_assistant(5, 3)</pre>
+<p>There are $5$ cards that will be used in all tricks, each will invite a spectator to choose $3$ distinct cards.</p>
+<p>After initialization has been done by Pak Ganesh, consider the following call:</p>
+<pre>
+choose_cards([1, 2, 3])</pre>
+<p>This means the spectator chose cards numbered $1$, $2$, and $3$. Assume Pak Ganesh discarded card number $1$ and left card number $3$ before card number $2$ on the table, then <code>choose_cards</code> should return $[3, 2]$.</p>
+<p>Consider another possible call:</p>
+<pre>
+choose_cards([1, 3, 4])</pre>
+<p>This means the spectator chose cards numbered $1$, $3$, and $4$. Assume Pak Ganesh discarded card number $3$ and left card number $1$ before card number $4$ on the table, then <code>choose_cards</code> should return $[1, 4]$.</p>
+<p>Assume Pak Ganesh has left the cards on the table for all plays and consider the following call:</p>
+<pre>
+init_magician(5, 3)</pre>
+<p>The same information of $N$ and $K$ as Pak Ganesh is given to Pak Dengklek.</p>
+<p>After initialization has been done by Pak Dengklek, consider the following call:</p>
+<pre>
+find_discarded_card([1, 4])</pre>
+<p>This means Pak Dengklek sees card numbers $1$ and $4$ in that order on the table. These cards are the same as the return value of <code>choose_cards([1, 3, 4])</code>. As Pak Ganesh discarded card number $3$ in that play, then <code>find_discarded_card</code> should return $3$.</p>
+<p>Consider another call:</p>
+<pre>
+find_discarded_card([3, 2])</pre>
+<p>This means Pak Dengklek sees card numbers $3$ and $2$ in that order on the table. These cards are the same as the return value of <code>choose_cards([1, 2, 3])</code>. As Pak Ganesh discarded card number $1$ in that play, then <code>find_discarded_card</code> should return $1$.</p>
+</section>
+<section data-kind="custom" data-custom-id="sampelgrader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $N$ $K$ $Q$</li>
+<li>line $2 + i$ ($0 ≤ i ≤ Q - 1$): the $K$ cards chosen by the spectator for play $i$ in increasing order.</li>
+</ul>
+<p>For each play in the same order as input, the sample grader prints <code>Accepted: chosen_cards = &lt;chosen_cards&gt;; discarded_card = &lt;discarded_card&gt;</code> if the trick is played correctly, where <code>&lt;chosen_cards&gt;</code> is the cards returned by <code>choose_cards</code> and <code>&lt;discarded_card&gt;</code> is the card returned by <code>find_discarded_card</code>.</p>
+<p>For each play, the sample grader prints <code>Wrong Answer: &lt;MSG&gt;</code> if the trick is failed to be played correctly, where <code>&lt;MSG&gt;</code> is one of the following:</p>
+<ul>
+<li><code>invalid number of chosen cards</code>: the number of cards returned by <code>chosen_cards</code> is incorrect.</li>
+<li><code>invalid chosen card number</code>: any of the card numbers returned by <code>chosen_cards</code> is invalid.</li>
+<li><code>duplicated chosen cards</code>: there exist two cards returned by <code>chosen_cards</code> with the same number.</li>
+<li><code>wrong discarded card</code>: the card returned by <code>find_discarded_card</code> is not correct.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>cards.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2022 &gt; Practice 1번</p></section>
 <section data-kind="judge-info"><ul>

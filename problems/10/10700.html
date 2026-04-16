@@ -18,8 +18,61 @@
 </div>
 </section>
 <section data-kind="hint"><p>You must write a program in APECODE, other programming languages do not work on the Arctic Polar Explorer.</p></section>
-<section data-kind="attachment"><ul>
+<section data-kind="custom" data-custom-id="language">
+<p>Robots programmed in APECODE operate as a stack/state machine. The robot sequentially executes the statements in the current state, and when it reaches the end of a state it starts again from the beginning. APECODE has the following statements:</p>
+<ul>
+<li>With the “<code>call</code>” statement the robot jumps into a new state.</li>
+<li>With the “<code>return</code>” statement the robot returns to the calling state. (To the point just after the corresponding “<code>call</code>” statement.)</li>
+<li>The “<code>then</code>” statement executes the following body if and only if the last “<code>call</code>” returned “<code>true</code>”, otherwise the “<code>else</code>” branch is executed (if there is any).</li>
+</ul>
+<p>Programs must be given as a <code>&lt;program&gt;</code> from the following grammar:</p>
+<pre>
+        &lt;comment&gt; ::= “//” &lt;character&gt;<sup>∗</sup> &lt;newline&gt;
+                    | “/*” &lt;character&gt;<sup>∗</sup> “*/”
+         &lt;letter&gt; ::= “ ” | “a” | · · · | “z” | “A” | · · · | “Z”
+&lt;letter or digit&gt; ::= &lt;letter&gt; | “0” | · · · | “9”
+           &lt;name&gt; ::= &lt;letter&gt;&lt;letter or digit&gt;<sup>∗</sup>
+        &lt;program&gt; ::= &lt;state&gt;<sup>∗</sup>
+          &lt;state&gt; ::= “state” &lt;name&gt; &lt;stmts&gt;
+          &lt;stmts&gt; ::= “{” &lt;stmt&gt;<sup>∗</sup> “}”
+           &lt;stmt&gt; ::= “call” &lt;name&gt; “;”
+                    | “return” &lt;bool&gt; “;”
+                    | “then” &lt;stmts&gt;
+                    | “then” &lt;stmts&gt; “else” &lt;stmts&gt;
+           &lt;bool&gt; ::= “true” | “false”</pre>
+<p>Comments function as in C: <code>&lt;character&gt;</code> is any character, while <code>&lt;newline&gt;</code> is the end of a line, comments do not nest. Just as in C, whitespace is ignored and names are case sensitive.</p>
+</section>
+<section data-kind="custom" data-custom-id="library">
+<p>There is a built-in library of states for manipulating the robot. After completing the action, control is returned to the calling state.</p>
+<ul>
+<li>The states <code>move_left</code> and <code>move_right</code> move the robot one meter left or right respectively.</li>
+<li>The states <code>pick_up_left</code> and <code>pick_up_right</code> pick up a rock in one of the robot’s grippers. It is a fatal error if that gripper already holds something.</li>
+<li>The states <code>put_down_left</code> and <code>put_down_right</code> place the contents of one of the robot’s grippers on the ground. It is a fatal error if the ground around the robot is not clear of rocks.</li>
+<li>The states <code>if_empty_left</code> and <code>if_empty_right</code> return true if and only if the left/right gripper does not hold anything.</li>
+<li>The states <code>if_tilt_left</code> and <code>if_tilt_right</code> return true if and only if the robot is currently tilted to the left/right.</li>
+<li>The state <code>remember</code> remembers the return value of the last call, the state <code>recall</code> returns the last remembered value.</li>
+<li>The state <code>trace</code> can be used for debugging, it outputs a schematic representation of the current situation.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="compiler">
+<p>An APECODE compiler is provided for you. This command line program can be invoked with the command</p>
+<p><code>apecc &lt;program_name&gt;.ape</code></p>
+<p>This produces an executable named <code>&lt;program_name&gt;</code> that <em>simulates</em> the Arctic Polar Explorer’s behavior.</p>
+</section>
+<section data-kind="custom" data-custom-id="simulator">
+<p>The simulator produced by the compiler reads from the standard input and writes to the standard output.</p>
+<p>On the first line of the simulator’s input is a positive integer, the number of test cases. Then for each test case:</p>
+<ul>
+<li>The simulator reads a line containing a single positive integer n &lt; 5000, the number of rocks, followed by a line with n positive integers, the weights of each rock in kilograms.</li>
+<li>The robot is placed next to the first rock with both grippers empty.</li>
+<li>The program starts in the state <code>main</code> and is run until that state returns.</li>
+<li>The simulator outputs a line containing the weights of the rocks after executing the APECODE program. If a certain place contains no rock, then the character ‘<code>-</code>’ is printed.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>2009-apecc.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2009 I번</p></section>
 </article>

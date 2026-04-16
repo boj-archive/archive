@@ -9,6 +9,11 @@
 <ul>
 <li><code>long long findEdges( int N, int A[], int B[] ) ;</code> 최초에 한번만 호출되는 함수이다. 교차로와 도로들의 형태를 알려준다. $N$은 교차로의 개수이다. $A$와 $B$는 각각 크기 $M$인 배열(vector)이다. 교차로 $A[i]$번과 교차로 $B[i]$번이 신설 도로로 이어져 있다는 의미이다. 단, $i$는 $0$ 이상 $M-1$ 이하이다. 주어진 교차로와 도로 상황에서 두 개의 도로에 톨게이트를 만들어서 받을 수 있는 가장 많은 통행료의 값을 리턴해야 한다.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$3 \le N \le 100$, $0 \le M \le 100$</p>
+</td></tr><tr><td>2</td><td>13</td><td><p>$3 \le N \le 2\,000$, $0 \le M \le 2\,000$</p>
+</td></tr><tr><td>3</td><td>48</td><td><p>$3 \le N \le 100\,000$, $0 \le M \le 100\,000$</p>
+</td></tr><tr><td>4</td><td>29</td><td><p>$3 \le N \le 500\,000$, $0 \le M \le 500\,000$</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">4 3
@@ -18,6 +23,19 @@
 </pre>
 <pre data-kind="sample-output">0
 </pre>
+<div data-kind="sample-explain"><p>위의 입력에서 여러분의 코드가 동작하는 방식에 따른 실행 예를 아래에 보인다.</p>
+<table>
+<tbody>
+<tr>
+<th>호출</th>
+<th>결과</th>
+</tr>
+<tr>
+<td><code>findEdges( 4, {3, 2, 1}, {1, 4, 4} )</code></td>
+<td>풀이 호출, 리턴 값 <code>0</code></td>
+</tr>
+</tbody>
+</table></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">4 1
@@ -25,13 +43,62 @@
 </pre>
 <pre data-kind="sample-output">8
 </pre>
+<div data-kind="sample-explain"><p>위의 입력에서 여러분의 코드가 동작하는 방식에 따른 실행 예를 아래에 보인다.</p>
+<table>
+<tbody>
+<tr>
+<th>호출</th>
+<th>결과</th>
+</tr>
+<tr>
+<td><code>findEdges( 4, {1}, {3} )</code></td>
+<td>풀이 호출, 리턴 값 <code>8</code></td>
+</tr>
+</tbody>
+</table></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">4 0
 </pre>
 <pre data-kind="sample-output">14
 </pre>
+<div data-kind="sample-explain"><p>위의 입력에서 여러분의 코드가 동작하는 방식에 따른 실행 예를 아래에 보인다.</p>
+<table>
+<tbody>
+<tr>
+<th>호출</th>
+<th>결과</th>
+</tr>
+<tr>
+<td><code>findEdges( 4, { }, { } )</code></td>
+<td>풀이 호출, 리턴 값 <code>14</code></td>
+</tr>
+</tbody>
+</table></div>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="imp">
+<h3>구현 세부사항</h3>
+<p>여러분은 <code>oil.cpp</code>라는 이름의 정확히 하나의 파일을 제출해야 한다. 이 파일에는 다음의 함수가 구현되어 있어야 한다.</p>
+<ul>
+<li><code>long long findEdges( int N, int A[], int B[] ) ;</code></li>
+</ul>
+<p>이 함수는 위에서 설명한 것과 같이 동작하여야 한다. 물론 다른 함수들을 만들어서 내부적으로 사용할 수 있다. 제출한 코드는 입출력을 수행하거나 다른 파일에 접근하여서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>그레이더 예시</h3>
+<p>주어지는 그레이더는 다음과 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>line $1$: $N$ $M$</li>
+<li>다음 $M$개의 줄: $2$개의 자연수, 주어진 두 번호의 교차로가 신설 도로로 이어져 있다.</li>
+</ul>
+<p>주어진 그레이더는 여러분의 코드가 <code>findEdges()</code> 함수에서 리턴한 값을 출력한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<h3>첨부</h3>
+<ul>
+<li>oil_public.zip</li>
+</ul>
 </section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2019 &gt; 1차 선발고사 3번</p></section>

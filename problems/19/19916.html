@@ -13,9 +13,55 @@
 <li>$1 \leq n, m \leq 2500$</li>
 <li>$0 \leq a[i][j] \leq 7\,000\,000$ (for all $0 \leq i \leq n-1, 0 \leq j \leq m-1$)</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>8</td><td><p>$n, m \leq 30$</p>
+</td></tr><tr><td>2</td><td>7</td><td><p>$n, m \leq 80$</p>
+</td></tr><tr><td>3</td><td>12</td><td><p>$n, m \leq 200$</p>
+</td></tr><tr><td>4</td><td>22</td><td><p>$n, m \leq 700$</p>
+</td></tr><tr><td>5</td><td>10</td><td><p>$n \leq 3$</p>
+</td></tr><tr><td>6</td><td>13</td><td><p>$0 \leq a[i][j] \leq 1$ (for all $0 \leq i \leq n-1, 0 \leq j \leq m-1$)</p>
+</td></tr><tr><td>7</td><td>28</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+<code>int64 count_rectangles(int[][] a)
+</code></pre>
+<ul>
+<li>$a$: a two-dimensional $n$ by $m$ array of integers representing the heights of the cells.</li>
+<li>This procedure should return the number of valid areas for the palace.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p>Consider the following call.</p>
+<pre>
+<code>count_rectangles([[4,  8,  7,  5,  6],
+                  [7,  4,  10, 3,  5],
+                  [9,  7,  20, 14, 2],
+                  [9,  14, 7,  3,  6],
+                  [5,  7,  5,  2,  7],
+                  [4,  5,  13, 5,  6]])
+</code></pre>
+<p><img alt="" src="./assets/19916/48f4a9c4-7cfa-4dea-aed5-a531248fe16f"/></p>
+<p>There are $6$ valid areas, listed below:</p>
+<ul>
+<li>$r_1 = r_2 = c_1 = c_2 = 1$</li>
+<li>$r_1 = 1, r_2 = 2, c_1 = c_2 = 1$</li>
+<li>$r_1 = r_2 = 1, c_1 = c_2 = 3$</li>
+<li>$r_1 = r_2 = 4, c_1 = 2, c_2 = 3$</li>
+<li>$r_1 = r_2 = 4, c_1 = c_2 = 3$</li>
+<li>$r_1 = 3, r_2 = 4, c_1 = c_2 = 3$</li>
+</ul>
+<p>For example $r_1 = 1, r_2 = 2, c_1 = c_2 = 1$ is a valid area because both following conditions hold:</p>
+<ul>
+<li>$a[1][1]=4$ is strictly smaller than $a[0][1]=8$, $a[3][1]=14$, $a[1][0]=7$, and $a[1][2]=10$.</li>
+<li>$a[2][1]=7$ is strictly smaller than $a[0][1]=8$, $a[3][1]=14$, $a[2][0]=9$, and $a[2][2]=20$.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>rect.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2019 &gt; Day 1 3번</p><ul><li>문제를 만든 사람: Peyman Jabbarzade</li></ul></section>
 <section data-kind="judge-info"><ul>

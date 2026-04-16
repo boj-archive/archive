@@ -4,13 +4,65 @@
 <section data-kind="description"><p>Russia is known for its success in the field of space exploration. Recently Russian scientists analysed the samples of Martian soil, and found some strange molecule, which they believe can be some kind of DNA. This molecule has only two base elements instead of the four bases in the normal DNA. So the whole molecule can be described as string of zeroes and ones.</p>
 <p>The scientists computed the length of the molecule, it is <em>n</em> base elements. Now they want to determine its structure, i.e. find the string of ones and zeroes <em>S</em>, that encodes the elements of the DNA molecule. In order to do it, they can make tests in a special DNA analyser. In each test they set a sequence of elements, encoded by string <em>P</em>, and the analyser checks if this sequence appears in the molecule, i.e. if the string <em>P</em> is a substring of <em>S</em>.</p>
 <p>The sample is very fragile, so the scientists will be able to make only <em>t</em> tests. Help them make correct tests to determine the structure of the DNA sequence.</p></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>11</td><td><p><em>n</em> ≤ 5, <em>t</em> = 31.</p>
+</td></tr><tr><td>2</td><td>25</td><td><p><em>n</em> ≤ 100, <em>t</em> = 256.</p>
+</td></tr><tr><td>3</td><td>64</td><td><p><em>n</em> ≤ 1000, <em>t</em> = 1024.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement one function (method):</p>
+<ul>
+<li><code>string analyse(int n, int t)</code>. This function should make the tests using the library function (method) <code>make_test</code> and resolve the DNA.
+
+	<ul>
+<li><code>n</code>: length of the DNA sequence.</li>
+<li><code>t</code>: number of tests allowed.</li>
+<li>The function should return the string <code>S</code> describing the DNA sequence.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="library">
+<ul>
+<li><code>bool make_test(string p)</code>. This function checks whether the string <em>P</em> is a substring of <em>S</em>.
+	<ul>
+<li><code>p</code>: substring to test.</li>
+<li>Returns <code>true</code> if <em>P</em> is a substring of S, <code>false</code> otherwise.</li>
+</ul>
+</li>
+</ul>
+<p>Please use the provided template files for details of implementation in your programming language.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>The grader makes the following function call:</p>
+<ul>
+<li><code>analyse(3, 7)</code>. The length of string <em>S</em> is 3, you are alllowed to make 7 tests.</li>
+</ul>
+<p>The contestant's program makes the following function calls:</p>
+<ul>
+<li><code>make_test("00")</code> returns <code>false</code>.</li>
+<li><code>make_test("01")</code> returns <code>true</code>.</li>
+<li><code>make_test("10")</code> returns <code>true</code>.</li>
+<li><code>make_test("11")</code> returns <code>false</code>.</li>
+<li><code>make_test("010")</code> returns <code>false</code>.</li>
+</ul>
+<p>Now the only possible string is <code>"101"</code>, so the function <code>analyse</code> returns <code>"101"</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>Line 1: String <em>S</em>.</li>
+<li>Line 2: Integer <em>t</em>.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>dna.h</li>
 <li>dna.cpp</li>
 <li>grader.cpp</li>
 <li>01.in</li>
 <li>01.out</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2016 &gt; Practice 3번</p></section>
 <section data-kind="judge-info"><ul>

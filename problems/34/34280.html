@@ -20,6 +20,66 @@
 <li>$0 ≤ v[i] ≤ 49\, 999$ for each $0 ≤ i &lt; n$</li>
 <li>elements of $v$ are <strong>not</strong> necessarily distinct</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$n = 2$</p>
+</td></tr><tr><td>2</td><td>11</td><td><p>$v[i] &lt; 25\, 000$ for each $0 ≤ i &lt; n$</p>
+</td></tr><tr><td>3</td><td>8</td><td><p>$n ≤ 10$</p>
+</td></tr><tr><td>4</td><td>15</td><td><p>$n ≤ 100$</p>
+</td></tr><tr><td>5</td><td>15</td><td><p>$n ≤ 300$</p>
+</td></tr><tr><td>6</td><td>20</td><td><p>$n ≤ 2000$</p>
+</td></tr><tr><td>7</td><td>26</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>You should implement the following procedure:</p>
+<pre>
+void energy(int n, std::vector&lt;int&gt; v)</pre>
+<ul>
+<li>$n$: the number of rods.</li>
+<li>$v$: an array of length $n$ containing information about the rods.</li>
+<li>This procedure is called exactly once.</li>
+</ul>
+<p>Within this procedure, you may call the following procedure:</p>
+<pre>
+void rotate(std::vector&lt;int&gt; t, int x)</pre>
+<ul>
+<li>$t$: an array of distinct indices, i.e. $0 ≤ t[i] &lt; n$ for each $i$ and $t[i] \ne t[j]$ for each $i &lt; j$. Array $t$ is not required to be sorted.</li>
+<li>This procedure rotates every rod which index is given in the array $t$ by parameter $x$, simultaneously. That is, $v[i]$ becomes $(v[i] + x) \bmod 50000$ for every index $i$ which is present in $t$.</li>
+<li>This procedure can be called multiple times. The total length of $t$ over all calls must not exceed $2\, 000\, 000$.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<p>Example 1</p>
+<p>Consider the following call:</p>
+<pre>
+energy(2, [20000, 10000])</pre>
+<p>Here, $v = [20000, 10000]$ and the initial energy efficiency equals $20000 − 10000 = 10000$. One of the possible scenarios is the following:</p>
+<ul>
+<li>call <code>rotate([0, 1], 8000)</code>. Then $v$ becomes $[28000, 18000]$. The energy efficiency stays the same.</li>
+<li>call <code>rotate([0], 15000)</code>. Then $v$ becomes $[43000, 18000]$. The energy efficiency becomes $43000 − 18000 = 25000$.</li>
+</ul>
+<p>It can be shown that for the given input, $25000$ is the maximum possible energy efficiency. Therefore, Asadullo can stop performing these operations.</p>
+<p>Example 2</p>
+<p>Consider the following call:</p>
+<pre>
+energy(3, [5000, 12500, 37500])</pre>
+<p>The image for this example was presented above. It can be shown that the initial energy efficiency is the maximum possible. Thus, no operations are needed.</p>
+</section>
+<section data-kind="custom" data-custom-id="grade">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $n$</li>
+<li>line $2$: $v[0]$ $v[1]$ $\dots$ $v[n − 1]$</li>
+</ul>
+<p>The sample grader prints the output in the following format:</p>
+<ul>
+<li>line $1$: final energy efficiency of rods</li>
+</ul>
+<p>Also, the grader will write detailed information about the rotations you made in the file <code>log.txt</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>rotate.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2025 C번</p><ul><li>문제를 만든 사람: ibm2006</li></ul></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

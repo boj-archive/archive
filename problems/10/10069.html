@@ -7,10 +7,61 @@
 <p>The railsystem has <em>n</em> stations numbered from 0 to <em>n</em> - 1. We assume that <strong>we can go from any station to any other station</strong> by following the track. For example we can go from station 0 to station 2 by starting from block 2, then passing through blocks 3 and 4 by the southern track, and then passing through station 1, then passing through block 4 by the northern track, and finally reaching station 2 at block 3.</p>
 <p>Since there are multiple possible routes, the distance from one station to another is defined as the <strong>minimum</strong> number of connectors the route passes through. For example the shortest route from station 0 to 2 is through blocks 2-3-4-5-4-3 and passes through 5 connectors, so the distance is 5.</p>
 <p>A computer system manages the railsystem. Unfortunately after a power outage the computer no longer knows where the stations are and what types of blocks they are in. The only clue the computer has is the block number of station 0, which is always in a type C block. Fortunately the computer can query the distance from any station to any other station. For example, the computer can query 'what is the distance from station 0 to station 2?' and it will receive 5.</p></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>8</td><td><ul>
+<li>1 ≤ n ≤ 100</li>
+<li><code>getDistance</code> calls: unlimited</li>
+<li>All stations except 0 are in type D blocks.</li>
+</ul>
+</td></tr><tr><td>2</td><td>22</td><td><ul>
+<li>1 ≤ n ≤ 100</li>
+<li><code>getDistance</code> calls: unlimited</li>
+<li>All stations to the right of station 0 are in type D blocks, and all stations to the left of station 0 are in type C blocks.</li>
+</ul>
+</td></tr><tr><td>3</td><td>26</td><td><ul>
+<li>1 ≤ n ≤ 5,000</li>
+<li><code>getDistance</code> calls: <em>n</em>(<em>n</em> - 1) / 2</li>
+</ul>
+</td></tr><tr><td>4</td><td>44</td><td><ul>
+<li>1 ≤ n ≤ 5,000</li>
+<li><code>getDistance</code> calls: 3(<em>n</em> - 1)</li>
+</ul>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You need to implement a function <code>findLocation</code> that determines for each station the block number and block type.</p>
+<ul>
+<li>void findLocation(int n, int first, int location[], int stype[]);
+	<ul>
+<li><code>n</code>: the number of stations.</li>
+<li><code>first</code>: the block number of station 0.</li>
+<li><code>location</code>: array of size <em>n</em>; you should place the block number of station <em>i</em> into <code>location[i]</code>.</li>
+<li><code>stype</code>: array of size <em>n</em>; you should place the block type of station <em>i</em> into <code>stype[i]</code>: 1 for type C and 2 for type D.</li>
+</ul>
+</li>
+</ul>
+<p>You can call a function <code>getDistance</code> to help you find the locations and types of stations.</p>
+<ul>
+<li><code>int getDistance(int i, int j);</code>
+<ul>
+<li>returns the distance from station <code>i</code> to station <code>j</code>. <code>getDistance(i, i)</code> will return 0. <code>getDistance(i, j)</code> will return -1 if <code>i</code> or <code>j</code> is outside the range 0 ≤ <em>i</em>, <em>j</em> ≤ <em>n</em> - 1.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line 1: the subtask number</li>
+<li>line 2: <code>n</code></li>
+<li>line 3 + <em>i</em>, (0 ≤ <em>i</em> ≤ <em>n</em> - 1): <code>stype[i]</code> (1 for type C and 2 for type D), <code>location[i]</code>.</li>
+</ul>
+<p>The sample grader will print <code>Correct</code> if <code>location[0]</code> ... <code>location[n-1]</code> and <code>stype[0]</code> ... <code>stype[n-1]</code> computed by your program match the input when <code>findLocation</code> returns, or <code>Incorrect</code> if they do not match.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>grader.cpp rail.cpp rail.h</li>
 <li>sample-1-1.in sample-1-1.out sample-2-1.in sample-2-1.out</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2014 &gt; Day 1 1번</p><ul><li>문제를 만든 사람: Vytautas Gruslys</li></ul></section>
 <section data-kind="judge-info"><ul>

@@ -17,14 +17,61 @@
 <li>2 ≤ numRows, numColumns ≤ 47</li>
 <li>2 ≤ numIslands ≤ 200</li>
 </ul></section>
-<section data-kind="scoring"><p>The grader will repeatedly call <code>solve</code> with instances of the puzzle. It will stop doing that and terminate the program, if any of the following happens:</p>
+<section data-kind="custom" data-custom-id="impl">
+<p>First the grader will call your function <code>init</code> to specify the number of subtests and the time limit in seconds for the test (different tests may have different time limits):</p>
+<pre>
+void init(int numSubtests, double timeLimit);</pre>
+<p>Then for each subtest it will call your function <code>solve</code> with an instance of the puzzle, represented as a vector of vectors (inner vectors represent rows), where empty cells are 0s. Your function must modify this structure to write out its solution. It must place a <code>-1</code> for a horizontal single bridge, <code>-3</code> for a horizontal double bridge, <code>-2</code> for a vertical single bridge and <code>-4</code> for a vertical double bridge. It must return <code>true</code>, if it wants to solve the current subtest and keep going, or <code>false</code>, if it wants to stop (i.e. not solve the current subtest). This is the function signiture:</p>
+<pre>
+bool solve(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; puzzle);</pre>
+<p>Finally, your functions may call the following grader implemented function, which returns the time passed in seconds:</p>
+<pre>
+double timePassed();</pre>
+<p>Your code must implement <code>init</code> and <code>solve</code>. Besides them, it may have any other helper functions, variables, structs, etc. However, the code cannot contain a <code>main</code> function and it must include the header <code>puzzle.h</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="local">
+<p>You are given the files <code>Lgrader.cpp</code> and <code>puzzle.h</code>, which you can compile together with your code to test it. You are also given a representative set of sample tests.</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>The grader will repeatedly call <code>solve</code> with instances of the puzzle. It will stop doing that and terminate the program, if any of the following happens:</p>
 <ul>
 <li>The test’s time limit has passed before your function returns.</li>
 <li>Your function returns an invalid solution.</li>
 <li>Your function decides to stop (i.e. returns <code>false</code>).</li>
 </ul>
 <p>Then, you will still receive the points for all correctly solved subtests prior to this, i.e. if you solved $C$ subtests and there are $T$ subtests in total, you will get $C/T$ of the points for the test.</p>
-<p>Note that you still need to avoid the grading system’s hard time limit of 8 seconds. You may use <code>timePassed()</code> and stopping by returning <code>false</code> to do this. If your program exceeds it, it will be killed and it will get 0 points.</p></section>
+<p>Note that you still need to avoid the grading system’s hard time limit of 8 seconds. You may use <code>timePassed()</code> and stopping by returning <code>false</code> to do this. If your program exceeds it, it will be killed and it will get 0 points.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<p>First, <code>init(int 1, double 2);</code> is called. Then:</p>
+<pre>
+solve({
+    { 0, 0, 2, 0, 3, 0, 3},
+    { 4, 0, 0, 0, 0, 2, 0},
+    { 0, 0, 0, 0, 0, 0, 0},
+    { 6, 0, 0, 0, 0, 2, 0},
+    { 0, 0, 0, 0, 0, 0, 0},
+    { 0, 0, 0, 0, 0, 0, 0},
+    { 4, 0, 0, 0, 0, 0, 4}
+});</pre>
+<p>This function runs, returns <code>true</code> and modifies the given vector to the following:</p>
+<pre>
+{
+    { 0, 0, 2, -3, 3, -1, 3},
+    { 4, -3, -3, -3, -3, 2, -4},
+    {-4, 0, 0, 0, 0, 0, -4},
+    { 6, -3, -3, -3, -3, 2, -4},
+    {-4, 0, 0, 0, 0, 0, -4},
+    {-4, 0, 0, 0, 0, 0, -4},
+    { 4, -3, -3, -3, -3, -3, 4}
+}</pre>
+<p>This would score the full points for the test, if it ran in the specified time limit.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>Lgrader.cpp puzzle.h sample.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2024 &gt; Senior 2번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

@@ -21,9 +21,87 @@
 <li>$0 \leq x[i][j] \leq 10^9$ (for all $0 \leq i \leq n-1$ and $0 \leq j \leq m - 1$)</li>
 <li>$x[i][j-1] \leq x[i][j]$ (for all $0 \leq i \leq n-1$ and $1 \leq j \leq m-1$)</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>11</td><td><p>$m = 1$</p>
+</td></tr><tr><td>2</td><td>16</td><td><p>$k = 1$</p>
+</td></tr><tr><td>3</td><td>14</td><td><p>$0 \leq x[i][j] \leq 1$ (for all $0 \leq i \leq n-1$ and $0 \leq j \leq m - 1$)</p>
+</td></tr><tr><td>4</td><td>14</td><td><p>$k = m$</p>
+</td></tr><tr><td>5</td><td>12</td><td><p>$n, m \leq 80$</p>
+</td></tr><tr><td>6</td><td>23</td><td><p>$n, m \leq 300$</p>
+</td></tr><tr><td>7</td><td>10</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+<code>int64 find_maximum(int k, int[][] x)
+</code></pre>
+<ul>
+<li>$k$: the number of rounds.</li>
+<li>$x$: an $n\times m$ array describing the integers on each ticket. Tickets of each color are sorted in non-decreasing order of their integers.</li>
+<li>This procedure is called exactly once.</li>
+<li>This procedure should make exactly one call to <code>allocate_tickets</code> (see below), describing $k$ ticket sets, one for each round. The allocation should maximize the total value of the prizes.</li>
+<li>This procedure should return the maximum total value of the prizes.</li>
+</ul>
+<p>The procedure <code>allocate_tickets</code> is defined as follows:</p>
+<pre>
+<code>void allocate_tickets(int[][] s)
+</code></pre>
+<ul>
+<li>$s$: an $n\times m$ array. The value of $s[i][j]$ should be $r$ if the ticket $j$ of the colour $i$ is used in the set of round $r$ of the game, or $-1$ if it is not used at all.</li>
+<li>For each $0 \leq i \leq n - 1$, among $s[i][0], s[i][1],\;\ldots\;, s[i][m - 1]$ each value $0,1,2,\;\ldots\;,k-1$ must occur exactly once, and all other entries must be $-1$.</li>
+<li>If there are multiple allocations resulting in the maximum total prize value, it is allowed to report any of them.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p>Consider the following call:</p>
+<pre>
+<code>find_maximum(2, [[0, 2, 5],[1, 1, 3]])
+</code></pre>
+<p>This means that:</p>
+<ul>
+<li>there are $k=2$ rounds;</li>
+<li>the integers printed on the tickets of colour $0$ are $0$, $2$ and $5$, respectively;</li>
+<li>the integers printed on the tickets of colour $1$ are $1$, $1$ and $3$, respectively.</li>
+</ul>
+<p>A possible allocation that gives the maximum total prize value is:</p>
+<ul>
+<li>In round $0$, Ringo picks ticket $0$ of colour $0$ (with the integer $0$) and ticket $2$ of colour $1$ (with the integer $3$). The lowest possible value of the prize in this round is $3$. E.g., the game master may choose $b = 1$: $|1 - 0| + |1 - 3| = 1 + 2 = 3$.</li>
+<li>In round $1$, Ringo picks ticket $2$ of colour $0$ (with the integer $5$) and ticket $1$ of colour $1$ (with the integer $1$). The lowest possible value of the prize in this round is $4$. E.g., the game master may choose $b = 3$: $|3 - 1| + |3 - 5| = 2 + 2 = 4$.</li>
+<li>Therefore, the total value of the prizes would be $3 + 4 = 7$.</li>
+</ul>
+<p>To report this allocation, the procedure <code>find_maximum</code> should make the following call to <code>allocate_tickets</code>:</p>
+<ul>
+<li><code>allocate_tickets([[0, -1, 1], [-1, 1, 0]])</code></li>
+</ul>
+<p>Finally, the procedure <code>find_maximum</code> should return $7$.</p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<p>Consider the following call:</p>
+<pre>
+<code>find_maximum(1, [[5, 9], [1, 4], [3, 6], [2, 7]])
+</code></pre>
+<p>This means that:</p>
+<ul>
+<li>there is only one round,</li>
+<li>the integers printed on the tickets of colour $0$ are $5$ and $9$, respectively;</li>
+<li>the integers printed on the tickets of colour $1$ are $1$ and $4$, respectively;</li>
+<li>the integers printed on the tickets of colour $2$ are $3$ and $6$, respectively;</li>
+<li>the integers printed on the tickets of colour $3$ are $2$ and $7$, respectively.</li>
+</ul>
+<p>A possible allocation that gives the maximum total prize value is:</p>
+<ul>
+<li>In round $0$, Ringo picks ticket $1$ of colour $0$ (with the integer $9$), ticket $0$ of colour $1$ (with the integer $1$), ticket $0$ of colour $2$ (with the integer $3$), and ticket $1$ of colour $3$ (with the integer $7$). The lowest possible value of the prize in this round is $12$, when the game master chooses $b = 3$: $|3 - 9| + |3 - 1| + |3 - 3| + |3 - 7| = 6 + 2 + 0 + 4 = 12$.</li>
+</ul>
+<p>To report this solution, the procedure <code>find_maximum</code> should make the following call to <code>allocate_tickets</code>:</p>
+<ul>
+<li><code>allocate_tickets([[-1, 0], [0, -1], [0, -1], [-1, 0]])</code></li>
+</ul>
+<p>Finally, the procedure <code>find_maximum</code> should return $12$.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>tickets.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2020 &gt; Day 1 3번</p><ul><li>문제를 만든 사람: Xiao Mao</li></ul></section>
 <section data-kind="judge-info"><ul>

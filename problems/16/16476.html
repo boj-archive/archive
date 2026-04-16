@@ -21,6 +21,64 @@
 <li>In all tests the secret keys R[0], R[1], R[2], M[0], M[1], …, M[255] are random.</li>
 <li>0 ≤ INPUT, OUTPUT, R, M ≤ 255</li>
 </ul></section>
+<section data-kind="custom" data-custom-id="interaction">
+<p>This is an interactive program. To play with the encryption module simply write a number between 0 and 255 to the standard output. You can then read from the standard input the output of the encryption device, also an integer between 0 and 255. When you know the secret values output one line containing the string SOLUTION and after that output 259 lines: R[0], R[1], R[2], M[0], M[1], …, M[255], one value per line.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Let's assume that R[0] = 0, R[1] = 1, R[2] = 3 and that M[i] = (i + 1) MODULO 256. From here we deduce R[3] = 1.</p>
+<table>
+<thead>
+<tr>
+<th>Contestant output</th>
+<th>Contestant input</th>
+<th>Comments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>11</td>
+<td>M[10 XOR 0] = M[10] = 11</td>
+</tr>
+<tr>
+<td>10</td>
+<td>12</td>
+<td>M[10 XOR 1] = M[11] = 12</td>
+</tr>
+<tr>
+<td>11</td>
+<td>9</td>
+<td>M[11 XOR 3] = M[8] = 9</td>
+</tr>
+<tr>
+<td>12</td>
+<td>14</td>
+<td>M[12 XOR 1] = M[13] = 14</td>
+</tr>
+<tr>
+<td>...</td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td>SOLUTION<br/>
+			0<br/>
+			1<br/>
+			3<br/>
+			1<br/>
+			2<br/>
+			3<br/>
+			4<br/>
+			…<br/>
+			254<br/>
+			255<br/>
+			0</td>
+<td> </td>
+<td>When you find out the secret values you output them.</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Balkan Olympiad in Informatics &gt; BOI 2011 2번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

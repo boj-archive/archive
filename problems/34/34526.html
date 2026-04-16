@@ -17,6 +17,11 @@
 <p>The $i$-th of the next $Q$ lines of input will contain two integers each, $x_i$ and $y_i$ ($0 ≤ x_i , y_i &lt; N$ and $x_i \ne y_i$), indicating you are to swap $B_{x_i}$ with $B_{y_i}$ .</p></section>
 <section data-kind="output"><p>For each of the $Q + 1$ arrays (including the initial array $B_0, \dots , B_{N−1}$), let $S = \{k_1, \dots , k_m\}$ denote the set of integers $0 ≤ k_j &lt; N$ such that there exists a valid output $A_0, \dots , A_{N−1}$ of K’s algorithm such that $A_i = B_{(i+k_j ) \bmod N}$ for all $0 ≤ i &lt; N$. Output, on a single line, the integers $m$ and $\sum^m_{i=1} k_i \pmod {998\, 244\, 353}$, separated by a space.</p>
 <p>In particular, if $S = ∅$, your output should be <code>0 0</code>.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>3</td><td><p>$1 ≤ N ≤ 8$, $Q = 0$</p>
+</td></tr><tr><td>2</td><td>7</td><td><p>$1 ≤ N ≤ 5\, 000$, $Q = 0$</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>$1 ≤ N ≤ 500\, 000$, $Q = 0$</p>
+</td></tr><tr><td>4</td><td>5</td><td><p>$1 ≤ N ≤ 500\, 000$, $0 ≤ Q ≤ 300\, 000$</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">5 3
@@ -30,6 +35,10 @@
 1 2
 1 2
 </pre>
+<div data-kind="sample-explain"><p>The array $A$ is $[1, 1, 2, 0, 0]$; it can be shown this is the only valid output of K’s algorithm that corresponds to the array $B = [1, 2, 0, 0, 1]$. One input for K’s algorithm that yields this array $A$ is: \begin{align*}R_1 &amp;= \{2\} \\ R_2 &amp;= \{3\} \\R_3 &amp;= \{4, 5\}\\ R_4 &amp;= ∅ \\ R_5 &amp;= ∅\text{.}\end{align*}</p>
+<p>After swapping $B_0$ and $B_2$, we get the array \begin{align*}B = [0, 2, 1, 0, 1]\text{.}\end{align*}</p>
+<p>It can be shown the only valid output of K’s algorithm that corresponds to this is \begin{align*}A = [2, 1, 0, 1, 0]\text{.}\end{align*}</p>
+<p>One possible input to K’s algorithm that yields this array $A$ is \begin{align*}R_1 &amp;= \{2, 3\} \\ R_2 &amp;= \{4\}\\ R_3 &amp;= ∅ \\ R_4 &amp;= \{5\} \\ R_5 &amp;= ∅\text{.}\end{align*}</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2025 &gt; CCO 2025 4번</p></section>

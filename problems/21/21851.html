@@ -31,9 +31,149 @@
 <li>The sum of all elements of $L$ does not exceed $10^9$.</li>
 <li>The path is closed, simple, and exposed.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>3</td><td><p>$N = 3$, $B = 0$</p>
+</td></tr><tr><td>2</td><td>6</td><td><p>$N = 3$</p>
+</td></tr><tr><td>3</td><td>11</td><td><p>The sum of all elements of $L$ does not exceed $2000$.</p>
+</td></tr><tr><td>4</td><td>12</td><td><p>$B = 0$, the sum of all elements of $L$ does not exceed $200\,000$.</p>
+</td></tr><tr><td>5</td><td>15</td><td><p>$B = 0$</p>
+</td></tr><tr><td>6</td><td>19</td><td><p>The sum of all elements of $L$ does not exceed $200\,000$.</p>
+</td></tr><tr><td>7</td><td>18</td><td><p>$L[i] = L[i + 1]$ (for all $0 \le i \le N - 2$)</p>
+</td></tr><tr><td>8</td><td>16</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<h3>Implementation Details</h3>
+<p>You should implement the following procedure.</p>
+<pre>
+<code>int draw_territory(int N, int A, int B, int[] D, int[] L)
+</code></pre>
+<ul>
+<li>$N$: the number of moves.</li>
+<li>$A$, $B$: the constants for the calculation of the scores.</li>
+<li>$D$: an array of length $N$, where $D[i]$ is the direction of the $i$-th move.</li>
+<li>$L$: an array of length $N$, where $L[i]$ is the number of steps made by the $i$-th move.</li>
+<li>This procedure should return the total score of the drawn territory modulo $10^9 + 7$.</li>
+<li>This procedure is called exactly once.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<h3>Examples</h3>
+<p>Consider the following call:</p>
+<pre>
+<code>draw_territory(17, 2, 3,
+               [1, 2, 3, 4, 5, 4, 3, 2, 1, 6, 2, 3, 4, 5, 6, 6, 1],
+               [1, 2, 2, 1, 1, 1, 1, 2, 3, 2, 3, 1, 6, 3, 3, 2, 1])
+</code></pre>
+<p>The moves are actually the same as what is illustrated from the description. The following table lists the score of each cell for every possible distance in the territory.</p>
+<table>
+<thead>
+<tr>
+<th>Distance</th>
+<th>Number of cells</th>
+<th>Score of each cell</th>
+<th>Total score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0$</td>
+<td>$1$</td>
+<td>$2 + 0 \times 3 = 2$</td>
+<td>$1 \times 2 = 2$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$4$</td>
+<td>$2 + 1 \times 3 = 5$</td>
+<td>$4 \times 5 = 20$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$5$</td>
+<td>$2 + 2 \times 3 = 8$</td>
+<td>$5 \times 8 = 40$</td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>$6$</td>
+<td>$2 + 3 \times 3 = 11$</td>
+<td>$6 \times 11 = 66$</td>
+</tr>
+<tr>
+<td>$4$</td>
+<td>$4$</td>
+<td>$2 + 4 \times 3 = 14$</td>
+<td>$4 \times 14 = 56$</td>
+</tr>
+<tr>
+<td>$5$</td>
+<td>$3$</td>
+<td>$2 + 5 \times 3 = 17$</td>
+<td>$3 \times 17 = 51$</td>
+</tr>
+<tr>
+<td>$6$</td>
+<td>$4$</td>
+<td>$2 + 6 \times 3 = 20$</td>
+<td>$4 \times 20 = 80$</td>
+</tr>
+<tr>
+<td>$7$</td>
+<td>$4$</td>
+<td>$2 + 7 \times 3 = 23$</td>
+<td>$4 \times 23 = 92$</td>
+</tr>
+<tr>
+<td>$8$</td>
+<td>$5$</td>
+<td>$2 + 8 \times 3 = 26$</td>
+<td>$5 \times 26 = 130$</td>
+</tr>
+<tr>
+<td>$9$</td>
+<td>$3$</td>
+<td>$2 + 9 \times 3 = 29$</td>
+<td>$3 \times 29 = 87$</td>
+</tr>
+<tr>
+<td>$10$</td>
+<td>$4$</td>
+<td>$2 + 10 \times 3 = 32$</td>
+<td>$4 \times 32 = 128$</td>
+</tr>
+<tr>
+<td>$11$</td>
+<td>$5$</td>
+<td>$2 + 11 \times 3 = 35$</td>
+<td>$5 \times 35 = 175$</td>
+</tr>
+<tr>
+<td>$12$</td>
+<td>$2$</td>
+<td>$2 + 12 \times 3 = 38$</td>
+<td>$2 \times 38 = 76$</td>
+</tr>
+</tbody>
+</table>
+<p>The total score is $2 + 20 + 40 + 66 + 56 + 51 + 80 + 92 + 130 + 87 + 128 + 175 + 76 = 1003$. Therefore, the procedure <code>draw_territory</code> should return $1003$.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>Sample Grader</h3>
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $N \; A \; B$</li>
+<li>line $2 + i$ ($0 \le i \le N - 1$): $D[i] \; L[i]$</li>
+</ul>
+<p>The sample grader prints your answer in the following format:</p>
+<ul>
+<li>line $1$: return value of <code>draw_territory</code></li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>Attachment</h3>
+<ul>
 <li>hexagon.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2021 A번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

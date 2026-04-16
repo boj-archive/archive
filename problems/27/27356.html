@@ -17,6 +17,14 @@
 <li>$0 ≤ x, k, h[i] ≤ 1\,000\,000\,000$</li>
 <li>$1 ≤ l ≤ r ≤ N$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$N ≤ 1\,000$, $Q ≤ 1\,000$, $k = 1$</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>$N ≤ 80\,000$, $Q ≤ 80\,000$, $k = 1$</p>
+</td></tr><tr><td>3</td><td>8</td><td><p>$N ≤ 1\,000$, $Q ≤ 1\,000$, there are no <code>magic</code> operations.</p>
+</td></tr><tr><td>4</td><td>19</td><td><p>There are no <code>magic</code> operations.</p>
+</td></tr><tr><td>5</td><td>10</td><td><p>$l = 1$, $r = N$</p>
+</td></tr><tr><td>6</td><td>21</td><td><p>$N ≤ 80\,000$, $Q ≤ 80\,000$</p>
+</td></tr><tr><td>7</td><td>29</td><td><p>No further restrictions</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">6 10
@@ -45,6 +53,22 @@
 <p>In the fifth phase, after each of the $1000$ days of tree cutting, the heights of the trees are $0, 0, 0, 1, 2, 2$. This is because a tree with height $0$ cannot be cut. The sum of these values is $5$, which is the answer to the inspection in the sixth phase.</p>
 <p>In the seventh phase, the first tree is grown to height $1000$, giving us tree heights $1000, 0, 0, 1, 2, 2$. The sum of these values is $1005$, which is the answer to the inspection in the eighth phase.</p>
 <p>In the ninth phase, each of the $999$ days of tree cutting reduces the height of the first tree by $1$. This gives us tree heights $1, 0, 0, 1, 2, 2$ at the end of the phase. The sum of the first five of these values is $4$, which is the answer to the inspection in the tenth and final phase.</p></section>
+<section data-kind="custom" data-custom-id="protocol">
+<p>The contestant must implement the following four functions:</p>
+<pre>
+void initialise (int N, int Q, int h []);
+void cut (int l, int r, int k);
+void magic (int i, int x);
+long long int inspect (int l, int r);</pre>
+<p>The function <code>initialise</code> is given $N$ (the number of trees), $Q$ (the number of entries in the schedule), and an array $h$, where $h[i]$ is the height of tree $i$, for $1 ≤ i ≤ N$. This function is called by the committee’s code exactly once, before any of the other three functions are called. The <code>cut</code>, <code>magic</code> and <code>inspect</code> functions represent tree cutting, magic and tree inspecting phases respectively, and are characterised by their respective parameters. The contestant’s implementation of the <code>inspect</code> function must return the sum of the heights of the trees with indices between $l$ and $r$.</p>
+<p>The contestant should not implement the <code>main</code> function. This will be implemented in the committee’s <code>grader.cpp</code> file; you will be given a sample <code>grader.cpp</code> in the attachments. Our <code>main</code> function will read $N$, $Q$, the sequence of $N$ initial heights, and the $Q$ schedule entries. The three types of schedule entries (<code>cut(l, r, k)</code>, <code>magic(i, x)</code> and <code>inspect(l, r)</code>) are encoded as <code>1 l r k</code>, <code>2 i x</code> and <code>3 l r</code> respectively. This is the input format that will be used in the examples below.</p>
+<p>Note that the contestant is allowed to use global variables, additional functions, methods and classes.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>compile.sh grader.cpp weirdtree.cpp weirdtree.h</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Romanian Master of Informatics &gt; Romanian Master of Informatics 2021 6번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

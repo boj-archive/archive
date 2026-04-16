@@ -38,6 +38,14 @@
 <li>No duplicate active treaty between $u$ and $v$</li>
 <li>All page counts $p$ are unique</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>9</td><td><p>$N \le 10, Q \le 20$</p>
+</td></tr><tr><td>2</td><td>10</td><td><p>$N \le 2000, Q \le 4000$</p>
+</td></tr><tr><td>3</td><td>6</td><td><p>At most 10 <code>d</code> queries</p>
+</td></tr><tr><td>4</td><td>17</td><td><p>For each <code>a</code> query, $u+1 = v$</p>
+</td></tr><tr><td>5</td><td>14</td><td><p>Treaties are created in increasing page count order</p>
+</td></tr><tr><td>6</td><td>26</td><td><p>Treaties are created in decreasing page count order</p>
+</td></tr><tr><td>7</td><td>18</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">3 5
@@ -50,6 +58,8 @@ d
 <pre data-kind="sample-output">3
 1
 </pre>
+<div data-kind="sample-explain"><p>When the first dodgeball tournament is played, cities $1$, $2$, and $3$ are all in one alliance of size $3$, so they play against an empty alliance of size $0$, giving $|3-0| = 3$.</p>
+<p>Then the treaty between cities $2$ and $3$ is removed. The alliances become $\{1,2\}$ and $\{3\}$, giving an unfairness score of $|2-1| = 1$.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">6 10
@@ -68,7 +78,19 @@ d
 0
 2
 </pre>
+<div data-kind="sample-explain"><p>In the first round, alliances have sizes $4$, $1$, and $1$, giving total unfairness $4$.</p>
+<p>In the second round, alliances have sizes $2$, $2$, $1$, and $1$, giving total unfairness $0$.</p>
+<p>In the third round, there are three alliances of size $2$, giving total unfairness $2$.</p></div>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="query">
+<p>You must support $Q$ queries of the following types:</p>
+<ul>
+<li><code>a</code>: Add a treaty between cities $u$ and $v$ with $p$ pages.</li>
+<li><code>r</code>: Remove the longest treaty (the one with the highest page count). All page counts are unique.</li>
+<li><code>d</code>: Compute the minimum unfairness score for a dodgeball round based on the current alliances.</li>
+</ul>
+<p>Queries of type <code>d</code> <strong>must be answered immediately</strong> upon request, before processing any further queries.</p>
 </section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; Nordic Olympiad in Informatics &gt; 2025 A번</p><ul><li>문제를 만든 사람: David Rasmussen Lolck</li></ul></section>

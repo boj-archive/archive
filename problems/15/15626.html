@@ -27,6 +27,21 @@
 <section data-kind="input"><p>The first line of input contains four integers $a$, $b$, $c$, $d$ from the task.</p></section>
 <section data-kind="output"><p>You must output n lines where $n = a + b + c + d$. In the $j$th line, output integers $x_j$ and $y_j$ — the coordinates of the $j$th polygon vertex. The first polygon vertex must be $(0, 0)$, and the other vertices can be printed in an arbitrary direction (either positive or negative). It is allowed that the consecutive polygon sides are parallel, but the polygon cannot touch or intersect itself.</p></section>
 <section data-kind="constraint"><p>In all subtasks, it holds $0 ≤ a, b, c, d ≤ 100$ and $a + b + c + d ≥ 3$.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$c = d = 0$</p>
+</td></tr><tr><td>2</td><td>5</td><td><p>$a = b = 0$</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>$a + b + c + d ≤ 6$</p>
+</td></tr><tr><td>4</td><td>10</td><td><p>$a + b + c + d ≤ 20$</p>
+</td></tr><tr><td>5</td><td>10</td><td><p>$a + b + c + d ≤ 40$</p>
+</td></tr><tr><td>6</td><td>10</td><td><p>$a + b + c + d ≤ 80$</p>
+</td></tr><tr><td>7</td><td>10</td><td><p>$a + b + c + d ≤ 150$</p>
+</td></tr><tr><td>8</td><td>10</td><td><p>$a + b + c + d ≤ 200$</p>
+</td></tr><tr><td>9</td><td>10</td><td><p>$a + b + c + d ≤ 300$</p>
+</td></tr><tr><td>10</td><td>20</td><td><p>no additional constraints</p>
+</td></tr></tbody></table></div><div><p>If, for a test case, your solution does not output a valid polygon that consists of the given sticks, then it scores $0$ points for the corresponding subtask. If the solution outputs a valid polygon that is not of the minimal possible area, then it can score partial points according to the following rules.</p>
+<p>For test case $j$, let $r_j$ denote the ratio of area of the obtained polygon and the minimal possible polygon area. For subtask $k$, let’s denote with $z_k$ the largest of the numbers $r_j$, where $j$ is the test case from subtask $k$. <em>The percentage</em> of points $P_k$ that the solution scores for subtask k depends on the number $z_k$ in the following way: $P_k = 10$ if $z_k ≥ 3$, and otherwise it is calculated as:</p>
+<p>\[P_k = \frac{25}{8}(3 - z_k)^4 + 10\]</p>
+<p>Therefore, a solution that is not optimal can score between $10\%$ and $60\%$ points for a certain subtask, depending on the ratio of the area of the obtained polygon and the optimal one.</p>
+</div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">1 1 1 0
@@ -51,6 +66,12 @@
 -1 1
 </pre>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>If, for a test case, your solution does not output a valid polygon that consists of the given sticks, then it scores $0$ points for the corresponding subtask. If the solution outputs a valid polygon that is not of the minimal possible area, then it can score partial points according to the following rules.</p>
+<p>For test case $j$, let $r_j$ denote the ratio of area of the obtained polygon and the minimal possible polygon area. For subtask $k$, let’s denote with $z_k$ the largest of the numbers $r_j$, where $j$ is the test case from subtask $k$. <em>The percentage</em> of points $P_k$ that the solution scores for subtask k depends on the number $z_k$ in the following way: $P_k = 10$ if $z_k ≥ 3$, and otherwise it is calculated as:</p>
+<p>\[P_k = \frac{25}{8}(3 - z_k)^4 + 10\]</p>
+<p>Therefore, a solution that is not optimal can score between $10\%$ and $60\%$ points for a certain subtask, depending on the ratio of the area of the obtained polygon and the optimal one.</p>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2018 &gt; Croatian Olympiad in Informatics 2018 2번</p></section>
 <section data-kind="judge-info"><ul>

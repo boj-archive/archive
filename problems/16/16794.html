@@ -11,10 +11,114 @@
 <li>A<sub>i</sub> ≠ A<sub>j</sub> (1 ≤ i &lt; j ≤ N)</li>
 <li>For i and j with A<sub>i</sub> = 1 and A<sub>j</sub> = N, it holds that i &lt; j.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>11</td><td><p>2 ≤ <em>N</em> ≤ 100</p>
+</td></tr><tr><td>2</td><td>36</td><td><p>2 ≤ <em>N</em> ≤ 1,000</p>
+</td></tr><tr><td>3</td><td>53</td><td><p>2 ≤ <em>N</em> ≤ 5,000</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following function <code>solve</code> to find the pitches of the bars.</p>
+<ul>
+<li><code>solve(N)</code>
+<ul>
+<li><code>N</code>: the number of bars.</li>
+<li>This function is called exactly once for a test case.</li>
+</ul>
+</li>
+</ul>
+<p>Your program can call the following function prepared by the grader.</p>
+<ul>
+<li><code>query(s, t)</code>
+<ul>
+<li>This function returns the difference between the maximum and the minimum among the sounds of bars in the specified interval.
+		<ul>
+<li><code>s</code>, <code>t</code>: <em>s</em> is the first number and <em>t</em> is the last number in the interval of bars to strike. That is, you strike all the bars with number at least <em>s</em> and at most <em>t</em>.</li>
+<li>It must hold that 1 ≤ s ≤ t ≤ N.</li>
+<li>You cannot call <code>query</code> more than 10 000 times.</li>
+<li>If some of the above conditions are not satisfied, your program will be judged <strong>Wrong Answer</strong>.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>answer(i, a)</code>
+<ul>
+<li>Your program should answer the pitches of the bars using this function.
+		<ul>
+<li><code>i</code>, <code>a</code>: these mean that you answer A<sub>i</sub> is a, where A<sub>i</sub> is the height of the pitch of bar i.</li>
+<li>It must hold that 1 ≤ i ≤ N.</li>
+<li>You cannot call this function for the same value of i more than once.</li>
+<li>You must call this function exactly N times before the function solve terminates.</li>
+<li>If some of the above conditions are not satisfied, your program will be judged <strong>Wrong Answer</strong>.</li>
+<li>If some of the pitches you answered are different from the actual ones, your program will be judged <strong>Wrong Answer</strong>.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>An example of communication for N = 5, [A<sub>1</sub>, A<sub>2</sub>, A<sub>3</sub>, A<sub>4</sub>, A<sub>5</sub>] = [2, 1, 5, 4, 3] is shown below.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>query(1, 5) </code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>answer(1, 2)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>query(3, 5)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>answer(2, 1)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>answer(3, 5)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>answer(5, 4)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>answer(4, 3)</code></td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line 1: N</li>
+<li>line 1 + i (1 ≤ i ≤ N): A<sub>i</sub></li>
+</ul>
+<p>If your program answer the pitches correctly when solve terminates, the sample grader prints <code>Accepted : Q</code> with <code>Q</code> being the number of calls to query.</p>
+<p>If your program is judged <strong>Wrong Answer</strong>, it prints Wrong Answer.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>grader.cpp xylophone.cpp xylophone.h</li>
 <li>sample-01.txt</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Contest &gt; JOI Open Contest &gt; JOI Open Contest 2018 4번</p><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2018 &gt; Practice 4번</p></section>
 <section data-kind="judge-info"><ul>

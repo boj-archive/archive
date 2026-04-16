@@ -11,11 +11,31 @@
 <li>$n = 100\,000$</li>
 <li>$n_{tests} = 100$</li>
 </ul></section>
-<section data-kind="scoring"><p>The fraction of points you will get on a subtask depends on the total number of questions you ask on a subtest, $q_{participant}$ and the subtask constant $q_{author}$.</p>
+<section data-kind="custom" data-custom-id="impl">
+<p>Your function <code>guessOnes</code> has the following prototype: <code>std::vector guessOnes(int n, int k);</code></p>
+<p>It will be called $n_{tests}$ times for each test and will receive as arguments the sequence length $n$ and the number of ones $k$. The function should return a vector of $k$ numbers - the positions of the ones in ascending order.</p>
+<p>The jury’s function <code>hasOnes</code> has the following prototype: <code>bool hasOnes(int l, int r);</code></p>
+<p>Your program can call it as many times as it wants. It receives two indexes $l$ and $r$ from $1$ to $n$ for which you want to ask a question. The function returns whether there is a $1$ among $p_l , p_{l+1}, \dots , p_r$. It works with complexity $O(1)$.</p>
+<p>Your program must implement the function <code>guessOnes</code>, but should not contain a function <code>main</code>. Also, it must not read from the standard input or print to the standard output. Your program must also include the header file <code>ones.h</code> by an instruction to the preprocessor: <code>#include "ones.h"</code></p>
+<p>As long as it respects these conditions, your program can contain any helper functions, variables, constants, and so on.</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>The fraction of points you will get on a subtask depends on the total number of questions you ask on a subtest, $q_{participant}$ and the subtask constant $q_{author}$.</p>
 <ul>
 <li>If $q_{participant} ≤ q_{author}$, $score = 1$</li>
 <li>Otherwise $score = 1 - \displaystyle\sqrt[4]{1 - \frac{q_{author}}{q_{participant}}}$</li>
-</ul></section>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="local">
+<p>The file <code>Lgrader.cpp</code> is provided on the system, with which you can test your program locally. To do so, you need to add <code>#include "Lgrader.cpp"</code> to your code.</p>
+<p>The first line of the standard input contains the numbers $n$, $k$ and $n_{tests}$.</p>
+<p>The next $n_{tests}$ lines contain $k$ numbers each – the positions of the ones. If your program successfully finds the correct sequence for each test, it will output the total number of questions you used for all sequences.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>Lgrader.cpp ones.h</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2024 &gt; Senior 1번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

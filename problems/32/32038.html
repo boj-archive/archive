@@ -8,6 +8,106 @@
 <li>$T = 1000$</li>
 <li>At least one letter was delivered to the correct house.</li>
 </ul></section>
+<section data-kind="custom" data-custom-id="comm">
+<p>This task is interactive.</p>
+<p>Your program will be executed on a number of test cases. As part of one test case, and therefore during one execution of your program, you will have to solve $T$ different problems. The value of $N$ is the same across all problems, but the assignment of letters to houses will (most probably) be different in each problem.</p>
+<p>You can either implement the required protocol yourself, or use the provided template. You can find the template in CMS as a task attachment called <code>template.cpp</code>.</p>
+<p><strong>The protocol</strong></p>
+<p>First, your program should read a line from the standard input containing two space-separated integers $N$ and $T$ — the number of houses in Brno, and the number of problems you need to solve.</p>
+<p>After that, your program can perform queries about the first problem.</p>
+<p>Each query consists of a single containing <code>Q</code>, a space, and a number $i$. The number $i$ is the number of the house that Dan should go to, and therefore $1 \leq i \leq N$. Your program should print such a line to the standard output and flush it afterwards. After that, you should read a single line containing a number $j$ — the house number on the the bill received by house $i$.</p>
+<p>When you're done performing queries, you can answer by printing a single line containing <code>A</code>, a space, and a number $i$ to standard output. The number $i$ should be the number of any house that received a letter addressed to it, and therefore $1 \leq i \leq N$. After you print the answer and flush the standard output, you should read a single line which will contain either <code>W</code> or <code>C</code>.</p>
+<p>If the line contains <code>C</code>, then your answer was correct. In that case the program may start performing queries about the next problem, or, if this was your $T$-th answer, exit.</p>
+<p>If the line contains <code>W</code>, then your answer wasn't correct. In that case the program should exit immediately.</p>
+<p>Please note that exiting after <code>W</code> is important for getting the right feedback from CMS. If your program continues running, it may crash or receive some other unsuccessful verdict.</p>
+<p><strong>The template</strong></p>
+<p>If you are using the implementation of the protocol in <code>template.cpp</code>, you need to implement the function <code>int find_correctly_delivered_letter()</code>. This function will be called once for each problem. It should return an integer between $1$ and $N$, the number of any house that received a letter addressed to it.</p>
+<p>You can use the function <code>int ask_house(int house_id)</code> to find such a house. Its only argument is an integer $i$, the number of the house that Dan should go to. It returns the house number on the the bill received by house $i$.</p>
+<p>You can also use the global variable <code>N</code> containing $N$ from the statement. You may do any initialization in the <code>main</code> function after the first call to <code>scanf</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="grading">
+<p>This task uses partial scoring.</p>
+<p>If your answer on any problem is wrong, you will receive zero points. Otherwise, the number of points for a given test case will be determined based on the average number of queries per problem. Let $Q$ denote the average number of queries used by your program across all problems, rounded down to one decimal place. The score on a given test case will be computed according to the following rules:</p>
+<ul>
+<li>If $Q \geq 2\,400$ you will receive 0 points (wrong answer).</li>
+<li>If $400 &lt; Q &lt; 2\,400$, the number of points will be determined by the following formula: $$ 100 \cdot \left(1 - \frac{Q - 400}{2\,000}\right) $$</li>
+<li>If $Q \leq 400$, you will receive 100 points.</li>
+</ul>
+<p>Your solution will be graded on several test cases. The total number of points you'll receive will be the minimum number of points across all test cases.</p>
+<p>The judge for the task is not adaptive, which means that the assignment of letters to houses has been determined prior to running your program.</p>
+<p>The judging system will provide feedback for every test case. This feedback will include the value of $Q$ of your solution on each test case where you reach a non-zero score.</p>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<p>Here is a sample interaction with the grader (using values $N$ and $T$ smaller than the ones in real test data). Do not forget to flush the output after every line.</p>
+<table>
+<thead>
+<tr>
+<th>Your input</th>
+<th>Your output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10 2</code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td><code>Q 1</code></td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td><code>Q 2</code></td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td><code>Q 4</code></td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td><code>A 4</code></td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td><code>A 4</code></td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p>The program solved the first problem correctly, as house $4$ indeed received the bill addressed to house $4$.</p>
+<p>These were numbers on the bills delivered to houses $1$ to $N$:</p>
+<pre>
+<code>2 3 1 4 5 6 9 8 7 10
+</code></pre>
+<p>It didn't solve the second one, as the correct solution was $5$ (which the program couldn't have known, as it didn't perform any queries). Even if there were another problem, the program should immediately terminate.</p>
+<p>This time houses $1$ to $N$ ended up with these bills:</p>
+<pre>
+<code>10 9 8 7 5 6 4 3 2 1</code></pre>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>template.cpp</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2024 &gt; Practice 1번</p></section>
 <section data-kind="judge-info"><ul>
 <li>100점 이상을 획득해야 <span></span>를 받는다.</li>

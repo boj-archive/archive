@@ -32,6 +32,14 @@
 <li>$1 ≤ T_j ≤ 500\, 000$ ($1 ≤ j ≤ Q$).</li>
 <li>Given values are all integers.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>7</td><td><p>$N ≤ 7$, $Q ≤ 10$, $S_j = 0$, $G_j = 0$ ($1 ≤ j ≤ Q$).</p>
+</td></tr><tr><td>2</td><td>7</td><td><p>$N ≤ 7$, $Q ≤ 10$.</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>$N ≤ 14$, $Q ≤ 10$.</p>
+</td></tr><tr><td>4</td><td>28</td><td><p>$N ≤ 100$, $Q ≤ 10$.</p>
+</td></tr><tr><td>5</td><td>10</td><td><p>$N ≤ 2\, 000$, $Q ≤ 10$.</p>
+</td></tr><tr><td>6</td><td>19</td><td><p>$N ≤ 2\, 000$.</p>
+</td></tr><tr><td>7</td><td>19</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">3 100
@@ -45,6 +53,56 @@
 Yes
 No
 </pre>
+<div data-kind="sample-explain"><p>In the $1$st scenario, the participant starts at position $0$, finishes at position $100$, and the time limit is $403$ seconds. Rie can complete the race in $263$ seconds, which is within the time limit, in the following way. Therefore, output <code>Yes</code> in the $1$st line.</p>
+<table>
+<tbody>
+<tr>
+<th>Order</th>
+<th>Action</th>
+<th>Time (sec.)</th>
+<th>Total Time (sec.)</th>
+</tr>
+<tr>
+<td>1</td>
+<td>Start at position $0$ and move to position $30$.</td>
+<td>$30$</td>
+<td>$30$</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Collect the $1$st ball.</td>
+<td>$1$</td>
+<td>$31$</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Collect the $3$rd ball.</td>
+<td>$1$</td>
+<td>$32$</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Move from position $30$ to position $80$.</td>
+<td>$150$</td>
+<td>$182$</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Collect the $2$nd ball.</td>
+<td>$1$</td>
+<td>$183$</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Move from position $80$ to position $100$, and complete the race.</td>
+<td>$80$</td>
+<td>$263$</td>
+</tr>
+</tbody>
+</table>
+<p>In the $2$nd scenario, the starting and finishing position is the same as the $1$st scenario, but the time limit is $300$ seconds. Rie can complete the race in $263$ seconds, which is within the time limit, in the same way as above. Therefore, output <code>Yes</code> in the $2$nd line.</p>
+<p>In the $3$rd scenario, the starting and finishing position is the same as the $1$st and the $2$nd scenarios, but the time limit is $262$ seconds. There does not exist a way for Rie to complete the race within the time limit. Therefore, output <code>No</code> in the 3rd line.</p>
+<p>This sample input satisfies the constraints of Subtasks 2, 3, 4, 5, 6, 7.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">3 100
@@ -58,6 +116,61 @@ No
 No
 No
 </pre>
+<div data-kind="sample-explain"><p>In the $1$st scenario, the participant starts at position $0$, finishes at position $0$, and the time limit is $403$ seconds. Rie can complete the race in $403$ seconds, which is within the time limit, in the following way. Therefore, output <code>Yes</code> in the $1$st line.</p>
+<table>
+<tbody>
+<tr>
+<th>Order</th>
+<th>Action</th>
+<th>Time (sec.)</th>
+<th>Total Time (sec.)</th>
+</tr>
+<tr>
+<td>1</td>
+<td>Start at position $0$ and move to position $30$.</td>
+<td>$30$</td>
+<td>$30$</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Collect the $1$st ball.</td>
+<td>$1$</td>
+<td>$31$</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Move from position $30$ to position $80$.</td>
+<td>$100$</td>
+<td>$131$</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Collect the $2$nd ball.</td>
+<td>$1$</td>
+<td>$132$</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Move from position $80$ to position $30$.</td>
+<td>$150$</td>
+<td>$282$</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Collect the $3$rd ball.</td>
+<td>$1$</td>
+<td>$283$</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Move from position $30$ to position $0$, and complete the race.</td>
+<td>$120$</td>
+<td>$403$</td>
+</tr>
+</tbody>
+</table>
+<p>In the $2$nd and the $3$rd scenarios, the starting and finishing position is the same as the $1$st scenario, but the time limit is $300$ seconds and $262$ seconds, respectively. There does not exist a way for Rie to complete the race within the time limit, for both scenarios. Therefore, output <code>No</code> in the $2$nd and the $3$rd line.</p>
+<p>This sample input satisfies the constraints of Subtasks 1, 2, 3, 4, 5, 6, 7.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">6 100
@@ -73,6 +186,7 @@ Yes
 No
 Yes
 </pre>
+<div data-kind="sample-explain"><p>This sample input satisfies the constraints of Subtasks 2, 3, 4, 5, 6, 7.</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

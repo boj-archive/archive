@@ -17,6 +17,8 @@
 1 4
 </pre>
 <pre data-kind="sample-output"></pre>
+<div data-kind="sample-explain"><p>The pizza has area $15$. Alberto can eat less than half of the pizza by eating the slice around vertex $2$ (which has area $6.5$) or around vertex $3$ (which has area $3.5$).</p>
+<p><img alt="" src="./assets/27597/c7c22b4f-c006-4e0a-89f6-259994ec6f42"/></p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">6
@@ -28,6 +30,7 @@
 -1 2
 </pre>
 <pre data-kind="sample-output"></pre>
+<div data-kind="sample-explain"><p>It can be proved that both players will eat exactly half of the pizza if they eat optimally. Therefore it is possible to choose to help either Alberto or Beatrice.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">7
@@ -40,7 +43,65 @@
 -1 2
 </pre>
 <pre data-kind="sample-output"></pre>
+<div data-kind="sample-explain"><p>It is possible to show that only Beatrice has a strategy to eat at most half of the pizza. The following is an example of a valid interaction (after reading the input):</p>
+<table>
+<tbody>
+<tr>
+<th>Contestant</th>
+<th>Judge</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td><code>Beatrice</code></td>
+<td> </td>
+<td>The contestant will help Beatrice</td>
+</tr>
+<tr>
+<td> </td>
+<td><code>7</code></td>
+<td>Alberto eats the triangle with vertices $6$, $7$, $1$ and area $1$</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td> </td>
+<td>Beatrice eats the triangle with vertices $1$, $2$, $3$ and area $2$</td>
+</tr>
+<tr>
+<td> </td>
+<td><code>5</code></td>
+<td>Alberto eats the triangle with vertices $4$, $5$, $6$ and area $1.5$</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td> </td>
+<td>Beatrice eats the triangle with vertices $3$, $4$, $6$ and area $8$</td>
+</tr>
+<tr>
+<td> </td>
+<td><code>6</code></td>
+<td>Alberto eats the triangle with vertices $3$, $6$, $1$ and area $11$</td>
+</tr>
+</tbody>
+</table>
+<p>The total area eaten by Alberto is $13.5$ and the total area eaten by Beatrice is $10$, which is less than half the area of the whole pizza. The actions performed by the contestant and the judge in this example of interaction may be non-optimal. The process is illustrated below:</p>
+<p><img alt="" src="./assets/27597/03e9abbc-48f7-4ed3-9172-44fa19459ca4"/></p></div>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="interaction">
+<p>First, you should print a line containing either the string <code>Alberto</code> or the string <code>Beatrice</code> — the sibling that you will help to win.</p>
+<p>Then, for the next $n-2$ turns, you will alternate with the judge in choosing a slice of the pizza and removing it, starting with you if you chose to help Alberto, or starting with the judge if you chose to help Beatrice.</p>
+<ul>
+<li>When it is your turn, print a single line containing an integer $p$ ($1 ≤ p ≤ n$) that has not been chosen before, indicating that you want to eat the slice determined by the vertex located at $(x_p, y_p)$.</li>
+<li>When it is the judge’s turn, read an integer $q$ ($1 ≤ q ≤ n$), indicating that the other player eats the slice determined by the vertex located at $(x_q, y_q)$. It is guaranteed that $q$ has not been chosen before.</li>
+</ul>
+<p>If one of your interactions is malformed, the interactor terminates immediately and your program receives the verdict <code>WRONG-ANSWER</code>. Otherwise, you will receive <code>CORRECT</code> if at the end your player has eaten at most half of the pizza, and <code>WRONG-ANSWER</code> otherwise.</p>
+<p>After printing a line do not forget to <strong>end the line</strong> and <strong>flush the output</strong>. Otherwise, you will get the verdict <code>TIMELIMIT</code>. To flush the output, use:</p>
+<ul>
+<li><code>fflush(stdout)</code> in C;</li>
+<li><code>fflush(stdout)</code>, <code>cout &lt;&lt; flush</code> or <code>cout.flush()</code> in C++;</li>
+<li><code>System.out.flush()</code> in Java and Kotlin;</li>
+<li><code>sys.stdout.flush()</code> in Python.</li>
+</ul>
 </section>
 <section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2022-2023 E번</p></section>
 <section data-kind="judge-info"><ul>

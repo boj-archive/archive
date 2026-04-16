@@ -16,13 +16,55 @@
 </ul>
 <p>In all subtasks except subtask 3, your task is to find the minimum possible total length of tracks between sections. In subtask 3 you only need to check whether there exists a valid roller coaster design, such that each track has zero length.</p></section>
 <section data-kind="constraint"><p>In all subtasks 1 ≤ <em>s<sub>i</sub></em> ≤ 10<sup>9</sup> and 1 ≤ <em>t<sub>i</sub></em> ≤ 10<sup>9</sup>.</p></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>11</td><td><p>2 ≤ <em>n</em> ≤ 8</p>
+</td></tr><tr><td>2</td><td>23</td><td><p>2 ≤ <em>n</em> ≤ 16</p>
+</td></tr><tr><td>3</td><td>30</td><td><p>2 ≤ <em>n</em> ≤ 200,000. In this subtask your program only needs to check whether the answer is zero or not. If the answer is not zero, any positive integer answer is considered correct.</p>
+</td></tr><tr><td>4</td><td>36</td><td><p>2 ≤ <em>n</em> ≤ 200,000</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following function (method):</p>
+<ul>
+<li><code>int64 plan_roller_coaster(int[] s, int[] t).</code>
+<ul>
+<li><code>s</code>: array of length <em>n</em>, maximum allowed entry speeds.</li>
+<li><code>t</code>: array of length <em>n</em>, exit speeds.</li>
+<li>In all subtasks except subtask 3, the function should return the minimum possible total length of all tracks. In subtask 3 the function should return 0 if there exists a valid roller coaster design such that each track has zero length, and any positive integer if it does not exist.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p><code>plan_roller_coaster([1, 4, 5, 6], [7, 3, 8, 6])</code></p>
+<p>In this example there are four special sections. The best solution is to build them in the order 0, 3, 1, 2, and to connect them by tracks of lengths 1, 2, 0 respectively. This is how a train travels along this railroad track:</p>
+<ul>
+<li>Initially the speed of the train is 1 km/h.</li>
+<li>The train starts the ride by entering special section 0.</li>
+<li>The train leaves section 0 going at 7 km/h.</li>
+<li>Then there is a track of length 1 m. When the train reaches the end of the track, its speed is 6 km/h.</li>
+<li>The train enters special section 3 going at 6 km/h and leaves it at the same speed.</li>
+<li>After leaving section 3, the train travels along a 2 m long track. Its speed decreases to 4 km/h.</li>
+<li>The train enters special section 1 going at 4 km/h and leaves it going at 3 km/h.</li>
+<li>Immediately after special section 1 the train enters special section 2.</li>
+<li>The train leaves section 2. Its final speed is 8 km/h.</li>
+</ul>
+<p>The function should return the total length of tracks between the special sections: 1 + 2 + 0 = 3.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line 1: integer <em>n</em>.</li>
+<li>line 2 + <em>i</em>, for between 0 and n - 1: integers <em>s<sub>i</sub></em> and <em>t<sub>i</sub></em>.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>railroad.h</li>
 <li>railroad.cpp</li>
 <li>grader.cpp</li>
 <li>01.in</li>
 <li>01.out</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2016 &gt; Day 1 2번</p></section>
 <section data-kind="judge-info"><ul>

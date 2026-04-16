@@ -29,6 +29,94 @@
 </pre>
 </div>
 </section>
+<section data-kind="custom" data-custom-id="interaction">
+<p>After reading the input above, your program should call functions from the following library specified in Table 1. The functions must be called in the following order:</p>
+<ol>
+<li>It calls the function <code>getNumQuestions</code> to retrieve Q(1 ≤ Q ≤ 300, 000), the number of questions it will be asked.</li>
+<li>For Q times, it should:
+	<ol>
+<li>Call the function <code>getQuestion</code> to receive one question.</li>
+<li>Call the function answer to <code>answer</code> the question it just received.</li>
+</ol>
+</li>
+</ol>
+<p>We emphasize that <code>getNumQuestions</code> must be called first and only once. <code>getQuestion</code> and <code>answer</code> must be called alternately: after calling one <code>getQuestion</code>, your program may not call <code>getQuestion</code> until it calls <code>answer</code>, and vice versa. If your program violates this convention when running a test scenario, you will receive a 0% score for that test scenario.</p>
+</section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>The source code must contain the line:</p>
+<p><code>#include "beadslib.h"</code></p>
+<table>
+<thead>
+<tr>
+<th>Function Prototype</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int getNumQuestions()</code></td>
+<td>Return the number of questions your program is going to be asked.</td>
+</tr>
+<tr>
+<td><code>void getQuestion(int &amp;K, int &amp;J)</code></td>
+<td><code>K</code> is set to the number of the conveyor belt that the bead is placed at the north end of the UBS.<br/>
+<code>J</code> is set to the number of the swapper.</td>
+</tr>
+<tr>
+<td><code>void answer(int x)</code></td>
+<td>Report that the answer to the question corresponding to the last <code>getQuestion</code> is <code>x</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Table 1: Interaction library.</p>
+</section>
+<section data-kind="custom" data-custom-id="sampleprogram">
+<p>You will be provided a zip file containing source code of sample libraries and programs. The file contains three directories — pascal, c, and cpp — for source code in Pascal, C, and C++, respectively. Each directory will contain a source code of a mock interaction library, and the source code of a program that calls the library functions in the correct order.</p>
+<p>For C++, the prototypes of the mock library functions are also given in beadslib.h (but the file is not the same as the one for C). The functions are specified in beadslib.cpp. The file sample.cpp is the source code of the program that uses the library correctly.</p>
+<p>The mock library behaves as follows:</p>
+<ul>
+<li>When <code>getNumQuestions</code> of the mock library is called, it opens the file questions.txt, reads the number of questions, and returns what is read.</li>
+<li>When <code>getQuestion</code> is called, it reads K and J from questions.txt.</li>
+<li>When <code>answer</code> is called, it prints the argument x to standard output.</li>
+<li>The library prints an error message to standard output every time a function is called out of the correct order.</li>
+</ul>
+<p>The file questions.txt has the following format. The first line contains the number of questions Q. Each of the next Q lines contains two integers K, the number of a conveyor belt, and J, the number of a swapper.</p>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<table>
+<thead>
+<tr>
+<th>Function Call</th>
+<th>Return Value(s) and Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getNumQuestions();</code></td>
+<td><code>2</code><br/>
+			The program will be asked two questions.</td>
+</tr>
+<tr>
+<td><code>getQuestion(K, J);</code></td>
+<td><code>K=3, J=4</code><br/>
+			For the bead that is placed on Belt 3 at the north end of the UBS, which belt is the bead on after all beads just move past Swapper 4?</td>
+</tr>
+<tr>
+<td><code>answer(1);</code></td>
+<td>After every bead passes Swapper 4, the bead in question is on Belt 1.</td>
+</tr>
+<tr>
+<td><code>getQuestion(K, J);</code></td>
+<td><code>K=5, J=5</code><br/>
+			For the bead that is placed on Belt 5 at the north end of the UBS, which belt is the bead on after all beads just move past Swapper 5?</td>
+</tr>
+<tr>
+<td><code>answer(4);</code></td>
+<td>After every bead passes Swapper 5, the bead in question is on Belt 4.</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2008 1번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

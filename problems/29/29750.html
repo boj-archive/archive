@@ -73,6 +73,251 @@
 <li>$2 \le H, W \le 15$</li>
 <li>There is at least one path from cell $(0,0)$ to cell $(H-1, W-1)$.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>6</td><td><p>There is no obstacle cell in the maze.</p>
+</td></tr><tr><td>2</td><td>10</td><td><p>$H = 2$</p>
+</td></tr><tr><td>3</td><td>18</td><td><p>There is exactly one path between each pair of empty cells.</p>
+</td></tr><tr><td>4</td><td>20</td><td><p>The shortest path from cell $(0,0)$ to cell $(H-1, W-1)$ has length $H + W - 2$.</p>
+</td></tr><tr><td>5</td><td>46</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div><div><p>If, in any of the test cases, the calls to the procedure <code>set_instruction</code> or Pulibot's program over its execution do not conform to the constraints described in Implementation Details, the score of your solution for that subtask will be $0$.</p>
+<p>In each subtask, you can obtain a partial score by producing a coloring that is almost correct.</p>
+<p>Formally:</p>
+<ul>
+<li>The solution of a test case is <strong>complete</strong> if the final coloring of the empty cells satisfies Robot Contest Rules.</li>
+<li>The solution of a test case is <strong>partial</strong> if the final coloring looks as follows:
+	<ul>
+<li>There exists a shortest path from $(0,0)$ to $(H-1, W-1)$ for which the color of each cell included in the path is $1$.</li>
+<li>There is no other empty cell in the grid with color $1$.</li>
+<li>Some empty cell in the grid has a color other than $0$ and $1$.</li>
+</ul>
+</li>
+</ul>
+<p>If your solution to a test case is neither complete nor partial, your score for the corresponding test case will be $0$.</p>
+<p>In subtasks 1-4, you will get 50% of the points if your solution is partial.</p>
+<p>In subtask 5, your score depends on the number of colors used in Pulibot's program. More precisely, denote by $Z^\star$ the maximum value of $Z$ over all calls made to <code>set_instruction</code>. The score of the test case is calculated according to the following table:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Score (complete)</th>
+<th>Score (partial)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$11 \le Z^\star \le 19$</td>
+<td>$20 + (19 - Z^\star)$</td>
+<td>$12 + (19 - Z^\star)$</td>
+</tr>
+<tr>
+<td>$Z^\star = 10$</td>
+<td>$31$</td>
+<td>$23$</td>
+</tr>
+<tr>
+<td>$Z^\star = 9$</td>
+<td>$34$</td>
+<td>$26$</td>
+</tr>
+<tr>
+<td>$Z^\star = 8$</td>
+<td>$38$</td>
+<td>$29$</td>
+</tr>
+<tr>
+<td>$Z^\star = 7$</td>
+<td>$42$</td>
+<td>$32$</td>
+</tr>
+<tr>
+<td>$Z^\star \le 6$</td>
+<td>$46$</td>
+<td>$36$</td>
+</tr>
+</tbody>
+</table>
+<p>The score for each subtask is the minimum of the points for the test cases in the subtask.</p>
+</div></section>
+<section data-kind="custom" data-custom-id="imp">
+<p>You should implement the following procedure.</p>
+<pre>
+<code>void program_pulibot()
+</code></pre>
+<ul>
+<li>This procedure should produce Pulibot's program. This program should work correctly for all values of $H$ and $W$ and any maze which meets the task constraints.</li>
+<li>This procedure is called exactly once for each test case.</li>
+</ul>
+<p>This procedure can make calls to the following procedure to produce Pulibot's program:</p>
+<pre>
+<code>void set_instruction(int[] S, int Z, char A)
+</code></pre>
+<ul>
+<li>$S$: array of length $5$ describing a state array.</li>
+<li>$Z$: a nonnegative integer representing a color.</li>
+<li>$A$: a single character representing an action of Pulibot as follows:
+	<ul>
+<li><code>H</code>: stay;</li>
+<li><code>W</code>: move to the west;</li>
+<li><code>S</code>: move to the south;</li>
+<li><code>E</code>: move to the east;</li>
+<li><code>N</code>: move to the north;</li>
+<li><code>T</code>: terminate the program.</li>
+</ul>
+</li>
+<li>Calling this procedure instructs Pulibot that upon recognizing state $S$ it should perform the instruction $(Z, A)$.</li>
+</ul>
+<p>Сalling this procedure multiple times with the same state $S$ will result in an <code>Output isn’t correct</code> verdict.</p>
+<p>It is not required to call <code>set_instruction</code> with each possible state array $S$. However, if Pulibot later recognizes a state for which an instruction was not set, you will get an <code>Output isn’t correct</code> verdict.</p>
+<p>After <code>program_pulibot</code> completes, the grader invokes Pulibot's program over one or more mazes. These invocations do <em>not</em> count towards the time limit for your solution. The grader is <em>not</em>adaptive, that is, the set of mazes is predefined in each test case.</p>
+<p>If Pulibot violates any of the Robot Contest Rules before terminating its program, you will get an <code>Output isn’t correct</code>verdict.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<p>The procedure <code>program_pulibot</code> may make calls to <code>set_instruction</code> as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Instruction for state array $S$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_instruction([0, -2, -1, 0, -2], 1, E)</code></td>
+<td>Set color to $1$ and move east</td>
+</tr>
+<tr>
+<td><code>set_instruction([0, 1, -1, 0, -2], 1, E)</code></td>
+<td>Set color to $1$ and move east</td>
+</tr>
+<tr>
+<td><code>set_instruction([0, 1, 0, -2, -2], 1, S)</code></td>
+<td>Set color to $1$ and move south</td>
+</tr>
+<tr>
+<td><code>set_instruction([0, -1, -2, -2, 1], 1, T)</code></td>
+<td>Set color to $1$ and terminate program</td>
+</tr>
+</tbody>
+</table>
+<p>Consider a scenario where $H=2$ and $W=3$, and the maze is displayed in the following figure.</p>
+<p><img alt="" src="./assets/29750/ad0a84a7-47eb-4ee0-948c-96a2052662fb"/></p>
+<p>For this particular maze Pulibot's program runs in four steps. The state arrays Pulibot recognizes and the instructions it performs correspond exactly to the four calls to <code>set_instruction</code> made above, in order. The last of these instructions terminates the program.</p>
+<p>The following figure shows the state of the maze before each of the four steps and its final state after termination.</p>
+<p><img alt="" src="./assets/29750/d53d1c47-7ecc-4f2b-a381-02c256e3ea89"/></p>
+<p>However, do note that this program of $4$ instructions might not find a shortest path in other valid mazes. Therefore, if submitted, it will receive an <code>Output isn’t correct</code> verdict.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>If, in any of the test cases, the calls to the procedure <code>set_instruction</code> or Pulibot's program over its execution do not conform to the constraints described in Implementation Details, the score of your solution for that subtask will be $0$.</p>
+<p>In each subtask, you can obtain a partial score by producing a coloring that is almost correct.</p>
+<p>Formally:</p>
+<ul>
+<li>The solution of a test case is <strong>complete</strong> if the final coloring of the empty cells satisfies Robot Contest Rules.</li>
+<li>The solution of a test case is <strong>partial</strong> if the final coloring looks as follows:
+	<ul>
+<li>There exists a shortest path from $(0,0)$ to $(H-1, W-1)$ for which the color of each cell included in the path is $1$.</li>
+<li>There is no other empty cell in the grid with color $1$.</li>
+<li>Some empty cell in the grid has a color other than $0$ and $1$.</li>
+</ul>
+</li>
+</ul>
+<p>If your solution to a test case is neither complete nor partial, your score for the corresponding test case will be $0$.</p>
+<p>In subtasks 1-4, you will get 50% of the points if your solution is partial.</p>
+<p>In subtask 5, your score depends on the number of colors used in Pulibot's program. More precisely, denote by $Z^\star$ the maximum value of $Z$ over all calls made to <code>set_instruction</code>. The score of the test case is calculated according to the following table:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Score (complete)</th>
+<th>Score (partial)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$11 \le Z^\star \le 19$</td>
+<td>$20 + (19 - Z^\star)$</td>
+<td>$12 + (19 - Z^\star)$</td>
+</tr>
+<tr>
+<td>$Z^\star = 10$</td>
+<td>$31$</td>
+<td>$23$</td>
+</tr>
+<tr>
+<td>$Z^\star = 9$</td>
+<td>$34$</td>
+<td>$26$</td>
+</tr>
+<tr>
+<td>$Z^\star = 8$</td>
+<td>$38$</td>
+<td>$29$</td>
+</tr>
+<tr>
+<td>$Z^\star = 7$</td>
+<td>$42$</td>
+<td>$32$</td>
+</tr>
+<tr>
+<td>$Z^\star \le 6$</td>
+<td>$46$</td>
+<td>$36$</td>
+</tr>
+</tbody>
+</table>
+<p>The score for each subtask is the minimum of the points for the test cases in the subtask.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $H$ $W$</li>
+<li>line $2 + r$ ($0 \le r \lt H$): $m[r][0]$ $m[r][1]$ $\ldots$ $m[r][W-1]$</li>
+</ul>
+<p>Here, $m$ is an array of $H$ arrays of $W$ integers, describing the non-boundary cells of the maze. $m[r][c] = 0$ if cell $(r, c)$ is an empty cell and $m[r][c] = 1$ if cell $(r, c)$ is an obstacle cell.</p>
+<p>The sample grader first calls <code>program_pulibot()</code>. If the sample grader detects a protocol violation, the sample grader prints<code>Protocol Violation: &lt;MSG&gt;</code> and terminates, where <code>&lt;MSG&gt;</code> is one of the following error messages:</p>
+<ul>
+<li><code>Invalid array</code>: $-2 \le S[i] \le Z_{MAX}$ is not met for some $i$ or the length of $S$ is not $5$.</li>
+<li><code>Invalid color</code>: $0 \le Z \le Z_{MAX}$ is not met.</li>
+<li><code>Invalid action</code>: character $A$ is not one of <code>H</code>, <code>W</code>, <code>S</code>, <code>E</code>, <code>N</code> or <code>T</code>. </li>
+<li><code>Same state array</code>: <code>set_instruction</code> was called with the same array $S$ at least twice.</li>
+</ul>
+<p>Otherwise, when <code>program_pulibot</code> completes, the sample grader executes Pulibot's program in the maze described by the input.</p>
+<p>The sample grader produces two outputs.</p>
+<p>First, the sample grader writes a log of Pulibot's actions to the file <code>robot.bin</code> in the working directory. This file serves as the input of the visualization tool described in the following section.</p>
+<p>Second, if Pulibot's program does not terminate successfully, the sample grader prints one of the following error messages:</p>
+<ul>
+<li><code>Unexpected state</code>: Pulibot recognized a state array which <code>set_instruction</code> was not called with.</li>
+<li><code>Invalid move</code>: performing an action resulted in Pulibot moving to a nonempty cell.</li>
+<li><code>Too many steps</code>: Pulibot performed $500\,000$ steps without terminating its program.</li>
+</ul>
+<p>Otherwise, let $e[r][c]$ be the state of cell $(r, c)$ after Pulibot’s program terminates. The sample grader prints $H$ lines in the following format:</p>
+<ul>
+<li>Line $1 + r$ ($0 \le r \lt H$): $e[r][0]$ $e[r][1]$ $\ldots$ $e[r][W-1]$</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="dtool">
+<p>The attachment package for this task contains a file named <code>display.py</code>. When invoked, this Python script displays Pulibot's actions in the maze described by the input of the sample grader. For this, the binary file <code>robot.bin</code> must be present in the working directory.</p>
+<p>To invoke the script, execute the following command.</p>
+<pre>
+<code>python3 display.py
+</code></pre>
+<p>A simple graphical interface shows up. The main features are as follows:</p>
+<ul>
+<li>You can observe the status of the full maze. The current location of Pulibot is highlighted by a rectangle.</li>
+<li>You can browse through the steps of Pulibot by clicking the arrow buttons or pressing their hotkeys. You can also jump to a specific step.</li>
+<li>The upcoming step in Pulibot's program is shown at the bottom. It shows the current state array and the instruction it will perform. After the final step, it shows either one of the error messages of the grader, or <code>Terminated</code> if the program successfully terminates.</li>
+<li>To each number that represents a color, you can assign a visual background color, as well as a display text. The display text is a short string that shall be written to each cell having the same color. You can assign background colors and display texts in either of the following ways:
+	<ul>
+<li>Set them in a dialog window after clicking on the <code>Colors</code> button.</li>
+<li>Edit the contents of the <code>colors.txt</code> file.</li>
+</ul>
+</li>
+<li>To reload <code>robot.bin</code>, use the <code>Reload</code> button. It is useful if the contents of <code>robot.bin</code> have changed.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attac">
+<ul>
+<li>robot.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2023 &gt; Day 2 6번</p><ul><li>문제를 만든 사람: Hirotaka Yoneda, Masataka Yoneda</li></ul></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

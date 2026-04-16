@@ -35,6 +35,12 @@
 <li>$1 ≤ i ≤ T$</li>
 <li>$1 ≤ K ≤ M$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>7</td><td><p>$Q = 1$ (The only existing query is of type $1$).</p>
+</td></tr><tr><td>2</td><td>16</td><td><p>$N = 2$</p>
+</td></tr><tr><td>3</td><td>17</td><td><p>$M = N - 1$, $X_i = i$, $Y_i = i + 1$.</p>
+</td></tr><tr><td>4</td><td>31</td><td><p>There are no queries of type $2$. Additionally, $T ≤ 3 \cdot 10^4$.</p>
+</td></tr><tr><td>5</td><td>29</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">5 6
@@ -55,6 +61,13 @@
 1
 2
 </pre>
+<div data-kind="sample-explain"><p>Initially, the intern starts in vestige 2, and the sub-array broadcasted is [4, 2, 5].</p>
+<p><img alt="" src="./assets/33204/85f370bd-e65c-4c75-9d03-0ff3ece9fb81"/></p>
+<p>The number $4$ is broadcasted so the intern moves to vestige $5$, since the road with index $4$ can be traversed.</p>
+<p><img alt="" src="./assets/33204/94e68ef7-66ff-4847-a86b-e451e37c3a99"/></p>
+<p>Afterwards, number $2$ is broadcasted. The intern remains in the same location as the road with index $2$ cannot be used.</p>
+<p>Finally, number $5$ is broadcasted, and the intern can traverse the corresponding road, so the intern ends up in vestige $1$, which is the answer for that corresponding query.</p>
+<p><img alt="" src="./assets/33204/47bb7048-2921-48f7-b52a-b17f148a5416"/></p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">3 3
@@ -89,6 +102,9 @@
 <pre data-kind="sample-output">1
 2
 </pre>
+<div data-kind="sample-explain"><p>For the first query the intern will traverse the first road going from vestige $1$ to itself two times in a row, hence the answer for this query is $1$.</p>
+<p>The second query updates the first element of the array to $2$.</p>
+<p>During the third query the number $2$ is first broadcasted to the intern located in vestige $1$. Since the corresponding road is adjacent to this vestige, the intern traverses it and changes his location to vestige $2$. Finally, number $1$ is broadcasted, and the intern cannot traverse the corresponding road, so the intern's end location is vestige $2$.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; European Junior Olympiad in Informatics &gt; eJOI 2024 3번</p></section>

@@ -12,6 +12,124 @@
 <li>$3 \le N \le 100$.</li>
 <li>You can issue at most $2\,000$ experiments (printing the final answer does not count as an experiment). If you exceed this, you will get the verdict "Wrong Answer".</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>11</td><td><p>$N = 3$</p>
+</td></tr><tr><td>2</td><td>11</td><td><p>$N\le 10$</p>
+</td></tr><tr><td>3</td><td>78</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div><div><p>In the final test group, your <strong>score depends on the number of experiments you conduct</strong>, calculated by the following formula:</p>
+<p>$$\text{score} = \begin{cases} (2000-Q)\cdot 29/ 900&amp; \text{if } 200 \le Q \le 2000, \\ 58 + (200-Q)\cdot 4 / 23 &amp; \text{if } 85 \le Q \le 200, \\ 78 &amp; \text{if } Q \le 85, \end{cases}$$</p>
+<p>where $Q$ is the maximum number of experiments used on any test case.</p>
+<p>The plot below shows the number of points, as a function of $Q$, your program will get if it solves all test groups. To obtain a full score of 100 points on this problem, you must solve each test case using at most 85 experiments.</p>
+<p><img alt="" src="./assets/32446/6e7c6ca8-4ed1-4b07-b64d-198cbde6aaff"/></p>
+</div></section>
+<section data-kind="custom" data-custom-id="inter">
+<p>This is an interactive problem.</p>
+<ul>
+<li>Your program should start by reading a line with an integer $N$, the height and width of the grid.</li>
+<li>Then, your program should interact with the grader. To conduct an experiment, you should first print a line with a question mark "<code>?</code>". On the next $N$ lines, output an $N \times N$ grid specifying which lamps are lit. Specifically, on each of these lines, output a string of length $N$, consisting of $0$'s (turned off) and $1$'s (turned on). Then, your program should read a single integer $\ell$ ($0 \leq \ell \leq N^2$), the number of grid squares lit up by turning on the lamps specified.</li>
+<li>When you want to answer, print a line with an exclamation mark "<code>!</code>", followed by $N$ lines with the grid in the same format as above. In order for your answer to be accepted, the <strong>lamps must light up the whole grid and the number of turned-on lamps must be the fewest possible</strong>.</li>
+</ul>
+<p>After this, your program should exit.</p>
+<p>The grader is non-adaptive, meaning that the grid of lamps is determined before the interaction begins.</p>
+<p>Make sure to flush standard output after issuing each experiment; otherwise, your program might get judged as "Time Limit Exceeded". In Python, this happens automatically as long as you use <code>input()</code> to read lines. In C++, <code>cout &lt;&lt; endl;</code> flushes in addition to printing a newline; if using <code>printf</code>, use <code>fflush(stdout)</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>In the final test group, your <strong>score depends on the number of experiments you conduct</strong>, calculated by the following formula:</p>
+<p>$$\text{score} = \begin{cases} (2000-Q)\cdot 29/ 900&amp; \text{if } 200 \le Q \le 2000, \\ 58 + (200-Q)\cdot 4 / 23 &amp; \text{if } 85 \le Q \le 200, \\ 78 &amp; \text{if } Q \le 85, \end{cases}$$</p>
+<p>where $Q$ is the maximum number of experiments used on any test case.</p>
+<p>The plot below shows the number of points, as a function of $Q$, your program will get if it solves all test groups. To obtain a full score of 100 points on this problem, you must solve each test case using at most 85 experiments.</p>
+<p><img alt="" src="./assets/32446/6e7c6ca8-4ed1-4b07-b64d-198cbde6aaff"/></p>
+</section>
+<section data-kind="custom" data-custom-id="testing">
+<p>To facilitate the testing of your solution, we provide a simple tool that you can download. See "attachments" at the bottom of the Kattis problem page. The tool is optional to use. Note that the official grader program on Kattis is different from the testing tool.</p>
+<p>To use the tool, create an input file, such as "sample1.in", which should start with a number $N$ followed by $N$ lines specifying the grid, where <code>V</code> means that the lamp lights up its column and <code>H</code> means that it lights up its row. For example:</p>
+<pre>
+5
+VVHVH
+HVHHV
+VHHVV
+HHHVH
+HHVVV</pre>
+<p>For Python programs, say <code>solution.py</code> (normally run as <code>pypy3 solution.py</code>):</p>
+<p><code>python3 testing_tool.py pypy3 solution.py &lt; sample1.in</code></p>
+<p>For C++ programs, first compile it (e.g. with <code>g++ -g -O2 -std=gnu++20 -static solution.cpp -o solution.out</code>) and then run:</p>
+<p><code>python3 testing_tool.py ./solution.out &lt; sample1.in</code></p>
+</section>
+<section data-kind="custom" data-custom-id="exam">
+<p>In the sample interaction, the program starts by reading the grid size $N = 5$. The following figure shows the hidden grid (which the program does not know) and one of many potential answers, using five lamps to light up the whole grid. The marked lamps are turned on and the darker squares are lit up.</p>
+<p><img alt="" src="./assets/32446/04b82462-2a1c-4405-a916-3192f3b2b0e2"/></p>
+<p>The program performs two experiments as illustrated below. In the first experiment, a total of 10 squares are lit up using the two vertical lamps in the top left corner. The second experiment lights up a total of 13 squares. Finally, the program writes its answer (illustrated above) and exits.</p>
+<p><img alt="" src="./assets/32446/1d554700-3984-4fc7-b707-ff9808c99382"/></p>
+<table>
+<tbody>
+<tr>
+<th>grader output</th>
+<th>your output</th>
+</tr>
+<tr>
+<td>
+<pre>
+5</pre>
+</td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>
+<pre>
+?
+11000
+00000
+00000
+00000
+00000</pre>
+</td>
+</tr>
+<tr>
+<td>
+<pre>
+10</pre>
+</td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>
+<pre>
+?
+01000
+01000
+01000
+00100
+00000</pre>
+</td>
+</tr>
+<tr>
+<td>
+<pre>
+13</pre>
+</td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>
+<pre>
+!
+00100
+00010
+01000
+00001
+01000</pre>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>sample1.in testing_tool.py</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2024 &gt; Day 2 C번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

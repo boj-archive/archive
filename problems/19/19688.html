@@ -21,33 +21,57 @@
 <li>1 ≤ T ≤ 1000</li>
 </ul></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (14 Points)</h3>
-<ul>
-<li>Q = 10<sup>4</sup></li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (19 Points)</h3>
-<ul>
-<li>Q = 100</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (18 Points)</h3>
-<ul>
-<li>Q = 40</li>
-<li>shape will cover at least 25 % of the grid area.</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (49 Points)</h3>
+<h3>Subtask 4</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>This is an interactive task. Do not read from standard input or write to standard output.</p>
+<p>You are to implement the following function:</p>
 <ul>
-<li>Q = 50</li>
+<li><code>bool am_i_square(int N, int Q)</code></li>
+</ul>
+<p>The <code>am_i_square</code> function will be called at most T times. Each call to this function represents a separate instance of the problem, i.e. the shape may be different and Q queries are allowed in each instance of the problem.</p>
+<p>Within the <code>am_i_square</code> function, you are allowed to call the following grader functions to complete the task:</p>
+<ul>
+<li><code>bool inside_shape(int X, int Y)</code></li>
+</ul>
+<p>The <code>inside_shape</code> function will return <code>true</code> if the grid square (X, Y ) is inside the shape, or <code>false</code> otherwise. If your program calls this function more than Q times or with invalid parameters, the program will terminate immediately and you will be given a Wrong Answer verdict.</p>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<p>Consider the grid found in Figure 1. Suppose Q = 25. Your function will be called with the following parameters:</p>
+<ul>
+<li><code>am_i_square(5, 25)</code></li>
+</ul>
+<p>A possible interaction could be as follows:</p>
+<ul>
+<li><code>inside_shape(3, 3) = true</code><br/>
+	The <code>inside_shape</code> function is asked if (3, 3) is inside the shape. As the grid square is inside the shape (highlighted in green as shown in Figure 1), the function returns <code>true</code>.</li>
+<li><code>inside_shape(5, 4) = false</code><br/>
+	The <code>inside_shape</code> function is asked if (5, 4) is inside the shape. As the grid square on the fifth row and fourth column is outside the shape, the function returns <code>false</code>.</li>
+<li><code>inside_shape(1, 1) = false</code><br/>
+	The <code>inside_shape</code> function is asked if (1, 1) is inside the shape. As the grid square on the top-left corner is outside the shape, the function returns <code>false</code>.</li>
+<li><code>inside_shape(2, 4) = true</code><br/>
+	The <code>inside_shape</code> function is asked if (2, 4) is inside the shape. As the grid square is within the shape, the function returns <code>true</code>.</li>
+</ul>
+<p>At this point, it decides that it has enough information to conclude that the shape is a <strong>square</strong>. As such, it will return <code>true</code>. As the shape is indeed a square and the program has used less than 25 queries, it would be deemed as correct for this testcase.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
+<li>squarerect.h</li>
 </ul>
 </section>
-<section data-kind="attachment"><ul>
-<li>squarerect.h</li>
-</ul></section>
 <section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (Singapore) &gt; Qualification &gt; NOI 2019 Preliminary 4번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

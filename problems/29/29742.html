@@ -7,6 +7,148 @@
 <p>As soon as the line of performers for act $a$ is ready, the committee has to announce a number $t_a ≥ 0$. Then, each performer whose torch is on fire shares their fire with the $t_a$ performers on their right. This means that the torch of performer $i$ will be on fire afterwards if and only if the torch of at least one of the performers $\max\{i − t_a , 1\}, \dots , i$ was on fire beforehand. <em>For a more dynamic show, $t_a$ must not be larger than $5p_a$, and should be as low as possible</em> (see the grading section below).</p>
 <p>At the end of each act, the committee has to tell every performer whose torch is currently on fire whether to extinguish it or not. For aesthetic reasons, the torch of the rightmost performer should always be on fire after that. <em>Moreover, to conserve oil, the number of torches left on fire must not be larger than $150$.</em></p>
 <p>Write a program that tells the committee how to run the show within these constraints.</p></section>
+<section data-kind="subtask"><div><p>Let $N$ denote the maximum number of performers who are simultaneously standing in the line at any time. In all testcases, $N ≤ 10^{17}$ and $1 ≤ Q ≤ 50\,000$.</p>
+</div><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>There is only one call to leave per testcase.</p>
+</td></tr><tr><td>2</td><td>5</td><td><p>$N ≤ 700$</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>$N ≤ 5\,000$</p>
+</td></tr><tr><td>4</td><td>5</td><td><p>$N ≤ 25\,000$</p>
+</td></tr><tr><td>5</td><td>10</td><td><p>$N ≤ 100\,000$</p>
+</td></tr><tr><td>6</td><td>5</td><td><p>$N ≤ 500\,000$</p>
+</td></tr><tr><td>7</td><td>60</td><td><p>No further constraints.</p>
+</td></tr></tbody></table></div><div><p>In Subtask 7, your actual score depends on the maximum value of $t_a/p_a$ over all acts $a$ according to the following table:</p>
+<table>
+<tbody>
+<tr>
+<th>max $t_a/p_a$</th>
+<td>$[0,1]$</td>
+<td>$(1,2]$</td>
+<td>$(2, 3]$</td>
+<td>$(3, 5]$</td>
+</tr>
+<tr>
+<th>score</th>
+<td>60</td>
+<td>35</td>
+<td>20</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>In particular, to get full score all return values of <code>join</code> and <code>leave</code> must satisfy $t_a ≤ p_a$.</p>
+</div></section>
+<section data-kind="custom" data-custom-id="comm">
+<p>This is a communication task. You must implement the following three functions:</p>
+<ul>
+<li><code>void prepare( )</code> is called in the beginning. You can use this function for setup (or do nothing).</li>
+<li><code>pair&lt;long long, vector&lt;long long&gt;&gt; join(long long p<sub>a</sub>)</code> is called when $p_a &gt; 0$ performers join the line on the right. This function must return a pair that consists of the number $t_a$ announced by the committee and the list of those performers whose torches should be on fire at the end of the act. <em>This list must be in strictly increasing order.</em></li>
+<li><code>pair&lt;long long, vector&lt;long long&gt;&gt; leave(long long p<sub>a</sub>)</code> is called when the rightmost $p_a &gt; 0$ performers leave the line. Again, it must return a pair that consists of the number $t_a$ announced by the committee and the list of those performers whose torches should be on fire at the end of the act, in strictly increasing order.</li>
+</ul>
+<p>If any of your return values does not satisfy the above constraints, your program will be immediately terminated and judged as <strong>Not correct</strong> for the respective testcase. You must not write to standard output or read from standard input; otherwise, you may receive the verdict <strong>Security violation!</strong>. You are however free to write to the standard error stream (stderr).</p>
+<p>You must include the file <code>light.h</code> in your source code. To test your program locally, you can link it with <code>sample_grader.cpp</code>, which can be found in the attachment for this task in CMS. See below for a description of the sample grader, and see <code>sample_grader.cpp</code> for instructions on how to run it with your program. The attachment also contains a sample implementation as <code>light_sample.cpp</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_b">
+<p>Let $N$ denote the maximum number of performers who are simultaneously standing in the line at any time. In all testcases, $N ≤ 10^{17}$ and $1 ≤ Q ≤ 50\,000$.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>In Subtask 7, your actual score depends on the maximum value of $t_a/p_a$ over all acts $a$ according to the following table:</p>
+<table>
+<tbody>
+<tr>
+<th>max $t_a/p_a$</th>
+<td>$[0,1]$</td>
+<td>$(1,2]$</td>
+<td>$(2, 3]$</td>
+<td>$(3, 5]$</td>
+</tr>
+<tr>
+<th>score</th>
+<td>60</td>
+<td>35</td>
+<td>20</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>In particular, to get full score all return values of <code>join</code> and <code>leave</code> must satisfy $t_a ≤ p_a$.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Consider a testcase with $Q = 4$. Here, an interaction between your program and the grader could look as follows:</p>
+<table>
+<tbody>
+<tr>
+<th>Call</th>
+<th>Return value</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td><code>prepare( )</code></td>
+<td><code>—</code></td>
+<td>
+<p>you’re free to do any setup here (or do nothing)</p>
+<p>the ceremony starts with one performer whose torch is on fire</p>
+<p><img alt="" src="./assets/29742/adf55da0-7ce9-4982-a906-09fbefd3ca68"/></p>
+</td>
+</tr>
+<tr>
+<td><code>join(3)</code></td>
+<td><code>3, {2, 4}</code></td>
+<td>
+<p>three performers join for a total of four performers</p>
+<p>performer $1$ lights the torches of performers $2$, $3$, and $4$; afterwards, performers $1$ and $3$ extinguish their torches</p>
+<p><img alt="" src="./assets/29742/31bcb4aa-0c13-47ba-a6a1-ac2436a7c548"/> <img alt="" src="./assets/29742/adf55da0-7ce9-4982-a906-09fbefd3ca68"/> <img alt="" src="./assets/29742/31bcb4aa-0c13-47ba-a6a1-ac2436a7c548"/> <img alt="" src="./assets/29742/adf55da0-7ce9-4982-a906-09fbefd3ca68"/></p>
+</td>
+</tr>
+<tr>
+<td><code>leave(2)</code></td>
+<td><code>0, {2}</code></td>
+<td>
+<p>the two rightmost performers leave (only two remain)</p>
+<p>no new torches are lit; the torch of performer $2$ remains on fire</p>
+<p><img alt="" src="./assets/29742/31bcb4aa-0c13-47ba-a6a1-ac2436a7c548"/> <img alt="" src="./assets/29742/adf55da0-7ce9-4982-a906-09fbefd3ca68"/></p>
+</td>
+</tr>
+<tr>
+<td><code>join(2)</code></td>
+<td><code>3, {2, 4}</code></td>
+<td>
+<p>two new performers join (for a total of four)</p>
+<p>performer $2$ lights the torches of performers $3$ and $4$; performer $3$ extinguishes their torch afterwards</p>
+<p><img alt="" src="./assets/29742/31bcb4aa-0c13-47ba-a6a1-ac2436a7c548"/> <img alt="" src="./assets/29742/adf55da0-7ce9-4982-a906-09fbefd3ca68"/> <img alt="" src="./assets/29742/31bcb4aa-0c13-47ba-a6a1-ac2436a7c548"/> <img alt="" src="./assets/29742/adf55da0-7ce9-4982-a906-09fbefd3ca68"/></p>
+</td>
+</tr>
+<tr>
+<td><code>join(3)</code></td>
+<td><code>3, {2, 4, 7}</code></td>
+<td>
+<p>three new performers join (for a total of seven)</p>
+<p>first the torches of performers $3$, $5$, $6$, and $7$ are lit, then performers $3$, $5$, and $6$ extinguish their torches again</p>
+<p><img alt="" src="./assets/29742/31bcb4aa-0c13-47ba-a6a1-ac2436a7c548"/> <img alt="" src="./assets/29742/adf55da0-7ce9-4982-a906-09fbefd3ca68"/> <img alt="" src="./assets/29742/31bcb4aa-0c13-47ba-a6a1-ac2436a7c548"/> <img alt="" src="./assets/29742/adf55da0-7ce9-4982-a906-09fbefd3ca68"/> <img alt="" src="./assets/29742/31bcb4aa-0c13-47ba-a6a1-ac2436a7c548"/> <img alt="" src="./assets/29742/31bcb4aa-0c13-47ba-a6a1-ac2436a7c548"/> <img alt="" src="./assets/29742/adf55da0-7ce9-4982-a906-09fbefd3ca68"/></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>The above interaction is reproduced by <code>light_sample.cpp</code> on the public testcase.</p>
+<p>Note that the above sequence of calls to <code>join</code> and <code>leave</code> would constitute a valid testcase in any of the subtasks.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader first expects on standard input the integer $Q$. It then writes to standard output a protocol of all calls to the above three functions.</p>
+<p>In the beginning, the grader calls <code>prepare( )</code>. Then it simulates the $Q$ acts. For each act $a$, it expects on standard input either an integer $p_a &gt; 0$, meaning that $p_a$ performers join the line, or an integer $q_a &lt; 0$, meaning that $p_a ≔ -q_a$ performers leave the line; it will then call <code>join(p<sub>a</sub>)</code> or <code>leave(p<sub>a</sub>)</code>, respectively. Upon termination, it writes one of the following messages to standard output:</p>
+<ul>
+<li><strong>Invalid input.</strong> The input to the grader via standard input was not of the above form.</li>
+<li><strong>The stage is empty.</strong> There is less than one performer left.</li>
+<li><strong>Invalid return value.</strong> The return value $t_a$ does not satisfy $0 ≤ t_a ≤ 5p_a$, the list of performers was not given in strictly increasing order, or the list of performers contains an integer smaller than $1$ or larger than the total number of performers on stage.</li>
+<li><strong>Too many burning torches.</strong> More than $150$ torches were on fire after the act.</li>
+<li><strong>Rightmost torch not on fire.</strong> The rightmost torch was not lit, or it was extinguished.</li>
+<li><strong>Not all announced torches have been lit.</strong> The torch of at least one of the performers returned by your function has not been lit.</li>
+<li><strong>Correct: ratio at most $f$, at most $b$ burning torches.</strong> None of the above errors occurred, all calls to leave and join satisfied $t_a ≤ f \cdot p_a$ (up to rounding errors), and there were at most $b$ torches on fire after any act.</li>
+</ul>
+<p>In contrast, the grader actually used to judge your program will only output <strong>Not correct</strong> (for any of the above errors), <strong>Security violation!</strong>, <strong>Partially correct</strong>, or <strong>Correct</strong>. Moreover, the grader is adaptive, i.e. the number of performers joining or leaving in each act may depend on the behavior of your program in the current as well as in earlier runs. Both the sample grader and the grader used to judge your program will terminate your program automatically whenever one of the above errors occurs.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>light.h sample_grader.cpp</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2023 &gt; Day 1 1번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

@@ -12,14 +12,126 @@
 <li>Among the coins in pans A, B, and C, consider only the coins that are heavier than the coin on pan D. If there are any such coins, which of these coins is the lightest? Otherwise, if there are no such coins, which of the coins in pans A, B, C and is the lightest?</li>
 </ol>
 <p>Write a program that will order Amina’s six coins according to their weight. The program can query Amina’s scale to compare weights of coins. Your program will be given several test cases to solve, each corresponding to a new set of six coins.</p></section>
-<section data-kind="scoring"><p>There are no subtasks in this problem. Instead, your score will be based on how many weighings (total number of calls to grader functions <code>getLightest()</code>, <code>getHeaviest()</code>, <code>getMedian()</code> and/or <code>getNextLightest()</code>) your program makes.</p>
+<section data-kind="custom" data-custom-id="implementation">
+<p>Your program should implement the functions <code>init</code> and <code>orderCoins</code>. During each run of your program, the grader will first call <code>init</code> exactly once. This gives you the number of test cases and allows you to initialize any variables. The grader will then call <code>orderCoins()</code> once per test case.</p>
+<ul>
+<li><code>init(T)</code>
+<ul>
+<li><code>T</code>: The number of test cases your program will have to solve during this run. <code>T</code> is an integer from the range 1, ..., 18.</li>
+<li>This function has no return value.</li>
+</ul>
+</li>
+<li><code>orderCoins()</code>
+<ul>
+<li>This function is called exactly once per test case.</li>
+<li>The function should determine the correct order of Amina’s coins by calling the grader functions <code>getHeaviest()</code>, <code>getLightest()</code>, <code>getMedian()</code>, and/or <code>getNextLightest()</code>.</li>
+<li>Once the function knows the correct order, it should report it by calling the grader function <code>answer()</code>.</li>
+<li>After calling <code>answer()</code>, the function <code>orderCoins()</code> should return. It has no return value.</li>
+</ul>
+</li>
+</ul>
+<p>You may use the following grader functions in your program:</p>
+<ul>
+<li><code>answer(W)</code> — your program should use this function to report the answer that it has found.
+
+	<ul>
+<li><code>W</code>: An array of length 6 containing the correct order of coins. <code>W[0]</code> through <code>W[5]</code> should be the coin numbers (i.e., numbers from 1 to 6) in order from the lightest to the heaviest coin.</li>
+<li>Your program should only call this function from <code>orderCoins()</code>, once per test case.</li>
+<li>This function has no return value.</li>
+</ul>
+</li>
+<li><code>getHeaviest(A, B, C)</code>, <code>getLightest(A, B, C)</code>, <code>getMedian(A, B, C)</code> — these correspond to settings 1, 2 and 3 respectively for Amina’s scale.
+	<ul>
+<li><code>A</code>, <code>B</code>, <code>C</code>: The coins that are put in pans A, B, and C, respectively. <code>A</code>, <code>B</code>, and <code>C</code> should be three distinct integers, each between 1 and 6 inclusive.</li>
+<li>Each function returns one of the numbers <code>A</code>, <code>B</code>, and <code>C</code>: the number of the appropriate coin. For example, <code>getHeaviest(A, B, C)</code> returns the number of the heaviest of the three given coins.</li>
+</ul>
+</li>
+<li><code>getNextLightest(A, B, C, D)</code> — this corresponds to setting 4 for Amina’s scale
+	<ul>
+<li><code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>: The coins that are put in pans A, B, C, and D, respectively. <code>A</code>, <code>B</code>, <code>C</code>, and <code>D</code> should be four distinct integers, each between and inclusive. The function returns one of the numbers A, B, and C: the number of the coin selected by the scale as described above for setting 4. That is, the returned coin is the lightest amongst those coins on pans A, B, and C that are heavier than the coin in pan D; or, if none of them is heavier than the coin on pan D, the returned coin is simply the lightest of all three coins on pans A, B, and C.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>There are no subtasks in this problem. Instead, your score will be based on how many weighings (total number of calls to grader functions <code>getLightest()</code>, <code>getHeaviest()</code>, <code>getMedian()</code> and/or <code>getNextLightest()</code>) your program makes.</p>
 <p>Your program will be run multiple times with multiple test cases in each run. Let r be the number of runs of your program. This number is fixed by the test data. If your program does not order the coins correctly in any test case of any run, it will get 0 points. Otherwise, the runs are scored individually as follows.</p>
 <p>Let Q be the smallest number such that it is possible to sort any sequence of six coins using Q weighings on Amina’s scale. To make the task more challenging, we do not reveal the value of Q here.</p>
 <p>Suppose the largest number of weighings amongst all test cases of all runs is Q + y for some integer y. Then, consider a single run of your program. Let the largest number of weighings amongst all T test cases in this run be Q + x for some non-negative integer x. (If you use fewer than Q weighings for every test case, then x = 0.) Then, the score for this run will be 100/(r((x+y)/5+1)).</p>
-<p>In particular, if your program makes at most weighings in each test case of every run, you will get 100 points.</p></section>
-<section data-kind="attachment"><ul>
+<p>In particular, if your program makes at most weighings in each test case of every run, you will get 100 points.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Suppose the coins are ordered 3 4 6 2 1 5 from the lightest to the heaviest.</p>
+<table>
+<thead>
+<tr>
+<th>Function call</th>
+<th>Returns</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getMedian(4, 5, 6)</code></td>
+<td>6</td>
+<td>Coin 6 is the median among coins 4, 5, and 6.</td>
+</tr>
+<tr>
+<td><code>getHeaviest(3, 1, 2)</code></td>
+<td>1</td>
+<td>Coin 1 is the heaviest among coins 1, 2, and 3.</td>
+</tr>
+<tr>
+<td><code>getNextLightest(2, 3, 4, 5)</code></td>
+<td>3</td>
+<td>Coins 2, 3, and 4 are all lighter than coin 5, so the lightest among them (3) is returned.</td>
+</tr>
+<tr>
+<td><code>getNextLightest(1, 6, 3, 4)</code></td>
+<td>6</td>
+<td>Coins 1 and 6 are both heavier than coin 4. Among coins 1 and 6, coin 6 is the lightest one.</td>
+</tr>
+<tr>
+<td><code>getHeaviest(3, 5, 6)</code></td>
+<td>5</td>
+<td>Coin 5 is the heaviest among coins 3, 5, and 6.</td>
+</tr>
+<tr>
+<td><code>getMedian(1, 5, 6)</code></td>
+<td>1</td>
+<td>Coin 1 is the median among coins 1, 5, and 6.</td>
+</tr>
+<tr>
+<td><code>getMedian(2, 4, 6)</code></td>
+<td>6</td>
+<td>Coin 6 is the median among coins 2, 4, and 6.</td>
+</tr>
+<tr>
+<td><code>answer([3, 4, 6, 2, 1, 5])</code></td>
+<td> </td>
+<td>The program found the right answer for this test case.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads input in the following format:</p>
+<ul>
+<li>line 1: T - the number of test cases each</li>
+<li>of the lines from 2 to T+1: a sequence of 6 distinct numbers from 1 to 6: the order of the coins from the lightest to the heaviest.</li>
+</ul>
+<p>For instance, an input that consists of two test cases where the coins are ordered 1 2 3 4 5 6 and 3 4 6 2 1 5 looks as follows:</p>
+<pre>
+2
+1 2 3 4 5 6
+3 4 6 2 1 5</pre>
+<p>The sample grader prints the array that was passed as a parameter to the <code>answer()</code> function.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>graders.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2015 &gt; Day 1 2번</p></section>
 <section data-kind="judge-info"><ul>

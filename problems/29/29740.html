@@ -33,6 +33,108 @@
 <li>$0 ≤ K &lt; N$</li>
 <li>$0 ≤ D &lt; N$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>7</td><td><p>Only moves of types 1 and 2 are performed.</p>
+</td></tr><tr><td>2</td><td>12</td><td><p>$N \cdot (Q + M) ≤ 1\,000\,000$</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>Only moves of type 4 are performed.</p>
+</td></tr><tr><td>4</td><td>14</td><td><p>Only moves of types 3 and 4 are performed.</p>
+</td></tr><tr><td>5</td><td>28</td><td><p>Only moves of types 1, 2, and 4 are performed.</p>
+</td></tr><tr><td>6</td><td>29</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>You should implement the following procedures:</p>
+<pre>
+void init(int N, int[] P)</pre>
+<ul>
+<li>$N$: the number of dancers.</li>
+<li>$P$: array of length $N$ describing the initial order of the dancers.</li>
+<li>This procedure is called exactly once, before any other function calls.</li>
+</ul>
+<pre>
+void move_right(int K)</pre>
+<ul>
+<li>$K$: the number of positions each dancer moves to the right.</li>
+<li>This procedure adds a move of type 1 to the sequence of moves.</li>
+</ul>
+<pre>
+void move_left(int K)</pre>
+<ul>
+<li>$K$: the number of positions each dancer moves to the left.</li>
+<li>This procedure adds a move of type 2 to the sequence of moves.</li>
+</ul>
+<pre>
+void swap_places()</pre>
+<ul>
+<li>This procedure adds a move of type 3 to the sequence of moves.</li>
+</ul>
+<pre>
+void move_around()</pre>
+<ul>
+<li>This procedure adds a move of type 4 to the sequence of moves.</li>
+</ul>
+<p>Procedures <code>move_right</code>, <code>move_left</code>, <code>swap_places</code>, and <code>move_around</code> are called for a total of $M$ times.</p>
+<pre>
+int get_position(int D)</pre>
+<ul>
+<li>$D$: an integer representing a dancer.</li>
+<li>This procedure should return the position of dancer $D$ after performing every move added to the sequence of moves before this call.</li>
+<li>This procedure is called $Q$ times.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<p>Consider the following sequence of calls:</p>
+<pre>
+init(6, [5, 1, 4, 2, 0, 3])</pre>
+<p>There are $6$ dancers, and the initial order of the dancers is given by the array $[5, 1, 4, 2, 0, 3]$, that is, position $0$ is occupied by dancer $5$, position $1$ is occupied by dancer $1$, position $2$ is occupied by dancer $4$, and so on.</p>
+<pre>
+move_left(2)</pre>
+<p>Each dancer moves two places to the left cyclically. After the move, the order of the dancers becomes $[4, 2, 0, 3, 5, 1]$.</p>
+<pre>
+get_position(0)</pre>
+<p>This call asks the position of dancer $0$ after performing the first move. Dancer $0$ is standing at position $2$. Therefore, the procedure should return $2$.</p>
+<pre>
+swap_places()</pre>
+<p>After this move, the order of the dancers becomes $[2, 4, 3, 0, 1, 5]$.</p>
+<pre>
+move_around()</pre>
+<p>The new position of each dancer is determined as follows.</p>
+<ul>
+<li>Dancer $0$: position $0$ is occupied by dancer $2$, so dancer $0$ moves to position $2$.</li>
+<li>Dancer $1$: position $1$ is occupied by dancer $4$, so dancer $1$ stays at position $4$.</li>
+<li>Dancer $2$: position $2$ is occupied by dancer $3$, so dancer $2$ moves to position $3$.</li>
+<li>Dancer $3$: position $3$ is occupied by dancer $0$, so dancer $3$ moves to position $0$.</li>
+<li>Dancer $4$: position $4$ is occupied by dancer $1$, so dancer $4$ stays at position $1$.</li>
+<li>Dancer $5$: position $5$ is occupied by dancer $5$, so dancer $5$ stays at position $5$.</li>
+</ul>
+<p>After this move, the order of the dancers becomes $[3, 4, 0, 2, 1, 5]$.</p>
+<pre>
+get_position(3)</pre>
+<p>Dancer $3$ is at position $0$ after performing every move so far. The procedure should return $0$.</p>
+</section>
+<section data-kind="custom" data-custom-id="gra">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $N$ $M$ $Q$</li>
+<li>line $2$: $P[0]$ $P[1]$ $\dots$ $P[N - 1]$</li>
+<li>line $3 + l$ ($0 ≤ l &lt; M + Q$):
+	<ul>
+<li>To perform a move of type 1: $1$ $K$</li>
+<li>To perform a move of type 2: $2$ $K$</li>
+<li>To perform a move of type 3: $3$</li>
+<li>To perform a move of type $4$: $4$</li>
+<li>To ask the position of a dancer: $5$ $D$</li>
+</ul>
+</li>
+</ul>
+<p>The sample grader prints your answers in the following format:</p>
+<ul>
+<li>line $1 + q$ ($0 ≤ q &lt; Q$): the values returned by <code>get_position</code></li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>choreography.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2023 &gt; Practice 2번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

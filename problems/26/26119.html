@@ -41,6 +41,17 @@
 <li>-10<sup>8</sup> ≤ a, b, c, d ≤ 10<sup>8</sup> for each query.</li>
 <li>The chess board is infinite in all directions.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>12</td><td><p>No 'N' character and a guaranteed 'Q' character in the first line of each query.</p>
+</td></tr><tr><td>2</td><td>9</td><td><p>Guaranteed 'Q' and 'N' characters (both) in the first line of each query.</p>
+</td></tr><tr><td>3</td><td>13</td><td><p>No 'Q' character and a guaranteed 'R' character in the first line of each query.</p>
+</td></tr><tr><td>4</td><td>8</td><td><p>The first line of each query is always "B".</p>
+</td></tr><tr><td>5</td><td>6</td><td><p>No 'Q' or 'R' characters and a guaranteed 'B' character in the first line of each query.</p>
+</td></tr><tr><td>6</td><td>31</td><td><p>The first line of each query is always "N".</p>
+</td></tr><tr><td>7</td><td>8</td><td><p>No 'Q', 'R', or 'B' characters and a guaranteed 'N' character in the first line of each query.</p>
+</td></tr><tr><td>8</td><td>7</td><td><p>No 'Q', 'R', 'B', or 'N' characters and a guaranteed 'K' character in the first line of each query.</p>
+</td></tr><tr><td>9</td><td>6</td><td><p>The first line of each query is always "P".</p>
+</td></tr></tbody></table></div><div><p>Note that subtasks are not ordered in the expected order of their difficulty.</p>
+</div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">2
@@ -52,6 +63,14 @@ NKP
 <pre data-kind="sample-output">2
 2
 </pre>
+<div data-kind="sample-explain"><p>In the first query, we are asked to go from (3, 3) to (5, 1), using the moves of knight, king and pawn. There are multiple ways of doing this in exactly 2 moves, for example:</p>
+<ul>
+<li>Move as a pawn to (4, 3), then as a knight to (5, 1).</li>
+<li>Move as a knight to (5, 2), then as a king to (5, 1).</li>
+<li>Move as a king to (4, 2), and then again as a king to (5, 1).</li>
+</ul>
+<p>There is no way of achieving this by fewer than two moves - we would need a bishop or a queen to do that.</p>
+<p>In the second query, we are asked to go from (2, 6) to (5, 3). Again, the optimal solution is to use two moves. This time, both of these moves have to be knight moves, with the intermediate square being (4, 5) or (3, 4).</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">2
@@ -63,6 +82,8 @@ B
 <pre data-kind="sample-output">-1
 1
 </pre>
+<div data-kind="sample-explain"><p>In the first query, we are asked to go from (2, 8) to (3, 6). Provided only the bishop's moves, it is not possible to do this.</p>
+<p>In the second query, we are asked to go from (2, 8) to (5, 5), again using only bishop's moves. It is possible to do this in one move.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">2
@@ -74,7 +95,12 @@ QR
 <pre data-kind="sample-output">2
 1
 </pre>
+<div data-kind="sample-explain"><p>In the first query, we are asked to go from (3, 3) to (4, 5) using the queen's moves. It is possible to do this in two moves, for instance, by using (4, 4) as an intermediate point.</p>
+<p>In the second query, we are asked to go from (4, 1) to (1, 4), using the moves of queen and rook. It is possible to do this in one move.</p></div>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>Note that subtasks are not ordered in the expected order of their difficulty.</p>
 </section>
 <section data-kind="source"><p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2022 &gt; Day 2 B번</p></section>
 <section data-kind="judge-info"><ul>

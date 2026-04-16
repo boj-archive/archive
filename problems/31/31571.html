@@ -11,6 +11,90 @@
 <li>$1 ≤ K ≤ N$</li>
 <li>모든 $0 ≤ j ≤ Q - 1$에 대해 $0 ≤ L[j] ≤ R[j] ≤ N - 1$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>6</td><td><p>$N ≤ 250\, 000$</p>
+</td></tr><tr><td>2</td><td>2</td><td><p>$K = 1$</p>
+</td></tr><tr><td>3</td><td>13</td><td><p>$2K ≥ N$</p>
+</td></tr><tr><td>4</td><td>15</td><td><p>$5K ≥ N$</p>
+</td></tr><tr><td>5</td><td>16</td><td><p>$Q ≤ 500$</p>
+</td></tr><tr><td>6</td><td>7</td><td><p>$Q ≤ 5\, 000$</p>
+</td></tr><tr><td>7</td><td>41</td><td><p>추가적인 제약 조건이 없다.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 아래 함수를 구현해야 한다.</p>
+<pre>
+long long play_game(long long N, int Q, long long K, vector&lt;long long&gt; L, vector&lt;long long&gt; R)</pre>
+<ul>
+<li>$N$: 게임에 존재하는 발판의 개수.</li>
+<li>$Q$: 개발자가 수행한 연산의 횟수.</li>
+<li>$K$: 점프 후 도달하는 다음 발판의 번호를 결정하는 인자.</li>
+<li>$L$, $R$: 크기가 $Q$인 정수 배열.</li>
+<li>이 함수는 하나의 정수로 점프 게임이 종료했을 때 얻을 수 있는 점수의 최댓값을 반환한다.</li>
+<li>이 함수는 매 테스트 케이스마다 단 한 번 호출된다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<h3>예제 1</h3>
+<p>$N = 3$, $Q = 5$, $K = 2$, $L = [0, 0, 1, 1, 1]$, $R = [2, 2, 1, 1, 1]$인 경우를 생각해 보자.</p>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+play_game(3, 5, 2, [0, 0, 1, 1, 1], [2, 2, 1, 1, 1])</pre>
+<p>$Q$개의 연산을 수행한 이후 얻게 되는 배열은 $[2, 5, 2]$이다. 이 경우 얻을 수 있는 최고 점수는 $5$이다. $5$의 점수를 얻는 방법 중 하나는 다음과 같다:</p>
+<ul>
+<li>$0$번 발판에서 걷기.</li>
+<li>$1$번 발판에서 점프 후 $5$점 획득.</li>
+<li>$3 ≥ N$ 이니 게임 종료.</li>
+</ul>
+<p>고로 함수는 $5$를 반환하여야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex2">
+<h3>예제 2</h3>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+play_game(250, 8, 50, [0, 40, 49, 50, 100, 149, 199, 75], [200, 140, 49, 150, 190, 199, 199, 249])</pre>
+<p>얻을 수 있는 최고 점수는 $17$이다. 고로 함수는 $17$을 반환하여야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex3">
+<h3>예제 3</h3>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+play_game(250, 8, 49, [0, 40, 49, 50, 100, 149, 199, 75], [200, 140, 49, 150, 190, 199, 199, 249])</pre>
+<p>얻을 수 있는 최고 점수는 $19$이다. 고로 함수는 $19$를 반환하여야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex4">
+<h3>예제 4</h3>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+play_game(100, 6, 50, [0, 0, 0, 20, 40, 60], [99, 70, 10, 30, 50, 70])</pre>
+<p>얻을 수 있는 최고 점수는 $6$이다. 고로 함수는 $6$을 반환하여야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex5">
+<h3>예제 5</h3>
+<p>그레이더는 다음과 같이 함수를 호출한다. (가독성을 위해 일부 숫자 사이에 공백이 추가되었다.)</p>
+<pre>
+play_game(1 000 000 000 000, 2, 1, [0, 0], [999 999 999 999, 999 999 999 999])</pre>
+<p>얻을 수 있는 최고 점수는 $2\, 000\, 000\, 000\, 000$이다. 고로 함수는 $2\, 000\, 000\, 000\, 000$를 반환하여야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line $1$: $N$ $Q$ $K$</li>
+<li>Line $2 + i$ ($0 ≤ i ≤ Q - 1$): $L[i]$ $R[i]$</li>
+</ul>
+<p>Sample grader는 다음을 출력한다.</p>
+<ul>
+<li>Line $1$: <code>play_game</code>이 반환한 값</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<h3>첨부</h3>
+<ul>
+<li>jumpgame.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2024 &gt; 2차 선발고사 2번</p><ul><li>문제를 만든 사람: koosaga</li></ul></section>
 <section data-kind="judge-info"><ul>

@@ -17,6 +17,105 @@
 <li>모든 $S \in X$에 대해 $|S| \in \{2,3\}$</li>
 <li>이 문제에서 그레이더는 적응적(adaptive)이지 않다. 이것은 집합 $X$가 <code>solve</code> 호출 전 이미 정해져 있음을 의미한다.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>11</td><td><p>$N \le 500$, $X$의 서로 다른 두 원소 $S_i, S_j$에 대해 $S_i \cap S_j = \emptyset$, 모든 $S \in X$에 대해 $|S| = 2$</p>
+</td></tr><tr><td>2</td><td>32</td><td><p>$N \le 500$, $X$의 서로 다른 두 원소 $S_i, S_j$에 대해 $S_i \cap S_j = \emptyset$</p>
+</td></tr><tr><td>3</td><td>25</td><td><p>모든 $S \in X$에 대해 $|S| = 2$</p>
+</td></tr><tr><td>4</td><td>32</td><td><p>추가적인 제약조건이 없다.</p>
+</td></tr></tbody></table></div><div><p>각 서브태스크에서 당신의 프로그램이 한 번이라도 $|X|$를 정확히 반환하는 데 실패하였다면, 해당 서브태스크에서 $0$점을 받는다.</p>
+<p>당신이 특정 서브태스크의 모든 테스트케이스에 대해서 $|X|$를 정확히 반환하였다면, 서브태스크별 점수는 다음 규칙에 따라 계산한다. 각 서브태스크에 포함되는 테스트케이스에서 사용한 쿼리의 최대 수 (<code>query</code> 호출 횟수)를 $Q$라 하자.</p>
+<p>서브태스크 1, 2</p>
+<p>서브태스크 1, 2에서는 $Q \le 3000$이면 서브태스크 점수의 $100$%를 얻는다.</p>
+<p>서브태스크 3, 4</p>
+<p>서브태스크 3, 4에서 얻는 점수는 다음과 같이 계산한다.</p>
+<ul>
+<li>$41 &lt; Q \le 3000$이면 해당 서브태스크 점수에 다음 비율을 곱한 값을 얻는다. $$0.5 + \dfrac{41}{2Q}$$</li>
+<li>$Q \le 41$이면 서브태스크 점수의 $100$%를 얻는다.</li>
+</ul>
+</div></section>
+<section data-kind="custom" data-custom-id="func">
+<h3>함수 목록 및 정의</h3>
+<p>다음 함수를 구현해야 한다.</p>
+<pre>
+int solve(int N)</pre>
+<ul>
+<li>$N$: 재료의 개수.</li>
+<li>이 함수는 $|X|$를 반환해야 한다.</li>
+<li>이 함수는 단 한 번만 호출된다.</li>
+</ul>
+<p>이 함수는 다음 함수를 호출할 수 있다.</p>
+<pre>
+int query(vector&lt;int&gt; Y)</pre>
+<ul>
+<li>$Y$의 각 원소는 재료 번호를 의미한다.</li>
+<li>$Y$의 각 원소는 서로 달라야 한다.</li>
+<li>$0 \le Y[i] \le N-1$을 만족해야 한다. ($0 \le i \le |Y|-1$)</li>
+<li>$|Y| \le \lceil N/2 \rceil + 1$을 만족해야 한다.</li>
+<li>이 함수는 $f(Y)=|\{S\in X \mid S\subseteq Y\}|$를 반환한다.</li>
+<li>이 함수는 한 테스트케이스에서 최대 $3000$번 호출할 수 있다.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>각 서브태스크에서 당신의 프로그램이 한 번이라도 $|X|$를 정확히 반환하는 데 실패하였다면, 해당 서브태스크에서 $0$점을 받는다.</p>
+<p>당신이 특정 서브태스크의 모든 테스트케이스에 대해서 $|X|$를 정확히 반환하였다면, 서브태스크별 점수는 다음 규칙에 따라 계산한다. 각 서브태스크에 포함되는 테스트케이스에서 사용한 쿼리의 최대 수 (<code>query</code> 호출 횟수)를 $Q$라 하자.</p>
+<p>서브태스크 1, 2</p>
+<p>서브태스크 1, 2에서는 $Q \le 3000$이면 서브태스크 점수의 $100$%를 얻는다.</p>
+<p>서브태스크 3, 4</p>
+<p>서브태스크 3, 4에서 얻는 점수는 다음과 같이 계산한다.</p>
+<ul>
+<li>$41 &lt; Q \le 3000$이면 해당 서브태스크 점수에 다음 비율을 곱한 값을 얻는다. $$0.5 + \dfrac{41}{2Q}$$</li>
+<li>$Q \le 41$이면 서브태스크 점수의 $100$%를 얻는다.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<h3>예제</h3>
+<p>$N = 6$이고, 김동현 셰프가 만들 수 있는 소스가 $X = \{\{0,1\}, \{2,3,4\}\}$이다. $|X| = 2$이다.</p>
+<p>냄비의 최대 크기는 $\lceil 6/2 \rceil + 1 = 4$이다.</p>
+<p>그레이더는 처음에 아래 함수를 호출한다.</p>
+<pre>
+solve(6)</pre>
+<p>참가자의 코드가 다음과 같이 상호작용할 수 있다.</p>
+<pre>
+query({0, 1, 2})
+query({2, 3, 4})
+query({0, 2, 3, 5})</pre>
+<ul>
+<li>$\{0,1\} \subseteq \{0,1,2\}$이고, $\{2,3,4\} \nsubseteq \{0,1,2\}$이므로 <code>query({0,1,2})</code>는 $1$을 반환한다.</li>
+<li>$\{0,1\} \nsubseteq \{2,3,4\}$이고, $\{2,3,4\} \subseteq \{2,3,4\}$이므로 <code>query({2,3,4})</code>는 $1$을 반환한다.</li>
+<li>$\{0,2,3,5\}$은 $X$의 어떤 원소도 포함하지 않으므로 <code>query({0,2,3,5})</code>는 $0$을 반환한다.</li>
+</ul>
+<p>참가자의 코드는 <code>solve(6)</code>의 반환값으로 $2$를 반환하여 정답을 제출한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>샘플 그레이더</h3>
+<p>샘플 그레이더의 입력 형식은 다음과 같다.</p>
+<ul>
+<li>line $1$: $N$</li>
+<li>line $2$: $K$ (=$|X|$)</li>
+<li>모든 $0 \le i &lt; K$에 대해:
+<ul>
+<li>line $3+i$: $L$ $a_0$ $a_1$ $\cdots$ $a_{L-1}$
+<ul>
+<li>$2 \le L \le 3$</li>
+<li>$0 \le a_j \le N-1$</li>
+<li>$a_0, a_1, \cdots, a_{L-1}$은 서로 다르다.</li>
+<li>$\{a_0, a_1, \cdots, a_{L-1}\}$는 집합 $X$의 원소이다.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>샘플 그레이더는 여러분의 코드가 <code>solve</code> 함수에서 반환한 값과, <code>query</code>를 호출한 횟수를 다음 형식으로 출력한다.</p>
+<ul>
+<li>line $1$: <code>solve</code> 함수가 반환한 값 $x$</li>
+<li>line $2$: <code>query</code>를 호출한 횟수 $Q$</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<h3>첨부</h3>
+<ul>
+<li>sauce.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2026 &gt; 2차 선발고사 1번</p><ul><li>문제를 만든 사람: ainta</li></ul></section>
 <section data-kind="judge-info"><ul>

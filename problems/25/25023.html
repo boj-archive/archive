@@ -19,9 +19,54 @@
 <li>$1 \le W[i] \le 100\,000$ (모든 $0 \le i \le N-1$)</li>
 <li>각 센서는 모두 서로 다른 위치에 존재한다.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$N \le 18$</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>$N \le 36$</p>
+</td></tr><tr><td>3</td><td>21</td><td><p>$N \le 100$</p>
+</td></tr><tr><td>4</td><td>15</td><td><p>$N \le 500$</p>
+</td></tr><tr><td>5</td><td>11</td><td><p>$D[i] \in \{1, 2, 3\}$ (모든 $0 \le i \le N-1$)</p>
+</td></tr><tr><td>6</td><td>17</td><td><p>$X[i] \neq X[j]$이고 $Y[i] \neq Y[j]$ (모든 $0 \le i &lt; j \le N-1$)</p>
+</td></tr><tr><td>7</td><td>23</td><td><p>추가 제약 조건 없음</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<h3>구현</h3>
+<p>여러분은 아래 함수를 구현해야 한다.</p>
+<pre>
+int max_level(vector&lt;int&gt; X, vector&lt;int&gt; Y, vector&lt;int&gt; D, vector&lt;int&gt; W)</pre>
+<ul>
+<li>$X$, $Y$, $D$, $W$: 길이가 $N$인 정수 배열. 모든 $i$ ($0 \le i \le N-1$)에 대해, $i$번 레이저 센서의 좌표는 $(X[i], Y[i])$이고, 작동할 시 $D[i]$번 방향으로 빛을 발사하며, 중요도는 $W[i]$이다.</li>
+<li>이 함수는 레이저 빛끼리 서로 만나지 않도록 레이저 센서들의 작동 여부를 결정했을 때, 가능한 보안 수준의 최댓값을 반환해야 한다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<h3>예제</h3>
+<p>$N = 4$, $X = [1, 2, 3, 4]$, $Y = [1, 2, 3, 4]$, $D = [1, 1, 4, 4]$, $W =[1, 1, 1, 1]$ 인 경우를 생각해 보자. </p>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+max_level({1, 2, 3, 4}, {1, 2, 3, 4}, {1, 1, 4, 4}, {1, 1, 1, 1})</pre>
+<p>아래 그림은 기밀 시설과 내부의 센서들, 그리고 센서들이 발사한 레이저 빛을 나타낸다. 0번 레이저 센서와 1번 레이저 센서를 작동시키거나, 2번 레이저 센서와 3번 레이저 센서를 작동시키면 레이저 빛이 서로 만나지 않으면서 보안 수준이 2가 된다. 이 두 방법보다 보안 수준을 더 크게 하는 방법은 존재하지 않는다.</p>
+<p><img alt="" src="./assets/25023/17dac76b-029d-413a-804b-0c1b81bf0bd3"/></p>
+<p>따라서 함수는 $2$를 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader의 입력 형식은 아래와 같다.</p>
+<ul>
+<li>Line 1: $N$</li>
+<li>Line $2 + i$ (모든 $0 \le i \le N-1$): $X[i]$ $Y[i]$ $D[i]$ $W[i]$</li>
+</ul>
+<p>Sample grader의 출력 형식은 아래와 같다.</p>
+<ul>
+<li>Line 1: <code>max_level</code> 함수가 반환한 값</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>첨부</h3>
+<ul>
 <li>security_public.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2022 &gt; 2차 선발고사 4번</p><ul><li>문제를 만든 사람: moonrabbit2</li></ul></section>
 <section data-kind="judge-info"><ul>

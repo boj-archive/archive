@@ -13,18 +13,26 @@
 <section data-kind="input"><p>The first and only line contains a single valid expression.</p></section>
 <section data-kind="output"><p>Output a single integer between $1$ and $N$, the number of different values obtainable by evaluating the expression.</p></section>
 <section data-kind="constraint"><p>In all subtasks it holds that $2 ≤ N ≤ 1\,000\,000$.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$N ≤ 9$</p>
+</td></tr><tr><td>2</td><td>13</td><td><p>$N ≤ 16$</p>
+</td></tr><tr><td>3</td><td>13</td><td><p>Each function in the expression has at least one question mark as an argument.</p>
+</td></tr><tr><td>4</td><td>30</td><td><p>$N ≤ 1000$</p>
+</td></tr><tr><td>5</td><td>34</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">min(min(?,?),min(?,?))
 </pre>
 <pre data-kind="sample-output">1
 </pre>
+<div data-kind="sample-explain"><p>No matter how the numbers are assigned, the value of the resulting expression will always equal to the minimum of the set $\{1, 2, 3, 4\}$, which is $1$. Therefore, there is only one possible value.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">max(?,max(?,min(?,?)))
 </pre>
 <pre data-kind="sample-output">2
 </pre>
+<div data-kind="sample-explain"><p>The numbers $3$ and $4$ can be obtained as <code>4=max(4,max(3,min(2,1)))</code> and <code>3=max(3,max(2,min(1,4)))</code>. It can be shown that values $1$ and $2$ are not attainable and so the answer is $2$.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">min(max(?,?),min(?,max(?,?)))

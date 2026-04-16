@@ -32,6 +32,12 @@ C<sub>1</sub> C<sub>2</sub> … C<sub>Z</sub></pre></section>
 <li>0 ≦ C<sub>k</sub> ≦ 10<sup>8</sup> (1≦ k ≦ Z)．</li>
 <li>入力される値はすべて整数である．</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>7</td><td><p>X = 1， Y = 1， Z ≦ 100．</p>
+</td></tr><tr><td>2</td><td>17</td><td><p>X = 1， Y ≦ 100， Z ≦ 100．</p>
+</td></tr><tr><td>3</td><td>21</td><td><p>X ≦ 100， Y ≦ 100， Z ≦ 100．</p>
+</td></tr><tr><td>4</td><td>22</td><td><p>X ≦ 4 000， Y ≦ 4 000， Z ≦ 4 000．</p>
+</td></tr><tr><td>5</td><td>33</td><td><p>追加の制約はない．</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">1 1 3 22
@@ -41,6 +47,16 @@ C<sub>1</sub> C<sub>2</sub> … C<sub>Z</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">5
 </pre>
+<div data-kind="sample-explain"><p>フレーバー・コーン・トッピングの選び方は以下の 3 通りある．</p>
+<ul>
+<li>値段がそれぞれ 5,10,9：値段は合計 24 になるので，スコアは 24 と 22 との差の絶対値である 2</li>
+<li>値段がそれぞれ 5,10,2：値段は合計 17 になるので，スコアは 17 と 22 との差の絶対値である 5</li>
+<li>値段がそれぞれ 5,10,3：値段は合計 18 になるので，スコアは 18 と 22 との差の絶対値である 4</li>
+</ul>
+<p>まず Alice は値段 5 のフレーバーを選び，次に Bob は値段 10 のコーンを選ぶ．</p>
+<p>最後に，Alice はスコアを最大化したいので，値段 2 のトッピングを選んでスコアを 5 にするのが最善である．</p>
+<p>よって，両者が最善を尽くした場合のスコアは 5 になる．</p>
+<p>この入力例はすべての小課題の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">1 2 2 100
@@ -50,6 +66,22 @@ C<sub>1</sub> C<sub>2</sub> … C<sub>Z</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">15
 </pre>
+<div data-kind="sample-explain"><p>フレーバー・コーン・トッピングの選び方は以下の 4 通りある．</p>
+<ul>
+<li>値段がそれぞれ 11,33,40：値段は合計 84 になるので，スコアは 84 と 100 との差の絶対値である 16</li>
+<li>値段がそれぞれ 11,33,60：値段は合計 104 になるので，スコアは 104 と 100 との差の絶対値である 4</li>
+<li>値段がそれぞれ 11,44,40：値段は合計 95 になるので，スコアは 95 と 100 との差の絶対値である 5</li>
+<li>値段がそれぞれ 11,44,60：値段は合計 115 になるので，スコアは 115 と 100 との差の絶対値である 15</li>
+</ul>
+<p>まず Alice は値段 11 のフレーバーを選ぶ．</p>
+<p>次に Bob は値段 33 のコーンと値段 44 のコーンのうちいずれかを選ぶ． ここで Bob が選んだコーンに応じて，Alice はその後スコアを最大化するために以下のような行動をとる．</p>
+<ul>
+<li>Bob が値段 33 のコーンを選んだ場合：Alice は値段 40 のトッピングを選び，スコアを 16 にする．</li>
+<li>Bob が値段 44 のコーンを選んだ場合：Alice は値段 60 のトッピングを選び，スコアを 15 にする．</li>
+</ul>
+<p>Bob はスコアを最小化したいので，値段 44 のコーンを選んでスコアを 15 にするのが最善である．</p>
+<p>よって，両者が最善を尽くした場合のスコアは 15 になる．</p>
+<p>この入力例は小課題 2,3,4,5 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">2 2 2 0
@@ -59,6 +91,9 @@ C<sub>1</sub> C<sub>2</sub> … C<sub>Z</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">73
 </pre>
+<div data-kind="sample-explain"><p>P=0 のとき，スコアは単に選んだフレーバー・コーン・トッピングの値段の合計となるので，Alice はより値段の高いフレーバー・トッピングを選び，Bob はより値段の低いコーンを選ぶのが最善である．</p>
+<p>よって，選ぶフレーバー・コーン・トッピングの値段はそれぞれ 23,5,45 であり，スコアは 73 になる．</p>
+<p>この入力例は小課題 3,4,5 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="4">
 <pre data-kind="sample-input">3 3 3 50
@@ -68,6 +103,8 @@ C<sub>1</sub> C<sub>2</sub> … C<sub>Z</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">14
 </pre>
+<div data-kind="sample-explain"><p>同じ値段のフレーバーやコーン，トッピングが存在する場合もある事に注意せよ．</p>
+<p>この入力例は小課題 3,4,5 の制約を満たす．</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

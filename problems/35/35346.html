@@ -28,6 +28,151 @@
 <li>이 문제에서 그레이더는 적응적(adaptive)이다. 이것은 배열 $A$가 고정되어 있지 않고 <code>ask_question</code> 함수 호출에 따라 변할 수 있음을 의미한다. 그레이더가 매번 답변을 할 때마다 이전에 있었던 모든 <code>ask_question</code> 호출의 결과와 일치하는 배열 $A$가 적어도 하나 이상 존재하는 것은 보장된다.</li>
 <li>모든 테스트케이스에 대하여 그레이더는 <code>ask_question</code> 호출과 상관없이 2초 이내의 시간을 소모하며, 16MiB 이하의 메모리를 사용한다고 가정해도 좋다.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>7</td><td><p>$N = 5$</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>$N \le 100$</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>$0 \le i &lt; N$이며 $A[i] &gt; 0$을 만족하는 $i$는 최대 하나이다.</p>
+</td></tr><tr><td>4</td><td>30</td><td><p>$0 \le i &lt; \frac{N}{2}$인 모든 정수 $i$에 대해 $A[i] = 0$</p>
+</td></tr><tr><td>5</td><td>45</td><td><p>추가적인 제약 조건이 없다.</p>
+</td></tr></tbody></table></div><div><p>서브태스크 1, 2</p>
+<p>1, 2번 서브태스크에서는 sorting 함수의 반환값이 올바른 경우 서브태스크 배점의 $100\%$를 얻는다.</p>
+<p>서브태스크 3, 4, 5</p>
+<p>3, 4, 5번 서브태스크에서 응시자가 획득하는 점수는 다음과 같이 정해진다.</p>
+<p>만약 프로그램이 비정상적으로 종료했거나, <code>sorting</code> 함수의 반환값이 올바르지 않은 경우 $0$점을 받는다.</p>
+<p>그렇지 않은 경우, 해당 서브태스크의 점수는 다음과 같이 계산된다.</p>
+<p>$Q_{max}$를 해당 서브태스크에서 <code>sorting</code> 함수가 한 번 실행될 때 <code>ask_question</code> 함수가 호출된 횟수의 최댓값이라 하자.</p>
+<p>$X$를 $Q_{max}$에 따라 다음과 같이 정의한다.</p>
+<table>
+<tbody>
+<tr>
+<th>조건</th>
+<th>$X$</th>
+</tr>
+<tr>
+<td>$10\,000$ &lt; $Q_{max}$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$80$ &lt; $Q_{max}$ ≤ $10\,000$</td>
+<td>$90 - 35\log_{10}\left(\frac{Q_{max}}{80}\right)$</td>
+</tr>
+<tr>
+<td>$70$ &lt; $Q_{max}$ ≤ $80$</td>
+<td>$170 - Q_{max}$</td>
+</tr>
+<tr>
+<td>$Q_{max}$ ≤ $70$</td>
+<td>$100$</td>
+</tr>
+</tbody>
+</table>
+<p>응시자는 해당 서브태스크 점수의 $X\%$를 받는다.</p>
+</div></section>
+<section data-kind="custom" data-custom-id="func">
+<h3>함수 목록 및 정의</h3>
+<p>다음 함수를 구현해야 한다.</p>
+<pre>
+vector&lt;int&gt; sorting(int N)</pre>
+<ul>
+<li>$N$: 게임에 사용되는 물건의 개수</li>
+<li>이 함수는 가치가 감소하지 않는 순서대로 나열된 물건 번호들의 배열 $P$를 반환해야 한다. 만약 이러한 조건을 만족하는 배열 $P$가 유일하지 않을 경우, 조건을 만족하는 배열 중 어느 것을 반환해도 된다.</li>
+<li>이 함수는 단 한 번만 호출된다.</li>
+</ul>
+<p>이 함수는 다음 함수를 호출할 수 있다.</p>
+<pre>
+vector&lt;int&gt; ask_question(vector&lt;array&lt;int, 2&gt;&gt; threads)</pre>
+<ul>
+<li>앨리스와 밥이 한 번의 질문 과정을 진행함을 의미한다.</li>
+<li><code>threads</code>: 실로 직접 연결하는 물건들의 쌍을 나타내는 크기 $N-1$의 배열. <code>threads</code>의 각 원소 $[a,b]$에 대해 $a$번 물건과 $b$번 물건을 연결하는 실을 설치함을 의미한다.</li>
+<li><code>threads</code>에 명시된 대로 물건들을 연결했을 때 임의의 두 물건 사이를 실들을 따라 이동할 수 있어야 한다.</li>
+<li>이 함수는 길이가 $N$인 정수 배열 $C$를 반환한다. 각 물건 $i$에 대해 앨리스가 이번 질문에서 $i$번 물건을 고른다면 $C[i]=1$, 그렇지 않다면 $C[i]=0$이다. ($0 \le i \le N-1$)
+<ul>
+<li>이번 질문에서 앨리스가 조건을 만족하는 물건 조합이 유일하지 않을 경우, 그레이더는 조건을 만족하는 배열 $C$ 중 하나를 선택하여 반환한다. 한 테스트케이스에서 같은 <code>threads</code> 배열을 인자로 한 여러 번의 <code>ask_question</code> 호출이 서로 다른 배열을 반환할 수 있음에 유의하라.</li>
+</ul>
+</li>
+<li>이 함수는 한 테스트케이스에서 최대 $10\,000$번 호출할 수 있다.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>서브태스크 1, 2</p>
+<p>1, 2번 서브태스크에서는 sorting 함수의 반환값이 올바른 경우 서브태스크 배점의 $100\%$를 얻는다.</p>
+<p>서브태스크 3, 4, 5</p>
+<p>3, 4, 5번 서브태스크에서 응시자가 획득하는 점수는 다음과 같이 정해진다.</p>
+<p>만약 프로그램이 비정상적으로 종료했거나, <code>sorting</code> 함수의 반환값이 올바르지 않은 경우 $0$점을 받는다.</p>
+<p>그렇지 않은 경우, 해당 서브태스크의 점수는 다음과 같이 계산된다.</p>
+<p>$Q_{max}$를 해당 서브태스크에서 <code>sorting</code> 함수가 한 번 실행될 때 <code>ask_question</code> 함수가 호출된 횟수의 최댓값이라 하자.</p>
+<p>$X$를 $Q_{max}$에 따라 다음과 같이 정의한다.</p>
+<table>
+<tbody>
+<tr>
+<th>조건</th>
+<th>$X$</th>
+</tr>
+<tr>
+<td>$10\,000$ &lt; $Q_{max}$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$80$ &lt; $Q_{max}$ ≤ $10\,000$</td>
+<td>$90 - 35\log_{10}\left(\frac{Q_{max}}{80}\right)$</td>
+</tr>
+<tr>
+<td>$70$ &lt; $Q_{max}$ ≤ $80$</td>
+<td>$170 - Q_{max}$</td>
+</tr>
+<tr>
+<td>$Q_{max}$ ≤ $70$</td>
+<td>$100$</td>
+</tr>
+</tbody>
+</table>
+<p>응시자는 해당 서브태스크 점수의 $X\%$를 받는다.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<h3>예제</h3>
+<p>$N = 6$이고 앨리스가 가진 물건의 가치를 나타내는 배열 $A$가 $[5, 3, 3, 0, 8, 1]$인 경우를 생각해 보자.</p>
+<p>그레이더는 처음에 아래 함수를 호출한다.</p>
+<pre>
+sorting(6)</pre>
+<p>참가자의 코드가 다음과 같이 상호작용할 수 있다.</p>
+<pre>
+ask_question([[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]])
+ask_question([[0, 1], [0, 2], [0, 3], [0, 4], [0, 5]])</pre>
+<p>첫 번째 호출의 경우, 앨리스가 $0$, $2$, $4$번 물건을 고를 경우 가치의 합이 $5+3+8=16$으로 최대가 된다. 따라서 이 호출은 $[1,0,1,0,1,0]$을 반환한다.</p>
+<p>두 번째 호출의 경우, 앨리스가 조건을 만족하면서 고를 수 있는 물건의 집합은 $\{1,2,4,5\}$와 $\{1,2,3,4,5\}$가 있다. 따라서 이 호출은 $[0,1,1,0,1,1]$이나 $[0,1,1,1,1,1]$ 중 하나를 반환한다.</p>
+<p>다음과 같은 상호작용을 생각해 보자.</p>
+<pre>
+ask_question([[0, 1], [2, 3], [4, 5]])
+ask_question([[0, 1], [1, 2], [2, 3], [3, 0], [4, 5]])</pre>
+<p>첫 번째 호출의 경우, <code>threads</code> 배열의 크기가 $N-1$이 아니므로 유효한 호출이 아니다.</p>
+<p>두 번째 호출의 경우, $0$번 물건에서 $4$번 물건으로 실을 따라 이동할 수 없으므로 유효한 호출이 아니다.</p>
+<p>조건을 만족하는 정수 배열 $P$는 다음 두 가지가 있다.</p>
+<ul>
+<li>$[3,5,1,2,0,4]$</li>
+<li>$[3,5,2,1,0,4]$</li>
+</ul>
+<p>따라서 함수는 두 배열 중 하나를 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>샘플 그레이더</h3>
+<p>샘플 그레이더의 입력 형식은 다음과 같다.</p>
+<ul>
+<li>line $1$: $N$</li>
+<li>line $2$: $A[0]$ $A[1]$ $\cdots$ $A[N-1]$</li>
+</ul>
+<p>제공되는 샘플 그레이더는 입력되는 $A[i]$가 $0$ 이상 $10^9$ 이하의 정수인 경우에만 정상 동작함이 보장된다.</p>
+<p>샘플 그레이더는 여러분의 코드가 <code>sorting</code> 함수에서 반환한 배열과 <code>ask_question</code> 함수를 호출한 횟수를 다음 형식으로 출력한다.</p>
+<ul>
+<li>line $1$: <code>sorting</code> 함수가 길이가 $M$인 배열 $P$를 반환했다고 할 때, $P[0]$ $P[1]$ $\cdots$ $P[M-1]$</li>
+<li>line $2$: <code>ask_question</code> 함수를 호출한 횟수 $Q$</li>
+</ul>
+<p>샘플 그레이더는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<h3>첨부</h3>
+<ul>
+<li>sorting.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2026 &gt; 2차 선발고사 2번</p><ul><li>문제를 만든 사람: flappybird</li></ul></section>
 <section data-kind="judge-info"><ul>

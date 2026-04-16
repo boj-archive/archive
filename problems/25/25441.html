@@ -21,9 +21,92 @@
 <li>$0 \le A[j] \le 1$ (for each $j$ such that $0 \le j \le M - 1$)</li>
 <li>$N \le L \le R \le N + M - 1$</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>2</td><td><p>$N = 1$, $M \le 1000$, $Q \le 5$</p>
+</td></tr><tr><td>2</td><td>7</td><td><p>$N, M \le 1000$, $Q \le 5$, each threshold gate has exactly two inputs.</p>
+</td></tr><tr><td>3</td><td>9</td><td><p>$N, M \le 1000$, $Q \le 5$</p>
+</td></tr><tr><td>4</td><td>4</td><td><p>$M = N + 1$, $M = 2^z$ (for some positive integer $z$), $P[i] = \lfloor\frac{i - 1}{2}\rfloor$ (for each $i$ such that $1 \le i \le N + M - 1$), $L = R$</p>
+</td></tr><tr><td>5</td><td>12</td><td><p>$M = N + 1$, $M = 2^z$ (for some positive integer $z$), $P[i] = \lfloor\frac{i - 1}{2}\rfloor$ (for each $i$ such that $1 \le i \le N + M - 1$)</p>
+</td></tr><tr><td>6</td><td>27</td><td><p>Each threshold gate has exactly two inputs.</p>
+</td></tr><tr><td>7</td><td>28</td><td><p>$N, M \le 5000$</p>
+</td></tr><tr><td>8</td><td>11</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<h3>Implementation Details</h3>
+<p>Your task is to implement two procedures.</p>
+<pre>
+<code>void init(int N, int M, int[] P, int[] A)
+</code></pre>
+<ul>
+<li>$N$: the number of threshold gates.</li>
+<li>$M$: the number of source gates.</li>
+<li>$P$: an array of length $N + M$ describing the inputs to the threshold gates.</li>
+<li>$A$: an array of length $M$ describing the initial states of the source gates.</li>
+<li>This procedure is called exactly once, before any calls to <code>count_ways</code>.</li>
+</ul>
+<pre>
+<code>int count_ways(int L, int R)
+</code></pre>
+<ul>
+<li>$L$, $R$: the boundaries of the range of source gates, whose states are toggled.</li>
+<li>This procedure should first perform the specified update, and then return the number of ways, modulo $1;000;002;022$, of assigning parameters to the threshold gates, which result in gate $0$ having state $1$.</li>
+<li>This procedure is called exactly $Q$ times.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<h3>Example</h3>
+<p>Consider the following sequence of calls:</p>
+<pre>
+<code>init(3, 4, [-1, 0, 1, 2, 1, 1, 0], [1, 0, 1, 0])
+</code></pre>
+<p>This example is illustrated in the task description above.</p>
+<pre>
+<code>count_ways(3, 4)
+</code></pre>
+<p>This toggles the states of gates $3$ and $4$, i.e. the state of gate $3$ becomes $0$, and the state of gate $4$ becomes $1$. Two ways of assigning the parameters which result in gate $0$ having state $1$ are illustrated in the pictures below.</p>
+<table>
+<thead>
+<tr>
+<th>Way $1$</th>
+<th>Way $2$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/25441/548f5c31-0b13-4801-bb4c-a3a1ae722215"/></td>
+<td><img alt="" src="./assets/25441/8b2ad6ed-14da-4faf-9db6-aab7022a3bb5"/></td>
+</tr>
+</tbody>
+</table>
+<p>In all other assignments of parameters, gate $0$ has state $0$. Thus, the procedure should return $2$.</p>
+<pre>
+<code>count_ways(4, 5)
+</code></pre>
+<p>This toggles the states of gates $4$ and $5$. As a result, all source gates have state $0$, and for any assignment of parameters, gate $0$ has state $0$. Thus, the procedure should return $0$.</p>
+<pre>
+<code>count_ways(3, 6)
+</code></pre>
+<p>This changes the states of all source gates to $1$. As a result, for any assignment of parameters, gate $0$ has state $1$. Thus, the procedure should return $6$.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<h3>Sample Grader</h3>
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $N \, M \, Q$</li>
+<li>line $2$: $P[0] \, P[1] \, \ldots \, P[N + M - 1]$</li>
+<li>line $3$: $A[0] \, A[1] \, \ldots \, A[M - 1]$</li>
+<li>line $4 + k$ ($0 \le k \le Q - 1$): $L \, R$ for update $k$</li>
+</ul>
+<p>The sample grader prints your answers in the following format:</p>
+<ul>
+<li>line $1 + k$ ($0 \le k \le Q - 1$): the return value of <code>count_ways</code> for update $k$</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>Attachment</h3>
+<ul>
 <li>circuit.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2022 &gt; Day 2 4번</p><ul><li>문제를 만든 사람: Prabowo Djonatan</li></ul></section>
 <section data-kind="judge-info"><ul>

@@ -57,6 +57,16 @@ lose
 <section data-kind="hint"><p>Note that the interaction in the sample test case results in the "Wrong answer" verdict, as only 1 round out of 2 is won. The two rounds played are shown below.</p>
 <p><img alt="" src="./assets/20707/aabb9597-31f3-4bc9-8498-1f9c651c4b9d"/></p>
 <p>The starting player wins (on the left) and loses by making an invalid move (on the right).</p></section>
+<section data-kind="custom" data-custom-id="protocol">
+<p>In the first line, you are given integers $t$ and $n$ --- the number of independent rounds of the game you need to win, and the field size ($1 \le t \le 50$; $n = 20$ except for the sample test case, which is not present in the real test set). </p>
+<p>Each turn, you need to output a line with the direction of your move --- two integers $dx, dy$, where $(dx, dy) \in \{ (1, 0)$, $(0, 1)$, $(-1, 1)$, $(-1, 0)$, $(0, -1)$, $(1, -1) \}$. After that, read one line in the following format:</p>
+<ul>
+<li>token "<code>move</code>" and two integers $dx, dy$ --- direction $(dx, dy)$ where the jury moved. It is guaranteed to be chosen equiprobably randomly;</li>
+<li>token "<code>win</code>", if the jury doesn't have any valid cells to move to. In this case, you should immediately start playing the next game, or finish your program with the exit code 0 if all $t$ rounds were played.</li>
+<li>token "<code>lose</code>", if you made an invalid move. In this case, you should finish your program with the exit code 0 to get an adequate verdict of "Wrong answer".</li>
+</ul>
+<p>It is guaranteed that there are at most 100 tests (with at most $50$ game rounds in each test) for a total of at most 5000 game rounds that you shall win. The jury uses a fixed random seed for each test. </p>
+</section>
 <section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; Northern Eurasia Finals 2020 (Online) I번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

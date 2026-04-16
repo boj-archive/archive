@@ -8,16 +8,119 @@
 <section data-kind="constraint"><ul>
 <li>5 ≤ N ≤ 100</li>
 </ul></section>
-<section data-kind="scoring"><p>Let’s denote q as the amount of question you used on a single test. Additionally, w = n·(n-3)/2.</p>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following function in your submission:</p>
+<pre>
+int solve(int n)</pre>
+<ul>
+<li>This function is called exactly once by the grader</li>
+<li>n: number of vertices in the polygon</li>
+<li>This function should return the diagonal between some vertices a and b as an integer with value a ⋅ n + b</li>
+<li>If there are multiple diagonals with minimal distance you can return any of them</li>
+</ul>
+<p>The above function can make calls to the following function:</p>
+<pre>
+int query(int x, int y)</pre>
+<ul>
+<li>x: the first vertex number</li>
+<li>y: the second vertex number</li>
+<li>0 ≤ x, y ≤ n − 1</li>
+<li>returns 1 if there is a diagonal between x and y and 0 otherwise</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<p>Here is a sample input for grader and corresponding function calls. This input is shown in an image above.</p>
+<p>The only line in the input has one integer: n</p>
+<p>Sample grader will print each query call to the stdout and you have to manually answer it with 1 or 0.</p>
+<table>
+<thead>
+<tr>
+<th rowspan="2">Sample Input to grader</th>
+<th colspan="4">Sample Calls</th>
+</tr>
+<tr>
+<th>Calls</th>
+<th>Returns</th>
+<th>Calls</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="9">
+<pre>
+7</pre>
+</td>
+<td><code>solve(7)</code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query(0, 3)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>0</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query(0, 5)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>1</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query(1, 5)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>1</td>
+</tr>
+<tr>
+<td> </td>
+<td><code>solve</code> returns 1 · 7 + 5 = 12</td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>Correct!</td>
+<td> </td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>Let’s denote q as the amount of question you used on a single test. Additionally, w = n·(n-3)/2.</p>
 <ul>
 <li>If you ask an invalid question or guess incorrectly you will receive 0% of points for a test</li>
 <li>If w &lt; q you will receive 0% of points for a test</li>
 <li>If n &lt; q ≤ w you will receive 10 + 60 · (w-q)/(w-n) of points for a test</li>
 <li>If q ≤ n you will receive 100% of points for a test</li>
-</ul></section>
-<section data-kind="attachment"><ul>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>grader.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; European Junior Olympiad in Informatics &gt; eJOI 2020 B번</p></section>
 <section data-kind="judge-info"><ul>

@@ -79,5 +79,57 @@
 <p>Numbers, alternatively followed by a character, are coming from the standard input to the IN register. This sequence begins with a number. All the numbers are non-negative integers. The character following each of them is one amongst '+', '-', '*' and '='. Any non-empty set of spaces, tabs or new line symbols can serve as a delimiter between the members of the sequence. The end of the sequence is marked by reading the character '='. The characters '+', '-' and '*' denote the standard numerical operations: addition, subtraction, and multiplication, respectively.</p></section>
 <section data-kind="output"><p>The problem is of “output-only” type. Send to the testing system a text file PF.txt, containing the program for PF-processor that you have coded, which solves the described problem. Each line of the file PF.txt should be a correct operation for the processor PF.</p></section>
 <section data-kind="constraint"><p>The file PF.txt should not exceed 255 program lines and 64 KB in size. The calculated result of any subsequence of the given one, starting and ending at a number, is a positive or negative integer, or zero, but contains no more than 18 decimal digits.</p></section>
+<section data-kind="custom" data-custom-id="interpreter">
+<p>You are provided with an interpreter of programs for the nanoprocessor PF – the file PFI.cpp. It reads from the folder, where it is compiled, the PF.txt file, which represents a program for the PF-processor, and waits for data from the standard input. If trace mode is switched on (<code>#define TRACE 1</code>), the instructions are executed step by step, after each instruction the registers’ content is shown on the standard output, and key is expected. On error, the process terminates with a corresponding message sent to the standard error device. Of course, you can redesign this interpreter as you see comfortable.</p>
+<p>Example.</p>
+<p>Input</p>
+<pre>
+12 – 0 * 12345678 * 5 + 3 * 6 – 43 =</pre>
+<p>Output: The content of register A should be</p>
+<pre>
+-13</pre>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>For faster orientation, we show you below a sample program for PF (the identation is also sample), which for a correctly input sequence of 4 members: a non-negative integer x, a sign + or -, a non-negative integer y and the sign = calculates the expression 2 x±y:</p>
+<pre>
+ReadInt
+Copy IN B
+Store 1 A
+Copy A C
+If B is 0
+    ReadChar
+    If IN is +
+        ReadInt
+        Add IN A
+        ReadChar
+        Stop
+    EndIf
+    ReadInt
+    Sub IN A
+    ReadChar
+    Stop
+EndIf
+Add A A
+Repeat
+    Sub C B
+    If B is 0
+        ReadChar
+        If IN is +
+            ReadInt
+            Add IN A
+            ReadChar
+            Stop
+        EndIf
+        ReadInt
+        Sub IN A
+        ReadChar
+        Stop
+    EndIf
+    Add C C
+    Mul C A
+    Store 1 C
+Loop
+</pre>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2020 &gt; Group B 1번</p></section>
 </article>

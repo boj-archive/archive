@@ -11,7 +11,61 @@
 <li>Toxic bacteria produce a toxin which kills all bacteria in the sample that are not Strong bacteria. Toxic bacteria will always die.</li>
 </ul>
 <p>After a sample is selected, the machine will tell Benson how many bacteria survived in total. Each use of the machine takes time, and Benson does not have a lot of time. He may only use the machine up to $600$ times. Help Benson determine for each bacteria, whether it is Regular, Strong or Toxic in as few samples as possible.</p></section>
-<section data-kind="scoring"><p>Your program will be tested on input instances that satisfy the following restrictions:</p>
+<section data-kind="custom" data-custom-id="imple">
+<p>This is an interactive task. Do not read from standard input or write to standard output.</p>
+<p>You are to implement the following function.</p>
+<pre>
+void determine_type(int n)</pre>
+<p>This function will be called up to $100$ times per testcase. Each call may have a different combination of Regular, Strong and Toxic bacteria. For each testcase, you must solve all calls to the function within the time and memory limits.</p>
+<p>You are allowed to call the following grader functions to complete the task:</p>
+<pre>
+int query_sample(std::vector&lt;int&gt; species)
+void answer_type(int x, char c)</pre>
+<p>The function <code>query_sample</code> is called with a $1$-dimensional array <code>species</code>, describing the species of each of the bacteria in the sample your program has chosen. The size of <code>species</code> cannot be more than $300$. Additionally, the array passed to <code>query_sample</code> <strong>will not be modified</strong>. In other words, you can expect the array <code>species</code> to remain the same after calling <code>query_sample</code>.</p>
+<p>The function <code>answer_type</code> is called with one integer <code>x</code> and one character <code>c</code>. Your program may call this function when it is sure that the species <code>x</code> is of the type represented by <code>c</code>. <code>c</code> may be equal to '<code>R</code>', '<code>S</code>' or '<code>T</code>', representing Regular, Strong and Toxic bacteria types respectively. Your program must call this function for all species of bacteria.</p>
+<p>The following situations will cause you to receive a <strong>Wrong Answer</strong> verdict and cause the program to terminate immediately:</p>
+<ul>
+<li>If either <code>query_sample</code> or <code>answer_type</code> is called with invalid parameters</li>
+<li>If <code>answer_type</code> identifies the type of bacteria wrongly</li>
+<li>If by the time <code>determine_type</code> terminates, not all $n$ species of bacteria have been identified via the <code>answer_type</code> function.</li>
+<li>If <code>query_sample</code> is called more than $600$ times during a call of <code>determine_type</code></li>
+</ul>
+<p>Do note that the grader for this task is <strong>not adaptive</strong>. This means that the answer for each testcase is fixed and will not change during the execution of your program.</p>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<p>Suppose $n = 5$. Bacteria species $1$ and $2$ are Toxic, bacteria species $3$ and $4$ are Regular and bacteria species $5$ is Strong. This corresponds to the string <code>TTRRS</code>.</p>
+<p>Your function will be called with the following parameters</p>
+<ul>
+<li>
+<p><code>determine_type(5)</code></p>
+</li>
+</ul>
+<p>A possible interaction could be as follows:</p>
+<ul>
+<li><code>query_sample([1,2,3,4,5]) = 1</code>
+<ul>
+<li>One specimen of each bacteria is used in this query. Only bacteria $5$ survives, so the grader returns the value $1$.</li>
+</ul>
+</li>
+<li><code>query_sample([3,3,4,5]) = 4</code>
+<ul>
+<li>Two specimen of bacteria species $3$ and one specimen each of bacteria species $4$ and $5$ are used in this query. Since there are no toxic bacteria, all specimens survive and the grader returns the value $4$.</li>
+</ul>
+</li>
+</ul>
+<p>At this point, the program decides that it has enough information to determine the type of each bacteria and makes the following $5$ calls.</p>
+<ul>
+<li><code>answer_type(1,'T')</code></li>
+<li><code>answer_type(2,'T')</code></li>
+<li><code>answer_type(3,'R')</code></li>
+<li><code>answer_type(4,'R')</code></li>
+<li><code>answer_type(5,'S')</code></li>
+</ul>
+<p>None of these calls return any value. As the program has correctly identified all $n = 5$ bacteria species types and used no more than $600$ queries, it will be considered correct for this test case.</p>
+<p>Do note that this sample test case does not satisfy the input limits below. It is purely for testing purposes and is not required to be solved to obtain full points for this task.</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>Your program will be tested on input instances that satisfy the following restrictions:</p>
 <ul>
 <li>$n = 300$</li>
 <li>$1 ≤ t ≤ 100$</li>
@@ -24,7 +78,23 @@
 <li>If $190 &lt; m ≤ 275$, your score is $24 + 22 \times \frac{275-m}{85}$</li>
 <li>If $150 &lt; m ≤ 190$, your score is $46 + 54 \times \frac{190-m}{40}$.</li>
 <li>If $m ≤ 150$, your score is $100$.</li>
-</ul></section>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="testing">
+<p>You may download the grader file, the header file and a solution template under Attachments. Two input files are provided for your testing, <code>sample1.txt</code> corresponds to the testcase in the sample interaction, and <code>sample2.txt</code> contains a testcase with $tc = 100$ and $n = 300$. Please use the script <code>compile.sh</code> to compile and run your solution for testing.</p>
+<p>Grader Input Format for Testing</p>
+<p>The first line contains two integers $tc$ and $n$. $tc$ is the number of calls to <code>determine_type</code>.</p>
+<p>Each of the next $tc$ lines contain a string of $n$ characters (<code>R</code>, <code>S</code> or <code>T</code>) describing the types of all species of bacteria in order.</p>
+<p>Grader Output Format for Testing</p>
+<p>The result of each call to <code>determine_type</code> is represented as an integer, printed on a new line.</p>
+<p>If your program enters any of the situations that triggers a <strong>Wrong Answer</strong> verdict, the grader outputs <code>-1</code> and terminates immediately. Any remaining calls to <code>determine_type</code> will not be made.</p>
+<p>Otherwise, the grader outputs the number of calls made to <code>query_sample</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>compile.sh sample1.txt sample2.txt stub.cpp toxic.cpp toxic.h</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (Singapore) &gt; NOI 2023 5번</p></section>
 <section data-kind="judge-info"><ul>
 <li>100점 이상을 획득해야 <span></span>를 받는다.</li>

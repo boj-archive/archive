@@ -25,6 +25,15 @@ A<sub>M</sub>   B<sub>M</sub>   L<sub>M</sub>   C<sub>M</sub></pre></section>
 <li>0 ≦ C<sub>i</sub> ≦ 10<sup>9</sup> (1 ≦ i ≦ M)．</li>
 <li>入力される値はすべて整数である．</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>9</td><td><p>N ≦ 100，M ≦ 200，K = 0．</p>
+</td></tr><tr><td>2</td><td>21</td><td><p>N ≦ 100，M ≦ 200，L<sub>i</sub> ≦ 20 (1 ≦ i ≦ M)．</p>
+</td></tr><tr><td>3</td><td>13</td><td><p>N ≦ 100，M = N - 1，A<sub>i</sub> = i，B<sub>i</sub> = i+1 (1 ≦ i ≦ M)．</p>
+</td></tr><tr><td>4</td><td>23</td><td><p>N ≦ 100，M ≦ 200 であり，以下の制約を満たす．</p>
+<p>N は偶数，[ B<sub>i</sub> ÷ 2 ] - [ A<sub>i</sub> ÷ 2 ] = 1 (1 ≦ i ≦ M)． ここで，[ x ] は x 以下の最大の整数を表す．</p>
+</td></tr><tr><td>5</td><td>16</td><td><p>N ≦ 100，M ≦ 200．</p>
+</td></tr><tr><td>6</td><td>11</td><td><p>N ≦ 1 500，M ≦ 3 000．</p>
+</td></tr><tr><td>7</td><td>7</td><td><p>追加の制約はない．</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">4 4 2
@@ -35,6 +44,16 @@ A<sub>M</sub>   B<sub>M</sub>   L<sub>M</sub>   C<sub>M</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">15
 </pre>
+<div data-kind="sample-explain"><p>JOI 王国の都市と道路の様子を図にすると以下のようになる． 丸は都市を，矢印は道路を表し，各道路の横にはその道路の L<sub>i</sub> と C<sub>i</sub> の値がこの順に書かれている． なお，丸の中に書かれた数字はその都市の番号を表す．</p>
+<p><img alt="" src="./assets/31622/19bd5b72-53e2-4bb6-a617-4ad44482e3d8"/></p>
+<p>以下のように移動すると通行料金の総和が 15 になる．</p>
+<ul>
+<li>時刻 -1 : 都市 1 を出発し，都市 3 へ向かう．通行料金が 10 + 2 × |-1| = 12 かかる．</li>
+<li>時刻 0 : 都市 3 に到着し，すぐに都市 4 へ向かう．通行料金が 3 + 2 × |0|=3 かかる．</li>
+<li>時刻 5 : 都市 4 に到着する．</li>
+</ul>
+<p>通行料金の総和が 15 より小さくなるような移動方法は存在しないため，15 を出力する．</p>
+<p>この入力例は小課題 2,5,6,7 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">4 4 0
@@ -45,6 +64,17 @@ A<sub>M</sub>   B<sub>M</sub>   L<sub>M</sub>   C<sub>M</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">9
 </pre>
+<div data-kind="sample-explain"><p>入力例 1 とは K の値だけが異なる．</p>
+<p>以下のように移動すると通行料金の総和が 9 になる．</p>
+<ul>
+<li>時刻 -3 : 都市 1 を出発し，都市 2 へ向かう．通行料金が 2 + 0 × |-3| = 2 かかる．</li>
+<li>時刻 0 : 都市 2 に到着し，すぐに都市 3 へ向かう．通行料金が 4 + 0 × |0| = 4 かかる．</li>
+<li>時刻 1 : 都市 3 に到着し，そのまま都市 3 に留まる．</li>
+<li>時刻 3 : 都市 3 を出発し，都市 4 へ向かう．通行料金が 3 + 0 × |3| = 3 かかる．</li>
+<li>時刻 8 : 都市 4 に到着する．</li>
+</ul>
+<p>通行料金の総和が 9 より小さくなるような移動方法は存在しないため，9 を出力する．</p>
+<p>この入力例は小課題 1,2,5,6,7 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">2 1 10
@@ -52,6 +82,8 @@ A<sub>M</sub>   B<sub>M</sub>   L<sub>M</sub>   C<sub>M</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">-1
 </pre>
+<div data-kind="sample-explain"><p>高速道路を通って都市 1 から都市 2 まで移動することは不可能なので，<code>-1</code> を出力する．</p>
+<p>この入力例は小課題 2,5,6,7 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="4">
 <pre data-kind="sample-input">4 3 5
@@ -61,6 +93,7 @@ A<sub>M</sub>   B<sub>M</sub>   L<sub>M</sub>   C<sub>M</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">37
 </pre>
+<div data-kind="sample-explain"><p>この入力例は小課題 2,3,5,6,7 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="5">
 <pre data-kind="sample-input">8 8 2
@@ -75,6 +108,8 @@ A<sub>M</sub>   B<sub>M</sub>   L<sub>M</sub>   C<sub>M</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">25
 </pre>
+<div data-kind="sample-explain"><p>同じ (A<sub>i</sub>,B<sub>i</sub>) のペアを持つ複数の道路が存在することもある．</p>
+<p>この入力例は小課題 2,4,5,6,7 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="6">
 <pre data-kind="sample-input">6 10 100000
@@ -91,6 +126,7 @@ A<sub>M</sub>   B<sub>M</sub>   L<sub>M</sub>   C<sub>M</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">47546714005
 </pre>
+<div data-kind="sample-explain"><p>この入力例は小課題 5,6,7 の制約を満たす．</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

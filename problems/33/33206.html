@@ -22,6 +22,14 @@
 <li>$1 ≤ u_j ≤ N$ for all $j$ ($1 ≤ j ≤ Q$).</li>
 <li>$1 ≤ x_j ≤ 10^9$ for all $j$ ($1 ≤ j ≤ Q$).</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>7</td><td><p>$p_i = 1$ for $1 &lt; i ≤ N$, and $N,Q ≤ 2000$.</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>$N,Q ≤ 2000$, tree structure respects $p_i = i - 1$ for all $i$</p>
+</td></tr><tr><td>3</td><td>17</td><td><p>Tree structure respects $p_i = i - 1$ for $1 &lt; i ≤ N$</p>
+</td></tr><tr><td>4</td><td>12</td><td><p>$N,Q ≤ 2000$</p>
+</td></tr><tr><td>5</td><td>21</td><td><p>$u_j = 1$ for all events</p>
+</td></tr><tr><td>6</td><td>24</td><td><p>$N,Q ≤ 10^5$</p>
+</td></tr><tr><td>7</td><td>11</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">12 5
@@ -39,6 +47,18 @@
 3
 5
 </pre>
+<div data-kind="sample-explain"><p>The initial tree for the first example looks like this. In the image the numbers to the right of a market represent the learning level of that market, and the numbers to the left of the market represent the toughness level of the corresponding market.</p>
+<p><img alt="" src="./assets/33206/ddb6ab9f-ffad-4e04-bb9a-fff197027876"/></p>
+<p>After the first day, the tree changes in the following way, and one of the possible optimal markets Sandu could go to is $6$, obtaining a maximum answer of $1$ since the learning level of market $1$ is at least equal to its toughness level which is also $1$.</p>
+<p><img alt="" src="./assets/33206/a9af0cbd-a02c-4d15-bad4-e5423557f15c"/></p>
+<p>After the second event, the answer changes to $2$ since Sandu can choose to go to market $2$, obtaining a selling skill level of $2$ from market $1$, which is greater or equal to both toughness levels of market $1$ and $2$.</p>
+<p><img alt="" src="./assets/33206/417f3c11-4856-48fa-89b2-36f79a8ed5de"/></p>
+<p>After the third event, the answer doesn't change but the tree changes in the way shown below:</p>
+<p><img alt="" src="./assets/33206/860c0c27-04d3-42fe-a42f-2701e9ff57e1"/></p>
+<p>After the fourth event, the answer changes to $3$, since if Sandu starts at market $1$, he improves his selling skill level to $2$, meaning he is successful at market $1$. Afterwards, he moves to market $6$, where he improves his selling skill level to $5$, meaning he is also successful in market $6$ as well. Then, he moves to market $7$ where he has no success, and then he moves to market $8$, where he is successful since $5 ≥ 5$.</p>
+<p><img alt="" src="./assets/33206/dea25163-81b7-4ff2-91df-2058e44aab5e"/></p>
+<p>For the last event, the tree changes in the following way and the optimal answer is $5$, since Sandu can go to market $12$ and he will be successful at markets $1$, $9$, $10$, $11$, $12$.</p>
+<p><img alt="" src="./assets/33206/d1f2508e-3799-4729-bd86-bb28c890fb96"/></p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">5 4

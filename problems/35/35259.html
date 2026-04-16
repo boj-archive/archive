@@ -13,6 +13,9 @@
 <section data-kind="input"><p>The first row of input contains an integer $N$ ($1 \leq N \leq 300$), the number rounds.</p>
 <p>Afterwards follow the information for each of the $N$ rounds. The first line of each round contains the integers $w_i, h_i, s_i$ ($1 \leq w_i, h_i \leq 6$, $0 \leq s_i \leq 10000$), the width and height of the brick formation of round $i$, and the round score for round $i$. The following $h_i$ lines each contain a string of length $w_i$, consisting of $\#$ (bricks) or $\_$ (air), describing the brick formation for round $i$. The rectangle will always be the smallest possible rectangle that covers all bricks in the formation</p></section>
 <section data-kind="output"><p>Output an integer, the maximum possible score.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>30</td><td><p>$N \leq 5$</p>
+</td></tr><tr><td>2</td><td>70</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">3
@@ -29,6 +32,40 @@ _#_
 </pre>
 <pre data-kind="sample-output">30
 </pre>
+<div data-kind="sample-explain"><p>If we simply drop the first brick formation as far to the left as possible without rotating it, we get:</p>
+<pre>
+______
+______
+______
+______
+______
+______
+#_____
+##____
+</pre>
+<p>If we then rotate the second brick formation $90$ degrees counter clockwise and drop it as long to the left as possible we get: (Xs mark collapsed bricks - they will be gone when the next round starts).</p>
+<pre>
+______
+______
+______
+______
+X_____
+X_____
+X#____
+X#____
+</pre>
+<p>Since the round score in round $2$ is $4$, we obtain $4 \cdot 4 = 16$ points from this. Finally, we rotate the last brick formation $180$ degrees, and drop it second most to the left, and get:</p>
+<pre>
+______
+______
+______
+______
+_X____
+_X_X__
+_X_X__
+_X#X__
+</pre>
+<p>The last round score is $2$ and thus we obtain $2 \cdot 7 = 14$ points in this round. In total we got $0 + 16 + 14 = 30$ points. This is optimal.</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

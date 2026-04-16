@@ -19,6 +19,197 @@
 <li>각 테스트 케이스에서 <code>afternoon</code> 함수는 최대 $2\,000\,000$번 호출된다.</li>
 <li>각 테스트 케이스에서 <code>evening</code> 함수는 최대 $2\,000\,000$번 호출된다.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$N ≤ 40$</p>
+</td></tr><tr><td>2</td><td>95</td><td><p>추가 제약 조건 없음</p>
+</td></tr></tbody></table></div><div><p>만약 테스트 케이스 중 어떤 경우에서든, <code>morning</code>, <code>afternoon</code>, <code>evening</code> 함수의 반환값을 바탕으로 게임을 진행했을 때 마법사들이 승리하지 못한다면, 이 부분문제에 대해서 당신은 $0$점을 받는다.</p>
+<p>부분문제 2는 부분 점수가 있다. 이 서브태스크에 대해서 <code>evening</code> 함수의 반환값 중 <strong>최댓값에 $1$을 더한 것</strong>을 $m$이라 하자. 이 부분문제에서 당신의 점수는 다음 표와 같다.</p>
+<table>
+<tbody>
+<tr>
+<th>조건</th>
+<th>점수</th>
+</tr>
+<tr>
+<td>$10 ≤ m ≤ 40$</td>
+<td>$46 - m$</td>
+</tr>
+<tr>
+<td>$m = 9$</td>
+<td>$38$</td>
+</tr>
+<tr>
+<td>$m = 8$</td>
+<td>$41$</td>
+</tr>
+<tr>
+<td>$m = 7$</td>
+<td>$46$</td>
+</tr>
+<tr>
+<td>$m = 6$</td>
+<td>$52$</td>
+</tr>
+<tr>
+<td>$m = 5$</td>
+<td>$64$</td>
+</tr>
+<tr>
+<td>$m = 4$</td>
+<td>$76$</td>
+</tr>
+<tr>
+<td>$m ≤ 3$</td>
+<td>$95$</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+<section data-kind="custom" data-custom-id="implement">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 아래 함수들을 구현해야 한다.</p>
+<pre>
+void init()</pre>
+<ul>
+<li>이 함수는 단 한 번만 호출되며, 다른 모든 함수가 호출되기 전에 호출된다.</li>
+<li>이후 함수 호출에 필요한 전처리나 전역 변수 설정이 있다면, 이 함수에 구현하면 된다.</li>
+</ul>
+<pre>
+int morning(int my_num, int right_num)</pre>
+<ul>
+<li><code>my_num</code>: 아침에 마법사의 자리에 있는 종이에 적힌 정수</li>
+<li><code>right_num</code>: 아침에 마법사의 오른쪽 자리에 있는 종이에 적힌 정수</li>
+<li>이 함수는 마법사가 아침에 빈 종이에 적을 정수를 반환해야 한다. 이 함수의 반환값은 $0$ 이상 $10^9$ 미만이어야 한다.</li>
+<li>이 함수의 반환값은 <code>my_num</code>와 <code>right_num</code>의 값에만 의존해야 한다.</li>
+<li>이 함수는 최대 $2\,000\,000$번 호출된다.</li>
+</ul>
+<pre>
+int afternoon(int left_num, int my_num, int right_num)</pre>
+<ul>
+<li><code>left_num</code>: 점심에 마법사의 왼쪽 자리에 있는 종이에 적힌 정수</li>
+<li><code>my_num</code>: 점심에 마법사의 자리에 있는 종이에 적힌 정수</li>
+<li><code>right_num</code>: 점심에 마법사의 오른쪽 자리에 있는 종이에 적힌 정수</li>
+<li>이 함수는 마법사가 점심에 빈 종이에 적을 정수를 반환해야 한다.</li>
+<li>이 함수의 반환값은 $0$ 이상 $10^9$ 미만이어야 한다.</li>
+<li>이 함수의 반환값은 <code>left_num</code>, <code>my_num</code>, <code>right_num</code>의 값에만 의존해야 한다.</li>
+<li>이 함수는 최대 $2\,000\,000$번 호출된다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+<p><code>morning</code>, <code>afternoon</code>, <code>evening</code> 함수의 반환값은 <strong>주어진 파라미터의 값에만 의존해야</strong> 한다. 함수를 같은 파라미터 값으로 여러 번 호출했을 때 다른 값을 반환하면, 게임의 승패 여부와 무관하게 오답으로 처리된다.</p>
+<p>각 테스트 케이스는 여러 개(1개 이상)의 독립적인 게임으로 이루어진다. <code>morning</code>, <code>afternoon</code>, <code>evening</code> 함 수가 순서대로 호출된다는 보장은 하지 않지만, 함수의 반환값을 바탕으로 지문에서 제시된 방식대로 게임이 진행된다는 것은 보장된다.</p>
+<p>각 테스트 케이스에서 여러분의 프로그램은 두 번 실행된다. 대회 시스템 상에서 수행 시간은 두 번 실행한 프로그램의 수행 시간의 합으로 측정되며, 메모리 사용량 또한 두 번 실행한 프로그램의 메모리 사용량의 합으로 측정된다. 시간 제한과 메모리 제한은 두 번의 실행 결과를 합친 것을 기준으로 한다. <code>morning</code>, <code>afternoon</code>, <code>evening</code> 함수의 호출 횟수 제약 조건 역시 두 번의 실행에서의 호출 횟수의 합을 기준으로 표시되어 있다.</p>
+<p>실제 제출할 시, 최악의 경우 채점 프로그램이 기본적으로 소모하는 시간은 2초 이내라고 가정해도 좋다.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>만약 테스트 케이스 중 어떤 경우에서든, <code>morning</code>, <code>afternoon</code>, <code>evening</code> 함수의 반환값을 바탕으로 게임을 진행했을 때 마법사들이 승리하지 못한다면, 이 부분문제에 대해서 당신은 $0$점을 받는다.</p>
+<p>부분문제 2는 부분 점수가 있다. 이 서브태스크에 대해서 <code>evening</code> 함수의 반환값 중 <strong>최댓값에 $1$을 더한 것</strong>을 $m$이라 하자. 이 부분문제에서 당신의 점수는 다음 표와 같다.</p>
+<table>
+<tbody>
+<tr>
+<th>조건</th>
+<th>점수</th>
+</tr>
+<tr>
+<td>$10 ≤ m ≤ 40$</td>
+<td>$46 - m$</td>
+</tr>
+<tr>
+<td>$m = 9$</td>
+<td>$38$</td>
+</tr>
+<tr>
+<td>$m = 8$</td>
+<td>$41$</td>
+</tr>
+<tr>
+<td>$m = 7$</td>
+<td>$46$</td>
+</tr>
+<tr>
+<td>$m = 6$</td>
+<td>$52$</td>
+</tr>
+<tr>
+<td>$m = 5$</td>
+<td>$64$</td>
+</tr>
+<tr>
+<td>$m = 4$</td>
+<td>$76$</td>
+</tr>
+<tr>
+<td>$m ≤ 3$</td>
+<td>$95$</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<h3>예제</h3>
+<p>$N = 10$이고, 아침에 각 자리의 종이에 적힌 수가 반시계 방향으로 <code>[3, 8, 7, 0, 2, 4, 5, 9, 6, 1]</code> 인 경우를 생각해 보자.</p>
+<p>그레이더는 다음 함수를 호출한다.</p>
+<pre>
+morning(8, 7) = 1
+morning(6, 1) = 4
+morning(1, 3) = 6
+morning(3, 8) = 0
+morning(7, 0) = 2
+morning(0, 2) = 3
+morning(2, 4) = 2
+morning(4, 5) = 3
+morning(5, 9) = 1
+morning(9, 6) = 2</pre>
+<p>이 경우 아침 이후 책상에 적혀 있는 수들은 <code>[0, 1, 2, 3, 2, 3, 1, 2, 4, 6]</code>이 된다. 이 값을 토대로 그레이더는 다음 함수를 호출한다.</p>
+<pre>
+afternoon(2, 3, 2) = 3
+afternoon(1, 2, 3) = 2
+afternoon(2, 4, 6) = 2
+afternoon(3, 2, 3) = 1
+afternoon(2, 3, 1) = 5
+afternoon(0, 1, 2) = 4
+afternoon(6, 0, 1) = 3
+afternoon(3, 1, 2) = 3
+afternoon(4, 6, 0) = 1
+afternoon(1, 2, 4) = 0</pre>
+<p>이 경우 점심 이후 책상에 적혀 있는 수들은 <code>[3, 4, 2, 3, 1, 5, 3, 0, 2, 1]</code>이 된다. 이 값을 토대로 그레이더는 다음 함수를 호출한다.</p>
+<pre>
+evening(5, 3, 0) = 0
+evening(4, 2, 3) = 0
+evening(1, 3, 4) = 0
+evening(3, 1, 5) = 0
+evening(0, 2, 1) = 0
+evening(2, 3, 1) = 1
+evening(1, 5, 3) = 1
+evening(3, 0, 2) = 1
+evening(2, 1, 3) = 1
+evening(3, 4, 2) = 1</pre>
+<p>이 경우 저녁 이후 책상에 적혀 있는 수들은 <code>[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]</code>이다. 인접한 위치에 적힌 두 수가 항상 서로 다르기 때문에, 이 경우 마법사들이 게임을 이겼다. $m = 2$이다.</p>
+<p>각 함수의 호출 순서가 실제 원탁의 배열 순서와 무관함을 관찰하면 좋다. 그레이더는 <code>morning</code> 함수의 파라미터가 고정된 순열이고, <code>afternoon</code>, <code>evening</code> 함수의 파라미터가 <code>morning</code>, <code>afternoon</code> 함수의 반환값이 라는 것을 만족하는 하에 함수 호출 순서들을 임의로 섞을 수 있다. 이러한 방식 외에도 <code>morning</code>, <code>afternoon</code>, <code>evening</code> 함수들이 서로 통신하지 못하도록 다양한 장치들이 구현되어 있다.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 첫 줄에 테스트 케이스의 수 $T$를 입력받는다. 그 후 $T$회에 걸쳐 다음과 같은 정보를 입력받는다:</p>
+<ul>
+<li>Line $1$: $N$</li>
+<li>Line $2$: $A[0]$ $A[1]$ $\cdots$ $A[N - 1]$</li>
+</ul>
+<p>$A[i]$는 게임이 시작되기 전 원탁에 올려진 종이에 적힌 정수들을 임의의 위치에서부터 반시계 방향 순서 대로 나열한 순열이다. $0 ≤ A[i] ≤ N - 1$이고 모든 $A[i]$는 서로 다름을 가정한다. Sample grader는 입력의 정당성을 확인하지는 않는다.</p>
+<p>Sample grader는 각 테스트 케이스에 대해서 다음을 출력한다.</p>
+<ul>
+<li>만약 <code>morning</code> 함수의 반환값이 $0$ 이상 $10^9$ 미만이 아닌 경우 한 줄에 <code>Wrong Answer [1]</code>를 출력한다.</li>
+<li>만약 <code>afternoon</code> 함수의 반환값이 $0$ 이상 $10^9$ 미만이 아닌 경우 한 줄에 <code>Wrong Answer [2]</code>를 출력한다.</li>
+<li>만약 <code>evening</code> 함수의 반환값이 $0$ 이상 $40$ 미만이 아닌 경우 한 줄에 <code>Wrong Answer [3]</code>를 출력한다.</li>
+<li>만약 <code>evening</code> 함수의 반환값이 원탁 위의 인접한 두 자리에 대해 같은 값을 반환한다면 한 줄에 <code>Wrong Answer [4]</code>를 출력한다.</li>
+<li>그 외 경우 두 줄을 출력한다. 첫 번째 줄에는 <code>Correct!</code> 가 적혀 있다. 두 번째 줄에는 $m = 10$ 와 같이 모든 테스트 케이스에 대한 $m$의 값이 적혀 있다.</li>
+</ul>
+<p><code>Wrong Answer</code>를 출력할 시, Sample grader는 즉시 종료된다.</p>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<h3>첨부</h3>
+<ul>
+<li>workshop_public.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2023 &gt; 1차 선발고사 4번</p><ul><li>문제를 만든 사람: koosaga</li></ul></section>
 <section data-kind="judge-info"><ul>

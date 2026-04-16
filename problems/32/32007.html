@@ -17,6 +17,72 @@
 <li>For $1 ≤ i ≤ M - 1$, array $S[i]$ is a permutation of $1, 2, \dots , N - 1$.</li>
 <li>It is guaranteed that $F$ describes a rooted tree with node $0$ being the root.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>11</td><td><p>$M = 1$, $N ≤ 10$, $\sum N ≤ 30$.</p>
+</td></tr><tr><td>2</td><td>14</td><td><p>$N ≤ 10$, $\sum N ≤ 30$.</p>
+</td></tr><tr><td>3</td><td>5</td><td><p>$M = 1$, $N ≤ 1\, 000$, $\sum N ≤ 2\, 000$, $F[i] = i - 1$.</p>
+</td></tr><tr><td>4</td><td>9</td><td><p>$M = 1$, $N ≤ 1\, 000$, $\sum N ≤ 2\, 000$.</p>
+</td></tr><tr><td>5</td><td>5</td><td><p>$N ≤ 1\, 000$, $\sum N ≤ 2\, 000$, $F[i] = i - 1$.</p>
+</td></tr><tr><td>6</td><td>11</td><td><p>$N ≤ 1\, 000$, $\sum N ≤ 2\, 000$.</p>
+</td></tr><tr><td>7</td><td>9</td><td><p>$M = 1$, $F[i] = i - 1$.</p>
+</td></tr><tr><td>8</td><td>11</td><td><p>$M = 1$.</p>
+</td></tr><tr><td>9</td><td>9</td><td><p>$F[i] = i - 1$.</p>
+</td></tr><tr><td>10</td><td>16</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>You need to implement the following function:</p>
+<pre>
+int solve(int N, int M, std::vector&lt;int&gt; F, std::vector&lt;std::vector&lt;int&gt;&gt; S);</pre>
+<ul>
+<li>$N$: The number of nodes of the ancient tree.</li>
+<li>$M$: The number of volunteers.</li>
+<li>$F$: An integer array with a length of $N$. For $1 ≤ i ≤ N - 1$, $F[i]$ represents the index of the parent node of node $i$. $F[0]$ is always $-1$.</li>
+<li>$S$: An array containing $M$ arrays. Each element of $S$ is an integer array with a length of $N - 1$. $S[i][j]$ represents The $j$-th index recorded by volunteer $i$ (starting from $0$).</li>
+<li>The function must return an integer that represents the maximum possible value of $K$ (i.e. the feasible maximum number of leaf-falling days) according to the above rules.</li>
+<li>For each test case, the grader may call this function for more than once. Each call should be processed as a separately new scenario.</li>
+</ul>
+<p>Note: Since the function will be called more than once, contestants need to pay attention to the impact of the remaining data of the previous call on the current call, especially the state stored in global variables.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<p>Consider the following call:</p>
+<pre>
+solve(3, 1, {-1, 0, 0}, {{1, 2}});</pre>
+<p>The corresponding tree is shown below:</p>
+<p><img alt="" src="./assets/32007/8e57c3c2-df58-45bd-a3ed-59eb46d62623"/></p>
+<p>Leaves $1$ and $2$ may fall on the same day, or $1$ may fall first on the first day, followed by $2$ on the second day. The leaf-falling days lasts no more than $2$ days.</p>
+<p>Therefore, the procedure should return $2$.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex2">
+<p>Consider the following call:</p>
+<pre>
+solve(5, 2, {-1, 0, 0, 1, 1}, {{1, 2, 3, 4}, {4, 1, 2, 3}});</pre>
+<p>The corresponding tree is shown below:</p>
+<p><img alt="" src="./assets/32007/4591a6d2-c2db-4c86-9799-8c1ee8a451fa"/></p>
+<p>Assuming there are at least $2$ leaf-falling days, according to the volunteers' records, leaf $4$ will fall on different days (the first and last), which is contradictory.</p>
+<p>Therefore, the procedure should return $1$.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>Line $1$: $T$</li>
+</ul>
+<p>For each of the following $T$ test cases:</p>
+<ul>
+<li>Line $1$: $N$ $M$</li>
+<li>Line $2$: $F[1]$ $F[2]$ $\cdots$ $F[N - 1$]</li>
+<li>Line $3 + i$ ($0 ≤ i ≤ M - 1$): $S[i][0]$ $S[i][1]$ $S[i][2]$ $\cdots$ $S[i][N - 2]$</li>
+</ul>
+<p>The sample grader prints your answers in the following format:</p>
+<p>For each test cases:</p>
+<ul>
+<li>Line $1$: the return value of <code>solve</code></li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>compile_cpp.sh run_cpp.sh september.cpp september.h stub.cpp</li>
+<li>sample-1.in sample-1.out sample-2.in sample-2.out</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2024 A번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

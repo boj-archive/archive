@@ -59,9 +59,20 @@ FOUND
 
 5
 </pre>
+<div data-kind="sample-explain"><p><img alt="" src="./assets/16662/79b16f00-3de2-4e17-9166-4cb2d42a98e8"/></p></div>
 </div>
 </section>
 <section data-kind="hint"><p>Empty lines are added to the standard input and the standard output examples for clarity only. They are not present during the actual interaction.</p></section>
+<section data-kind="custom" data-custom-id="protocol">
+<p>First, the testing system writes a line with two integers n and m (1 ≤ n ≤ 500; 0 ≤ m ≤ 500). Here n is the number of vertices in the graph. Vertices are numbered from 1 to n. Edges of the graph are represented by a set of edge-distinct paths, where m is the number of such paths. Each of the following m lines contains a path in the graph. A path starts with an integer k<sub>i</sub> (2 ≤ k<sub>i</sub> ≤ 500) followed by k<sub>i</sub> integers from 1 to n. These k<sub>i</sub> integers represent vertices of a path. Adjacent vertices in a path are distinct. The path can go to the same vertex multiple times, but every edge is traversed exactly once in the whole input. The graph in the input is a cactus.</p>
+<p>To prove that your program can find a secret vertex in at most 10 queries, you need to do that n times. Each time testing system picks some vertex before interacting with your program. Your program makes guesses by writing lines with a single number u (1 ≤ u ≤ n).</p>
+<p>Testing system responds by writing lines with one of the two responses:</p>
+<ul>
+<li>“FOUND” — means that your guess is correct. After that, your program should proceed to the next test case or terminate if n vertices were already guessed.</li>
+<li>“GO w” — means that your guess is incorrect, but now you know that the distance from vertex w to the secret vertex is less than the distance from u. It is guaranteed that vertices u and w are connected by an edge.</li>
+</ul>
+<p>Do not forget to flush the output after each guess!</p>
+</section>
 <section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NERC 2018 C번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

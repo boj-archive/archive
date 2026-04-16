@@ -20,12 +20,71 @@
 <li>The set of all royal roads is a golden set.</li>
 <li><code>find_roads</code> should call <code>count_common_roads</code> at most $q$ times. In each call, the set of roads specified by $r$ should be a golden set.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>13</td><td><p>$n \leq 7$, $q = 30\,000$</p>
+</td></tr><tr><td>2</td><td>17</td><td><p>$n \leq 50$, $q = 30\,000$</p>
+</td></tr><tr><td>3</td><td>21</td><td><p>$n \leq 240$, $q = 30\,000$</p>
+</td></tr><tr><td>4</td><td>19</td><td><p>$q = 12\,000$ and there is a road between every pair of cities</p>
+</td></tr><tr><td>5</td><td>30</td><td><p>$q = 8000$</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+<code>int[] find_roads(int n, int[] u, int[] v)
+</code></pre>
+<ul>
+<li>$n$: number of cities,</li>
+<li>$u$ and $v$: arrays of length $m$. For all $0 \leq i \leq m-1$, $u[i]$ and $v[i]$ are the cities connected by road $i$.</li>
+<li>This procedure should return an array of length $n-1$ containing the labels of the royal roads (in an arbitrary order).</li>
+</ul>
+<p>Your solution can make at most $q$ calls to the following grader procedure:</p>
+<pre>
+<code>int count_common_roads(int[] r)
+</code></pre>
+<ul>
+<li>$r$: array of length $n-1$ containing the labels of roads in a golden set (in an arbitrary order).</li>
+<li>This procedure returns the number of royal roads in $r$.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<pre>
+<code>find_roads(4, [0, 0, 0, 1, 1, 2], [1, 2, 3, 2, 3, 3])
+</code></pre>
+<p><img alt="" src="./assets/20080/fc29532d-8a82-4a2c-9d1a-2ca6ddfcf798"/></p>
+<p>In this example there are $4$ cities and $6$ roads. We denote by $(a, b)$ a road connecting cities $a$ and $b$. The roads are labeled from $0$ to $5$ in the following order: $(0, 1)$, $(0, 2)$, $(0, 3)$, $(1, 2)$, $(1, 3)$, and $(2, 3)$. Every golden set has $n-1=3$ roads.</p>
+<p>Assume that the royal roads are the roads labeled $0$, $1$, and $5$, that is, the roads $(0, 1)$, $(0, 2)$, and $(2, 3)$. Then:</p>
+<ul>
+<li><code>count_common_roads([0, 1, 2])</code> returns $2$. This query is about roads labeled $0, 1$, and $2$, that is, roads $(0, 1)$, $(0, 2)$ and $(0,3)$. Two of them are royal roads.</li>
+<li><code>count_common_roads([5, 1, 0])</code> returns $3$. This query is about the set of all royal roads.</li>
+</ul>
+<p>The procedure <code>find_roads</code> should return <code>[5, 1, 0]</code> or any other array of length $3$ that contains these three elements.</p>
+<p>Note that the following calls are not allowed:</p>
+<ul>
+<li><code>count_common_roads([0, 1])</code>: here the length of $r$ is not $3$.</li>
+<li><code>count_common_roads([0, 1, 3])</code>: here $r$ does not describe a golden set, because it is impossible to travel from city $0$ to $3$ only using the roads $(0,1)$, $(0,2)$, $(1,2)$.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $\;\; n \;\; m$</li>
+<li>line $2 + i$ (for all $0 \leq i \leq m-1$): $\;\; u[i] \;\; v[i]$</li>
+<li>line $2 + m$: $\;\; s[0] \;\; s[1] \; \ldots\; s[n-2]$</li>
+</ul>
+<p>Here, $s[0], s[1], \ldots, s[n-2]$ are the labels of the royal roads.</p>
+<p>The sample grader outputs <code>YES</code>, if <code>find_roads</code> calls <code>count_common_roads</code> at most $30\,000$ times, and returns the correct set of royal roads. Otherwise, it outputs <code>NO</code>.</p>
+<p>Beware that the procedure <code>count_common_roads</code> in the sample grader does not check whether $r$ has all properties of a golden set. Instead, it counts and returns the number of labels of royal roads in the array $r$. However, if the program you submit calls <code>count_common_roads</code> with a set of labels that does not describe a golden set, the grading verdict will be 'Wrong Answer'.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>simurgh.h</li>
 <li>simurgh.cpp</li>
 <li>grader.cpp</li>
 <li>01.in</li>
-</ul></section>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="technote">
+<p>The procedure <code>count_common_roads</code> in C++ uses the <em>pass by reference</em> method for efficiency reasons. You can still call the procedure in the usual way. The grader is guaranteed not to change the value of $r$.</p>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2017 &gt; Day 2 5번</p><ul><li>문제를 만든 사람: Saeed Seddighin</li></ul></section>
 <section data-kind="judge-info"><ul>

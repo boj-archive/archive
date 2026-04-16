@@ -15,6 +15,22 @@
 <p>Во второй строке входных данных задана непустая строка $p$, состоящая из строчных букв английского алфавита.</p>
 <p>В следующих $n$ строках находятся описания блоков в описанном в условии формате. Для блоков первого типа приписываемая строка $w$ непуста, сумма длин всех строк $w$ в блоках первого типа не превышает $2 \cdot 10^5$. Для блоков второго типа в строке $t$ к моменту обработки этого блока находится не менее $pos$ символов. Длина распакованного текста не превышает $10^{15}$ символов.</p></section>
 <section data-kind="output"><p>Выведите одно целое число --- количество вхождений строки $p$ в текст.</p></section>
+<section data-kind="subtask"><div><p>Обозначим длину текста $t$ после обработки $i$ блоков как $L_i$.</p>
+<p>Обозначим тип $i$-го блока как $type_i$. Если $type_i = 2$, то обозначим параметры этого блока как $pos_i$ и $len_i$.</p>
+</div><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>6</td><td><p>$m \le 2\,000$, $n = 1$, $L_n \le 1\,000$</p>
+</td></tr><tr><td>2</td><td>10</td><td><p>$m \le 10^5$, $n \le 2\,000$, $L_n \le 10^{6}$</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>$m \le 2\,000$, $n \le 2\,000$, $L_n \le 10^{10}$, кроме первого блока, $type_i=2$, $pos_i=1$, $len_i$ делится на $L_1$</p>
+</td></tr><tr><td>4</td><td>10</td><td><p>$m \le 2\,000$, $n \le 2\,000$, $L_n \le 10^{10}$, $pos_i = L_{i-1}$</p>
+</td></tr><tr><td>5</td><td>10</td><td><p>$m \le 20$, $n \le 2\,000$, $L_n \le 10^{10}$, $pos_i=1, len_i \le 10^7$</p>
+</td></tr><tr><td>6</td><td>4</td><td><p>$m \le 2\,000$, $n \le 2\,000$, $L_n \le 10^{10}$, $pos_i=1, len_i \le 10^7$</p>
+</td></tr><tr><td>7</td><td>10</td><td><p>$m \le 20$, $n \le 20$, $L_n \le 10^{10}$, $p$ состоит из букв <code>&lt;&lt;a&gt;&gt;</code>, $pos_i + len_i - 1 \le L_{i-1}$</p>
+</td></tr><tr><td>8</td><td>6</td><td><p>$m \le 20$, $n \le 20$, $L_n \le 10^{10}$, $pos_i + len_i - 1 \le L_{i-1}$</p>
+</td></tr><tr><td>9</td><td>2</td><td><p>$m = 1$, $n \le 2\,000$, $L_n \le 10^{10}$, $p$ состоит из букв <code>&lt;&lt;a&gt;&gt;</code></p>
+</td></tr><tr><td>10</td><td>4</td><td><p>$m \le 20$, $n \le 2\,000$, $L_n \le 10^{10}$, $p$ состоит из букв <code>&lt;&lt;a&gt;&gt;</code></p>
+</td></tr><tr><td>11</td><td>5</td><td><p>$m \le 20$, $n \le 2\,000$, $L_n \le 10^{10}$</p>
+</td></tr><tr><td>12</td><td>14</td><td><p>$m \le 10^5$, $n \le 2\,000$, $L_n \le 10^{10}$</p>
+</td></tr><tr><td>13</td><td>9</td><td><p>$m \le 2 \cdot 10^5$, $n \le 10\,000$, $L_n \le 10^{15}$</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">3 4
@@ -31,6 +47,10 @@ aba
 <section data-kind="hint"><p>При распаковке файла в примере последовательно получаются следующие строки:</p>
 <p>&lt;&lt;&gt;&gt; $\to$ &lt;&lt;<code>ab</code>&gt;&gt; $\to$ &lt;&lt;<code>ababa</code>&gt;&gt; $\to$ &lt;&lt;<code>ababaaba</code>&gt;&gt; $\to$ &lt;&lt;<code>ababaabaababaaba</code>&gt;&gt;.</p>
 <p>Строка &lt;&lt;<code>aba</code>&gt;&gt; входит как подстрока в результирующую строку &lt;&lt;<code>ababaabaababaaba</code>&gt;&gt; $6$ раз.</p></section>
+<section data-kind="custom" data-custom-id="subtask_scoring_b">
+<p>Обозначим длину текста $t$ после обработки $i$ блоков как $L_i$.</p>
+<p>Обозначим тип $i$-го блока как $type_i$. Если $type_i = 2$, то обозначим параметры этого блока как $pos_i$ и $len_i$.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russian Olympiad in Informatics 2019 8번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

@@ -8,6 +8,27 @@
 <li>$1 ≤ N, M ≤ 2 \times 10^5$</li>
 <li>$0 ≤ A_i, B_j &lt; \min{(N, M)}$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$N, M ≤ 10^4$</p>
+</td></tr><tr><td>2</td><td>90</td><td><p>$N, M ≤ 2 \times 10^5$</p>
+</td></tr></tbody></table></div><div><p>The score you receive for a given subtask depends on the maximum length $L$ of a hint your program has generated for a test in that subtask. The part of the points that you receive for the subtask will be: $$\min{\left( \left( \frac{640}{L+1}\right)^{0.3}, 1 \right)}\text{.}$$</p>
+</div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>Your function <code>genHint</code> needs to have the following prototype:</p>
+<pre>
+std::vector genHint(const std::vector&amp; a, const std::vector&amp; b, const std::vector&amp; sol);</pre>
+<p>It will get called only once and receive as arguments the two given sequences and an optimal solution. It should return a hint, which will be sent to your other function.</p>
+<p>Your function <code>solve</code> needs to have the following prototype:</p>
+<pre>
+std::vector solve(const std::vector&amp; a, const std::vector&amp; b, const std::vector&amp; hint);</pre>
+<p>It will get called only once and receive as arguments the two given sequences and the hint that your other function returned. It should return an optimal solution.</p>
+<p>Besides these two functions, your program may have any sort of auxiliary functions, classes, variables, etc. However, it <strong>must not</strong> contain a <code>main</code> function and it <strong>must</strong> include the header file <code>hint.h</code>. <strong>Note that on the grading system your two functions will be called in separate instances of your program, running in separate processes.</strong> This means you will not be able to share any global state between the runs of the two functions.</p>
+</section>
+<section data-kind="custom" data-custom-id="local">
+<p>You are given the file <code>Lgrader.cpp</code>, which you can compile together with your program to test it. It will read $N$ and $M$, followed by $A$ and $B$. After that it will read the optimal solution length $K$ and an optimal solution $C$. It will output the length of the hint from your hint function, as well as the solution that your solve function returned. Note that, unlike in the official grading system, the local grader does not run your functions in separate processes.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>The score you receive for a given subtask depends on the maximum length $L$ of a hint your program has generated for a test in that subtask. The part of the points that you receive for the subtask will be: $$\min{\left( \left( \frac{640}{L+1}\right)^{0.3}, 1 \right)}\text{.}$$</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2021 &gt; Group A (Seniors) 4번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

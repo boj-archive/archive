@@ -20,6 +20,32 @@ LFFRFRR
 </pre>
 <pre data-kind="sample-output">3
 </pre>
+<div data-kind="sample-explain"><p>If you make no changes to the string, Bessie will hit two targets:</p>
+<pre>
+Command | Position | Total Targets Hit
+--------+----------+-------------------
+Start   |  0       | 0 
+L       | -1       | 0
+F       | -1       | 1
+F       | -1       | 1 (can't destroy target more than once)
+R       |  0       | 1
+F       |  0       | 2
+R       |  1       | 2
+R       |  2       | 2
+</pre>
+<p>If you change the last command from R to F, Bessie will hit all three targets:</p>
+<pre>
+Command | Position | Total Targets Hit
+--------+----------+-------------------
+Start   |  0       | 0 
+L       | -1       | 0
+F       | -1       | 1
+F       | -1       | 1 (can't destroy target more than once)
+R       |  0       | 1
+F       |  0       | 2
+R       |  1       | 2
+F       |  1       | 3
+</pre></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">1 5
@@ -28,6 +54,7 @@ FFFFF
 </pre>
 <pre data-kind="sample-output">1
 </pre>
+<div data-kind="sample-explain"><p>If the commands are left unchanged, the only target at 0 will be destroyed. Since a target cannot be destroyed multiple times, the answer is 1.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">5 6

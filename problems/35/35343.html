@@ -21,6 +21,111 @@
 <li>모든 $i$에 대해 $1 \le C[i] \le 10^9$ ($0 \le i \le N-2$)</li>
 <li>모든 $i$에 대해 $0 \le D[i] \le 1$ ($0 \le i \le N-2$)</li>
 </ul></section>
+<section data-kind="subtask"><div><p>트리에서의 두 정점 사이의 거리를 두 정점을 잇는 유일한 경로를 구성하는 간선들의 길이 합이라 정의하자.</p>
+</div><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$N \le 7$</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>자식이 $2$개인 모든 정점 $v$에 대해 $v$의 자식 중 하나는 자식이 $0$개이다.</p>
+</td></tr><tr><td>3</td><td>21</td><td><p>$N \le 5000$, 자식이 $0$개인 모든 정점 $v$에 대해 $0$번 정점과 $v$의 거리는 $K$ ($\le 2500$)로 동일하다.</p>
+</td></tr><tr><td>4</td><td>29</td><td><p>$N \le 5000$, 모든 정점 $v$에 대해 $0$번 정점과 $v$의 거리는 $2500$ 이하이다.</p>
+</td></tr><tr><td>5</td><td>32</td><td><p>추가적인 제약조건이 없다.</p>
+</td></tr></tbody></table></div><div><p>서브태스크 3은 격자 깊이가 정확히 $K$인 트리 그리기가 존재하지 않으면 <code>compute_min_depth</code>가 $-1$을 반환해도 정답으로 인정한다. 보다 정확하게는:</p>
+<ul>
+<li>격자 깊이가 $K$인 트리 그리기가 <strong>존재하는</strong> 테스트 케이스:
+
+<ul>
+<li>$K$를 반환한 경우 만점을 받는다.</li>
+<li>그 외의 경우, $0$점을 받는다.</li>
+</ul>
+</li>
+<li>격자 깊이가 $K$인 트리 그리기가 <strong>존재하지 않는</strong> 테스트 케이스:
+<ul>
+<li>최소 격자 깊이를 반환한 경우, 만점을 받는다.</li>
+<li>$-1$을 반환한 경우, 만점을 받는다.</li>
+<li>그 외의 경우, $0$점을 받는다.</li>
+</ul>
+</li>
+</ul>
+<p>서브태스크 3에서는 자식이 $0$개인 모든 정점 $v$에 대해 $0$번 정점과 $v$의 거리가 동일하며, 그 거리가 $K$임을 유념하자.</p>
+</div></section>
+<section data-kind="custom" data-custom-id="func">
+<h3>함수 목록 및 정의</h3>
+<p>다음 함수를 구현해야 한다.</p>
+<pre>
+long long compute_min_depth(int N, vector&lt;int&gt; P, vector &lt;int&gt; C, vector&lt;int&gt; D)</pre>
+<ul>
+<li>$N$: 정점의 개수</li>
+<li>$P$, $C$, $D$: 크기가 $N-1$인 정수 배열. 모든 $1 \le i \le N-1$에 대해, $i$번 정점의 부모는 $P[i-1]$번 정점이다. $i$번 정점과 부모를 잇는 간선을 $e$라 할 때 $c_e = C[i-1]$이다. $D[i-1] = 0$이면 $i$번 정점은 부모 정점의 왼쪽 자식이고, $D[i-1] = 1$이면 $i$번 정점은 부모 정점의 오른쪽 자식이다.</li>
+<li>조건을 만족하는 트리 그리기는 항상 존재함을 증명할 수 있다. 이 함수는 그 중 격자 깊이의 최솟값을 반환해야 한다.</li>
+<li>이 함수는 단 한 번만 호출된다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_b">
+<p>트리에서의 두 정점 사이의 거리를 두 정점을 잇는 유일한 경로를 구성하는 간선들의 길이 합이라 정의하자.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>서브태스크 3은 격자 깊이가 정확히 $K$인 트리 그리기가 존재하지 않으면 <code>compute_min_depth</code>가 $-1$을 반환해도 정답으로 인정한다. 보다 정확하게는:</p>
+<ul>
+<li>격자 깊이가 $K$인 트리 그리기가 <strong>존재하는</strong> 테스트 케이스:
+
+<ul>
+<li>$K$를 반환한 경우 만점을 받는다.</li>
+<li>그 외의 경우, $0$점을 받는다.</li>
+</ul>
+</li>
+<li>격자 깊이가 $K$인 트리 그리기가 <strong>존재하지 않는</strong> 테스트 케이스:
+<ul>
+<li>최소 격자 깊이를 반환한 경우, 만점을 받는다.</li>
+<li>$-1$을 반환한 경우, 만점을 받는다.</li>
+<li>그 외의 경우, $0$점을 받는다.</li>
+</ul>
+</li>
+</ul>
+<p>서브태스크 3에서는 자식이 $0$개인 모든 정점 $v$에 대해 $0$번 정점과 $v$의 거리가 동일하며, 그 거리가 $K$임을 유념하자.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<h3>예제</h3>
+<p>예제 1</p>
+<p>다음 호출을 생각해보자:</p>
+<pre>
+compute_min_depth(5, [4, 0, 4, 0], [1, 2, 1, 1], [0, 1, 1, 0])</pre>
+<ul>
+<li>아래 그림과 같이 격자 깊이가 $2$가 되도록 트리를 그릴 수 있다.</li>
+</ul>
+<p><img alt="" src="./assets/35343/99e3fb37-2468-420a-8a04-b0d2946e5a34"/></p>
+<p>격자 깊이가 $2$ 미만이 되도록 하는 트리 그리기가 존재하지 않음을 증명할 수 있다.</p>
+<p>따라서 함수는 $2$를 반환해야 한다.</p>
+<p>예제 2</p>
+<p>다음 호출을 생각해보자:</p>
+<pre>
+compute_min_depth(9, [0, 0, 1, 1, 2, 2, 5, 5], [2, 1, 1, 1, 1, 1, 1, 1], [0, 1, 0, 1, 0, 1, 0, 1])</pre>
+<ul>
+<li>아래 그림과 같이 격자 깊이가 $4$인 트리를 그릴 수 있다.</li>
+</ul>
+<p><img alt="" src="./assets/35343/9a243825-35b0-4b89-b512-28f9bffdcd68"/></p>
+<p>따라서 함수는 $4$를 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>샘플 그레이더</h3>
+<p>샘플 그레이더의 입력 형식은 다음과 같다.</p>
+<ul>
+<li>line $1$: $N$</li>
+<li>모든 $0 \le i &lt; N-1$에 대해:
+<ul>
+<li>line $2+i$: $P[i]$ $C[i]$ $D[i]$</li>
+</ul>
+</li>
+</ul>
+<p>샘플 그레이더는 다음 형식으로 답을 출력한다:</p>
+<ul>
+<li>line $1$: <code>compute_min_depth</code>의 반환값</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<h3>첨부</h3>
+<ul>
+<li>grid.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2026 &gt; 1차 선발고사 3번</p><ul><li>문제를 만든 사람: azberjibiou</li></ul></section>
 <section data-kind="judge-info"><ul>

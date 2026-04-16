@@ -44,6 +44,14 @@
 <li>$1 ≤ L_k ≤ R_k ≤ M$ ($1 ≤ k ≤ Q$).</li>
 <li>$N$, $M$, $A_j$, $Q$, $L_k$, $R_k$ are integers.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>3</td><td><p>$N ≤ 300$, $M ≤ 300$, $Q = 1$.</p>
+</td></tr><tr><td>2</td><td>12</td><td><p>$N ≤ 7\,000$, $M ≤ 7\,000$, $Q = 1$.</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>$Q ≤ 5$.</p>
+</td></tr><tr><td>4</td><td>11</td><td><p>$N = 10$, and $C_i$ is <code>R</code> ($1 ≤ i ≤ N$).</p>
+</td></tr><tr><td>5</td><td>26</td><td><p>There exists an integer $t$ ($0 ≤ t ≤ N$) such that $C_i$ is <code>R</code> for every $i ≤ t$, and $C_i$ is <code>B</code> for every $i &gt; t$.</p>
+</td></tr><tr><td>6</td><td>17</td><td><p>$A_j ≤ 20$ or $A_j &gt; N - 20$ ($1 ≤ j ≤ M$).</p>
+</td></tr><tr><td>7</td><td>21</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">5 1
@@ -54,6 +62,23 @@ RBRRB
 </pre>
 <pre data-kind="sample-output">1
 </pre>
+<div data-kind="sample-explain"><p>The first experiment proceeds as follows.</p>
+<ol>
+<li>Bitaro pushes Button $1$, and ball is placed on Light tile $4$.</li>
+<li>Light tile $4$ becomes red. Since the original color of Light tile $4$ is red, the color of Light tile $4$ does not change.</li>
+<li>After that, the following operations are performed.
+	<ol>
+<li>Since the current color of Light tile $4$ is red, Light tile $4$ becomes blue, and the ball moves to Light tile $5$.</li>
+<li>Since the current color of Light tile $5$ is blue, Light tile $5$ becomes red, and the ball moves to Light tile $4$.</li>
+<li>Since the current color of Light tile $4$ is blue, Light tile $4$ becomes red, and the ball moves to Light tile $3$.</li>
+<li>Since the current color of Light tile $3$ is red, Light tile $3$ becomes blue, and the ball moves to Light tile $4$.</li>
+<li>Since the current color of Light tile $4$ is red, the color of Light tile $4$ becomes blue, and the ball moves to Light tile $5$.</li>
+<li>Since the current color of Light tile $5$ is red, the color of Light tile $5$ becomes blue, and the ball is removed.</li>
+</ol>
+</li>
+</ol>
+<p>After the experiment, Light tile $1$ is the only light tile whose current color is red. Therefore, output $1$.</p>
+<p>This sample input satisfies the constraints of Subtasks 1, 2, 3, 6, 7.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">5 3
@@ -66,6 +91,9 @@ RBRBR
 <pre data-kind="sample-output">5
 0
 </pre>
+<div data-kind="sample-explain"><p>For the first experiment, Light tiles $1$, $2$, $3$, $4$, $5$ are the light tiles whose current colors are red after the experiment. Since there are five such light tiles, output $5$.</p>
+<p>For the second experiment, there is no light tile whose current color is red after the experiment. Therefore, output $0$.</p>
+<p>This sample input satisfies the constraints of Subtasks 3, 6, 7.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">10 3
@@ -76,6 +104,7 @@ BBRRBRBRRB
 </pre>
 <pre data-kind="sample-output">2
 </pre>
+<div data-kind="sample-explain"><p>This sample input satisfies the constraints of Subtasks 1, 2, 3, 6, 7.</p></div>
 </div>
 <div data-kind="sample" data-index="4">
 <pre data-kind="sample-input">10 10
@@ -94,6 +123,7 @@ RRRRRRRRRR
 0
 9
 </pre>
+<div data-kind="sample-explain"><p>This sample input satisfies the constraints of Subtasks 3, 4, 5, 6, 7.</p></div>
 </div>
 <div data-kind="sample" data-index="5">
 <pre data-kind="sample-input">10 10
@@ -112,6 +142,7 @@ RRRBBBBBBB
 10
 7
 </pre>
+<div data-kind="sample-explain"><p>This sample input satisfies the constraints of Subtasks 3, 5, 6, 7.</p></div>
 </div>
 <div data-kind="sample" data-index="6">
 <pre data-kind="sample-input">30 10
@@ -140,6 +171,7 @@ RRRBBRBBBRBBBRBRBRRRRRBBBBRBRR
 12
 23
 </pre>
+<div data-kind="sample-explain"><p>This sample input satisfies the constraints of Subtasks 6, 7.</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

@@ -33,6 +33,10 @@ H W Q
 <li>q<sub>k</sub> = 2 のとき，1 ≦ x<sub>k</sub> ≦ H - 1，1 ≦ y<sub>k</sub> ≦ W - 1 (1 ≦ k ≦ Q)．</li>
 <li>入力される値はすべて整数である．</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>32</td><td><p>H = 2，W = 2，q<sub>k = 1</sub> (1 ≦ k ≦ Q)．</p>
+</td></tr><tr><td>2</td><td>32</td><td><p>q<sub>k = 1</sub> (1 ≦ k ≦ Q)．</p>
+</td></tr><tr><td>3</td><td>36</td><td><p>追加の制約はない．</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">5 5 4
@@ -47,6 +51,41 @@ H W Q
 0 0 0 0 0
 0 0 0 0 0
 </pre>
+<div data-kind="sample-explain"><p>4 回の操作を順に見ていく．</p>
+<p>1 回目の操作について，q<sub>1</sub> = 1 である．マス (2, 2)，(2, 3)，(3, 2)，(3, 3) はすべてマスキングテープで覆われていないので，色を 1 に変更する．</p>
+<p>このとき，紙は以下のようになっている．</p>
+<pre>
+0 0 0 0 0
+0 1 1 0 0
+0 1 1 0 0
+0 0 0 0 0
+0 0 0 0 0</pre>
+<p>2 回目の操作について，q<sub>2</sub> = 2 である．マス (1, 2)，(1, 3)，(2, 2)，(2, 3) をマスキングテープで覆う．</p>
+<p>このとき，紙は以下のようになっている．なお，マスキングテープで覆ったマスの色を表す整数の右に <code>*</code> を付けた．</p>
+<pre>
+0 0* 0* 0 0
+0 1* 1* 0 0
+0 1 1 0 0
+0 0 0 0 0
+0 0 0 0 0</pre>
+<p>3 回目の操作について，q<sub>3</sub> = 2 である．マス (3, 3)，(3, 4)，(4, 3)，(4, 4) をマスキングテープで覆う．</p>
+<p>このとき，紙は以下のようになっている．</p>
+<pre>
+0 0* 0* 0 0
+0 1* 1* 0 0
+0 1 1* 0* 0
+0 0 0* 0* 0
+0 0 0 0 0</pre>
+<p>4 回目の操作について，q<sub>4</sub> = 1 である．マス (1, 4)，(2, 4) はマスキングテープで覆われていないので，色を 5 に変更する．マス (1, 3)，(2, 3) はマスキングテープで覆われているので，何もしない．</p>
+<p>このとき，紙は以下のようになっている．</p>
+<pre>
+0 0* 0* 5 0
+0 1* 1* 5 0
+0 1 1* 0* 0
+0 0 0* 0* 0
+0 0 0 0 0</pre>
+<p>したがって，最終的な紙のすべてのマスの色は出力例のようになっている．</p>
+<p>この入出力例は小課題 3 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">5 5 3
@@ -60,6 +99,7 @@ H W Q
 0 0 3 3 0
 0 0 0 0 0
 </pre>
+<div data-kind="sample-explain"><p>この入出力例は小課題 2, 3 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">10 10 10
@@ -85,6 +125,7 @@ H W Q
 0 1 1 0 0 0 0 1 1 2
 0 1 1 0 0 0 0 0 2 2
 </pre>
+<div data-kind="sample-explain"><p>この入出力例は小課題 3 の制約を満たす．</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

@@ -11,6 +11,65 @@
 <li>If <code>A</code> is a mathematically valid sequence, then <code>(A)</code> is a mathematically valid sequence as well.</li>
 <li>If both <code>A</code> and <code>B</code> are mathematically valid sequences, then <code>AB</code> is also mathematically valid.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>14</td><td><p>1 ≤ N ≤ 1 000, Q = N<sup>2</sup>/4 , the whole password is a mathematically valid sequence.</p>
+</td></tr><tr><td>2</td><td>7</td><td><p>1 ≤ N ≤ 1 000, Q = N<sup>2</sup>/4</p>
+</td></tr><tr><td>3</td><td>57</td><td><p>1 ≤ N ≤ 100 000, Q = N − 1, the whole password is a mathematically valid sequence.</p>
+</td></tr><tr><td>4</td><td>22</td><td><p>1 ≤ N ≤ 100 000, Q = N − 1</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="interaction">
+<p>This is an interactive task. Your program must communicate with a program made by the organizers which simulates the functionality of a <strong>fictitious</strong> insecure CIA server from the task description.</p>
+<p>Before interaction, your program should read an even integer N and an integer Q from the standard input. The meaning of both numbers is described in the task statement.</p>
+<p>After that, your program can send query requests by writing to the standard output. Each query must be printed in a separate line and have the form “<code>? a b</code>”, where 1 ≤ a ≤ b ≤ N holds. After each query has been written, your program should <strong>flush</strong> the output and read the <em>answer</em> from the standard input. The answer is a 1 if the interval of the password starting from a-th and ending at the b-th character forms a mathematically valid sequence of parentheses. Otherwise, the answer is 0. Your program can make at most Q such queries.</p>
+<p>After your program has deduced the secret password, it should write a line to the standard output in the form “<code>! x<sub>1</sub>x<sub>2</sub>...x<sub>N</sub></code>”, where characters x<sub>1</sub>, x<sub>2</sub>, . . . , x<sub>N</sub> represent the characters of the secret password. After that, your program should flush the output once more and gracefully terminate its execution.</p>
+<p><strong>Note:</strong> You can download the sample source code from the judging system that correctly interact with the CIA server, including the output flush.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<table>
+<tbody>
+<tr>
+<th>Input</th>
+<th>Output</th>
+<th>Comment</th>
+</tr>
+<tr>
+<td> </td>
+<td>6 9</td>
+<td>The secret password is <code>((()))</code> of length 6, and a program may ask at most 9 queries.</td>
+</tr>
+<tr>
+<td><code>? 1 6</code></td>
+<td>1</td>
+<td>The whole password is mathematically valid.</td>
+</tr>
+<tr>
+<td><code>? 1 2</code></td>
+<td>0</td>
+<td><code>((</code> isn’t mathematically valid</td>
+</tr>
+<tr>
+<td><code>? 2 4</code></td>
+<td>0</td>
+<td><code>(()</code> isn’t mathematically valid</td>
+</tr>
+<tr>
+<td><code>? 2 5</code></td>
+<td>1</td>
+<td><code>(())</code> is mathematically valid</td>
+</tr>
+<tr>
+<td><code>? 3 4</code></td>
+<td>1</td>
+<td><code>()</code> is mathematically valid</td>
+</tr>
+<tr>
+<td><code>! ((()))</code></td>
+<td> </td>
+<td>The password is correctly deduced and CIA is compromised.</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2020 &gt; Croatian Olympiad in Informatics 2020 4번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

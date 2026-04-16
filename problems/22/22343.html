@@ -46,6 +46,23 @@
 <li>하나의 입력에서 주어지는 모든 테스트 케이스의 A의 길이의 합은 3 000 000 이하이다.</li>
 <li>하나의 입력에서 주어지는 모든 테스트 케이스의 B의 길이의 합은 3 000 000 이하이다.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>3</td><td><p>A의 길이와 B의 길이는 각각 6 이하이다.</p>
+</td></tr><tr><td>2</td><td>23</td><td><p>A의 길이와 B의 길이는 각각 50 이하이다.</p>
+</td></tr><tr><td>3</td><td>13</td><td><ul>
+<li>여는 괄호와 닫는 괄호의 개수가 같고 모든 닫는 괄호가 모든 여는 괄호의 뒤에 있는 괄호열을 <strong>단순 괄호열</strong>이라고 하자.
+	<ul>
+<li>예를 들어 <code>()</code>, <code>(())</code>, <code>((()))</code>, <code>(((((())))))</code>는 단순 괄호열이다.</li>
+</ul>
+</li>
+<li>A와 B는 각각 <strong>길이가 서로 다른</strong> 단순 괄호열 한 개 이상을 이어 붙여 만든 괄호열이다.
+	<ul>
+<li>예를 들어 <code>()(())</code>, <code>(((())))()((()))</code>와 같은 문자열이 주어질 수 있다.</li>
+<li><code>(())()(())</code>는 단순 괄호열을 이어 붙여 만든 문자열이지만, 길이가 서로 같은 단순 괄호열 <code>(())</code>이 두 번 붙어 있기 때문에, 이 부분문제에서는 주어지지 않는다.</li>
+</ul>
+</li>
+</ul>
+</td></tr><tr><td>4</td><td>61</td><td><p>추가 제약 조건 없음.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">1
@@ -54,6 +71,7 @@
 </pre>
 <pre data-kind="sample-output">=
 </pre>
+<div data-kind="sample-explain"><p>f[A] = f[<code>(())</code>] = 2이고, f[B] = f[<code>()()</code>] = 2이므로, f[A] = f[B]이다.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">1
@@ -62,6 +80,7 @@
 </pre>
 <pre data-kind="sample-output">&lt;
 </pre>
+<div data-kind="sample-explain"><p>f[A] = f[<code>()()()</code>] = 3이고, f[B] = f[<code>(()())</code>] = 4이므로, f[A] &lt; f[B]이다.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">2
@@ -73,6 +92,8 @@
 <pre data-kind="sample-output">&gt;
 &gt;
 </pre>
+<div data-kind="sample-explain"><p>첫 번째 테스트 케이스: f[A] = f[<code>((()))</code>] = 4이고, f[B] = f[<code>()(())</code>] = 3이므로, f[A] &gt; f[B]이다.</p>
+<p>두 번째 테스트 케이스: f[A] = f[<code>(((())))</code>] = 8이고, f[B] = f[<code>()()()()()</code>] = 5이므로, f[A] &gt; f[B] 이다.</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

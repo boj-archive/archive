@@ -22,6 +22,13 @@
 </pre>
 <pre data-kind="sample-output">1 4 3 0 2
 </pre>
+<div data-kind="sample-explain"><p>First, we note that our proposed ordering [1, 4, 3, 0, 2] is indeed a permutation (that is, every integer from 0 to 4 appears exactly once). Then, we check the RMQs:</p>
+<ul>
+<li>The first RMQ (L = 0, R = 2) refers to the subarray [1, 4, 3]. The smallest tag number within that range is 1.</li>
+<li>The second RMQ refers to the subarray [4, 3, 0]. The smallest tag number within that range is 0.</li>
+<li>The third RMQ refers to the subarray [4, 3, 0, 2]. The smallest tag number within that range is 0.</li>
+</ul>
+<p>Since all answers coincide with Coco’s answers, [1, 4, 3, 0, 2] is indeed a valid solution.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">3 2
@@ -30,6 +37,7 @@
 </pre>
 <pre data-kind="sample-output">-1 -1 -1
 </pre>
+<div data-kind="sample-explain"><p>If the 0-th cow were in position 0 or 1, the answer to the first RMQ would be 0 instead of 1. If the 0-th cow were in position 2, the answer to the second RMQ would be 0 instead of 1. Thus, it is impossible to order the cows such that all RMQs are satisfied.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (Singapore) &gt; NOI 2017 4번</p></section>

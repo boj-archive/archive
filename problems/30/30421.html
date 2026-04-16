@@ -33,7 +33,36 @@
 </pre>
 <pre data-kind="sample-output">3
 </pre>
+<div data-kind="sample-explain"><p>In this sample, there are three ways to select the non-tree edges: selecting only the edge $(1, 3)$, selecting only the edge $(2, 4)$, or not selecting any non-tree edges. If we select only the edge $(1, 3)$, or do not select any non-tree edges, we can show that $T$ is a $3$-dfs tree of $G$. The specified search order is as follows:</p>
+<ul>
+<li>Put $3$ into the stack $S$. At this time, $S = [3]$.</li>
+<li>Mark $3$ as "visited".</li>
+<li>Since $3$ is adjacent to $2$ and $2$ is "unvisited", put $2$ into the stack $S$ and add $(3,2)$ to tree $T$. At this time, $S = [3, 2]$.</li>
+<li>Mark $2$ as "visited".</li>
+<li>Since $2$ is adjacent to $1$ and $1$ is "unvisited", put $1$ into stack $S$ and add $(2,1)$ to tree $T$. At this time, $S = [3, 2, 1]$.</li>
+<li>Since all the vertices adjacent to $1$ are "visited", pop $1$ off the stack. At this time, $S = [3, 2]$.</li>
+<li>Since all the vertices adjacent to $2$ are "visited", pop $2$ off the stack. At this time, $S = [3]$.</li>
+<li>Since $3$ is adjacent to $4$ and $4$ is "unvisited", put $4$ into stack $S$ and add $(3,4)$ to tree T. At this time, $S = [3, 4]$.</li>
+<li>Since all the vertices adjacent to $4$ are "visited", pop $4$ off the stack. At this time, $S = [3]$.</li>
+<li>Since all the vertices adjacent to $3$ are "visited", pop $3$ off the stack and $S$ becomes empty again.</li>
+</ul>
+<p>If we select only the edge $(2,4)$, we can show that $T $ is a $2$-dfs tree of $G$. The specified search order is as follows:</p>
+<ul>
+<li>Put $2$ into stack $S$. At this time, $S = [2]$.</li>
+<li>Mark $2$ as "visited".</li>
+<li>Since $2$ is adjacent to $3$ and $3$ is "unvisited", put $3$ into the stack $S$, and add $(2,3)$ to tree $T$. At this time, $S = [2,3]$.</li>
+<li>Mark $3$ as "visited".</li>
+<li>Since $3$ is adjacent to $4$ and $4$ is "unvisited", put $4$ into the stack $S$, and add $(3,4)$ to tree $T$. At this time, $S = [2,3,4]$.</li>
+<li>Since all the neighboring vertices of $4$ are "visited", pop $4$ out of the stack. At this time, $S = [2,3]$.</li>
+<li>Since all the neighboring vertices of $3$ are "visited", pop $3$ out of the stack. At this time, $S = [2]$.</li>
+<li>Since $2$ is adjacent to $1$ and $1$ is "unvisited", put $1$ into the stack $S$, and add $(2,1)$ to tree T. At this time, $S = [2,1]$.</li>
+<li>Since all the neighboring vertices of $1$ are "visited", pop $1$ out of the stack. At this time, $S = [2]$.</li>
+<li>Since all the neighboring vertices of $2$ are "visited", pop $2$ out of the stack and $S$ becomes empty again.</li>
+</ul></div>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<p>samples.zip</p>
 </section>
 <section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2023 3번</p></section>
 </article>

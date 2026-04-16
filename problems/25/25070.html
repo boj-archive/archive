@@ -24,6 +24,66 @@
 </pre>
 <pre data-kind="sample-output">9
 </pre>
+<div data-kind="sample-explain"><p>The possible combinations are given below:</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>$X_0$</th>
+<th>$Y_0$</th>
+<th>Feasible $p$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>--</code></td>
+<td><code>--</code></td>
+<td>0,1</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>0-</code></td>
+<td><code>1-</code></td>
+<td rowspan="8">0</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>1-</code></td>
+<td><code>1-</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>-0</code></td>
+<td><code>-1</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>-1</code></td>
+<td><code>-0</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>00</code></td>
+<td><code>11</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>10</code></td>
+<td><code>11</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>01</code></td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>11</code></td>
+<td><code>10</code></td>
+</tr>
+</tbody>
+</table></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">3 2
@@ -32,6 +92,17 @@
 </pre>
 <pre data-kind="sample-output">1468
 </pre>
+<div data-kind="sample-explain"><p>We may compute the answer to this sample case using the inclusion-exclusion principle.</p>
+<ol>
+<li>When $p = 0$ is a feasible solution (i.e. after executing all the operations, all constraints are satisfied), then for square 0 of the first robot, either both the input and the output are empty, or the target output is 1. There are 3 possibilities. For square 1, either both the input and the output are empty, or the target output is 0, and there are 3 possibilities. Finally, for square 2, either both the input and the output are empty, or the input and the output are identical (since no operations are done for this square), and there are 3 possibilities. There are 27 possibilities for the first robot. For the second robot, for square 0 either both the input and the output are empty or the input and the target output are different. There are three possibilities. There are also 3 possibilities for square 1 and 2, so there are 27 possibilities for the second robot. In total, there shall be $27 \times 27 = 729$ combinations.</li>
+<li>When $p = 1$ is a feasible solution, then for each of the three squares of the first tape (i.e. the tape of the first robot), there are three possibilities: for square 0 either the input and the output are empty or they are identical; for square 1 either both the input and the output are empty or the target output is 1; for square 2 either both the input and the output are empty or the output is 0. There are 27 possibilities for the first robot. For the second robot, for square 1 either both the input and the output are empty or they are different, so there are 3 possibilities. For square 0 and 2, either both the input and the output are empty, or the input and the output are identical, so there are 3 possibilities for each of the two squares. In total, there are $27 \times 27 = 729$ combinations.</li>
+<li>When $p = 2$ is a feasible solution, then for the first robot, the inputs and the outputs are both empty (otherwise the first robot will explode). For the second robot, there are 27 possibilities.</li>
+<li>If $p = 0$ and $p = 1$ are both feasible, then square 1 of the first robot must satisfy both the input and the output are empty. For square 0 of the first robot, either both the input and the output are empty or they are both 0. For square 2, either both the input and the output are empty or they are both 0. There are 4 possibilities for the first robot. For the second robot, square 0 and square 1 must be empty. There are 3 possibilities for square 2: either both the input and the output are empty or the input and the output are identical. There are 12 possibilities here.</li>
+<li>If $p = 0$ and $p = 2$ are both feasible, then the inputs and the outputs of the first robot must be empty. Otherwise, the first robot will explode. For the second robot, square 0 and square 2 must be empty while there are 3 possibilities for square 1. There are 3 possibilities total.</li>
+<li>If $p = 1$ and $p = 2$ are both feasible, then the inputs and the outputs of the first robot must be empty. For the second robot, square 1 and 2 must be empty, while there are 3 possibilities for square 0. There are 3 possibilities in total.</li>
+<li>If $p = 0,1,2$ are all feasible, then the inputs and the outputs of the two robots must be empty. There is only 1 possibility.</li>
+</ol>
+<p>Therefore, by the inclusion-exclusion principle, the final answer is $729+729+27-12-3-3+1 = 1468$.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2021 6번</p></section>

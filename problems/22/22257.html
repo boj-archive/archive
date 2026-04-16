@@ -21,6 +21,13 @@
 <li>P<sub>j</sub> ≠ 0 for all 1 ≤ j ≤ M</li>
 </ul>
 <p>For any integer x, sign(x) is 1 if x is positive, 0 if x is zero, and −1 if x is negative.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p>N ≤ 10<sup>4</sup>, M ≤ 10<sup>3</sup>, sign(S<sub>i</sub>) ≠ sign(E<sub>i</sub>) for all 1 ≤ i ≤ N</p>
+</td></tr><tr><td>2</td><td>14</td><td><p>N ≤ 10<sup>2</sup>, M ≤ 10<sup>3</sup></p>
+</td></tr><tr><td>3</td><td>12</td><td><p>N ≤ 10<sup>3</sup>, M ≤ 10<sup>5</sup>, A<sub>j</sub> / B<sub>j</sub> ≤ 10<sup>3</sup> for all 1 ≤ j ≤ M, for any x, min{S<sub>i</sub>, E<sub>i</sub>} ≤ x ≤ max{S<sub>i</sub>, E<sub>i</sub>} for at most 10<sup>2</sup> choices of i</p>
+</td></tr><tr><td>4</td><td>8</td><td><p>M ≤ 10<sup>3</sup>, for any x, min{S<sub>i</sub>, E<sub>i</sub>} ≤ x ≤ max{S<sub>i</sub>, E<sub>i</sub>} for at most 10<sup>4</sup> choices of i</p>
+</td></tr><tr><td>5</td><td>15</td><td><p>M ≤ 10<sup>4</sup>, A<sub>j</sub> / B<sub>j</sub> ≤ 10<sup>2</sup> for all 1 ≤ j ≤ M</p>
+</td></tr><tr><td>6</td><td>13</td><td><p>sign(S<sub>i</sub>) ≠ sign(E<sub>i</sub>) for all 1 ≤ i ≤ N</p>
+</td></tr><tr><td>7</td><td>28</td><td></td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">5 8
@@ -40,6 +47,11 @@
 8 9
 2 1
 </pre>
+<div data-kind="sample-explain"><p><img alt="" src="./assets/22257/200f7d2a-a30e-4f09-bbce-2523f72be66b"/></p>
+<p>The above diagram (not to scale) shows the location of the stadium on the road, as well as all the bus routes (represented by blue arrows, and numbered for convenience).</p>
+<p>To get to location 1, person 1 can take bus 1 from the stadium directly to location 1, and this takes 1 5 of a day. There is no way to reach location 1 faster than this, so the output for person 1 is <code>1 5</code>.</p>
+<p>To get to location 8, person 5 can take bus 1 from the stadium to location 3, and this takes 3 / 5 of a day. They stay overnight at location 3, and take bus 2 from location 3 to location 8 the next day, thus reaching at 5 / 8 of the second day. Since we need to measure the time taken from the start of the first day, the total number of days is 1 + 5 / 8 = 13 / 8. There is no way to reach location 8 faster than this, so the output for person 5 is <code>13 8</code>. Note that person 5 could instead stay overnight anywhere between location 3 and location 5, including at non-integer locations.</p>
+<p>To get to location −7, person 7 can take bus 3 from the stadium directly to location −7, and reaches at 8 / 9 of the first day. Note that even though they spent some time waiting at the stadium for the bus, that waiting time should be counted too. There is no way to reach location −7 faster than this, so the output for person 7 is <code>8 9</code>.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">3 2
@@ -51,6 +63,10 @@
 <pre data-kind="sample-output">6 7
 4 5
 </pre>
+<div data-kind="sample-explain"><p><img alt="" src="./assets/22257/0da4b8c6-9e45-4150-acfc-2cfc5ddc2a0f"/></p>
+<p>The above diagram (not to scale) shows the location of the stadium on the road, as well as all the bus routes (represented by blue arrows, and numbered for convenience).</p>
+<p>To get to location 4, person 1 can take bus 1 to location 1.5, and instantaneously transfer to bus 2 to reach their destination at 6 / 7 of a day. There is no way to reach location 4 faster than this, so the output for person 1 is <code>6 7</code>.</p>
+<p>To get to location −4, person 2 can take bus 3 directly to location −4, and this takes 4 / 5 of a day. There is no way to reach location −4 faster than this, so the output for person 2 is <code>4 5</code>.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">5 3
@@ -65,6 +81,9 @@
 5 1
 5 1
 </pre>
+<div data-kind="sample-explain"><p><img alt="" src="./assets/22257/2e09c7e4-91f2-4ad4-a2b8-ecc698ea2ecb"/></p>
+<p>The above diagram (not to scale) shows the location of the stadium on the road, as well as all the bus routes (represented by blue arrows, and numbered for convenience).</p>
+<p>All people need to take the five buses in sequence to get to their destinations.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (Singapore) &gt; Qualification &gt; NOI 2021 Qualification 2번</p></section>

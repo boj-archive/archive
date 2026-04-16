@@ -70,6 +70,74 @@
 <li>$1 \le C[i] \le M$ (for each $i$ such that $1 \le i \lt N$)</li>
 <li>$P[0] = -1$ and $C[0] = 0$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>9</td><td><p>$N \le 8$ and $M \le 500$</p>
+</td></tr><tr><td>2</td><td>5</td><td><p>Edge $i$ connects node $i$ to node $i-1$. That is, for each $i$ such that $1 \le i \lt N$, $P[i] = i-1$.</p>
+</td></tr><tr><td>3</td><td>9</td><td><p>Each node other than node $0$ is either connected to node $0$, or is connected to a node which is connected to node $0$. That is, for each $v$ such that $1 \le v \lt N$, either $P[v]=0$ or $P[P[v]]=0$.</p>
+</td></tr><tr><td>4</td><td>8</td><td><p>For each $c$ such that $1 \le c \le M$, there are at most two edges of color $c$.</p>
+</td></tr><tr><td>5</td><td>14</td><td><p>$N \le 200$ and $M \le 500$</p>
+</td></tr><tr><td>6</td><td>14</td><td><p>$N \le 2\,000$ and $M = 2$</p>
+</td></tr><tr><td>7</td><td>12</td><td><p>$N \le 2\,000$</p>
+</td></tr><tr><td>8</td><td>17</td><td><p>$M = 2$</p>
+</td></tr><tr><td>9</td><td>12</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>You should implement the following procedure.</p>
+<pre>
+<code>int[] beechtree(int N, int M, int[] P, int[] C)
+</code></pre>
+<ul>
+<li>$N$: the number of nodes in the tree.</li>
+<li>$M$: the number of possible edge colors.</li>
+<li>$P$, $C$: arrays of length $N$ describing the edges of the tree.</li>
+<li>This procedure should return an array $b$ of length $N$. For each $r$ such that $0 \le r \lt N$, $b[r]$ should be $1$ if $T(r)$ is beautiful, and $0$ otherwise.</li>
+<li>This procedure is called exactly once for each test case.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<p>Consider the following call:</p>
+<pre>
+<code>beechtree(4, 2, [-1, 0, 0, 0], [0, 1, 1, 2])
+</code></pre>
+<p>The tree is displayed in the following figure:</p>
+<p><img alt="" src="./assets/29748/966ea751-5f3d-4854-84de-3c514b2469bd"/></p>
+<p>$T(1)$, $T(2)$, and $T(3)$ each consist of a single node and are therefore beautiful. $T(0)$ is not beautiful. Therefore, the procedure should return $[0, 1, 1, 1]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex2">
+<p>Consider the following call:</p>
+<pre>
+<code>beechtree(18, 3, 
+          [-1, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 10, 11, 11],
+          [0, 1, 2, 3, 1, 2, 3, 1, 3, 3, 2, 1, 1, 2, 2, 1, 2, 3])
+</code></pre>
+<p>This example is illustrated in the task description above.</p>
+<p>The procedure should return $[0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex3">
+<p>Consider the following call:</p>
+<pre>
+<code>beechtree(7, 2, [-1, 0, 1, 1, 0, 4, 5], [0, 1, 1, 2, 2, 1, 1])
+</code></pre>
+<p>This example is illustrated in the following figure.</p>
+<p><img alt="" src="./assets/29748/c7ad6f8e-c4f6-467b-8efe-17baabea3d4a"/></p>
+<p>$T(0)$ is the only subtree that is not beautiful. The procedure should return $[0, 1, 1, 1, 1, 1, 1]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $N$ $M$</li>
+<li>line $2$: $P[0]$ $P[1]$ $\ldots$ $P[N-1]$</li>
+<li>line $3$: $C[0]$ $C[1]$ $\ldots$ $C[N-1]$</li>
+</ul>
+<p>Let $b[0],  b[1],  \ldots$ denote the elements of the array returned by <code>beechtree</code>. The sample grader prints your answer in a single line, in the following format:</p>
+<ul>
+<li>line $1$: $b[0]$ $b[1]$ $\ldots$</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>beechtree.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2023 &gt; Day 2 4번</p><ul><li>문제를 만든 사람: Alireza Keshavarz, Amir Mohammad Shahrezaei</li></ul></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

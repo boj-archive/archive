@@ -72,7 +72,23 @@ CORRECT
 
 
 </pre>
+<div data-kind="sample-explain"><p>For the first round, the following illustration shows how the demon finds the value in cell $(1, 1)$ of the result grid for the first and second queries. The greycolored square represents the secret paper, and the circles represent the holes. In the first query, there are $4$ black cells that can be seen through the holes, therefore the value in cell $(1, 1)$ of the result grid is $0$. In the second query, there are $5$ black cells that can be seen through the holes, therefore the value in cell $(1, 1)$ of the result grid is $1$. As the result grid consists of only $1$, the first round ends.</p>
+<p><img alt="" src="./assets/32078/2e3b3fc2-b6e0-4c5d-ad69-a2f352fac037"/></p>
+<p>For the second round, the following illustration shows how the demon find the value in cell $(2, 1)$ of the result grid for the first query. Since there are $2$ black cells that can be seen through the holes, the value in cell $(2, 1)$ is $0$.</p>
+<p><img alt="" src="./assets/32078/d39e9ab9-1811-483c-9fb6-bf73d15713e7"/></p></div>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="interaction">
+<p>Each round is started with an odd integer $N$ ($3 ≤ N ≤ 33$) which can be read through standard input.</p>
+<p>Then, for each query that you give to the demon, you can output $N$ lines to standard output. Each of the $N$ lines consists of $N$ characters. The $c$<sup>th</sup> character of the $r$<sup>th</sup> line represents the colour of cell $(r, c)$ in your paper. The character should be $1$ if $(r, c)$ is coloured black, or $0$ if coloured white.</p>
+<p>The demon will reply with one line consisting of a string, which can be read through standard input.</p>
+<ul>
+<li>If the string is <code>CORRECT</code>, then you win the current round and the next round (if exists) will immediately start.</li>
+<li>If the string is <code>INCORRECT</code>, then the demon will give you $N - 2$ more lines which can be read through standard input. Each of the $N - 2$ lines consists of $N - 2$ characters, representing the binary result grid as explained in the description.</li>
+</ul>
+<p>The demon prepares the secret paper before the start of each round. In other words, <strong>the grader is NOT adaptive</strong>. There will be at least one hole in the secret paper.</p>
+<p>The total number of queries across all $333$ rounds should not exceed $999$. If you exceed the maximum number of queries, you should terminate your program with $0$ to receive the verdict <em>Wrong Answer</em>. If you do not terminate, the judging result would be undefined because your program is reading from a closed stream.</p>
+<p>Do not forget to flush output buffers after each output. In C you can use <code>fflush(stdout)</code>. In C++ you can use <code>fflush(stdout)</code> or <code>cout &lt;&lt; flush</code>. In Java you can use method <code>flush</code> for output stream, for example, <code>System.out.flush()</code>. In Python you can use <code>stdout.flush()</code>.</p>
 </section>
 <section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Jakarta &gt; The 2023 ICPC Asia Jakarta Regional Contest C번</p></section>
 <section data-kind="judge-info"><ul>

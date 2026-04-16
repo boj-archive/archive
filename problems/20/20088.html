@@ -7,7 +7,86 @@
 <p>Specifically, a <em>valid solution</em> is one that satisfies the clues, and also agrees with the colors of the known cells. Your program should find cells that are painted black in every valid solution, and cells that are painted white in every valid solution.</p>
 <p>You may assume that the input is such that there is at least one valid solution.</p></section>
 <section data-kind="constraint"><p>In all subtasks 1 ≤ <em>k</em> ≤ <em>n</em>, and 1 ≤ <em>c<sub>i</sub></em> ≤ <em>n</em> for each 0 ≤ <em>i</em> ≤ <em>k</em> - 1.</p></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>7</td><td><p><em>n</em> ≤ 20, <em>k</em> = 1, contains only ‘<code>.</code>’ (empty puzzle)</p>
+</td></tr><tr><td>2</td><td>3</td><td><p><em>n</em> ≤ 20, <em>s</em> contains only ‘<code>.</code>’</p>
+</td></tr><tr><td>3</td><td>22</td><td><p><em>n</em> ≤ 100, <em>s</em> contains only ‘<code>.</code>’</p>
+</td></tr><tr><td>4</td><td>27</td><td><p><em>n</em> ≤ 100, <em>s</em> contains only ‘<code>.</code>’ and ‘<code>_</code>’ (information only about white cells),</p>
+</td></tr><tr><td>5</td><td>21</td><td><p><em>n</em> ≤ 100</p>
+</td></tr><tr><td>6</td><td>10</td><td><p><em>n</em> ≤ 5,000, <em>k</em> ≤ 100</p>
+</td></tr><tr><td>7</td><td>10</td><td><p><em>n</em> ≤ 200,000, <em>k</em> ≤ 100</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following function (method):</p>
+<ul>
+<li><code>string solve_puzzle(string s, int[] c)</code>.
+
+	<ul>
+<li><code>s</code>: string of length <em>n</em>. For each <em>i</em> (0 ≤ <em>i</em> ≤ <em>n</em> - 1) character is:
+
+		<ul>
+<li>‘<code>X</code>’, if cell <em>i</em> must be black,</li>
+<li>‘<code>_</code>’, if cell <em>i</em> must be white,</li>
+<li>‘<code>.</code>’, if there is no information about cell <em>i</em>.</li>
+</ul>
+</li>
+<li><code>c</code>: array of length <em>k</em> containing clues, as defined above,</li>
+<li>the function should return a string of length <em>n</em>. For each <em>i</em> (0 ≤ <em>i</em> ≤ <em>n</em> - 1) character <em>i</em> of the output string should be:
+		<ul>
+<li>‘<code>X</code>’, if cell <em>i</em> is black in every valid solution,</li>
+<li>‘<code>_</code>’, if cell <em>i</em> is white in every valid solution,</li>
+<li>‘<code>?</code>’, otherwise (i.e., if there exist two valid solutions such that cell is black in one of them and white in the other one).</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>The ASCII codes of characters used in this problem are:</p>
+<ul>
+<li>‘<code>X</code>’: 88,</li>
+<li>‘<code>_</code>’: 95,</li>
+<li>‘<code>.</code>’: 46,</li>
+<li>‘<code>?</code>’: 63.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p><code>solve_puzzle("..........", [3, 4])</code></p>
+<p>These are all possible valid solutions of the puzzle:</p>
+<ul>
+<li>“<code>XXX_XXXX__</code>”,</li>
+<li>“<code>XXX__XXXX_</code>”,</li>
+<li>“<code>XXX___XXXX</code>”,</li>
+<li>“<code>_XXX_XXXX_</code>”,</li>
+<li>“<code>_XXX__XXXX</code>”,</li>
+<li>“<code>__XXX_XXXX</code>”.</li>
+</ul>
+<p>One can observe that the cells with (0-based) indices 2, 6, and 7 are black in each valid solution. Each of the other cells can be, but does not have to be black. Hence, the correct answer is “<code>??X???XX??</code>”.</p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<p><code>solve_puzzle("........", [3, 4])</code></p>
+<p>In this example the entire solution is uniquely determined and the correct answer is “<code>XXX_XXXX</code>”.</p>
+</section>
+<section data-kind="custom" data-custom-id="example3">
+<p><code>solve_puzzle("..._._....", [3])</code></p>
+<p>In this example we can deduce that cell 4 must be white as well — there is no way to fit three consecutive black cells between the white cells at indices 3 and 5. Hence, the correct answer is “<code>???___????</code>”.</p>
+</section>
+<section data-kind="custom" data-custom-id="example4">
+<p><code>solve_puzzle(".X........", [3])</code></p>
+<p>There are only two valid solutions that match the above description:</p>
+<ul>
+<li>“<code>XXX_______</code>”,</li>
+<li>“<code>_XXX______</code>”.</li>
+</ul>
+<p>Thus, the correct answer is “<code>?XX?______</code>”.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line 1: string <em>s</em>,</li>
+<li>line 2: integer <em>k</em> followed by <em>k</em> integers <em>c</em><sub>0</sub>, ..., <em>c</em><sub><em>k</em>-1</sub>.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>paint.h</li>
 <li>paint.cpp</li>
 <li>grader.cpp</li>
@@ -19,7 +98,8 @@
 <li>03.out</li>
 <li>04.in</li>
 <li>04.out</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2016 &gt; Day 2 4번</p></section>
 <section data-kind="judge-info"><ul>

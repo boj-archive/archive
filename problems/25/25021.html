@@ -22,9 +22,66 @@
 <li>$P$의 길이를 $N$으로 나타낼 때, $1 \le N \le 700$</li>
 <li>$1 \le |P[i]| \le N$ (모든 $0 \le i \le N - 1$)</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$N \le 20$</p>
+</td></tr><tr><td>2</td><td>30</td><td><p>$N \le 200$</p>
+</td></tr><tr><td>3</td><td>27</td><td><p>$N \le 500$, $|P[i]| \le 20$ (모든 $0 \le i \le N - 1$)</p>
+</td></tr><tr><td>4</td><td>14</td><td><p>$|P[i]| \le 2$ (모든 $0 \le i \le N - 1$)</p>
+</td></tr><tr><td>5</td><td>24</td><td><p>추가 제약 조건 없음</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<h3>구현</h3>
+<p>여러분은 아래 함수를 구현해야 한다.</p>
+<pre>
+int count(vector&lt;int&gt; P)</pre>
+<ul>
+<li>이 함수는 단 한 번만 호출된다.</li>
+<li>$P$: 색칠된 괄호열을 나타내며, $P[i]$는 $i$번째 괄호의 정보를 나타낸다. $P[i] &lt; 0$이면 <code>(</code>를, $P[i] &gt; 0$ 이면 <code>)</code>를 나타내며, $|P[i]|$의 값에 따라 색을 구별한다.</li>
+<li>이 함수는 주어진 색칠된 괄호열에서 뽑아낼 수 있는 알록달록한 괄호열의 개수를 <strong>$1\,000\,000\,007$로 나눈 나머지</strong>를 반환해야 한다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<h3>에제 1</h3>
+<p><code>c</code>색으로 칠해진 괄호 <code>p</code>를 $\underset{c}{p}$로 나타낸다.</p>
+<p>색칠된 괄호열 $\underset{1}{(} \underset{2}{)} \underset{3}{(} \underset{3}{)} \underset{1}{(} \underset{2}{)} $이 주어지면, 그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+count({ -1, 2, -3, 3, -1, 2 })</pre>
+<p>여기서 뽑아낼 수 있는 알록달록한 괄호열은 $\underset{1}{(} \underset{2}{)} $, $\underset{1}{(} \underset{3}{)} $, $\underset{3}{(} \underset{2}{)} $, $\underset{1}{(} \underset{2}{)} \underset{1}{(} \underset{2}{)} $, $\underset{1}{(} \underset{2}{)} \underset{3}{(} \underset{2}{)} $, $\underset{1}{(} \underset{3}{)} \underset{1}{(} \underset{2}{)} $의 $6$가지이다. 그러므로, 호출된 <code>count</code> 함수는 $6$을 반환해야 한다.</p>
+<p>특정 문자열을 뽑아내는 방법은 여럿이 있을 수 있으며, 이 예제에서 $\underset{1}{(} \underset{2}{)} $를 뽑는 방법은 3가지가 있다.</p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<h3>예제 2</h3>
+<p>색칠된 괄호열 $\underset{1}{(} \underset{6}{)} \underset{3}{(} \underset{6}{(} \underset{1}{)} \underset{1}{(} \underset{3}{)} \underset{6}{)} $이 주어지면, 그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+count({ -1, 6, -3, -6, 1, -1, 3, 6 })</pre>
+<p>여기서  뽑아낼 수 있는 알록달록한 괄호열은 $\underset{1}{(} \underset{3}{)} $, $\underset{1}{(} \underset{6}{)} $, $\underset{3}{(} \underset{1}{)} $, $\underset{3}{(} \underset{6}{)} $, $\underset{6}{(} \underset{1}{)} $, $\underset{6}{(} \underset{3}{)} $, $\underset{1}{(} \underset{3}{(} \underset{1}{)} \underset{3}{)} $, $\underset{1}{(} \underset{3}{(} \underset{1}{)} \underset{6}{)} $, $\underset{1}{(} \underset{6}{(} \underset{1}{)} \underset{3}{)} $, $\underset{1}{(} \underset{6}{(} \underset{1}{)} \underset{6}{)} $, $\underset{1}{(} \underset{6}{(} \underset{3}{)} \underset{6}{)} $, $\underset{3}{(} \underset{1}{(} \underset{3}{)} \underset{6}{)} $, $\underset{3}{(} \underset{6}{(} \underset{1}{)} \underset{6}{)} $, $\underset{3}{(} \underset{6}{(} \underset{3}{)} \underset{6}{)} $, $\underset{1}{(} \underset{6}{)} \underset{1}{(} \underset{3}{)} $, $\underset{1}{(} \underset{6}{)} \underset{1}{(} \underset{6}{)} $, $\underset{1}{(} \underset{6}{)} \underset{3}{(} \underset{1}{)} $, $\underset{1}{(} \underset{6}{)} \underset{3}{(} \underset{6}{)} $, $\underset{1}{(} \underset{6}{)} \underset{3}{(} \underset{1}{(} \underset{3}{)} \underset{6}{)} $, $\underset{1}{(} \underset{6}{)} \underset{3}{(} \underset{6}{(} \underset{1}{)} \underset{6}{)} $, $\underset{1}{(} \underset{6}{)} \underset{3}{(} \underset{6}{(} \underset{3}{)} \underset{6}{)} $의 $21$가지이다. 그러므로, 호출된 <code>count</code> 함수는 $21$을 반환해야 한다.</p>
+<p>이 때, $\underset{1}{(} \underset{3}{(} \underset{3}{)} \underset{6}{)} $나 $\underset{6}{(} \underset{1}{(} \underset{3}{)} \underset{6}{)} $ 또한 뽑아낼 수 있으며 괄호의 형태만 보면 좋은 괄호열이지만, 각각 인접한 두 괄호의 색이 같은 경우와 짝지어진 두 괄호의 색이 같은 경우가 있으므로 알록달록한 괄호열이 아니다.</p>
+</section>
+<section data-kind="custom" data-custom-id="example3">
+<h3>예제 3</h3>
+<p>색칠된 괄호열 $\underset{7}{(} \underset{1}{(} \underset{4}{)} \underset{1}{(} \underset{2}{)} \underset{6}{)} \underset{3}{(} \underset{4}{)} \underset{7}{)} \underset{5}{(} \underset{6}{)} \underset{2}{(} \underset{6}{)} \underset{5}{)} \underset{7}{)} $이 주어지면, 그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+count({ -7, -1, 4, -1, 2, 6, -3, 4, 7, -5, 6, -2, 6, 5, 7 })</pre>
+<p>호출된 <code>count</code> 함수는 $1\,116$을 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader의 입력 형식은 아래와 같다.</p>
+<ul>
+<li>Line 1: $N$</li>
+<li>Line 2: $P[0]$ $P[1]$ $\cdots$ $P[N-1]$</li>
+</ul>
+<p>Sample grader의 출력 형식은 아래와 같다.</p>
+<ul>
+<li>Line 1: <code>count</code> 함수가 반환한 값</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>첨부</h3>
+<ul>
 <li>colorful_public.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2022 &gt; 2차 선발고사 2번</p><ul><li>문제를 만든 사람: august14</li></ul></section>
 <section data-kind="judge-info"><ul>

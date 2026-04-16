@@ -15,6 +15,58 @@
 <li>$0 ≤ B[i] ≤ 10^9$ (for each $i$ such that $0 ≤ i &lt; N$)</li>
 <li>$A$ and $B$ are sorted in increasing order.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$N = 1$</p>
+</td></tr><tr><td>2</td><td>20</td><td><p>$N ≤ 100$</p>
+</td></tr><tr><td>3</td><td>30</td><td><p>$N ≤ 2\,500$</p>
+</td></tr><tr><td>4</td><td>40</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="interaction">
+<p>You should implement the following procedure:</p>
+<pre>
+int[] smallest_sums(int N, int[] A, int[] B)</pre>
+<ul>
+<li>$N$: the number of elements in each array.</li>
+<li>$A$, $B$: arrays of length $N$ containing non-negative integers sorted in increasing order.</li>
+<li>This procedure should return an array of length $N$ containing the $N$ smallest sums obtained by adding an element from $A$ and an element from $B$. The array should contain the sums in <strong>increasing</strong> order.</li>
+<li>This procedure is called exactly once for each test case.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<p>Consider the following call:</p>
+<pre>
+smallest_sums(2, [0, 2], [1, 4])</pre>
+<p>In this case, $N = 2$. There are $N^2 = 4$ sums computed by Borcsa:</p>
+<ul>
+<li>$0 + 1 = 1$</li>
+<li>$0 + 4 = 4$</li>
+<li>$2 + 1 = 3$</li>
+<li>$2 + 4 = 6$</li>
+</ul>
+<p>Array $C$ contains these sums sorted in increasing order, that is, $C = [1, 3, 4, 6]$. The $N = 2$ smallest elements in C are $1$ and $3$. Therefore, the procedure should return the array $[1, 3]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex2">
+<p>Consider the following call:</p>
+<pre>
+smallest_sums(3, [0, 2, 2], [3, 5, 6])</pre>
+<p>The $9$ pairwise sums (in increasing order) are $3, 5, 5, 5, 6, 7, 7, 8, 8$. The procedure should return the $3$ smallest sums, that is, the array $[3, 5, 5]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $N$</li>
+<li>line $2$: $A[0]$ $A[1]$ $\dots$ $A[N - 1]$</li>
+<li>line $3$: $B[0]$ $B[1]$ $\dots$ $B[N - 1]$</li>
+</ul>
+<p>Let the elements of the array returned by <code>smallest_sums</code> be $c[0], c[1], \dots , c[n - 1]$ for some nonnegative $n$. The output of the sample grader is in the following format:</p>
+<ul>
+<li>line $1$: $c[0]$ $c[1]$ $\dots$ $c[n - 1]$</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>aplusb.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2023 &gt; Practice 1번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

@@ -29,13 +29,63 @@
 <p>You lose if at some point there are five non-empty lines of the well. You win if you hadn't lost after <em>n</em> figures have fallen.</p>
 <p>You need to write program which plays the game described above and wins regardless of which figures will appear.</p></section>
 <section data-kind="constraint"><p>In all subtasks <em>n</em> ≤ 1000.</p></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>7</td><td><p>All figures have type 1.</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>All figures have type 2.</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>All figures have type 1 or 2.</p>
+</td></tr><tr><td>4</td><td>21</td><td><p>All figures have type 3.</p>
+</td></tr><tr><td>5</td><td>54</td><td><p>Figures can have different types.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement four functions (methods):</p>
+<ul>
+<li><code>void init(int n)</code>. This function is called before any other function.</li>
+<li><code>void new_figure(int figure_type)</code>. This function is called when a new figure appears. <code>figure_type</code> is a number from 1 to 3, indicating the type of the figure according to the table above.</li>
+<li><code>int get_position()</code>. This function should return a number from 0 to 2, the position of the leftmost block of the last figure.</li>
+<li><code>int get_rotation()</code>. This function should return a number from 0 to 3, the number of time the figure was rotated couter-clockwise.</li>
+</ul>
+<p>Functions <code>get_position</code> and <code>get_rotation</code> will be called only after <code>new_figure</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>The grader makes the following function calls:</p>
+<ul>
+<li><code>init(3)</code>. There will be three figures.</li>
+<li><code>new_figure(1)</code>. A figure of type 1 falls from the top of the well.</li>
+<li><code>get_position()</code> returns 0. This means that player wants to put the figure in the leftmost column.</li>
+<li><code>get_rotation()</code> returns 1 (or 3). This means that player wants to rotate the figure vertically.</li>
+<li>After the figure has fallen, the well looks like this:</li>
+</ul>
+<p><img alt="" src="./assets/20083/d1cf20ef-a68a-46cc-be6d-2d7cdda9b613"/></p>
+<ul>
+<li><code>new_figure(3)</code>.</li>
+<li><code>get_position()</code> returns 1.</li>
+<li><code>get_rotation()</code> returns 1.</li>
+<li>After the figure has fallen, the first line is full, so it disappears and the well looks like this:</li>
+</ul>
+<p><img alt="" src="./assets/20083/38c22f5a-f730-4b7a-bbcd-6c8706db6f7d"/></p>
+<ul>
+<li><code>new_figure(2)</code>.</li>
+<li><code>get_position()</code> returns 1.</li>
+<li><code>get_rotation()</code> returns 0 (or 2).</li>
+<li>After the figure has fallen, the second line is full, so it disappears and the well looks like this:</li>
+</ul>
+<p><img alt="" src="./assets/20083/933c11ab-5f32-4626-b101-d885f36f6f89"/></p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>Line 1: One integer <em>n</em>.</li>
+<li>Line 2: <em>n</em> integers: types of figures.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>tetris.h</li>
 <li>tetris.cpp</li>
 <li>grader.cpp</li>
 <li>01.in</li>
 <li>01.out</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2016 &gt; Practice 2번</p></section>
 <section data-kind="judge-info"><ul>

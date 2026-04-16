@@ -22,6 +22,230 @@
 <li>$0 ≤ T[j][0] &lt; M$ and $0 ≤ T[j][1] &lt; M$ (for each $j$ such that $0 ≤ j &lt; M$)</li>
 <li>$K = N$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>21</td><td><p>$N = 2$</p>
+</td></tr><tr><td>2</td><td>30</td><td><p>$N ≤ 30$ and $S[i][0] = S[i][1]$ for each $i$ from $0$ to $N - 1$, inclusive.</p>
+</td></tr><tr><td>3</td><td>20</td><td><p>$N ≤ 30$ and $K = N^2$</p>
+</td></tr><tr><td>4</td><td>29</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>You should implement the following procedure.</p>
+<pre>
+void construct_card(int N, int[] A, int[][] S)</pre>
+<ul>
+<li>$N$: the number of internal states of the lock.</li>
+<li>$A$: array of length $N$ specifying the bits associated with the states of the lock.</li>
+<li>$S$: array of length $N$ containing arrays of length $2$. Specifies the two states associated with the states of the lock.</li>
+<li>This procedure should construct a keycard capable of opening the lock irrespective of its initial state.</li>
+<li>This procedure is called exactly once for each test case.</li>
+</ul>
+<p>This procedure must call the following procedure exactly once to construct a keycard:</p>
+<pre>
+void define_states(int M, int[] B, int[][] T, int j0)</pre>
+<ul>
+<li>$M$: the number of internal states of the keycard.</li>
+<li>$B$: array of length $M$ specifying the bits associated with the states of the keycard.</li>
+<li>$T$: array of length $M$ containing arrays of length $2$.</li>
+<li>Specifies the two states associated with the states of the keycard.</li>
+<li>$j0$: a number representing the initial state of the keycard.</li>
+<li>This procedure constructs a keycard with $M$ internal states. For each $j$ from $0$ to $M - 1$, inclusive, bit $B[j]$ and states $T[j][0]$ and $T[j][1]$ are associated with state $j$. The initial state of the keycard is set to $j0$.</li>
+<li>This procedure should be called exactly once by the procedure <code>construct_card</code>.</li>
+</ul>
+<p>Constraints on the parameters of <code>define_states</code> are given in the Constraints section below.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Consider a lock that has $N = 2$ states. Bit $A[0] = 0$ and states $S[0][0] = 1$ and $S[0][1] = 0$ are associated with state $0$, and bit $A[1] = 1$ and states $S[1][0] = 1$ and $S[1][1] = 0$ are associated with state $1$. For this example, suppose that the value of $K$ is $2$.</p>
+<p>The procedure <code>construct_card</code> is called the following way.</p>
+<pre>
+construct_card(2, [0, 1], [[1, 0], [1, 0]])</pre>
+<p>First, consider a keycard with $M = 1$ state where $B[0] = 1$, $T[0][0] = T[0][1] = 0$ and the initial state is $j_0 = 0$.</p>
+<p>In the case when the unknown initial state of the lock is $1$, the steps of the verification process are shown in the following table. The states of the lock and the keycard are denoted by $i$ and $j$, respectively.</p>
+<table>
+<tbody>
+<tr>
+<th>Step</th>
+<th>$i$</th>
+<th>$A[i]$</th>
+<th>$j$</th>
+<th>$B[j]$</th>
+<th>Errors so far</th>
+<th>$S[i][B[j]]$</th>
+<th>$T[j][A[i]]$</th>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$0$</td>
+<td>$1$</td>
+<td>$0$</td>
+<td>$S[1][1] = 0$</td>
+<td>$T[0][1] = 0$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$S[0][1] = 0$</td>
+<td>$T[0][0] = 0$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$1$</td>
+<td>$2$</td>
+<td>$S[0][1] = 0$</td>
+<td>$T[0][0] = 0$</td>
+</tr>
+</tbody>
+</table>
+<p>Note that the last two columns show the state of the lock and the keycard for the next step.</p>
+<p>We see that there is no error in step $0$ as we have $A[i] = B[j]$. Following step $0$, there is an error in step $1$, as well as in step $2$, so the verification fails, and the process terminates. Therefore, this keycard is not capable of opening the lock.</p>
+<p>Consider a keycard with $M = 2$ states and suppose that $B = [0, 1]$ and $T = [[1, 1],[0, 0]]$ and the initial state is $j_0 = 0$.</p>
+<p>If the initial state of the lock is $0$, the verification goes as follows.</p>
+<table>
+<tbody>
+<tr>
+<th>Step</th>
+<th>$i$</th>
+<th>$A[i]$</th>
+<th>$j$</th>
+<th>$B[j]$</th>
+<th>Errors so far</th>
+<th>$S[i][B[j]]$</th>
+<th>$T[j][A[i]]$</th>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$S[0][0] = 1$</td>
+<td>$T[0][0] = 1$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$0$</td>
+<td>$S[1][1] = 0$</td>
+<td>$T[1][1] = 0$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$S[0][0] = 1$</td>
+<td>$T[0][0] = 1$</td>
+</tr>
+</tbody>
+</table>
+<p>At this point, we may deduce that the verification process will succeed without errors.</p>
+<p>If the initial state of the lock is $0$, the verification goes as follows.</p>
+<table>
+<tbody>
+<tr>
+<th>Step</th>
+<th>$i$</th>
+<th>$A[i]$</th>
+<th>$j$</th>
+<th>$B[j]$</th>
+<th>Errors so far</th>
+<th>$S[i][B[j]]$</th>
+<th>$T[j][A[i]]$</th>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$1$</td>
+<td>$S[1][0] = 1$</td>
+<td>$T[0][1] = 1$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$S[1][1] = 0$</td>
+<td>$T[1][1] = 0$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$1$</td>
+<td>$S[0][0] = 1$</td>
+<td>$T[0][0] = 1$</td>
+</tr>
+</tbody>
+</table>
+<p>At this point, we may deduce that the verification process will succeed without additional errors.</p>
+<p>Therefore, this keycard can open the lock irrespective of its initial state. The procedure may call <code>define_states</code> in the following way.</p>
+<pre>
+define_states(2, [0, 1], [[1, 1], [0, 0]], 0)</pre>
+<p>After <code>define_states</code> completes, procedure <code>construct_card</code> should return.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $N$ $K$</li>
+<li>line $2 + i$ ($0 ≤ i &lt; N$): $A[i]$ $S[i][0]$ $S[i][1]$</li>
+</ul>
+<p>If the sample grader detects a protocol violation, the output of the sample grader is <code>Protocol Violation: &lt;MSG&gt;</code>, where <code>&lt;MSG&gt;</code> is one of the error messages:</p>
+<ul>
+<li><code>missing call</code>: the procedure <code>construct_card</code> returned without making a call to <code>define_states</code>.</li>
+<li><code>too many calls</code>: the procedure <code>construct_card</code> made more than one call to <code>define_states</code>.</li>
+<li><code>invalid number</code>: $M$ is not an integer between $1$ and $50\,000$.</li>
+<li><code>invalid array</code>: the length of array $B$ or the length of array $T$ is different from $M$, or there exists an index $j$ ($0 ≤ j &lt; M$) such that the length of $T[j]$ is not $2$.</li>
+<li><code>invalid bit</code>: there exists an index $j$ ($0 ≤ j &lt; M$) such that $B[j]$ is not $0$ or $1$.</li>
+<li><code>invalid state</code>: there exists an index $j$ ($0 ≤ j &lt; M$) such that at least one of $T[j][0]$ and $T[j][1]$ is not an integer between $0$ and $M - 1$.</li>
+<li><code>invalid initial state</code>: $j0$ is not an integer between $0$ and $M - 1$.</li>
+</ul>
+<p>Otherwise, the sample grader produces two outputs.</p>
+<p>First, the sample grader prints the constructed keycard in the following format:</p>
+<ul>
+<li>line $1$: $M$ $j0$</li>
+<li>line $2 + j$ ($0 ≤ j &lt; M$): $B[j]$ $T[j][0]$ $T[j][1]$</li>
+</ul>
+<p>Second, the sample grader writes a file <code>lockpicking.bin</code> in the working directory. This file serves as the input of the testing tool described in the following section.</p>
+</section>
+<section data-kind="custom" data-custom-id="testing">
+<p>The attachment package for this task contains a file named <code>display.py</code>. When invoked, this Python script simulates the verification process between a lock and a keycard. For this, the binary file <code>lockpicking.bin</code> must be present in the working directory.</p>
+<p>The initial state of the lock is $0$ in the first simulation. After the simulation completes, a simple graphical interface shows up. The main features are as follows.</p>
+<ul>
+<li>You can see the overall result of the verification (for the current initial state of the lock) at the bottom of the window.</li>
+<li>You can browse through the steps of the process by clicking the arrow buttons or pressing their hotkeys.</li>
+<li>To set the initial state of the lock, use the <code>Init Lock</code> button.</li>
+<li>The <code>Reload</code> button reloads the configuration file <code>lockpicking.bin</code>. It is useful if the contents of <code>lockpicking.bin</code> have changed.</li>
+</ul>
+<p>The last two operations automatically rerun the simulation and update the GUI.</p>
+<p>To invoke the script, execute the following command.</p>
+<pre>
+python3 display.py</pre>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>lockpicking.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2023 &gt; Practice 5번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

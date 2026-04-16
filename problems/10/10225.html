@@ -53,17 +53,51 @@
 <p>Jill repeatedly tries to guess the correct combination of murderer, location and weapon. Each guess is called a <i>theory</i>. She asks her assistant Jack to confirm or to refute each theory in turn. When Jack confirms a theory, Jill is done. When Jack refutes a theory, he reports to Jill that one of the murderer, location or weapon is wrong.</p>
 <p>You are to implement the procedure <b>Solve</b> that plays Jill's role. The grader will call <b>Solve</b> many times, each time with a new case to be solved. <b>Solve</b> must repeatedly call <b>Theory(M,L,W)</b>, which is implemented by the grader. M, L and W are numbers denoting a particular combination of murderer, location and weapon. <b>Theory(M,L,W)</b> returns 0 if the theory is correct. If the theory is wrong, a value of 1, 2 or 3 is returned. 1 indicates that the murderer is wrong; 2 indicates that the location is wrong; 3 indicates that the weapon is wrong. If more than one is wrong, Jack picks one arbitrarily between the wrong ones (not necessarily in a deterministic way). When <b>Theory(M,L,W)</b> returns 0, <b>Solve</b> should return.</p></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (50 Points)</h3>
-<p>Each test run may call <b>Solve</b> up to 100 times. Each call might correspond to a different combination of murderer, location and weapon as the answer. Each time <b>Solve</b> is called, it must find the correct theory with no more than 360 calls to <b>Theory(M,L,W)</b>. <i>Be sure to initialize any variables used by <b>Solve</b> every time it is called.</i></p>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (50 Points)</h3>
-<p>Each test run may call <b>Solve</b> up to 100 times. Each time <b>Solve</b> is called, it must find the correct theory with no more than 20 calls to <b>Theory(M,L,W)</b>. <i>Be sure to initialize any variables used by <b>Solve</b> every time it is called.</i></p>
+<h3>Subtask 2</h3>
+
 </section>
-<section data-kind="attachment"><ul>
+<section data-kind="custom" data-custom-id="example">
+<p>As example, assume that Miss Scarlet committed the murder (Murderer 2) in the conservatory (Location 3) using a revolver (Weapon 4). When procedure <b>Solve</b> makes the following calls to function <b>Theory</b>, the results in the second column could be returned.</p>
+<table>
+<tbody>
+<tr>
+<th>Call</th>
+<th>Returned value</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td><b>Theory(1, 1, 1)</b></td>
+<td>1, or 2, or 3</td>
+<td>All three are wrong</td>
+</tr>
+<tr>
+<td><b>Theory(3, 3, 3)</b></td>
+<td>1, or 3</td>
+<td>Only the location is correct</td>
+</tr>
+<tr>
+<td><b>Theory(5, 3, 4)</b></td>
+<td>1</td>
+<td>Only the murderer is wrong</td>
+</tr>
+<tr>
+<td><b>Theory(2, 3, 4)</b></td>
+<td>0</td>
+<td>All are correct</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>cluedo.h</li>
 <li>grader.h</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2010 &gt; Day 1 1번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

@@ -12,6 +12,13 @@
 <p>You are given a sequence of n positive integers a<sub>1</sub>, a<sub>2</sub>, . . . , a<sub>n</sub>. For a non-empty prefix a<sub>1</sub>, a<sub>2</sub>, . . . , a<sub>k</sub>, we define p<sub>k</sub> = F<sub>a<sub>1</sub></sub> + F<sub>a<sub>2</sub></sub> + . . . + F<sub>a<sub>k</sub></sub>. Your task is to find the values X(p<sub>k</sub>) modulo 10<sup>9</sup> + 7, for all k = 1, . . . , n.</p></section>
 <section data-kind="input"><p>The first line of the standard input contains an integer n (1 ≤ n ≤ 100 000). The second line contains n space-separated integers a<sub>1</sub>, a<sub>2</sub>, . . . , a<sub>n</sub> (1 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>).</p></section>
 <section data-kind="output"><p>The standard output should contain n lines. In the k-th line, print the value X(p<sub>k</sub>) modulo (10<sup>9</sup> + 7).</p></section>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>5</td><td><p>n, a<sub>i</sub> ≤ 15</p>
+</td></tr><tr><td>2</td><td>20</td><td><p>n, a<sub>i</sub> ≤ 100</p>
+</td></tr><tr><td>3</td><td>15</td><td><p>n ≤ 100, a<sub>i</sub> are squares of different natural numbers</p>
+</td></tr><tr><td>4</td><td>10</td><td><p>n ≤ 100</p>
+</td></tr><tr><td>5</td><td>15</td><td><p>a<sub>i</sub> are different even numbers</p>
+</td></tr><tr><td>6</td><td>35</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">4
@@ -22,6 +29,17 @@
 1
 2
 </pre>
+<div data-kind="sample-explain"><p>We have the following values p<sub>k</sub>:</p>
+<ul>
+<li>p<sub>1</sub> = F<sub>4</sub> = 5</li>
+<li>p<sub>2</sub> = F<sub>4</sub> + F<sub>1</sub> = 5 + 1 = 6</li>
+<li>p<sub>3</sub> = F<sub>4</sub> + F<sub>1</sub> + F<sub>1</sub> = 5 + 1 + 1 = 7</li>
+<li>p<sub>4</sub> = F<sub>4</sub> + F<sub>1</sub> + F<sub>1</sub> + F<sub>5</sub> = 5 + 1 + 1 + 8 = 15</li>
+</ul>
+<p>The number 5 can be expressed in two ways: as F<sub>2</sub>+F<sub>3</sub> and simply as F<sub>4</sub> (that is, 2+ 3 and 5, respectively). Hence, X(p<sub>1</sub>) = 2.</p>
+<p>Then we have X(p<sub>2</sub>) = 2 because p2 = 1 + 5 = 1 + 2 + 3.</p>
+<p>The only way to express 7 as a sum of different Fibonacci numbers is 2 + 5.</p>
+<p>Finally, 15 can be expressed as 2 + 13 and 2 + 5 + 8 (two ways).</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2018 &gt; Day 2 4번</p></section>

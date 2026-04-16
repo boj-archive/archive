@@ -14,7 +14,27 @@
 <li>$1 ≤ p_i ≤ N$ for each $1 ≤ i ≤ N$.</li>
 <li>$p_i \ne p_j$ for each $1 ≤ i &lt; j ≤ N$.</li>
 </ul></section>
-<section data-kind="scoring"><ul>
+<section data-kind="custom" data-custom-id="impl">
+<p>The <code>solve</code> function must have the following prototype:</p>
+<pre>
+std::vector &lt;int&gt; solve(int N);</pre>
+<p>The function will be called with one parameter <code>N</code>, equal to the number of elements in the permutation. The function should return a vector with $N$ different elements – the permutation your program has found.</p>
+<p>The <code>compare</code> and <code>divisible</code> functions are provided for questions to the jury.</p>
+<p>The <code>compare</code> function has the following prototype:</p>
+<pre>
+bool compare(int x, int y);</pre>
+<p>The function will return <code>true</code>, if $p_x &lt; p_y$ and <code>false</code> otherwise.</p>
+<p>The <code>divisible</code> function has the following prototype:</p>
+<pre>
+bool divisible(int x, int y, int d);</pre>
+<p>The function will return <code>true</code>, if $|p_x − p_y| ≡ 0 \pmod d$ and <code>false</code> otherwise.</p>
+<p>If you call the functions with invalid parameters, your program will be terminated and you will receive Wrong Answer.</p>
+<p>You must submit the file <code>sorting.cpp</code> to the system which contains the <code>solve</code> function. It may contain other code and functions necessary for your work, but it must not contain the <code>main</code> function. Also, you must not read from the standard input or print to the standard output. Your program must also include the <code>sorting.h</code> header file by instruction to the preprocessor:</p>
+<pre>
+#include "sorting.h"</pre>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<ul>
 <li>In tests worth $20$% of the points: $N ≤ 500$</li>
 <li>In tests worth $30$% of the points: $N ≤ 2000$</li>
 <li>In tests worth $40$% of the points: $N ≤ 10\,000$</li>
@@ -30,7 +50,51 @@
 <li>If $N\lceil \log_2{N} \rceil &lt; Q ≤ N(1 + \lceil \log_2{N} \rceil)$, $P = 0.10$.</li>
 <li>If $N(1 + \lceil \log_2{N} \rceil) &lt; Q$, $P = 0.05$.</li>
 </ul>
-<p>Then the points which you will receive for the test are equal to: $(points\_for\_the\_test) \times P$.</p></section>
+<p>Then the points which you will receive for the test are equal to: $(points\_for\_the\_test) \times P$.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<table>
+<tbody>
+<tr>
+<td>Contestant function</td>
+<td>The jury’s program</td>
+</tr>
+<tr>
+<td> </td>
+<td>Calls <code>solve ( 3 )</code></td>
+</tr>
+<tr>
+<td>Calls <code>compare ( 1, 2 )</code></td>
+<td>Returns value <code>true</code></td>
+</tr>
+<tr>
+<td>Calls <code>compare ( 1, 3 )</code></td>
+<td>Returns value <code>false</code></td>
+</tr>
+<tr>
+<td>Calls <code>divisible ( 1, 3, 2 )</code></td>
+<td>Returns value <code>false</code></td>
+</tr>
+<tr>
+<td>Returns <code>{ 2, 3, 1 }</code></td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="testing">
+<p>For local testing you are provided with the files <code>sorting.h</code> and <code>Lgrader.cpp</code>. Place your file <code>sorting.cpp</code> and the two provided files in the same folder. Then compile the three files together. In such a way, you will make a program to check the correctness of your solution. The program will require the following sequence of data:</p>
+<ul>
+<li>on the first line: one positive integer – the number of elements in the permutation $N$.</li>
+<li>on the second line: $N$ different positive integers, each with a value between $1$ and $N$ – the permutation that the jury has come up with.</li>
+</ul>
+<p>If you make an illegal call or you find the permutation incorrectly the output will contain an appropriate message. Otherwise, the output of that program will be the massage “<code>Correct!</code>” and the value of the variable $P$, calculated as described earlier.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>Lgrader.cpp sorting.h</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2022 &gt; Group B (Juniors) 6번</p></section>
 <section data-kind="judge-info"><ul>
 <li>100점 이상을 획득해야 <span></span>를 받는다.</li>

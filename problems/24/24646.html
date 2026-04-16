@@ -43,6 +43,15 @@ S 3 4
 </pre>
 </div>
 </section>
+<section data-kind="custom" data-custom-id="protocol">
+<p>Receive an integer $n$ from the jury's program --- the size of the permutation ($1 \leq n \leq 16\,384$). Then print queries and receive responses from the jury's program. After each query the output should be flushed and then a single integer should be read --- the response to that query.</p>
+<p>Comparison queries have a format "<code>C i j</code>", and swap queries have a format "<code>S i j</code>", where $i$ and $j$ are indices of two elements ($1 \leq i, j \leq n$). Making queries with $i=j$ is allowed.</p>
+<p>The response to a comparison query is $0$ if $a[i]$ "approximately equals" $a[j]$, otherwise: $-1$ if $a[i] &lt; a[j]$, and $1$ if $a[i] &gt; a[j]$. </p>
+<p>A swap query swaps values in $a[i]$ and $a[j]$, and the response to a swap query is $1$ if after this swap the array became sorted in ascending order, and $0$ otherwise.</p>
+<p>Your program should exit as soon as it receives $1$ as a response to a swap query.</p>
+<p>The program should make at least one swap query. For example, if the hidden permutation is already sorted, it can make a query "<code>S 1 1</code>", receive a $1$, and exit.</p>
+<p>The interactor is not adaptive. The initial permutation is chosen by the jury's program in advance, before you make your first query.</p>
+</section>
 <section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; ICPC 2021-2022 North-Western Russia Regional Contest I번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

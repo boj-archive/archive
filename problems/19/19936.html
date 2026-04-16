@@ -11,9 +11,61 @@
 <li>$0 \leq a[i] \leq 10^{18}$ (for all $0 \leq i \leq k-1$)</li>
 <li>For each call to <code>count_tastiness</code>, the sum of tastiness values of all biscuits in the pantry does not exceed $10^{18}$.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>9</td><td><p>$q \leq 10$, and for each call to <code>count_tastiness</code>, the sum of tastiness values of all biscuits in the pantry does not exceed $100\;000$.</p>
+</td></tr><tr><td>2</td><td>12</td><td><p>$x = 1$, $q \leq 10$</p>
+</td></tr><tr><td>3</td><td>21</td><td><p>$x \leq 10\;000$, $q \leq 10$</p>
+</td></tr><tr><td>4</td><td>35</td><td><p>The correct return value of each call to <code>count_tastiness</code> does not exceed $200\;000$.</p>
+</td></tr><tr><td>5</td><td>23</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following proceedure:</p>
+<pre>
+<code>int64 count_tastiness(int64 x, int64[] a)
+</code></pre>
+<ul>
+<li>$x$: the number of bags of biscuits to pack.</li>
+<li>$a$: an array of length $k$. For $0 \leq i \leq k-1$, $a[i]$ denotes the number of biscuits of type $i$ in the pantry.</li>
+<li>The procedure should return the number of different values of $y$, such that Aunty can pack $x$ bags of biscuits, each one having a total tastiness of $y$.</li>
+<li>The procedure is called a total of $q$ times (see Constraints and Subtasks sections for the allowed values of $q$). Each of these calls should be treated as a separate scenario.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p>Consider the following call:</p>
+<pre>
+<code>count_tastiness(3, [5, 2, 1])
+</code></pre>
+<p>This means that Aunty wants to pack $3$ bags, and there are $3$ types of biscuits in the shop:</p>
+<ul>
+<li>$5$ biscuits of type $0$, each having a tastiness value $1$,</li>
+<li>$2$ biscuits of type $1$, each having a tastiness value $2$,</li>
+<li>$1$ biscuit of type $2$, each having a tastiness value $4$.</li>
+</ul>
+<p>The possible values of $y$ are $[0, 1, 2, 3, 4]$. For instance, in order to pack $3$ bags of total tastiness $3$, Aunty can pack:</p>
+<ul>
+<li>one bag containing three biscuits of type $0$, and</li>
+<li>two bags, each containing one biscuit of type $0$ and one biscuit of type $1$. </li>
+</ul>
+<p>Since there are $5$ possible values of $y$, the procedure should return $5$.</p>
+<p><img alt="" src="./assets/19936/fb4f2a01-d69e-49b9-a989-220060014c8a"/></p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<p>Consider the following call:</p>
+<pre>
+<code>count_tastiness(2, [2, 1, 2])
+</code></pre>
+<p>This means that Aunty wants to pack $2$ bags, and there are $3$ types of biscuits in the shop:</p>
+<ul>
+<li>$2$ biscuits of type $0$, each having a tastiness value $1$,</li>
+<li>$1$ biscuits of type $1$, each having a tastiness value $2$,</li>
+<li>$2$ biscuits of type $2$, each having a tastiness value $4$.</li>
+</ul>
+<p>The possible values of $y$ are $[0,1,2,4,5,6]$. Since there are $6$ possible values of $y$, the procedure should return $6$.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>biscuits.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2020 &gt; Day 2 4번</p><ul><li>문제를 만든 사람: Mikhail Tikhomirov</li></ul></section>
 <section data-kind="judge-info"><ul>

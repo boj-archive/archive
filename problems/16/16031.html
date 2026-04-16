@@ -8,9 +8,79 @@
 <li>3 ≤ n ≤ 40 000.</li>
 <li>You may call is_clockwise at most 1 000 000 times.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>15</td><td><p>n ≤ 50</p>
+</td></tr><tr><td>2</td><td>20</td><td><p>n ≤ 500</p>
+</td></tr><tr><td>3</td><td>20</td><td><p>n ≤ 15 000</p>
+</td></tr><tr><td>4</td><td>20</td><td><p>at most one point is not on the border of the convex hull</p>
+</td></tr><tr><td>5</td><td>25</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="communication">
+<p>Your program should use a library which allows asking questions and announcing the final answer.</p>
+<p>The library (<code>trilib.h</code> for C and C++) provides the following functions:</p>
+<ul>
+<li><code>int get_n();</code><br/>
+	Returns the number of cities.</li>
+<li><code>bool is_clockwise(int a, int b, int c);</code><br/>
+	Returns true if the vertices of the triangle a, b, c (1 ≤ a, b, c ≤ n, a ≠ b ≠ c ≠ a) are given in a clockwise order and false if they are given in the a counterclockwise order.</li>
+<li><code>void give_answer(int s);</code></li>
+</ul>
+<p>For Java, the class <code>trilib</code> provides the following methods:</p>
+<ul>
+<li><code>static public int get_n();</code></li>
+<li><code>static public boolean is_clockwise(int a, int b, int c);</code></li>
+<li><code>static public void give_answer(int s);</code></li>
+</ul>
+<p>After your program calls <code>give_answer</code>, it is not allowed to ask more questions. It should call <code>give_answer</code> exactly once.</p>
+<p>In this problem, you are not allowed to read from the standard input or to write to the standard output.</p>
+<p>After calling <code>give_answer</code>, your program should terminate immediately.</p>
+<p>You may assume that the locations of points are established in advance and are not going to change during the execution of the program (that is, the library behaves in a completely deterministic way). For example, in the example test case (see below) calling <code>give_answer</code>(4) and immediately exiting would pass the test. Your program is allowed to try to guess the answer without being sure.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Consider n = 6 cities located at (1, 1), (4, 3), (2, 2), (1, 4), (5, 1), (3, 2) as shown in the picture below. The convex hull is marked with lines. It contains four vertices on its border, so the result is 4.</p>
+<p><img alt="" src="./assets/16031/eb792d16-64d7-4e3d-a07b-cd61ce8fc963"/></p>
+<p>The following table shows an example interaction with a library that corresponds to this example.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Returned value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_n()</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>is_clockwise(1, 4, 2) </code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>is_clockwise(4, 2, 1)</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>is_clockwise(1, 2, 4)</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>is_clockwise(3, 6, 5)</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>give_answer(4)</code></td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p>The picture below shows the triangle from the first query. The cities 1, 4, 2 are in a clockwise order, so the returned value is <code>true</code>.</p>
+<p><img alt="" src="./assets/16031/9fb0f6ae-697f-424a-94e5-09c04e884d64"/></p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>trilib.c trilib.h</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2018 &gt; Day 2 6번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

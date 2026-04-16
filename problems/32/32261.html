@@ -13,6 +13,66 @@
 <li>$0 ≤ P [i] &lt; N$ for each $i$ such that $0 ≤ i &lt; N$</li>
 <li>$P [i] \ne P [j]$ (for all $i$ and $j$ such that $0 ≤ i &lt; j &lt; N$)</li>
 </ul></section>
+<section data-kind="subtask"><div><p>Let $Q$ be the maximum allowed number of calls to the procedure <code>use_machine</code> and $M$ be the maximum number that can be provided to the machine as input.</p>
+</div><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>7</td><td><p>$Q ≤ 129$; $M ≤ 2^{15} - 1$</p>
+</td></tr><tr><td>2</td><td>12</td><td><p>$Q ≤ 2$; $M ≤ 2^{15} - 1$</p>
+</td></tr><tr><td>3</td><td>19</td><td><p>$Q ≤ 1$; $M ≤ 2^{15} - 1$</p>
+</td></tr><tr><td>4</td><td>21</td><td><p>$Q ≤ 1$; $M ≤ 2 \cdot N$</p>
+</td></tr><tr><td>5</td><td>10</td><td><p>$Q ≤ 1$; $M ≤ N + 2$; $N$ is odd</p>
+</td></tr><tr><td>6</td><td>31</td><td><p>$Q ≤ 1$; $M ≤ N + 2$</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>You should implement the following procedure:</p>
+<pre>
+std::vector&lt;int&gt; find_permutation(int N)</pre>
+<ul>
+<li>$N$ : the length of $P$ and the machine input and output.</li>
+<li>This procedure can be called multiple times in each test case. Each call is called a scenario.</li>
+<li>This procedure should return the built-in permutation $P$.</li>
+</ul>
+<p>The above procedure can make calls to the following procedure:</p>
+<pre>
+std::vector&lt;int&gt; use_machine(std::vector&lt;int&gt; A)</pre>
+<ul>
+<li>$A$: an array of length $N$ specifying the input to the machine.</li>
+<li>The elements of $A$ must be integers from $0$ to $2^{15} - 1 = 32767$, inclusive.</li>
+<li>This procedure returns an array $B$ such that $B[i] = A[P [i]] \oplus X$ (for all $0 ≤ i &lt; N$).</li>
+<li>This procedure can be called at most $129$ times in each scenario.</li>
+</ul>
+<p>Let $T$ denote the number of scenarios in a test case. The grader calls the <code>find_permutation</code> procedure once for each scenario.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_b">
+<p>Let $Q$ be the maximum allowed number of calls to the procedure <code>use_machine</code> and $M$ be the maximum number that can be provided to the machine as input.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<p>Consider a scenario in which $P = [0, 1, 2, 3, 4]$ and $X = 3$. The procedure <code>find_permutation</code> is called in the following way:</p>
+<pre>
+find_permutation(5)</pre>
+<p>This procedure may call <code>use_machine([6, 6, 2, 9, 5])</code>, which returns $[5, 5, 1, 10, 6]$. At this point, it can be deduced that $X = 3$. The procedure may then call <code>use_machine([1, 8, 4, 0, 4])</code>, which returns $[2, 11, 7, 3, 7]$. At this point, $P$ can be deduced and so the procedure should return $[0, 1, 2, 3, 4]$. In this example, $2$ calls are made to the <code>use_machine</code> procedure and the maximum number provided as input to this procedure is $9$.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex2">
+<p>Consider a scenario in which $P = [0, 4, 3, 1, 2]$ and $X = 8$. The procedure <code>find_permutation</code> is called in the following way:</p>
+<pre>
+find_permutation(5)</pre>
+<p>This procedure may call <code>use_machine([0, 5, 1, 1, 2])</code>, which returns $[8, 10, 9, 13, 9]$. Based on this output, $P$ can be deduced and so the procedure should return $[0, 4, 3, 1, 2]$. In this example, only $1$ call is made to the <code>use_machine</code> procedure, and the maximum number given as input to the machine is $5$.</p>
+</section>
+<section data-kind="custom" data-custom-id="gra">
+<p>The sample grader input starts with a line containing a single integer $T$ followed by $T$ scenarios in the following format.</p>
+<pre>
+N X
+P[0] P[1] ... P[N-1]</pre>
+<p>The sample grader writes the output of the $T$ scenarios, each in the following format.</p>
+<pre>
+S
+R[0] R[1] ... R[S-1]
+Q' M'</pre>
+<p>Here, $R$ is the array returned by <code>find_permutation</code> and $S$ is its length. $Q'$ is the number of calls to <code>use_machine</code> and $M'$ is the maximum number provided as input to any of the calls.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>machine.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2024 &gt; Practice 2번</p></section>
 <section data-kind="judge-info"><ul>

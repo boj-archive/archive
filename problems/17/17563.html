@@ -24,6 +24,51 @@
 </pre>
 </div>
 </section>
+<section data-kind="custom" data-custom-id="prg">
+<p>The pseudo-random generator is described next in each programming language. You can expect that this pseudo-random generator is not biased in any way.</p>
+<p><strong>C/C++</strong></p>
+<pre>
+typedef unsigned long long uint64;
+uint64 state[2] = { seed, seed ^ 0x7263d9bd8409f526 };
+uint64 xoroshiro128plus(uint64 s[2]) {
+  uint64 s0 = s[0];
+  uint64 s1 = s[1];
+  uint64 result = s0 + s1;
+  s1 ^= s0;
+  s[0] = ((s0 &lt;&lt; 55) | (s0 &gt;&gt; 9)) ^ s1 ^ (s1 &lt;&lt; 14);
+  s[1] = (s1 &lt;&lt; 36) | (s1 &gt;&gt; 28);
+  return result;
+}</pre>
+<p>The i-th value of the pseudo-random sequence is the result of the i-th application of <code>xoroshiro128plus</code> on ‘<code>state</code>’.</p>
+<p><strong>Java</strong></p>
+<pre>
+long[] state = { seed, seed ^ 0x7263d9bd8409f526L };
+long xoroshiro128plus(long[] s) {
+  long s0 = s[0];
+  long s1 = s[1];
+  long result = s0 + s1;
+  s1 ^= s0;
+  s[0] = ((s0 &lt;&lt; 55) | (s0 &gt;&gt;&gt; 9)) ^ s1 ^ (s1 &lt;&lt; 14);
+  s[1] = (s1 &lt;&lt; 36) | (s1 &gt;&gt;&gt; 28);
+  return result;
+}</pre>
+<p>The i-th value of the pseudo-random sequence is the result of the i-th application of <code>xoroshiro128plus</code> on ‘<code>state</code>’.</p>
+<p><strong>Python 2 / Python 3</strong></p>
+<pre>
+state = [seed, seed ^ 0x7263d9bd8409f526]
+def xoroshiro128plus(s):
+  s0, s1 = s
+  result = (s0 + s1) % 2**64
+  s1 ^= s0;
+  new_state = [(((s0 &lt;&lt; 55) | (s0 &gt;&gt; 9)) ^ s1 ^ (s1 &lt;&lt; 14)) % 2**64,
+               ((s1 &lt;&lt; 36) | (s1 &gt;&gt; 28)) % 2**64]
+  return result, new_state</pre>
+<p>The following loop yields the pseudo-random sequence starting from its first value:</p>
+<pre>
+while True:
+  result, state = xoroshiro128plus(state)
+  yield result</pre>
+</section>
 <section data-kind="source"><p></p>
 <p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2018 J번</p><ul><li>스페셜 저지를 만든 사람: urd05</li></ul></section>
 </article>

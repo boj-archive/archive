@@ -19,10 +19,59 @@ Y Y
 <pre data-kind="sample-output"></pre>
 </div>
 </section>
-<section data-kind="scoring"><p>Correctness: 30% of points</p>
+<section data-kind="custom" data-custom-id="interactive">
+<p>The question/answer phase takes place via standard input and standard output.</p>
+<p>Your program asks a question about the cow being put to bed by writing to standard output a line that is a ‘<code>Q</code>’ followed by a space, the property number, a space, and a space-separated set of one or more values. For example, “<code>Q 1 Z Y</code>” means “Does property 1 have value either ‘<code>Z</code>’ or ‘<code>Y</code>’ for the cow being put to bed?”. The property must be an integer in the range 1…P. All values must be ‘<code>X</code>’, ‘<code>Y</code>’, or ‘<code>Z</code>’ and no value should be listed more than once for a single question.</p>
+<p>After asking each question your program asks, read a single line containing a single integer. The integer 1 means the value of the specified property of the cow being put to bed is in the set of values given; the integer 0 means it is not.</p>
+<p>The program's last line of output should be a ‘<code>C</code>’ followed by a space and a single integer that specifies the cow that your program has determined Farmer John is putting to bed.</p>
+<p>Example exchange (for example input above):</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> </td>
+<td><code>Q 1 X Z</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td> </td>
+<td>Could be cow 3 or cow 4.</td>
+</tr>
+<tr>
+<td> </td>
+<td><code>Q 2 Y</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td> </td>
+<td>Must be cow 4!</td>
+</tr>
+<tr>
+<td> </td>
+<td><code>C 4</code></td>
+<td> </td>
+</tr>
+<tr>
+<td colspan="2">program exits</td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>Correctness: 30% of points</p>
 <p>Programs will receive full score on correctness only if the cow specified is the only cow that is consistent with the answers given. A program that asks more than 100 questions for a test case will receive no points for that test case.</p>
 <p>Question count: 70% of points</p>
-<p>The remaining points will be determined by the number of questions required to correctly determine the cow. The test cases are designed to reward minimizing the worst-case question count. Partial credit will be given for near-optimal question counts.</p></section>
+<p>The remaining points will be determined by the number of questions required to correctly determine the cow. The test cases are designed to reward minimizing the worst-case question count. Partial credit will be given for near-optimal question counts.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2003 &gt; Day 2 4번</p></section>
 <section data-kind="judge-info"><ul>
 <li>200점 이상을 획득해야 <span></span>를 받는다.</li>

@@ -24,6 +24,150 @@
 <li>The graph is connected, contains no self-loops or multiple edges.</li>
 <li>$p$ is a permutation, i.e. $p[i] \ne p[j]$ for any $i \ne j$.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>6</td><td><p>$m = 2$</p>
+</td></tr><tr><td>2</td><td>6</td><td><p>$e &gt; m$</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>$e = m − 1$</p>
+</td></tr><tr><td>4</td><td>24</td><td><p>$e = m = 3$</p>
+</td></tr><tr><td>5</td><td>24</td><td><p>$e = m = 4$</p>
+</td></tr><tr><td>6</td><td>30</td><td><p>$e = m$</p>
+</td></tr></tbody></table></div><div><p>For each subtask, you can get partial score. Let $r$ be the maximum ratio of $\frac{k}{n}$ among all test cases of a subtask, where $k$ is the number of turns (i.e. calls to <code>Bob()</code>). Then, your score for that subtask is multiplied by the following number:</p>
+<table>
+<tbody>
+<tr>
+<th>Condition</th>
+<th>Multiplier</th>
+</tr>
+<tr>
+<td>$12 ≤ r$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$3 &lt; r &lt; 12$</td>
+<td>$1 − \log_{10}{(r − 2)}$</td>
+</tr>
+<tr>
+<td>$r ≤ 3$</td>
+<td>$1$</td>
+</tr>
+</tbody>
+</table>
+<p>In particular, if you solve the problem within $3n$ turns, you get full points for that subtask. Using more than $12n$ turns results in getting $0$ for that subtask (shown as Output isn't correct).</p>
+</div></section>
+<section data-kind="custom" data-custom-id="imp">
+<p>You should implement the following procedure:</p>
+<pre>
+int Alice(int m, int e, std::vector&lt;int&gt; u, std::vector&lt;int&gt; v, int n, std::vector&lt;int&gt; p)</pre>
+<ul>
+<li>$m$: the number of vertices in the graph.</li>
+<li>$e$: the number of edges in the graph.</li>
+<li>$u$ and $v$: arrays of length $e$ describing the edges of the graph.</li>
+<li>$n$: the length of the permutation.</li>
+<li>$p$: an array of length $n$ describing the permutation.</li>
+<li>This procedure is called exactly once.</li>
+<li>This procedure should return an integer – the optimal score of the game.</li>
+</ul>
+<p>Within this procedure, you may call the following procedure:</p>
+<pre>
+int Bob(std::vector&lt;int&gt; t)</pre>
+<ul>
+<li>$t$: an array of size $m$, containing distinct indices, where $0 ≤ t[i] &lt; n$ and $t[i] \ne t[j]$ for any $i \ne j$.</li>
+<li>This function returns a single integer $j$ which satisfies $0 ≤ j &lt; e$.</li>
+<li>This procedure can be called multiple times.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<p>Consider the following call:</p>
+<pre>
+Alice(5, 6, [4, 0, 3, 1, 4, 2], [2, 2, 0, 2, 0, 3], 10, [8, 2, 7, 6, 1, 5, 0, 9, 3, 4])</pre>
+<p>The graph is as follows:</p>
+<p><img alt="" src="./assets/34279/fd48f176-df83-4e8c-8925-216928e35bfe"/></p>
+<p>and $p$ is initially $[8, 2, 7, 6, 1, 5, 0, 9, 3, 4]$.</p>
+<p>Given the constraints above, we can prove that the optimal score of the permutation is $1$.</p>
+<p>Suppose, Alice makes the following $4$ moves:</p>
+<table>
+<tbody>
+<tr>
+<th>Argument of $t$ to <code>Bob</code></th>
+<th>Return value of <code>Bob</code></th>
+<th>Corresponding indices of $p$</th>
+<th>$p$ after the swap by <code>Bob</code></th>
+</tr>
+<tr>
+<td>$3, 1, 5, 2, 0]$</td>
+<td>$5$</td>
+<td>$5, 2$</td>
+<td>$[8, 2, 5, 6, 1, 7, 0, 9, 3, 4]$</td>
+</tr>
+<tr>
+<td>$[9, 3, 7, 2, 1]$</td>
+<td>$0$</td>
+<td>$1, 7$</td>
+<td>$[8, 9, 5, 6, 1, 7, 0, 2, 3, 4]$</td>
+</tr>
+<tr>
+<td>$[5, 6, 7, 8, 9]$</td>
+<td>$1$</td>
+<td>$5, 7$</td>
+<td>$[8, 9, 5, 6, 1, 2, 0, 7, 3, 4]$</td>
+</tr>
+<tr>
+<td>$[7, 5, 2, 3, 6]$</td>
+<td>$3$</td>
+<td>$5, 2$</td>
+<td>$[8, 9, 2, 6, 1, 5, 0, 7, 3, 4]$</td>
+</tr>
+</tbody>
+</table>
+<p>Note that Alice and Bob not necessarily making the optimal moves. These moves are shown purely for demonstration purposes. Also note that Alice could finish the game immediately, as the initial score of the permutation is already $1$.</p>
+<p>After Alice has performed all the moves above, the actual score of the permutation is $3$ ($p[2] = 2$, $p[5] = 5$, $p[7] = 7$).</p>
+<p>Finally, the function <code>Alice()</code> will return $1$ – the optimal score of the permutation.</p>
+<p><strong>Note that even though Alice has achieved a score of $3$ by playing with Bob, you would get $0$ points if the return value of <code>Alice()</code> was $3$ instead of $1$.</strong></p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>For each subtask, you can get partial score. Let $r$ be the maximum ratio of $\frac{k}{n}$ among all test cases of a subtask, where $k$ is the number of turns (i.e. calls to <code>Bob()</code>). Then, your score for that subtask is multiplied by the following number:</p>
+<table>
+<tbody>
+<tr>
+<th>Condition</th>
+<th>Multiplier</th>
+</tr>
+<tr>
+<td>$12 ≤ r$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$3 &lt; r &lt; 12$</td>
+<td>$1 − \log_{10}{(r − 2)}$</td>
+</tr>
+<tr>
+<td>$r ≤ 3$</td>
+<td>$1$</td>
+</tr>
+</tbody>
+</table>
+<p>In particular, if you solve the problem within $3n$ turns, you get full points for that subtask. Using more than $12n$ turns results in getting $0$ for that subtask (shown as Output isn't correct).</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $m$ $e$</li>
+<li>line $2 + i$ ($0 ≤ i ≤ e − 1$): $u[i]$ $v[i]$</li>
+<li>line $2 + e$: $n$</li>
+<li>line $3 + e$: $p[0]$ $p[1]$ $\dots$ $p[n − 1]$</li>
+</ul>
+<p>The sample grader prints the output in the following format:</p>
+<ul>
+<li>line $1$: final permutation $p$</li>
+<li>line $2$: return value of <code>Alice()</code></li>
+<li>line $3$: actual score of final permutation</li>
+<li>line $4$: the number of turns</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>permgame.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2025 B번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

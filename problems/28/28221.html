@@ -21,6 +21,128 @@
 <li>$arr[i] ∈ \{0, 1, 2\}$.</li>
 <li>It is guaranteed that every pair of countries is connected by at most one road.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$N ≤ 3$, $K ≤ 30$.</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>$M = N - 1$, $K ≤ 30$, $arr[i] = 1$, you can travel from any countries to another via the $M$ edges.</p>
+</td></tr><tr><td>3</td><td>13</td><td><p>$M = N - 1$, $K ≤ 30$, $arr[i] ∈ 0, 1$, you can travel from any countries to another via the $M$ edges.</p>
+</td></tr><tr><td>4</td><td>19</td><td><p>$M = N - 1$, $K ≤ 30$, $x[i] = i$, $y[i] = i + 1$.</p>
+</td></tr><tr><td>5</td><td>7</td><td><p>$K ≤ 30$, $arr[i] = 1$.</p>
+</td></tr><tr><td>6</td><td>16</td><td><p>$K ≤ 30$, $arr[i] ∈ \{0, 1\}$.</p>
+</td></tr><tr><td>7</td><td>29</td><td><p>$K ≤ 30$.</p>
+</td></tr><tr><td>8</td><td>3</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="imp">
+<p>You need to implement the following function:</p>
+<pre>
+double solve(int N, int M, int K, int H, std::vector&lt;int&gt; x, std::vector&lt;int&gt; y, std::vector&lt;int&gt; c, std::vector&lt;int&gt; arr);</pre>
+<ul>
+<li>$N$: The number of countries.</li>
+<li>$M$: The number of bidirectional roads.</li>
+<li>$K$: The limit of divide-by-$2$ ability usage.</li>
+<li>$H$: The index of the country Cyberland.</li>
+<li>$x$, $y$, $c$: three arrays with a length of $M$. the tuple $(x[i], y[i], c[i])$ represents the $i$-th undirected edge which connects country $x[i]$ and $y[i]$, with time cost $c[i]$.</li>
+<li>$arr$: an array with a length of $N$. $arr[i]$ represents the special ability of country $i$.</li>
+<li>This procedure should return the minimum time to reach Cyberland from your country if you can reach Cyberland, and $-1$ if you cannot do so.</li>
+<li>This procedure can be called more than once.</li>
+</ul>
+<p><strong>Assume that return value of contestant's is $ans_1$, and the return value of standard's is $ans_2$, your return value is considered correct if and only if $\frac{|ans_1 - ans_2|}{max{\{ans_2, 1\}}} \le 10^{-6}$.</strong></p>
+<p>Note: <strong>Since the procedure can be called more than once, contestants need to pay attention to the impact of the remaining data of the previous call on the current call.</strong></p>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<p>Consider the following call:</p>
+<pre>
+solve(3, 2, 30, 2, {1, 2}, {2, 0}, {12, 4}, {1, 2, 1});</pre>
+<p>The only path to Cyberland is $0 → 2$, because you can not move to anywhere after reaching Cyberland. The calculation of passing time is shown as below.</p>
+<table>
+<tbody>
+<tr>
+<th>country number</th>
+<th>passing time</th>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$0 + 4 → 4$ (sum) $→ 4$ (special ability)</td>
+</tr>
+</tbody>
+</table>
+<p>Therefore, the procedure should return $4$.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex2">
+<p>Consider the following call:</p>
+<pre>
+solve(4, 4, 30, 3, {0, 0, 1, 2}, {1, 2, 3, 3}, {5, 4, 2, 4}, {1, 0, 2, 1});</pre>
+<p>There are two paths from your country to Cyberland. They are: $0 → 1 → 3$ and $0 → 2 → 3$.</p>
+<p>If your path is $0 → 1 → 3$, the calculation of passing time is shown as below.</p>
+<table>
+<tbody>
+<tr>
+<th>country number</th>
+<th>passing time</th>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$0 + 5 → 5$ (sum) $→ 0$ (special ability)</td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>$0 + 2 → 2$ (sum) $→ 2$ (special ability)</td>
+</tr>
+</tbody>
+</table>
+<p>If your path is $0 → 2 → 3$, the calculation of passing time is shown as below.</p>
+<table>
+<tbody>
+<tr>
+<th>country number</th>
+<th>passing time</th>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$0 + 4 → 4$ (sum) $→ 2$ (special ability)</td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>$2 + 4 → 6$ (sum) $→ 6$ (special ability)</td>
+</tr>
+</tbody>
+</table>
+<p>Therefore, the procedure should return $2$.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $T$</li>
+</ul>
+<p>For each of the following $T$ test cases:</p>
+<ul>
+<li>line $1$: $N$ $M$ $K$</li>
+<li>line $2$: $H$</li>
+<li>line $3$: $arr[0]$ $arr[1]$ $arr[2]$ $\cdots$ $arr[N - 1]$</li>
+<li>line $4 + i$ ($0 ≤ i ≤ M - 1$): $x[i]$ $y[i]$ $z[i]$</li>
+</ul>
+<p>The sample grader prints your answers in the following format:</p>
+<p>For each test cases:</p>
+<ul>
+<li>line $1$: the return value of <code>solve</code></li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>compile_cpp.sh cyberland.cpp cyberland.h run_cpp.sh stub.cpp</li>
+<li>sample-1.in sample-1.out sample-2.in sample-2.out</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2023 A번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

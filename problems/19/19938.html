@@ -34,9 +34,101 @@
 <li>$c$ is the sequence of all labels of neighbours of the station with label $s$, in ascending order.</li>
 </ul>
 <p>For each test case, the total length of all arrays $c$ passed to the procedure <code>find_next_station</code> does not exceed $100\;000$ for all scenarios combined.</p></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$k = 1000$, no station has more than $2$ neighbours.</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>$k = 1000$, link $i$ connects stations $i+1$ and $\left\lfloor \frac{i}{2} \right\rfloor$.</p>
+</td></tr><tr><td>3</td><td>16</td><td><p>$k = 1\;000\;000$, at most one station has more than $2$ neighbours.</p>
+</td></tr><tr><td>4</td><td>10</td><td><p>$n \leq 8$, $k = 10^9$</p>
+</td></tr><tr><td>5</td><td>61</td><td><p>$k = 10^9$</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedures:</p>
+<pre>
+<code>int[] label(int n, int k, int[] u, int[] v)
+</code></pre>
+<ul>
+<li>$n$: number of stations in the SIB.</li>
+<li>$k$: maximum label that can be used.</li>
+<li>$u$ and $v$: arrays of size $n-1$ describing the links. For each $i$ ($0 \leq i \leq n-2$), link $i$ connects stations with indices $u[i]$ and $v[i]$.</li>
+<li>This procedure should return a single array $L$ of size $n$. For each $i$ ($0 \leq i \leq n-1$) $L[i]$ is the label assigned to station with index $i$. All elements of array $L$ must be unique and between $0$ and $k$, inclusive.</li>
+</ul>
+<pre>
+<code>int find_next_station(int s, int t, int[] c)
+</code></pre>
+<ul>
+<li>$s$: label of the station holding a packet.</li>
+<li>$t$: label of the packet's target station.</li>
+<li>$c$: an array giving the list of the labels of all neighbours of $s$. The array $c$ is sorted in ascending order.</li>
+<li>This procedure should return the label of a neighbour of $s$ that the packet should be forwarded to.</li>
+</ul>
+<p>Each test case involves one or more independent scenarios (i.e., different SIB descriptions). For a test case involving $r$ scenarios, a <strong>program</strong> that calls the above procedures is run exactly two times, as follows.</p>
+<p>During the first run of the program:</p>
+<ul>
+<li><code>label</code> procedure is called $r$ times,</li>
+<li>the returned labels are stored by the grading system, and</li>
+<li><code>find_next_station</code> is not called.</li>
+</ul>
+<p>During the second run of the program:</p>
+<ul>
+<li><code>find_next_station</code> may be called multiple times. In each call, an <strong>arbitrary</strong> scenario is chosen, and the labels returned by the call to <code>label</code> procedure in that scenario are used as the inputs to <code>find_next_station</code>.</li>
+<li><code>label</code> is not called.</li>
+</ul>
+<p>In particular, any information saved to static or global variables in the first run of the program is not available within <code>find_next_station</code> procedure.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Consider the following call:</p>
+<pre>
+<code>label(5, 10, [0, 1, 1, 2], [1, 2, 3, 4])
+</code></pre>
+<p>There are a total of $5$ stations, and $4$ links connecting pairs of stations with indices $(0, 1)$, $(1, 2)$, $(1, 3)$ and $(2, 4)$. Each label can be an integer from $0$ to $k=10$.</p>
+<p>In order to report the following labelling:</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>Label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>6</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>the <code>label</code> procedure should return [$6$, $2$, $9$, $3$, $7$]. The numbers in the following figure show the indices (left panel) and assigned labels (right panel). </p>
+<p><img alt="" src="./assets/19938/6e8b80db-e560-40f9-babc-4a73f52ebae3"/></p>
+<p>Assume the labels have been assigned as described above and consider the following call:</p>
+<pre>
+<code>find_next_station(9, 6, [2, 7])
+</code></pre>
+<p>This means that the station holding the packet has label $9$, and the target station has label $6$. The labels of stations on the path to the target station are $[9, 2, 6]$. Hence, the call should return $2$, which is the label of the station that the packet should be forwarded to (which has index $1$).</p>
+<p>Consider another possible call:</p>
+<pre>
+<code>find_next_station(2, 3, [3, 6, 9])
+</code></pre>
+<p>The procedure should return $3$, since the target station with label $3$ is a neighbour of the station with label $2$, and hence should receive the packet directly.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>stations.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2020 &gt; Day 2 6번</p><ul><li>문제를 만든 사람: Mikhail Tikhomirov</li></ul></section>
 <section data-kind="judge-info"><ul>

@@ -32,6 +32,22 @@ false and true or true
 </pre>
 <pre data-kind="sample-output">NYYYNYY
 </pre>
+<div data-kind="sample-explain"><p>Let's analyze the first query:</p>
+<p>If we were to replace delete the segment $[1, 1]$ and replace it with <code>true</code>, then the whole statement becomes:</p>
+<pre>
+true and true or true
+</pre>
+<p>We evaluate the <code>and</code> keyword from at position $2$ and obtain</p>
+<pre>
+true or true
+</pre>
+<p>Since we have no <code>and</code> keywords left, we have to evaluate the <code>or</code> keyword. After evaluation, all that is left is</p>
+<pre>
+true
+</pre>
+<p>It can be shown that if we were to replace the segment with <code>false</code>, the statement will still evaluate to <code>true</code>, so we output N since the statement cannot possibly evaluate to <code>false</code>.</p>
+<p>For the second query, we can replace the segment $[1, 3]$ with <code>true</code> and the whole statement will evaluate to <code>true</code>, so we output Y.</p>
+<p>For the third query, since $[1, 5]$ is the whole statement, we can replace it with anything, so we output Y.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">13 4

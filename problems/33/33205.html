@@ -30,6 +30,13 @@
 <li>$1 ≤ a_i , b_i , p_i ≤ 10^6$ for all ($1 ≤ i ≤ N$).</li>
 <li>Additionally, the skill levels of all the players are distinct. In other words for any $(i, j)$ $a_i \ne b_j $ And for any $(i, j)$ ($i \ne j$) $a_i \ne a_j$ and $b_i \ne b_j$.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>12</td><td><p>$p_i = 1$ for all $i$, and $N ≤ 10$</p>
+</td></tr><tr><td>2</td><td>16</td><td><p>$p_i = 1$ for all $i$</p>
+</td></tr><tr><td>3</td><td>14</td><td><p>The answer is either $0$ or $1$</p>
+</td></tr><tr><td>4</td><td>18</td><td><p>The answer is either $-1$ or $N - 1$</p>
+</td></tr><tr><td>5</td><td>10</td><td><p>$N ≤ 5$</p>
+</td></tr><tr><td>6</td><td>30</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">5
@@ -39,6 +46,166 @@
 </pre>
 <pre data-kind="sample-output">3
 </pre>
+<div data-kind="sample-explain"><p>For the first test case, after the scout shares information of stadiums $1$ and $2$, you are not guaranteed to be the champion. The reason is, in case the opponent assigns the players in the following way:</p>
+<table>
+<tbody>
+<tr>
+<th>Stadium</th>
+<td>$1$</td>
+<td>$2$</td>
+<td>$3$</td>
+<td>$4$</td>
+<td>$5$</td>
+</tr>
+<tr>
+<th>Prize money</th>
+<td>$1$</td>
+<td>$5$</td>
+<td>$4$</td>
+<td>$3$</td>
+<td>$1$</td>
+</tr>
+<tr>
+<th>Opponent's player skill level</th>
+<td>$5$</td>
+<td>$9$</td>
+<td>$8$</td>
+<td>$12$</td>
+<td>$3$</td>
+</tr>
+</tbody>
+</table>
+<p>Your best option is to achieve a draw:</p>
+<table>
+<tbody>
+<tr>
+<th>Stadium</th>
+<td>$1$</td>
+<td>$2$</td>
+<td>$3$</td>
+<td>$4$</td>
+<td>$5$</td>
+</tr>
+<tr>
+<th>Your player's skill level</th>
+<td>$6$</td>
+<td>$10$</td>
+<td>$1$</td>
+<td>$2$</td>
+<td>$4$</td>
+</tr>
+</tbody>
+</table>
+<p>You will win the matches in the stadiums $1$, $2$ and $5$, obtaining a prize money sum of $1 + 5 + 1 = 7$, and your opponent will win matches in stadiums $3$ and $4$, obtaining a sum of $4 + 3 = 7$ as well.</p>
+<p>After the scout shares information of stadiums $1$, $2$ and $3$, you can be certain you will be the champion. The reason is, in case the opponent assigns the players in the following way:</p>
+<table>
+<tbody>
+<tr>
+<th>Stadium</th>
+<td>$1$</td>
+<td>$2$</td>
+<td>$3$</td>
+<td>$4$</td>
+<td>$5$</td>
+</tr>
+<tr>
+<th>Prize money</th>
+<td>$1$</td>
+<td>$5$</td>
+<td>$4$</td>
+<td>$3$</td>
+<td>$1$</td>
+</tr>
+<tr>
+<th>Opponent's player skill level</th>
+<td>$5$</td>
+<td>$9$</td>
+<td>$3$</td>
+<td>unknown</td>
+<td>unknown</td>
+</tr>
+</tbody>
+</table>
+<p>The two options of the opponent are:</p>
+<table>
+<tbody>
+<tr>
+<th colspan="6">Option $1$</th>
+</tr>
+<tr>
+<th>Stadium</th>
+<td>$1$</td>
+<td>$2$</td>
+<td>$3$</td>
+<td>$4$</td>
+<td>$5$</td>
+</tr>
+<tr>
+<th>Prize money</th>
+<td>$1$</td>
+<td>$5$</td>
+<td>$4$</td>
+<td>$3$</td>
+<td>$1$</td>
+</tr>
+<tr>
+<th>Opponent's player skill level</th>
+<td>$5$</td>
+<td>$9$</td>
+<td>$3$</td>
+<td>$12$</td>
+<td>$8$</td>
+</tr>
+<tr>
+<th>Your player's skill level</th>
+<td>$6$</td>
+<td>$10$</td>
+<td>$4$</td>
+<td>$1$</td>
+<td>$2$</td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr>
+<th colspan="6">Option $2$</th>
+</tr>
+<tr>
+<th>Stadium</th>
+<td>$1$</td>
+<td>$2$</td>
+<td>$3$</td>
+<td>$4$</td>
+<td>$5$</td>
+</tr>
+<tr>
+<th>Prize money</th>
+<td>$1$</td>
+<td>$5$</td>
+<td>$4$</td>
+<td>$3$</td>
+<td>$1$</td>
+</tr>
+<tr>
+<th>Opponent's player skill level</th>
+<td>$5$</td>
+<td>$9$</td>
+<td>$3$</td>
+<td>$8$</td>
+<td>$12$</td>
+</tr>
+<tr>
+<th>Your player's skill level</th>
+<td>$6$</td>
+<td>$10$</td>
+<td>$4$</td>
+<td>$1$</td>
+<td>$2$</td>
+</tr>
+</tbody>
+</table>
+<p>We can notice that in both cases our team will win matches in stadiums $1$, $2$ and $3$, obtaining a total sum of prize money equal to $1 + 5 + 4 = 10$, and the opponent will obtain a total sum of prize money equal to $3 + 1 = 4$. And, since $10 &gt; 4$, we can be certain we win in both these cases so the minimum answer is $3$.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">6
@@ -48,6 +215,7 @@
 </pre>
 <pre data-kind="sample-output">2
 </pre>
+<div data-kind="sample-explain"><p>For the second sample, it can be proven that after the scout provides information for stadiums $1$ and $2$ you will, for the first time, be certain to become the champion. However, unlike in the first sample, you won’t have a fixed winning assignment. Instead, for the opponent’s varying assignments in stadiums $3$, $4$, $5$, $6$ you need to have a different response strategy to win the championship.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">3

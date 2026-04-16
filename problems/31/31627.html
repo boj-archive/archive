@@ -60,6 +60,15 @@
 <li>$(X_{k,1}, Y_{k,1}), (X_{k,2}, Y_{k,2}), \dots , (X_{k,T_k}, Y_{k,T_k})$ are distinct ($1 ≤ k ≤ Q$).</li>
 <li>Given values are all integers.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$C_i = 1$ ($1 ≤ i ≤ H$), $Q ≤ 5$, $T_k = 2$ ($1 ≤ k ≤ Q$), $A_{i, j} = 0$ ($1 ≤ i ≤ H$, $1 ≤ j ≤ W - 1$).</p>
+</td></tr><tr><td>2</td><td>6</td><td><p>$C_i = 1$ ($1 ≤ i ≤ H$), $Q ≤ 5$, $T_k = 2$ ($1 ≤ k ≤ Q$).</p>
+</td></tr><tr><td>3</td><td>15</td><td><p>$C_i = 1$ ($1 ≤ i ≤ H$), $Q ≤ 5$.</p>
+</td></tr><tr><td>4</td><td>11</td><td><p>$C_i = 1$ ($1 ≤ i ≤ H$), $T_k = 2$ ($1 ≤ k ≤ Q$).</p>
+</td></tr><tr><td>5</td><td>6</td><td><p>$C_i = 1$ ($1 ≤ i ≤ H$).</p>
+</td></tr><tr><td>6</td><td>12</td><td><p>$Q ≤ 5$.</p>
+</td></tr><tr><td>7</td><td>26</td><td><p>$T_k = 2$ ($1 ≤ k ≤ Q$).</p>
+</td></tr><tr><td>8</td><td>14</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">4 3 4
@@ -89,6 +98,18 @@
 0
 -1
 </pre>
+<div data-kind="sample-explain"><p>The figure below shows the current status of the road network. The gray part is closed, and the blue part is passable.</p>
+<p><img alt="" src="./assets/31627/a967369a-62c9-4a1f-9c4e-de619e819188"/></p>
+<ul>
+<li>In the first question, a repair with $i = 2$ will make the status of the road network as follows, and intersections $(1, 1)$ and $(3, 3)$ will be mutually connected. The period of a repair plan consisting of this single repair is 1 day, and there is no repair plan with a shorter period that makes intersections (1, 1) and (3, 3) mutually reachable, so your program should output 1 in the first line.</li>
+</ul>
+<p><img alt="" src="./assets/31627/930e7079-5f48-45ca-9493-bf3248a791f2"/></p>
+<ul>
+<li>In the second question, three repairs with $i = 1, 2, 3$ respectively will make the intersecion $(3, 1)$ and $(1, 2)$ mutually reachable. The period of a repair plan consisting of these three repairs is $3$ days, and there is no repair plan with a shorter period that makes intersections $(3, 1)$ and $(1, 2)$ mutually reachable, so your program should output $3$ in the second line.</li>
+<li>In the third question, the intersections $(2, 3)$ and $(3, 3)$ are already mutually reachable, so your program should output $0$ in the third line.</li>
+<li>In the fourth question, there is no repair plan that makes intersections $(4, 2)$ and $(3, 2)$ mutually reachable, so your program should output <code>-1</code> in the fourth line.</li>
+</ul>
+<p>This sample input satisfies the constraints of Subtasks 1, 2, 3, 4, 5, 6, 7, 8.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">4 4 4
@@ -118,6 +139,7 @@
 2
 2
 </pre>
+<div data-kind="sample-explain"><p>This sample input satisfies the constraints of Subtasks 2, 3, 4, 5, 6, 7, 8.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">7 3 3
@@ -156,6 +178,7 @@
 2
 4
 </pre>
+<div data-kind="sample-explain"><p>This sample input satisfies the constraints of Subtasks 3, 5, 6, 8.</p></div>
 </div>
 <div data-kind="sample" data-index="4">
 <pre data-kind="sample-input">4 3 3
@@ -181,6 +204,7 @@
 2
 5
 </pre>
+<div data-kind="sample-explain"><p>This sample input satisfies the constraints of Subtasks 6, 7, 8.</p></div>
 </div>
 <div data-kind="sample" data-index="5">
 <pre data-kind="sample-input">7 3 2
@@ -212,6 +236,7 @@
 <pre data-kind="sample-output">4
 1
 </pre>
+<div data-kind="sample-explain"><p>This sample input satisfies the constraints of Subtasks 6, 8.</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

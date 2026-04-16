@@ -5,14 +5,66 @@
 <p>In your endeavor, you are allowed to ask queries that take as parameter another permutation V of all the integers from 1 to N:</p>
 <p>query(V) will return sum(i = 1..N - 1, abs(P[V[i]] - P[V[i + 1]])).</p>
 <p>Performing a number of queries, you are to discover permutation P, or any other permutation P' that is indistinguishable from P. Two permutations are indistinguishable if queried in all possible ways they both yield the same answers.</p></section>
-<section data-kind="scoring"><p>Each of the test cases is scored as follows:</p>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>15</td><td><p>3 ≤ N ≤ 7</p>
+</td></tr><tr><td>2</td><td>35</td><td><p>3 ≤ N ≤ 50</p>
+</td></tr><tr><td>3</td><td>50</td><td><p>3 ≤ N ≤ 256</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="interaction">
+<p>This is an interactive problem. You must submit a source file with the following constraints:</p>
+<pre>
+#include "permutation.h"</pre>
+<p>You must include this header file in order to properly compile your code and link it with the Scientific Committee's code.</p>
+<pre>
+void solve(int N);</pre>
+<p>Your solution to this problem must be written inside this function. You are free to write and call additional functions but you're not allowed to write a main() function.</p>
+<pre>
+int query(std::vector&lt;int&gt; V);</pre>
+<p>Whenever you want to perform a query, call this function with a permutation V of all the integers from 1 to N as parameter. You will be graded based on the number of times you call this function.</p>
+<pre>
+void answer(std::vector&lt;int&gt; P);</pre>
+<p>When you're confident you've discovered permutation P, call this function with P as a parameter. Calling this function will terminate the program.</p>
+<p>Note that both permutations P and V are represented as a 0-indexed <code>std::vector&lt;int&gt;</code> when supplied as parameters.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Sample code to illustrate the Interaction section:</p>
+<pre>
+#include "permutation.h"
+
+void solve(int N) {
+  if (N == 2) {
+    std::vector&lt;int&gt; V = {1, 2};
+    int qAns = query(V);
+    if (qAns == 1) {
+      std::vector&lt;int&gt; P = {1, 2};
+      answer(P);
+    }
+  }
+}</pre>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<p>For local testing you can download two files from CMS: sample_grader.cpp and permutation.h.</p>
+<p>The Grader reads from Standard Input an integer N - the size of the hidden permutation and N distinct integers - the hidden permutation. Then, the Grader calls the solve() function you must implement.</p>
+<p>At Standard Output the Grader will output:</p>
+<ol>
+<li>for every query() call: the queried permutation and the answer to the query;</li>
+<li>for the answer() call: the verdict (Correct or Wrong Answer), N and Q - the size of the permutation and the number of queries you used.</li>
+</ol>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>Each of the test cases is scored as follows:</p>
 <p>If you fail to discover one of the correct permutations, then 0% of the score is awarded. Otherwise, let Q be the number of queries you needed to solve the test case.</p>
 <ol>
 <li>If Q ≤ N then 100% of the score is awarded.</li>
 <li>If N ≤ Q ≤ 2 * N queries then (100 - 40 * (Q - N) / N)% (between 60% and 100%, increasing as Q decreases) of the score is awarded.</li>
 <li>If 2 * N ≤ Q ≤ N<sup>2</sup> queries then (60-40 * (Q - 2 * N) / (N<sup>2</sup> - 2 * N))% (between 20% and 60%, increasing as Q decreases) of the score is awarded.</li>
 <li>If N<sup>2</sup> ≤ Q then 20% of the score is awarded.</li>
-</ol></section>
+</ol>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>permutation-sample.cpp permutation.h sample_grader.cpp</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Romanian Master of Informatics &gt; Romanian Master of Informatics 2019 5번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

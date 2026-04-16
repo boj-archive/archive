@@ -18,13 +18,59 @@
 <li>Each track is distinct. In other words, there are no such two indices $i$ and $j$ ($0 \leq i &lt; j \leq m-1$) that $u[i]=u[j]$ and $v[i]=v[j]$.</li>
 <li>$0 \leq u[i], v[i] \leq n-1$ (for all $0 \leq i \leq m-1$).</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>For all $0 \leq i \leq m-1$, either $v[i] = u[i]$ or $v[i] = u[i] + 1$.</p>
+</td></tr><tr><td>2</td><td>10</td><td><p>$n \leq 15$.</p>
+</td></tr><tr><td>3</td><td>11</td><td><p>Arezou owns all stations.</p>
+</td></tr><tr><td>4</td><td>11</td><td><p>Borzou owns all stations.</p>
+</td></tr><tr><td>5</td><td>12</td><td><p>There is exactly one charging station.</p>
+</td></tr><tr><td>6</td><td>51</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+<code>int[] who_wins(int[] a, int[] r, int[] u, int[] v)
+</code></pre>
+<ul>
+<li>$a$: array of length $n$. If Arezou owns station $i$, $a[i] = 1$. Otherwise, Borzou owns station $i$ and $a[i] = 0$.</li>
+<li>$r$: array of length $n$. If the station $i$ is a charging station, $r[i] =1$. Otherwise, $r[i] = 0$.</li>
+<li>$u$ and $v$: arrays of length $m$. For all $0 \leq i \leq m-1$, there is a one-way track starting at station $u[i]$ and ending at station $v[i]$.</li>
+<li>This procedure should return an array $w$ of length $n$. For each $0 \leq i \leq n-1$, the value of $w[i]$ should be $1$ if Arezou can win the game that starts at station $i$, regardless of how Borzou plays. Otherwise, the value of $w[i]$ should be $0$.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<pre>
+<code>who_wins([0, 1], [1, 0], [0, 0, 1, 1], [0, 1, 0, 1])
+</code></pre>
+<p><img alt="" src="./assets/20078/dc0cb673-01a6-47fc-a059-f0b92cd27bd9"/></p>
+<ul>
+<li>There are $2$ stations. Borzou is the owner of station $0$, which is a charging station. Arezou is the owner of station $1$, which is not a charging station.</li>
+<li>There are $4$ tracks $(0, 0), (0, 1), (1, 0)$, and $(1, 1)$, where $(i, j)$ denotes a one-way track from station $i$ to station $j$.</li>
+<li>Consider the game in which the train is initially placed at station $0$. If Borzou sets the switch on station $0$ towards the track $(0, 0)$, the train will indefinitely cycle through this track (note that station $0$ is a charging station). In this case, Arezou wins. Otherwise, if Borzou sets the switch on station $0$ towards track $(0, 1)$, Arezou can set the switch on station $1$ towards $(1, 0)$. If this happens, the train will indefinitely cycle through both stations. Again Arezou wins, since station $0$ is a charging station and the train will not stop. Hence, Arezou can win the game, regardless of what Borzou does.</li>
+<li>By a similar reasoning, in the game starting at station $1$ Arezou can also win, regardless of how Borzou plays. Thus, the procedure should return $[1, 1]$.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $\;\; n \;\; m$</li>
+<li>line $2$: $\;\; a[0] \;\; a[1] \; \ldots\; a[n-1]$</li>
+<li>line $3$: $\;\; r[0] \;\; r[1] \; \ldots\; r[n-1]$</li>
+<li>line $4 + i$ (for $0 \leq i \leq m-1$): $\;\; u[i] \;\; v[i]$</li>
+</ul>
+<p>The sample grader prints the return value of <code>who_wins</code> in the following format:</p>
+<ul>
+<li>line $1$: $\;\; w[0] \;\; w[1] \; \ldots\; w[n-1]$</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>train.h</li>
 <li>train.cpp</li>
 <li>grader.cpp</li>
 <li>01.in</li>
 <li>01.out</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2017 &gt; Day 1 3번</p><ul><li>문제를 만든 사람: Saeed Seddighin</li></ul></section>
 <section data-kind="judge-info"><ul>

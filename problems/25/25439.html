@@ -26,9 +26,179 @@
 <section data-kind="constraint"><ul>
 <li>$2 \le N \le 5000$</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$N \le 500$, the value of $x$ must not be more than $500$.</p>
+</td></tr><tr><td>2</td><td>5</td><td><p>$N \le 500$, the value of $x$ must not be more than $70$.</p>
+</td></tr><tr><td>3</td><td>90</td><td><p>The value of $x$ must not be more than $60$.</p>
+</td></tr></tbody></table></div><div><p>If in any of the test cases, the array returned by <code>devise_strategy</code> does not represent a correct strategy, the score of your solution for that subtask will be $0$.</p>
+<p>In subtask 3 you can obtain a partial score. Let $m$ be the maximum value of $x$ for the returned arrays over all test cases in this subtask. Your score for this subtask is calculated according to the following table:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$40 \le m \le 60$</td>
+<td>$20$</td>
+</tr>
+<tr>
+<td>$26 \le m \le 39$</td>
+<td>$25 + 1.5 \times (40 - m)$</td>
+</tr>
+<tr>
+<td>$m = 25$</td>
+<td>$50$</td>
+</tr>
+<tr>
+<td>$m = 24$</td>
+<td>$55$</td>
+</tr>
+<tr>
+<td>$m = 23$</td>
+<td>$62$</td>
+</tr>
+<tr>
+<td>$m = 22$</td>
+<td>$70$</td>
+</tr>
+<tr>
+<td>$m = 21$</td>
+<td>$80$</td>
+</tr>
+<tr>
+<td>$m \le 20$</td>
+<td>$90$</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<h3>Implementation Details</h3>
+<p>You should implement the following procedure:</p>
+<pre>
+<code>int[][] devise_strategy(int N)
+</code></pre>
+<ul>
+<li>$N$: the maximum possible number of coins in each bag.</li>
+<li>This procedure should return an array $s$ of arrays of $N + 1$ integers, representing your strategy. The value of $x$ is the length of array $s$ minus one. For each $i$ such that $0 \le i \le x$, the array $s[i]$ represents what a prisoner should do if they read number $i$ from the whiteboard upon entering the room:
+	<ol>
+<li>The value of $s[i][0]$ is $0$ if the prisoner should inspect bag A, or $1$ if the prisoner should inspect bag B.</li>
+<li>Let $j$ be the number of coins seen in the chosen bag. The prisoner should then perform the following action:</li>
+</ol>
+<ul>
+<li>If the value of $s[i][j]$ is $-1$, the prisoner should identify bag A as the one with fewer coins.</li>
+<li>If the value of $s[i][j]$ is $-2$, the prisoner should identify bag B as the one with fewer coins.</li>
+<li>If the value of $s[i][j]$ is a non-negative number, the prisoner should write that number on the whiteboard. Note that $s[i][j]$ must be at most $x$.</li>
+</ul>
+</li>
+<li>This procedure is called exactly once.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<h3>Example</h3>
+<p>Consider the following call:</p>
+<pre>
+<code>devise_strategy(3)
+</code></pre>
+<p>Let $v$ denote the number the prisoner reads from the whiteboard upon entering the room. One of the correct strategies is as follows:</p>
+<ul>
+<li>If $v = 0$ (including the initial number), inspect bag A.
+	<ul>
+<li>If it contains $1$ coin, identify bag A as the one with fewer coins.</li>
+<li>If it contains $3$ coins, identify bag B as the one with fewer coins.</li>
+<li>If it contains $2$ coins, write $1$ on the whiteboard (overwriting $0$).</li>
+</ul>
+</li>
+<li>If $v = 1$, inspect bag B.
+	<ul>
+<li>If it contains $1$ coin, identify bag B as the one with fewer coins.</li>
+<li>If it contains $3$ coins, identify bag A as the one with fewer coins.</li>
+<li>If it contains $2$ coins, write $0$ on the whiteboard (overwriting $1$). Note that this case can never happen, as we can conclude that both bags contain $2$ coins, which is not allowed.</li>
+</ul>
+</li>
+</ul>
+<p>To report this strategy the procedure should return <code>[[0, -1, 1, -2], [1, -2, 0, -1]]</code>. The length of the returned array is $2$, so for this return value the value of $x$ is $2 - 1 = 1$.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>If in any of the test cases, the array returned by <code>devise_strategy</code> does not represent a correct strategy, the score of your solution for that subtask will be $0$.</p>
+<p>In subtask 3 you can obtain a partial score. Let $m$ be the maximum value of $x$ for the returned arrays over all test cases in this subtask. Your score for this subtask is calculated according to the following table:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$40 \le m \le 60$</td>
+<td>$20$</td>
+</tr>
+<tr>
+<td>$26 \le m \le 39$</td>
+<td>$25 + 1.5 \times (40 - m)$</td>
+</tr>
+<tr>
+<td>$m = 25$</td>
+<td>$50$</td>
+</tr>
+<tr>
+<td>$m = 24$</td>
+<td>$55$</td>
+</tr>
+<tr>
+<td>$m = 23$</td>
+<td>$62$</td>
+</tr>
+<tr>
+<td>$m = 22$</td>
+<td>$70$</td>
+</tr>
+<tr>
+<td>$m = 21$</td>
+<td>$80$</td>
+</tr>
+<tr>
+<td>$m \le 20$</td>
+<td>$90$</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $N$</li>
+<li>line $2 + k$ ($0 \le k$): $A[k] \, B[k]$</li>
+<li>last line: $-1$</li>
+</ul>
+<p>Each line except the first and the last one represents a scenario. We refer to the scenario described in line $2 + k$ as scenario $k$. In scenario $k$ bag A contains $A[k]$ coins and bag B contains $B[k]$ coins.</p>
+<p>The sample grader first calls <code>devise_strategy(N)</code>. The value of $x$ is the length of the array returned by the call minus one. Then, if the sample grader detects that the array returned by <code>devise_strategy</code> does not conform to the constraints described in Implementation Details, it prints one of the following error messages and exits:</p>
+<ul>
+<li><code>s is an empty array</code>: $s$ is an empty array (which does not represent a valid strategy).</li>
+<li><code>s[i] contains incorrect length</code>: There exists an index $i$ ($0 \le i \le x$) such that the length of $s[i]$ is not $N + 1$.</li>
+<li><code>First element of s[i] is non-binary</code>: There exists an index $i$ ($0 \le i \le x$) such that $s[i][0]$ is neither $0$ nor $1$.</li>
+<li><code>s[i][j] contains incorrect value</code>: There exist indices $i, j$ ($0 \le i \le x, 1 \le j \le N$) such that $s[i][j]$ is not between $-2$ and $x$.</li>
+</ul>
+<p>Otherwise, the sample grader produces two outputs.</p>
+<p>First, the sample grader prints the output of your strategy in the following format:</p>
+<ul>
+<li>line $1 + k$ ($0 \le k$): output of your strategy for scenario $k$. If applying the strategy leads to a prisoner identifying bag A as the one with fewer coins, then the output is the character <code>A</code>. If applying the strategy leads to a prisoner identifying bag B as the one with fewer coins, then the output is the character <code>B</code>. If applying the strategy does not lead to any prisoner identifying a bag with fewer coins, then the output is the character <code>X</code>.</li>
+</ul>
+<p>Second, the sample grader writes a file <code>log.txt</code> in the current directory in the following format:</p>
+<ul>
+<li>line $1 + k$ ($0 \le k$): $w[k][0] \, w[k][1] \, \ldots$</li>
+</ul>
+<p>The sequence on line $1 + k$ corresponds to scenario $k$ and describes the numbers written on the whiteboard. Specifically, $w[k][l]$ is the number written by the ${(l+1)}^{th}$ prisoner to enter the room.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>Attachment</h3>
+<ul>
 <li>prison.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2022 &gt; Day 1 2번</p><ul><li>문제를 만든 사람: Hirotaka Yoneda, Masataka Yoneda</li></ul></section>
 <section data-kind="judge-info"><ul>

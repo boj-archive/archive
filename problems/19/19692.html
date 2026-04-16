@@ -12,43 +12,54 @@
 <li>1 ≤ W<sub>i</sub> ≤ 10<sup>9</sup>.</li>
 </ul></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (9 Points)</h3>
-<ul>
-<li>Q = 500000</li>
-<li>W<sub>i</sub> = 1</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (16 Points)</h3>
-<ul>
-<li>Q = 500000</li>
-<li>No additional constraint</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (13 Points)</h3>
-<ul>
-<li>Q = 12000</li>
-<li>Each junction has at most <strong>two roads</strong> connected to it, W<sub>i</sub> = 1</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (19 Points)</h3>
-<ul>
-<li>Q = 12000</li>
-<li>Each junction has at most <strong>two roads</strong> connected to it</li>
-</ul>
+<h3>Subtask 4</h3>
+
 </section>
 <section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (43 Points)</h3>
+<h3>Subtask 5</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>In this task, you are asked to implement the following function: (It is different from the normal task, which requires the program to read from standard input and output to standard output.)</p>
+<p><code>void find_roads(int N, int Q, int A[], int B[], int W[])</code></p>
+<p>This function will be called exactly once with two input parameters and three output parameters. The two input parameters are N and Q. N is the number of road junctions while Q is the maximum number of queries allowed. The three output parameters are A, B and W. You are required to determine the N − 1 roads in the city and return them in the arrays A, B and W. The endpoints of the roads and the roads themselves can be in any order.</p>
+<p>You are allowed to call the following grader function to complete the task:</p>
+<p><code>long long get_distance(int X, int Y)</code></p>
+<p>This function will return a single integer, the time taken to travel between road junctions X and Y , in minutes. If you call this function more than Q times or provide invalid road junction numbers as arguments, the program will terminate immediately and you will be given a Wrong Answer verdict.</p>
+<p><img alt="" src="./assets/19692/50756692-f2f3-42ac-a3cb-9d4cd757598a"/></p>
+<p>Figure 4: A city with 5 road junctions and 4 roads.</p>
+<p>Consider the city map found in Figure 4. Suppose Q = 500000. Then, you are asked to implement the function:</p>
+<p><code>find_roads(5, 500000, A[], B[], W[])</code></p>
+<p>A possible interaction between your program find roads and the grader functions get distance could be as follows:</p>
 <ul>
-<li>Q = 25000</li>
-<li>No additional constraint</li>
+<li><code>get_distance(5, 4) = 10</code><br/>
+	The <code>get_distance</code> function is asked to find the distance between road junctions 4 and 5. The answer is 10, as it takes 3 minutes to get from road junction 5 to 3, then another 7 minutes to get from road junction 3 to 4.</li>
+<li><code>get_distance(2, 4) = 1</code><br/>
+	The <code>get_distance</code> function is asked to find the distance between road junctions 2 and 4. The answer is 1, as it takes 1 minute to directly travel from road junction 2 to 4.</li>
+<li><code>get_distance(1, 3) = 15</code><br/>
+	The <code>get_distance</code> function is asked to find the distance between road junctions 1 and 3. The answer is 15, as it takes 8 minutes to get from road junction 1 to 4, then another 7 minutes to get from road junction 4 to 3.</li>
+<li><code>get_distance(1, 2) = 9</code><br/>
+	The <code>get_distance</code> function is asked to find the distance between road junctions 1 and 2. The answer is 9, as it takes 8 minutes to get from road junction 1 to 4, then another 1 minutes to get from road junction 4 to 2.</li>
+</ul>
+<p>At this point, the contestant’s <code>find_roads</code> function decides it has enough information to deduce the map of the city. It sets A = [3, 4, 4, 5], B = [4, 1, 2, 3] and W = [7, 8, 1, 3] and then terminates. This is a possible correct answer. The endpoints of the roads and the roads themselves can be provided in any order.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
+<li>citymapping.h</li>
 </ul>
 </section>
-<section data-kind="attachment"><ul>
-<li>citymapping.h</li>
-</ul></section>
 <section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (Singapore) &gt; NOI 2018 4번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

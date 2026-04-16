@@ -8,9 +8,109 @@
 <section data-kind="constraint"><ul>
 <li>There will be at most 400 000 calls to the functions (init, path, and dig) and at most 1 000 000 000 points explored by Bytie’s friends.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="custom" data-custom-id="communication">
+<p>You should write a library which interacts with the grading program. The library should contain the following three functions which will be called by the grader (and any more functions if you like):</p>
+<ul>
+<li><code>init</code> — this function will be called exactly once, in the beginning of the execution. It is for you to initialize your data structures etc.
+
+	<ul>
+<li>C/C++: <code>void init();</code></li>
+</ul>
+	When this function is called, you should assume that there is exactly one point already explored in the park, marked with the number 1.</li>
+<li><code>path</code> — stating that one of the friends explored a new path in the park. This function is for you to build your data structures representing trails.
+	<ul>
+<li>C/C++: <code>void path(int a, int s);</code></li>
+</ul>
+	The path starts in the point number a (which was already explored) and takes s steps along a trail (s &gt; 0 ). After each step, the current point is assigned a new number: the smallest positive integer not yet used for this purpose. This function will be called at least once.</li>
+<li><code>dig</code> — asking where to dig for the treasure.
+	<ul>
+<li>C/C++: <code>int dig(int a, int b);</code></li>
+</ul>
+	It should return the number assigned to the point located in the middle of the path connecting the points marked with the numbers a and b. You can assume that the points a and b have already been explored and that a ≠ b. If the middle of the path is not a point with an assigned number (because the path has an odd length), the function should return the number assigned to one of the two middle points of the path — the one that is closer to a (see also the example on the next page). This function will be called at least once.</li>
+</ul>
+<p>Your library may not read anything, neither from the standard input nor from any file, and may not write anything, neither to the standard output nor to any file. Your library may write to the standard error stream/file (stderr). You should be aware, however, that this consumes time during the execution of the program.</p>
+<p>If you are writing in C/C++, your library may not contain the main function. If you are using Pascal, you have to provide a unit (see the sample programs on your disk).</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>The table below shows a sample sequence of calls to the functions and the correct results of the <code>dig</code> calls. The structure of the trails in the park corresponding to this example run is shown in the figure.</p>
+<p><img alt="" src="./assets/20391/6f12ec5e-4286-476c-b260-a99e77085261"/></p>
+<table>
+<thead>
+<tr>
+<th>Function call</th>
+<th>Result</th>
+<th>New points added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init();</code></td>
+<td> </td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>path(1, 2);</code></td>
+<td> </td>
+<td>2, 3</td>
+</tr>
+<tr>
+<td><code>dig(1, 3);</code></td>
+<td>2</td>
+<td> </td>
+</tr>
+<tr>
+<td><code>path(2, 5);</code></td>
+<td> </td>
+<td>4, 5, 6, 7, 8</td>
+</tr>
+<tr>
+<td><code>dig(7, 3);</code></td>
+<td>5</td>
+<td> </td>
+</tr>
+<tr>
+<td><code>dig(3, 7);</code></td>
+<td>4</td>
+<td> </td>
+</tr>
+<tr>
+<td><code>path(1, 2);</code></td>
+<td> </td>
+<td>9, 10</td>
+</tr>
+<tr>
+<td><code>path(3, 3);</code></td>
+<td> </td>
+<td>11, 12, 13</td>
+</tr>
+<tr>
+<td><code>dig(10, 11);</code></td>
+<td>1</td>
+<td> </td>
+</tr>
+<tr>
+<td><code>path(5, 1);</code></td>
+<td> </td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>dig(14, 8);</code></td>
+<td>6</td>
+<td> </td>
+</tr>
+<tr>
+<td><code>dig(2, 4);</code></td>
+<td>2</td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>treinc.h</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2011 &gt; Day 1 3번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

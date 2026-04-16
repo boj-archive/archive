@@ -17,7 +17,37 @@
 <li>한 개의 테스트 케이스에서 주어지는 $N$의 합을 $M$이라 할 때, $5 ≤ M ≤ 5\, 000$</li>
 </ul>
 <p>이 문제에서 그레이더는 적응적이지 않다(NOT adaptive). 이것은 $S$가 그레이더의 수행 초기에 고정되어 쿼리에 따라 변하지 않음을 의미한다.</p></section>
-<section data-kind="scoring"><p>각각의 <code>guess_palindromicity</code> 호출마다 아래와 같은 방식으로 점수를 매긴다. 당신의 제출이 받는 점수는 모든 테스트 케이스의 <code>guess_palindromicity</code> 호출에서 얻은 점수의 최솟값이다.</p>
+<section data-kind="custom" data-custom-id="impl">
+<h3>함수 목록 및 정의</h3>
+<p>다음 함수를 구현해야 한다:</p>
+<pre>
+int guess_palindromicity(int N)</pre>
+<ul>
+<li>$N$: 수열 $S$의 길이</li>
+<li>이 함수는 $S$가 팰린드롬이라면 $1$, 아니라면 $0$을 반환해야 한다.</li>
+<li>이 함수는 한 개의 테스트 케이스에서 $1$번 이상 호출되며, 여러 번 호출될 수도 있다.</li>
+</ul>
+<p>프로그램은 다음 함수를 호출할 수 있다:</p>
+<pre>
+int count_pair(int x, int y, int z)</pre>
+<ul>
+<li>$x$, $y$, $z$는 $0$ 이상 $N - 1$ 이하의 <strong>서로 다른</strong> 정수여야 한다.</li>
+<li>이 함수는 $S[x]$, $S[y]$, $S[z]$에서 서로 같은 쌍의 개수를 반환한다.</li>
+<li>각 guess_palindromicity 호출에서, 이 함수를 $2N$번을 초과하여 호출할 수 없다.</li>
+</ul>
+<pre>
+int find_character(int x, vector&lt;int&gt; Y)</pre>
+<ul>
+<li>$x$ 및 $Y$의 모든 원소는 $0$ 이상 $N - 1$ 이하의 정수여야 한다.</li>
+<li>이 함수는 $S[x] = S[y]$인 $y ∈ Y$가 있을 경우 $1$, 아닐 경우 $0$을 반환한다.</li>
+<li>각 <code>guess_palindromicity</code> 호출에서, 이 함수를 $N$번을 초과하여 호출할 수 없다.</li>
+<li>각 <code>guess_palindromicity</code> 호출에서, 호출하는 이 함수의 $Y$의 크기의 합이 $N$ 이하이어야 한다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<h3>부분문제</h3>
+<p>각각의 <code>guess_palindromicity</code> 호출마다 아래와 같은 방식으로 점수를 매긴다. 당신의 제출이 받는 점수는 모든 테스트 케이스의 <code>guess_palindromicity</code> 호출에서 얻은 점수의 최솟값이다.</p>
 <p>각 <code>guess_palindromicity</code> 호출에서, <code>count_pair</code> 함수의 호출 횟수를 $A$, <code>find_character</code> 함수의 호출 횟수를 $B$라고 하자.</p>
 <p>프로그램이 정상적으로 종료하지 않거나, <code>guess_palindromicity</code>가 반환한 값이 잘못된 경우 $0$점이 부여된다. <code>guess_palindromicity</code>가 반환한 값이 맞았을 때 부여되는 점수는 아래의 표와 같다.</p>
 <table>
@@ -47,7 +77,62 @@
 <td>$100$</td>
 </tr>
 </tbody>
-</table></section>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<h3>예제 1</h3>
+<p>$N = 6$, $S = [1, 2, 3, 1, 2, 1]$라고 하자. 그레이더가 <code>guess_palindromicity(6)</code>을 호출한다. 함수 호출의 예가 아래에 보여진다.</p>
+<table>
+<tbody>
+<tr>
+<th>Call</th>
+<th>Return</th>
+</tr>
+<tr>
+<td><code>count_pair(0, 1, 2)</code></td>
+<td>$0$</td>
+</tr>
+<tr>
+<td><code>count_pair(3, 4, 5)</code></td>
+<td>$1$</td>
+</tr>
+<tr>
+<td><code>count_pair(0, 3, 5)</code></td>
+<td>$3$</td>
+</tr>
+<tr>
+<td><code>find_character(2, {0, 1, 3, 4, 5})</code></td>
+<td>$0$</td>
+</tr>
+<tr>
+<td><code>find_character(1, {0, 2, 4})</code></td>
+<td>$1$</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line $1$: $N$</li>
+<li>Line $2$: $S[0]$ $S[1]$ $\dots$ $S[N - 1]$</li>
+</ul>
+<p>프로그램이 Accepted로 판정되면, 샘플 그레이더는 <code>Correct : A B</code> 를 출력한다. 여기서, <code>A</code>는 <code>count_pair</code>를 사용한 횟수, <code>B</code>는 <code>find_character</code>을 사용한 횟수이다.</p>
+<p>프로그램이 Wrong Answer로 판정되면, 샘플 그레이더는 <code>Wrong : MSG</code> 를 출력한다. 여기서 <code>MSG</code>는 다음 중 하나이다.</p>
+<ul>
+<li><code>Wrong Input</code>: 입력 형식이 잘못되었다.</li>
+<li><code>Invalid Query</code>: 쿼리에 넣은 값이 잘못된 값이다.</li>
+<li><code>Wrong Guess</code>: $S$가 팰린드롬인데 <code>guess_palindromicity</code>가 $0$을 반환했거나, 그 반대인 경우이다.</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<h3>첨부</h3>
+<ul>
+<li>palindrome.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2024 &gt; 2차 선발고사 3번</p><ul><li>문제를 만든 사람: benedict0724</li></ul></section>
 <section data-kind="judge-info"><ul>

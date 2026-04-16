@@ -44,6 +44,12 @@
 <li>$c_1 = c_N = 0$이다. 즉, $1$번 건물과 $N$번 건물에는 창문이 없다.</li>
 <li>$1 ≤ a, b ≤ 10^9$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>12</td><td><p>$N ≤ 5$, $M ≤ 10$</p>
+</td></tr><tr><td>2</td><td>19</td><td><p>$2 ≤ i ≤ N − 1$인 각 $i$에 대해 $c_i = 1$이다.</p>
+</td></tr><tr><td>3</td><td>31</td><td><p>$1 ≤ j ≤ M$인 각 $j$에 대해 $t_j = 1$이다.</p>
+</td></tr><tr><td>4</td><td>27</td><td><p>$M = N − 1$이다. 또한, $1 ≤ j ≤ N − 1$인 각 $j$에 대해 $x_j = j$, $y_j = j + 1$이다.</p>
+</td></tr><tr><td>5</td><td>61</td><td><p>추가 제약 조건 없음</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">4 4
@@ -56,6 +62,13 @@
 </pre>
 <pre data-kind="sample-output">14
 </pre>
+<div data-kind="sample-explain"><p>시간의 경과에 따라 정올이와 한국이는 다음과 같이 행동할 수 있다.</p>
+<ul>
+<li>$0$초 - $3$초: 한국이는 눈을 감고 있다. 정올이는 $0$초에 $1$번 도로($1$번 건물 → $2$번 건물)로 진입하여 $3$초에 $2$번 건물에 도착한다.</li>
+<li>$3$초 - $11$초: $3$초에 한국이가 눈을 뜬다. 정올이는 $11$초까지 $2$번 건물에서 머무른다.</li>
+<li>$11$초 - $14$초: $11$초에 한국이가 눈을 감는다. 정올이는 $11$초에 $3$번 도로($2$번 건물 → $4$번 건물)로 진입하여 $14$초에 $4$번 건물에 도착한다.</li>
+</ul>
+<p>정올이가 $14$초보다 빨리 $4$번 건물에 도착하는 방법은 없으므로, $14$를 출력하여야 한다.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">4 4
@@ -68,6 +81,7 @@
 </pre>
 <pre data-kind="sample-output">-1
 </pre>
+<div data-kind="sample-explain"><p>$1$번 건물과 $4$번 건물을 제외한 모든 건물에 창문이 있으므로, 정올이는 한국이가 눈을 뜨기 전에(즉, $a = 3$초 내에) $4$번 건물에 도착해야 한다. 하지만 $3$초 안에 정올이가 $4$번 건물에 도착하는 것은 불가능하다. 따라서, <code>-1</code>을 출력하여야 한다.</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

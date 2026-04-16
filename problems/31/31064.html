@@ -14,6 +14,33 @@
 </pre>
 <pre data-kind="sample-output">1
 </pre>
+<div data-kind="sample-explain"><p>Suppose the middle cow was the only cow to start off infected. Then the cows would be infected in the following order:</p>
+<pre>
+0 nights:    00100 (the third cow is initially infected)
+1 night:  -&gt; 01110 (the second and fourth cows are now infected)
+2 nights: -&gt; 11111 (the first and fifth cows are now infected)
+3 nights: -&gt; 11111 (all cows already were infected, so no additional cows are infected)
+          -&gt; ...
+</pre>
+<p>After two or more nights, the final state of the cows would look like the input. There are many other initial states and number of nights that could have produced the input state, such as:</p>
+<pre>
+0 nights:    10001
+1 night:  -&gt; 11011
+2 nights: -&gt; 11111
+</pre>
+<p>or:</p>
+<pre>
+0 nights:    01001
+1 night:  -&gt; 11111
+</pre>
+<p>or:</p>
+<pre>
+0 nights:    01000
+1 night:  -&gt; 11100
+2 nights: -&gt; 11110
+3 nights: -&gt; 11111
+</pre>
+<p>All of these initial states contain at least one infected cow.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">6
@@ -21,6 +48,7 @@
 </pre>
 <pre data-kind="sample-output">4
 </pre>
+<div data-kind="sample-explain"><p>The only initial state and number of nights that could have led to this final state is if no nights have passed and each of the four infected cows in the input started off with the sickness.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2023-2024 Season &gt; USACO 2023 December Contest &gt; Bronze 2번</p></section>

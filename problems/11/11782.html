@@ -57,7 +57,41 @@ void setResult (const char *res);</pre>
 </pre>
 </div>
 </section>
-<section data-kind="scoring"><p>If a registered tiling description is missing or wrong, the test is given no points. A correct description is granted points according to the proximity of the asked questions’ count q to the theoretically necessary questions’ count. More precisely, if the theoretical minimum is Q questions and the test example is designed for P points, a correct description will be given min(P, P(Q/q)<sup>30</sup>) points.</p></section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>If a registered tiling description is missing or wrong, the test is given no points. A correct description is granted points according to the proximity of the asked questions’ count q to the theoretically necessary questions’ count. More precisely, if the theoretical minimum is Q questions and the test example is designed for P points, a correct description will be given min(P, P(Q/q)<sup>30</sup>) points.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p><img alt="" src="./assets/11782/015c3761-ecaa-4be0-9ab8-814c820b5305"/>This example is made with respect to the tiling in the picture. You can see in grey the beginnings of the tiles, and a letter in each beginning, denoting the direction of the tile.</p>
+<p>If, for example, you have defined variables</p>
+<p><code>int k,l,n;</code></p>
+<p>a call of the function</p>
+<p><code>getArea(&amp;k,&amp;l,&amp;n);</code></p>
+<p>will set the values of these variables respectively to <code>k=3</code>, <code>l=2</code> and <code>n=3</code>.</p>
+<p>For an illustration about posing a set of questions, look at the following fragment:</p>
+<pre>
+Data data[128] = {{1,1,0},{4,1,0},{7,1,0},{1,2,0},
+                  {2,3,0},{3,4,0},{4,5,0},{5,6,0},{7,5,0}};
+if (getData(9,data)) {//interpret the returned data}
+else {//there is an error or this is not the first call}</pre>
+<p>In the considered example after the first call of <code>getData</code>, as the data before the call are in the border limits, the array <code>data</code> will look like this:</p>
+<pre>
+{{x:1,y:1,d:'h'},{x:4,y:1,d:'v'},{x:6,y:1,d:'h'},
+ {x:1,y:2,d:'v'},{x:2,y:2,d:'v'},{x:3,y:2,d:'v'},
+ {x:4,y:4,d:'v'},{x:5,y:4,d:'v'},{x:7,y:3,d:'v'}}</pre>
+<p>The result should be registered by calling <code>setResult</code>. In this example, say:</p>
+<pre>
+char r[128]="hvvhvvvvhvvvvvvhhh";
+setResult(r);</pre>
+<p>Nine correct questions are posed (q=9). The returned nine correct answers allow tiling’s determination, which is registered in accordance with the rules. Posed question’s count exceeds the theoretical minimum needed for this configuration, which is Q=6. So a solution like this would be granted a part of the provided P points, namely {P(2/3)<sup>30</sup>}≈{0.000005 P}. As you can guess, an answer like this, although correct, will practically be useless.</p>
+</section>
+<section data-kind="custom" data-custom-id="localtesting">
+<p>In order to be able to test your function tiling on your local computer, you will get files <code>Lgrader.cpp</code> and <code>tiling.h</code>. Compile <code>Lgrader</code> together with your file <code>tiling.cpp</code> and you will receive a program that you can use to test your function.</p>
+<p><code>Lgrader</code> reads the standard input in the following format:</p>
+<ul>
+<li>Line 1 contains three integers: k, l and n.</li>
+<li>It follows a matrix of integers. The integer in each cell of this matrix denotes a tile number. The matrix consists of l∙n lines; each line contains k∙n integers.</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Balkan Olympiad in Informatics &gt; BOI 2015 6번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

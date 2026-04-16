@@ -13,9 +13,55 @@
 <li>$0 \le B_i \le 10^9$ $(1 \le i \le N)$</li>
 <li>인자 <code>P</code>로 주어지는 순서쌍 $(x, y)$는 모두 서로 다르며, $1 \le x \le N$, $1\le y \le N$을 만족한다.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>11</td><td><p>$M \le 16$</p>
+</td></tr><tr><td>2</td><td>42</td><td><p>$M \le 5\,000$</p>
+</td></tr><tr><td>3</td><td>97</td><td><p>추가적인 제약 조건이 없다.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implemenatation">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 아래 함수를 구현해야 한다.</p>
+<pre>
+long long int max_bananas(vector&lt;int&gt; A, vector&lt;int&gt; B, vector&lt; pair&lt;int, int&gt; &gt; P)</pre>
+<ul>
+<li>이 함수는 정확히 한 번 호출된다.</li>
+<li><code>A</code>의 길이는 $N$이며, <code>A[</code>$i$<code>]</code>는 기둥 A의 $i+1$번째 손잡이에 매달려 있는 바나나의 개수이다$(0 \le i \le N-1)$.</li>
+<li><code>B</code>의 길이는 $N$이며, <code>B[</code>$i$<code>]</code>는 기둥 B의 $i+1$번째 손잡이에 매달려 있는 바나나의 개수이다$(0 \le i \le N-1)$.</li>
+<li><code>P</code>의 길이는 $M$이며, $(x, y)$가 <code>P</code>에 포함되어 있다면, 원숭이는 기둥 A의 손잡이 $x$, 기둥 B의 손잡이 $y$를 동시에 잡고 매달릴 수 있다. 이때, 두 손잡이에 남아 있는 바나나를 모두 먹을 수 있다. <strong>같은 순서쌍이 여러 번 주어지지 않음이 보장된다.</strong></li>
+<li>이 함수는 입력된 정보로부터 원숭이가 먹을 수 있는 가장 많은 바나나 수를 구해서 반환해야 한다. </li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<h3>예제</h3>
+<p>그림과 같이 $N = 3$, $M = 3$, <code>A </code>$=$<code> [2, 3, 1]</code>, <code>B </code>$=$<code> [3, 2, 4]</code>, <code>P </code>$=$<code> [(1, 1), (2, 1), (1, 3)]</code>인 경우를 생각해 보자.</p>
+<p><img alt="" src="./assets/22032/52398cc1-3662-440c-b365-56911601f735"/></p>
+<p>그레이더는 다음 함수를 호출한다.</p>
+<pre>
+max_bananas([2, 3, 1], [3, 2, 4], [(1, 1), (2, 1), (1, 3)])</pre>
+<p>(1, 1) 위치에서 시작해, (1, 3) 위치로 이동하면 총 $2+3+4=9$개의 바나나를 먹을 수 있고, 이보다 바나나를 더 많이 먹을 수 있는 방법은 없다. 따라서 <code>max_bananas</code> 함수는 9를 반환해야 한다.</p>
+<p>이 예제는 모든 부분문제의 조건을 만족한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line $1$: $N$ $M$</li>
+<li>Line $2$: <code>A[0]</code> <code>A[1]</code> $\cdots$ <code>A[</code>$N-1$<code>]</code></li>
+<li>Line $3$: <code>B[0]</code> <code>B[1]</code> $\cdots$ <code>B[</code>$N-1$<code>]</code></li>
+<li>Line $3+i$ $(1 \le i \le M)$: <code>P[</code>$i-1$<code>].first</code> <code>P[</code>$i-1$<code>].second</code> </li>
+</ul>
+<p>Sample grader는 아래와 같은 형식으로 출력한다.</p>
+<ul>
+<li>Line $1$: 함수 <code>max_bananas</code>가 반환한 값</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>첨부</h3>
+<ul>
 <li>monkey_public.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2021 &gt; 2차 선발고사 3번</p><ul><li>문제를 만든 사람: 정보올림피아드위원회</li></ul></section>
 <section data-kind="judge-info"><ul>

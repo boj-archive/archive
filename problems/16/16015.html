@@ -17,6 +17,64 @@ The thief catchers are running away as fast as they can”</p>
 </ul>
 <p>We recall that a binary tree is a tree data structure in which each node has at most two children, which are referred to as the left child and the right child.</p>
 <p>Unfortunately, the famous outlaw Andrii Popa has stolen the sequence S, and Ghiță can no longer access it directly. Using advanced technology (his mobile phone), he can, for any two continuous subsequence [a, b] and [c, d] of S, find out whether gcd[a, b] equals gcd[c, d], where gcd[x, y] is the greatest common divisor of S<sub>x</sub>, S<sub>x+1</sub>, S<sub>x+2</sub>, …, S<sub>y</sub>. Unfortunately, the technology is quite expensive – if Ghiță uses it more than Q times, he will have to pay a large fine. Help him by using the technology at most Q times to build the desired tree. It is guaranteed that this is possible. Any valid solution will be accepted.</p></section>
+<section data-kind="custom" data-custom-id="interaction">
+<h3>인터랙션</h3>
+<p>The contestant should include the header <code>popa.h</code> (C / C++). The contestant needs to implement the following function:</p>
+<pre>
+int solve(int N, int* Left, int* Right);
+</pre>
+<p>This function should return the root of the tree, and set <code>Left<sub>i</sub></code> and <code>Right<sub>i</sub></code> to the left and right children of the node <code>i</code> respectively. If node <code>i</code> doesn’t have a left child, then <code>Left<sub>i</sub></code> should be -1. If node <code>i</code> doesn’t have a right child, then <code>Right<sub>i</sub></code> should be -1. <code>Left</code> and <code>Right</code> point to two arrays of sizes exactly N that have already been allocated.</p>
+<p>The function <code>solve</code> may be called at most 5 times over the course of a single run. We suggest being careful with global variables.</p>
+<p>The contestant may use the following function:</p>
+<pre>
+int query(int a, int b, int c, int d);</pre>
+<p>This function will return 1 if and only if gcd[a, b] is equal to gcd[c, d], where 0 ≤ a ≤ b &lt; N and 0 ≤ c ≤ d &lt; N, and 0 otherwise.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<h3>예시</h3>
+<p>An example of the interaction for S = [12, 4, 16, 2, 2, 20] is:</p>
+<table>
+<thead>
+<tr>
+<th>Calls of <code>solve</code></th>
+<th>Calls of <code>query</code></th>
+<th>After the call of <code>solve</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>solve(6, Left, Right)</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td><code>query(0, 1, 3, 5)</code> returns 0</td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td><code>query(4, 5, 1, 3)</code> returns 1</td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>solve</code> returns 3</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>Left</code> points to [-1, 0, -1, 1, -1, -1]</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>Right</code> points to [-1, 2, -1, 4, 5, -1]</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Balkan Olympiad in Informatics &gt; BOI 2018 5번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

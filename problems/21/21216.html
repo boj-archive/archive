@@ -33,6 +33,54 @@
 </pre>
 <pre data-kind="sample-output">2
 </pre>
+<div data-kind="sample-explain"><p>The process proceeds as follows:</p>
+<ul>
+<li>On day $D$ at 8am:
+	<ul>
+<li>Reader $1$ sends the address of reader $2$ to reader $2$.</li>
+<li>Reader $2$ sends the addresses of readers $1$ and $3$ to readers $1$ and $3$.</li>
+<li>Reader $3$ sends the addresses of readers $2$ and $4$ to readers $2$ and $4$.</li>
+<li>Reader $4$ sends the address of reader $3$ to reader $3$. </li>
+</ul>
+</li>
+<li>On day $D$ after the 8pm update:
+	<ul>
+<li>Reader $1$'s address-book has been updated and contains the addresses of readers $2$ and $3$.</li>
+<li>Reader $2$'s address-book has been updated and contains the addresses of readers $1$, $3$ and $4$.</li>
+<li>Reader $3$'s address-book has been updated and contains the addresses of readers $1$, $2$ and $4$.</li>
+<li>Reader $4$'s address-book has been updated and contains the addresses of readers $2$ and $3$.</li>
+</ul>
+</li>
+<li>On day $D$+1 at 8am:
+	<ul>
+<li>Reader $1$ sends the addresses of readers $2$ and $3$ to readers $2$ and $3$.</li>
+<li>Reader $2$ sends the addresses of readers $1$, $3$ and $4$ to readers $1$, $3$ and $4$.</li>
+<li>Reader $3$ sends the addresses of readers $1$, $2$ and $4$ to readers $1$, $2$ and $4$.</li>
+<li>Reader $4$ sends the addresses of readers $2$ and $3$ to readers $2$ and $3$.</li>
+</ul>
+</li>
+<li>On day $D$+1 after the 8pm update:
+	<ul>
+<li>Reader $1$'s address-book has been updated and contains the addresses of readers $2$, $3$ and $4$.</li>
+<li>The process has converged for reader $2$ since there is no update.</li>
+<li>The process has converged for reader $3$ since there is no update.</li>
+<li>Reader $4$'s address-book has been updated and contains the addresses of readers $1$, $2$ and $3$.</li>
+</ul>
+</li>
+<li>On day $D$+2 at 8am:
+	<ul>
+<li>Reader $1$ sends the addresses of readers $2$, $3$ and $4$ to readers $2$, $3$ and $4$.</li>
+<li>Reader $4$ sends the addresses of readers $1$, $2$ and $3$ to readers $1$, $2$ and $3$.</li>
+</ul>
+</li>
+<li>On day $D$+2 after the 8pm update:
+	<ul>
+<li>The process has converged for reader $1$ since there is no update.</li>
+<li>The process has converged for reader $4$ since there is no update.</li>
+</ul>
+</li>
+</ul>
+<p>The last update takes place on day $D$+1, after <strong>2</strong> elapsed days. The process has converged for everyone on day $D$+2, after <strong>3</strong> elapsed days. The sample output contains the former value, <strong>2</strong>. Outputting the latter value, <strong>3</strong>, is an equally correct alternative.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">6 3

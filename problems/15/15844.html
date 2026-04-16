@@ -9,48 +9,117 @@
 <li>R, C, Q ≥ 1</li>
 </ul></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (11 Points)</h3>
-<ul>
-<li>R ≤ 50</li>
-<li>C ≤ 50</li>
-<li>Q ≤ 1,000</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (12 Points)</h3>
-<ul>
-<li>R = 2</li>
-<li>C ≤ 200,000</li>
-<li>Q ≤ 100,000</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (24 Points)</h3>
-<ul>
-<li>R ≤ 200,000</li>
-<li>C ≤ 200,000</li>
-<li>Q = 1</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (27 Points)</h3>
-<ul>
-<li>R ≤ 1,000</li>
-<li>C ≤ 1,000</li>
-<li>Q ≤ 100,000</li>
-</ul>
+<h3>Subtask 4</h3>
+
 </section>
 <section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (26 Points)</h3>
+<h3>Subtask 5</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You need to implement the functions <code>init</code> and <code>colours</code>:</p>
 <ul>
-<li>R ≤ 200,000</li>
-<li>C ≤ 200,000</li>
-<li>Q ≤ 100,000</li>
+<li><code>init(R, C, sr, sc, M, S)</code> --- The grader will call this function first and exactly once.
+
+	<ul>
+<li><code>R</code> and <code>C</code>: the number of rows and columns in the grid.</li>
+<li><code>sr</code> and <code>sc</code>: the row and column where the serpent rose from the earth.</li>
+<li><code>M</code>: the number of moves the serpent made.</li>
+<li>S: a string of length <code>M</code>: <code>S[i]</code> is either <code>N</code>, <code>S</code>, <code>E</code> or <code>W</code>, denoting that the serpent's ith move was to the cell immediately North, South, East or West of its current location, for all 0 ≤ i ≤ M - 1. You may assume that the serpent never left the grid.</li>
+</ul>
+</li>
+<li><code>colours(ar, ac, br, bc)</code> --- After calling init once, the grader will call this function Q times in a row.
+	<ul>
+<li>This function should return a single integer: the maximum number of different colours you can choose for land cells in the rectangular block of cells with North-West corner (a<sub>r</sub>, a<sub>c</sub>) and South-East corner (b<sub>r</sub>, b<sub>c</sub>), according to your rules.</li>
+<li>You may assume that 1 ≤ a<sub>r</sub> ≤ b<sub>r</sub> ≤ R and 1 ≤ a<sub>c</sub> ≤ b<sub>c</sub> ≤ C.</li>
+</ul>
+</li>
+</ul>
+<p>Please consult the provided template files for further details on implementing a solution specific to your programming language.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line 1: four integers R, C, M and Q;</li>
+<li>line 2: two integers sr and sc;</li>
+<li>line 3: a string S consisting of M characters, each <code>N</code>, <code>S</code>, <code>E</code> or <code>W</code> (this line should be left blank if M = 0);</li>
+<li>lines 4 to Q + 3: four integers a<sub>r</sub>, a<sub>c</sub>, b<sub>r</sub> and b<sub>c</sub>.</li>
 </ul>
 </section>
-<section data-kind="attachment"><ul>
+<section data-kind="custom" data-custom-id="examples">
+<table>
+<thead>
+<tr>
+<th>Module calls</th>
+<th>Return value</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init(6, 4, 3, 3, 9, "NWESSWEWS")</code></td>
+<td> </td>
+<td>The module provides your program with the dimensions of the grid, the starting position of the serpent and the moves it made. There is no return value.</td>
+</tr>
+<tr>
+<td><code>colours(2, 3, 2, 3)</code></td>
+<td>0</td>
+<td>The only cell in this rectangle is (2, 3), which is a river cell. Hence, you cannot choose a colour for any land cells.</td>
+</tr>
+<tr>
+<td><code>colours(3, 2, 4, 4)</code></td>
+<td>2</td>
+<td>The river separates the land cells into two regions: the first region containing the cell (3, 2), and the second region containing the cells (3, 4) and (4, 4). Therefore the maximum number of different colours you can choose is 2.</td>
+</tr>
+<tr>
+<td><code>colours(5, 3, 6, 4)</code></td>
+<td>1</td>
+<td>All the cells in this rectangle are land cells. Since all the land cells are connected, the maximum number of different colours you can choose is 1.</td>
+</tr>
+<tr>
+<td><code>colours(1, 2, 5, 3)</code></td>
+<td>3</td>
+<td>The river separates the land cells into three regions: the first region containing the cells (1, 2) and (1, 3), the second region containing the cell (3, 2) and the third region containing the cell (5, 3).Therefore the maximum number of different colours you can choose is 3.</td>
+</tr>
+</tbody>
+</table>
+<p>The following diagrams correspond to the sample session above. The blue, patterned cells are river cells.</p>
+<p><img alt="" src="./assets/15844/c4ae0e2c-4bb1-4e0b-800e-16631c3b2d3f.png"/></p>
+<p>예제 입력</p>
+<pre>
+6 4 9 4
+3 3
+NWESSWEWS
+2 3 2 3
+3 2 4 4
+5 3 6 4
+1 2 5 3</pre>
+<p>예제 출력</p>
+<pre>
+0
+2
+1
+3</pre>
+<p>Feedback for this sample testcase will be provided as "Sample Data" upon submission.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>첨부</h3>
+<ul>
 <li>public.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2017 3번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

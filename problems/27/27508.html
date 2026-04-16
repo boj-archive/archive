@@ -13,6 +13,68 @@
 <li>$2 ≤ N ≤ 1\,000$</li>
 <li>모든 $i$, $j$에 대해 $-100\,000 ≤ V[i][j] ≤ 100\,000$ ($0 ≤ i, j ≤ N - 1$)</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>11</td><td><p>$N ≤ 5$</p>
+</td></tr><tr><td>2</td><td>44</td><td><p>$N ≤ 300$</p>
+</td></tr><tr><td>3</td><td>15</td><td><p>모든 $i$, $j$에 대해 $V[i][j] ≥ 0$ ($0 ≤ i, j ≤ N - 1$)</p>
+</td></tr><tr><td>4</td><td>30</td><td><p>추가적인 제약 조건이 없다.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 아래 함수를 구현해야 한다.</p>
+<pre>
+int max_item_sum(vector&lt;vector&lt;int&gt; &gt; V)</pre>
+<ul>
+<li>$V$: 크기가 $N \times N$인 $2$차원 정수 배열. 모든 $i$, $j$ ($0 ≤ i, j ≤ N - 1$)에 대해, $V[i][j]$는 던전의 칸 $(i, j)$에 있는 아이템의 가치이다.</li>
+<li>이 함수는 철수와 영희가 모을 수 있는 아이템 가치 합의 가능한 최댓값을 반환해야 한다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<h3>예제 1</h3>
+<p>$N = 5$, $V = [[−1, −1, −1, −1, −1], [−1, −1, 1, −1, −1], [−1, −1, −1, −1, −1], [−1, −1, 1, −1, −1], [−1, −1, −1, −1, −1]]$인 경우를 생각해 보자.</p>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+max_item_sum([[-1, -1, -1, -1, -1], [-1, -1, 1, -1, -1], [-1, -1, -1, -1, -1], [-1, -1, 1, -1, -1], [-1, -1, -1, -1, -1]])</pre>
+<p>아래 그림은 이 경우의 던전을 표현한 것이다. 각 칸에 기록된 값은 그 칸의 아이템의 가치이다.</p>
+<p><img alt="" src="./assets/27508/3aeaa7b5-f0a6-4f0c-b3a7-6220f21e0273"/></p>
+<p>아래 그림의 왼쪽의 파란 색 칸들은 철수가 지나간 칸 들, 오른쪽의 노란 색 칸들은 영희가 지나간 칸들을 표시한다. 철수만 지나간 칸들에서 아이템들의 가치 합은 $-4$, 영희만 지나간 칸들에서 아이템들의 가치 합도 $-4$이며, 두 명이 모두 지나간 칸들에서 아이템들이 가치 합은 $-1$이다. 따라서, 아이템들의 총 가치 합은 $-9$ 이며, 이 경우가 가치의 합이 최대인 경우이다.</p>
+<p><img alt="" src="./assets/27508/ea4d7cb8-51a4-489d-bd49-1c72fab9bc84"/></p>
+<p>함수는 $-9$를 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<h3>예제 2</h3>
+<p>$N = 5$, $V = [[1, 2, 3, 4, 5], [2, 3, 4, 5, 1], [3, 4, 5, 1, 2], [4, 5, 1, 2, 3], [5, 1, 2, 3, 4]]$인 경우를 생각해 보자. 그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+max_item_sum([[1, 2, 3, 4, 5], [2, 3, 4, 5, 1], [3, 4, 5, 1, 2], [4, 5, 1, 2, 3], [5, 1, 2, 3, 4]])</pre>
+<p>함수는 $60$을 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="example3">
+<h3>예제 3</h3>
+<p>$N = 5$, $V = [[1, 1, −1, −1, 1], [−1, 1, −1, 1, 1], [1, 1, 1, 1, −1], [1, −1, −1, 1, −1], [1, −1, −1, 1, 1]]$인 경우를 생각해 보자.</p>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+max_item_sum([[1, 1, -1, -1, 1], [-1, 1, -1, 1, 1], [1, 1, 1, 1, -1], [1, -1, -1, 1, -1], [1, -1, -1, 1, 1]])</pre>
+<p>함수는 $15$를 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line $1$: $N$</li>
+<li>Line $2 + i$ ($0 ≤ i ≤ N - 1$): $V[i][0]$ $V[i][1]$ $\cdots$ $V[i][N - 1]$</li>
+</ul>
+<p>Sample grader는 다음을 출력한다.</p>
+<ul>
+<li>Line $1$: 함수 <code>max_item_sum</code>가 반환한 값</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<h3>첨부</h3>
+<ul>
+<li>dungeon_public.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2023 &gt; 1차 선발고사 1번</p></section>
 <section data-kind="judge-info"><ul>

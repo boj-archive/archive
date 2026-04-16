@@ -22,6 +22,12 @@
 </pre>
 <pre data-kind="sample-output">300
 </pre>
+<div data-kind="sample-explain"><p>Suppose that we would like to buy B = 310 bolts, and that there are three companies. The manufacturer (company one) sells packs of 40 and 65 bolts. Company two sells packs of 100 and 150 bolts. It cannot get these exact amounts from company one, and instead composes them as 100 ≤ 40 + 65 and 150 ≤ 40 + 40 + 40 + 40.</p>
+<p>Next comes company three, offering packs of 300 and 320 bolts. It can assemble its 300-pack using three 100-packs (which we know will actually contain 105 + 105 + 105 = 315 bolts) or using two 150-packs (which we know will actually contain 160 + 160 = 320 bolts). However, for company three either combination is fine, so you do not know how many bolts a pack will actually contain. In this case you assume the worst, i.e. that this pack contains 315 bolts.</p>
+<p>For its second pack of 320 bolts, company three will use 100 + 100 + 150 ≥ 320 (which we know really contains 105 + 105 + 160 = 370 bolts). There are other combinations adding up to more than 320, but none achieve the minimum of 350, so we know company three will pick that combination.</p>
+<p>Note in particular, that company three does not know that the 150-packs of company two actually contain 160 bolts (otherwise it could compose its 320-pack out of two of these). It only knows the amounts advertised by company two.</p>
+<p>The packet of size 300 sold by company three is the smallest advertised packet that contains at least B = 310 bolts, so this is the packet we should buy.</p>
+<p><img alt="" src="./assets/16303/367394c8-0c3b-4c16-bc6d-5254d6256ce6"/></p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">371

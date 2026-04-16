@@ -15,50 +15,90 @@
 <li>Each attraction is an endpoint of at most three roads.</li>
 </ul></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (10 Points)</h3>
-<ul>
-<li><em>N</em> ≤ 17.</li>
-</ul>
-</section>
-<section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (16 Points)</h3>
-<ul>
-<li><em>N</em> ≤ 500.</li>
-</ul>
-</section>
-<section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (21 Points)</h3>
-<ul>
-<li>There is a road connecting the <em>i</em>-th attraction and the ⌊(<em>i</em>−1)/2​⌋-th attraction, for all 1 ≤ <em>i</em> &lt; <em>N</em>.</li>
-</ul>
-</section>
-<section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (19 Points)</h3>
-<ul>
-<li>There is at least an attraction <em>T</em> such that for all 0 ≤ <em>i</em> &lt; <em>N</em>, <code>hoursRequired(T, i)</code> &lt; 30 and there exists an interval [<em>L</em>[<em>i</em>], <em>R</em>[<em>i</em>]] (0 ≤ <em>L</em>[<em>i</em>] ≤ <em>i</em> ≤ <em>R</em>[<em>i</em>] &lt; <em>N</em>)) satisfying the following conditions:
-	<ul>
-<li>You have to visit the <em>i</em>-th attraction to go from the <em>T</em>-th attraction to the <em>j</em>-th attraction if and only if <em>L</em>[<em>i</em>] ≤ <em>j</em> ≤ <em>R</em>[<em>i</em>].</li>
-<li>If <em>L</em>[<em>i</em>] &lt; <em>i</em>, then there must be exactly one attraction <em>X</em> such that:
-		<ul>
-<li><em>L</em>[<em>i</em>] ≤ <em>X</em> &lt; <em>i</em>.</li>
-<li>There is a road connecting the <em>i</em>-th attraction and the <em>X</em>-th attraction.</li>
-</ul>
-</li>
-<li><em>i</em> &lt; <em>R</em>[<em>i</em>], then there must be exactly one attraction <em>Y</em> such that:
-		<ul>
-<li><em>i</em> &lt; <em>Y</em> ≤ <em>R</em>[<em>i</em>].</li>
-<li>There is a road connecting the <em>i</em>-th attraction and the <em>Y</em>-th attraction.</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</section>
-<section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (34 Points)</h3>
+<h3>Subtask 1</h3>
 
 </section>
-<section data-kind="attachment"><p>The public grader, sample cases, and skeleton files for this problem is available here.</p></section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2</h3>
+
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3</h3>
+
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>Subtask 4</h3>
+
+</section>
+<section data-kind="subtask" data-index="5">
+<h3>Subtask 5</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="task">
+<h3>Task</h3>
+<p>You have to implement <code>createFunTour</code> function:</p>
+<ul>
+<li><code>createFunTour(N, Q)</code> - This function will be called by the grader exactly once.
+
+	<ul>
+<li><em>N</em>: An integer representing the number of attractions.</li>
+<li><em>Q</em>: An integer representing the maximum number of questions.</li>
+<li>This function is allowed to call two grader functions:
+		<ul>
+<li><code>hoursRequired(X, Y)</code>
+<ul>
+<li><em>X</em>: An integer representing the first attraction.</li>
+<li><em>Y</em>: An integer representing the second attraction.</li>
+<li>This function returns an integer representing hours required to go from the <em>X</em>-th attraction to the <em>Y</em>-th attraction.</li>
+<li>If either <em>X</em> or <em>Y</em> is not an integer between 0 and <em>N</em> - 1, then you will get a WA verdict.</li>
+</ul>
+</li>
+<li><code>attractionsBehind(X, Y)</code>
+<ul>
+<li><em>X</em>: An integer representing the first attraction.</li>
+<li><em>Y</em>: An integer representing the second attraction.</li>
+<li>This function returns an integer representing the number of attractions <em>Z</em> such that you have to visit the <em>Y</em>-th attraction to go from the <em>X</em>-th attraction to the <em>Z</em>-th attraction.</li>
+<li>If either <em>X</em> or <em>Y</em> is not an integer between 0 and <em>N</em> - 1 then you will get a WA verdict.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>This function must return an array of <em>N</em> integers representing the permutation of attractions in a fun tour.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<h3>Example</h3>
+<p>In the following example, <em>N</em> = 7, <em>Q</em> = 400000, <em>A</em> = [0, 0, 0, 1, 1, 2], <em>B</em> = [1, 5, 6, 2, 4, 3]. The example is illustrated by the following image:</p>
+<p><img alt="" src="./assets/19620/3392acb1-931e-4281-b3f4-bf43d9e11524"/></p>
+<p>Grader will call <code>createFunTour(7, 400000)</code>.</p>
+<ul>
+<li>If the contestant queries <code>hoursRequired(3, 5)</code>, then the function will return 4.</li>
+<li>If the contestant queries <code>hoursRequired(5, 4)</code>, then the function will return 3.</li>
+<li>If the contestant queries <code>attractionsBehind(5, 1)</code>, then the function will return 4. To go from the fifth attraction to the first, second, third, and fourth attractions, you will have to visit the first attraction.</li>
+<li>If the contestant queries <code>attractionsBehind(1, 5)</code>, then the function will return 1.</li>
+<li>The contestant can return [3, 6, 4, 5, 2, 0, 1] since the hours required to visit the next attractions are [4, 3, 3, 3, 2, 1] in order.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>Sample Grader</h3>
+<p>The sample grader reads the input in the following format:</p>
+<pre>
+N Q
+A[0] B[0]
+A[1] B[1]
+.
+.
+.
+A[N-2] B[N-2]
+</pre>
+<p>The sample grader writes the integers returned by <code>createFunTour</code> if it correctly returns an array of <em>N</em> integers representing the permutation of attractions in a fun tour and calls both <code>hoursRequired</code> and <code>attractionsBehind</code> not more than <em>Q</em> times combined. Otherwise, it prints a wrong answer message.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>Attachment</h3>
+<p>The public grader, sample cases, and skeleton files for this problem is available here.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2020 C번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

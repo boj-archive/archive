@@ -17,40 +17,88 @@
 <li>모든 $0 \le i \le M - 1$에 대해 $0 \le L[i] \le R[i] \le N-1$</li>
 </ul></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (12 Points)</h3>
-<ul>
-<li>$N, M \le 10$</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (6 Points)</h3>
-<ul>
-<li>모든 $0 \le i \le M-1$에 대해 $L[i] = R[i]$.</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (15 Points)</h3>
-<ul>
-<li>$N, M \le 2\,500$.</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (10 Points)</h3>
-<ul>
-<li>모든 $0 \le i, j \le M-1$에 대해 구간 $[L[i], R[i]]$와 $[L[j], R[j]]$는 서로소이거나 서로를 포함한다.</li>
-<li>즉 $L[i] &lt; L[j]$라면, $R[i] &lt; L[j]$ 또는 $R[j] \le R[i]$가 성립한다.</li>
-</ul>
+<h3>Subtask 4</h3>
+
 </section>
 <section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (18 Points)</h3>
-<ul>
-<li>모든 $0 \le i \le M-2$에 대해 $L[i] &lt; L[i+1]$, $R[i] &lt; R[i+1]$이 성립한다.</li>
-</ul>
+<h3>Subtask 5</h3>
+
 </section>
 <section data-kind="subtask" data-index="6">
-<h3>Subtask 6 (39 Points)</h3>
+<h3>Subtask 6</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="imple">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 아래 함수를 구현해야 한다.</p>
+<pre>
+pair&lt;int, vector&lt;int&gt; &gt; complaint(int N, vector&lt;int&gt; L, vector&lt;int&gt; R)</pre>
 <ul>
-<li>추가적인 제약 조건이 없다.</li>
+<li>$L, R$: 크기가 $M$인 정수 배열. 모든 $0 \le i \le M - 1$에 대해, $i$번 멘토링 그룹은 번호가 $L[i]$ 미만이거나 $R[i]$ 초과인 학생들로만 구성되어 있다.</li>
+<li>이 함수는 정수 $k$와 크기가 $N$ 이하인 정수 배열 $V$로 이루어진 순서쌍을 반환해야 한다. $k$는 민원이 접수되는 날짜이고, $V$는 $k$일차에 민원을 접수하는 학생들의 번호를 <strong>증가하는 순서대로</strong> 담고 있어야 한다. 영원히 민원이 접수되지 않을 경우 $k$는 $-1$, $V$는 빈 배열이 되어야 한다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<h3>예제 1</h3>
+<p>$N = 6$, $M = 3$, $L = [1, 2, 3]$, $R = [4, 5, 3]$인 경우를 생각해 보자. </p>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+complaint(6, [1, 2, 3], [4, 5, 3])</pre>
+<p>아래 그림의 실선은 각 멘토링 그룹이 포함하는 인원을 나타낸다.</p>
+<p><img alt="" src="./assets/27607/3d9a0a08-f70a-45eb-b5a1-80861d50c22d"/></p>
+<p>$3$번 학생은 모든 멘토링 그룹에서 제외되었기 때문에, 첫날 바로 민원을 접수한다. 그 이외의 학생은 첫날 민원을 접수하지 않으므로, 함수는 $k = 1$과 $V = [3]$을 순서쌍으로 묶어 $(1, [3])$을 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<h3>예제 2</h3>
+<p>$N = 10$, $M = 4$, $L = [1, 4, 8, 2]$, $R = [4, 7, 9, 6]$인 경우를 생각해 보자. </p>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+complaint(10, [1, 4, 8, 2], [4, 7, 9, 6])</pre>
+<p>아래 그림의 실선은 각 멘토링 그룹이 포함하는 인원을 나타낸다.</p>
+<p><img alt="" src="./assets/27607/b89418bf-90cc-4807-b5e3-546eeb6f7456"/></p>
+<p>함수는 $k = 2$과 $V = [4, 8, 9]$를 순서쌍으로 묶어 $(2, [4, 8, 9])$를 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="example3">
+<h3>예제 3</h3>
+<p>$N = 5$, $M = 1$, $L = [0]$, $R = [4]$인 경우를 생각해 보자. </p>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+complaint(5, [0], [4])</pre>
+<p>아래 그림의 실선은 각 멘토링 그룹이 포함하는 인원을 나타낸다. 이 멘토링 그룹은 아무 학생도 포함하고 있지 않다. (<em>누가 이런 멘토링 그룹을 만들었을까?</em>)</p>
+<p><img alt="" src="./assets/27607/12fcaab1-1241-407b-8389-b84e93dd0814"/></p>
+<p>함수는 $k = 1$과 $V = [0, 1, 2, 3, 4]$를 순서쌍으로 묶어 $(1, [0, 1, 2, 3, 4])$를 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line 1: $N$ $M$</li>
+<li>Line $2 + i$ $(0 \le i \le M - 1)$: $L[i]$ $R[i]$</li>
+</ul>
+<p>Sample grader는 다음을 출력한다.</p>
+<ul>
+<li>Line 1: <code>complaint</code> 함수가 반환한 값 $k$</li>
+<li>Line 2: <code>complaint</code> 함수가 반환한 값 $V$의 원소들을 공백으로 구분하여 출력한다.</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<h3>첨부</h3>
+<ul>
+<li>students.zip</li>
 </ul>
 </section>
 <section data-kind="source"><p></p>

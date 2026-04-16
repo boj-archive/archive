@@ -29,9 +29,22 @@
 
 ! 2 3
 </pre>
+<div data-kind="sample-explain"><p>Consider the sample test case. The grid has height $H = 4$ and width $W = 5$, and the box is at position $(r,c) = (2,3)$. The figure below shows the robot's path when following the instructions of the first query '<code>? vv&gt;&gt;&gt;&gt;&gt;&gt;&lt;^^^^^&gt;</code>', which results in the robot ending up at position $(r,c) = (0,2)$. Before the second query, the robot will go back to the top left corner $(0,0)$ again. Then the solution issues another query '<code>? &gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;vvvvvvvvvv</code>' for which the robot ends up in the bottom right corner $(r,c) = (3,4)$. Now the solution decides to guess the answer, by writing '<code>! 2 3</code>', which is the correct position of the box.</p>
+<p><img alt="" src="./assets/28595/70e72b91-bbde-43d2-8040-27d423d7cbda"/></p></div>
 </div>
 </section>
-<section data-kind="scoring"><p>Your solution will be tested on a number of test cases. If your solution fails on <em>any</em> of these test cases (e.g. by reporting the wrong box position (Wrong Answer), crashing (Runtime Error), exceeding the time limit (Time Limit Exceeded), etc.), you will receive 0 points and the appropriate verdict.</p>
+<section data-kind="custom" data-custom-id="interaction">
+<p>This is an interactive problem.</p>
+<ul>
+<li>Your program should start by reading a line with two integers $H$ and $W$: the height and width of the grid.</li>
+<li>Then, your program should interact with the grader. In each round of interaction, you should print a question mark '<code>?</code>', followed by a non-empty string $s$ consisting of characters '<code>&lt;</code>', '<code>&gt;</code>', '<code>^</code>', '<code>v</code>'. The length of this string can be at most $20\,000$. Then, your program should read two integers $r$ and $c$ $(0 \leq r \leq H-1$, $0 \leq c \leq W-1)$, the location of the robot after executing the instructions. Note that the robot always goes back to $(0,0)$ after each query.</li>
+<li>When you know the location of the box, print '<code>!</code>' followed by the two integers $r_b, c_b$, the row and column of the box $(0\le r_b \le H-1$, $0\le c_b \le W-1)$. After this, your program must exit without making any further queries. This final output does not count as a query when determining your score.</li>
+</ul>
+<p> Make sure to flush standard output after issuing a query, or else your program might get judged as Time Limit Exceeded. In Python, <code>print()</code> flushes automatically. In C++, <code>cout &lt;&lt; endl;</code> also flushes in addition to printing a newline; if using printf, use <code>fflush(stdout)</code>.</p>
+<p>The grader is non-adaptive, meaning that the position of the box is determined before the interaction begins.</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>Your solution will be tested on a number of test cases. If your solution fails on <em>any</em> of these test cases (e.g. by reporting the wrong box position (Wrong Answer), crashing (Runtime Error), exceeding the time limit (Time Limit Exceeded), etc.), you will receive 0 points and the appropriate verdict.</p>
 <p>If your program successfully finds the position of the box in <em>all</em> test cases, you will get the verdict Accepted, and a score calculated as follows: \[\text{score} = \mathrm{min}\left(\frac{100\sqrt{2}}{\sqrt{Q}}, 100\right)\text{ points},\] where $Q$ is the maximum number of queries used on any test case. Printing the final answer does not count as a query. The score will be rounded to the nearest integer.</p>
 <p>In particular, to receive $100$ points, your program must solve every test case using at most $Q=2$ queries. The table below shows some values of $Q$ and the associated score.</p>
 <table>
@@ -63,7 +76,24 @@
 <td>$3$</td>
 </tr>
 </tbody>
-</table></section>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="testing">
+<p>To facilitate the testing of your solution, we provide a simple tool that you can download. See "attachments" at the bottom of the Kattis problem page. The tool is optional to use, and you are allowed to change it. Note that the official grader program on Kattis is different from the testing tool.</p>
+<p>Example usage (with $H=4$, $W=5$, and the hidden box at position $r=2$, $c=3)$:</p>
+<p>For Python programs, say <code>solution.py</code> (normally run as <code>pypy3 solution.py</code>):</p>
+<pre>
+python3 testing_tool.py pypy3 solution.py &lt;&lt;&lt;"4 5 2 3"</pre>
+<p>For C++ programs, first compile it (e.g. with <code>g++ -g -O2 -std=gnu++17 -static solution.cpp -o solution.out</code>) and then run:</p>
+<pre>
+python3 testing_tool.py ./solution.out &lt;&lt;&lt;"4 5 2 3"
+</pre>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>testing_tool.py</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2023 &gt; Day 1 C번</p><ul><li>문제를 만든 사람: Nils Gustafsson</li></ul></section>
 <section data-kind="judge-info"><ul>

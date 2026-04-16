@@ -27,6 +27,13 @@
 <li><code>U[i]</code>$=$<code>U[j]</code>이고 <code>V[i]</code>$=$<code>V[j]</code>이면 <code>i</code>$=$<code>j</code>임 (<code>U[i]</code>$=$<code>V[j]</code>이고 <code>V[i]</code>$=$<code>U[j]</code>인 경우는 없음)</li>
 <li>어떤 두 게이머도 대전 기록을 통해 서로 연관됨 (직접 대전을 했거나, 대전한 다른 게이머의 대전 관계를 반복적으로 통하여)</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p><code>N</code>$ ≤ 200$, <code>M</code>$ ≤ 200$</p>
+</td></tr><tr><td>2</td><td>23</td><td><p><code>N</code>$ ≤ 5\,000$, <code>M</code>$ ≤ 5\,000$</p>
+</td></tr><tr><td>3</td><td>11</td><td><p><code>N</code>$ ≤ 500$</p>
+</td></tr><tr><td>4</td><td>25</td><td><p><code>N</code>$ ≤ 5\,000$</p>
+</td></tr><tr><td>5</td><td>31</td><td><p><code>M</code>$-$<code>N</code>$ ≤ 200$</p>
+</td></tr><tr><td>6</td><td>50</td><td><p>추가 제한이 없다.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">4 4
@@ -37,6 +44,21 @@
 </pre>
 <pre data-kind="sample-output">1
 </pre>
+<div data-kind="sample-explain"><p>아래는 예 1에 대해 함수 호출 및 그 결과를 보여준다.</p>
+<table>
+<thead>
+<tr>
+<th>함수호출</th>
+<th>결과 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count( 4, {1, 1, 2, 3}, {2, 3, 4, 4} )</code></td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">4 4
@@ -99,9 +121,29 @@
 </pre>
 </div>
 </section>
-<section data-kind="attachment"><ul>
+<section data-kind="custom" data-custom-id="implementaion">
+<h3>구현 세부사항</h3>
+<p>여러분은 <code>ising.cpp</code>라는 이름을 가진 하나의 파일을 제출해야만 한다. 이 파일에는 다음의 함수가 구현되어 있어야 한다.</p>
+<ul>
+<li><code>long long count_ways( int N, vector&lt;int&gt; U, vector&lt;int&gt; V ) ;</code></li>
+</ul>
+<p>이 함수는 위에서 설명한 것과 같이 동작하여야 한다. 물론, 다른 함수들을 만들어서 내부적으로 사용할 수 있다. 제출한 코드는 입출력을 수행하거나 다른 파일에 접근하여서는 안된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>Grader 예시</h3>
+<p>주어지는 grader는 다음과 같은 형식으로 입력을 읽는다.</p>
+<ul>
+<li>line $1$: <code>N</code> <code>M</code> (<code>N</code>: 게이머 수, <code>M</code>: 아이싱 대전 기록 개수)</li>
+<li>line $2+$<code>i</code> ($0 ≤ $<code>i</code>$ ≤ $<code>M</code>$-1$): <code>U[i]</code> <code>V[i]</code> (게이머 <code>U[i]</code>와 게이머 <code>V[i]</code> 사이의 아이싱 대전 기록)</li>
+</ul>
+<p>주어지는 grader는 여러분의 코드가 <code>count_ways()</code> 함수에서 리턴한 값을 출력한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>첨부</h3>
+<ul>
 <li>ising_public.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2020 &gt; 2차 선발고사 4번</p><ul><li>문제를 만든 사람: koosaga</li></ul></section>
 <section data-kind="judge-info"><ul>

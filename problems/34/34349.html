@@ -12,6 +12,57 @@
 <li>$1 ≤ n ≤ 300$</li>
 <li>$1 ≤ m ≤ 300$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>6</td><td><p>$m = 1$</p>
+</td></tr><tr><td>2</td><td>7</td><td><p>$1 ≤ n,m ≤ 10$</p>
+</td></tr><tr><td>3</td><td>17</td><td><p>$1 ≤ n,m ≤ 18$</p>
+</td></tr><tr><td>4</td><td>17</td><td><p>$1 ≤ n ≤ 30$, $1 ≤ m ≤ 15$</p>
+</td></tr><tr><td>5</td><td>16</td><td><p>$1 ≤ n,m ≤ 90$</p>
+</td></tr><tr><td>6</td><td>16</td><td><p>$1 ≤ n ≤ 300$, $1 ≤ m ≤ 15$</p>
+</td></tr><tr><td>7</td><td>21</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="im">
+<p>You should implement the following procedure:</p>
+<pre>
+int solve(int n, int m, std::vector&lt;std::vector&lt;int&gt;&gt;&amp; splits);</pre>
+<ul>
+<li>$n$: the size of the permutation</li>
+<li>$m$: the number of splits</li>
+<li>$splits$: array containing $m$ <strong>pairwise distinct</strong> permutations, the elements of the set $T$, which is a subset of $S(p)$</li>
+<li>This procedure should return the number of possible permutations modulo $998\, 244\, 353$.</li>
+<li>This procedure is called exactly once for each test case.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Example 1</p>
+<p>Consider the following call:</p>
+<pre>
+solve(3, 2, {{1, 2, 3}, {2, 1, 3}})</pre>
+<p>In this sample, the size of the permutation $p$ is $3$ and we are given $2$ splits:</p>
+<ul>
+<li>$1$ $2$ $3$</li>
+<li>$2$ $1$ $3$</li>
+</ul>
+<p>The function call will return $4$ as there are only four permutations $p$ that can generate both of those splits:</p>
+<ul>
+<li>$1$ $2$ $3$</li>
+<li>$1$ $3$ $2$</li>
+<li>$2$ $1$ $3$</li>
+<li>$2$ $3$ $1$</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $n$ $m$</li>
+<li>line $2 + i$: $s[i][0]$ $s[i][1]$ $\dots$ $s[i][n − 1]$ for all $0 ≤ i &lt; m$</li>
+</ul>
+<p>and outputs the result of the call to <code>solve</code> with the corresponding parameters.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>sample-grader.cpp</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2025 &gt; Day 2 5번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

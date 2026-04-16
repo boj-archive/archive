@@ -18,42 +18,85 @@
 <li>모든 $i$에 대해 $0 ≤ W[i] ≤ 10^{12}$ ($0 ≤ i ≤ K - 1$)</li>
 </ul></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (6 Points)</h3>
-<ul>
-<li>$K ≤ 5$</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (8 Points)</h3>
-<ul>
-<li>모든 $i$에 대해 $P[i] = 0$ ($0 ≤ i ≤ N - 2$)</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (5 Points)</h3>
-<ul>
-<li>모든 $i$에 대해 $C[i] ≤ 10^6$ ($0 ≤ i ≤ N - 2$)</li>
-<li>모든 $i$에 대해 $W[i] = 10^{12}$ ($0 ≤ i ≤ K - 1$)</li>
-<li>$K$는 짝수</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (15 Points)</h3>
-<ul>
-<li>모든 $i$에 대해 $C[i] ≤ 10^6$ ($0 ≤ i ≤ N - 2$)</li>
-<li>모든 $i$에 대해 $W[i] = 10^{12}$ ($0 ≤ i ≤ K - 1$)</li>
-</ul>
+<h3>Subtask 4</h3>
+
 </section>
 <section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (57 Points)</h3>
-<ul>
-<li>$4$개 이상의 도로와 인접한 교차로가 존재하지 않음.</li>
-</ul>
+<h3>Subtask 5</h3>
+
 </section>
 <section data-kind="subtask" data-index="6">
-<h3>Subtask 6 (9 Points)</h3>
+<h3>Subtask 6</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="impl">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 아래 함수를 구현해야 한다.</p>
+<pre>
+long long place_police(vector&lt;int&gt; P, vector&lt;long long&gt; C, vector&lt;long long&gt; W)</pre>
 <ul>
-<li>추가적인 제약 조건이 없다.</li>
+<li>이 함수는 단 한 번만 호출된다.</li>
+<li>$P$: 크기가 $N - 1$인 정수 배열. 외곽 순환 도로를 짓기 전 원래 KOI 도시를 이루는 도로들을 나타낸다. 모든 $i$ ($0 ≤ i ≤ N - 2$)에 대해, $P[i]$번 교차로와 $i + 1$번 교차로를 잇는 도로가 있다.</li>
+<li>$C$: 크기가 $N - 1$인 정수 배열. 모든 $i$ ($0 ≤ i ≤ N - 2$)에 대해, $P[i]$번 교차로와 $i + 1$번 교차로를 잇는 도로의 가중치는 $C[i]$이다.</li>
+<li>$W$: 크기가 $K$인 정수 배열. 모든 $i$ ($0 ≤ i ≤ K - 1$)에 대해, $V[i]$번 교차로와 $V[(i + 1) \bmod K]$번 교차로를 잇는 양방향 도로의 가중치는 $W[i]$이다.</li>
+<li>이 함수는 모든 길이가 홀수인 단순 사이클에 경찰이 투입된 간선이 하나 이상 있도록 KOI 도시의 도로에 경찰을 투입하는 최소 비용을 반환해야 한다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<h3>예제 1</h3>
+<p>$N = 4$, $P = [0, 0, 0]$, $C = [9, 8, 0]$, $W = [9, 9, 9]$인 경우를 생각해 보자.</p>
+<p>그레이더는 다음 함수를 호출한다.</p>
+<pre>
+place_police([0, 0, 0], [9, 8, 0], [9, 9, 9])</pre>
+<p>아래 그림은 KOI 도시의 지도를 나타낸다.</p>
+<p><img alt="" src="./assets/27509/9ea394b4-69fa-413f-8784-21af67abe208"/></p>
+<p>KOI 도시의 홀수 사이클은 총 $4$개로, $\{0, 1, 2\}, \{0, 2, 3\}, \{0, 3, 1\}, \{1, 2, 3\}$이 있다. 시장이 $(0, 3)$을 잇는 가중치 $0$의 도로와, $(1, 2)$를 잇는 가중치 $9$의 도로에 경찰을 배치할 경우, 모든 홀수 사이클에 경찰이 배치된 도로가 하나 이상 존재한다. 이 배치의 비용은 $0 + 9 = 9$이며, 이보다 더 적은 비용으로 목표를 달성할 수 없다.</p>
+<p>함수는 $9$를 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<h3>예제 2</h3>
+<p>$N = 11$, $P = [0, 0, 2, 3, 3, 2, 0, 7, 7, 9]$, $C = [9, 8, 0, 7, 1, 6, 0, 7, 1, 6]$, $W = [1000000000000, \dots , 1000000000000]$ 인 경우를 생각해 보자. $W$의 크기는 $6$이고 모든 원소는 $10^{12}$이다.</p>
+<p>그레이더는 다음 함수를 호출한다.</p>
+<pre>
+place_police([0, 0, 2, 3, 3, 2, 0, 7, 7, 9],
+             [9, 8, 0, 7, 1, 6, 0, 7, 1, 6],
+             [1000000000000, ..., 1000000000000])</pre>
+<p>아래 그림은 KOI 도시의 지도를 나타낸다.</p>
+<p><img alt="" src="./assets/27509/ead02da1-a6c5-47d1-9893-c18b4121e8a8"/></p>
+<p>시장이 $(2, 3)$을 잇는 가중치 $0$의 도로와, $(0, 7)$을 잇는 가중치 $0$의 도로와, $(3, 5)$를 잇는 가중치 $1$의 도로 에 경찰을 배치할 경우, 모든 홀수 사이클에 경찰이 배치된 도로가 하나 이상 존재한다. 이 배치의 비용은 $0 + 0 + 1 = 1$이며, 이보다 더 적은 비용으로 목표를 달성할 수 없다.</p>
+<p>함수는 $1$을 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line $1$: $N$</li>
+<li>Line $2 + i$ ($0 ≤ i ≤ N - 2$): $P[i]$ $C[i]$</li>
+<li>Line $1 + N$: $W[0]$ $W[1]$ $\cdots$ $W[K - 1]$</li>
+</ul>
+<p>Sample grader는 다음을 출력한다.</p>
+<ul>
+<li>Line 1: 함수 <code>place_police</code>가 반환한 값</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<h3>첨부</h3>
+<ul>
+<li>ringroad2_public.zip</li>
 </ul>
 </section>
 <section data-kind="source"><p></p>

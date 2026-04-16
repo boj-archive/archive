@@ -17,6 +17,41 @@
 <li>For each $i$ ($0 \leq i \leq 2n-1$), $1 \leq |S[i]| \leq n$.</li>
 <li>A valid arrangement of the shoes can be obtained by performing some sequence of swaps.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$n = 1$</p>
+</td></tr><tr><td>2</td><td>20</td><td><p>$n \leq 8$</p>
+</td></tr><tr><td>3</td><td>20</td><td><p>All the shoes are of the same size.</p>
+</td></tr><tr><td>4</td><td>15</td><td><p>All shoes at positions $0, \ldots, n-1$ are left shoes, and all shoes at positions $n, \ldots, 2n-1$ are right shoes. Also, for each $i$ ($0 \leq i \leq n-1$), the shoes at positions $i$ and $i+n$ are of the same size.</p>
+</td></tr><tr><td>5</td><td>20</td><td><p>$n \leq 1000$</p>
+</td></tr><tr><td>6</td><td>15</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+int64 count_swaps(int[] S)</pre>
+<ul>
+<li>$S$: an array of $2n$ integers. For each $i$ ($0 \leq i \leq 2n-1$), $|S[i]|$ is a non-zero value equal to the size of the shoe initially placed at position $i$. Here, $|x|$ denotes the absolute value of $x$, which equals $x$ if $x&gt;0$ and equals $-x$ if $x&lt;0$. If $S[i] &lt; 0$, the shoe at position $i$ is a left shoe; otherwise, it is a right shoe.</li>
+<li>This procedure should return the minimum number of swaps (of adjacent shoes) that need to be performed in order to obtain a valid arrangement.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p>Consider the following call:</p>
+<pre>
+count_swaps([2, 1, -1, -2])</pre>
+<p>Adnan can obtain a valid arrangement in $4$ swaps.</p>
+<p>For instance, he can first swap shoes $1$ and $-1$, then $1$ and $-2$, then $-1$ and $-2$, and finally $2$ and $-2$. He would then obtain the following valid arrangement: $[-2, 2, -1, 1]$. It is not possible to obtain any valid arrangement with less than $4$ swaps. Therefore, the procedure should return $4$.</p>
+<p><img alt="" src="./assets/19914/f7a6d35f-3fb7-4834-81d2-323a854958a0"/></p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<p>In the following example, all the shoes have the same size:</p>
+<pre>
+count_swaps([-2, 2, 2, -2, -2, 2])</pre>
+<p>Adnan can swap the shoes at positions $2$ and $3$ to obtain the valid arrangement $[-2, 2, -2, 2, -2, 2]$, so the procedure should return $1$.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<ul>
+<li>shoes.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2019 &gt; Day 1 1번</p><ul><li>문제를 만든 사람: Danylo Mysak</li></ul></section>
 <section data-kind="judge-info"><ul>

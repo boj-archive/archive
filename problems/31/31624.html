@@ -30,6 +30,11 @@
 <li>$1 ≤ C_i ≤ 10^9$ ($1 ≤ i ≤ M$).</li>
 <li>Given values are all integers.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>8</td><td><p>$L = 1$, $K = 2$, $C_i = 1$ ($1 ≤ i ≤ M$).</p>
+</td></tr><tr><td>2</td><td>16</td><td><p>$N ≤ 50$, $M ≤ 50$.</p>
+</td></tr><tr><td>3</td><td>29</td><td><p>$N ≤ 3\, 000$, $M ≤ 3\, 000$.</p>
+</td></tr><tr><td>4</td><td>47</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">7 8
@@ -45,6 +50,14 @@
 </pre>
 <pre data-kind="sample-output">4
 </pre>
+<div data-kind="sample-explain"><p>Suppose you choose $u = 3$, $v = 6$. You construct a new train line that connects station $3$ and station $6$ and requires $1$ minute for travel.</p>
+<p>After you construct a new train line, it is possible to move from station $6$ to station $7$ in $2$ minutes by using some train lines as follows. The King becomes happy because he can move from station $6$ to station $7$ within $2$ minutes.</p>
+<ol>
+<li>Move from station $6$ to station $3$ by using a train line which connects station $3$ and station $6$ bi-directionally. This takes $1$ minutes.</li>
+<li>Move from station $3$ to station $7$ by using a train line which connects station $3$ and station $7$ bi-directionally. This takes $1$ minutes.</li>
+</ol>
+<p>There are $4$ ways to choose $2$ integers that make the King happy, including this case. Therefore, output $4$.</p>
+<p>This sample input satisfies the constraints of Subtasks 1, 2, 3, 4.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">3 2
@@ -54,6 +67,8 @@
 </pre>
 <pre data-kind="sample-output">3
 </pre>
+<div data-kind="sample-explain"><p>No matter how you choose the $2$ integers, the King becomes happy. In other words, there are $3$ ways to choose $2$ integers that make the King happy. Therefore, output $3$.</p>
+<p>This sample input satisfies the constraints of Subtasks 1, 2, 3, 4.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">6 4
@@ -65,6 +80,8 @@
 </pre>
 <pre data-kind="sample-output">0
 </pre>
+<div data-kind="sample-explain"><p>No matter how you choose the $2$ integers, the King doesn’t become happy. Therefore, output $0$.</p>
+<p>This sample input satisfies the constraints of Subtasks 2, 3, 4.</p></div>
 </div>
 <div data-kind="sample" data-index="4">
 <pre data-kind="sample-input">18 21
@@ -93,6 +110,7 @@
 </pre>
 <pre data-kind="sample-output">16
 </pre>
+<div data-kind="sample-explain"><p>This sample input satisfies the constraints of Subtasks 2, 3, 4.</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

@@ -19,6 +19,13 @@
 <li>$1 \leq K \leq 100$.</li>
 <li>$0 \leq a_{i,j} \leq K$ for every pair $i,j$ where $0 \leq i \leq N-1$ and $0\leq j \leq M-1$.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$N = M = 2$ and $K = 1$</p>
+</td></tr><tr><td>2</td><td>13</td><td><p>$N = 2$</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>$N \cdot M \leq 16$</p>
+</td></tr><tr><td>4</td><td>18</td><td><p>$K = 1$</p>
+</td></tr><tr><td>5</td><td>21</td><td><p>$N \leq 10\,000$ and $M,K \leq 10$</p>
+</td></tr><tr><td>6</td><td>28</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">4 6 7
@@ -54,6 +61,51 @@
 <pre data-kind="sample-output">2
 </pre>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<p>In the first example, the $20$ scores can be revealed in the following way:</p>
+<table>
+<tbody>
+<tr>
+<td>$7$</td>
+<td>$7$</td>
+<td>$0$</td>
+<td>$\bullet$</td>
+<td>$7$</td>
+<td>$\bullet$</td>
+</tr>
+<tr>
+<td>$7$</td>
+<td>$3$</td>
+<td>$0$</td>
+<td>$7$</td>
+<td>$2$</td>
+<td>$1$</td>
+</tr>
+<tr>
+<td>$\bullet$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$\bullet$</td>
+<td>$0$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$7$</td>
+<td>$7$</td>
+<td>$7$</td>
+<td>$7$</td>
+<td>$7$</td>
+<td>$1$</td>
+</tr>
+</tbody>
+</table>
+<p>Here, the third contestant is known to have a total score between $0$ and $14$, which is definitely lower than any other score. It can be shown that it is impossible to reveal fewer than $20$ scores. For example, if we were to hide one of the zeroes of the third contestant, then this contestant could have a total score of up to $21$. This is a problem because the second contestant has a total score of $20$, but should be guaranteed to rank higher than the third contestant.</p>
+<p>The first sample satisfies the constraints of test groups $5$ and $6$.</p>
+<p>In the second example, we can either reveal only the first contestant's only score, or reveal only the second contestant's only score (but not both). If we reveal only the first contestant's score, then we know that the first contestant has a total score of $1$. This means that even if the second contestant also has a score of $1$, the first contestant will rank higher because their index is lower. Similarly, if we only reveal the score of the second contestant, we know that they have a score of zero, which means that the first contestant will rank higher regardless of their score. </p>
+<p>The second sample satisfies the constraints of test groups $2$, $3$, $4$, $5$, and $6$.</p>
+<p>The third sample satisfies the constraints of test groups $2$, $3$, $5$, and $6$.</p>
+<p>The fourth sample satisfies the constraints of all test groups.</p>
 </section>
 <section data-kind="source"><p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2025 &gt; Day 2 C번</p></section>
 <section data-kind="judge-info"><ul>

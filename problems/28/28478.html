@@ -8,9 +8,60 @@
 <li>$1 ≤ N ≤ 10^4$</li>
 <li>$0 ≤ a_i ≤ 1$</li>
 </ul></section>
-<section data-kind="scoring"><p>If your program is wrong for any subtest, your score will be $0$. Otherwise, the score you receive for the problem depends on the maximum number of queries $Q$ your program has used to solve a single subtest. The score that you receive for the problem is:</p>
+<section data-kind="custom" data-custom-id="imple">
+<p>There are $T$ subtests per test.</p>
+<p>Your program needs to implement a function with the following prototype:</p>
+<pre>
+std::pair&lt;int,int&gt; find_longest_subarray_of_ones(int n);</pre>
+<p>It will be called $T$ times per test and receives the integer N as a parameter – the length of the hidden array. The function should return a <code>pair{l,r}</code>, where <code>l</code> is the index of the leftmost part of the subarray and <code>r</code> is the index of the rightmost part of the subarray.</p>
+<p>You should use the function <code>flip_bits</code> to make queries:</p>
+<pre>
+int flip_bits(const std::vector&lt;bool&gt; &amp;flips);</pre>
+<p>It receives a vector of $N$ bits <code>flips[0]</code>, … , <code>flips[n-1]</code>, where <code>flips[i] = 1</code> would signify that $a_i$ should be flipped. After flipping the required bits, the function returns the length of the longest subarray of ones in the hidden sequence.</p>
+<p>You must submit the file <code>ones.cpp</code> to the system which contains the <code>find_longest_subarray_of_ones</code> function. It may contain other code and functions necessary for your work, but it must not contain the <code>main</code> function. Also, you must not read from the standard input or print to the standard output. Your program must also include the <code>ones.h</code> header file by instruction to the preprocessor:</p>
+<pre>
+#include "ones.h"</pre>
+</section>
+<section data-kind="custom" data-custom-id="localtest">
+<p>You are given the file <code>Lgrader.cpp</code>, which can be compiled with your program to test it. It will read the number of subtests $T$ for the test, followed by a description of each of them. For each subtest, first the integer $N$ will be given, followed by $a_0\,\dots\,a_{N-1}$ on the next line. If it runs correctly, the program will output $1$ and the maximum number of queries you have requested. Otherwise, it will print $0$.</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>If your program is wrong for any subtest, your score will be $0$. Otherwise, the score you receive for the problem depends on the maximum number of queries $Q$ your program has used to solve a single subtest. The score that you receive for the problem is:</p>
 <p>If $Q \ge 60$: $$\left(\frac{60}{Q}\right)^{0.215} \times 70$$</p>
-<p>Else, $Q &lt; 60$ and the score is: $$-\frac{3}{2}\max{(40,Q)} + 160$$</p></section>
+<p>Else, $Q &lt; 60$ and the score is: $$-\frac{3}{2}\max{(40,Q)} + 160$$</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Let the starting array be <code>1</code>, <code>0</code>, <code>1</code>. Then one way for the communication to go is:</p>
+<table>
+<tbody>
+<tr>
+<td>Contestant’s function</td>
+<td>Jury’s program</td>
+</tr>
+<tr>
+<td> </td>
+<td>Calls <code>find_longest_subarray_of_ones(3)</code></td>
+</tr>
+<tr>
+<td>Calls <code>flip_bits({0, 0, 0})</code></td>
+<td>Returns the value <code>1</code></td>
+</tr>
+<tr>
+<td>Calls <code>flip_bits({0, 1, 0})</code></td>
+<td>Returns the value <code>3</code></td>
+</tr>
+<tr>
+<td>Returns the value <code>{0, 2}</code></td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>Lgrader.cpp ones.h</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2022 &gt; Group A (Seniors) 2번</p></section>
 <section data-kind="judge-info"><ul>
 <li>100점 이상을 획득해야 <span></span>를 받는다.</li>

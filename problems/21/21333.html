@@ -32,6 +32,40 @@
 </pre>
 </div>
 </section>
+<section data-kind="custom" data-custom-id="example">
+<p>Assume that we have $N = 3$ friends playing on a strip of length $L = 7$. Initially, their locations are $1, 3, 4$. The score of the friend on location 1 is just 1, since it has no friends to the left or to the right. However, the friends at locations 3 and 4 make a segment of length 2, so each of their scores are 2. The score of the game is thus $1 + 2 + 2 = 5$.</p>
+<p>The first jump is from position $4$ to $2$, making the new positions $1, 2, 3$. Here, all friends make up a segment of length 3, so each of the friends have score 3, making the total score 9.</p>
+<p>The second and final jump is from $3$ to $0$, resulting in the positions $0, 1, 2$. All friends still make up a segment of length 3, so the score is unchanged from last time, i.e. it is still 9.</p>
+<p><img alt="" src="./assets/21333/1f3c805b-011b-424b-a306-0adc548d8ca4"/></p>
+<p>Figure 1: Illustration of the example</p>
+</section>
+<section data-kind="custom" data-custom-id="task">
+<p>You will get all the jumps in the game, one by one. At some points, the friends will ask what the current score is. Your task is to implement the functions <code>init(N, L, P)</code>, <code>jump(A, B)</code>, and <code>score()</code>:</p>
+<ul>
+<li><code>init(N, L, P)</code> - this function will be called exactly once by the judge, at the start of the game.
+
+	<ul>
+<li><code>N</code>: the number of friends playing.</li>
+<li><code>L</code>: the number of locations the game is being played on.</li>
+<li><code>P</code>: an array with $N$ elements. <code>P[i]</code> ($0 \le i &lt; N$) contains the original position of the $i$:th friend.</li>
+<li>The function has no return value.</li>
+</ul>
+</li>
+<li><code>jump(A, B)</code> - this function will be called once for every jump, in the order they are made.
+	<ul>
+<li><code>A</code>: the position a friend is jumping from ($0 \le A &lt; L$). This position will always contain a friend at the time of the jump.</li>
+<li><code>B</code>: the position a friend is jumping to ($0 \le B &lt; L$). This position will never contain a friend at the time of the jump.</li>
+<li>The function has no return value.</li>
+</ul>
+</li>
+<li><code>score()</code> - this function will be called when the friends wish to know their current score.
+	<ul>
+<li>The function should return the current score in the game.</li>
+</ul>
+</li>
+</ul>
+<p>A code skeleton containing the functions to be implemented, together with a sample grader, can be found at attachments.zip.</p>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2016 &gt; KATT1 C번</p><ul><li>문제를 만든 사람: Johan Sannemo</li></ul></section>
 <section data-kind="judge-info"><ul>

@@ -113,7 +113,30 @@ I
 - 8
 O 9
 </pre>
+<div data-kind="sample-explain"><p>This program solves the first task. It has 10 instructions, which should give you 3 points on the task.</p></div>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="grading">
+<p>You are given <code>nodes1.ans</code> to <code>nodes10.ans</code> as well as example checkers. Each file corresponds to the grading parameters of the given task.</p>
+<p>The test cases and the checker are available here.</p>
+<p>Each file consists of 10 lines. The $i$-th line consists of a parameter $w_i$. The perfect score for a task is 10 points, and the tasks are graded independently.</p>
+<p>If your output is not well-formatted or does not comply with the restrictions outlined in the problem, you will get 0 points on the task.</p>
+<p>Otherwise, the checker will generate several test cases and run your program over the test cases.</p>
+<p>If at some intermediate step during execution, the result $x_t$ has an absolute value exceeding $10^{1000}$, you will get 0 points on the subtask.</p>
+<p>If one of the numbers printed (by an $O$ instruction) by your program differs with the expected output by at least $10^{-9}$, you will get 0 points on the subtask.</p>
+<p>If your program passes the test cases, the number of points you get on the task, $i$, is the maximum $i$ such that $n \leq w_i$ where $n$ is the number of instructions in your program. If $n &gt; w_1$, you will receive 0 points.</p>
+<p>In particular, if you use comparison <code>P</code>, max <code>M</code>, or multiplication <code>*</code> instructions, for each <em>type</em> of instruction used, <strong>you will receive a penalty of 4 points for the task</strong>. Notice here the number of times you use each of the instructions is not relevant - what matters is the <em>type</em> of instructions used. For example, if you only use the comparison instruction but use it for multiple times, you will receive a 4 point deduction for the task. If you use both comparison and multiplication once, you wil receive a 8 points deduction for the task.</p>
+<p>You can at least receive 0 points on a task: you won't receive a negative point on any task.</p>
+<p>If you receive <code>Wrong Answer</code> at BOJ, it is likely that the program you wrote has syntax errors. If your program tries to read additional numbers from the terminal, contains too many instructions, has invalid parameters, overflows at some intermediate steps, or produces wrong outputs over a test case for your program, you shall receive <code>WA</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="testing">
+<p>First, please switch to the folder for the problem in the termimal using <code>cd nodes</code>: this assumes the <code>nodes</code> folder contains the inputs, outputs, and the checker for the problem.</p>
+<p>Next, if you are using 64-bit Linux, run <code>./checker_linux64 &lt;case_no&gt;</code> where <code>&lt;case_no&gt;</code> is the number of the task. For example, <code>./checker_linux64 3</code> grades <code>nodes3.out</code>.</p>
+<p>If you are using Windows, run <code>./checker_win32 3</code>.</p>
+<p>If you are using 32-bit Linux, run <code>./checker_linux32 3</code>.</p>
+<p>If you are using Linux and you cannot run the checker, try executing <code>chmod +x checker_linux64</code> or <code>chmod +x checker_linux32</code> in the terminal and retry.</p>
+<p>Finally, in the terminal you can use the command <code>./checker -f &lt;file_name&gt;</code> to run the program given by <code>&lt;file_name&gt;</code> and interact with the terminal.</p>
+<p><strong>Warning</strong>: The checker provided does not necessarily run the same set of test cases as the checker for final evaluation!</p>
 </section>
 <section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2016 6-9번</p></section>
 <section data-kind="judge-info"><ul>

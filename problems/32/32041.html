@@ -9,79 +9,99 @@
 <p>From local statistics, Adam was able to figure out that the probability that any given sample is positive is equal to $P$, and that one sample being positive or negative isn't influenced by the positivity or negativity of any other samples. Perhaps you can use this to optimize what tests he performs?</p></section>
 <section data-kind="input"><p>The judge for the task is not adaptive, which means that the positivity of individual samples is determined prior to running your program. Furthermore, whether any given sample is positive has been determined independently with a probability of $P$ using a fair random number generator.</p></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (10 Points)</h3>
-<p>Time Limit: 5 seconds</p>
-<ul>
-<li>$N = 1\,000$</li>
-<li>$T = 1$</li>
-<li>$0 \le P \le 1$</li>
-</ul>
-<p>A solution is accepted if it answers correctly and uses at most $2 \cdot N$ queries on every test case.</p>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (90 Points)</h3>
-<p>Time Limit: 20 seconds</p>
-<ul>
-<li>$N = 1\,000$</li>
-<li>$T = 300$</li>
-<li>$0.001 \le P \le 0.2$</li>
-</ul>
-<p>This subtask uses partial scoring.</p>
-<p>If your answer on any scenario is wrong, you will receive zero points. Otherwise, the number of points for a given test case will be determined based on the average number of queries per scenario. In general, a smaller number of queries yields a larger number of points. Let $Q$ denote the average number of queries used by your program across all scenarios, rounded down to one decimal place. For each test case, we have computed a value $F$ (see below). The score on a given test case will be computed according to the following rules:</p>
-<ul>
-<li>If $Q &gt; 10 \cdot F$ you will receive 0 points (wrong answer).</li>
-<li>If $F &lt; Q \leq 10 \cdot F$, the number of points will be determined by the following formula: $$ 90 \cdot \frac{F}{F + 4 \cdot (Q-F)} $$</li>
-<li>If $Q \leq F$, you will receive the full 90 points.</li>
-</ul>
-<p>Your solution will be graded on several test cases with different values of $P$. The total number of points you'll receive will be the minimum number of points across all test cases (i.e., across all probabilities $P$).</p>
-<p>There are the following test cases:</p>
+<h3>Subtask 2</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="comm">
+<p>This task is interactive.</p>
+<p>Your program will be executed on a number of test cases. As part of one test case, and therefore during one execution of your program, you will have to solve $T$ different scenarios. The value of $N$ and $P$ is the same across all scenarios, but which students' samples are positive will (most probably) be different in each scenario.</p>
+<p>You can either implement the required protocol yourself, or use the provided template. You can find the template in CMS as a task attachment called <code>template.cpp</code>.</p>
+<p><strong>The protocol</strong></p>
+<p>First, your program should read a line from the standard input containing an integer $N$, a real number $P$ and an integer $T$ separated by spaces — the number of students, the probability of a positive sample and the number of scenarios.</p>
+<p>After that, the program can print queries to the standard output. Each query should be a single line containing <code>Q</code>, a space, and a string $s$ of length $N$, where $s_i$ is <code>1</code> if Adam should add the $i$-th student's sample to the test, and <code>0</code> otherwise. After printing this line, the program should flush the standard output and then read one character on a single line which will be <code>P</code> if at least one sample from the tested group is positive, and <code>N</code>otherwise.</p>
+<p>The program can also print the answer as a single line to the standard output containing <code>A</code>, a space, and a string $s$ of length $N$, where $s_i$ is <code>1</code> if $i$-th student's sample is positive, and <code>0</code> otherwise. After printing this line, the program should flush the standard output and then read one character on a single line.</p>
+<p>If the line contains <code>C</code>, then your answer was correct. In that case the program may start performing queries about the next scenario, or, if this was your $T$-th answer, exit.</p>
+<p>If the line contains <code>W</code>, then your answer wasn't correct. In that case the program should exit immediately.</p>
+<p>Please note that exiting after <code>W</code> is important for getting the right feedback from CMS. If your program continues running, it may crash or receive some other unsuccessful verdict.</p>
+<p><strong>The template</strong></p>
+<p>If you are using the implementation of the protocol in <code>template.cpp</code>, you need to implement the function <code>std::vector&lt;bool&gt; find_positive()</code>. This function will be called once for each scenario. It must return a vector of Booleans of length $N$, where the $i$-th element is <code>true</code> if and only if the $i$-th student's sample is positive.</p>
+<p>To do so, you make use of the function <code>bool test_students(std::vector&lt;bool&gt; mask)</code>. This function performs a test on a subset of samples. Its only argument is a vector of Booleans of length $N$, where the $i$-th element is true if the $i$-th sample should be added to the mix. It returns <code>true</code> if (and only if) at least one of the samples in the mix is positive.</p>
+<p>You can also use the global variables <code>N</code> and <code>P</code> containing $N$ and $P$ from the statement. You may do any initialization in the <code>main</code> function after the first call to <code>scanf</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<p>Here is a sample interaction with the grader. Please note that these values of $N$ and $T$ can't appear in any subtask. Do not forget to flush the output after every line.</p>
 <table>
 <thead>
 <tr>
-<th>$P$</th>
-<th>$F$</th>
+<th>Your input</th>
+<th>Your output</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0.001</td>
-<td>15.1</td>
+<td><code>10 0.4 2</code></td>
+<td> </td>
 </tr>
 <tr>
-<td>0.005256</td>
-<td>51.1</td>
+<td> </td>
+<td><code>Q 1000000000</code></td>
 </tr>
 <tr>
-<td>0.011546</td>
-<td>94.9</td>
+<td><code>P</code></td>
+<td> </td>
 </tr>
 <tr>
-<td>0.028545</td>
-<td>191.5</td>
+<td> </td>
+<td><code>Q 0000001000</code></td>
 </tr>
 <tr>
-<td>0.039856</td>
-<td>246.3</td>
+<td><code>P</code></td>
+<td> </td>
 </tr>
 <tr>
-<td>0.068648</td>
-<td>366.2</td>
+<td> </td>
+<td><code>Q 0000000001</code></td>
 </tr>
 <tr>
-<td>0.104571</td>
-<td>490.3</td>
+<td><code>P</code></td>
+<td> </td>
 </tr>
 <tr>
-<td>0.158765</td>
-<td>639.1</td>
+<td> </td>
+<td><code>Q 0111110110</code></td>
 </tr>
 <tr>
-<td>0.2</td>
-<td>731.4</td>
+<td><code>N</code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td><code>A 1000001001</code></td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td><code>A 0000000000</code></td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td> </td>
 </tr>
 </tbody>
 </table>
-<p>The judging system will provide feedback for every test case. This feedback will include the value of $Q$ of your solution on each test case where you obtain a non-zero score.</p>
+<p>The program solved the first scenario correctly, but not the second one, as the correct solution was <code>1100010010</code> (which the program couldn't have known, as it didn't perform any queries). Even if there were another scenario, the program should immediately terminate.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>template.cpp</li>
+</ul>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2024 &gt; Day 1 2번</p></section>
 <section data-kind="judge-info"><ul>

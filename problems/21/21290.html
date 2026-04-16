@@ -24,9 +24,39 @@
 <li><code>&lt;&gt;^v</code> start square, indicating the direction of the robot (in the order left, right, up, down).</li>
 </ul></section>
 <section data-kind="output"><p>It should consist of a program on the form described above, that moves the robot from its starting position to the end position.</p></section>
-<section data-kind="scoring"><p>The scoring is based on the length of your program. The length is the number of times you use one of the listed commands in the your program. Our example program has length 11. In particular, labels does not contribute to length.</p>
+<section data-kind="custom" data-custom-id="example">
+<pre>
+walkandreturn:
+  for 100 {
+    forward
+  }
+  gotoblocked done
+  right
+  right
+  for 100 {
+    forward
+  }
+done:
+  return
+
+main:
+  for 100 {
+    call walkandreturn
+    right
+  }</pre>
+</section>
+<section data-kind="custom" data-custom-id="tool">
+<p>There are some tools written in Java which you can download here: robot.jar to solve the problem. You can use the command <code>java -cp robot.jar parser.Runner testfall.in &lt; testfall.ans</code> to run the program in the file <code>testfall.ans</code> on the grid in the file <code>testfall.in</code>. The program will tell you if the robot succeeded.</p>
+<p>If you also want a graphical representation of the execution, you can run <code>java -cp robot.jar gui.GuiMain</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="submit">
+<p>To submit your solutions, you first run the command <code>java -cp robot.jar gen.Submission</code>, in the folder where your solutions are located. This will generate a Python-file named <code>robot.py</code>. This can be submitted to BOJ (choose the language <code>Python 3</code>).</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>The scoring is based on the length of your program. The length is the number of times you use one of the listed commands in the your program. Our example program has length 11. In particular, labels does not contribute to length.</p>
 <p>Assume your length on a test case is $L$, and that the shortest length on this case is $B$. Your score is then</p>
-<p>\[ 10 (1 - (\frac{L - B}{L})^2)\]</p></section>
+<p>\[ 10 (1 - (\frac{L - B}{L})^2)\]</p>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2016 &gt; Online Qualification F번</p><ul><li>문제를 만든 사람: Anton Grensjö, Johan Sannemo</li></ul></section>
 <section data-kind="judge-info"><ul>

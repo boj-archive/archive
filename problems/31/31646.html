@@ -14,6 +14,10 @@
 <section data-kind="input"><p>The first line contains $T$, the. number of test cases. For each test case, the next line contains $N$ and $P$ representing the amount each test tube is initially filled to, and the query type. The following line contains $f_1f_2f_3\ldots f_N$ representing the first test tube. $f_i \in \{ 1,2 \}$ and $f_1$ represents the bottom of the test tube. The subsequent line contains $s_1s_2s_3\ldots s_N$ representing the second test tube. $s_i \in \{ 1,2 \}$ and $s_1$ represents the bottom of the test tube.</p>
 <p>It is guaranteed that there will be at least one $1$ and one $2$ across both input strings.</p></section>
 <section data-kind="output"><p>For each test case, you will print a single number representing the minimum pours to separate the liquid in the test tubes. Depending on the query type, you may also need to provide a valid construction.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>20</td><td><p>$P=1$</p>
+</td></tr><tr><td>2</td><td>20</td><td><p>$P=2$</p>
+</td></tr><tr><td>3</td><td>60</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">6
@@ -63,6 +67,38 @@
 2 1
 3 2
 </pre>
+<div data-kind="sample-explain"><p>In the first three test cases, the minimum number of pours to separate the tubes is $4$. We can see how the following moves separate the test tubes:</p>
+<p>Initial state:</p>
+<pre>
+1: 1221
+2: 2211
+3: 
+</pre>
+<p>After the move "1 2":</p>
+<pre>
+1: 122
+2: 22111
+3: 
+</pre>
+<p>After the move "1 3":</p>
+<pre>
+1: 1
+2: 22111
+3: 22
+</pre>
+<p>After the move "2 1":</p>
+<pre>
+1: 1111
+2: 22
+3: 22
+</pre>
+<p>After the move "3 2":</p>
+<pre>
+1: 1111
+2: 2222
+3:
+</pre>
+<p>In the last test case, the minimum amount of pours is $5$. However, since $P=2$, the given construction with $6$ moves is valid since it is within $5$ pours from the optimal answer.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2023-2024 Season &gt; USACO 2024 February Contest &gt; Silver 2번</p></section>

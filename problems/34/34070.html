@@ -10,6 +10,55 @@
 <li>$1 ≤ v[i] ≤ 400\, 000$ for all $0 ≤ i &lt; n$</li>
 <li>$0 ≤ l_i ≤ r_i &lt; n$ for all $0 ≤ i &lt; q$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>4</td><td><p>$1 ≤ n ≤ 10$, $1 ≤ q ≤ 100$</p>
+</td></tr><tr><td>2</td><td>6</td><td><p>$1 ≤ n, q ≤ 100$</p>
+</td></tr><tr><td>3</td><td>17</td><td><p>$1 ≤ n, q ≤ 1\, 000$</p>
+</td></tr><tr><td>4</td><td>10</td><td><p>$1 ≤ n, q ≤ 100\, 000$ and $1 ≤ v[i] ≤ 2$ for all $0 ≤ i &lt; n$</p>
+</td></tr><tr><td>5</td><td>30</td><td><p>$1 ≤ n, q ≤ 75\, 000$</p>
+</td></tr><tr><td>6</td><td>33</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="im">
+<p>You should implement the following procedure:</p>
+<pre>
+std::vector&lt;int&gt; solve(int n, std::vector&lt;int&gt;&amp; v, int q, std::vector&lt;std::pair&lt;int, int&gt;&gt;&amp; queries);</pre>
+<ul>
+<li>$n$: the size of the integer array</li>
+<li>$v$: array of length $n$, the initial array</li>
+<li>$q$: the number of queries</li>
+<li>$queries$: array of length $q$ describing the queries</li>
+<li>This procedure should return a vector of $q$ integers containing the answer for each query.</li>
+<li>This procedure is called exactly once for each test case.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<p>Example 1</p>
+<p>Consider the following call:</p>
+<pre>
+solve(10, {1, 1, 2, 2, 3, 3, 1, 2, 3, 4}, 2, {{0, 5}, {0, 8}})</pre>
+<p>In this sample $n = 10$ and there are $2$ queries for which:</p>
+<ul>
+<li>$l_0 = 0$ and $r_0 = 5$</li>
+<li>$l_1 = 0$ and $r_1 = 8$</li>
+</ul>
+<p>For the first query, we can split the interval in only one subarray, which is from position $0$ to position $5$.</p>
+<p>In the second query, $k$ could be either $1$ or $2$.</p>
+<p>A possibility of splitting into $1$ subarray is by choosing the subarray from position $0$ to position $8$. A possibility of splitting into $2$ subarrays is by choosing the subarray from position $0$ to position $5$ and from position $6$ to position $8$.</p>
+<p>The answer for the first query is $1$ and for the second query, it is $2$, so the call to <code>solve</code> will return <code>{1, 2}</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="grade">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $n$ $q$</li>
+<li>line $2$: $v[0]$ $v[1]$ $\dots$ $v[n − 1]$</li>
+<li>line $3 + i$: $l_i$ $r_i$ for all $0 ≤ i &lt; q$</li>
+</ul>
+<p>and outputs $q$ lines, the result of the call to function <code>solve</code> with the corresponding parameters.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>sample-grader.cpp</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2025 &gt; Day 2 4번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

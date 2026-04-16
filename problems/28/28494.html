@@ -23,6 +23,12 @@
 <li>$1 ≤ a[j], b[j] ≤ n$ (for all $1 ≤ j ≤ m$)</li>
 <li>It is possible to travel from any server to any other server using only the servers and network links.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>4</td><td><p>$a[i] = b[i]$</p>
+</td></tr><tr><td>2</td><td>17</td><td><p>$u[i] = i$, $v[i] = i + 1$</p>
+</td></tr><tr><td>3</td><td>14</td><td><p>$n, m ≤ 15$</p>
+</td></tr><tr><td>4</td><td>29</td><td><p>$n, m ≤ 2000$</p>
+</td></tr><tr><td>5</td><td>36</td><td><p>No additional restrictions</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">9 4
@@ -42,6 +48,17 @@
 <pre data-kind="sample-output">2
 4 2
 </pre>
+<div data-kind="sample-explain"><p>The network described in the input may be represented by the diagram below.</p>
+<p><img alt="" src="./assets/28494/b1ad365f-8e3a-4613-8382-47171989b50a"/></p>
+<p>Suppose servers $4$ and $2$ are deactivated, then all applications will not be working as shown below.</p>
+<ul>
+<li>$b[1] = 2$, so application $1$ is not working.</li>
+<li>A path from server $a[2] = 5$ to server $b[2] = 3$ must pass through server $4$, so application $2$ is not working.</li>
+<li>$a[3] = 4$, so application $3$ is not working.</li>
+<li>A path from server $a[4] = 5$ to server $b[4] = 9$ must pass through both servers $2$ and $4$, so application $4$ is not working.</li>
+</ul>
+<p>It can be shown that it is not possible to ensure all applications are not working by deactivating a single server. Hence, the robustness of the network is $2$.</p>
+<p>Also note that there may exist other selections of $2$ servers that cause all applications to not be working.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">6 5

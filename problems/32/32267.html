@@ -50,6 +50,60 @@
 <li>$0 ≤ A[i] ≤ 200\, 000$ for each $i$ such that $0 ≤ i &lt; N$</li>
 <li>$0 ≤ B[j] ≤ 200\, 000$ for each $j$ such that $0 ≤ j &lt; M$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>3</td><td><p>$N = M$; each of $A$ and $B$ consists of $N$ distinct integers between $0$ and $N - 1$ (inclusive)</p>
+</td></tr><tr><td>2</td><td>15</td><td><p>For any integer $k$, (the number of elements of $A$ equal to $k$) plus (the number of elements of $B$ equal to $k$) is at most $3$.</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>$A[i] ≤ 1$ for each $i$ such that $0 ≤ i &lt; N$; $B[j] ≤ 1$ for each $j$ such that $0 ≤ j &lt; M$</p>
+</td></tr><tr><td>4</td><td>16</td><td><p>There exists a universal common subsequence of $A$ and $B$.</p>
+</td></tr><tr><td>5</td><td>14</td><td><p>$N ≤ 3000$; $M ≤ 3000$</p>
+</td></tr><tr><td>6</td><td>42</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>You should implement the following procedure.</p>
+<pre>
+std::vector&lt;int&gt; ucs(std::vector&lt;int&gt; A, std::vector&lt;int&gt; B)</pre>
+<ul>
+<li>$A$: array of length $N$ describing the first sequence.</li>
+<li>$B$: array of length $M$ describing the second sequence.</li>
+<li>If there exists a universal common subsequence of $A$ and $B$, the procedure should return an array containing this sequence. Otherwise, the procedure should return $[-1]$ (an array of length $1$, whose only element is $-1$).</li>
+<li>This procedure is called exactly once for each test case.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<p>Consider the following call.</p>
+<pre>
+ucs([0, 0, 1, 0, 1, 2], [2, 0, 1, 0, 2])</pre>
+<p>Here, the common subsequences of $A$ and $B$ are the following: $[ ]$, $[0]$, $[1]$, $[2]$, $[0, 0]$, $[0, 1]$, $[0, 2]$, $[1, 0]$, $[1, 2]$, $[0, 0, 2]$, $[0, 1, 0]$, $[0, 1, 2]$, $[1, 0, 2]$ and $[0, 1, 0, 2]$.</p>
+<p>Since $[0, 1, 0, 2]$ is a common subsequence of $A$ and $B$, and all common subsequences of $A$ and $B$ are subsequences of $[0, 1, 0, 2]$, the procedure should return $[0, 1, 0, 2]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex2">
+<p>Consider the following call.</p>
+<pre>
+ucs([0, 0, 2], [1, 1])</pre>
+<p>Here, the only common subsequence of $A$ and $B$ is the empty sequence $[ ]$. It follows that the procedure should return an empty array $[ ]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex3">
+<p>Consider the following call.</p>
+<pre>
+ucs([0, 1, 0], [1, 0, 1])</pre>
+<p>Here, the common subsequences of $A$ and $B$ are $[ ]$, $[0]$, $[1]$, $[0, 1]$ and $[1, 0]$. It can be shown that a universal common subsequence does not exist. Therefore, the procedure should return $[-1]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>Input format:</p>
+<pre>
+N M
+A[0] A[1] ... A[N-1]
+B[0] B[1] ... B[M-1]</pre>
+<p>Output format:</p>
+<pre>
+T
+R[0] R[1] ... R[T-1]</pre>
+<p>Here, $R$ is the array returned by <code>ucs</code> and $T$ is its length.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>hieroglyphs.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2024 &gt; Day 2 4번</p><ul><li>문제를 만든 사람: Félix Moreno Peñarrubia</li></ul></section>
 <section data-kind="judge-info"><ul>

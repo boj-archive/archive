@@ -16,6 +16,87 @@
 <li>$1 ≤ S ≤ 10^{18}$</li>
 <li>$1 ≤ K ≤ 150$</li>
 </ul></section>
+<section data-kind="custom" data-custom-id="imp">
+<p>You should implement the following procedure.</p>
+<pre>
+long long play_game()</pre>
+<ul>
+<li>This procedure is called <strong>at most $T$ times</strong> for each test case.</li>
+</ul>
+<p>The procedure should find and return the hidden number $S$ by making calls to the following procedure to ask questions about the hidden number:</p>
+<pre>
+bool ask(long long x)</pre>
+<ul>
+<li>$x$: the number specifying a question of Alice.</li>
+<li>The value of $x$ must be between $1$ and $10^{18}$, inclusive.</li>
+<li>The procedure returns a boolean value representing Bob's answer.</li>
+<li>The procedure can be called at most $150$ times in each call to <code>play_game</code>.</li>
+</ul>
+<p>The behaviour of the grader is <strong>adaptive</strong>, meaning that in certain tests, the values of $S$ and $K$ are not fixed before <code>play_game</code> is called. It is guaranteed that there exists at least one $(S,K)$ pair for which the grader's answers are consistent.</p>
+</section>
+<section data-kind="custom" data-custom-id="scor">
+<p>If your solution does not adhere to the implementation details described above, or if the value returned by <code>play_game</code> is incorrect for even a single call, your solution will receive a score of $0$.</p>
+<p>Otherwise, let $C$ be the maximum number of questions your solution asks across all calls to <code>play_game</code>. Your score is calculated according to the following table:</p>
+<table>
+<tbody>
+<tr>
+<th>Condition</th>
+<th>Points</th>
+</tr>
+<tr>
+<td>$132 &lt; C ≤ 150$</td>
+<td>$20 \cdot \left( \displaystyle\frac{150-C}{18} \right)^2$</td>
+</tr>
+<tr>
+<td>$78 &lt; C ≤ 132$</td>
+<td>$20 + 20 \cdot \left( \displaystyle\frac{132-C}{54} \right)^2$</td>
+</tr>
+<tr>
+<td>$72 &lt; C ≤ 78$</td>
+<td>$40 + 30 \cdot \left( \displaystyle\frac{78-C}{6} \right)^2$</td>
+</tr>
+<tr>
+<td>$67 &lt; C ≤ 72$</td>
+<td>$70 + 30 \cdot \left( \displaystyle\frac{72-C}{5} \right)^2$</td>
+</tr>
+<tr>
+<td>$C ≤ 67$</td>
+<td>$100$</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<p>Consider a scenario where the hidden integer is $S = 2$, and $K = 1$. The game begins with the call:</p>
+<pre>
+play_game()</pre>
+<p>Suppose that <code>play_game</code> first calls <code>ask(2)</code>. As $2 ≤ S = 2$ and Bob is telling the truth at this point, the call returns <code>true</code>.</p>
+<p>Suppose <code>play_game</code> calls <code>ask(2)</code> again. Although the condition $2 ≤ S = 2$ still holds, but Bob is now lying (having already told the truth $K = 1$ time), so the call returns <code>false</code>. Receiving contradictory answers to the same question reveals that Bob will lie on all subsequent responses.</p>
+<p>Now suppose <code>play_game</code> calls <code>ask(3)</code>. Since $3 ≤ S = 2$ is <code>false</code>, and Bob is lying, the call returns <code>true</code>. At this point, we can deduce that $2 ≤ S &lt; 3$, which implies $S = 2$.</p>
+<p>Therefore, the procedure should return $2$.</p>
+</section>
+<section data-kind="custom" data-custom-id="grade">
+<p>The sample grader is <strong>not adaptive</strong>. It processes $T$ scenarios, and in each case reads fixed values of $S$ and $K$ from the input and answers questions accordingly.Input format:</p>
+<pre>
+T
+S[0] K[0]
+S[1] K[1]
+...
+S[T-1] K[T-1]</pre>
+<p>Here, $S[i]$ and $K[i]$ ($0 ≤ i &lt; T$) specify the hidden parameters for each call to <code>play_game</code>.</p>
+<p>Output format:</p>
+<pre>
+G[0] C[0]
+G[1] C[1]
+...
+G[T-1] C[T-1]</pre>
+<p>Here $G[i]$ ($0 ≤ i &lt; T$) is the number returned by <code>play_game</code> when the hidden parameters are $S[i]$ and $K[i]$, and $C[i]$ is the number of questions asked during that call.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>boringgame.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2025 &gt; Practice 3번</p></section>
 <section data-kind="judge-info"><ul>
 <li>100점 이상을 획득해야 <span></span>를 받는다.</li>

@@ -15,41 +15,101 @@
 <li>모든 $0 ≤ v ≤ N - 1$에 대해 $1 ≤ C[v] ≤ 10^9$</li>
 </ul></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (5 Points)</h3>
-<ul>
-<li>$N ≤ 500$, $M ≤ 500$</li>
-<li>모든 $0 ≤ i ≤ N - 2$에 대해 $A[i] = i$, $B[i] = i + 1$.</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (8 Points)</h3>
-<ul>
-<li>$N ≤ 5\, 000$, $M ≤ 5\, 000$</li>
-<li>모든 $0 ≤ i ≤ N - 2$에 대해 $A[i] = i$, $B[i] = i + 1$.</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (27 Points)</h3>
-<ul>
-<li>모든 $0 ≤ i ≤ N - 2$에 대해 $A[i] = i$, $B[i] = i + 1$.</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (5 Points)</h3>
-<ul>
-<li>$N ≤ 500$, $M ≤ 500$</li>
-</ul>
+<h3>Subtask 4</h3>
+
 </section>
 <section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (8 Points)</h3>
-<ul>
-<li>$N ≤ 5\, 000$, $M ≤ 5\, 000$</li>
-</ul>
+<h3>Subtask 5</h3>
+
 </section>
 <section data-kind="subtask" data-index="6">
-<h3>Subtask 6 (47 Points)</h3>
+<h3>Subtask 6</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="impl">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 아래 함수를 구현해야 한다.</p>
+<pre>
+vector&lt;long long&gt; find_spread(int N, int M, vector&lt;int&gt; A, vector&lt;int&gt; B, vector&lt;int&gt; P, vector&lt;int&gt; D, vector&lt;int&gt; C)</pre>
 <ul>
-<li>추가적인 제약 조건이 없다.</li>
+<li>$N$: KOI 도시의 지점의 수.</li>
+<li>$M$: KOI 도시의 사람의 수.</li>
+<li>$A$, $B$: 길이가 $N -1$ 인 배열. 모든 $i$ ($0 ≤ i ≤ N - 2$)에 대해, $A[i]$번 지점과 $B[i]$번 지점을 잇는 도로가 존재한다. 두 배열에서 모든 도로는 정확히 한 번씩 등장한다.</li>
+<li>$P$, $D$: 길이가 $M$인 배열. 모든 $j$ ($0 ≤ j ≤ M - 1$)에 대해, $j$번 사람은 $P[j]$번 지점에 살고 있으며, 해당 지점에서 거리가 $D[j]$이하인 지점을 오갈 수 있다.</li>
+<li>$C$: 길이가 $N$인 배열. 모든 $v$ ($0 ≤ v ≤ N - 1$)에 대해, $v$번 지점의 전파 시간은 $C[v]$이다.</li>
+<li>이 함수는 크기가 $M$인 배열 $T$를 반환해야 한다. 모든 $j$ ($0 ≤ j ≤ M - 1$)에 대해, $T[j]$는 $j$번 사람이 바이러스에 감염된다면 처음 바이러스에 감염되는 시각이어야 하고, 감염되지 않는다면 $-1$ 이어야 한다.</li>
+<li>이 함수는 매 테스트 케이스마다 단 한 번 호출된다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex4">
+<h3>예제 4</h3>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+find_spread(1, 2, [], [], [0, 0], [0, 0], [1000000000])</pre>
+<p>함수는 $[0, 1000000000]$을 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<h3>예제 1</h3>
+<p>$N = 8$, $M = 5$, $A = [0, 1, 2, 3, 4, 5, 6]$, $B = [1, 2, 3, 4, 5, 6, 7]$, $P = [2, 5, 7, 1, 4]$, $D = [2, 0, 0, 1, 1]$, $C = [40, 5, 5, 16, 32, 8, 1, 10]$인 경우를 생각해 보자.</p>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+find_spread(8, 5, [0, 1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6, 7], [2, 5, 7, 1, 4], [2, 0, 0, 1, 1], [40, 5, 5, 16, 32, 8, 1, 10])</pre>
+<p>이 경우 바이러스는 다음과 같은 방법으로 전파한다.</p>
+<ul>
+<li>시간 $0$에 $0$번 사람이 감염된다.</li>
+<li>시간 $5$에 $3$번 사람이 감염된다. $3$번 사람은 $0$번 사람에게서 전염되었으며, 이 때 전파의 매개체는 $1$번 지점이다. ($2$번 지점 역시 전파의 매개체가 될 수 있다.)</li>
+<li>시간 $16$에 $4$번 사람이 감염된다. $4$번 사람은 $0$번 사람에게서 전염되었으며, 이 때 전파의 매개체는 $3$번 지점이다.</li>
+<li>시간 $24$에 $1$번 사람이 감염된다. $1$번 사람은 $4$번 사람에게서 전염되었으며, 이 때 전파의 매개체는 $5$번 지점이다.</li>
+<li>$2$번 사람은 끝까지 감염되지 않는다.</li>
+</ul>
+<p>함수는 $[0, 24, −1, 5, 16]$을 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex2">
+<h3>예제 2</h3>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+find_spread(8, 5, [0, 1, 2, 3, 4, 3, 3], [1, 2, 3, 4, 5, 6, 7], [2, 5, 7, 1, 4], [2, 0, 0, 1, 1], [40, 5, 5, 16, 32, 8, 1, 10])</pre>
+<p>함수는 $[0, 24, 10, 5, 16]$을 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex3">
+<h3>예제 3</h3>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+find_spread(10, 10, [9, 0, 1, 5, 3, 8, 0, 6, 0], [3, 6, 8, 1, 2, 7, 4, 5, 9], [9, 7, 1, 8, 6, 1, 4, 7, 5, 5], [0, 2, 0, 1, 3, 2, 6, 2, 1, 4], [10, 12, 5, 9, 8, 21, 20, 6, 13, 5])</pre>
+<p>함수는 $[0, 11, 17, 11, 5, 11, 5, 11, 17, 5]$을 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line $1$: $N$ $M$</li>
+<li>Line $2 + i$ ($0 ≤ i ≤ N - 2$): $A[i]$ $B[i]$</li>
+<li>Line $1 + N + j$ ($0 ≤ j ≤ M - 1$): $P[j]$ $D[j]$</li>
+<li>Line $1 + N + M$: $C[0]$ $C[1]$ $\dots$ $C[N - 1]$</li>
+</ul>
+<p>Sample grader는 다음을 출력한다.</p>
+<ul>
+<li>Line $1 + j$ ($0 ≤ j ≤ M - 1$): 함수 <code>find_spread</code>가 반환한 배열의 $j$번 원소</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<h3>첨부</h3>
+<ul>
+<li>virus.zip</li>
 </ul>
 </section>
 <section data-kind="source"><p></p>

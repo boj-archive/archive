@@ -8,9 +8,72 @@
 <li>$0 \leq a[i] \leq b[i] \leq n-1$ (for all $0 \leq i \leq n-1$)</li>
 <li>$1 \leq x[i] \leq 2$ (for all $0 \leq i \leq n-1$)</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$x[i] = 1$ (for all $0 \leq i \leq n-1$)</p>
+</td></tr><tr><td>2</td><td>15</td><td><p>$x[i] = 2$ (for all $0 \leq i \leq n-1$)</p>
+</td></tr><tr><td>3</td><td>20</td><td><p>$1 \leq n, r \leq 18$</p>
+</td></tr><tr><td>4</td><td>25</td><td><p>$1 \leq n, r \leq 2000$</p>
+</td></tr><tr><td>5</td><td>30</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+<code>int construct(int n, int r, int[] a, int[] b, int[] x)
+</code></pre>
+<ul>
+<li>$n$: number of beads.</li>
+<li>$r$: number of requirements.</li>
+<li>$a$: an array of length $r$, the starting position of each requirement.</li>
+<li>$b$: an array of length $r$, the ending position of each requirement.</li>
+<li>$x$: an array of length $r$, the number of unique colours for each requirement.</li>
+<li>This procedure will be called exactly once.</li>
+<li>If a construction is possible, this procedure should make exactly one call to <code>craft</code> to report the construction, following which it should return $1$.</li>
+<li>Otherwise, the procedure should return $0$ without making any calls to <code>craft</code>.</li>
+</ul>
+<p>Your program should call the following procedure to report the construction:</p>
+<pre>
+<code>void craft(string s)
+</code></pre>
+<ul>
+<li>$s$, a string of length $n$, with $s[i]$ equal to 'R' if the $i$th bead is red, or 'B' if it is blue.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p>Consider the following call:</p>
+<pre>
+<code>construct(4, 2, [0, 2], [2, 3], [1, 2])
+</code></pre>
+<p>This means that there are a total of $4$ beads and $2$ requirements as follows:</p>
+<ul>
+<li>positions $0$ to $2$ should have $1$ unique colour,</li>
+<li>positions $2$ to $3$ should have $2$ unique colours. </li>
+</ul>
+<p>This can be achieved by colouring beads $0$ to $2$ red, and bead $3$ blue.</p>
+<p>Therefore, the <code>construct</code> procedure should make the following call:</p>
+<ul>
+<li><code>craft("RRRB")</code></li>
+</ul>
+<p>It should then return $1$.</p>
+<p>In this case, there are multiple constructions that fit the requirements, all of which would be considered correct.</p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<p>Consider the following call:</p>
+<pre>
+<code>construct(3, 3, [0, 1, 0], [1, 2, 2], [1, 1, 2])
+</code></pre>
+<p>This means that there are a total of $3$ beads and $3$ requirements as follows:</p>
+<ul>
+<li>positions $0$ to $1$ should have $1$ unique colour,</li>
+<li>positions $1$ to $2$ should have $1$ unique colour,</li>
+<li>positions $0$ to $2$ should have $2$ unique colours. </li>
+</ul>
+<p>In this case, there are no possible configuration of beads that satisfy all the requirements.</p>
+<p>As such, the <code>construct</code> procedure should return $0$ without making any call to <code>craft</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>gift.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2021 &gt; Practice 1번</p><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2020 &gt; Practice 1번</p></section>
 <section data-kind="judge-info"><ul>

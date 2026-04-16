@@ -19,6 +19,13 @@ A<sub>2</sub> A<sub>3</sub> … A<sub>N</sub></pre></section>
 <li>1 ≦ A<sub>i</sub> ≦ 1 000 000 (2 ≦ i ≦ N)．</li>
 <li>入力される値はすべて整数である．</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>6</td><td><p>W = 1，A<sub>i</sub> = 1 (2 ≦ i ≦ N)．</p>
+</td></tr><tr><td>2</td><td>9</td><td><p>A<sub>i</sub> = 1 (2 ≦ i ≦ N)．</p>
+</td></tr><tr><td>3</td><td>24</td><td><p>W = 1．</p>
+</td></tr><tr><td>4</td><td>13</td><td><p>N ≦ 15．</p>
+</td></tr><tr><td>5</td><td>24</td><td><p>N ≦ 50．</p>
+</td></tr><tr><td>6</td><td>24</td><td><p>追加の制約はない．</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">4 1 10
@@ -26,6 +33,21 @@ A<sub>2</sub> A<sub>3</sub> … A<sub>N</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">2
 </pre>
+<div data-kind="sample-explain"><p>例えば，以下のように貨物列車を走行させると最終的に駅 1 に置かれている貨物の価値の合計を 2 にすることができる．</p>
+<p>最初，貨物列車は駅 1 にいる．</p>
+<ol>
+<li>貨物列車を駅 2 に走行させる．</li>
+<li>駅 2 に置かれている価値 1 の貨物を貨物列車に積む．</li>
+<li>貨物列車を駅 1 に走行させる．</li>
+<li>貨物列車に積まれている価値 1 の貨物を駅 1 に置く．</li>
+<li>貨物列車を駅 4 に走行させる．</li>
+<li>駅 4 に置かれている価値 1 の貨物を貨物列車に積む．</li>
+<li>貨物列車を駅 1 に走行させる．</li>
+<li>貨物列車に積まれている価値 1 の貨物を駅 1 に置く．</li>
+</ol>
+<p>列車の走行した総距離は 8 であり，列車が総距離 10 以下しか走行できないという条件を満たしている．</p>
+<p>このとき，最終的に駅 1 に置かれている貨物の価値の合計は 2 である．最終的に駅 1 に置かれている貨物の価値の合計を 3 以上にすることはできないため，2 を出力する．</p>
+<p>この入力例はすべての小課題の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">7 3 16
@@ -33,6 +55,27 @@ A<sub>2</sub> A<sub>3</sub> … A<sub>N</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">5
 </pre>
+<div data-kind="sample-explain"><p>例えば，以下のように貨物列車を走行させると最終的に駅 1 に置かれている貨物の価値の合計を 5 にすることができる．</p>
+<p>最初，貨物列車は駅 1 にいる．</p>
+<ol>
+<li>貨物列車を駅 5 に走行させる．</li>
+<li>駅 5 に置かれている価値 1 の貨物を貨物列車に積む．</li>
+<li>貨物列車を駅 6 に走行させる．</li>
+<li>駅 6 に置かれている価値 1 の貨物を貨物列車に積む．</li>
+<li>貨物列車を駅 1 に走行させる．</li>
+<li>貨物列車に積まれている 2 つの価値 1 の貨物をすべて駅 1 に置く．</li>
+<li>貨物列車を駅 2 に走行させる．</li>
+<li>駅 2 に置かれている価値 1 の貨物を貨物列車に積む．</li>
+<li>貨物列車を駅 3 に走行させる．</li>
+<li>駅 3 に置かれている価値 1 の貨物を貨物列車に積む．</li>
+<li>貨物列車を駅 4 に走行させる．</li>
+<li>駅 4 に置かれている価値 1 の貨物を貨物列車に積む．</li>
+<li>貨物列車を駅 1 に走行させる．</li>
+<li>貨物列車に積まれている 3 つの価値 1 の貨物をすべて駅 1 に置く．</li>
+</ol>
+<p>列車の走行した総距離は 16 であり，列車が総距離 16 以下しか走行できないという条件を満たしている．</p>
+<p>このとき，最終的に駅 1 に置かれている貨物の価値の合計は 5 である．最終的に駅 1 に置かれている貨物の価値の合計を 6 以上にすることはできないため，5 を出力する．</p>
+<p>この入力例は小課題 2, 4, 5, 6 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">5 2 12
@@ -40,6 +83,28 @@ A<sub>2</sub> A<sub>3</sub> … A<sub>N</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">100
 </pre>
+<div data-kind="sample-explain"><p>例えば，以下のように貨物列車を走行させると最終的に駅 1 に置かれている貨物の価値の合計を 100 にすることができる．</p>
+<p>最初，貨物列車は駅 1 にいる．</p>
+<ol>
+<li>貨物列車を駅 5 に走行させる．</li>
+<li>駅 5 に置かれている価値 10 の貨物を貨物列車に積む．</li>
+<li>貨物列車を駅 4 に走行される．</li>
+<li>駅 4 に置かれている価値 20 の貨物を貨物列車に積む．</li>
+<li>貨物列車を駅 2 に走行させる．</li>
+<li>貨物列車に積まれている価値 10 の貨物と価値 20 の貨物を駅 2 に置く．</li>
+<li>駅 2 に置かれている価値 40 の貨物を貨物列車に積む．</li>
+<li>貨物列車を駅 3 に走行させる．</li>
+<li>駅 3 に置かれている価値 30 の貨物を貨物列車に積む．</li>
+<li>貨物列車を駅 1 に走行させる．</li>
+<li>貨物列車に積まれている価値 30 の貨物と価値 40 の貨物を駅 1 に置く．</li>
+<li>貨物列車を駅 2 に走行させる．</li>
+<li>駅 2 に置かれている価値 10 の貨物と価値 20 の貨物を貨物列車に積む．</li>
+<li>貨物列車を駅 1 に走行させる．</li>
+<li>貨物列車に積まれている価値 10 の貨物と価値 20 の貨物を駅 1 に置く．</li>
+</ol>
+<p>列車の走行した総距離は 12 であり，列車が総距離 12 以下しか走行できないという条件を満たしている．</p>
+<p>このとき，最終的に駅 1 に置かれている貨物の価値の合計は 100 である．最終的に駅 1 に置かれている貨物の価値の合計を 101 以上にすることはできないため，100 を出力する．</p>
+<p>この入力例は小課題 4, 5, 6 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="4">
 <pre data-kind="sample-input">5 1 11
@@ -47,6 +112,7 @@ A<sub>2</sub> A<sub>3</sub> … A<sub>N</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">10
 </pre>
+<div data-kind="sample-explain"><p>この入力例は小課題 3, 4, 5, 6 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="5">
 <pre data-kind="sample-input">9 3 14
@@ -54,6 +120,7 @@ A<sub>2</sub> A<sub>3</sub> … A<sub>N</sub></pre></section>
 </pre>
 <pre data-kind="sample-output">2214425
 </pre>
+<div data-kind="sample-explain"><p>この入力例は小課題 4, 5, 6 の制約を満たす．</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

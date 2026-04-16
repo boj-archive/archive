@@ -45,6 +45,72 @@
 <li>One test contains only strings of length 12.</li>
 <li>Two more tests contain only strings of length at most 36.</li>
 </ul></section>
+<section data-kind="custom" data-custom-id="grading">
+<p>Each test is worth 10 points if the two robots judge every string in it correctly in a number of steps that does not exceed 1000 times the string’s length and 0 points otherwise.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>For additional brightening, let us consider a much easier task: let the robots consider “fine” only strings of length 3, with third character <code>A</code>. I. e. only <code>AAA</code>, <code>ABA</code>, <code>BAA</code> and <code>BBA</code> are considered “fine”. This can be obtained using a very simple strategy. In fact, one robot is enough for this task, so we can instruct the other to stay in place. “The working one” can move two steps to the right and check if it has reached the rightmost end and if it stands on the letter <code>A</code>.</p>
+<table>
+<thead>
+<tr>
+<th>robots.txt</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td><code>Robot 1</code></td>
+<td>For robot 1</td>
+</tr>
+<tr>
+<td><code>???????-&gt;S????</code></td>
+<td>Whatever the state – stay in place</td>
+</tr>
+<tr>
+<td><code>Robot 2</code></td>
+<td>For robot 2</td>
+</tr>
+<tr>
+<td><code>L??0000-&gt;R0001</code></td>
+<td>If at leftmost end with memory <code>0000</code> – go right and make the memory <code>0001</code></td>
+</tr>
+<tr>
+<td><code>I??0001-&gt;R0010</code></td>
+<td>If on an inner character and with memory <code>0001</code> – go right, remembering <code>0010</code></td>
+</tr>
+<tr>
+<td><code>R??0001-&gt;N</code></td>
+<td>If at the rightmost end with memory <code>0001</code> – the string only contains two characters, so say it is “coarse”</td>
+</tr>
+<tr>
+<td><code>R?A0010-&gt;Y</code></td>
+<td>If at the rightmost end, on <code>A</code> and with memory <code>0010</code> – the string is “fine”</td>
+</tr>
+<tr>
+<td><code>R?B0010-&gt;N</code></td>
+<td>If at the rightmost end, on B and with memory <code>0010</code> – the string is “coarse”</td>
+</tr>
+<tr>
+<td><code>I??0010-&gt;N</code></td>
+<td>If not reached the rightmost end yet, the string is too long, declare it “coarse”</td>
+</tr>
+</thead>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="interpreter">
+<p>For local testing, you are provided with an interpreter of your file robots.txt, named robots.cpp. Download it in the folder, where you create tour file robots.txt. Using the interpreter, you can test your solution upon strings that you input. It may be run console mode, too, if its compiled version is placed in the same folder, where robots.txt resides. Also, there is a trace mode of the interpreter, when the task is executed step by step, showing the state of the robots and waiting for ENTER from the standard input.</p>
+<p>Run without parameters, the interpreter accepts a string from the standard input, upon which to execute the instruction lists, created by you in the robots.txt file, without tracing. If one parameter is given:</p>
+<ul>
+<li>If it is a string of <code>A</code>’s and <code>B</code>’s, this parameter is checked using the instructions in robots.txt without tracing;</li>
+<li>If it is not recognized as a valid string of <code>A</code>’s and <code>B</code>’s, the interpreter waits for another string from the standard input and witches the tracing on.</li>
+</ul>
+<p>If the parameters are two, the first of them is considered a string to be checked, and the presence of the second switches on the tracing mode.</p>
+<p>For example (in consoled mode):</p>
+<ul>
+<li>Running <code>robots ABAB</code>: checks the string <code>ABAB</code> with no tracing;</li>
+<li>Running <code>robots ABAB 1</code>: checks the string <code>ABAB</code> with tracing;</li>
+<li>Running <code>robots 1</code>: waits for console input, which is to be checked with tracing.</li>
+</ul>
+<p>Of course, you can use and change the interpreter as you see fit.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2017 &gt; Group A (Seniors) 2번</p></section>
 <section data-kind="judge-info"><ul>
 <li>100점 이상을 획득해야 <span></span>를 받는다.</li>

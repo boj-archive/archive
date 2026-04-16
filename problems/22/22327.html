@@ -3,10 +3,71 @@
 <header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
 <section data-kind="description"><p>Alice and Bob invented a two-player game. At first, Alice chooses a positive integer k in the range from 1 to some fixed integer n. Then Bob asks questions of the form ‘Is k divisible by m?’, where m is a positive integer. Alice answers each such question with ‘yes’ or ‘no’. Bob wants to know what number Alice bears in mind by asking as few questions as possible. Your task is to write a program, which plays the game as Bob.</p>
 <p>Let us denote by d( n) the minimal number of questions, which have to be asked to find k, regardless of what k Alice chooses (for given n). Your program’s answer for a test case will be considered correct, if k is correctly determined using no more than d( n) questions.</p></section>
-<section data-kind="attachment"><ul>
+<section data-kind="custom" data-custom-id="library">
+<p>Your program must use a special library to play the game. The library consists of the files: <code>alice.h</code> and <code>alice.c</code> (for C/C++). The library provides the following functionality:</p>
+<ul>
+<li><code>int get_n()</code> — Your program should call this function to initialize a game, before it calls any other function/procedure provided by the library. Function <code>get_n</code> returns n, the upper bound on the number that Alice has in mind. Number n satisfies the limitations 1 ≤ n ≤ 1 000 000 . Moreover, in 50 % of test cases n satisfies 1 ≤ n ≤ 10 000.</li>
+<li><code>int is_divisible_by(int m)</code> — Your program may ask questions by calling this function. Function <code>is_divisible_by</code> returns <code>1</code> if the number k Alice has in mind is divisible by m. Otherwise it returns <code>0</code>. The parameter m must satisfy 1 ≤ m ≤ n. Your program should ask as few questions as possible.</li>
+<li><code>void guess(int k)</code> — To end the game your program should report the number k Alice has in mind, by calling the procedure <code>guess(k)</code>. The parameter k should satisfy 1 ≤ k ≤ n. After calling this procedure your program will be terminated automatically.</li>
+</ul>
+<p>If your program makes an illegal call, it will be terminated.</p>
+<p>Your program should communicate only by means of the above functions and procedures. Your program must not read or write any files, it must not use standard input/output and it must not try to access any memory outside your program.</p>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<p>Below there is a sample interaction between a program and the library.</p>
+<table>
+<thead>
+<tr>
+<th>Your program calls</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_n() </code></td>
+<td>returns <code>1 000</code></td>
+</tr>
+<tr>
+<td><code>is_divisible_by(10) </code></td>
+<td>returns <code>1</code></td>
+</tr>
+<tr>
+<td><code>is_divisible_by(100) </code></td>
+<td>returns <code>1</code></td>
+</tr>
+<tr>
+<td><code>is_divisible_by(1000) </code></td>
+<td>returns <code>0</code></td>
+</tr>
+<tr>
+<td><code>is_divisible_by(200) </code></td>
+<td>returns <code>0</code></td>
+</tr>
+<tr>
+<td><code>is_divisible_by(500) </code></td>
+<td>returns <code>0</code></td>
+</tr>
+<tr>
+<td><code>is_divisible_by(300) </code></td>
+<td>returns <code>0</code></td>
+</tr>
+<tr>
+<td><code>is_divisible_by(700) </code></td>
+<td>returns <code>0</code></td>
+</tr>
+<tr>
+<td><code>guess(100) </code></td>
+<td>Alice’s secret number is 100. Your program wins and is terminated automatically</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>alice.c</li>
 <li>alice.h</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2005 &gt; Practice 1번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

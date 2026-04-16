@@ -19,6 +19,12 @@ query 111
 
 answer ((x-x)-x)
 </pre>
+<div data-kind="sample-explain"><p>When $n = 3$, there are only two possible expressions: <code>((x-x)-x)</code> or <code>(x-(x-x))</code>. For a query $s = 111$, the evaluated values for these expressions are,</p>
+<ul>
+<li>$((1 − 1) − 1) = (0 − 1) = 0$, and</li>
+<li>$(1 − (1 − 1)) = (1 − 0) = 1$.</li>
+</ul>
+<p>In this example, the judge program returns $0$, indicating that the first expression is the correct one.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">4
@@ -37,6 +43,24 @@ query 1001
 answer ((x-x)-(x-x))
 </pre>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="inter">
+<p>The first line of input contains an integer $n$ ($3 ≤ n ≤ 200$). After reading the integer, your program can start making queries. For each query, your program should write a line of the form “<code>query</code> $S$”. Here, $S$ is a binary string of length $n$. Each character of $S$ must be either <code>0</code> or <code>1</code>. In response, an input line containing the evaluated value becomes available.</p>
+<p>Your program can make up to <strong>$500$ queries</strong>. If your program makes more than $500$ queries, it will be judged as “Wrong Answer.”</p>
+<p>When your program identifies the expression that the judge program possesses, it should write a line of the form “<code>answer</code> $T$”, where $T$ is the expression. After that, the interaction stops and your program should terminate.</p>
+<p>Under the constraints above, it can be shown that the expression can be uniquely identified.</p>
+<p><em>Notes on interactive judging</em>:</p>
+<ul>
+<li>The evaluation is non-adversarial, meaning that the expression is chosen in advance rather than in response to your queries.</li>
+<li>Do not forget to flush output buffers after writing. See the “Judging Details” document for details.</li>
+<li>You are provided with a command-line tool for local testing, together with input files corresponding to the sample interactions. The tool has comments at the top to explain its use.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<h3>첨부</h3>
+<ul>
+<li>testing_tool.py</li>
+</ul>
 </section>
 <section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Asia Pacific Championship &gt; The 2025 ICPC Asia Pacific Championship E번</p></section>
 <section data-kind="judge-info"><ul>

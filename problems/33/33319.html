@@ -16,6 +16,72 @@
 <li>$2 \le N \le 2^{21}$</li>
 <li>$S$ 에는 정확히 $N-1$개의 <code>'A'</code>와 $N-1$개의 <code>'B'</code> 가 등장한다.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>4</td><td><p>$N \le 2^1$</p>
+</td></tr><tr><td>2</td><td>5</td><td><p>$N \le 2^3$</p>
+</td></tr><tr><td>3</td><td>6</td><td><p>$N \le 2^5$</p>
+</td></tr><tr><td>4</td><td>7</td><td><p>$N \le 2^7$</p>
+</td></tr><tr><td>5</td><td>8</td><td><p>$N \le 2^9$</p>
+</td></tr><tr><td>6</td><td>9</td><td><p>$N \le 2^{11}$</p>
+</td></tr><tr><td>7</td><td>10</td><td><p>$N \le 2^{13}$</p>
+</td></tr><tr><td>8</td><td>11</td><td><p>$N \le 2^{15}$</p>
+</td></tr><tr><td>9</td><td>12</td><td><p>$N \le 2^{17}$</p>
+</td></tr><tr><td>10</td><td>13</td><td><p>$N \le 2^{19}$</p>
+</td></tr><tr><td>11</td><td>15</td><td><p>추가적인 제약 조건이 없다.</p>
+</td></tr></tbody></table></div><div><p>각 부분문제에서 다리의 최대 개수만을 올바르게 반환하였을 경우, 40%의 부분 점수를 얻는다. </p>
+</div></section>
+<section data-kind="custom" data-custom-id="func">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 아래 함수를 구현해야 한다.</p>
+<pre>
+array&lt;int, 2&gt; roadwork(string S)</pre>
+<ul>
+<li>$S$: 크기가 $2N-2$인 문자열.</li>
+<li>이 함수는 한 테스트 케이스에서 <strong>$T$번 호출될 수 있다</strong>. </li>
+<li>보수 공사를 진행할 수 있는 다리의 최대 개수가 $p$이고, $p$ 개의 다리를 공사하는 경우의 수를 $10^9+7$로 나눈 나머지가 $q$일 때, 함수는 $[p, q]$ 를 반환해야 한다. 이 때 $0 \le q \le 10^9 + 6$ 을 만족하여야 한다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>각 부분문제에서 다리의 최대 개수만을 올바르게 반환하였을 경우, 40%의 부분 점수를 얻는다. </p>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<h3>예제 1</h3>
+<p>$N = 2$, $S = $<code>"AB"</code> 인 경우를 생각해 보자. 그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+roadwork("AB")</pre>
+<p>아래 그림은 KOI 도시의 구조를 나타낸다.</p>
+<p><img alt="" src="./assets/33319/8a976786-45dd-49da-89ae-51814a4e4e08"/></p>
+<p>$0$번 다리와 $2$번 다리를 공사할 경우 최대 $2$개의 다리에 공사를 진행할 수 있다. $2$개의 다리에 공사를 진행하는 방법은 이것이 유일하다. 함수는 $[2, 1]$ 을 반환해야 한다. 만약 $[2, -1], [2, 0]$ 등을 반환할 경우, 다리의 최대 개수만을 올바르게 반환한 것으로 간주된다.</p>
+<p>$1$개의 다리에 공사를 진행하는 방법이 $3$가지 있지만, 이 경우는 최대한 많은 다리에 공사를 진행하지 않기에 세지 않는다.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex2">
+<h3>예제 2</h3>
+<p>$N = 7$, $S = $<code>"AABBAABBAABB"</code> 인 경우를 생각해 보자. 그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+roadwork("AABBAABBAABB")</pre>
+<p>아래 그림은 KOI 도시의 구조를 나타낸다.</p>
+<p><img alt="" src="./assets/33319/bb90eb44-4760-47ed-8249-0110d34ed1bb"/></p>
+<p>최대 $6$개의 다리에 공사를 진행할 수 있다. 그러한 경우의 수는 총 $4$가지이다. 함수는 $[6, 4]$ 를 반환해야 한다. </p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line 1: $T$</li>
+<li>Line $2 + i$ $(0 \le i \le T - 1)$: $N$ $S$</li>
+</ul>
+<p>$i + 1$번째 테스트 케이스에서 <code>roadwork</code>가 반환한 배열을 $C[i]$라고 하자. Sample grader는 다음을 출력한다.</p>
+<ul>
+<li>Line $1 + j$ $(0 \le j \le T - 1)$: $C[j][0]$ $C[j][1]$</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<h3>첨부</h3>
+<ul>
+<li>roadwork.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2025 &gt; 1차 선발고사 3번</p><ul><li>문제를 만든 사람: koosaga</li></ul></section>
 <section data-kind="judge-info"><ul>

@@ -14,9 +14,61 @@
 <li>$0 \leq p[i] \leq l$ and $p[i]$ is even. (for all $0 \leq i \leq n-1$)</li>
 <li>$p[i] &lt; p[i+1]$ (for all $0 \leq i \leq n-2$)</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>16</td><td><p>$l = 100\;000$, $n = 2$, $q = 100\;001$</p>
+</td></tr><tr><td>2</td><td>21</td><td><p>$l = 100\;000$, $n = 100$, $q = 100\;001$</p>
+</td></tr><tr><td>3</td><td>23</td><td><p>$l = 100\;000$, $n = 2$, $q = 20$</p>
+</td></tr><tr><td>4</td><td>40</td><td><p>$l = 100\;000$, $n = 1000$, $q = 20\;000$</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+<code>int[] find_routers(int l, int n, int q)
+</code></pre>
+<ul>
+<li>$l$: length of the street in meters.</li>
+<li>$n$: number of routers.</li>
+<li>$q$: maximum number of times the detector can be used.</li>
+<li>This procedure will be called exactly once by the grader.</li>
+<li>It should return an array $p$ indicating the positions of each router, with $p[i]$ being the distance between router $x$ and the origin.</li>
+</ul>
+<p>The above procedure can make calls to the following procedure:</p>
+<pre>
+<code>int use_detector(int x)
+</code></pre>
+<ul>
+<li>$x$: distance between the detector and the origin.</li>
+<li>$x$ must be at least $0$ and at most $l$.</li>
+<li>This procedure will return the label of the router closest to the detector. If there are two routers that are the same distance away from it, it will return the smaller label.</li>
+<li>This procedure may be called no more than $q$ times.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p>Consider the following call:</p>
+<pre>
+<code>find_routers(5, 2, 10)
+</code></pre>
+<p>There are $2$ routers on a street of length $5$ meters and you are allowed at most $10$ calls to <code>use_detector</code>. Suppose the routers are placed at $0$ and $4$ meters away from the origin respectively.</p>
+<p>The <code>find_routers</code> procedure may choose to call <code>use_detector(3)</code>, which returns $1$, as router $1$ at position $4$ is closest to the detector.</p>
+<p>The <code>find_routers</code> procedure may then choose to call <code>use_detector(2)</code>, which returns $0$, as both routers $0$ and $1$ are the same distance away from the detector and router $0$ has a smaller label.</p>
+<p>At this point, there is sufficient information to conclude that the routers are at positions $0$ and $4$ respectively.</p>
+<p>As such, the <code>find_routers</code> procedure should return [$0$, $4$]. </p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<p>Consider the following call:</p>
+<pre>
+<code>find_routers(6, 3, 10)
+</code></pre>
+<p>There are $3$ routers on a street of length $6$ meters and you are allowed at most $10$ calls to <code>use_detector</code>. Suppose the routers are placed at $0$, $2$ and $6$ meters away from the origin respectively.</p>
+<p>The <code>find_routers</code> procedure may choose to call <code>use_detector(5)</code>, which returns $2$ as router $2$ is at position $6$ and therefore is the closest to the detector.</p>
+<p>The <code>find_routers</code> procedure may then choose to call <code>use_detector(4)</code>, which returns $1$, as routers $1$ and $2$ are an equal distance away from the detector.</p>
+<p>At this point, there is sufficient information to conclude that the routers are at positions $0$, $2$ and $6$ respectively.</p>
+<p>As such, the <code>find_routers</code> procedure should return [$0$, $2$, $6$].</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>routers.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2021 &gt; Practice 4번</p><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2020 &gt; Practice 3번</p></section>
 <section data-kind="judge-info"><ul>

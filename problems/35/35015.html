@@ -48,6 +48,26 @@ CoLlAtZ
 </div>
 </section>
 <section data-kind="hint"><p>The example is the only test where the starting numbers $x_0$ are chosen not randomly, but manually.</p></section>
+<section data-kind="custom" data-custom-id="protocol">
+<p>First, read a line containing an integer $t$: the number of starting numbers ($1 \le t \le 50$). The jury has $t$ starting numbers $x_0$, selected uniformly and independently at random from the range $\left[2; 10^7\right]$, and you need to turn them all into ones in sequence.</p>
+<p>At the beginning of the $i$-th round, read a line containing a single integer $x_0$: the next starting number ($2 \le x_0 \le 10^7$). Then you need to transform the number. After each transformation, if the screen shows the number $x_j$, output a line with either the string "<code>collatz</code>" (the letters can be in any case) if you want to replace the number with $x_{j+1} = \mathrm{collatz}{\left(x_j\right)}$, or the string "<code>random</code>" (the letters can be in any case) if you want to replace the number with $x_{j+1}$ which is a random integer uniformly selected from the range $\left[3x_j+1; 6x_j\right]$. After printing each line, do not forget to flush the output buffer, otherwise, you will likely receive an error of <code>Idleness Limit Exceeded</code>:</p>
+<ul>
+<li><code>std::cout.flush()</code> in C++;</li>
+<li><code>fflush(stdout)</code> in C;</li>
+<li><code>stdout.flush()</code> in Python and D;</li>
+<li><code>flush(output)</code> in Pascal and Delphi;</li>
+<li><code>System.out.flush()</code> in Java;</li>
+<li>for help with other languages, refer to the documentation.</li>
+</ul>
+<p>After that, read a line containing a single integer $x$. The following options are possible:</p>
+<ul>
+<li>if $x = 0$, you have run out of tokens;</li>
+<li>if $x = 1$, then $x_{j+1}=1$: you have successfully completed the round, move on to the next round (for which you should start by reading the next starting number $x_0$);</li>
+<li>if $x &gt; 1$, then $x_{j+1}=x$: the number on the screen has changed after pressing the button, continue outputting the strings "<code>collatz</code>" and "<code>random</code>". Note that, during the interaction, $x$ may exceed $2^{64}$ as well as $2^{128}$.</li>
+</ul>
+<p>The jury will also send your program the number $0$ if you violate the output format and print any string other than "<code>collatz</code>" and "<code>random</code>". Upon reading $0$, your program should immediately terminate to receive a <code>Wrong Answer</code> verdict. Otherwise, the verdict can be anything other than <code>Accepted</code>.</p>
+<p>After reading the $t$-th number one, terminate the program to receive the <code>Accepted</code> verdict.</p>
+</section>
 <section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; ICPC 2025-2026 Northwestern Russia Qualification L번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

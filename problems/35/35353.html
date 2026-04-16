@@ -30,6 +30,16 @@
 <li>1 ≦ V<sub>k</sub> ≦ 10<sup>9</sup> (1 ≦ k ≦ N)．</li>
 <li>入力される値はすべて整数である．</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>8</td><td><p>(A<sub>1</sub>, A<sub>2</sub>, …, A<sub>N</sub>) = (1, 2, …, N)，N ≦ 5 000．</p>
+</td></tr><tr><td>2</td><td>12</td><td><p>(A<sub>1</sub>, A<sub>2</sub>, …, A<sub>N</sub>) = (1, 2, …, N)．</p>
+</td></tr><tr><td>3</td><td>6</td><td><p>N ≦ 9．</p>
+</td></tr><tr><td>4</td><td>9</td><td><p>N ≦ 18．</p>
+</td></tr><tr><td>5</td><td>16</td><td><p>N ≦ 300．</p>
+</td></tr><tr><td>6</td><td>18</td><td><p>N ≦ 3 000．</p>
+</td></tr><tr><td>7</td><td>18</td><td><p>N ≦ 150 000，V<sub>k</sub> = 1 (1 ≦ k ≦ N)．</p>
+</td></tr><tr><td>8</td><td>8</td><td><p>N ≦ 150 000．</p>
+</td></tr><tr><td>9</td><td>5</td><td><p>追加の制約はない．</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">3
@@ -38,6 +48,17 @@
 </pre>
 <pre data-kind="sample-output">13
 </pre>
+<div data-kind="sample-explain"><p>ビ太郎は以下の手順でスコア 13 を得ることができる．</p>
+<ol>
+<li>カード 1 を拾おうとする．カード 1 には整数 1 が書かれている．ビ太郎は整数 1 が書かれたカードを持っていないから，カードの消滅は起こらない．ビ太郎は右手にカード 1 を持った状態になる．</li>
+<li>カード 2 は拾わずスキップする．</li>
+<li>カード 3 を拾おうとする．カード 3 には整数 3 が書かれている．ビ太郎は整数 3 が書かれたカードを持っていないから，カードの消滅は起こらない．ビ太郎は左手にカード 1 を，右手にカード 3 を持った状態になる．</li>
+<li>カード 4 を拾おうとする．カード 4 には整数 1 が書かれている．ビ太郎は整数 1 の書かれたカード 1 を持っているから，左手に持ったカード 1 と机の上のカード 4 は消滅し，ビ太郎は V<sub>1</sub> = 5 の点数を得る．その後，ビ太郎は左手にカード 3 を持った状態になる．</li>
+<li>カード 5 は拾わずスキップする．</li>
+<li>カード 6 を拾おうとする．カード 6 には整数 3 が書かれている．ビ太郎は整数 3 の書かれたカード 3 を持っているから，左手に持ったカード 3 と机の上のカード 6 は消滅し，ビ太郎は V<sub>3</sub> = 8 の点数を得る．その後，ビ太郎はどちらの手にもカードを持っていない状態になる．</li>
+</ol>
+<p>ビ太郎は 13 より大きいスコアを得ることはできないため，13 を出力する．</p>
+<p>この入力例は小課題 1, 2, 3, 4, 5, 6, 8, 9 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">4
@@ -46,6 +67,9 @@
 </pre>
 <pre data-kind="sample-output">156
 </pre>
+<div data-kind="sample-explain"><p>ビ太郎は，例えばカード 1, 2, 3, 4, 5, 6, 8 を拾おうとすることで，スコア V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub> = 156 を得ることができる．</p>
+<p>ビ太郎は 156 より大きいスコアを得ることはできないため，156 を出力する．</p>
+<p>この入力例は小課題 3, 4, 5, 6, 8, 9 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">10
@@ -54,6 +78,7 @@
 </pre>
 <pre data-kind="sample-output">3117416130
 </pre>
+<div data-kind="sample-explain"><p>この入力例は小課題 4, 5, 6, 8, 9 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="4">
 <pre data-kind="sample-input">15
@@ -62,6 +87,7 @@
 </pre>
 <pre data-kind="sample-output">6
 </pre>
+<div data-kind="sample-explain"><p>この入力例は小課題 4, 5, 6, 7, 8, 9 の制約を満たす．</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

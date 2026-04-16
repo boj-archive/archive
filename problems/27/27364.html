@@ -10,28 +10,67 @@
 <li>$1 ≤ L ≤ 200\,000$</li>
 </ul></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (7 Points)</h3>
-<ul>
-<li>$1 ≤ N ≤ 500$</li>
-<li>$0 ≤ v_i &lt; N$ for all $0 ≤ i ≤ N − 1$</li>
-<li>$1 ≤ M ≤ 1\,000$</li>
-<li>The score for the subtask will be $7$ if all tests have been solved correctly, and will be $0$ otherwise.</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (21 Points)</h3>
-<ul>
-<li>$1 ≤ N ≤ 10\,000$</li>
-<li>$1 ≤ M ≤ 20\,000$</li>
-<li>The score of each test is $\min(1, \frac{1}{2^{\frac{L}{N} −1−\log_2{N}}})$. The score for the subtask will be the minimum of the scores for each test, multiplied by $21$.</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (72 Points)</h3>
+<h3>Subtask 3</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="interaction">
+<p><strong>This is a two interactions task!</strong></p>
+<p>The contestant must implement two functions. The first of them is the following:</p>
+<pre>
+void read_array(int subtask_id, const std::vector&lt;int&gt; &amp;v);</pre>
+<p>This function will be called <strong>exactly once</strong>, in the first interaction, and supplies the contestant with the array of great interest to Roxette. In the implementing of this function, the contestant must call the following function <strong>exactly once</strong>, which will be implemented by the grading program:</p>
+<pre>
+void save_to_floppy(const std::string &amp;bits);</pre>
+<p>This function tells Roxette what sequence of bits to save on her floppy disk. Parameter $L$ indicates the number of bits to be saved. Parameter <code>bits</code> must be a sequence of characters (only characters '<code>0</code>' and '<code>1</code>' are allowed).</p>
+<p>The second function that the contestant must implement is:</p>
+<pre>
+std::vector&lt;int&gt; solve_queries(int subtask_id,
+                               int N, const std::string &amp;bits,
+                               const std::vector&lt;int&gt; &amp;a,
+                               const std::vector&lt;int&gt; &amp;b);
+</pre>
+<p>This function will be called <strong>exactly once</strong>, in the second interaction, and supplies the contestant with the length of the array of great interest for Roxette, the array of bits Roxette was previously instructed by the contestant to save on her floppy disk and a list of $M$ queries.</p>
+<p>The parameters of the <code>i</code><sup>th</sup> query are <code>a[i]</code> and <code>b[i]</code>.</p>
+<p>This function must return an array of $M$ integers, representing the answer to each of the queries (the <code>i</code><sup>th</sup> integer must be the answer to the <code>i</code><sup>th</sup> query).</p>
+<p><strong>Important:</strong> The contestant’s program will run twice, once for each interaction. Therefore, any data computed by the contestant’s program in the first run will not be accessible in the second run.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>In the first interaction, the contestant’s function will be called:</p>
+<pre>
+read_array(
+  /* subtask_id = */ 3,
+  /* v          = */ {40, 20, 30, 10});
+</pre>
+<p>This function, in turn, might choose to save the following bits to the floppy disk:</p>
+<pre>
+save_to_floppy(
+  /* bits = */ "001100");
+</pre>
+<p>The first instance of the contestant’s program will now be terminated, hence any data being stored in memory by this program will be lost.</p>
+<p>In the second interaction, the contestant’s function will be called:</p>
+<pre>
+solve_queries(
+  /* subtask_id = */ 3,
+  /* N          = */ 4,
+  /* bits       = */ "001100",
+  /* a          = */ {0, 0, 0, 0, 1, 1, 1, 2, 2, 3},
+  /* b          = */ {0, 1, 2, 3, 1, 2, 3, 2, 3, 3});
+</pre>
+<p>This function should return an array of $M$ integers:</p>
+<pre>
+{0, 0, 0, 0, 1, 2, 2, 2, 2, 3}</pre>
+</section>
+<section data-kind="custom" data-custom-id="attach">
 <ul>
-<li>$1 ≤ N ≤ 40\,000$</li>
-<li>$1 ≤ M ≤ 80\,000$</li>
-<li>The score of each test is $\min(1, \frac{1}{2^{\frac{L}{N} −2}})$. The score for the subtask will be the minimum of the scores for each test, multiplied by $72$.</li>
+<li>compile.sh floppy.cpp floppy.h grader.cpp input.txt</li>
 </ul>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Romanian Master of Informatics &gt; Romanian Master of Informatics 2020 1번</p></section>

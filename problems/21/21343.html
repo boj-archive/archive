@@ -29,6 +29,10 @@
 </pre>
 <pre data-kind="sample-output">124
 </pre>
+<div data-kind="sample-explain"><p>The record for this game is $111$ seconds, and your route takes  $100$ seconds if everything goes right.</p>
+<p>After playing for $20$ seconds, there is a trick with a $50\%$ success rate. If it succeeds, you keep playing. If it fails, you incur a $10$ second time loss: now the run will take at least $110$ seconds. It is still possible to set a record, but every other trick in the run has to be successful. It turns out to be faster on average to reset after failing the first trick.</p>
+<p>Thus you repeat the first $20$ seconds of the game until the trick is successful: with probability $1/2$, it takes $1$ attempt; with probability $1/4$, it takes $2$ attempts; and so on. On average, you spend $40$ seconds on the first $20$ seconds of the route.</p>
+<p>Once you have successfully performed the first trick, you want to finish the run no matter the result of the other tricks: it takes $80$ seconds, plus on average $1$ second loss from each of the remaining $4$ tricks. So the expected time until you set a record is $124$ seconds.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">2 4 1

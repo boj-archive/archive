@@ -5,9 +5,46 @@
 <p>To improve reliability of your connection to the Internet, the Internet Engineering Task Force issued a standard on April 1, 1990 called IP over Avian Carriers. This standard describes how birds can be used to deliver Internet traffic. Birds do not suffer from e.g. cut-off cables or power outages, thus serving as an effective fallback to a standard Internet connection. Unfortunately, birds suffer from other problems. When sending a number of birds with data, they don’t deliver data in order, and sometimes birds are lost on the way.</p>
 <p>Your task is to implement two programs to add some redundancy to this bird delivery protocol – an encoder and a decoder. The encoder will be given a string X which consists of C · N bits (i.e. digits 0 or 1), with N &gt; 1. It should produce a vector of K elements S[0], S[1], . . . , S[K − 1] where each S[i] is a string of N bits.</p>
 <p>Afterwards, your decoder will be given a subset of C elements from this vector. It should then output the original bit string X.</p></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>30</td><td><ul>
+<li>C = 3</li>
+<li>K = 4</li>
+<li>1 &lt; N ≤ 1000</li>
+</ul>
+</td></tr><tr><td>2</td><td>25</td><td><ul>
+<li>C = 2</li>
+<li>K = 4</li>
+<li>1 &lt; N ≤ 1000</li>
+<li>N ≡ 0 (mod 2) i.e. N is even.</li>
+</ul>
+</td></tr><tr><td>3</td><td>20</td><td><ul>
+<li>C = 2</li>
+<li>K = 4</li>
+<li>1 &lt; N ≤ 1000</li>
+</ul>
+</td></tr><tr><td>4</td><td>25</td><td><ul>
+<li>C = 3</li>
+<li>K = 5</li>
+<li>1 &lt; N ≤ 1000</li>
+</ul>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="encoder">
+<p>Your encoder should implement the function <code>vector&lt;string&gt; encode(int C, int K, int N, string X)</code>. It will be given the integers C, K and N from the task description, and the bit string X. X will have length C · N, and only consists of characters 0 and 1.</p>
+<p>The encoder should output a vector of K strings. Each string should be of length N, and only contain characters 0 and 1.</p>
+</section>
+<section data-kind="custom" data-custom-id="decoder">
+<p>The decoder should implement the function <code>string decode(int C, int K, int N, vector&lt;string&gt; Y, vector&lt;int&gt; I)</code>. It will be given the integers C, K and N from the task description, and a subset Y of the strings S output by <code>encode(C, K, N, X)</code>. Y and I will both have length C. I will contain the zero-based indices of the strings taken from the encoder, such that Y [i] is the I[i]:th string (i.e. Y [i] = S[I[i]]).</p>
+<p>The decoder should output the original string X of length exactly C · N.</p>
+</section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should not use standard in or standard out (i.e. reading or writing to the terminal) in this task. Doing so will likely cause confusing errors.</p>
+<p>Additionally, the program will be restarted before running the decoder. Thus, any global state you use will be erased.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>첨부</h3>
+<ul>
 <li>attachments.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; Nordic Olympiad in Informatics &gt; 2017 C번</p><ul><li>문제의 오타를 찾은 사람: eric00513</li></ul></section>
 <section data-kind="judge-info"><ul>

@@ -9,6 +9,180 @@
 <p>For example, <code>0000</code> and <code>011011</code> are duplicated binary strings, but <code>01</code>, <code>0110</code>, and <code>000</code> are not.</p>
 <p>Define the <strong>strength</strong> of a binary string $S$ as the number of <strong>distinct</strong> contiguous duplicated substrings present in $S$. Two substrings are considered different if they differ in at least one character.</p>
 <p>This problem consists of two parts, with each subtask associated with either <strong>Part I</strong> or <strong>Part II</strong>. You may solve the subtasks in any order; in particular, you are not required to complete all of Part I before attempting Part II.</p></section>
+<section data-kind="custom" data-custom-id="part1">
+<p>Carlos sends you a binary string $S$, and your task is to calculate its strength.</p>
+</section>
+<section data-kind="custom" data-custom-id="impl1">
+<p>You should implement the following procedure.</p>
+<pre>
+int count_duplicated(std::string S)</pre>
+<ul>
+<li>$S$: binary string of length $N$</li>
+<li>This procedure is called exactly once for each test case.</li>
+</ul>
+<p>The procedure should return an integer $K$, the number of distinct contiguous duplicated substrings present in $S$.</p>
+</section>
+<section data-kind="custom" data-custom-id="const1">
+<ul>
+<li>$4 ≤ N ≤ 100$</li>
+<li>$S[i]$ is either <code>0</code> or <code>1</code> for each $i$ such that $0 ≤ i &lt; N$.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="subtask1">
+<table>
+<thead>
+<tr>
+<th>번호</th>
+<th>배점</th>
+<th>제한</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6</td>
+<td>$N = 4$</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9</td>
+<td>No additional constraints.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<p><strong>Example 1</strong></p>
+<p>Consider the following call.</p>
+<pre>
+count_duplicated("0101")</pre>
+<p>There is only one duplicated binary substring in $S$, which is <code>0101</code>. Therefore the procedure should return $1$.</p>
+<p><strong>Example 2</strong></p>
+<p>Consider the following call.</p>
+<pre>
+count_duplicated("0000")</pre>
+<p>There are two duplicated binary substrings in $S$: <code>00</code> and <code>0000</code>. Hence, the procedure should return $2$.</p>
+<p>Note that although the substring <code>00</code> appears three times in $S$, it is counted only once in the final answer.</p>
+</section>
+<section data-kind="custom" data-custom-id="part2">
+<p>Carlos wonders what the minimum and maximum strength of a binary string $S$ can be.</p>
+<p>Your task is to construct binary strings <strong>of length</strong> $100$ that contain as few or as many duplicated substrings as possible. You will receive a score based on the number of duplicated substrings.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask2">
+<table>
+<thead>
+<tr>
+<th>번호</th>
+<th>배점</th>
+<th>제한</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>25</td>
+<td>Minimize the strength of $S$.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>60</td>
+<td>Maximize the strength of $S$.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="imp2">
+<p>For each subtask, you should return a binary string in your program to a grader procedure call.</p>
+<p>To construct the required binary strings in your solution program, you should implement the following procedures.</p>
+<pre>
+std::string find_weakest()</pre>
+<ul>
+<li>The procedure is called in Subtask 3 exactly once.</li>
+</ul>
+<p>The procedure should return a binary string $S$ of length $N = 100$ with minimum strength.</p>
+<pre>
+std::string find_strongest()</pre>
+<p>The procedure is called in Subtask 4 exactly once.</p>
+<p>The procedure should return a binary string $S$ of length $N = 100$ with maximum strength.</p>
+</section>
+<section data-kind="custom" data-custom-id="scor2">
+<p>If your output does not conform to the constraints described in the implementation details, the score of your solution for that subtask will be $0$.</p>
+<p>Let $K$ denote the strength of the string in your output for a given subtask.</p>
+<p>In Subtask 3, your score is calculated according to the following table:</p>
+<table>
+<tbody>
+<tr>
+<th>Condition</th>
+<th>Points</th>
+</tr>
+<tr>
+<td>$20 &lt; K$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$4 &lt; K ≤ 20$</td>
+<td>$21 − K$</td>
+</tr>
+<tr>
+<td>$K = 4$</td>
+<td>$20$</td>
+</tr>
+<tr>
+<td>$K = 3$</td>
+<td>$25$</td>
+</tr>
+</tbody>
+</table>
+<p>In Subtask 4, your score is calculated according to the following table:</p>
+<table>
+<tbody>
+<tr>
+<th>Condition</th>
+<th>Points</th>
+</tr>
+<tr>
+<td>$K ≤ 50$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$50 &lt; K ≤ 80$</td>
+<td>$K − 50$</td>
+</tr>
+<tr>
+<td>$80 &lt; K ≤ 83$</td>
+<td>$30 + 5 \cdot (K − 80)$</td>
+</tr>
+<tr>
+<td>$K = 84$</td>
+<td>$60$</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="grade">
+<p>Parts I and II use the same sample grader program, with the distinction between the two parts determined by the first line of the input.</p>
+<p>Input format for Part I:</p>
+<pre>
+1
+S</pre>
+<p>Output format for Part I:</p>
+<pre>
+K</pre>
+<p>Input format for Part II:</p>
+<pre>
+2
+T</pre>
+<p>Here, T is either the string <code>weakest</code> or the string <code>strongest</code>.</p>
+<p>Output format for Part II:</p>
+<pre>
+S</pre>
+<p>Note that the output of the sample grader adheres to the required format for the output files in Part II.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>bitstrings.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2025 &gt; Practice 2번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

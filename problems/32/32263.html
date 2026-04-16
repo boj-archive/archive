@@ -19,6 +19,125 @@
 <li>The total number of chests in all scenarios does not exceed $2 \cdot 10^5$.</li>
 <li>Array $S$ is a permutation of $E$.</li>
 </ul></section>
+<section data-kind="subtask"><div><p>Your score in this task depends on the number of notebook sheets used, that is, the length of array $E$ returned by the procedure <code>encode</code>. For a given scenario $t$, let $n_t$ be the number of chests, and $l_t$ be the length of array $E$, returned by the <code>encode</code> procedure. We define $K$ as the maximum value of the ratio $l_t /n_t$ among all scenarios.</p>
+</div><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>21</td><td><p>$K ≤ 4$; $0 ≤ X[i] &lt; 10^4$ and $0 ≤ Y [i] &lt; 10^4$ for each $i$ such that $0 ≤ i &lt; N$</p>
+</td></tr><tr><td>2</td><td>79</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div><div><p>The score for subtask 2 is computed based on $K$ as follows:</p>
+<table>
+<tbody>
+<tr>
+<th>Condition</th>
+<th>Score</th>
+</tr>
+<tr>
+<td>$K ≤ 3$</td>
+<td>$79$</td>
+</tr>
+<tr>
+<td>$3 &lt; K ≤ 4$</td>
+<td>$60$</td>
+</tr>
+<tr>
+<td>$4 &lt; K ≤ 5$</td>
+<td>$30$</td>
+</tr>
+<tr>
+<td>$5 &lt; K ≤ 6$</td>
+<td>$24$</td>
+</tr>
+<tr>
+<td>$6 &lt; K$</td>
+<td>$0$</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>You should implement the following two procedures:</p>
+<pre>
+std::vector&lt;int&gt; encode(std::vector&lt;std::pair&lt;int, int&gt;&gt; P)</pre>
+<ul>
+<li>$P$: array of length $N$ specifying the location of chests. Element $P [i]$ (for $0 ≤ i &lt; N$) is a pair $(X[i], Y [i])$, denoting the location of chest $i$.</li>
+<li>This procedure should return an array $E$ representing the numbers to be written in Horus' notebook. Each element of the array is a number written on a sheet of the notebook and must be an integer between $0$ and $2 \cdot 10^9$, inclusive.</li>
+<li>This procedure may be called multiple times in each test case. Each call represents a different scenario.</li>
+</ul>
+<pre>
+std::vector&lt;std::pair&lt;int, int&gt;&gt; decode(std::vector&lt;int&gt; S)</pre>
+<ul>
+<li>$S$: array of integers. This array is a shuffled version of the array returned by the encode procedure, i.e., it has the same length and the same elements but in a (possibly) different order.</li>
+<li>This procedure should return an array $D$ of length $N$ specifying the locations of the chests. Each element of $D$ should be a pair $(x', y')$ denoting the location of one chest.</li>
+<li>The elements in the array $D$, can be <em>in any arbitrary order</em>.</li>
+</ul>
+<p>Let $T$ denote the number of scenarios in a test case. The grader calls the <code>encode</code> procedure once for each scenario. Each of the $T$ arrays returned by the <code>encode</code> procedure is then shuffled by the grader and provided to the <code>decode</code> procedure. Note that the <code>encode</code> and <code>decode</code> procedures are invoked in separate programs by the grading system. Moreover, the order of scenarios is not necessarily the same in the two programs.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_b">
+<p>Your score in this task depends on the number of notebook sheets used, that is, the length of array $E$ returned by the procedure <code>encode</code>. For a given scenario $t$, let $n_t$ be the number of chests, and $l_t$ be the length of array $E$, returned by the <code>encode</code> procedure. We define $K$ as the maximum value of the ratio $l_t /n_t$ among all scenarios.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>The score for subtask 2 is computed based on $K$ as follows:</p>
+<table>
+<tbody>
+<tr>
+<th>Condition</th>
+<th>Score</th>
+</tr>
+<tr>
+<td>$K ≤ 3$</td>
+<td>$79$</td>
+</tr>
+<tr>
+<td>$3 &lt; K ≤ 4$</td>
+<td>$60$</td>
+</tr>
+<tr>
+<td>$4 &lt; K ≤ 5$</td>
+<td>$30$</td>
+</tr>
+<tr>
+<td>$5 &lt; K ≤ 6$</td>
+<td>$24$</td>
+</tr>
+<tr>
+<td>$6 &lt; K$</td>
+<td>$0$</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>The grader makes the following procedure call:</p>
+<pre>
+encode([(1, 5), (3, 2), (6, 3)])</pre>
+<p>In this example, there are $3$ treasure chests located at points $(1, 5)$, $(3, 2)$, and $(6, 3)$. Let's assume that Horus writes the numbers $E = [14, 18, 221, 457, 13]$ in his notebook.</p>
+<p>Then, Seth shuffles the notebook sheets to transform $E$ to the array $S = [457, 18, 13, 221, 14]$.</p>
+<p>The grader then makes the following procedure call:</p>
+<pre>
+decode([457, 18, 13, 221, 14])</pre>
+<p>Horus deduces the original points to be $(3, 2)$, $(6, 3)$, and $(1, 5)$. So the procedure returns the array $D = [(3, 2),(6, 3),(1, 5)]$. Note that the order of points returned by the decode procedure is not the same as the order provided to the encode procedure.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader input starts with a line containing a single integer $T$ followed by $T$ scenarios. Each scenario is provided in the following format.</p>
+<pre>
+N
+X[0] Y[0]
+X[1] Y[1]
+...
+X[N-1] Y[N-1]</pre>
+<p>The sample grader writes the result of each of the $T$ scenarios in the same order as they are provided in the input. The output for each scenario is as follows. Let $L$ be the length of array $E$, returned by the <code>encode</code> procedure in the scenario, and $M$ be the length of array $D$, returned by the <code>decode</code> procedure ($M$ must be equal to $N$ in a correct solution). Moreover, let $X [i] = D[i].first$ and $Y [i] = D[i].second$ for $0 ≤ i &lt; M$. The sample grader prints the result of the scenario in the following format:</p>
+<pre>
+L
+M
+X'[0] Y'[0]
+X'[1] Y'[1]
+...
+X'[M-1] Y'[M-1]</pre>
+<p>Additionally, if there are invalid elements in the array returned by <code>encode</code> in a scenario, the sample grader prints "<code>Invalid element in the returned array</code>", and terminates immediately.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>treasure.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2024 &gt; Practice 4번</p></section>
 <section data-kind="judge-info"><ul>

@@ -19,33 +19,109 @@
 <p>You have to write a program which, given the map of the city, would determine whether catching the robber is possible, and if it is, would catch him by making moves on behalf of the police officer.</p>
 <p>Your program must assume that the robber moves optimally.</p></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (16 Points)</h3>
-<p>$2 \le N \le 500$. Each pair of corners will be connected by exactly one path of alleys.</p>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (14 Points)</h3>
-<p>$2 \le N \le 500$. The network of corners and alleys will form a gridshaped structure. The grid will have at least two rows and columns and the street corner labelling will follow the pattern illustrated below.</p>
-<p><img alt="" src="./assets/10095/ced59dde-dd57-4f40-ba85-a56c408353f9"/></p>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (30 Points)</h3>
-<p>$2 \le N \le 100$.</p>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (40 Points)</h3>
-<p>$2 \le N \le 500$.</p>
+<h3>Subtask 4</h3>
+
 </section>
-<section data-kind="scoring"><p>Your solution should fulfill two requirements:</p>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You need to implement two functions:</p>
+<ul>
+<li><code>start(N, A)</code> which takes the following parameters:
+
+	<ul>
+<li>$N$ — the number of corners (corners are labelled from $0$ to $N - 1$);</li>
+<li>$A$ — a two–dimensional array that describes the alleys: for $0 \le i, j \le N - 1$, $$ A[i,j] \text{ is } \begin{cases} \text{false}  &amp; \text{if }i \text{ and } j \text { are not joined by any alley} \\ \text{true}   &amp; \text{if }i \text{ and } j \text { are joined by an alley} \end{cases} $$ All alleys will be bidirectional (i.e. $A[i, j] = A[j, i]$ for all values of $i$ and $j$) and there will be no alleys connecting a corner to itself (i.e. $A[i, i]$ will be false for all values of $i$). Also, you may assume that it will always be possible to reach any corner from any other corner by moving along the alleys.</li>
+</ul>
+	If it is possible to catch the robber on the map described by the parameters, function <code>start</code> should return the label of the corner on which the police officer chooses to patrol. Otherwise, it should return -1.</li>
+<li><code>nextMove(R)</code> which takes as a parameter the label $R$ of the current corner of the robber and must return the label of the corner where the officer will be after his move.</li>
+</ul>
+<p>Function <code>start</code> will be called exactly once before any calls to <code>nextMove</code> are made. If <code>start</code> returns -1, then <code>nextMove</code> will not be called. Otherwise, <code>nextMove</code> will be called repeatedly until the pursuit ends. More precisely, the program will terminate as soon as one of the following happens:</p>
+<ul>
+<li><code>nextMove</code> returns an invalid move;</li>
+<li>the situation repeats itself;</li>
+<li>the robber is caught.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p><img alt="" src="./assets/10095/e5b5bf8b-2758-405f-aa78-464753cb1977"/>Let’s take a look at the example illustrated on the right. In this case any corner is a good starting position for the police officer. If he starts in the corner 0, he can wait in his first move and the robber will run into him. On the other hand, if he starts on any other corner, he can wait until the robber moves to corner 0, and then move there.</p>
+<p>Here’s how a sample session could look like:</p>
+<table>
+<thead>
+<tr>
+<th>Function call</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start(4, [[0, 1, 1, 1], [1, 0, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0]])</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>nextMove(1)</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>nextMove(0)</code></td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p>Note: in the call to <code>start</code> above <code>0</code> denotes <code>false</code> and <code>1</code> denotes <code>true</code> for brevity.</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>Your solution should fulfill two requirements:</p>
 <ul>
 <li>correctly determine whether the police officer can catch the robber;</li>
 <li>successfully catch the robber by making moves on behalf of the police officer, if that is possible.</li>
 </ul>
 <p>In subtasks 1 and 2, your solution must implement both requirements to score any points. In subtasks 3 and 4, solutions that only implement the first requirement will score 30% of subtask’s points. If your solution only aims for partial score, you can terminate the program by outputting any invalid move (e.g. return -1 in <code>nextMove</code>).</p>
-<p>Note that the standard requirements (time and memory limits, no runtime errors) must be satisfied to score any points.</p></section>
-<section data-kind="attachment"><ul>
+<p>Note that the standard requirements (time and memory limits, no runtime errors) must be satisfied to score any points.</p>
+</section>
+<section data-kind="custom" data-custom-id="experiment">
+<p>The sample grader on your computer will read data from the standard input. The first line of the input should contain integer $N$ — the number of corners. The following $N$ lines should contain the adjacency matrix $A$. Each of these lines should contain $N$ numbers, where each one is 0 or 1. The matrix must be symmetric and the main diagonal values must all be zeroes.</p>
+<p>The next line should contain number $1$, if police can catch the robber, and $0$ otherwise.</p>
+<p>Finally, if police officer can catch the robber, $N$ lines should follow, describing the strategy of the robber. Each of these lines should contain $N + 1$ integers between $0$ and $N - 1$. The value at row $r$ and column $c$, where $c &lt; N$, corresponds to a situation where it’s robber’s turn, the police officer is at corner $r$ and the robber is at corner $c$, and represents the corner, which the robber has to move to. The main diagonal values will be ignored, as they correspond to situations where the robber and the police officer are at the same corner. The last value at row $r$ defines robber’s starting corner if the police officer’s starting corner is $r$.</p>
+<p>Here is an example input to the sample grader which represents three corners that are connected together:</p>
+<pre>
+3
+0 1 1
+1 0 1
+1 1 0
+1
+0 2 1 2
+2 0 0 2
+1 0 0 1</pre>
+<p>And here is the input which matches the example given in the task statement above:</p>
+<pre>
+4
+0 1 1 1
+1 0 0 0
+1 0 0 0
+1 0 0 0
+1
+0 0 0 0 1
+2 0 0 0 2
+3 0 0 0 3
+1 0 0 0 1</pre>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>coprobber.h</li>
 <li>grader.cpp</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2014 1번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

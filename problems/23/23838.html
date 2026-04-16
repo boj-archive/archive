@@ -19,12 +19,167 @@
 <li><code>escape()</code>는 최대 200,000번 호출</li>
 <li>한 세그먼트에 있는 웜뱃의 마릿수는 항상 1,000 이하</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>9</td><td><p>C = 1</p>
+</td></tr><tr><td>2</td><td>12</td><td><p>R,C ≤ 20 이고 <code>changeH()</code> 또는 <code>changeV()</code> 호출은 없다.</p>
+</td></tr><tr><td>3</td><td>16</td><td><p>R,C ≤ 100 이고 <code>escape()</code> 호출은 최대 100번</p>
+</td></tr><tr><td>4</td><td>18</td><td><p>C = 2</p>
+</td></tr><tr><td>5</td><td>21</td><td><p>C ≤ 100</p>
+</td></tr><tr><td>6</td><td>24</td><td><p>추가적인 입력 제한 사항이 없다.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="example">
+<h3>예시</h3>
+<p><img alt="" src="./assets/23838/8279e9c4-b423-4b65-b30d-1c46a445c369"/></p>
+<p>위 그림은 수평 도로가 R = 3 개, 수직 도로가 C = 4 개, 그리고 각 도로 세그먼트에 웜뱃이 몇 마리가 있는지 주어진 지도의 처음 상황이다. 다음 순서대로 이벤트가 발생한다고 하자.</p>
+<ul>
+<li>한 사람이 교차로 A = (0, 2) 에 도착해서 교차로 B = (2, 1) 로 도망치고 싶어한다. 이때 만나는 웜뱃 마릿수의 최솟값은 2 인데, 점선을 따라가면 이를 확인할 수 있다.</li>
+<li>또 한 사람이 교차로 X = (0, 3) 에 도착해서 교차로 Y = (2, 3) 로 도망치고 싶어한다. 이때 만나는 웜뱃 마릿수의 최솟값은 7 인데, 또 점선을 따라가면 이를 확인할 수 있다.</li>
+<li><code>change</code> 이벤트가 두 번 발생한다. 수직 도로 0 의 가장 위 세그먼트에 있는 웜뱃의 수가 5 마리로 바뀌고, 수평 도로 1 의 가운데 세그먼트에 있는 웜뱃의 수가 6 마리로 바뀐다. 아래 그림의 동그라미를 친 숫자를 확인해보자.</li>
+</ul>
+<p><img alt="" src="./assets/23838/3a3ff67f-00a3-4808-8665-414d92fc3a4f"/></p>
+<ul>
+<li>세 번째 사람이 교차로 A = (0, 2) 에 도착해서 교차로 B = (2, 1) 로 도망치고 싶어한다. 이번에는 만나게 되는 웜뱃의 최소 숫자가 5 마리이고, 다시 점선을 따라가면 이를 확인할 수 있다.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="implement">
+<h3>구현</h3>
+<p>다음 조건을 만족하는 함수 <code>init()</code>, <code>changeH()</code>, <code>changeV()</code>, <code>escape()</code>을 구현한 파일을 제출하시오.</p>
+<p>구현해야 하는 함수: <strong><code>init()</code></strong></p>
+<ul>
+<li>C/C++: <code>void init(int R, int C, int H[5000][200], int V[5000][200]);</code></li>
+</ul>
+<p>설명</p>
+<p>도로의 초기 상태가 이 함수를 통해 전달되며, 당신이 필요로 하는 전역변수 및 자료구조를 이 함수 내에서 초기화할 수 있다. 이 함수는 단 한 번만 호출되며, <code>changeH()</code>, <code>changeV()</code>, 또는 <code>escape()</code>가 입력되기 전에 호출될 것이다.</p>
+<p>파라미터</p>
+<ul>
+<li>R: 수평 도로들의 개수</li>
+<li>C: 수직 도로들의 개수</li>
+<li>H: 크기가 R × (C - 1) 인 이차원 배열, 여기서 H[P][Q] 는 교차로 (P, Q) 와 (P, Q + 1) 사이의 수평 도로 세그먼트상의 웜뱃의 마릿수를 나타낸다.</li>
+<li>V: 크기가 (R - 1) × C 인 이차원 배열, 여기서 V[P][Q] 는 교차로 (P, Q) 와 (P + 1, Q) 사이의 수직 도로 세그먼트상의 웜뱃의 마릿수를 나타낸다.</li>
+</ul>
+<p>구현해야 하는 함수: <strong><code>changeH()</code></strong></p>
+<ul>
+<li>C/C++: <code>void changeH(int P, int Q, int W);</code></li>
+</ul>
+<p>설명</p>
+<p>이 함수는 교차로 (P, Q) 와 (P, Q + 1) 사이의 수평 도로 세그먼트 위의 웜뱃의 마릿수를 바꿀 때 호출되어진다.</p>
+<p>파라미터</p>
+<ul>
+<li>P: 영향을 받는 수평 도로를 나타낸다 ( 0 ≤ P ≤ R - 1 ).</li>
+<li>Q: 세그먼트가 어떤 두 수직 도로 사이에 놓여있는지를 나타낸다 ( 0 ≤ Q ≤ C - 2 ).</li>
+<li>W: 이 도로 세그먼트 위의 새로운 웜뱃의 마릿수를 나타낸다 ( 0 ≤ W ≤ 1,000 ).</li>
+</ul>
+<p>구현해야 하는 함수: <strong><code>changeV()</code></strong></p>
+<ul>
+<li>C/C++: <code>void changeV(int P, int Q, int W);</code></li>
+</ul>
+<p>설명</p>
+<p>이 함수는 교차로 (P, Q) 와 (P + 1, Q) 사이의 수직 도로 세그먼트 위의 웜뱃의 마릿수를 바꿀 때 호출된다.</p>
+<p>파라미터</p>
+<ul>
+<li>P: 세그먼트가 어떤 두 수평 도로 사이에 놓여있는지를 나타낸다 ( 0 ≤ P ≤ R - 2 ).</li>
+<li>Q: 영향을 받는 수직 도로를 나타낸다 ( 0 ≤ Q ≤ C - 1 ).</li>
+<li>W: 이 도로 세그먼트 위의 새로운 웜뱃의 마릿수를 나타낸다 ( 0 ≤ W ≤ 1,000 ).</li>
+</ul>
+<p>구현해야 하는 함수: <strong><code>escape()</code></strong></p>
+<ul>
+<li>C/C++: <code>int escape(int V1, int V2);</code></li>
+</ul>
+<p>설명</p>
+<p>이 함수는 사람이 교차로 (0, V1) 에서 (R - 1, V2) 로 지나갈 때 만나는 웜뱃 마릿수의 최소값을 계산하여야 한다.</p>
+<p>파라미터</p>
+<ul>
+<li>V1: 수평 도로 0 위의 어느 교차로에서 사람이 출발하는지를 나타낸다. ( 0 ≤ V1 ≤ C-1 ).</li>
+<li>V2: 수평 도로 R-1 위의 어느 교차로로 사람이 도달하려고 하는지 나타낸다. ( 0 ≤ V2 ≤ C-1 ).</li>
+<li>리턴값: 이 경로를 지나가는 과정에서 만나는 웜뱃 마릿수의 최소값</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<h3>예제</h3>
+<p>다음 예제 세션은 위의 예시를 나타낸 것이다.</p>
+<table>
+<thead>
+<tr>
+<th>Function Call</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init(3, 4, [[0,2,5], [7,1,1], [0,4,0]], [[0,0,0,2], [0,3,4,7]])</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>escape(2, 1)</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>escape(3, 3)</code></td>
+<td><code>7</code></td>
+</tr>
+<tr>
+<td><code>changeV(0, 0, 5)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>changeH(1, 1, 6)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>escape(2, 1)</code></td>
+<td><code>5</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="test">
+<h3>테스트용 입력 형식</h3>
+<p>당신의 컴퓨터에 있는 샘플 그레이더는 입력을 파일 <code>wombats.in</code>에서 읽어들이는데, 포맷은 다음과 같아야 한다.</p>
+<ul>
+<li>Line 1: <code>R</code> <code>C</code></li>
+<li>Line 2: <code>H[0][0]</code> … <code>H[0][C-2]</code></li>
+<li>…</li>
+<li>Line (R + 1) : <code>H[R-1][0]</code> … <code>H[R-1][C-2]</code></li>
+<li>Line (R + 2) : <code>V[0][0]</code> … <code>V[0][C-1]</code></li>
+<li>…</li>
+<li>Line (2R) : <code>V[R-2][0]</code> … <code>V[R-2][C-1]</code></li>
+<li>Next line: <code>E</code></li>
+<li>Next E lines: 이벤트가 발생하는 순서대로 한 줄마다 이벤트 하나씩</li>
+</ul>
+<p>C = 1 인 경우, 수평 도로에 존재하는 웜뱃의 마릿수를 나타내기 위해서 (줄 2 부터 R + 1 까지) 빈 줄들을 사용해야 할 필요는 없다.</p>
+<p>각 이벤트는 다음 중 하나의 형식을 따라야 한다.</p>
+<ul>
+<li><code>changeH(P, Q, W)</code>의 표현: <code>1 P Q W</code></li>
+<li><code>changeV(P, Q, W)</code>의 표현: <code>2 P Q W</code></li>
+<li><code>escape(V1, V2)</code>의 표현: <code>3 V1 V2</code></li>
+</ul>
+<p>예를 들어, 위의 예시는 아래와 같이 입력되어야 한다.</p>
+<pre>
+3 4
+0 2 5
+7 1 1
+0 4 0
+0 0 0 2
+0 3 4 7
+5
+3 2 1
+3 3 3
+2 0 0 5
+1 1 1 6
+3 2 1</pre>
+</section>
+<section data-kind="custom" data-custom-id="note">
+<h3>언어 유의사항</h3>
+<p>C/C++: 당신의 프로그램은 <code>#include "wombats.h"</code> 명령어를 통해 헤더 파일을 추가시켜야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>첨부</h3>
+<ul>
 <li>grader.c</li>
 <li>wombats.h</li>
 <li>sample.in</li>
 <li>sample.out</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2013 &gt; Day 1 3번</p></section>
 <section data-kind="judge-info"><ul>

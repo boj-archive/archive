@@ -22,9 +22,61 @@
 <li>$0 ≤ P ≤ N - 1$</li>
 <li>The values of $P$ among all scenarios are pairwise distinct.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>15</td><td><p>$N,S,Q ≤ 50$ and the sum of all elements of $T$ does not exceed $50$.</p>
+</td></tr><tr><td>2</td><td>17</td><td><p>$N,Q ≤ 50$ and the sum of all elements of $T$ does not exceed $50$.</p>
+</td></tr><tr><td>3</td><td>21</td><td><p>$N,Q ≤ 300$ and the sum of all elements of $T$ does not exceed $300$.</p>
+</td></tr><tr><td>4</td><td>26</td><td><p>$N,Q ≤ 2000$ and the sum of all elements of $T$ does not exceed $2000$.</p>
+</td></tr><tr><td>5</td><td>21</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedures:</p>
+<pre>
+void init(int N, int S, int[] T, int[][] A, int[][] B)</pre>
+<ul>
+<li>$N$: the number of elements in the array $T$, $A$, and $B$.</li>
+<li>$S$: the number of hours in one day.</li>
+<li>$T$: an array of length $N$ describing the number of times each user will be online every day.</li>
+<li>$A$, $B$: arrays of length $N$. $A[i]$ and $B[i]$ are arrays of length $T[i]$ describing when user $i$ will be online every day.</li>
+<li>This procedure is called exactly once, before any calls to <code>count_users</code>.</li>
+</ul>
+<pre>
+int count_users(int P)</pre>
+<ul>
+<li>$P$: the index of the user who has the hoax at the start of the first day.</li>
+<li>This procedure should return the number of users with the hoax at the end of the $N$<sup>th</sup> day, where $N$ is the number of users.</li>
+<li>This procedure is called exactly $Q$ times.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Consider the following sequence of calls:</p>
+<pre>
+init(5, 10, [2, 1, 1, 1, 1],
+     [[2, 7], [1], [1], [9], [5]], [[4, 9], [3], [1], [10], [6]])
+</pre>
+<pre>
+count_users(0)</pre>
+<p>This means user $0$ has the hoax at the start of the first day. User $0$ meets user $1$ (at the second hour to the third hour) and user $3$ (at the ninth hour). Therefore, at the end of the first day, the two users will have the hoax. User $1$ also meets user $2$ (at the first hour). Therefore, at the end of the second day, user $2$ will also have the hoax. There will be no hoax spreading on the third, fourth, and fifth day, thus $4$ users will have the hoax at the end of the fifth day. Therefore, the procedure should return $4$.</p>
+<pre>
+count_users(4)</pre>
+<p>This means user $4$ has the hoax at the start of the first day. User $4$ does not meet other users, thus other users will not have the hoax. Therefore, the procedure should return $1$.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $N$ $S$ $Q$</li>
+<li>line $2 + i$ ($0 ≤ i ≤ N - 1$): $T[i]$ $A[i][0]$ $B[i][0]$ $\dots$ $A[i][T[i] - 1]$ $B[i][T[i] - 1]$</li>
+<li>line $2 + N + k$ ($0 ≤ k ≤ Q - 1$): $P$ for scenario $k$</li>
+</ul>
+<p>The sample grader prints your answers in the following format:</p>
+<ul>
+<li>line $1 + k$ ($0 ≤ k ≤ Q - 1$): the return value of <code>count_users</code> for scenario $k$</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>hoax.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2022 &gt; Practice 2번</p></section>
 <section data-kind="judge-info"><ul>

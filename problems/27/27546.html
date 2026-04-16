@@ -35,6 +35,16 @@ A<sub>Q</sub> L<sub>Q</sub> R<sub>Q</sub></pre></section>
 <li>1 ≦ R<sub>i</sub> ≦ 10<sup>11</sup> (1 ≦ i ≦ Q)．</li>
 <li>N, Q, A<sub>i</sub>, L<sub>i</sub>, R<sub>i</sub> は整数である．</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>2</td><td><p>S の各文字は <code>A</code> である，Q = 1．</p>
+</td></tr><tr><td>2</td><td>3</td><td><p>S の各文字は <code>A</code>, <code>B</code> のいずれかである，Q = 1．</p>
+</td></tr><tr><td>3</td><td>4</td><td><p>S の各文字は <code>A</code>, <code>B</code>, <code>C</code> のいずれかである，Q = 1．</p>
+</td></tr><tr><td>4</td><td>9</td><td><p>S の各文字は <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, <code>F</code>, <code>G</code>, <code>H</code> のいずれかである，Q = 1，N ≦ 100．</p>
+</td></tr><tr><td>5</td><td>14</td><td><p>S の各文字は <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, <code>F</code>, <code>G</code>, <code>H</code> のいずれかである，Q = 1．</p>
+</td></tr><tr><td>6</td><td>26</td><td><p>S の各文字は <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, <code>F</code>, <code>G</code>, <code>H</code> のいずれかである．</p>
+</td></tr><tr><td>7</td><td>23</td><td><p>Q = 1．</p>
+</td></tr><tr><td>8</td><td>7</td><td><p>L<sub>i</sub> = R<sub>i</sub> (1 ≦ i ≦ Q)．</p>
+</td></tr><tr><td>9</td><td>12</td><td><p>追加の制約はない．</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">6
@@ -44,6 +54,75 @@ ABAABB
 </pre>
 <pre data-kind="sample-output">1110
 </pre>
+<div data-kind="sample-explain"><p>例えば，キーボードの配列を左から順に <code>ONMLKJIHGFEDCBA</code> とすることを考える．このとき，以下の表のような動作を行うことで， 1 110 ミリ秒で文字列 <code>ABAABB</code> を入力できる．</p>
+<table>
+<thead>
+<tr>
+<th>手順</th>
+<th>動作</th>
+<th>指の真下にあるキー</th>
+<th>時間（ミリ秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A のキーを打つ</td>
+<td>A</td>
+<td>100</td>
+</tr>
+<tr>
+<td>2</td>
+<td>指を 1 つ左のキーの上に移動させる</td>
+<td>A → B</td>
+<td>150</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B のキーを打つ</td>
+<td>B</td>
+<td>100</td>
+</tr>
+<tr>
+<td>4</td>
+<td>指を 1 つ右のキーの上に移動させる</td>
+<td>B → A</td>
+<td>210</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A のキーを打つ</td>
+<td>A</td>
+<td>100</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A のキーを打つ</td>
+<td>A</td>
+<td>100</td>
+</tr>
+<tr>
+<td>7</td>
+<td>指を 1 つ左のキーの上に移動させる</td>
+<td>A → B</td>
+<td>150</td>
+</tr>
+<tr>
+<td>8</td>
+<td>B のキーを打つ</td>
+<td>B</td>
+<td>100</td>
+</tr>
+<tr>
+<td>9</td>
+<td>B のキーを打つ</td>
+<td>B</td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<p>上に挙げたキーボードの配列以外にも，文字列 <code>ABAABB</code> を同じ時間で入力できるものはあるが，より短い時間で入力することはできない．よって 1 110 を出力する．</p>
+<p>この入力例は小課題 2, 3, 4, 5, 6, 7, 9 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">6
@@ -53,6 +132,93 @@ CBACAB
 </pre>
 <pre data-kind="sample-output">2260
 </pre>
+<div data-kind="sample-explain"><p>例えば，キーボードの配列を左から順に <code>CABDEFGHIJKLMNO</code> とすることを考える．このとき，以下の表のような動作を行うことで，2 260 ミリ秒で文字列 <code>CBACAB</code> を入力できる．</p>
+<table>
+<thead>
+<tr>
+<th>手順</th>
+<th>動作</th>
+<th>指の真下にあるキー</th>
+<th>時間（ミリ秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>C のキーを打つ</td>
+<td>C</td>
+<td>150</td>
+</tr>
+<tr>
+<td>2</td>
+<td>指を 1 つ右のキーの上に移動させる</td>
+<td>C → A</td>
+<td>220</td>
+</tr>
+<tr>
+<td>3</td>
+<td>指を 1 つ右のキーの上に移動させる</td>
+<td>A → B</td>
+<td>220</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B のキーを打つ</td>
+<td>B</td>
+<td>150</td>
+</tr>
+<tr>
+<td>5</td>
+<td>指を 1 つ左のキーの上に移動させる</td>
+<td>B → A</td>
+<td>240</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A のキーを打つ</td>
+<td>A</td>
+<td>150</td>
+</tr>
+<tr>
+<td>7</td>
+<td>指を 1 つ左のキーの上に移動させる</td>
+<td>A → C</td>
+<td>240</td>
+</tr>
+<tr>
+<td>8</td>
+<td>C のキーを打つ</td>
+<td>C</td>
+<td>150</td>
+</tr>
+<tr>
+<td>9</td>
+<td>指を 1 つ右のキーの上に移動させる</td>
+<td>C → A</td>
+<td>220</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A のキーを打つ</td>
+<td>A</td>
+<td>150</td>
+</tr>
+<tr>
+<td>11</td>
+<td>指を 1 つ右のキーの上に移動させる</td>
+<td>A → B</td>
+<td>220</td>
+</tr>
+<tr>
+<td>12</td>
+<td>B のキーを打つ</td>
+<td>B</td>
+<td>150</td>
+</tr>
+</tbody>
+</table>
+<p>上に挙げたキーボードの配列以外でも，文字列 <code>CBACAB</code> を同じ時間で入力できるものはあるが，より短い時間で入力することはできない．よって 2 260 を出力する．</p>
+<p>この入力例は小課題 3, 4, 5, 6, 7, 9 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">20
@@ -62,6 +228,8 @@ AAAAAAAAAAAAAAAAAAAA
 </pre>
 <pre data-kind="sample-output">4600000000
 </pre>
+<div data-kind="sample-explain"><p><code>A</code> を 20 回打つことになるので，キーボードの配列にかかわらず，入力し終わるまでに最短で 230 000 000 × 20 = 4 600 000 000 ミリ秒かかる．よって 4 600 000 000 を出力する．</p>
+<p>この入力例はすべての小課題の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="4">
 <pre data-kind="sample-input">7
@@ -79,6 +247,7 @@ EACHBAG
 2894
 1600000000000
 </pre>
+<div data-kind="sample-explain"><p>この入力例は小課題 6, 9 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="5">
 <pre data-kind="sample-input">19
@@ -96,6 +265,7 @@ JOIGCODINGCHALLENGE
 30987654300
 1385204334401
 </pre>
+<div data-kind="sample-explain"><p>この入力例は小課題 8, 9 の制約を満たす．</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics for Girls &gt; JOIG 2022/2023 6번</p></section>

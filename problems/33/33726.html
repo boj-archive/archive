@@ -37,6 +37,14 @@
 <li>$0 ≤ X_j ≤ 10^9$ ($1 ≤ j ≤ Q$).</li>
 <li>Given values are all integers.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>7</td><td><p>$N ≤ 50$, $M ≤ 50$, $Q ≤ 50$, $X_j = 0$ ($1 ≤ j ≤ Q$).</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>$P ≤ 10$.</p>
+</td></tr><tr><td>3</td><td>11</td><td><p>$P ≤ 100$.</p>
+</td></tr><tr><td>4</td><td>23</td><td><p>$P ≤ 300\, 000$, $X_j = 0$ ($1 ≤ j ≤ Q$).</p>
+</td></tr><tr><td>5</td><td>9</td><td><p>$P ≤ 300\, 000$.</p>
+</td></tr><tr><td>6</td><td>22</td><td><p>$N ≤ 8\, 000$, $M ≤ 8\, 000$.</p>
+</td></tr><tr><td>7</td><td>20</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">4 6 10
@@ -57,6 +65,17 @@ No
 No
 Yes
 </pre>
+<div data-kind="sample-explain"><p>First, tourist $1$ has a ride pass $(3, 7)$ and $0$ boliviano cash initially. He or she can achieve his or her goal without exchange. Because, this pass enables tourist $1$ to ride $4$ lines, lines $1$, $2$, $3$, $4$, and he or she can move to each stations from station $1$ by using these $4$ lines as follows.</p>
+<ul>
+<li>It is possible to move as station $1 → 2$ by using line $3$.</li>
+<li>It is possible to move as station $1 → 2 → 3$ by using lines $1$, $4$ in this order.</li>
+<li>It is possible to move as station $1 → 2 → 4$ by using lines $3$, $2$ in this order.</li>
+</ul>
+<p>Therefore, output Yes on the $1$-st line.</p>
+<p>Next, tourist $2$ has a ride pass $(5, 6)$ and $0$ boliviano cash initially. However, He or she can’t achieve his or her goal. Because, this pass enables tourist $2$ to ride $2$ lines, lines $3$, $4$, and he or she can’t move station $4$ from station $1$ by using these $2$ lines. Moreover, since tourist $2$ has only $0$ boliviano as cash, he or she can’t exchange the pass with another pass.</p>
+<p>Hence, output No on the $2$-nd line.</p>
+<p>Also, tourist $3$ can’t achieve his or her goal, and tourist $4$ can achieve his or her goal. Thus, output No on the $3$-rd line, and output Yes on the $4$-th line.</p>
+<p>This sample input satisfies the constraints of all the Subtasks.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">4 6 10
@@ -75,6 +94,17 @@ Yes
 No
 Yes
 </pre>
+<div data-kind="sample-explain"><p>The information of stations and lines is the same as in the sample Input 1.</p>
+<p>First, tourist $1$ has a ride pass $(5, 6)$ and $10$ boliviano cash initially. He or she can achieve his or her goal with exchange as below.</p>
+<ol>
+<li>He or she chooses $2$ integers $l' = 1$, $r' = 5$, which satisfy $1 ≤ l' ≤ r' ≤ P$.</li>
+<li>He or she exchange a ride pass $(5, 6)$ for a ride pass $(1, 5)$. It costs $|5 − 1| + |6 − 5| = 5$ boliviano as a fee.</li>
+</ol>
+<p>Therefore, output Yes on the $1$-st line.</p>
+<p>Next, tourist $2$ has a ride pass $(3, 4)$ and $1$ boliviano cash initially. He or she can’t achieve his or her goal with any exchange.</p>
+<p>Consequently, output No on the $2$-nd line.</p>
+<p>Since Tourist $3$ can achieve his or her goal, output Yes on the $3$-rd line.</p>
+<p>This sample input satisfies the constraints of Subtasks 2, 3, 5, 6, 7.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">3 1 1000000000
@@ -84,6 +114,8 @@ Yes
 </pre>
 <pre data-kind="sample-output">No
 </pre>
+<div data-kind="sample-explain"><p>It is not possible to move from station $1$ to station $3$ with these lines, so tourists can’t achieve their goal regardless of their ride passes.</p>
+<p>This sample input satisfies the constraints of Subtasks 6, 7.</p></div>
 </div>
 <div data-kind="sample" data-index="4">
 <pre data-kind="sample-input">5 9 2000
@@ -109,6 +141,7 @@ Yes
 Yes
 No
 </pre>
+<div data-kind="sample-explain"><p>This sample input satisfies the constraints of Subtasks 5, 6, 7.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2024/2025 3번</p></section>

@@ -45,6 +45,29 @@
 <pre data-kind="sample-output">YES
 NO
 </pre>
+<div data-kind="sample-explain"><p>For the first test case, here is a possible sequence of moves:</p>
+<pre>
+Current stall: 1. Keys held: []. Keys in stalls: [3, 4, 3, 4, 2]
+(pick up key of color 3)
+Current stall: 1. Keys held: [3]. Keys in stalls: [x, 4, 3, 4, 2]
+(move from stall 1 to 2, allowed since we have a key of color C_2=3)
+Current stall: 2. Keys held: [3]. Keys in stalls: [x, 4, 3, 4, 2]
+(pick up key of color 4)
+Current stall: 2. Keys held: [3, 4]. Keys in stalls: [x, x, 3, 4, 2]
+(move from stall 2 to 1 to 4 to 5, allowed since we have keys of colors C_4=4 and C_5=3)
+Current stall: 5. Keys held: [3, 4]. Keys in stalls: [x, x, 3, 4, 2]
+(pick up key of color 2 and place key of color 3)
+Current stall: 5. Keys held: [2, 4]. Keys in stalls: [x, x, 3, 4, 3]
+(move from stall 5 to 4 to 1 to 3, allowed since we have keys of colors C_4=4 and C_3=2)
+Current stall: 3. Keys held: [2, 4]. Keys in stalls: [x, x, 3, 4, 3]
+(pick up key of color 3 and place key of color 4)
+Current stall: 3. Keys held: [2, 3]. Keys in stalls: [x, x, 4, 4, 3]
+(move from stall 3 to stall 2 and place key of color 3)
+Current stall: 2. Keys held: [2]. Keys in stalls: [x, 3, 4, 4, 3]
+(move from stall 2 to stall 1 and place key of color 2)
+Current stall: 1. Keys held: []. Keys in stalls: [2, 3, 4, 4, 3]
+</pre>
+<p>For the second test case, there exists no way for FJ to return a key of color $F_i$ to each stall $i$ and end back at stall $1$.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">5

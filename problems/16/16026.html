@@ -8,6 +8,13 @@
 <section data-kind="input"><p>The first line of the standard input contains an integer n (1 ≤ n ≤ 2000), the number of computers that are available at the shop. Each of next n lines contains a description of one computer. It consists of three space-separated integers c<sub>i</sub>, f<sub>i</sub>, and v<sub>i</sub> (1 ≤ c<sub>i</sub> ≤ 50, 1 ≤ f<sub>i</sub> ≤ 10<sup>9</sup>, 1 ≤ v<sub>i</sub> ≤ 10<sup>9</sup>) which represent the number of cores, the clock rate, and the price, respectively.</p>
 <p>The next line contains an integer m (1 ≤ m ≤ 2000), the number of orders. Each of next m lines contains a description of one order. It consists of three space-separated integers C<sub>j</sub>, F<sub>j</sub>, and V<sub>j</sub> (1 ≤ C<sub>j</sub> ≤ 50, 1 ≤ F<sub>j</sub> ≤ 10<sup>9</sup>, 1 ≤ V<sub>j</sub> ≤ 10<sup>9</sup>) which represent the number of cores needed, the minimum allowed clock rate, and the customer’s budget, respectively.</p></section>
 <section data-kind="output"><p>The only line of the standard output should contain one integer, the maximum total profit that can be achieved.</p></section>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>18</td><td><p>n ≤ 15</p>
+</td></tr><tr><td>2</td><td>18</td><td><p>m ≤ 15</p>
+</td></tr><tr><td>3</td><td>18</td><td><p>n, m ≤ 250, c<sub>i</sub> = C<sub>j</sub> = 1</p>
+</td></tr><tr><td>4</td><td>18</td><td><p>f<sub>i</sub> = F<sub>j</sub> = 1</p>
+</td></tr><tr><td>5</td><td>18</td><td><p>v<sub>i</sub> = V<sub>j</sub> = 1</p>
+</td></tr><tr><td>6</td><td>10</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">4
@@ -22,6 +29,8 @@
 </pre>
 <pre data-kind="sample-output">350
 </pre>
+<div data-kind="sample-explain"><p>There are four available computers and three orders. It is optimal to buy two quad-core computers that cost 700 and 750 (1450 in total) and then accept the first two orders to earn 300 + 1500 = 1800 in total. We then have four cores with clock rate 2000 and four cores with clock rate 2200. We can assign any six of them to the second order (clock rate 1900 needed) and one to the first order (clock rate 1500 needed). One core will not be used, what is allowed.</p>
+<p>The total profit is 1800 − 1450 = 350.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2018 &gt; Day 1 1번</p></section>

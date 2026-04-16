@@ -8,7 +8,61 @@
 <p>Each segment of the railway, including the new express line, can be used in both directions. The distance between two stations is the smallest length of a route that goes from one station to the other along the railways. The diameter of the whole railway network is the maximum distance among all pairs of stations. In other words, this is the smallest number <em>t</em>, such that the distance between every pair of stations is at most <em>t</em>.</p>
 <p>Pavel wants to build the express line in such a way that the diameter of the resulting network is minimized.</p></section>
 <section data-kind="constraint"><p>In all Subtasks 2 ≤ <em>n</em> ≤ 1,000,000, 1 ≤ <em>l<sub>i</sub></em> ≤ 10<sup>9</sup>, 0 ≤ <em>d<sub>i</sub></em> ≤ 10<sup>9</sup>, 1 ≤ <em>c</em> ≤ 10<sup>9</sup>.</p></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>9</td><td><p>2 ≤ <em>n</em> ≤ 10</p>
+</td></tr><tr><td>2</td><td>14</td><td><p>2 ≤ <em>n</em> ≤ 100</p>
+</td></tr><tr><td>3</td><td>8</td><td><p>2 ≤ <em>n</em> ≤ 250</p>
+</td></tr><tr><td>4</td><td>7</td><td><p>2 ≤ <em>n</em> ≤ 500</p>
+</td></tr><tr><td>5</td><td>33</td><td><p>2 ≤ <em>n</em> ≤ 3,000</p>
+</td></tr><tr><td>6</td><td>22</td><td><p>2 ≤ <em>n</em> ≤ 100,000</p>
+</td></tr><tr><td>7</td><td>4</td><td><p>2 ≤ <em>n</em> ≤ 300,000</p>
+</td></tr><tr><td>8</td><td>3</td><td><p>2 ≤ <em>n</em> ≤ 1,000,000</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the function</p>
+<ul>
+<li><code>int64 find_shortcut(int n, int[] l, int[] d, int c)</code>
+<ul>
+<li><code>n</code>: number of stations on the main line,</li>
+<li><code>l</code>: distances between stations on the main line (array of length <em>n</em> - 1),</li>
+<li><code>d</code>: lengths of secondary lines (array of length <em>n</em>),</li>
+<li><code>c</code>: length of the new express line.</li>
+<li>the function should return the smallest possible diameter of the railway network after adding the express line.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p>For the railway network shown above, the grader would make the following function call:</p>
+<p><code>find_shortcut(4, [10, 20, 20], [0, 40, 0, 30], 10)</code></p>
+<p>The optimal solution is to build the express line between stations 1 and 3, as shown below.</p>
+<p><img alt="" src="./assets/20087/3d8c48ff-6c6e-47bb-8fa4-08e05588ae90"/></p>
+<p>The diameter of the new railway network is 80 centimeters, so the function should return 80.</p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<p>The grader makes the following function call:</p>
+<p><code>find_shortcut(9, [10, 10, 10, 10, 10, 10, 10, 10], [20, 0, 30, 0, 0, 40, 0, 40, 0], 30)</code></p>
+<p>The optimal solution is to connect stations 2 and 7, in which case the diameter is 110.</p>
+</section>
+<section data-kind="custom" data-custom-id="example3">
+<p>The grader makes the following function call:</p>
+<p><code>find_shortcut(4, [2, 2, 2], [1, 10, 10, 1], 1)</code></p>
+<p>The optimal solution is to connect stations 1 and 2, reducing the diameter to 21.</p>
+</section>
+<section data-kind="custom" data-custom-id="example4">
+<p>The grader makes the following function call:</p>
+<p><code>find_shortcut(3, [1, 1], [1, 1, 1], 3)</code></p>
+<p>Connecting any two stations with the express line of length 3 does not improve the initial diameter of the railway network which is 4.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line 1: integers <em>n</em> and <em>c</em>,</li>
+<li>line 2: integers <em>l</em><sub>0</sub>, <em>l</em><sub>1</sub>, ..., <em>l</em><sub><em>n</em>-2</sub>,</li>
+<li>line 3: integers <em>d</em><sub>0</sub>, <em>d</em><sub>1</sub>, ..., <em>d</em><sub><em>n</em>-2</sub>.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>shortcut.h</li>
 <li>shortcut.cpp</li>
 <li>grader.cpp</li>
@@ -20,7 +74,8 @@
 <li>03.out</li>
 <li>04.in</li>
 <li>04.out</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2016 &gt; Day 1 3번</p></section>
 <section data-kind="judge-info"><ul>

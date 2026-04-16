@@ -26,13 +26,90 @@
 <li>call <code>add_element</code> at most <em>w</em> times (<em>w</em> is for "writes"),</li>
 <li>call <code>check_element</code> at most <em>r</em> times (<em>r</em> is for "reads").</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>20</td><td><p><em>n</em> = 8, <em>w</em> = 256, <em>r</em> = 256, <em>p<sub>i</sub></em> ≠ <em>i</em> for at most 2 indices i (0 ≤ <em>i</em> ≤ <em>n</em> - 1)</p>
+</td></tr><tr><td>2</td><td>18</td><td><p><em>n</em> = 32, <em>w</em> = 320, <em>r</em> = 1024</p>
+</td></tr><tr><td>3</td><td>11</td><td><p><em>n</em> = 32, <em>w</em> = 1024, <em>r</em> = 320</p>
+</td></tr><tr><td>4</td><td>21</td><td><p><em>n</em> = 128, <em>w</em> = 1792, <em>r</em> = 1792</p>
+</td></tr><tr><td>5</td><td>30</td><td><p><em>n</em> = 128, <em>w</em> = 896, <em>r</em> = 896</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement one function (method):</p>
+<ul>
+<li><code>int[] restore_permutation(int n, int w, int r)</code>
+<ul>
+<li><code>n</code>: the number of bits in the binary representation of each element of the set (and also the length of <em>p</em>).</li>
+<li><code>w</code>: the maximum number of <code>add_element</code> operations your program can perform.</li>
+<li><code>r</code>: the maximum number of <code>check_element</code> operations your program can perform.</li>
+<li>the function should return the restored permutation <em>p</em>.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="library">
+<p>In order to interact with the data structure, your program should use the following three functions (methods):</p>
+<ul>
+<li><code>void add_element(string x)</code><br/>
+	This function adds the element described by <code>x</code> to the set.
+
+	<ul>
+<li><code>x</code>: a string of '<code>0</code>' and '<code>1</code>' characters giving the binary representation of an integer that should be added to the set. The length of <code>x</code> must be <em>n</em>.</li>
+</ul>
+</li>
+<li><code>void compile_set()</code><br/>
+	This function must be called exactly once. Your program cannot call <code>add_element()</code> after this call. Your program cannot call <code>check_element()</code> before this call.</li>
+<li><code>boolean check_element(string x)</code><br/>
+	This function checks whether the element <code>x</code> is in the modified set.
+	<ul>
+<li><code>x</code>: a string of '<code>0</code>' and '<code>1</code>' characters giving the binary representation of the element that should be checked. The length of <code>x</code> must be <em>n</em>.</li>
+<li>returns <code>true</code> if element <code>x</code> is in the modified set, and <code>false</code> otherwise.</li>
+</ul>
+</li>
+</ul>
+<p>Note that if your program violates any of the above restrictions, its grading outcome will be "Wrong Answer".</p>
+<p>For all the strings, the first character gives the most significant bit of the corresponding integer.</p>
+<p>The grader fixes the permutation <em>p</em> before the function <code>restore_permutation</code> is called.</p>
+<p>Please use the provided template files for details of implementation in your programming language.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>The grader makes the following function call:</p>
+<ul>
+<li><code>restore_permutation(4, 16, 16)</code>. We have <em>n</em> = 4  and the program can do at most 16 "writes" and 16 "reads".</li>
+</ul>
+<p>The program makes the following function calls:</p>
+<ul>
+<li><code>add_element("0001")</code></li>
+<li><code>add_element("0011")</code></li>
+<li><code>add_element("0100")</code></li>
+<li><code>compile_set()</code></li>
+<li><code>check_element("0001")</code> returns <code>false</code></li>
+<li><code>check_element("0010")</code> returns <code>true</code></li>
+<li><code>check_element("0100")</code> returns <code>true</code></li>
+<li><code>check_element("1000")</code> returns <code>false</code></li>
+<li><code>check_element("0011")</code> returns <code>false</code></li>
+<li><code>check_element("0101")</code> returns <code>false</code></li>
+<li><code>check_element("1001")</code> returns <code>false</code></li>
+<li><code>check_element("0110")</code> returns <code>false</code></li>
+<li><code>check_element("1010")</code> returns <code>true</code></li>
+<li><code>check_element("1100")</code> returns <code>false</code></li>
+</ul>
+<p>Only one permutation is consistent with these values returned by <code>check_element()</code>: the permutation p = [2, 1, 3, 0]. Thus, <code>restore_permutation</code> should return <code>[2, 1, 3, 0]</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line 1: integers <em>n</em>, <em>w</em>, <em>r</em>,</li>
+<li>line 2: <em>n</em> integers giving the elements of <em>p</em>.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>messy.h</li>
 <li>messy.cpp</li>
 <li>grader.cpp</li>
 <li>01.in</li>
 <li>01.out</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2016 &gt; Day 2 5번</p></section>
 <section data-kind="judge-info"><ul>

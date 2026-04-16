@@ -11,59 +11,82 @@
 </ul>
 <p>You may assume that all parrots always arrive at the destination, and that each of them remembers the number it was assigned. Yanee reminds you once again that the parrots may arrive in any order. Note that Yanee only has K parrots, so the sequence of integers between 0 and R that you produce must contain at most K integers.</p></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (17 Points)</h3>
-<ul>
-<li>N = 8, and each integer in the array M is either 0 or 1.</li>
-<li>Each encoded integer must be in the range from 0 to R=65535, inclusive.</li>
-<li>The number of times you can call the procedure send is at most K=10×N.</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (17 Points)</h3>
-<ul>
-<li>1 ≤ N ≤ 16.</li>
-<li>Each encoded integer must be in the range from 0 to R=65535, inclusive.</li>
-<li>The number of times you can call the procedure send is at most K=10×N.</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (18 Points)</h3>
-<ul>
-<li>1 ≤ N ≤ 16.</li>
-<li>Each encoded integer must be in the range from 0 to R=255, inclusive.</li>
-<li>The number of times you can call the procedure send is at most K=10×N.</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (29 Points)</h3>
-<ul>
-<li>1 ≤ N ≤ 32.</li>
-<li>Each encoded integer must be in the range from 0 to R=255, inclusive.</li>
-<li>The number of times you can call the procedure send is at most K=10×N.</li>
-</ul>
+<h3>Subtask 4</h3>
+
 </section>
 <section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (19 Points)</h3>
+<h3>Subtask 5</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>Write two separate procedures. One of them will be used by the sender (encoder) and the other by the receiver (decoder).</p>
+<p>The overall process is shown in the following figure.</p>
+<p><img alt="" src="./assets/20137/fbcee29a-091c-4476-9347-dbb4065170bd"/></p>
+<p>The two procedures you are to write are:</p>
 <ul>
-<li>16 ≤ N ≤ 64.</li>
-<li>Each encoded integer must be in the range from 0 to R=255, inclusive.</li>
-<li>The number of times you can call the procedure send is at most K=15×N.</li>
-<li>Important: the score for this subtask depends on the ratio between the length of the encoded message and that of the original message.<br/>
-	For a given test case t in this subtask, let P<sub>t</sub>=L<sub>t</sub>/N<sub>t</sub> be the ratio between the length L<sub>t</sub> of the encoded message and the length N<sub>t</sub> of the original message. Let P be the maximum of all P<sub>t</sub>. Your score for this subtask will be determined using the following rules:
+<li>Procedure encode(N,M) that takes the following parameters:
 	<ul>
-<li>If P ≤ 5, you get the full score of 19 points.</li>
-<li>If 5 &lt; P ≤ 6, you get 18 points.</li>
-<li>If 6 &lt; P ≤ 7, you get 17 points.</li>
-<li>If 7 &lt; P ≤ 15, your score is 1 + 2 × (15 - P).</li>
-<li>If P &gt; 15 or any of your outputs is incorrect, your score is 0.</li>
+<li>N – the length of the message.</li>
+<li>M – a one-dimensional array of N integers representing the message. You may assume that 0 ≤ M[i] ≤ 255 for 0 ≤ i &lt; N.</li>
 </ul>
 </li>
-<li>Important: Any valid solution for subtasks 1 to 4 will also solve all preceding subtasks. However, due to the larger bound on K, a valid solution to subtask 5 might not be able to solve subtasks 1 to 4. It is possible to solve all subtasks using the same solution.</li>
+</ul>
+<p>This procedure must encode the message M into a sequence of integers between 0 and R, inclusive, that shall be sent using the parrots. To report this sequence, your procedure encode must call the procedure send(a) for each integer a that you wish to give to one of the birds.</p>
+<ul>
+<li>Procedure decode(N,L,X) that takes the following parameters:
+	<ul>
+<li>N – the length of the original message.</li>
+<li>L – the length of the message received (the number of birds that were sent).</li>
+<li>X – a one-dimensional array of L integers representing the received numbers. The numbers X[i] for 0 ≤ i &lt; L are precisely the numbers that your procedure encode produced, but possibly rearranged into a different order.</li>
+</ul>
+</li>
+</ul>
+<p>This procedure must recover the original message. To report it, your procedure decode must call the procedure output(b) for each integer b in the decoded message, in the correct order.</p>
+<p>Note that R and K are not given as input parameters – please see the subtask descriptions below. In order to correctly solve a given subtask, your procedures must satisfy the following conditions:</p>
+<ul>
+<li>All integers sent by your procedure encode must be in the range specified in the subtask.</li>
+<li>The number of times your procedure encode calls the procedure send must not exceed the limit K specified in the subtask. Please note that K depends on the length of the message.</li>
+<li>Procedure decode must correctly recover the original message M and call the procedure output(b) exactly N times, with b equal to M[0], M[1], ..., M[N-1], respectively.</li>
+</ul>
+<p>In the last subtask, your score varies according to the ratio between the lengths of the encoded message and the original message.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Consider the case where N = 3, and M= [10, 30, 20].</p>
+<p>Procedure encode(N,M), using some strange method, may encode the message as the sequence of numbers (7, 3, 2, 70, 15, 20, 3). To report this sequence, it should call the procedure send as follows:</p>
+<ul>
+<li>send(7)</li>
+<li>send(3)</li>
+<li>send(2)</li>
+<li>send(70)</li>
+<li>send(15)</li>
+<li>send(20)</li>
+<li>send(3)</li>
+</ul>
+<p>Once all parrots reach their destination, assume we obtain the following list of transcribed numbers: (3, 20, 70, 15, 2, 3, 7). The procedure decode will then be called with N=3, L=7, and X= [3, 20, 70, 15, 2, 3, 7].</p>
+<p>The procedure decode must produce the original message (10, 30, 20). It reports the result by calling the procedure output as follows.</p>
+<ul>
+<li>output(10)</li>
+<li>output(30)</li>
+<li>output(20)</li>
 </ul>
 </section>
-<section data-kind="attachment"><ul>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>parrots.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2011 &gt; Day 2 6번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

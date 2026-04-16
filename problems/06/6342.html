@@ -31,7 +31,19 @@ END
 </pre>
 </div>
 </section>
-<section data-kind="scoring"><p>Each test case is worth 10 points. If the output of your program is incorrect, you get zero points for that test case. Otherwise, the number of points awarded to your program depends on the total number of energy units K used by the oracle. More precisely:</p>
+<section data-kind="custom" data-custom-id="interaction">
+<p>This is an interactive task. Your program asks the oracle questions using the standard output, and receives answers by reading from the standard input.</p>
+<ul>
+<li>At the beginning of your program, it should read an integer N (2 ≤ N ≤ 100), the size of the grid.</li>
+<li>To ask the oracle a question, your program should output a line containing four integers, R<sub>1</sub>, C<sub>1</sub>, R<sub>2</sub> and C<sub>2</sub>, separated by spaces such that both 1 ≤ R<sub>1</sub> ≤ R<sub>2</sub> ≤ N and 1 ≤ C<sub>1</sub> ≤ C<sub>2</sub> ≤ N hold. If the conditions do not hold or the line is incorrectly formatted, your program will receive a score of zero on that test run.</li>
+<li>The oracle will respond with a line containing a single integer – the number of cells in the provided rectangle that contain treasure. More precisely, the number of cells (R, C) such that R<sub>1</sub> ≤ R ≤ R<sub>2</sub> and C<sub>1</sub> ≤ C ≤ C<sub>2</sub> and the cell at row R, column C contains treasure.</li>
+<li>When your program is done asking questions, it should output "END" on a single line. After that it should output N lines, one for each row in the grid, each containing a string of N characters "0" (zero) or "1" (one).The C-th character in the R-th line is "1" if there is treasure in the cell at row R, column C or "0" if not. Rows are numbered 1 to N top to bottom, columns left to right. The execution of your program will be automatically terminated once your program outputs a solution.</li>
+<li>In order to interact properly with the grader, your program needs to flush the standard output after each question and after writing the solution. The provided code samples show how to do this.</li>
+</ul>
+<p>You may assume that, in each test run, the oracle will correctly answer questions and the locations of treasure will be chosen prior to the interaction. In other words, the grader is not adaptive and the answers will not depend on previous questions asked by your program.</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>Each test case is worth 10 points. If the output of your program is incorrect, you get zero points for that test case. Otherwise, the number of points awarded to your program depends on the total number of energy units K used by the oracle. More precisely:</p>
 <ul>
 <li>If K ≤ 7/16 N<sup>4</sup> + N<sup>2</sup>, your score is 10 points.</li>
 <li>Otherwise, if K ≤ 7/16 N<sup>4</sup> + 2 N<sup>3</sup>, your score is 8 points.</li>
@@ -40,7 +52,8 @@ END
 <li>Otherwise, your score is 0 points.</li>
 </ul>
 <p>Additionally, in test data worth at least 40% of total points, N will be at most 20.</p>
-<p>Your output will be considered correct even if your program guesses the correct solution, e.g. if it does not even ask a single question.</p></section>
+<p>Your output will be considered correct even if your program guesses the correct solution, e.g. if it does not even ask a single question.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2013 &gt; Day 1 1번</p></section>
 <section data-kind="judge-info"><ul>
 <li>110점 이상을 획득해야 <span></span>를 받는다.</li>

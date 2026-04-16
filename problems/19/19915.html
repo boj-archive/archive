@@ -14,9 +14,45 @@
 <li>It is possible to travel between any pair of attractions through the roads.</li>
 <li>$0 \leq p[i], q[i] \leq n-1$ and $p[i] \neq q[i]$ for $0 \leq i \leq m - 1$</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>7</td><td><p>Each attraction is an endpoint of at most two roads.</p>
+</td></tr><tr><td>2</td><td>11</td><td><p>$a = 1$</p>
+</td></tr><tr><td>3</td><td>22</td><td><p>$m = n-1$</p>
+</td></tr><tr><td>4</td><td>24</td><td><p>$n \leq 2500, m \leq 5000$</p>
+</td></tr><tr><td>5</td><td>36</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+int[] find_split(int n, int a, int b, int c, int[] p, int[] q)</pre>
+<ul>
+<li>$n$: the number of attractions.</li>
+<li>$a$, $b$, and $c$: the desired sizes of sets $A$, $B$, and $C$.</li>
+<li>$p$ and $q$: arrays of length $m$, containing the endpoints of the roads. For each $i$ ($0 \leq i \leq m-1$), $p[i]$ and $q[i]$ are the two attractions connected by road $i$.</li>
+<li>This procedure should return an array of length $n$. Denote the array by $s$. If there is no valid partition, $s$ should contain $n$ zeros. Otherwise, for $0 \leq i \leq n-1$, $s[i]$ should be one of $1$, $2$, or $3$ to denote that attraction $i$ is assigned to set $A$, $B$, or $C$, respectively.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p>Consider the following call:</p>
+<pre>
+<code>find_split(9, 4, 2, 3, [0, 0, 0, 0, 0, 0, 1, 3, 4, 5],
+                       [1, 2, 3, 4, 6, 8, 7, 7, 5, 6])
+</code></pre>
+<p><img alt="" src="./assets/19915/918759b8-9886-4558-ac5a-9787386dbbc5"/></p>
+<p>A possible correct solution is $[1, 1, 3, 1, 2, 2, 3, 1, 3]$. This solution describes the following partition: $A=\{0, 1, 3, 7\}$, $B=\{4, 5\}$, and $C=\{2, 6, 8\}$. The sets $A$ and $B$ are connected.</p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<p>Consider the following call:</p>
+<pre>
+<code>find_split(6, 2, 2, 2, [0, 0, 0, 0, 0], [1, 2, 3, 4, 5])
+</code></pre>
+<p><img alt="" src="./assets/19915/053d8f27-b688-4780-bcac-9e1af010377c"/></p>
+<p>No valid partition exists. Therefore, the only correct answer is $[0, 0, 0, 0, 0, 0]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>split.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2019 &gt; Day 1 2번</p><ul><li>문제를 만든 사람: Alireza Farhadi, Saeed Seddighin</li></ul></section>
 <section data-kind="judge-info"><ul>

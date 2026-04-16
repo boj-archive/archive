@@ -16,13 +16,55 @@
 <li>$0 \le s \le n-1$</li>
 <li>Array $p$ contains $n$ distinct integers between $0$ and $n-1$, inclusive.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>12</td><td><p>$n \le 4$ and $s = 0$</p>
+</td></tr><tr><td>2</td><td>10</td><td><p>$n \le 1000$ and $s = 0$</p>
+</td></tr><tr><td>3</td><td>28</td><td><p>$s = 0$</p>
+</td></tr><tr><td>4</td><td>20</td><td><p>$n \le 1000$</p>
+</td></tr><tr><td>5</td><td>30</td><td><p>no additional constraints</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+<code>int64 minimum_walk(int[] p, int s)
+</code></pre>
+<ul>
+<li>$p$ is an array of length $n$. The book that is on table $i$ at the beginning should be taken by Aryan to table $p[i]$ (for all $0 \leq i &lt; n$).</li>
+<li>$s$ is the label of the table where Aryan is at the beginning, and where he should be after sorting the books.</li>
+<li>This procedure should return the minimum total distance (in meters) Aryan has to walk in order to sort the books.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<pre>
+<code>minimum_walk([0, 2, 3, 1], 0)
+</code></pre>
+<p><img alt="" src="./assets/20081/1e0a44e5-af1b-4a57-b301-5d13319c193c"/></p>
+<p>In this example, $n=4$ and Aryan is at table $0$ at the beginning. He sorts the books as follows:</p>
+<ul>
+<li>He walks to table $1$ and picks up the book lying on it. This book should be put on table $2$.</li>
+<li>Then, he walks to table $2$ and switches the book he is carrying with the book on the table. The new book he is carrying should be put on table $3$.</li>
+<li>Then, he walks to table $3$ and switches the book he is carrying with the book on the table. The new book he is carrying should be put on table $1$.</li>
+<li>Then, he walks to table $1$ and puts the book he is carrying on the table.</li>
+<li>Finally, he walks back to table $0$.</li>
+</ul>
+<p>Note that book on table $0$ is already in the correct place, table $0$, so Aryan does not have to pick it up. The total distance he walks in this solution is $6$ meters. This is the optimal solution; hence, the procedure should return $6$.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $\;\; n \;\; s$</li>
+<li>line $2$: $\;\; p[0] \;\; p[1] \; \ldots \; p[n-1]$</li>
+</ul>
+<p>The sample grader prints a single line containing the return value of <code>minimum_walk</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>books.h</li>
 <li>books.cpp</li>
 <li>grader.cpp</li>
 <li>01.in</li>
 <li>01.out</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2017 &gt; Day 2 6번</p><ul><li>문제를 만든 사람: Daniel Graf</li></ul></section>
 <section data-kind="judge-info"><ul>

@@ -9,26 +9,72 @@
 <p>After decoding the numbers of hops, <b>decode</b> must call <b>hops(h,c,d)</b> for every hub <b>h</b> and every city <b>c</b> (including every hub, that is, also for <b>c</b>=<b>h</b>), giving the minimum number <b>d</b> of hops necessary to ship a package between <b>h</b> and <b>c</b>. That is, there must be N*H calls to <b>hops(h,c,d)</b>. The order does not matter. You are guaranteed that it is always possible to ship a package between every hub and every city.</p>
 <p><i>Note: <b>encode</b> and <b>decode</b> must communicate only through the specified interface. Shared variables, file access and network access are prohibited. In C or C++, you may declare persistent variables to be <code>static</code> to retain information for <b>encode</b> or <b>decode</b>, while preventing them from being shared. In Pascal, you may declare persistent variables in the <code>implementation</code> part of your solution files.</i></p></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (25 Points)</h3>
-<p><b>encode</b> must make no more than 16 000 000 calls to <b>encode_bit(b)</b>.</p>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (25 Points)</h3>
-<p><b>encode</b> must make no more than 360 000 calls to <b>encode_bit(b)</b>.</p>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (25 Points)</h3>
-<p><b>encode</b> must make no more than 80 000 calls to <b>encode_bit(b)</b>.</p>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (25 Points)</h3>
-<p><b>encode</b> must make no more than 70 000 calls to <b>encode_bit(b)</b>.</p>
+<h3>Subtask 4</h3>
+
 </section>
-<section data-kind="attachment"><ul>
+<section data-kind="custom" data-custom-id="example">
+<p><img alt="" src="./assets/10232/5a90faff-2268-45ba-ad9e-b1dc408bf34e"/>As an example, consider the diagram on the right. It shows five cities (N=5) connected by seven aircraft (P=7). Cities 0, 1 and 2 are hubs (H=3). One hop is needed to ship a package between hub 0 and city 3, whereas 2 hops are needed to ship a package between hub 2 and city 3. The data for this example are in grader.in.1.</p>
+<p>The entries in the following table are all <b>d</b>-values that <b>decode</b> must deliver by calling <b>hops(h,c,d)</b>:</p>
+<table>
+<tbody>
+<tr>
+<th colspan="2" rowspan="2">d</th>
+<th colspan="5">City c</th>
+</tr>
+<tr>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+<tr>
+<th rowspan="3">Hub h</th>
+<th>0</th>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<th>1</th>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<th>2</th>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>decoder.h</li>
 <li>encoder.h</li>
 <li>grader.h</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2010 &gt; Day 2 8번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

@@ -15,6 +15,243 @@
 <section data-kind="input"><p>В первой строке входных данных находятся два целых числа: $n$ --- количество роботов ($1 \le n \le 400\,000$), и $p$ --- тип запроса. Значение $p = 1$ означает, что для каждого робота необходимо определить минимальное место, которое он может занять, значение $p = 2$ означает, что для каждого робота необходимо определить максимальное место, которое он может занять.</p>
 <p>Во второй строке находятся $n$ целых чисел $a_1, a_2, \ldots, a_n$ --- время, за которое роботы преодолевают дистанцию ($0 &lt; a_i \le 10^9$).</p></section>
 <section data-kind="output"><p>Требуется вывести $n$ целых чисел, $i$-е из которых, в зависимости от типа запроса, должно задавать минимальное или максимальное место, которое может занять $i$-й робот.</p></section>
+<section data-kind="subtask"><div><p>Группа тестов для подзадачи 3 включает 30 тестов. Каждый из этих тестов оценивается независимо в 1 балл.</p>
+<p>Группа тестов для подзадачи 4 включает 50 тестов. Каждый из этих тестов оценивается независимо в 1 балл.</p>
+</div><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$n \le 20$, $p = 1$</p>
+</td></tr><tr><td>2</td><td>10</td><td><p>$n \le 20$, $p = 2$</p>
+</td></tr><tr><td>3</td><td>30</td><td><p>$n \le 400\,000$, $p = 1$</p>
+</td></tr><tr><td>4</td><td>50</td><td><p>$n \le 400\,000$, $p = 2$</p>
+</td></tr></tbody></table></div><div><p>Значения $n$ для всех тестов в подзадаче 3 приведены в следующей таблице.</p>
+<table>
+<thead>
+<tr>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>$n = 100$</td>
+<td>7</td>
+<td>$n = 15000$</td>
+<td>13</td>
+<td>$n = 70000$</td>
+<td>19</td>
+<td>$n = 130000$</td>
+<td>25</td>
+<td>$n = 200000$</td>
+</tr>
+<tr>
+<td>2</td>
+<td>$n = 500$</td>
+<td>8</td>
+<td>$n = 20000$</td>
+<td>14</td>
+<td>$n = 80000$</td>
+<td>20</td>
+<td>$n = 140000$</td>
+<td>26</td>
+<td>$n = 240000$</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$n = 1000$</td>
+<td>9</td>
+<td>$n = 30000$</td>
+<td>15</td>
+<td>$n = 90000$</td>
+<td>21</td>
+<td>$n = 150000$</td>
+<td>27</td>
+<td>$n = 280000$</td>
+</tr>
+<tr>
+<td>4</td>
+<td>$n = 2500$</td>
+<td>10</td>
+<td>$n = 40000$</td>
+<td>16</td>
+<td>$n = 99999$</td>
+<td>22</td>
+<td>$n = 160000$</td>
+<td>28</td>
+<td>$n = 320000$</td>
+</tr>
+<tr>
+<td>5</td>
+<td>$n = 4999$</td>
+<td>11</td>
+<td>$n = 50000$</td>
+<td>17</td>
+<td>$n = 110000$</td>
+<td>23</td>
+<td>$n = 170000$</td>
+<td>29</td>
+<td>$n = 360000$</td>
+</tr>
+<tr>
+<td>6</td>
+<td>$n = 10000$</td>
+<td>12</td>
+<td>$n = 60000$</td>
+<td>18</td>
+<td>$n = 120000$</td>
+<td>24</td>
+<td>$n = 180000$</td>
+<td>30</td>
+<td>$n = 400000$</td>
+</tr>
+</tbody>
+</table>
+<p>Значения $n$ для всех тестов в подзадаче 4 приведены в следующей таблице.</p>
+<table>
+<thead>
+<tr>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>$n = 100$</td>
+<td>11</td>
+<td>$n = 2500$</td>
+<td>21</td>
+<td>$n = 30000$</td>
+<td>31</td>
+<td>$n = 109999$</td>
+<td>41</td>
+<td>$n = 220000$</td>
+</tr>
+<tr>
+<td>2</td>
+<td>$n = 200$</td>
+<td>12</td>
+<td>$n = 3000$</td>
+<td>22</td>
+<td>$n = 35000$</td>
+<td>32</td>
+<td>$n = 120000$</td>
+<td>42</td>
+<td>$n = 240000$</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$n = 300$</td>
+<td>13</td>
+<td>$n = 4000$</td>
+<td>23</td>
+<td>$n = 40000$</td>
+<td>33</td>
+<td>$n = 130000$</td>
+<td>43</td>
+<td>$n = 260000$</td>
+</tr>
+<tr>
+<td>4</td>
+<td>$n = 400$</td>
+<td>14</td>
+<td>$n = 4999$</td>
+<td>24</td>
+<td>$n = 45000$</td>
+<td>34</td>
+<td>$n = 140000$</td>
+<td>44</td>
+<td>$n = 280000$</td>
+</tr>
+<tr>
+<td>5</td>
+<td>$n = 500$</td>
+<td>15</td>
+<td>$n = 7500$</td>
+<td>25</td>
+<td>$n = 50000$</td>
+<td>35</td>
+<td>$n = 150000$</td>
+<td>45</td>
+<td>$n = 300000$</td>
+</tr>
+<tr>
+<td>6</td>
+<td>$n = 750$</td>
+<td>16</td>
+<td>$n = 10000$</td>
+<td>26</td>
+<td>$n = 60000$</td>
+<td>36</td>
+<td>$n = 160000$</td>
+<td>46</td>
+<td>$n = 320000$</td>
+</tr>
+<tr>
+<td>7</td>
+<td>$n = 1000$</td>
+<td>17</td>
+<td>$n = 12500$</td>
+<td>27</td>
+<td>$n = 70000$</td>
+<td>37</td>
+<td>$n = 170000$</td>
+<td>47</td>
+<td>$n = 340000$</td>
+</tr>
+<tr>
+<td>8</td>
+<td>$n = 1250$</td>
+<td>18</td>
+<td>$n = 15000$</td>
+<td>28</td>
+<td>$n = 80000$</td>
+<td>38</td>
+<td>$n = 180000$</td>
+<td>48</td>
+<td>$n = 360000$</td>
+</tr>
+<tr>
+<td>9</td>
+<td>$n = 1500$</td>
+<td>19</td>
+<td>$n = 20000$</td>
+<td>29</td>
+<td>$n = 90000$</td>
+<td>39</td>
+<td>$n = 190000$</td>
+<td>49</td>
+<td>$n = 380000$</td>
+</tr>
+<tr>
+<td>10</td>
+<td>$n = 1999$</td>
+<td>20</td>
+<td>$n = 25000$</td>
+<td>30</td>
+<td>$n = 99999$</td>
+<td>40</td>
+<td>$n = 200000$</td>
+<td>50</td>
+<td>$n = 400000$</td>
+</tr>
+</tbody>
+</table>
+</div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">5 1
@@ -38,6 +275,242 @@
 5
 </pre>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_b">
+<p>Группа тестов для подзадачи 3 включает 30 тестов. Каждый из этих тестов оценивается независимо в 1 балл.</p>
+<p>Группа тестов для подзадачи 4 включает 50 тестов. Каждый из этих тестов оценивается независимо в 1 балл.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>Значения $n$ для всех тестов в подзадаче 3 приведены в следующей таблице.</p>
+<table>
+<thead>
+<tr>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>$n = 100$</td>
+<td>7</td>
+<td>$n = 15000$</td>
+<td>13</td>
+<td>$n = 70000$</td>
+<td>19</td>
+<td>$n = 130000$</td>
+<td>25</td>
+<td>$n = 200000$</td>
+</tr>
+<tr>
+<td>2</td>
+<td>$n = 500$</td>
+<td>8</td>
+<td>$n = 20000$</td>
+<td>14</td>
+<td>$n = 80000$</td>
+<td>20</td>
+<td>$n = 140000$</td>
+<td>26</td>
+<td>$n = 240000$</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$n = 1000$</td>
+<td>9</td>
+<td>$n = 30000$</td>
+<td>15</td>
+<td>$n = 90000$</td>
+<td>21</td>
+<td>$n = 150000$</td>
+<td>27</td>
+<td>$n = 280000$</td>
+</tr>
+<tr>
+<td>4</td>
+<td>$n = 2500$</td>
+<td>10</td>
+<td>$n = 40000$</td>
+<td>16</td>
+<td>$n = 99999$</td>
+<td>22</td>
+<td>$n = 160000$</td>
+<td>28</td>
+<td>$n = 320000$</td>
+</tr>
+<tr>
+<td>5</td>
+<td>$n = 4999$</td>
+<td>11</td>
+<td>$n = 50000$</td>
+<td>17</td>
+<td>$n = 110000$</td>
+<td>23</td>
+<td>$n = 170000$</td>
+<td>29</td>
+<td>$n = 360000$</td>
+</tr>
+<tr>
+<td>6</td>
+<td>$n = 10000$</td>
+<td>12</td>
+<td>$n = 60000$</td>
+<td>18</td>
+<td>$n = 120000$</td>
+<td>24</td>
+<td>$n = 180000$</td>
+<td>30</td>
+<td>$n = 400000$</td>
+</tr>
+</tbody>
+</table>
+<p>Значения $n$ для всех тестов в подзадаче 4 приведены в следующей таблице.</p>
+<table>
+<thead>
+<tr>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+<th>Тест</th>
+<th>$n$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>$n = 100$</td>
+<td>11</td>
+<td>$n = 2500$</td>
+<td>21</td>
+<td>$n = 30000$</td>
+<td>31</td>
+<td>$n = 109999$</td>
+<td>41</td>
+<td>$n = 220000$</td>
+</tr>
+<tr>
+<td>2</td>
+<td>$n = 200$</td>
+<td>12</td>
+<td>$n = 3000$</td>
+<td>22</td>
+<td>$n = 35000$</td>
+<td>32</td>
+<td>$n = 120000$</td>
+<td>42</td>
+<td>$n = 240000$</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$n = 300$</td>
+<td>13</td>
+<td>$n = 4000$</td>
+<td>23</td>
+<td>$n = 40000$</td>
+<td>33</td>
+<td>$n = 130000$</td>
+<td>43</td>
+<td>$n = 260000$</td>
+</tr>
+<tr>
+<td>4</td>
+<td>$n = 400$</td>
+<td>14</td>
+<td>$n = 4999$</td>
+<td>24</td>
+<td>$n = 45000$</td>
+<td>34</td>
+<td>$n = 140000$</td>
+<td>44</td>
+<td>$n = 280000$</td>
+</tr>
+<tr>
+<td>5</td>
+<td>$n = 500$</td>
+<td>15</td>
+<td>$n = 7500$</td>
+<td>25</td>
+<td>$n = 50000$</td>
+<td>35</td>
+<td>$n = 150000$</td>
+<td>45</td>
+<td>$n = 300000$</td>
+</tr>
+<tr>
+<td>6</td>
+<td>$n = 750$</td>
+<td>16</td>
+<td>$n = 10000$</td>
+<td>26</td>
+<td>$n = 60000$</td>
+<td>36</td>
+<td>$n = 160000$</td>
+<td>46</td>
+<td>$n = 320000$</td>
+</tr>
+<tr>
+<td>7</td>
+<td>$n = 1000$</td>
+<td>17</td>
+<td>$n = 12500$</td>
+<td>27</td>
+<td>$n = 70000$</td>
+<td>37</td>
+<td>$n = 170000$</td>
+<td>47</td>
+<td>$n = 340000$</td>
+</tr>
+<tr>
+<td>8</td>
+<td>$n = 1250$</td>
+<td>18</td>
+<td>$n = 15000$</td>
+<td>28</td>
+<td>$n = 80000$</td>
+<td>38</td>
+<td>$n = 180000$</td>
+<td>48</td>
+<td>$n = 360000$</td>
+</tr>
+<tr>
+<td>9</td>
+<td>$n = 1500$</td>
+<td>19</td>
+<td>$n = 20000$</td>
+<td>29</td>
+<td>$n = 90000$</td>
+<td>39</td>
+<td>$n = 190000$</td>
+<td>49</td>
+<td>$n = 380000$</td>
+</tr>
+<tr>
+<td>10</td>
+<td>$n = 1999$</td>
+<td>20</td>
+<td>$n = 25000$</td>
+<td>30</td>
+<td>$n = 99999$</td>
+<td>40</td>
+<td>$n = 200000$</td>
+<td>50</td>
+<td>$n = 400000$</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russian Olympiad in Informatics 2018 7번</p></section>
 <section data-kind="judge-info"><ul>

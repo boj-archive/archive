@@ -9,43 +9,53 @@
 <li>$2 \le k_i \le 10^{18}$ (for all $0 \leq i \le q-1$)</li>
 </ul></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (10 Points)</h3>
-<p>$2 \le k_i \le 90$ (for all $0 \leq i \le q-1$). If all permutations you used have length at most $90$ and are correct, you receive $10$ points, otherwise $0$.</p>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (90 Points)</h3>
-<p>No additional constraints. For this subtask, let $m$ be the maximum permutation length you used in any scenario. Then, your score is calculated according to the following table:</p>
-<table>
-<thead>
-<tr>
-<th>Condition</th>
-<th>Score</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>$ m \le 90$</td>
-<td>$90$</td>
-</tr>
-<tr>
-<td>$90 \lt m \le 120$</td>
-<td>$90-\frac{(m-90)}{3}$</td>
-</tr>
-<tr>
-<td>$120 \lt m \le 5000$</td>
-<td>$80-\frac{(m-120)}{65}$</td>
-</tr>
-<tr>
-<td>$m \gt 5000$</td>
-<td>$0$</td>
-</tr>
-</tbody>
-</table>
+<h3>Subtask 2</h3>
+
 </section>
-<section data-kind="attachment"><ul>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+<code>int[] construct_permutation(int64 k)
+</code></pre>
+<ul>
+<li>$k$: is the desired number of increasing subsequences.</li>
+<li>This procedure should return an array of $n$ elements where each element is between $0$ and $n-1$ inclusive.</li>
+<li>The returned array must be a valid permutation having exactly $k$ increasing subsequences.</li>
+<li>This procedure is called a total $q$ of times. Each of these calls should be treated as a separate scenario.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p>Consider the following call:</p>
+<pre>
+<code>construct_permutation(3)
+</code></pre>
+<p>This procedure should return a permutation with exactly $3$ increasing subsequences. A possible answer is $[1,0]$, which has $[]$ (empty subsequence), $[0]$ and $[1]$ as increasing subsequences.</p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<p>Consider the following call:</p>
+<pre>
+<code>construct_permutation(8)
+</code></pre>
+<p>This procedure should return a permutation with exactly $8$ increasing subsequences. A possible answer is $[0,1,2]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $\,\,q$</li>
+<li>line $2+i$ ($0 \le i \le q-1$): $\,\,k_i$</li>
+</ul>
+<p>The sample grader prints a single line for each $k_i$ containing the return value of <code>construct_permutation</code>, or an error message if one has occurred.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>compile_cpp.sh grader.cpp perm.cpp perm.h</li>
 <li>sample-01.in sample-01.out</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2022 C번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

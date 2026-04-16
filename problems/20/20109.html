@@ -54,8 +54,26 @@ halt</pre>
 <li>program size ≤ 100</li>
 <li>execution length ≤ 200 000.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="custom" data-custom-id="simulator">
+<p>For testing purposes, you are provided with an odometer simulator, which you can feed with your programs and input grids. Odometer programs will be written in the same format used for submission (i.e., the one described above).</p>
+<p>Grid descriptions will be given using the following format: each line of the file must contain three numbers, R, C and P, meaning that the cell at row R and column C contains P pebbles. All cells not specified in the grid description are assumed to contain no pebbles. For example, consider the file:</p>
+<pre>
+0 10 3
+4 5 12</pre>
+<p>The grid described by this file would contain 15 pebbles: 3 in the cell (0, 10) and 12 in the cell (4, 5).</p>
+<p>You can invoke the test simulator by calling the program <code>simulator.py</code> in your task directory, passing the program file name as argument. The simulator program will accept the following command line options:</p>
+<ul>
+<li><code>-h</code> will give a brief overview of the available options;</li>
+<li><code>-g GRID_FILE</code> loads the grid description from file <code>GRID_FILE</code> (default: empty grid);</li>
+<li><code>-s GRID_SIDE</code> sets the size of the grid to <code>GRID_SIDE</code> x <code>GRID_SIDE</code> (default: 256, as used in the problem specification); usage of smaller grids can be useful for program debugging;</li>
+<li><code>-m STEPS</code> limits the number of execution steps in the simulation to at most <code>STEPS</code>;</li>
+<li><code>-c</code> enters compilation mode; in compilation mode, the simulator returns exactly the same output, but instead of doing the simulation with Python, it generates and compiles a small C program. This causes a larger overhead when starting, but then gives significantly faster results; you are advised to use it when your program is expected to run for more than about 10 000 000 steps.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>env.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2012 &gt; Day 1 1-3번</p><ul><li>문제를 만든 사람: Michal Forišek</li></ul></section>
 </article>

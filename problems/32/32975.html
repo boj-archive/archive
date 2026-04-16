@@ -13,6 +13,13 @@
 <p>The second line contains $N$ integers $A_1, A_2, \ldots, A_N$ ($1 \le A_i \le i$) denoting the teleporter targets. If $A_i = i$, then the $i$-th segment is empty. Otherwise the $i$-th segment contains a teleporter which teleports stuff into the $A_i$-th segment.</p>
 <p>David starts at the $1$-st segment.</p></section>
 <section data-kind="output"><p>Output one integer, David's time to exit the lab, modulo $10^9 + 7$.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$1 \le N \le 20$.</p>
+</td></tr><tr><td>2</td><td>12</td><td><p>There are at most $20$ teleporters.</p>
+</td></tr><tr><td>3</td><td>19</td><td><p>$A_i \in \{i-1, i\}$ for all $1 \le i \le N$.</p>
+</td></tr><tr><td>4</td><td>21</td><td><p>$A_i \in \{1, i\}$ for all $1 \le i \le N$.</p>
+</td></tr><tr><td>5</td><td>21</td><td><p>If $A_i \ne i$, then $A_j &lt; a_i$ or $A_j &gt; i$ for all $1 \le i &lt; j \le N$.</p>
+</td></tr><tr><td>6</td><td>17</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">5
@@ -20,6 +27,7 @@
 </pre>
 <pre data-kind="sample-output">10
 </pre>
+<div data-kind="sample-explain"><p>David will move in the following way ($\rightarrow$ denotes walking, $\Rightarrow$ teleportation): $1 \rightarrow 2 \rightarrow 3 \Rightarrow 2 \rightarrow 3 \rightarrow 4 \Rightarrow 1 \rightarrow 2 \rightarrow 3 \Rightarrow 2 \rightarrow 3 \rightarrow 4 \rightarrow 5 \rightarrow$ exit.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">3
@@ -27,6 +35,7 @@
 </pre>
 <pre data-kind="sample-output">6
 </pre>
+<div data-kind="sample-explain"><p>David will move in the following way: $1 \rightarrow 2 \Rightarrow 1 \rightarrow 2 \rightarrow 3 \Rightarrow 2 \Rightarrow 1 \rightarrow 2 \rightarrow 3  \rightarrow$ exit.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">5

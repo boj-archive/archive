@@ -10,9 +10,117 @@
 <section data-kind="constraint"><ul>
 <li>1 ≤ N ≤ 5,000</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>12</td><td><p>For each i, switch i is connected to door i . Your task is simply to determine the correct combination.</p>
+</td></tr><tr><td>2</td><td>13</td><td><p>The correct combination will always be <code>[0, 0, 0, …, 0]</code>. Your task is simply to determine which switch connects to which door.</p>
+</td></tr><tr><td>3</td><td>21</td><td><p>N ≤ 100</p>
+</td></tr><tr><td>4</td><td>30</td><td><p>N ≤ 2,000</p>
+</td></tr><tr><td>5</td><td>24</td><td><p>(None)</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should submit a file that implements the procedure <code>exploreCave()</code>. This may call the grader function <code>tryCombination()</code> up to 70,000 times, and must finish by calling the grader procedure <code>answer()</code>. These functions and procedures are described below.</p>
+<ul>
+<li>Grader Function: <code>int tryCombination(int S[]);</code>
+<ul>
+<li>Description
+		<ul>
+<li>The grader will provide this function. It allows you to try a combination of switches, and then enter the cave to determine the first closed door. If all doors are open, the function will return <code>-1</code>. This function runs in O(N) time; that is, the running time is at worst proportional to N.</li>
+<li>This function may be called at most 70,000 times.</li>
+</ul>
+</li>
+<li>Parameters
+		<ul>
+<li><code>S</code>: An array of length N, indicating the position of each switch. The element <code>S[i]</code> corresponds to switch i . A value of <code>0</code> indicates that the switch is up, and a value of <code>1</code> indicates that the switch is down.</li>
+<li>Returns: The number of the first door that is closed, or <code>-1</code> if all doors are open.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Grader Procedure: <code>void answer(int S[], int D[]);</code>
+<ul>
+<li>Description
+		<ul>
+<li>Call this procedure when you have identified the combination of switches to open all doors, and the door to which each switch is connected.</li>
+</ul>
+</li>
+<li>Parameters
+		<ul>
+<li><code>S</code>: An array of length N, indicating the correct position of each switch. The format matches that of the function <code>tryCombination()</code> described above.</li>
+<li><code>D</code>: An array of length N, indicating the door each switch is connected to. Specifically, element <code>D[i]</code> should contain the door number that switch <code>i</code> is connected to.</li>
+<li>Returns: This procedure does not return, but will cause the program to exit.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Your Procedure: <code>void exploreCave(int N);</code>
+<ul>
+<li>Description
+		<ul>
+<li>Your submission must implement this procedure.</li>
+<li>This function should use the grader routine <code>tryCombination()</code> to determine the correct position for each switch and the door each switch is connected to, and must call <code>answer()</code> once it has determined this information.</li>
+</ul>
+</li>
+<li>Parameters
+		<ul>
+<li><code>N</code>: The number of switches and doors in the cave.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Suppose the doors and switches are arranged as in the picture above:</p>
+<table>
+<thead>
+<tr>
+<th>Function Call</th>
+<th>Returns</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tryCombination([1, 0, 1, 1])</code></td>
+<td><code>1</code></td>
+<td>This corresponds to the picture. Switches 0, 2 and 3 are down, while switch 1 is up. The function returns <code>1</code>, indicating that door 1 is the first door from the left that is closed.</td>
+</tr>
+<tr>
+<td><code>tryCombination([0, 1, 1, 0])</code></td>
+<td><code>3</code></td>
+<td>Doors 0, 1 and 2 are all opened, while door 3 is closed.</td>
+</tr>
+<tr>
+<td><code>tryCombination([1, 1, 1, 0])</code></td>
+<td><code>-1</code></td>
+<td>Moving switch 0 down causes all doors to be opened, indicated by the return value of <code>-1</code>.</td>
+</tr>
+<tr>
+<td><code>answer([1, 1, 1, 0], [3, 1, 0, 2])</code></td>
+<td>(Program exits)</td>
+<td>We guess that the correct combination is <code>[1, 1, 1, 0]</code>, and that switches 0, 1, 2 and 3 connect to doors 3, 1, 0 and 2 respectively.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader on your computer will read input from the file cave.in, which must be in the following format:</p>
+<ul>
+<li>line 1: <code>N</code></li>
+<li>line 2: <code>S[0] S[1] … S[N - 1]</code></li>
+<li>line 3: <code>D[0] D[1] … D[N-1]</code></li>
+</ul>
+<p>Here <code>N</code> is the number of doors and switches, <code>S[i]</code> is the correct position for switch <code>i</code>, and <code>D[i]</code> is the door that switch <code>i</code> is connected to.</p>
+<p>For instance, the example above would be provided in the following format:</p>
+<pre>
+4
+1 1 1 0
+3 1 0 2</pre>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>cave.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2013 &gt; Day 2 4번</p><ul><li>문제를 만든 사람: Amaury Pouly, Arthur Charguéraud</li></ul></section>
 <section data-kind="judge-info"><ul>

@@ -12,6 +12,10 @@
 <p>Write a program biathlon to determine which competitors can win.</p></section>
 <section data-kind="input"><p>On the first line of the standard input, N is given. On the next N lines are given two positive integers V<sub>1</sub> and V<sub>2</sub>, separated by a space: the velocities of the i-th competitor (for i=0, 1, …, N-1).</p></section>
 <section data-kind="output"><p>On one line of the standard output, print the indexes of the competitors who can win. The indexes should be in increasing order, separated by spaces. Indexing starts from 0. This line should contain the number -1, when there is no competitor who can win.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>20</td><td><p>2 ≤ N ≤ 100, 1 ≤ V<sub>1</sub>, V<sub>2</sub> ≤ 100</p>
+</td></tr><tr><td>2</td><td>40</td><td><p>2 ≤ N ≤ 5000, 1 ≤ V<sub>1</sub>, V<sub>2</sub> ≤ 10 000</p>
+</td></tr><tr><td>3</td><td>40</td><td><p>2 ≤ N ≤ 100 000, 1 ≤ V<sub>1</sub>, V<sub>2</sub> ≤ 10 000</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">4
@@ -22,6 +26,7 @@
 </pre>
 <pre data-kind="sample-output">0 2 3
 </pre>
+<div data-kind="sample-explain"><p>All competitors, who can win, have the indexes: 0, 2 and 3. The one with index 0 wins for distances, for example, S<sub>1</sub>=0 and S<sub>2</sub>=10; competitor with index 2 wins for distances S<sub>1</sub>=10 and S<sub>2</sub>=0; the one with index 3 wins for some distances S<sub>1</sub>=10 and S<sub>2</sub>=10. Competitor with index 1 cannot win: he is always being defeated by competitor with index 3.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">3
@@ -31,6 +36,7 @@
 </pre>
 <pre data-kind="sample-output">-1
 </pre>
+<div data-kind="sample-explain"><p>Only competitors 0 and 1 can have minimal times, but neither of them unique. That’s why the correct output is an empty line.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2016 &gt; Group A (Seniors) 3번</p></section>

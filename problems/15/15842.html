@@ -25,78 +25,193 @@
 </li>
 </ul></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (4 Points)</h3>
-<ul>
-<li>In this subtask, the grader will only call the function <code>minValue</code>. This function will be called at most 100 times per testcase.</li>
-<li>N = 100.</li>
-<li>W = 100.</li>
-<li>You may call <code>playRound</code> at most 2 times per game.</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (15 Points)</h3>
-<ul>
-<li>In this subtask, the grader will only call the function <code>maxValue</code>. This function will be called at most 100 times per testcase.</li>
-<li>N = 100.</li>
-<li>W = 100.</li>
-<li>You may call <code>playRound</code> at most 13 times per game.</li>
-<li>The score for a testcase in this subtask depends on the maximum number of times C<sub>max</sub> that <code>playRound</code> is called among all games in that testcase. Precisely your score will be:
-	<ul>
-<li>15 points if C<sub>max</sub> ≤ 4;</li>
-<li>7 points if 5 ≤ C<sub>max</sub> ≤ 13.</li>
-</ul>
-</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (18 Points)</h3>
-<ul>
-<li>In this subtask, the grader will only call the function <code>greaterValue</code>. This function will be called at most 1100 times per testcase.</li>
-<li>N = 100.</li>
-<li>W = 100.</li>
-<li>You may call <code>playRound</code> at most 14 times per game.</li>
-<li>The score for a testcase in this subtask depends on the maximum number of times C<sub>max</sub> that playRound is called among all games in that testcase. Precisely your score will be:
-	<ul>
-<li>18 points if C<sub>max</sub> ≤ 3;</li>
-<li>14 points if C<sub>max</sub> = 4;</li>
-<li>11 points if C<sub>max</sub> = 5;</li>
-<li>5 points if 6 ≤ C<sub>max</sub> ≤ 14.</li>
-</ul>
-</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (10 Points)</h3>
-<ul>
-<li>In this subtask, the grader will only call the function <code>allValues</code>. This function will be called exactly once per testcase.</li>
-<li>N = 100.</li>
-<li>W = 200.</li>
-<li>You may call <code>playRound</code> at most 700 times.</li>
-</ul>
+<h3>Subtask 4</h3>
+
 </section>
 <section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (53 Points)</h3>
-<ul>
-<li>In this subtask, the grader will only call the function <code>allValues</code>. This function will be called exactly once per testcase.</li>
-<li>N = 100.</li>
-<li>W = 100.</li>
-<li>You may call <code>playRound</code> at most 3200 times.</li>
-<li>The score for a testcase in this subtask depends on the number of times C that <code>playRound</code> is called. Precisely your score will be:
-	<ul>
-<li>53 points if C ≤ 100;</li>
-<li>53 - 8log<sub>2</sub>(C/100) points if 101 ≤ C ≤ 3200. In particular, if C = 3200 your solution will score 13 points.</li>
-</ul>
-</li>
-</ul>
+<h3>Subtask 5</h3>
+
 </section>
-<section data-kind="scoring"><ul>
+<section data-kind="custom" data-custom-id="scoring">
+<ul>
 <li>If <code>playRound</code> is called with an invalid array B, or the number of calls to <code>playRound</code> exceeds the hard limit for any game within a testcase, the entire testcase will be marked as Not Correct, scoring 0.</li>
 <li>If a function does not correctly determine the required properties of Koala's sequence P for a particular game within a testcase, the entire testcase will be marked as Not Correct, scoring 0.</li>
 <li>Both Subtask 4 and Subtask 5 require you to implement the function <code>allValues</code>, with different values of W. You may use this to differentiate the two subtasks in your implementation -- see the template implementation in your language for further details.</li>
-</ul></section>
-<section data-kind="attachment"><ul>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="examples">
+<p>Consider the following sequence P.</p>
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>P<sub>i</sub></th>
+<td>5</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>6</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>Below are a series of example calls made to <code>playRound</code>, and a valid response by the grader to each (note that there may be more than one valid response for any given call to <code>playRound</code>).</p>
+<div>
+<table>
+<thead>
+<tr>
+<th>W</th>
+<th>Sample function call</th>
+<th>Possible grader response</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td><code>playRound([0, 3, 0, 2, 1, 0], R)</code></td>
+<td><code>R = [1, 1, 1, 0, 2, 1]</code></td>
+<td>You place three, two and one blue stone(s) next to items 1, 3 and 4, respectively, and no stones next to items 0, 2 and 5. In reply, Koala places a single red stone next to items 0, 1, 2 and 5 and two red stones next to item 4 with no red stones next to item 3. Thus, she wins items 0, 2, 4 and 5 with a total combined value of 5 + 2 + 6 + 4 = 17, which is the maximum possible.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>playRound([1, 2, 3, 1, 2, 0], R)</code></td>
+<td>Invalid function call. Your program is terminated and marked Not Correct, scoring 0 for this testcase.</td>
+<td>You have placed 1 + 2 + 3 + 1 + 2 = 9 &gt; 6 = W stones, which is invalid.</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>playRound([1, 2, 3, 1, 2, 0], R)</code></td>
+<td><code>R = [2, 3, 0, 2, 3, 1]</code></td>
+<td>You do not need to place all W of your blue stones, and Koala does not need to place all W of her red stones.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>playRound([0, 1, 0, 0, 1, 0], R)</code></td>
+<td><code>R = [1, 0, 1, 1, 2, 1]</code></td>
+<td>If there are multiple possible responses for Koala that maximise her total value, she chooses one that maximises the total number of items that she wins, hence <code>R = [1, 2, 0, 0, 2, 1]</code> is not a valid response.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Feedback for each of the functions that the grader calls below (exactly one per testcase) is provided in the given order as "Sample Data" upon submission. You may call <code>playRound</code> at most 3200 times in each of these 5 testcases.</p>
+<div>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Grader calls</th>
+<th>Expected return value</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>minValue(6, 6)</code></td>
+<td><code>3</code></td>
+<td>P<sub>3</sub> = 1, so item 3 has the minimum value.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>maxValue(6, 6)</code></td>
+<td><code>4</code></td>
+<td>P<sub>4</sub> = 6 = N, so item 4 has the maximum value.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>greaterValue(6, 6)</code></td>
+<td><code>0</code></td>
+<td>P<sub>0</sub> = 5 &gt; 3 = P<sub>1</sub>, so item 0 has a greater value than item 1.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>allValues(6, 12, P)</code></td>
+<td><code>None, P = [5, 3, 2, 1, 6, 4]</code></td>
+<td>The function <code>allValues</code> has no return value, but instead places the correct values in the given array <code>P</code>.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>allValues(6, 6, P)</code></td>
+<td><code>None, P = [5, 3, 2, 1, 6, 4]</code></td>
+<td>Same as the previous function call.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<p>The sample grader reads from standard input in the following format:</p>
+<ul>
+<li>line 1: two integers F, G;</li>
+<li>line 2 to G + 1: each line contains two integers N, W followed by N integers P<sub>0</sub>, P<sub>1</sub>, ..., P<sub>N-1</sub> describing a single game.</li>
+</ul>
+<p>The integer F determines which function the sample grader will call:</p>
+<table>
+<thead>
+<tr>
+<th>F</th>
+<th>Function called</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>1</th>
+<td><code>minValue</code></td>
+</tr>
+<tr>
+<th>2</th>
+<td><code>maxValue</code></td>
+</tr>
+<tr>
+<th>3</th>
+<td><code>greaterValue</code></td>
+</tr>
+<tr>
+<th>4</th>
+<td><code>allValues</code></td>
+</tr>
+</tbody>
+</table>
+<p>The integer G determines how many times the specified function will be called. Each subsequent line describes a game with Koala's sequence.</p>
+<p>The sample grader will write two lines to standard output for each function call. The first line contains the number of times <code>playRound</code> was called.</p>
+<ul>
+<li>If F = 4, the second line contains the contents placed in the array P by your implementation of the function <code>allValues</code>;</li>
+<li>Otherwise, if F = 1, 2 or 3, the second line contains a single integer: the return value of the corresponding function.</li>
+</ul>
+<p>For instance, the fourth testcase in "Sample Data" (which calls <code>allValues</code> with N = 6 and W = 12) can be described with the following sample input file.</p>
+<pre>
+4 1
+6 12 5 3 2 1 6 4</pre>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>첨부</h3>
+<ul>
 <li>public.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2017 1번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

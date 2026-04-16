@@ -18,6 +18,13 @@ JJD
 </pre>
 <pre data-kind="sample-output">0.667
 </pre>
+<div data-kind="sample-explain"><p>Note that Justin has 3 possible moves (note that indicates an empty cell in all explanations below):</p>
+<ul>
+<li>he moves his first piece right, capturing his second piece, and ensuring his loss by having the board appear as JD;</li>
+<li>he moves his second piece right, capturing Donald’s piece and securing victory, with the board as J J;</li>
+<li>or he moves his second piece left, capturing his own piece, but leaving Donald unable to move, thus also winning, with the board as J D.</li>
+</ul>
+<p>Clearly the latter 2 cases are optimal—but since Justin has error factor 3, there is a 1/3 chance that he chooses the option causing him to lose. Thus he wins with probability 2/3.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">2 2
@@ -27,6 +34,17 @@ DD
 </pre>
 <pre data-kind="sample-output">0.000
 </pre>
+<div data-kind="sample-explain"><p>There is no hope for Justin to win.</p>
+<p>To see why, notice that Justin has 4 possible first moves:</p>
+<pre>
+J_    _J    J_    _J
+DD    DD    DJ    JD</pre>
+<p>He can pick any subset of size three from the above moves.</p>
+<p>However, Donald will always pick his most optimal move. Regardless of Justin’s first move, Donald will leave the board in one of the following configurations:</p>
+<pre>
+D_    _J    _D    J_
+_D    D_    D_    _D</pre>
+<p>all of which will cause Justin to lose.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2019 &gt; CCO 2019 1번</p></section>

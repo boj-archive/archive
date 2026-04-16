@@ -75,6 +75,21 @@ sunk
 </pre>
 </div>
 </section>
+<section data-kind="custom" data-custom-id="interact">
+<p>This is an interactive problem. Your submission will be run against an <em>interactor</em>, which reads from the standard output of your submission and writes to the standard input of your submission. This interaction needs to follow a specific protocol:</p>
+<p>The interactor first sends one line with two integers $n$ and $k$ ($5 \le n \le 100$, $1 \le k \le 10$), the size of the grid and the number of ships. It is guaranteed that it is possible to place $k$ aircraft carriers in the grid without overlap.</p>
+<p>Then, your program needs to start firing shots. Each shot is fired by printing one line of the form "$x$ $y$" ($1 \le x,y \le n$), indicating you shoot at position $(x, y)$. The interactor will respond with "<code>hit</code>" if the shot was a hit, "<code>sunk</code>" if the shot caused an aircraft carrier to sink, and "<code>miss</code>" otherwise. If you have shot the same location before, the response will be "<code>miss</code>".</p>
+<p>Once you sink the last aircraft carrier, the interaction will stop and your program must exit.</p>
+<p>The interactor is adaptive: the positions of the ships may be determined during the interaction, and may depend on where you decide to shoot.</p>
+<p>Make sure you flush the buffer after each write.</p>
+<p>A testing tool is provided to help you develop your solution.</p>
+<p>Firing more than $2500$ shots will result in a wrong answer.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>1.in 2.in testing_tool.py</li>
+</ul>
+</section>
 <section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2023 L번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

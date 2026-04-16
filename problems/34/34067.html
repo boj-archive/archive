@@ -14,6 +14,58 @@
 <li>$1 ≤ c ≤ 10^9$</li>
 <li>It is guaranteed that the correct result will be at most $10^{18}$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>9</td><td><p>All the given values ($n$, $b$, $c$, $a[i]$ and $v[i]$) will be at most $200$</p>
+</td></tr><tr><td>2</td><td>16</td><td><p>$n, c ≤ 5000$ and $v[i] ≤ 5000$ for all $0 ≤ i &lt; n$</p>
+</td></tr><tr><td>3</td><td>36</td><td><p>$c ≤ 200\, 000$</p>
+</td></tr><tr><td>4</td><td>17</td><td><p>$a[0] = a[1] = \dots = a[n − 1]$</p>
+</td></tr><tr><td>5</td><td>22</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>You should implement the following procedure.</p>
+<pre>
+long long mow(int n, int c, int b, std::vector&lt;int&gt; &amp;a, std::vector&lt;int&gt; &amp;v);</pre>
+<ul>
+<li>$n$: the number of lanes of the lawn</li>
+<li>$c$: the total capacity of the collector tank</li>
+<li>$b$: the number of seconds to empty the tank</li>
+<li>$a$: vector of length $n$ describing the time it takes to go over each lane</li>
+<li>$v$: vector of length $n$ giving the quantity of grass on each lane</li>
+<li>This procedure should return a single integer, the minimum time to mow the lawn.</li>
+<li>This procedure is called exactly once for each test case.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<p>Example 1</p>
+<p>Consider the following call:</p>
+<pre>
+mow(3, 5, 2, {2, 10, 3}, {2, 4, 6})</pre>
+<p>In this sample, there are $3$ lanes, the collector tank has a capacity of $5$ and it takes $2$ seconds to empty it.</p>
+<p>For this sample, Vlad will mow the first lane in $2$ seconds. The amount of grass in the mower will be $2$. Then he will empty the mower in $2$ seconds. On the first strip, he spends $4$ seconds.</p>
+<p>He will then pass through the second lane. He will mow $4$ units of grass. He will choose not to empty the tank after finishing the second strip. The time spent on the second strip is $10$ seconds.</p>
+<p>For the third strip, he starts mowing. After one unit of grass, his mower fills up, thus he has to go until the end of the strip, empty the mower, then start mowing through third strip again. Keep in mind that after the entire yard is mowed, the mower has to be emptied. The time spent on the third strip is $3 + 2 + 3 + 2 = 10$ seconds.</p>
+<p>In total, he spends $4 + 10 + 10 = 24$ seconds. It can be proven that this is the optimal strategy that Vlad uses to mow the lawn.</p>
+<p>Example 2</p>
+<p>Consider the following call:</p>
+<pre>
+mow(4, 10, 4, {1, 2, 1, 4}, {3, 2, 6, 7})</pre>
+<p>In this sample, there are $4$ lanes, the collector tank has a capacity of $10$ and it takes $4$ seconds to empty it.</p>
+<p>The optimal strategy is just to go over the first $3$ lanes and afterwards the tank will be filled and the vector of grass quantities will be <code>[0, 0, 1, 7]</code>. After that, the tank should be emptied and the last $2$ lanes will be mowed and the tank will be emptied again at the end.</p>
+<p>The total number of seconds will be $a[0] + a[1] + a[2] + b + a[2] + a[3] + b = 17$.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $n$ $c$ $b$</li>
+<li>line $2$: $a[0]$ $a[1]$ $\dots$ $a[n − 1]$</li>
+<li>line $3$: $v[0]$ $v[1]$ $\dots$ $v[n − 1]$</li>
+</ul>
+<p>and outputs the result of the call to <code>mow</code> with the corresponding parameters.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>lawn.h sample-grader.cpp</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2025 &gt; Day 1 3번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

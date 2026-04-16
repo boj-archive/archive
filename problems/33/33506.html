@@ -26,6 +26,9 @@
 </pre>
 <pre data-kind="sample-output">2
 </pre>
+<div data-kind="sample-explain"><p>Regardless of what operations Elsie performs, the table won't change.
+
+								</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">3
@@ -37,6 +40,34 @@
 5 3 4
 6 4 5
 </pre>
+<div data-kind="sample-explain"><p>Here is a possible sequence of operations Elsie might have performed.</p>
+<pre>
+2 3 4
+3 4 5
+4 5 6
+-&gt; (op 1: swap columns 2 and 3)
+2 4 3
+3 5 4
+4 6 5
+-&gt; (op 1: swap columns 1 and 2)
+4 2 3
+5 3 4
+6 4 5
+-&gt; (op 3: swap values 2 and 3)
+4 3 2
+5 2 4
+6 4 5
+-&gt; (op 3: swap values 3 and 4)
+3 4 2
+5 2 3
+6 3 5
+</pre>
+<p>Note: the following is also a possible state of the table after operations of types 1 and 2, but it is not the lexicographically smallest because the second entry of the first row is larger than in the correct answer.</p>
+<pre>
+4 6 5
+3 5 4
+2 4 3
+</pre></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">6

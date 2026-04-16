@@ -33,6 +33,66 @@
 <li>$1 \leq P[i] \leq 10^{15}$ for each $i$ such that $0 \leq i &lt; N$.</li>
 <li>$P[i] &gt; P[i+1]$ for each $i$ such that $0 \leq i &lt; N - 1$.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>4</td><td><p>$N = 2$</p>
+</td></tr><tr><td>2</td><td>3</td><td><p>$P[i] = N - i$ for each $i$ such that $0 \leq i &lt; N$.</p>
+</td></tr><tr><td>3</td><td>14</td><td><p>$P[i] \leq P[i+1] + 2$ for each $i$ such that $0 \leq i &lt; N - 1$.</p>
+</td></tr><tr><td>4</td><td>18</td><td><p>$N = 3$</p>
+</td></tr><tr><td>5</td><td>28</td><td><p>$P[i+1] + P[i+2] \leq P[i]$ for each $i$ such that $0 \leq i &lt; N-2$. &lt;br&gt; $P[i] \leq 2 \cdot P[i+1]$ for each $i$ such that $0 \leq i &lt; N-1$.</p>
+</td></tr><tr><td>6</td><td>33</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="imp">
+<p>You should implement the following procedure.</p>
+<pre>
+<code>void buy_souvenirs(int N, long long P0)
+</code></pre>
+<ul>
+<li>$N$: the number of souvenir types.</li>
+<li>$P0$: the value of $P[0]$.</li>
+<li>This procedure is called exactly once for each test case.</li>
+</ul>
+<p>The above procedure can make calls to the following procedure to instruct Amaru to perform a transaction:</p>
+<pre>
+<code>std::pair&lt;std::vector&lt;int&gt;, long long&gt; transaction(long long M)
+</code></pre>
+<ul>
+<li>$M$: the number of coins handed to the seller by Amaru.</li>
+<li>The procedure returns a pair. The first element of the pair is an array $L$, containing the types of souvenirs that have been bought (in increasing order). The second element is an integer $R$, the number of coins returned to Amaru after the transaction.</li>
+<li>It is required that $P[0] &gt; M \geq P[N-1]$. The condition $P[0] &gt; M$ ensures that Amaru does not buy any souvenir of type $0$, and $M \geq P[N-1]$ ensures that Amaru buys at least one souvenir. If these conditions are not met, your solution will receive the verdict <code>Output isn't correct: Invalid argument</code>. Note that contrary to $P[0]$, the value of $P[N-1]$ is not provided in the input.</li>
+<li>The procedure can be called at most $5000$ times in each test case.</li>
+</ul>
+<p>The behavior of the grader is <strong>not adaptive</strong>. This means that the sequence of prices $P$ is fixed before <code>buy_souvenirs</code> is called.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<p>Consider the following call.</p>
+<pre>
+<code>buy_souvenirs(3, 4)
+</code></pre>
+<p>There are $N = 3$ types of souvenirs and $P[0] = 4$. Observe that there are only three possible sequences of prices $P$: $[4, 3, 2]$, $[4, 3, 1]$, and $[4, 2, 1]$.</p>
+<p>Assume that <code>buy_souvenirs</code> calls <code>transaction(2)</code>. Suppose the call returns $([2], 1)$, meaning that Amaru bought one souvenir of type $2$ and the seller gave him back $1$ coin. Observe that this allows us to deduce that $P = [4, 3, 1]$, since:</p>
+<ul>
+<li>For $P = [4, 3, 2]$, <code>transaction(2)</code> would have returned $([2], 0)$.</li>
+<li>For $P = [4, 2, 1]$, <code>transaction(2)</code> would have returned $([1], 0)$.</li>
+</ul>
+<p>Then <code>buy_souvenirs</code> can call <code>transaction(3)</code>, which returns $([1], 0)$, meaning that Amaru bought one souvenir of type $1$ and the seller gave him back $0$ coins. So far, in total, he has bought one souvenir of type $1$ and one souvenir of type $2$.</p>
+<p>Finally, <code>buy_souvenirs</code> can call <code>transaction(1)</code>, which returns $([2], 0)$, meaning that Amaru bought one souvenir of type $2$. Note that we could have also used <code>transaction(2)</code> here. At this point, in total Amaru has one souvenir of type $1$ and two souvenirs of type $2$, as required.</p>
+</section>
+<section data-kind="custom" data-custom-id="gra">
+<p>Input format:</p>
+<pre>
+<code>N
+P[0] P[1] ... P[N-1]
+</code></pre>
+<p>Output format:</p>
+<pre>
+<code>Q[0] Q[1] ... Q[N-1]
+</code></pre>
+<p>Here $Q[i]$ is the number of souvenirs of type $i$ bought in total for each $i$ such that $0 \leq i &lt; N$.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>souvenirs.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2025 &gt; Day 1 1번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

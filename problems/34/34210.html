@@ -9,6 +9,66 @@
 <li>$1 ≤ Q ≤ 200\, 000$</li>
 <li>$0 ≤ i, j &lt; N$ in each question.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>25</td><td><p>All elements in array $A$ are equal and all elements in array $B$ are equal.</p>
+</td></tr><tr><td>2</td><td>35</td><td><p>$N ≤ 1000$</p>
+</td></tr><tr><td>3</td><td>40</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>The first procedure you should implement is:</p>
+<pre>
+void initialize(std::vector&lt;int&gt; A, std::vector&lt;int&gt; B)</pre>
+<ul>
+<li>$A$, $B$: two arrays of length $N$, the gift of the Quechuas.</li>
+<li>This procedure is called exactly once for each testcase, before any calls to <code>answer_question</code>.</li>
+</ul>
+<p>The second procedure you should implement is:</p>
+<pre>
+int answer_question(int i, int j)</pre>
+<ul>
+<li>$i$, $j$: integers describing a question.</li>
+<li>This procedure is called $Q$ times.</li>
+</ul>
+<p>This procedure should return the sum of $A[i]$ and $B[j]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="exam">
+<p>Consider the following call:</p>
+<pre>
+initialize([2, 1, 3], [0, 7, 8])</pre>
+<p>In this case $N = 3$ and the two arrays gifted to you are $A = [2, 1, 3]$ and $B = [0, 7, 8]$.</p>
+<p>Now consider the following call:</p>
+<pre>
+answer_question(0, 1)</pre>
+<p>This call should return the sum of $A[0] = 2$ and $B[1] = 7$, which is $9$.</p>
+<p>Consider the following call:</p>
+<pre>
+answer_question(2, 2)</pre>
+<p>This call should return $A[2] + B[2] = 3 + 8 = 11$.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>Input format:</p>
+<pre>
+N
+A[0] A[1] ... A[N-1]
+B[0] B[1] ... B[N-1]
+Q
+i[0] j[0]
+i[1] j[1]
+...
+i[Q-1] j[Q-1]</pre>
+<p>Here, $i[k]$ and $j[k]$ ($0 ≤ k &lt; Q$) specify the parameters for each call to <code>answer_question</code>.</p>
+<p>Output Format:</p>
+<pre>
+S[0]
+S[1]
+...
+S[Q-1]</pre>
+<p>Here, $S[k]$ ($0 ≤ k &lt; Q$) is the integer returned by the call <code>answer_question(i[k], j[k])</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>aplusb.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2025 &gt; Practice 1번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

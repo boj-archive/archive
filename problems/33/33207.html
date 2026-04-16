@@ -18,6 +18,69 @@
 <li>The hora has an equal number of participating boys and girls.</li>
 <li>The grader is not adaptive.</li>
 </ul></section>
+<section data-kind="custom" data-custom-id="imple">
+<p>You should implement the following procedure:</p>
+<pre>
+int solve(int N, int K)</pre>
+<ul>
+<li>$N$: the number of participants in the hora.</li>
+<li>$K$: the length of the considered interval.</li>
+<li>This procedure should return $S$, the integer representing the beginning of the interval of length $K$ with the smallest absolute difference between the number of boys and the number of girls dancing in the hora.</li>
+<li>This procedure is called exactly once.</li>
+</ul>
+<p>The above procedure can make calls to the following procedure:</p>
+<pre>
+int ask(int L, int R)</pre>
+<ul>
+<li>$L$: the start index of the queried interval.</li>
+<li>$R$: the end index of the queried interval.</li>
+<li>Returns the number of boys in the queried interval.</li>
+<li>If the number of calls to the <code>ask</code> procedure exceeds $10^5$, the solution will receive a <code>Wrong Answer</code> verdict.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="exam">
+<p>Let's assume that the circle looks as follows:</p>
+<p><img alt="" src="./assets/33207/eb481993-eae6-47f8-977e-aa62753577e3"/></p>
+<p>Note that the circles with the white letter <strong>B</strong> on them represent boys, and the circles with the black letter <strong>G</strong> on them represent girls. Additionally, the number immediately to the right of each circle represents the index of the corresponding person.</p>
+<p>Consider the following call:</p>
+<pre>
+solve(12, 5)</pre>
+<p>In this example, we have $12$ people dancing hora, and we search for the continuous interval of length $5$ with the minimal possible absolute difference between the number of boys and the number of girls. Our program makes a call:</p>
+<pre>
+ask(0, 10)</pre>
+<p>The corresponding answer is $6$, meaning that there are $6$ boys dancing hora in this interval. We can easily deduce from this that there are $5$ girls dancing hora in the same interval.</p>
+<pre>
+ask(0, 4)</pre>
+<p>The corresponding answer is $4$, meaning that there are $4$ boys dancing hora in this interval.</p>
+<pre>
+ask(1, 5)</pre>
+<p>The corresponding answer is $3$, meaning that there are $3$ boys dancing hora in this interval. We can easily deduce that there are $2$ girls dancing hora in the same interval. Since the absolute difference between $3$ and $2$ is $1$, and there can't exist an interval with a smaller absolute difference of length $5$, your program returns $1$, which is the start of this corresponding interval.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>hora.h Makefile manager.cpp stub.c stub.cpp</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $N$, $K$</li>
+<li>line $2$: $A[0], A[1], \dots ,A[N - 1]$, where the array $A$ is a string representing our hidden circle of participants. In particular, if $A[i] = $'<code>X</code>', the corresponding person in our circle is a boy, and if $A[i] = $'<code>Y</code>', the corresponding person in our circle a girl.</li>
+</ul>
+<p>The sample grader outputs each question in the following format:</p>
+<ul>
+<li>line $1$: <code>?</code> $L$ $R$</li>
+</ul>
+<p>The sample grader outputs each answer in the following format:</p>
+<ul>
+<li>line $1$: $x$ boys</li>
+</ul>
+<p>The sample grader outputs the contestant's answer in the following format:</p>
+<ul>
+<li>line $1$: <code>!</code> $S$</li>
+</ul>
+<p>At the end of the interaction, in the last line of the standard output the grader reports the number of calls to the <code>ask</code> procedure made by the contestant.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; European Junior Olympiad in Informatics &gt; eJOI 2024 6번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

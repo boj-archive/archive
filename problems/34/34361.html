@@ -19,6 +19,38 @@
 <li>$N = 1\,000$.</li>
 <li>$0 \le a &lt; b \le N-1$ for all connections.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>8</td><td><p>The tree is a star. That is, all nodes except one are leaves.</p>
+</td></tr><tr><td>2</td><td>9</td><td><p>The tree is a line. That is, all nodes except for two leaf nodes have exactly two adjacent nodes.</p>
+</td></tr><tr><td>3</td><td>21</td><td><p>The tree is a star with lines going out from it. That is, all nodes have either one or two adjacent nodes, except for one that has more than two adjacent nodes.</p>
+</td></tr><tr><td>4</td><td>36</td><td><p>The distance between any two nodes is at most $10$.</p>
+</td></tr><tr><td>5</td><td>26</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div><div><p>For every test group that your program solves correctly, you will receive a score based on the following formula: \[\text{score} = S_g \cdot \left(1 - 0.3 \cdot \log_{10} \max(K, 1) \right),\] where $S_g$ is the maximum score for the test group, and $K$ is the maximum length of Ann's message needed for any test case in the test group. <strong>Your score for each test group will be rounded to the nearest integer.</strong></p>
+<p>The table below shows the number of points, for a few values of $K$, that your program will get if it solves all test groups with that $K$. In particular, to achieve a score of $100$ points, your solution must solve every test case with $K\le 1$.</p>
+<table>
+<tbody>
+<tr>
+<th><strong>K</strong></th>
+<td>$1$</td>
+<td>$5$</td>
+<td>$10$</td>
+<td>$50$</td>
+<td>$100$</td>
+<td>$500$</td>
+<td>$1000$</td>
+</tr>
+<tr>
+<th><strong>Score</strong></th>
+<td>$100$</td>
+<td>$79$</td>
+<td>$70$</td>
+<td>$49$</td>
+<td>$39$</td>
+<td>$20$</td>
+<td>$11$</td>
+</tr>
+</tbody>
+</table>
+</div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">1 7
@@ -86,6 +118,81 @@
 0
 </pre>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="imp">
+<p>This is a multi-run problem, meaning that your program will be executed twice. The first time it is run, it should implement Ann's strategy for the first phase of the game. After that, it should implement Kathrin's strategy for the second phase of the game.</p>
+<p>The first line of the input contains two integers, $P$ and $N$, where $P$ is either $1$ or $2$ (first or second phase), and $N$ is the number of pieces.</p>
+<p>The following input depends on the phase:</p>
+<p><strong>Phase 1</strong>: Ann</p>
+<p>After the first line (described above) the next $N - 1$ lines of the input describe the tree. Each line contains two numbers, $a$ and $b$ ($0 \le a &lt; b \le N-1$), indicating a connection between pieces $a$ and $b$.</p>
+<p>Your program should begin by outputting a binary string with at most $1\,000$ characters, each '\verb@0@' or '\verb@1@', the message written by Ann. Note that to generate a string of length $0$, it should output an empty line.</p>
+<p>After this, it should output $N - 1$ integers $\ell_0, \ell_1, \ldots, \ell_{N-2}$ on separate lines, indicating the order in which Ann wants to remove the leaves of the tree. The order must be such that if the pieces are removed one by one from the tree in this order, the removed piece must always be a leaf, i.e., the tree must always remain connected.</p>
+<p><strong>Phase 2</strong>: Kathrin</p>
+<p>After the first line (described above), the next line of input contains the binary string (Ann's message) from Phase 1.</p>
+<p>After this, there will be $N-1$ rounds of interaction, one for each of Kathrin's moves. </p>
+<p>In the $i$th move, your program should first read two numbers, $a$ and $b$  ($0\le a &lt; b \le N-1$). One of these pieces is the leaf $\ell_i$ in Ann's order, and the other piece is the only remaining piece connected to $\ell_i$. Then, your program should output $\ell_i$, indicating that Kathrin removes this leaf. If your program does not print the correct leaf $\ell_i$, the girls lose the game and your submission will be judged as Wrong Answer for this test case.</p>
+<p>Details.</p>
+<p>If the <em>sum</em> of the running times of the two separate runs of your program exceeds the time limit, your submission will be judged as Time Limit Exceeded.</p>
+<p>Make sure to flush standard output after printing each line, or else your program might be judged as Time Limit Exceeded. In Python, this happens automatically as long as you use <code>input()</code> to read lines. In C++, <code>cout &lt;&lt; endl;</code> flushes in addition to printing a newline; if using printf, use <code>fflush(stdout);</code>.</p>
+<p>Note that correctly reading an empty string can be tricky. The provided templates handle this case correctly.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>For every test group that your program solves correctly, you will receive a score based on the following formula: \[\text{score} = S_g \cdot \left(1 - 0.3 \cdot \log_{10} \max(K, 1) \right),\] where $S_g$ is the maximum score for the test group, and $K$ is the maximum length of Ann's message needed for any test case in the test group. <strong>Your score for each test group will be rounded to the nearest integer.</strong></p>
+<p>The table below shows the number of points, for a few values of $K$, that your program will get if it solves all test groups with that $K$. In particular, to achieve a score of $100$ points, your solution must solve every test case with $K\le 1$.</p>
+<table>
+<tbody>
+<tr>
+<th><strong>K</strong></th>
+<td>$1$</td>
+<td>$5$</td>
+<td>$10$</td>
+<td>$50$</td>
+<td>$100$</td>
+<td>$500$</td>
+<td>$1000$</td>
+</tr>
+<tr>
+<th><strong>Score</strong></th>
+<td>$100$</td>
+<td>$79$</td>
+<td>$70$</td>
+<td>$49$</td>
+<td>$39$</td>
+<td>$20$</td>
+<td>$11$</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="test">
+<p>To facilitate the testing of your solution, we have provided a simple tool that you can download. See 'attachments' at the bottom of the Kattis problem page. The tool is optional to use. Note that the official grader program on Kattis is different from the testing tool.</p>
+<p>To use the tool, create an input file, such as 'sample1.in', which should start with a number $N$ followed by $N-1$ lines describing the tree, in the same format as in Phase 1. For example, for the sample below:</p>
+<pre>
+7
+0 1
+1 2
+2 3
+0 4
+0 6
+1 5
+</pre>
+<p>For Python programs, say <code>solution.py</code> (normally run as <code>pypy3 solution.py</code>):</p>
+<pre>
+python3 testing_tool.py pypy3 solution.py &lt; sample1.in</pre>
+<p>For C++ programs, first compile it (e.g. with <code>g++ -g -O2 -std=gnu++23 -static solution.cpp -o solution.out</code>) and then run:</p>
+<pre>
+python3 testing_tool.py ./solution.out &lt; sample1.in
+</pre>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<p>Note that the sample in this section has $N = 7$ for simplicity and is therefore not a valid test case. Your program is not expected to be able to solve this case. All test cases on the grader will have $N = 1\,000$.</p>
+<p>In the sample, Ann is given the following tree. In the first phase, Ann reads the tree, selects a binary string "<code>0110</code>" to send to Kathrin, and also selects an order $[\ell_0, \ell_1, \ldots \ell_{N-2}] = [5,3,2,6,4,0]$ in which the pieces should be removed from the tree. In the second phase, Kathrin receives the string "<code>0110</code>" that was sent in the first phase. She then receives the pair $(1, 5)$ and decides to remove vertex $5$, which is indeed the leaf. For the next move, she receives the pair $(2, 3)$ and removes the leaf $3$, and so on. The following pictures depict the interactions:</p>
+<p><img alt="" src="./assets/34361/997f7173-2ca1-4d81-bcb6-dde5b561a752"/></p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>testing_tool.py sample1.in</li>
+</ul>
 </section>
 <section data-kind="source"><p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2025 &gt; Day 2 D번</p></section>
 <section data-kind="judge-info"><ul>

@@ -28,10 +28,56 @@
 </ul>
 </li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>7</td><td><p><em>N</em> ≤ 100, <em>M</em> ≤ 200, <em>Q</em> ≤ 100</p>
+</td></tr><tr><td>2</td><td>8</td><td><p><em>N</em> ≤ 3,000, <em>M</em> ≤ 6,000, <em>Q</em> ≤ 3,000</p>
+</td></tr><tr><td>3</td><td>34</td><td><p><em>M</em> = <em>N</em> - 1 and each city is incident to at most 2 roads (the cities are connected in a line)</p>
+</td></tr><tr><td>4</td><td>51</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following function:</p>
+<pre>
+int[] check_validity(int N, int[] X, int[] Y, int[] S, int[] E, int[] L, int[] R)</pre>
+<ul>
+<li><code>N</code>: the number of cities.</li>
+<li><code>X</code> and <code>Y</code>: arrays of length <em>M</em>. For each <em>j</em> (0 ≤ <em>j</em> ≤ <em>M</em> - 1), the city <code>X[j]</code> is directly connected to the city <code>X[j]</code> by a road.</li>
+<li><code>S</code>, <code>E</code>, <code>L</code>, and <code>R</code>: arrays of length <em>Q</em>, representing the trips.</li>
+</ul>
+<p>Note that the values of <em>M</em> and <em>Q</em> are the lengths of the arrays, and can be obtained as indicated in the implementation notice.</p>
+<p>The function <code>check_validity</code> is called exactly once for each test case. This function should return an array <em>A</em> of integers of length <em>Q</em>. The value of <em>A<sub>i</sub></em> (0 ≤ <em>i</em> ≤ <em>Q</em> - 1) must be <code>1</code> if the trip <em>i</em> is possible while satisfying the aforementioned conditions, or <code>0</code> otherwise.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Let <em>N</em> = 6, <em>M</em> = 6, <em>Q</em> = 3, <em>X</em> = [5, 1, 1, 3, 3, 5], <em>Y</em> = [1, 2, 3, 4, 0, 2], <em>S</em> = [4, 4, 5], <em>E</em> = [2, 2, 4], <em>L</em> = [1, 2, 3], and <em>R</em> = [2, 2, 4].</p>
+<p>The grader calls <code>check_validity(6, [5, 1, 1, 3, 3, 5], [1, 2, 3, 4, 0, 2], [4, 4, 5], [2, 2, 4], [1, 2, 3], [2, 2, 4])</code>.</p>
+<p><img alt="" src="./assets/20063/26a42048-1924-4cd0-8c2c-53e5884e23da"/></p>
+<p>For the trip 0, you can travel from the city 4 to the city 2 as follows:</p>
+<ul>
+<li>Start at the city 4 (You are in human form)</li>
+<li>Move to the city 3 (You are in human form)</li>
+<li>Move to the city 1 (You are in human form)</li>
+<li>Transform yourself into wolf form (You are in wolf form)</li>
+<li>Move to the city 2 (You are in wolf form)</li>
+</ul>
+<p>For the trips 1 and 2, you cannot travel between the given cities.</p>
+<p>Hence, your program should return [1, 0, 0].</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line 1: <em>N</em> <em>M</em> <em>Q</em></li>
+<li>line 2 + <em>j</em> (0 ≤ <em>j</em> ≤ <em>M</em> - 1): <em>X<sub>j</sub></em> <em>Y<sub>j</sub></em></li>
+<li>line 2 + <em>M</em> + <em>i</em> (0 ≤ <em>i</em> ≤ <em>Q</em> - 1): <em>S<sub>i</sub></em> <em>E<sub>i</sub></em> <em>L<sub>i</sub></em> <em>R<sub>i</sub></em></li>
+</ul>
+<p>The sample grader prints the return value of <code>check_validity</code> in the following format:</p>
+<ul>
+<li>line 1 + <em>i</em> (0 ≤ <em>i</em> ≤ <em>Q</em> - 1): <em>A<sub>i</sub></em></li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>werewolf.h</li>
 <li>werewolf.cpp</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2018 &gt; Day 1 3번</p><ul><li>문제를 만든 사람: Helia Ziaei, Mohammad Roghani</li></ul></section>
 <section data-kind="judge-info"><ul>

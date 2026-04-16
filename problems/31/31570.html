@@ -24,6 +24,82 @@
 <li>$U[i] \ne V[i]$</li>
 <li>주어지는 $U$와 $V$는 지문 상의 육지 도로 조건을 만족한다.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>6</td><td><p>$N ≤ 5$</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>자신을 제외한 모든 지역과 직접 도로로 연결된 지역이 존재한다.</p>
+</td></tr><tr><td>3</td><td>14</td><td><p>초기 상태에서 지역 건설이 가능한 모든 지역 쌍 $(a, b, c)$에 대해, 서로를 잇는 $3$개의 도로 중 해변 도로가 $1$개 이상 존재한다.</p>
+</td></tr><tr><td>4</td><td>21</td><td><p>$N ≤ 5\, 000$</p>
+</td></tr><tr><td>5</td><td>51</td><td><p>추가적인 제약 조건이 없다.</p>
+</td></tr></tbody></table></div><div><p><code>construct_two_trees</code> 함수가 문제를 올바르게 해결하였을 때, <code>add_vertex</code>의 호출 횟수가 최솟값보다는 크지만 $N$을 넘지 않는 경우 각 부분문제에서 점수의 $40\%$를 획득한다. <code>add_vertex</code>를 $N$번보다 많이 호출하는 경우 점수를 얻지 못한다. 제약 조건 아래에서 <code>add_vertex</code>를 $N$번 이하로 호출하여 좋은 도로망을 구성할 수 있음은 증명할 수 있다.</p>
+</div></section>
+<section data-kind="custom" data-custom-id="impl">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 아래 함수들을 구현해야 한다.</p>
+<pre>
+void construct_two_trees(int N, std::vector&lt;int&gt; U, std::vector&lt;int&gt; V)</pre>
+<ul>
+<li>$U$, $V$: 크기가 $N - 3$인 정수 배열. 모든 정수 $0 ≤ i ≤ N - 4$에 대해, $U[i]$번 지역과 $V[i]$번 지역을 잇는 육지 도로가 존재한다.</li>
+<li>이 함수는 단 한 번만 호출되며, 여러분은 이 함수 내에서 추후에 정의될 <code>add_vertex</code> 함수를 호출하여 지역을 건설하고, 도로를 공유하지 않는 두 트리를 찾아 <code>report</code> 함수를 호출하여야 한다.</li>
+</ul>
+<pre>
+int add_vertex(int a, int b, int c)</pre>
+<ul>
+<li>이 함수는 지역 $a$, $b$, $c$ 에 대한 지역 건설을 나타낸다.</li>
+<li>함수 실행 이전에 지역 $a$, $b$, $c$ 중 임의의 두 지역을 뽑아도 도로로 직접 연결되어 있어야 한다.</li>
+<li>동일한 세 지역에 대해 이 함수를 두 번 이상 호출하지 않아야 한다. 다시 말해, 지역 건설에서 사용한 집합 $\{a, b, c\}$는 매 호출마다 서로 달라야 한다.</li>
+<li>이 함수는 새로 건설된 지역의 번호를 반환한다. 즉, 이 함수가 $j$번째로 실행될 때, $N -1+j$를 반환한다.</li>
+<li>이 함수는 <code>report</code> 함수가 한 번이라도 호출된 이후에는 호출되지 않아야 한다.</li>
+</ul>
+<pre>
+void report(std::vector&lt;std::array&lt;int, 2&gt; &gt; tree)</pre>
+<ul>
+<li>이 함수는 도로망에서 트리를 찾아 보고하는 함수이다.</li>
+<li>이 함수는 <code>construct_two_trees</code> 함수에서 모든 <code>add_vertex</code> 함수의 호출이 종료된 후에 정확히 $2$회 호출되어야 한다.</li>
+<li>파라미터 <code>tree</code>의 각 원소는 도로가 잇는 두 지역의 번호를 담고 있는 <code>std::array&lt;int, 2&gt;</code>여야 한다. 이 때, 두 지역의 번호의 순서는 어떻게 하여도 상관 없다.</li>
+<li>두 번의 호출이 <code>report(</code>$T_1$<code>)</code>, <code>report(</code>$T_2$<code>)</code>일 때, $T_1$과 $T_2$는 도로를 공유하지 않아야 하며 $1 ≤ k ≤ 2$에 대해 $T_k$의 간선들만을 통해 <code>add_vertex</code>로 생긴 지역들을 포함해 모든 지역들을 오고갈 수 있어야 한다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p><code>construct_two_trees</code> 함수가 문제를 올바르게 해결하였을 때, <code>add_vertex</code>의 호출 횟수가 최솟값보다는 크지만 $N$을 넘지 않는 경우 각 부분문제에서 점수의 $40\%$를 획득한다. <code>add_vertex</code>를 $N$번보다 많이 호출하는 경우 점수를 얻지 못한다. 제약 조건 아래에서 <code>add_vertex</code>를 $N$번 이하로 호출하여 좋은 도로망을 구성할 수 있음은 증명할 수 있다.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<h3>예제 1</h3>
+<p>$N = 4$, $U = [0]$, $V = [2]$인 경우를 생각해 보자.</p>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+construct_two_trees(4, [0], [2])</pre>
+<p>그 후 <code>add_vertex(0, 2, 3)</code>을 호출했을 떄, 도로망은 다음과 같은 상태이다.</p>
+<p><img alt="" src="./assets/31570/688e888b-d80b-41e8-809f-986ebf9d6933"/></p>
+<p>그 후 <code>report([[0,1],[0,2],[0,3],[4,2]])</code>와 <code>report([[4,0],[3,4],[2,3],[2,1]])</code>을 차례로 호출하면 이는 올바르게 두 트리를 report한 실행이다. 호출한 두 트리를 각각 빨간색과 파란색으로 나타내면 아래 그림과 같다.</p>
+<p><img alt="" src="./assets/31570/16fc813d-2ce4-493c-842a-a8cb293db14a"/></p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line $1$: $N$</li>
+<li>Line $2 + i$ ($0 ≤ i ≤ N - 4$): $U[i]$ $V[i]$</li>
+</ul>
+<p>Sample grader는 다음과 같은 형식으로 출력한다.</p>
+<p>먼저, <code>report</code> 함수가 호출될 때마다 그레이더는 다음과 같이 출력한다.</p>
+<ul>
+<li>Line $1$: 정수 $k$. 함수 <code>report</code>의 $k$번째 호출임을 뜻한다.</li>
+<li>Line $2$: 트리의 도로 수 $M$</li>
+<li>Line $2 + i$ ($1 ≤ i ≤ M$): 트리의 $i$번째 도로의 양 끝점 번호 $A[i]$ $B[i]$</li>
+</ul>
+<p>그 후, <code>construct_two_trees</code> 함수의 실행이 모두 종료된 뒤 그레이더는 <code>add_vertex</code> 함수의 호출에 대한 정보를 다음과 같이 출력한다</p>
+<ul>
+<li>Line $1$: <code>add_vertex</code> 함수의 총 호출 횟수 $K$</li>
+<li>Line $1 + i$ ($1 ≤ i ≤ K$): <code>add_vertex</code> 함수의 $i$번째 호출의 파라미터 $A[i]$ $B[i]$ $C[i]$</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<h3>첨부</h3>
+<ul>
+<li>island.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2024 &gt; 2차 선발고사 1번</p><ul><li>문제를 만든 사람: ainta</li></ul></section>
 <section data-kind="judge-info"><ul>

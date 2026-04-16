@@ -28,54 +28,59 @@ the lines are(
 </div>
 </section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (11 Points)</h3>
-<ul>
-<li>$N = 1$</li>
-<li>$Q_{min} = 10\,000$, $Q_{max} = 10\,000$</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (13 Points)</h3>
-<ul>
-<li>$N = 2$</li>
-<li>$Q_{min} = 10\,000$, $Q_{max} = 10\,000$</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (7 Points)</h3>
-<ul>
-<li>$N = 3$</li>
-<li>$Q_{min} = 10\,000$, $Q_{max} = 10\,000$</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (19 Points)</h3>
-<ul>
-<li>$−500 ≤ a_i , b_i ≤ 500$</li>
-<li>$Q_{min} = 402$, $Q_{max} = 10\,000$</li>
-</ul>
+<h3>Subtask 4</h3>
+
 </section>
 <section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (23 Points)</h3>
-<ul>
-<li>$N ≤ 30$</li>
-<li>$Q_{min} = 402$, $Q_{max} = 10\,000$</li>
-</ul>
+<h3>Subtask 5</h3>
+
 </section>
 <section data-kind="subtask" data-index="6">
-<h3>Subtask 6 (27 Points)</h3>
-<ul>
-<li>$Q_{min} = 402$, $Q_{max} = 10\,000$</li>
-</ul>
+<h3>Subtask 6</h3>
+
 </section>
-<section data-kind="scoring"><p>To compute the score for a test, proceed as follows:</p>
+<section data-kind="custom" data-custom-id="protocol">
+<p>The contestant must implement one function:</p>
+<pre>
+void solve(int subtask_id, int N);</pre>
+<p>This function will be called <strong>exactly once</strong>, at the beginning of the interaction. $N$ is the number of <em>golden nice lines</em> hidden on the island.</p>
+<p>This function is able to call another function, but <strong>no more than $Q_{max}$ times</strong>:</p>
+<pre>
+long double query(long double x, long double y);</pre>
+<p>The contestant must only call this function with arguments such that $−10^{12} ≤ x, y ≤ 10^{12}$.</p>
+<p>It returns the result of the <em>lineometer</em> when applied to a point with Cartesian coordinates $(x, y)$ – i.e. the sum of the distances from point $(x, y)$ to each of the $N$ <em>golden nice lines</em>. Note that the <em>golden nice lines</em> themselves will not be provided, as it is the contestant’s objective to find them.</p>
+<p>When the contestant finds the $N$ <em>golden nice lines</em>, they must call the function:</p>
+<pre>
+void the_lines_are(std::vector&lt;int&gt; a, std::vector&lt;int&gt; b);</pre>
+<p>Where <code>a[i]</code> and <code>b[i]</code> must describe the <code>i</code><sup>th</sup> <em>golden nice line</em>, for $0 ≤ i &lt; N$. The contestant may return the lines in any order.</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>To compute the score for a test, proceed as follows:</p>
 <ul>
 <li>Let $Q$ be the number of times the <code>query</code> function has been called.</li>
 <li>If $Q &gt; Q_{max}$, or if the <em>golden nice lines</em> have not been correctly reported, then the score for the test will be $0$.</li>
 <li>If $Q ≤ Q_{min}$, then the score for the test will be $1$.</li>
 <li>Otherwise, the score for the test will be $1 − 0.7 · \frac{Q−Q_{min}}{Q_{max}−Q_{min}}$.</li>
 </ul>
-<p>To compute the score for a subtask, take the minimum score awarded for each of the tests in that subtask and then multiply it by the total number of points for the subtask.</p></section>
+<p>To compute the score for a subtask, take the minimum score awarded for each of the tests in that subtask and then multiply it by the total number of points for the subtask.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>compile.sh grader.cpp input.txt nice_lines.cpp nice_lines.h</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Romanian Master of Informatics &gt; Romanian Master of Informatics 2020 4번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

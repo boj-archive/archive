@@ -23,10 +23,77 @@
 <li>$0 \leq u \leq n-1$ and $0 \leq v \leq n-1$</li>
 <li>There is no teleporter from the planet $u$ to the planet $v$ before adding the teleporter $(u,v)$.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>2</td><td><p>$n = k$, $n \leq 100$, $m \le 300$</p>
+</td></tr><tr><td>2</td><td>10</td><td><p>$n \leq 100$, $m \le 300$</p>
+</td></tr><tr><td>3</td><td>18</td><td><p>$n \leq 1\,000$, $m \leq 5\,000$</p>
+</td></tr><tr><td>4</td><td>30</td><td><p>$n \leq 30\,000$, $m \leq 50\,000$, $k \leq 1\,000$</p>
+</td></tr><tr><td>5</td><td>40</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedures:</p>
+<pre>
+<code>init(int n, int k)
+</code></pre>
+<ul>
+<li>$n$: the number of planets.</li>
+<li>$k$: the number of special planets.</li>
+<li>This procedure is called exactly once, before any calls to <code>add_teleporter</code>.</li>
+</ul>
+<pre>
+<code>int add_teleporter(int u, int v)
+</code></pre>
+<ul>
+<li>$u$ and $v$: the starting and the ending planet of the added teleporter.</li>
+<li>This function is called at most $m$ times (for the value of $m$, see Constraints).</li>
+<li>This function should return $1$ if, after the teleporter $(u,v)$ is added, the tourist can get infinite number of stamps. Otherwise, this function should return $0$.</li>
+<li>Once this function returns $1$, your program will be terminated.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p>Consider the following call:</p>
+<pre>
+<code>init(6, 3)
+</code></pre>
+<p>In this example, there are $6$ planets and $3$ special planets. The planets $0$, $1$, and $2$ are special planets. The starting teleporters are $(0, 1)$ and $(1, 2)$.</p>
+<p>Suppose that the grader calls:</p>
+<ul>
+<li>(0) <code>add_teleporter(3, 4)</code>: You should return $0$.</li>
+<li>(1) <code>add_teleporter(5, 0)</code>: You should return $0$.</li>
+<li>(2) <code>add_teleporter(4, 5)</code>: You should return $0$.</li>
+<li>(3) <code>add_teleporter(5, 3)</code>: You should return $0$.</li>
+<li>(4) <code>add_teleporter(1, 4)</code>: At this point it is possible to get infinite number of stamps. For example, the tourist starts in the planet $0$, goes to the planets $1, 4, 5, 0, 1, 4, 5, 0, \ldots$ in this order. Hence, you should return $1$, and your program will be terminated.</li>
+</ul>
+<p>The following figure illustrates this example. The special planets and the starting teleporters are shown in bold. Teleporters added by <code>add_teleporter</code> are labeled from $0$ through $4$, in order.</p>
+<p><img alt="" src="./assets/25266/f8a2e1f9-7ac2-41c4-8436-156194c914a2"/></p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<p>Consider the following call:</p>
+<pre>
+<code>init(4, 2)
+</code></pre>
+<p>In this example, there are $4$ planets and $2$ special planets. The planets $0$ and $1$ are special planets. The starting teleporter is $(0, 1)$.</p>
+<p>Suppose that the grader calls:</p>
+<ul>
+<li><code>add_teleporter(1, 1)</code>: after adding the teleporter $(1,1)$, it is possible to get infinite number of stamps. For example, the tourist starts in the planet $1$, and enters the planet $1$ infinitely many times using the teleporter $(1,1)$. Hence, you should return $1$, and your program will be terminated.</li>
+</ul>
+<p>Another sample input/output is also available in the attachment package.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $\,\, n\,m\,k$</li>
+<li>line $2 + i$ ($0 \leq i \leq m-1$): $\,\, u[i]\,v[i]$</li>
+</ul>
+<p>The sample grader first calls <code>init</code>, and then <code>add_teleporter</code> for $u = u[i]$ and $v = v[i]$ for $i = 0, 1,\ldots,m-1$ in order.</p>
+<p>It prints the index of the first call to <code>add_teleporter</code> which returns $1$ (which is between $0$ and $m-1$, inclusive), or $m$ if all calls to <code>add_teleporter</code> return $0$.</p>
+<p>If some call to <code>add_teleporter</code> returns an integer other than $0$ or $1$, the sample grader prints $-1$ and your program is terminated immediately.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>compile_cpp.sh game.cpp game.h grader.cpp run_cpp.sh</li>
 <li>sample-01.in sample-01.out sample-02.in sample-02.out sample-03.in sample-03.out</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2022 B번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

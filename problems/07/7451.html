@@ -44,6 +44,19 @@ The launderer gives back batch 0.
 The launderer gives ticket 6.
 The launderer gives ticket 10.
 </pre>
+<div data-kind="sample-explain"><p>In that case, N = 22. The starting position looks like</p>
+<p><img alt="" src="./assets/7451/4d644dea-fdc6-444d-bcb4-eba54d941e90"/></p>
+<p>We first read “<code>D 1</code>” and the program looks for a zone with three hooks free in a row. Since the rail is empty, we select hooks 0, 1, 2 and we store the cloth on hook 1 (hooks 0 and 2 are separators and remain empty). The rail moves and stops when 2 is in front of the mark. So the position is exactly</p>
+<p><img alt="" src="./assets/7451/6f92ee8b-2f53-4c9f-8c53-2f60dea360fd"/></p>
+<p>A ticket is given and we write “<code>The launderer gives ticket 0.</code>” in the output file. Next we read “<code>D 3</code>” and we look for an empty zone with 5 hooks, this corresponds to a zone starting at hook 2 (used as a separator), which enables us to store the three clothes on hooks 3, 4, 5; which brings hook 6 in front of the mark:</p>
+<p><img alt="" src="./assets/7451/55dd745d-c943-4d63-a3a8-f787b3dac6a3"/></p>
+<p>We write “<code>The launderer gives ticket 2.</code>” in the output file. When the customer asks for “<code>W 0</code>” the rail comes back to hook 0</p>
+<p><img alt="" src="./assets/7451/a1b88651-6af3-415f-8082-93c3816e4ef9"/></p>
+<p>and we write “<code>0 is freed.</code>” and “<code>1 is freed.</code>” in the output file. When we get “<code>D 3</code>” clothes are stored on hooks 7, 8, 9 (6 and 10 are separators)</p>
+<p><img alt="" src="./assets/7451/833f005e-904b-47f4-9e7e-ffba1b0b58a7"/></p>
+<p>and we write “<code>The launderer gives ticket 6.</code>” in the output file. The last deposit is “<code>D 11</code>” which yields to</p>
+<p><img alt="" src="./assets/7451/eccdeb0a-2482-4c4d-a4f9-e8801a77c36a"/></p>
+<p>and we write “<code>The launderer gives ticket 10.</code>” in the output file.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">7

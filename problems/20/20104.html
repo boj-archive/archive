@@ -6,11 +6,71 @@
 <li>1 ≤ <em>N</em> ≤ 100</li>
 <li>1 ≤ |<em>s</em>| ≤ 20 (Here |<em>s</em>| is the length of the string <em>s</em>.)</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>60</td><td><p><em>N</em> ≤ 10</p>
+</td></tr><tr><td>2</td><td>40</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure and function:</p>
+<pre>
+init(int N)</pre>
+<ul>
+<li>This procedure is called only once, before any calls to <code>convert</code>.</li>
+<li><code>N</code>: the number of names in the record.</li>
+</ul>
+<pre>
+string convert(string s)</pre>
+<ul>
+<li>This function is called <em>N</em> times after <code>init</code> is called.</li>
+<li><code>s</code>: the name in the record.</li>
+<li>This function should convert uppercase letters in the string <code>s</code> to lowercase, and return the result <code>t</code>.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<pre>
+init(3)</pre>
+<p>There are 3 names on the record in this example. Then the grader makes the following procedure calls:</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>convert("WatanabE")</code></td>
+<td>"watanabe"</td>
+</tr>
+<tr>
+<td><code>convert("ITO")</code></td>
+<td>"ito"</td>
+</tr>
+<tr>
+<td><code>convert("YamaMoto")</code></td>
+<td>"yamamoto"</td>
+</tr>
+</tbody>
+</table>
+<p>The files <code>sample-01-in.txt</code> and <code>sample-01-out.txt</code> in the zipped attachment package correspond to this example. Other sample inputs/outputs are also available in the package.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line 1: <em>N</em></li>
+<li>line 1 + <em>i</em> (1 ≤ <em>i</em> ≤ <em>N</em>): <em>s<sub>i</sub></em></li>
+</ul>
+<p>The sample grader first calls <code>init(N)</code>, and then <code>convert(s)</code> for <code>s</code> = <em>s<sub>i</sub></em> (<em>i</em> = 1, 2, ..., <em>N</em>). It prints the return values of <code>convert</code> in the following format (Now, <em>t<sub>i</sub></em> is the return value of <code>convert(s)</code> for <code>s</code> = <em>s<sub>i</sub></em>):</p>
+<ul>
+<li>line <em>i</em> (1 ≤ <em>i</em> ≤ <em>N</em>): <em>t<sub>i</sub></em></li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>cpp: grader.cpp timecard.cpp timecard.h</li>
 <li>in: sample-01.txt sample-02.txt</li>
 <li>out: sample-01.txt sample-02.txt</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2018 &gt; Practice 3번</p></section>
 <section data-kind="judge-info"><ul>

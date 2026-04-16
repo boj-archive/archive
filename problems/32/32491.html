@@ -9,6 +9,206 @@
 <li>$15 \leq N \leq 50\ 000$</li>
 <li>$1 \leq T \leq 2$</li>
 </ul></section>
+<section data-kind="custom" data-custom-id="imp">
+<p>Your function <code>play</code> must have the following format:</p>
+<p><code>std::vector&lt;int&gt; play (int N, int T);</code></p>
+<p>It will be called only once during one execution of the program with two parameters: the number of pictures $N$ and the number of Reni's pictures - $T\ ( T\in \{1,2\} )$. The function should return the indices of the one or two Reni's pictures. Their order does not matter.</p>
+<p>For communication with the jury's program you should use the following function:</p>
+<p><code>std::string guess (std::vector&lt; std::vector&lt;int&gt; &gt;&amp; questions);</code></p>
+<p>As a parameter, it receives a group of questions, each containing a set of picture numbers. For example, if Alex wants to ask $2$ questions and the first one is about the pictures $1$ and $2$, and the second one is about the pictures $2$ and $3$, it should be given $\{\ \{1,2\},\ \{2,3\}\ \}$. It is allowed to have "empty"{} questions that ask nothing (passing $\{ \{\ \},\ \{2,3\}\ \}$ as a parameter). They <strong> will not count</strong> towards the total number of questions used.</p>
+<p>The function returns a string composed of $0$ and $1$, indicating "no" and "yes" answers to the questions, respectively. Suppose you asked $M$ questions in a group. They are numbered with the numbers $0$ through $M-1$ in the order in which you submitted them, and correspond to the indices of answers in the string.</p>
+<p>You must submit to the system a file <code>twins.cpp</code> that contains the function <code>play</code>. It can also contain other code, functions, and global variables, but it must not contain the <code>main</code> function. Also, you should not read from the standard input or print to the standard output. Your program must include the header file <code>twins.h</code> by instruction to the preprocessor:</p>
+<p><code>#include "twins.h"</code></p>
+</section>
+<section data-kind="custom" data-custom-id="scor">
+<p>Each test receives a score that is a fractional number between 0 and 1 inclusive. If a test has a positive score, it is considered a successful test for your solution. Because Nora and Reni encourage even suboptimal games, they use the following scoring system.</p>
+<p>Let $C$ be the number of calls to the function <code>guess</code>. The evaluation with respect to $C$ for <strong>all tests</strong> is as follows:</p>
+<table>
+<tbody>
+<tr>
+<th><strong>Percentage $P_C$</strong></th>
+<th>$C$</th>
+</tr>
+<tr>
+<td>$100$</td>
+<td>$ =1 $</td>
+</tr>
+<tr>
+<td>$60$</td>
+<td>$ \leq 3 $</td>
+</tr>
+<tr>
+<td>$15$</td>
+<td>$ \leq 17 $</td>
+</tr>
+<tr>
+<td>$10$</td>
+<td>$ \leq 34 $ </td>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$ &gt;34 $</td>
+</tr>
+</tbody>
+</table>
+<p>Let $L$ be the total number of questions you used across all calls to the <code>guess</code> function.</p>
+</section>
+<section data-kind="custom" data-custom-id="scor1">
+<p>When $T=1$ there are two types of tests. In the first $N\in [15,30]$ (the first table), and in the second $N=50\ 000$ (the second table). The evaluation with respect to $L$ in tests when $T=1$ is as follows:</p>
+<div>
+<div>
+<table>
+<tbody>
+<tr>
+<th><strong><strong>Percentage $P_L$</strong></strong></th>
+<th>$L$</th>
+</tr>
+<tr>
+<td>$100$</td>
+<td>$ \leq 10 $</td>
+</tr>
+<tr>
+<td>$10$</td>
+<td>$ \leq 30$</td>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$ &gt;30$</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<table>
+<tbody>
+<tr>
+<th><strong><strong>Percentage $P_L$</strong></strong></th>
+<th>$L$</th>
+</tr>
+<tr>
+<td>$100$</td>
+<td>$ \leq 16 $</td>
+</tr>
+<tr>
+<td>$100-\frac{L-16}{50-16}\times 20$</td>
+<td>$ \leq 50 $</td>
+</tr>
+<tr>
+<td>$80-(\frac{L-50}{2000-50})^{0.4}\times 35$</td>
+<td>$ \leq 2000 $</td>
+</tr>
+<tr>
+<td>$45-(\frac{L-2000}{50000-2000})^{0.3}\times 40$</td>
+<td>$ \leq 50\ 000$</td>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$ &gt; 50\ 000$</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section data-kind="custom" data-custom-id="scor2">
+<p>When $T=2$ in all tests $N=50\ 000$. The evaluation with respect to $L$ in tests when $T=2$ is as follows:</p>
+<table>
+<tbody>
+<tr>
+<th><strong>Percentage $P_L$</strong></th>
+<th>$L$</th>
+</tr>
+<tr>
+<td>$100$</td>
+<td>$ \leq 152 $</td>
+</tr>
+<tr>
+<td>$100-(\frac{L-152}{260-152})^{0.5}\times 15$</td>
+<td>$ \leq 260 $</td>
+</tr>
+<tr>
+<td>$85-\frac{L-260}{290-260}\times 10$</td>
+<td>$ \leq 290 $</td>
+</tr>
+<tr>
+<td>$75-(\frac{L-290}{550-290})^{0.3}\times 10$</td>
+<td>$ \leq 550$</td>
+</tr>
+<tr>
+<td>$65-(\frac{L-550}{2000-550})^{0.6}\times 20$</td>
+<td>$ \leq 2000 $</td>
+</tr>
+<tr>
+<td>$45-(\frac{L-2000}{50000-2000})^{0.3}\times 40$</td>
+<td>$ \leq 50\ 000$</td>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$ &gt; 50\ 000$</td>
+</tr>
+</tbody>
+</table>
+<p>If you make an invalid action or do not guess the pictures correctly, you will get score $0$ for the test. Otherwise, the score is equal to $P_C \times P_L$. For example, on a test with $T=2$, if $L = 2000$ and $P = 3$, your score will be $45\% \times 60\% = 0.27$.</p>
+</section>
+<section data-kind="custom" data-custom-id="exa">
+<table>
+<tbody>
+<tr>
+<th>Participant’s function</th>
+<th>Jury’s program</th>
+</tr>
+<tr>
+<td> </td>
+<td><code>play(6, 1)</code></td>
+</tr>
+<tr>
+<td><code>guess({ {1,2,3}, {4,5,6} })</code></td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td><code>guess({ {1}, {2}, {3} })</code></td>
+<td><code>010</code></td>
+</tr>
+<tr>
+<td><code>return {2}</code></td>
+<td><code>Correct!</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr>
+<th>Participant’s function</th>
+<th>Jury’s program</th>
+</tr>
+<tr>
+<td> </td>
+<td><code>play(6, 2)</code></td>
+</tr>
+<tr>
+<td><code>guess({ {1,2}, {3,4}, {5,6} })</code></td>
+<td><code>011</code></td>
+</tr>
+<tr>
+<td><code>guess({ {3}, {5} })</code></td>
+<td><code>01</code></td>
+</tr>
+<tr>
+<td><code>return {5,4}</code></td>
+<td><code>Correct!</code></td>
+</tr>
+</tbody>
+</table>
+<p>Let's look at the first example. After the first two questions which are asked at once, we know that the requested picture is among the first $3$. Similarly, with the last $3$ questions, we find out exactly which one it is.</p>
+</section>
+<section data-kind="custom" data-custom-id="local">
+<p>The file <code>Lgrader.cpp</code> is provided for local testing. Put your <code>twins.cpp</code> file together with <code>Lgrader.cpp</code> and <code>twins.h</code> into one folder and compile the three files together. This will give you a program to check the correctness of your function. The program will require two numbers on the first line $-$ $N$ and $T$. On the next line the program requires the numbers of the pictures that are of Reni. The program will display in detail the steps when performing this test. To change this, you can change the value of the <code>DETAILS</code> constant at the beginning of the code. You can modify this file as you wish.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>Lgrader.cpp twins.cpp twins.h</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2024 &gt; Junior 2번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

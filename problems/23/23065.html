@@ -18,6 +18,13 @@
 <section data-kind="output"><p>If there is no successful strategy for Ankica, simply output "<code>NO</code>" in the first line and terminate the program.</p>
 <p>Otherwise, you should output "<code>YES</code>" in the first line.</p>
 <p>The second line should contain the number $k$ from the task description. The third line should contain $k$ numbers $a_1, a_2, \dots , a_k$ from the task description.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>12</td><td><p>$1 \le N \le 20$</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>$1 \le N \le 1\,000$, $M = N - 1$, each node $u = 1, \dots , N - 1$ is connected to node $u + 1$</p>
+</td></tr><tr><td>3</td><td>80</td><td><p>$1 \le N \le 1\,000$</p>
+</td></tr></tbody></table></div><div><p>If your program correctly outputs "<code>YES</code>" on the first line on a specific test case, but fails to provide a successful strategy, that test case will be scored with 50% of the points allocated for the subtask it is a part of.</p>
+<p>If your program correctly outputs "<code>YES</code>" on the first line and provides a successful, but not optimal strategy, that test case will be scored with 75% of the points allocated for the subtask it belongs to. Additionally, in order to score these points, the number of turns ($k$) in the outputted strategy must be at most $5N$. It can be proved that the number of turns in the optimal strategy doesn’t exceed $5N$.</p>
+<p>The score for each subtask equals to the smallest score obtained by one of its test cases.</p>
+</div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">7 6
@@ -32,6 +39,8 @@
 2
 1 1
 </pre>
+<div data-kind="sample-explain"><p><img alt="" src="./assets/23065/e30e3247-5fd5-408b-987b-8847a9627946"/></p>
+<p>If Branko is initially located at node 1, he will be caught on the first turn. Otherwise, he will be caught on the second turn.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">6 6
@@ -44,7 +53,14 @@
 </pre>
 <pre data-kind="sample-output">NO
 </pre>
+<div data-kind="sample-explain"><p><img alt="" src="./assets/23065/57f0f4c5-d227-484f-9d87-ac778293e273"/></p>
+<p>Let Branko’s initial location be among nodes 1, 2 or 3, and different from $a_1$. Each of these nodes is connected to the other two, so Branko has two options to move to during each turn. At least one option must be safe, so Ankica has no successful strategy.</p></div>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>If your program correctly outputs "<code>YES</code>" on the first line on a specific test case, but fails to provide a successful strategy, that test case will be scored with 50% of the points allocated for the subtask it is a part of.</p>
+<p>If your program correctly outputs "<code>YES</code>" on the first line and provides a successful, but not optimal strategy, that test case will be scored with 75% of the points allocated for the subtask it belongs to. Additionally, in order to score these points, the number of turns ($k$) in the outputted strategy must be at most $5N$. It can be proved that the number of turns in the optimal strategy doesn’t exceed $5N$.</p>
+<p>The score for each subtask equals to the smallest score obtained by one of its test cases.</p>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2021 &gt; Day 1 3번</p></section>
 <section data-kind="judge-info"><ul>

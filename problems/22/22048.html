@@ -33,9 +33,122 @@
 <li>$q \le 4000$</li>
 <li>$0 \le a[i] \le 2^k - 1$ (for all $0 \le i \le n - 1$)</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$s = 0$, $n = 2$, $k \le 2$, $q = 1000$</p>
+</td></tr><tr><td>2</td><td>11</td><td><p>$s = 0$, $n = 2$, $k \le 2$, $q = 20$</p>
+</td></tr><tr><td>3</td><td>12</td><td><p>$s = 0$, $q = 4000$</p>
+</td></tr><tr><td>4</td><td>25</td><td><p>$s = 0$, $q = 150$</p>
+</td></tr><tr><td>5</td><td>13</td><td><p>$s = 1$, $n \le 10$, $q = 4000$</p>
+</td></tr><tr><td>6</td><td>29</td><td><p>$s = 1$, $q = 4000$</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+void construct_instructions(int s, int n, int k, int q)</pre>
+<ul>
+<li>$s$: type of task.</li>
+<li>$n$: number of integers in the input.</li>
+<li>$k$: number of bits in each input integer.</li>
+<li>$q$: maximum number of instructions allowed.</li>
+<li>This procedure is called exactly once and should construct a sequence of instructions to perform the required task.</li>
+</ul>
+<p>This procedure should call one or more of the following procedures to construct a sequence of instructions:</p>
+<pre>
+void append_move(int t, int y)
+void append_store(int t, bool[] v)
+void append_and(int t, int x, int y)
+void append_or(int t, int x, int y)
+void append_xor(int t, int x, int y)
+void append_not(int t, int x)
+void append_left(int t, int x, int p)
+void append_right(int t, int x, int p)
+void append_add(int t, int x, int y)</pre>
+<ul>
+<li>Each procedure appends a $move(t, y)$, $store(t, v)$, $and(t, x, y)$, $or(t, x, y)$, $xor(t, x, y)$, $not(t, x)$, $left(t, x, p)$, $right(t, x, p)$ or $add(t, x, y)$ instruction to the program, respectively.</li>
+<li>For all relevant instructions, $t$, $x$, $y$ must be at least $0$ and at most $m - 1$.</li>
+<li>For all relevant instructions, $t$, $x$, $y$ are not necessarily pairwise distinct.</li>
+<li>For $left$ and $right$ instructions, $p$ must be at least $0$ and at most $b$.</li>
+<li>For $store$ instructions, the length of $v$ must be $b$.</li>
+</ul>
+<p>You may also call the following procedure to help you in testing your solution:</p>
+<pre>
+void append_print(int t)</pre>
+<ul>
+<li>Any call to this procedure will be ignored during the grading of your solution.</li>
+<li>In the sample grader, this procedure appends a $print(t)$ operation to the program.</li>
+<li>When the sample grader encounters a $print(t)$ operation during the execution of a program, it prints $n$ $k$-bit integers formed by the first $n \cdot k$ bits of register $t$ (see "Sample Grader" section for details).</li>
+<li>$t$ must satisfy $0 \le t \le m - 1$.</li>
+<li>Any call to this procedure does not add to the number of constructed instructions.</li>
+</ul>
+<p>After appending the last instruction, <code>construct_instructions</code> should return. The program is then evaluated on some number of test cases, each specifying an input consisting of $n$ $k$-bit integers $a[0]$, $a[1]$, $\dots$, $a[n - 1]$. Your solution passes a given test case if the output of the program $c[0]$, $c[1]$, $\dots$, $c[n - 1]$ for the provided input satisfies the following conditions:</p>
+<ul>
+<li>If $s = 0$, $c[0]$ should be the smallest value among $a[0]$, $a[1]$, $\dots$, $a[n - 1]$.</li>
+<li>If $s = 1$, for each $i$ ($0 \le i \le n - 1$), $c[i]$ should be the $1 + i$-th smallest integer among $a[0]$, $a[1]$, $\dots$, $a[n - 1]$.</li>
+</ul>
+<p>The grading of your solution may result in one of the following error messages:</p>
+<ul>
+<li><code>Invalid index</code>: an incorrect (possibly negative) register index was provided as parameter $t$, $x$ or $y$ for some call of one of the procedures.</li>
+<li><code>Value to store is not b bits long</code>: the length of $v$ given to <code>append_store</code> is not equal to $b$.</li>
+<li><code>Invalid shift value</code>: the value of $p$ given to <code>append_left</code> or <code>append_right</code> is not between $0$ and $b$ inclusive.</li>
+<li><code>Too many instructions</code>: your procedure attempted to append more than $q$ instructions.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p>Suppose $s = 0$, $n = 2$, $k = 1$, $q = 1000$. There are two input integers $a[0]$ and $a[1]$, each having $k = 1$ bit. Before the program is executed, $r[0][0] = a[0]$ and $r[0][1] = a[1]$. All other bits in the processor are set to $0$. After all the instructions in the program are executed, we need to have $c[0] = r[0][0] = \min{(a[0], a[1])}$, which is the minimum of $a[0]$ and $a[1]$.</p>
+<p>There are only $4$ possible inputs to the program:</p>
+<ul>
+<li>Case $1$: $a[0] = 0$, $a[1] = 0$</li>
+<li>Case $2$: $a[0] = 0$, $a[1] = 1$</li>
+<li>Case $3$: $a[0] = 1$, $a[1] = 0$</li>
+<li>Case $4$: $a[0] = 1$, $a[1] = 1$</li>
+</ul>
+<p>We can notice that for all $4$ cases, $\min{(a[0], a[1])}$ is equal to the bitwise-AND of $a[0]$ and $a[1]$. Therefore, a possible solution is to construct a program by making the following calls:</p>
+<ol>
+<li><code>append_move(1, 0)</code>, which appends an instruction to copy $r[0]$ to $r[1]$.</li>
+<li><code>append_right(1, 1, 1)</code>, which appends an instruction that takes all bits in $r[1]$, shifts them to the right by $1$ bit, and then stores the result back in $r[1]$. Since each integer is $1$-bit long, this results in $r[1][0]$ being equal to $a[1]$.</li>
+<li><code>append_and(0, 0, 1)</code>, which appends an instruction to take the bitwise-AND of $r[0]$ and $r[1]$, then store the result in $r[0]$. After this instruction is executed, $r[0][0]$ is set to the bitwise-AND of $r[0][0]$ and $r[1][0]$, which is equal to the bitwise-AND of $a[0]$ and $a[1]$, as desired.</li>
+</ol>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<p>Suppose $s = 1$, $n = 2$, $k = 1$, $q = 1000$. As with the earlier example, there are only $4$ possible inputs to the program. For all $4$ cases, $\min{(a[0], a[1])}$ is the bitwise-AND of $a[0]$ and $a[1]$, and $\max{(a[0], a[1])}$ is the bitwise-OR of $a[0]$ and $a[1]$. A possible solution is to make the following calls:</p>
+<ol>
+<li><code>append_move(1,0)</code></li>
+<li><code>append_right(1,1,1)</code></li>
+<li><code>append_and(2,0,1)</code></li>
+<li><code>append_or(3,0,1)</code></li>
+<li><code>append_left(3,3,1)</code></li>
+<li><code>append_or(0,2,3)</code></li>
+</ol>
+<p>After executing these instructions, $c[0] = r[0][0]$ contains $\min{(a[0], a[1])}$, and $c[1] = r[0][1]$ contains $\max{(a[0], a[1])}$, which sorts the input.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $s$ $n$ $k$ $q$</li>
+</ul>
+<p>This is followed by some number of lines, each describing a single test case. Each test case is provided in the following format:</p>
+<ul>
+<li>$a[0]$ $a[1]$ $\dots$ $a[n - 1]$</li>
+</ul>
+<p>and describes a test case whose input consists of $n$ integers $a[0]$, $a[1]$, $\dots$, $a[n - 1]$. The description of all test cases is followed by a single line containing solely $-1$.</p>
+<p>The sample grader first calls <code>construct_instructions(s, n, k, q)</code>. If this call violates some constraint described in the problem statement, the sample grader prints one of the error messages listed at the end of the "Implementation Details" section and exits. Otherwise, the sample grader first prints each instruction appended by <code>construct_instructions(s, n, k, q)</code> in order. For $store$ instructions, $v$ is printed from index $0$ to index $b - 1$.</p>
+<p>Then, the sample grader processes test cases in order. For each test case, it runs the constructed program on the input of the test case.</p>
+<p>For each $print(t)$ operation, let $d[0]$, $d[1]$, $\dots$, $d[n - 1]$ be a sequence of integers, such that for each $i$ ($0 \le i \le n - 1$), $d[i]$ is the integer value of the sequence of bits $i \cdot k$ to $(i + 1) \cdot k - 1$ of register $t$ (when the operation is executed). The grader prints this sequence in the following format: <code>register</code> $t$: $d[0]$ $d[1]$ $\dots$ $d[n - 1]$.</p>
+<p>Once all instructions have been executed, the sample grader prints the output of the program.</p>
+<p>If $s = 0$, the output of the sample grader for each test case is in the following format:</p>
+<ul>
+<li>$c[0]$.</li>
+</ul>
+<p>If $s = 1$, the output of the sample grader for each test case is in the following format:</p>
+<ul>
+<li>$c[0]$ $c[1]$ $\dots$ $c[n - 1]$.</li>
+</ul>
+<p>After executing all test cases, the grader prints <code>number of instructions:</code> $X$ where $X$ is the number of instructions in your program.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>registers.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2021 &gt; Day 2 6번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

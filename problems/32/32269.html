@@ -22,6 +22,103 @@
 <li>Each pair of vertices is connected by some path.</li>
 <li>$0 ≤ C[i] &lt; N$ for each $i$ such that $0 ≤ i &lt; N$.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>3</td><td><p>$N = 2$</p>
+</td></tr><tr><td>2</td><td>7</td><td><p>$N ≤ 50$</p>
+</td></tr><tr><td>3</td><td>33</td><td><p>The graph is a path: $M = N - 1$ and vertices $j$ and $j + 1$ are adjacent ($0 ≤ j &lt; M$).</p>
+</td></tr><tr><td>4</td><td>21</td><td><p>The graph is complete: $M = \frac{N \cdot (N-1)}{2}$ and any two vertices are adjacent.</p>
+</td></tr><tr><td>5</td><td>36</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div><div><p>In each subtask, you can obtain a partial score if your program determines correctly for every pair of adjacent vertices whether they have the same colour.</p>
+<p>More precisely, you get the whole score of a subtask if in all of its test cases, the array $G$ returned by <code>find_colours</code> is exactly the same as array $C$ (i.e. $G[i] = C[i]$ for all $i$ such that $0 ≤ i &lt; N$). Otherwise, you get $50\%$ of the score for a subtask if the following conditions hold in all of its test cases:</p>
+<ul>
+<li>$0 ≤ G[i] &lt; N$ for each $i$ such that $0 ≤ i &lt; N$;</li>
+<li>For each $j$ such that $0 ≤ j &lt; M$:
+	<ul>
+<li>$G[X[j]] = G[Y [j]]$ if and only if $C[X[j]] = C[Y [j]]$.</li>
+</ul>
+</li>
+</ul>
+</div></section>
+<section data-kind="custom" data-custom-id="ipl">
+<p>You should implement the following procedure.</p>
+<pre>
+std::vector&lt;int&gt; find_colours(int N,
+    std::vector&lt;int&gt; X, std::vector&lt;int&gt; Y)</pre>
+<ul>
+<li>$N$: the number of vertices in the graph.</li>
+<li>$X$, $Y$: arrays of length $M$ describing the edges.</li>
+<li>This procedure should return an array $G$ of length $N$, representing the colours of vertices in the graph.</li>
+<li>This procedure is called exactly once for each test case.</li>
+</ul>
+<p>The above procedure can make calls to the following procedure to perform recolouring experiments:</p>
+<pre>
+int perform_experiment(std::vector&lt;int&gt; E)</pre>
+<ul>
+<li>$E$: an array of length $N$ specifying how vertices should be recoloured.</li>
+<li>This procedure returns the number of monochromatic components after recolouring the vertices according to $E$.</li>
+<li>This procedure can be called at most $2\, 750$ times.</li>
+</ul>
+<p>The grader is <strong>not adaptive</strong>, that is, the colours of the vertices are fixed before a call to <code>find_colours</code> is made.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>In each subtask, you can obtain a partial score if your program determines correctly for every pair of adjacent vertices whether they have the same colour.</p>
+<p>More precisely, you get the whole score of a subtask if in all of its test cases, the array $G$ returned by <code>find_colours</code> is exactly the same as array $C$ (i.e. $G[i] = C[i]$ for all $i$ such that $0 ≤ i &lt; N$). Otherwise, you get $50\%$ of the score for a subtask if the following conditions hold in all of its test cases:</p>
+<ul>
+<li>$0 ≤ G[i] &lt; N$ for each $i$ such that $0 ≤ i &lt; N$;</li>
+<li>For each $j$ such that $0 ≤ j &lt; M$:
+	<ul>
+<li>$G[X[j]] = G[Y [j]]$ if and only if $C[X[j]] = C[Y [j]]$.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<p>Consider the following call.</p>
+<pre>
+find_colours(4, [0, 1, 0, 0], [1, 2, 2, 3])</pre>
+<p>For this example, suppose that the (hidden) colours of the vertices are given by $C = [2, 0, 0, 0]$. This scenario is shown in the following figure. Colours are additionally represented by numbers on white labels attached to each vertex.</p>
+<p><img alt="" src="./assets/32269/6f79762a-0490-4ee0-a552-4b5e72e6c883"/></p>
+<p>The procedure may call perform_experiment as follows.</p>
+<pre>
+perform_experiment([-1, -1, -1, -1])</pre>
+<p>In this call, no vertex is recoloured, as all vertices keep their original colours.</p>
+<p>Consider vertex $1$ and vertex $2$. They both have colour $0$ and the path $1$, $2$ is a monochromatic path. As a result, vertices $1$ and $2$ are in the same monochromatic component.</p>
+<p>Consider vertex $1$ and vertex $3$. Even though both of them have colour $0$, they are in different monochromatic components as there is no monochromatic path connecting them.</p>
+<p>Overall, there are $3$ monochromatic components, with vertices $\{0\}$, $\{1, 2\}$, and $\{3\}$. Thus, this call returns $3$.</p>
+<p>Now the procedure may call <code>perform_experiment</code> as follows.</p>
+<pre>
+perform_experiment([0, -1, -1, -1])</pre>
+<p>In this call, only vertex $0$ is recoloured to colour $0$, which results in the colouring shown in the following figure.</p>
+<p><img alt="" src="./assets/32269/52735f3a-47c9-4d32-ab46-e778c20ba2ef"/></p>
+<p>This call returns $1$, as all the vertices belong to the same monochromatic component. We can now deduce that vertices $1$, $2$, and $3$ have colour $0$.</p>
+<p>The procedure may then call <code>perform_experiment</code> as follows.</p>
+<pre>
+perform_experiment([-1, -1, -1, 2])</pre>
+<p>In this call, vertex $3$ is recoloured to colour $2$, which results in the colouring shown in the following figure.</p>
+<p><img alt="" src="./assets/32269/71a8168b-1b32-4091-8fbd-4fe918903194"/></p>
+<p>This call returns $2$, as there are $2$ monochromatic components, with vertices $\{0, 3\}$ and $\{1, 2\}$ respectively. We can deduce that vertex $0$ has colour $2$.</p>
+<p>The procedure <code>find_colours</code> then returns the array $[2, 0, 0, 0]$. Since $C = [2, 0, 0, 0]$, full score is given.</p>
+<p>Note that there are also multiple return values, for which $50\%$ of the score would be given, for example $[1, 2, 2, 2]$ or $[1, 2, 2, 3]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>Input format:</p>
+<pre>
+N M
+C[0] C[1] ... C[N-1]
+X[0] Y[0]
+X[1] Y[1]
+...
+X[M-1] Y[M-1]</pre>
+<p>Output format:</p>
+<pre>
+L Q
+G[0] G[1] ... G[L-1]</pre>
+<p>Here, $L$ is the length of the array $G$ returned by <code>find_colours</code>, and $Q$ is the number of calls to <code>perform_experiment</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>sphinx.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2024 &gt; Day 2 6번</p><ul><li>문제를 만든 사람: Joshua Lau</li></ul></section>
 <section data-kind="judge-info"><ul>

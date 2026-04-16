@@ -24,6 +24,15 @@ T</pre></section>
 <li>T は英大文字と英小文字からなる長さ M の文字列である．</li>
 <li>N, M, K は整数である．</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>2</td><td><p>S = T，K = 0．</p>
+</td></tr><tr><td>2</td><td>7</td><td><p>S = T，K = 1．</p>
+</td></tr><tr><td>3</td><td>16</td><td><p>S = T．</p>
+</td></tr><tr><td>4</td><td>17</td><td><p>K = 0．</p>
+</td></tr><tr><td>5</td><td>13</td><td><p>K = 1，N ≦ 25，M ≦ 25．</p>
+</td></tr><tr><td>6</td><td>15</td><td><p>K = 1．</p>
+</td></tr><tr><td>7</td><td>20</td><td><p>K ≦ 2．</p>
+</td></tr><tr><td>8</td><td>10</td><td><p>追加の制約はない．</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">10 10 0
@@ -32,6 +41,15 @@ hottokeiki
 </pre>
 <pre data-kind="sample-output">10
 </pre>
+<div data-kind="sample-explain"><p>JOI 君と IOI 君の好きな文字列はどちらも <code>hottokeiki</code> である．ここで，犬の名前を <code>hottokeiki</code> にすることを考える．これは以下のように 4 つの条件を満たす．</p>
+<ul>
+<li><strong>条件 1:</strong> 名前は英大文字と英小文字からなる．</li>
+<li><strong>条件 2:</strong> 文字列 S (<code>hottokeiki</code>) は犬の名前 <code>hottokeiki</code> の部分列である．</li>
+<li><strong>条件 3:</strong> 文字列 T (<code>hottokeiki</code>) は犬の名前 <code>hottokeiki</code> の部分列である．</li>
+<li><strong>条件 4:</strong> K = 0 なので，この条件は満たしている．</li>
+</ul>
+<p>また，これが 4 つの条件を満たす中で最も短い名前である．この文字数 10 を出力する．</p>
+<p>この入力例は小課題 1, 3, 4, 7, 8 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">10 10 1
@@ -40,6 +58,10 @@ hottokeiki
 </pre>
 <pre data-kind="sample-output">11
 </pre>
+<div data-kind="sample-explain"><p>入力例 1 とは K の値のみが異なる．</p>
+<p>もし犬の名前を入力例 1 と同じ <code>hottokeiki</code> にすれば，<strong>条件 4</strong> を満たさない．なぜなら，2 つの <code>t</code> の間に文字が 1 個もないからである．</p>
+<p>4 つの条件を満たす最も短い名前として <code>hotNtokeiki</code> などが考えられる．この文字数 11 を出力する．</p>
+<p>この入力例は小課題 2, 3, 5, 6, 7, 8 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">10 10 3
@@ -48,6 +70,10 @@ hottokeiki
 </pre>
 <pre data-kind="sample-output">15
 </pre>
+<div data-kind="sample-explain"><p>入力例 1, 2 とは K の値のみが異なる．</p>
+<p>もし犬の名前を入力例 2 と同じ <code>hotNtokeiki</code> にすれば，<strong>条件 4</strong> を満たさない．なぜなら，2 つの <code>t</code> の間に 1 文字しかなく，2 つの <code>k</code> の間に 2 文字しかなく，2 つの <code>i</code> の間に 1 文字しかないからである．</p>
+<p>4 つの条件を満たす最も短い名前として <code>hotarutokeiyuki</code> などが考えられる．この文字数 15 を出力する．</p>
+<p>この入力例は小課題 3, 8 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="4">
 <pre data-kind="sample-input">6 9 0
@@ -56,6 +82,15 @@ Orinpikku
 </pre>
 <pre data-kind="sample-output">14
 </pre>
+<div data-kind="sample-explain"><p>JOI 君の好きな文字列は <code>Jouhou</code>，IOI 君の好きな文字列は <code>Orinpikku</code> である．ここで，犬の名前を <code>OJouhorinpikku</code> にすることを考える．これは以下のように 4 つの条件を満たす．</p>
+<ul>
+<li><strong>条件 1:</strong> 名前は英大文字と英小文字からなる．</li>
+<li><strong>条件 2:</strong> 文字列 S (<code>Jouhou</code>) は犬の名前 <code>OJouhorinpikku</code> の部分列である．</li>
+<li><strong>条件 3:</strong> 文字列 T (<code>Orinpikku</code>) は犬の名前 <code>OJouhorinpikku</code> の部分列である．</li>
+<li><strong>条件 4:</strong> K = 0 なので，この条件は満たしている．</li>
+</ul>
+<p>また，これが 4 つの条件を満たす中で最も短い名前のひとつである．この文字数 14 を出力する．なお，英大文字と英小文字は区別されるため，<code>jouhorinpikku</code>（文字数 13）などは条件を満たさない．</p>
+<p>この入力例は小課題 4, 7, 8 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="5">
 <pre data-kind="sample-input">9 7 1
@@ -64,6 +99,8 @@ TeRRaCe
 </pre>
 <pre data-kind="sample-output">15
 </pre>
+<div data-kind="sample-explain"><p>4 つの条件を満たす最も短い名前として <code>CoMaMiTeRTeRaCe</code> などが考えられる．この文字数 15 を出力する．</p>
+<p>この入力例は小課題 5, 6, 7, 8 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="6">
 <pre data-kind="sample-input">6 8 2
@@ -72,6 +109,8 @@ JOIGEGOI
 </pre>
 <pre data-kind="sample-output">9
 </pre>
+<div data-kind="sample-explain"><p>4 つの条件を満たす最も短い名前は <code>JOIGEIGOI</code> である．この文字数 9 を出力する．</p>
+<p>この入力例は小課題 7, 8 の制約を満たす．</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics for Girls &gt; JOIG 2023/2024 5번</p></section>

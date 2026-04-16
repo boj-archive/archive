@@ -12,6 +12,101 @@
 <li>$C = 14$</li>
 <li>The start node $s$ is fixed for each test before calling function <code>label</code>.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>4</td><td><p>The graph is a clique (i.e. there is an edge between any two nodes $1 ≤ u &lt; v ≤ n$).</p>
+</td></tr><tr><td>2</td><td>10</td><td><p>The distance between the destination and any node in the graph is at most $2$ edges.</p>
+</td></tr><tr><td>3</td><td>11</td><td><p>The graph is a tree.</p>
+</td></tr><tr><td>4</td><td>13</td><td><p>The graph is bipartite (i.e. there is a way to divide the nodes of the graph into two subsets such that there is no edge between two nodes from the same subset).</p>
+</td></tr><tr><td>5</td><td>12</td><td><p>The graph will be a ladder (see definition below).</p>
+</td></tr><tr><td>6</td><td>50</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div><div><p>Note: A ladder graph is a graph consisting of two parallel paths (or chains) of the same length, with each pair of corresponding nodes connected by an edge, forming the rungs of the ladder. Additionally, at one end of the ladder, there is a special node − the destination node $t$ − which is connected to both endpoints of the ladder, effectively acting as a common parent. It is guaranteed that $n$ will be odd for any such graph. See the image below.</p>
+<p><img alt="" src="./assets/34350/b3ff4800-ef50-4ef3-9c00-d9db98e9d1d7"/></p>
+</div></section>
+<section data-kind="custom" data-custom-id="imp">
+<p>You will have to implement two functions:</p>
+<pre>
+std::vector&lt;int&gt; label(int n, std::vector&lt;std::pair&lt;int,int&gt;&gt; edges, int t);</pre>
+<ul>
+<li>$n$: the number of nodes</li>
+<li>$edges$: a list of length $m$ describing the edges of the graph</li>
+<li>$t$: the destination node</li>
+<li>This procedure should return a list of labels of length $m$ where the $i$-th element can be either $0$ or $1$ and it represents the label of the $i$-th edge for all $0 ≤ i &lt; m$.</li>
+<li>Every edge must be labelled with either $0$ or $1$. Labelling it with a different label will lead to <strong>undefined behaviour</strong>.</li>
+<li>This procedure is called <strong>exactly once</strong> for each test case.</li>
+</ul>
+<pre>
+int travel(int n, int u, std::vector&lt;std::pair&lt;int,int&gt;&gt; neighbours);</pre>
+<ul>
+<li>$n$: the number of nodes in the graph</li>
+<li>$u$: the current node</li>
+<li>$neighbours$: a list of pairs $(v, e)$ denoting that there is an edge between $u$ and $v$ labelled with $e$</li>
+<li>This procedure should return a neighbouring node to move to. If the neighbouring node is $t$, the program terminates automatically.</li>
+<li>It is guaranteed that for any call to this function, $u$ will not be equal to the special node $t$.</li>
+<li>A call to this procedure represents a move through the labyrinth. Therefore, for each test case, this procedure can be called <strong>as many times as necessary</strong> in order to reach the destination node.</li>
+</ul>
+<p><strong>Attention!</strong> The program should not use global/static variables to communicate between different instances of <code>label</code> or <code>travel</code>. Any attempt to circumvent this would lead to <strong>undefined behaviour</strong>.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>Note: A ladder graph is a graph consisting of two parallel paths (or chains) of the same length, with each pair of corresponding nodes connected by an edge, forming the rungs of the ladder. Additionally, at one end of the ladder, there is a special node − the destination node $t$ − which is connected to both endpoints of the ladder, effectively acting as a common parent. It is guaranteed that $n$ will be odd for any such graph. See the image below.</p>
+<p><img alt="" src="./assets/34350/b3ff4800-ef50-4ef3-9c00-d9db98e9d1d7"/></p>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<p>Example 1</p>
+<p>Consider we have a graph with 7 nodes and 7 edges (listed below). The start node will be 3 (marked with <strong>green</strong>) and the destination node is 7 (marked with <strong>red</strong>). The grader will first call:</p>
+<pre>
+label(7, {{1, 6}, {7, 6}, {2, 5}, {3, 2}, {3, 6}, {6, 5}, {6, 4}}, 7)</pre>
+<p>Let's assume the call to <code>label</code> returns <code>{0, 1, 1, 1, 0, 1, 0}</code>. Then the resulting graph will look like this:</p>
+<p><img alt="" src="./assets/34350/9cac6ada-76d7-4657-91ae-8a04e6d30047"/></p>
+<p>What follows is a possible sequence of calls to travel that will lead to a correct solution:</p>
+<table>
+<tbody>
+<tr>
+<th>Call</th>
+<th>Returned value</th>
+</tr>
+<tr>
+<td><code>travel(7, 3, {{2, 1}, {6, 0}}) </code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>travel(7, 2, {{5, 1}, {3, 1}}) </code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>travel(7, 5, {{6, 1}, {2, 1}}) </code></td>
+<td><code>6</code></td>
+</tr>
+<tr>
+<td><code>travel(7, 6, {{3, 0}, {5, 1}, {1, 0}, {4, 0}, {7, 1}}) </code></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>travel(7, 4, {{6, 0}}) </code></td>
+<td><code>6</code></td>
+</tr>
+<tr>
+<td><code>travel(7, 6, {{3, 0}, {5, 1}, {1, 0}, {4, 0}, {7, 1}}) </code></td>
+<td><code>7</code></td>
+</tr>
+</tbody>
+</table>
+<p>When the returned value is $7$ (i.e. the destination), the program stops.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $n$ $m$</li>
+<li>line $2$: $s$ $t$</li>
+<li>line $3 + i$: $a$ $b$ denoting that there is an edge connecting nodes $a$ and $b$.</li>
+</ul>
+<p>First the grader will call <code>label</code> with the corresponding parameters and will label the edges of the graph according to the returned vector.</p>
+<p>Then it will call <code>travel</code> with parameters $n$, $s$ and the neighbours of $s$. After the first call it will keep making successive calls to <code>travel</code>, with the current node being the one returned by the previous call, until the destination $t$ is reached.</p>
+<p>In the end it will print the number of moves your solution made and the nodes it passed in order.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>sample-grader.cpp theseus.h</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2025 &gt; Day 2 6번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

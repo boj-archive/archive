@@ -24,14 +24,92 @@
 <li>1 ≤ <em>N</em> ≤ 200,000</li>
 <li>1 ≤ <em>A<sub>k</sub></em> ≤ <em>M</em> (0 ≤ <em>k</em> ≤ <em>N</em> - 1)</li>
 </ul></section>
-<section data-kind="scoring"><p>For each test case, if your program is judged as <strong>Accepted</strong>, your score is calculated according to the value of <em>S</em>:</p>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>2</td><td><p>For each <em>i</em> (1 ≤ <em>i</em> ≤ <em>M</em>), the integer <em>i</em> appears at most once in the sequence <em>A</em><sub>0</sub>, <em>A</em><sub>1</sub>, ..., <em>A</em><sub><em>N</em>-1</sub>.</p>
+</td></tr><tr><td>2</td><td>4</td><td><p>For each <em>i</em> (1 ≤ <em>i</em> ≤ <em>M</em>), the integer <em>i</em> appears at most twice in the sequence <em>A</em><sub>0</sub>, <em>A</em><sub>1</sub>, ..., <em>A</em><sub><em>N</em>-1</sub>.</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>For each <em>i</em> (1 ≤ <em>i</em> ≤ <em>M</em>), the integer <em>i</em> appears at most 4 times in the sequence <em>A</em><sub>0</sub>, <em>A</em><sub>1</sub>, ..., <em>A</em><sub><em>N</em>-1</sub>.</p>
+</td></tr><tr><td>4</td><td>10</td><td><p><em>N</em> = 16</p>
+</td></tr><tr><td>5</td><td>18</td><td><p><em>M</em> = 1</p>
+</td></tr><tr><td>6</td><td>56</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure.</p>
+<pre>
+create_circuit(int M, int[] A)</pre>
+<ul>
+<li><code>M</code>: the number of triggers.</li>
+<li><code>A</code>: an array of length <em>N</em>, giving the serial numbers of the triggers the ball needs to enter, in the order they are to be entered.</li>
+<li>This procedure is called exactly once.</li>
+<li>Note that the value of <em>N</em> is the length of the array <code>A</code>, and can be obtained as indicated in the implementation notice.</li>
+</ul>
+<p>Your program should call the following procedure to answer.</p>
+<pre>
+answer(int[] C, int[] X, int[] Y)</pre>
+<ul>
+<li><code>C</code>: an array of length <em>M</em> + 1. The exit of the device <em>i</em> (0 ≤ <em>i</em> ≤ <em>M</em>) is connected to the device <code>C[i]</code>.</li>
+<li><code>X</code>, <code>Y</code>: arrays of the same length. The length <em>S</em> of these arrays is the number of the switches. For the switch -<em>j</em> (1 ≤ <em>j</em> ≤ <em>S</em>), its exit 'X' is connected to the device <code>X[j - 1]</code> and its exit 'Y' is connected to the device <code>Y[j - 1]</code>.</li>
+<li>Every element of <code>C</code>, <code>X</code>, and <code>Y</code> must be an integer between -<em>S</em> and <em>M</em>, inclusive.</li>
+<li><em>S</em> must be at most 400,000.</li>
+<li>This procedure must be called exactly once.</li>
+<li>The circuit represented by <code>C</code>, <code>X</code>, and <code>Y</code> must satisfy the conditions in the problem statement.</li>
+</ul>
+<p>If some of the above conditions are not satisfied, your program is judged as <strong>Wrong Answer</strong>. Otherwise, your program is judged as Accepted and your score is calculated by <strong><em>S</em></strong> (see Subtasks).</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Let <em>M</em> = 4, <em>N</em> = 4, and <em>A</em> = [1, 2, 1, 3]. The grader calls <code>create_circuit(4, [1, 2, 1, 3])</code>.</p>
+<p><img alt="" src="./assets/20064/9b56e49a-faf4-4d77-a852-837ad8a4b395"/></p>
+<p>The above figure shows a circuit, which is described by a call <code>answer([1, -1, -2, 0, 2], [2, -2], [3, 1])</code>. The numbers in the figure are the serial numbers of the devices.</p>
+<p>Two switches are used. Thus <em>S</em> = 2.</p>
+<p>Initially, the states of the switches -1 and -2 are both 'X'.</p>
+<p>The ball travels as follows:</p>
+<p>0 → 1 → -1 → 2 → -2 → -2 → 1 → -1 → 3 → 0</p>
+<ul>
+<li>When the ball first enters the switch -1, its state is 'X'. Hence, the ball travels to the trigger 2. Then the state of the switch -1 is changed to 'Y'.</li>
+<li>When the ball enters the switch -1 for the second time, its state is 'Y'. Hence, the ball travels to the trigger 3. Then the state of the switch -1 is changed to 'X'.</li>
+</ul>
+<p>The ball first returns to the origin, having entered the triggers 1, 2, 1, 3. The states of the switches -1 and -2 are both 'X'. The value of P is 4. Therefore, this circuit satisfies the conditions.</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>For each test case, if your program is judged as <strong>Accepted</strong>, your score is calculated according to the value of <em>S</em>:</p>
 <ul>
 <li>If <em>S</em> ≤ <em>N</em> + log<sub>2</sub><em>N</em>, you gain the full score for the test case.</li>
 <li>For each test case in Subtasks 5 and 6, if If <em>S</em> ≤ <em>N</em> + log<sub>2</sub><em>N</em>, you gain a partial score. The score for the test case is 0.5 + 0.4 × ((2<em>N</em> - <em>S</em>)/(<em>N</em> - log<sub>2</sub><em>N</em>))<sup>2</sup>, multiplied by the score assigned to the subtask.</li>
 <li>Otherwise, the score is 0.</li>
 </ul>
-<p>Note that your score for each subtask is the minimum of the scores for the test cases in the subtask.</p></section>
-<section data-kind="attachment"><ul>
+<p>Note that your score for each subtask is the minimum of the scores for the test cases in the subtask.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input from the standard input in the following format.</p>
+<ul>
+<li>line 1: <em>M<em> </em>N</em></li>
+<li>line 2: <em>A</em><sub>0</sub> <em>A</em><sub>1</sub> ... <em>A</em><sub><em>N</em>-1</sub></li>
+</ul>
+<p>The sample grader produces three outputs.</p>
+<p>First, the sample grader outputs your answer to a file named <code>out.txt</code> in the following format.</p>
+<ul>
+<li>line 1: <em>S</em></li>
+<li>line 2 + <em>i</em> (0 ≤ <em>i</em> ≤ <em>M</em>): <code>C[i]</code></li>
+<li>line 2 + <em>M</em> + <em>j</em> (1 ≤ <em>j</em> ≤ <em>S</em>): <code>X[j - 1]</code> <code>Y[j - 1]</code></li>
+</ul>
+<p>Second, the sample grader simulates the moves of the ball. It outputs the serial numbers of the devices the ball entered in order to a file named <code>log.txt</code>.</p>
+<p>Third, the sample grader prints the evaluation of your answer to the standard output.</p>
+<ul>
+<li>If your program is judged as <strong>Accepted</strong>, the sample grader prints and in the following format <code>Accepted: S P</code>.</li>
+<li>If your program is judged as <strong>Wrong Answer</strong>, it prints <code>Wrong Answer: MSG</code>. The meaning of <code>MSG</code> is as follows:
+	<ul>
+<li><code>answered not exactly once</code>: The procedure <code>answer</code> is called not exactly once.</li>
+<li><code>wrong array length</code>: The length of <code>C</code> is not <em>M</em> + 1, or the lengths of <code>X</code> and <code>Y</code> are different.</li>
+<li><code>over 400000 switches</code>: <em>S</em> is larger than 400,000.</li>
+<li><code>wrong serial number</code>: There is an element of <code>C</code>, <code>X</code>, or <code>Y</code> which is smaller than -<em>S</em> or larger than <em>M</em>.</li>
+<li><code>over 20000000 inversions</code>: The ball doesn't return to the origin within 200,000,000 state changes of the switches.</li>
+<li><code>state 'Y'</code>: There is a switch whose state is '<code>Y</code>' when the ball first returns to the origin.</li>
+<li><code>wrong motion</code>: The triggers which cause motions are different from the sequence <em>A</em>.</li>
+</ul>
+</li>
+</ul>
+<p>Note that the sample grader might not create out.txt and/or log.txt when your program is judged as Wrong Answer.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>doll.h</li>
 <li>doll.cpp</li>
 <li>grader.cpp</li>
@@ -39,7 +117,8 @@
 <li>sample-02.txt</li>
 <li>sample-03.txt</li>
 <li>sample-04.txt</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2018 &gt; Day 2 4번</p><ul><li>문제를 만든 사람: Tomasz Idziaszek</li></ul></section>
 <section data-kind="judge-info"><ul>

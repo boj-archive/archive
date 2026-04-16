@@ -11,6 +11,127 @@
 </ul>
 <p>Branko found a bunch of stones, formed some piles and they began playing. As a professional gamer, Ankica quickly realized that the starting configuration of stones is winning for her, i.e. that she can win no matter how Branko plays the rest of the game.</p>
 <p>Could you win the game in Ankica’s situation?</p></section>
+<section data-kind="subtask"><div><p>Let $M = \max(a_1, a_2, \dots , a_N)$.</p>
+</div><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>12</td><td><p>$1 \le N, M \le 7$</p>
+</td></tr><tr><td>2</td><td>13</td><td><p>$1 \le N \le 12$, $1 \le M \le 500$</p>
+</td></tr><tr><td>3</td><td>15</td><td><p>$1 \le N, M \le 500$, and $a_i = a_j$ for all $1 \le i, j \le N$.</p>
+</td></tr><tr><td>4</td><td>60</td><td><p>$1 \le N, M \le 500$</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="interaction">
+<p>This is an interactive task. Your program must communicate with a program made by the organizers which takes the role of Branko. Of course, your program should take the role of Ankica and ensure she wins the game.</p>
+<p>Your program should first read the initial state of the game from the standard input. The initial state is given in two lines. The first line contains a single integer $N$ from the task description, while the second line contains $N$ space-separated positive integers $a_1, a_2, \dots , a_N$ from the task description.</p>
+<p>Now, the game begins. Remember, your program plays as Ankica, meaning that it should act differently depending on whether the current turn is odd-numbered or even-numbered.</p>
+<p>During an odd-numbered turn:</p>
+<ul>
+<li>Your program should first read a single integer $k$. If all piles are empty at this point, $k$ will be equal to -1, and you should terminate the program as this means that the game is over and you have lost. Otherwise $k$ ($1 \le k \le N$) denotes that you (Ankica) must take some number of stones from the $k$-th pile. It is guaranteed that the $k$-th pile is not empty at this point. Let the current number of stones in the $k$-th pile be equal to $s_k$.</li>
+<li>Your program should then output a single integer $x$ ($1 \le x \le s_k$), denoting the number of stones you wish to remove from the $k$-th pile, and <em>flush</em> the output afterwards.</li>
+</ul>
+<p>During an even-numbered turn:</p>
+<ul>
+<li>Your program should first write a single integer $l$ and <em>flush</em> the output. If all piles are empty at this point, $l$ must be equal to -1, and you should terminate the program as this means that the game is over and you have won. Otherwise $l$ ($1 \le l \le N$) denotes that you force Branko to take take some number of stones from the $l$-th pile. The $l$-th pile must not be empty at this point. Let the current number of stones in the $l$-th pile be equal to $s_l$.</li>
+<li>Your program should then read a single integer $y$ ($1 \le y \le s_l$), denoting the number of stones Branko removed from the $l$-th pile.</li>
+</ul>
+<p>It is guaranteed that the initial state of the game ensures that you (Ankica) can win the game regardless of the way Branko plays.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_b">
+<p>Let $M = \max(a_1, a_2, \dots , a_N)$.</p>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Input</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> </td>
+<td><code>1</code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td><code>4</code></td>
+<td>There is only one pile consisting of 4 stones</td>
+</tr>
+<tr>
+<td> </td>
+<td><code>1</code></td>
+<td>Branko has no choice but to force Ankica to take the stones from the first pile.</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td> </td>
+<td>Ankica takes all of the stones from the first pile.</td>
+</tr>
+<tr>
+<td><code>-1</code></td>
+<td> </td>
+<td>There are no stones left and Ankica wins the game.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Input</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> </td>
+<td><code>3</code></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td><code>1 1 5</code></td>
+<td>There are three piles consisting of 1, 1 and 5 stones</td>
+</tr>
+<tr>
+<td> </td>
+<td><code>3</code></td>
+<td>Branko forces Ankica to take at least one stone from the third pile</td>
+</tr>
+<tr>
+<td><code>5</code></td>
+<td> </td>
+<td>Ankica takes all of the stones from the third pile.</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td> </td>
+<td>Ankica forces Branko to take at least one stone from the first pile.</td>
+</tr>
+<tr>
+<td> </td>
+<td><code>1</code></td>
+<td>Branko takes the only stone from the first pile.</td>
+</tr>
+<tr>
+<td> </td>
+<td><code>2</code></td>
+<td>Branko forces Ankica to take at least one stone from the second pile.</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td> </td>
+<td>Ankica takes the only stone from the second pile.</td>
+</tr>
+<tr>
+<td><code>-1</code></td>
+<td> </td>
+<td>There are no stones left and Ankica wins the game</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2021 &gt; Day 2 4번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

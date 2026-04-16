@@ -15,13 +15,58 @@
 <li>Each of the arrays $r$ and $b$ is sorted in ascending order.</li>
 <li>All $n+m$ values in the arrays $r$ and $b$ are distinct.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>7</td><td><p>$n, m \leq 200$</p>
+</td></tr><tr><td>2</td><td>13</td><td><p>All red connection points have positions smaller than any blue connection points.</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>There is at least one red connection point and one blue connection point among every $7$ consecutive connection points.</p>
+</td></tr><tr><td>4</td><td>25</td><td><p>All connection points have different positions in the range $[1, n+m]$.</p>
+</td></tr><tr><td>5</td><td>45</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+<code>int64 min_total_length(int[] r, int[] b)
+</code></pre>
+<ul>
+<li>$r$: array of length $n$ containing the positions of the red connection points in increasing order.</li>
+<li>$b$: array of length $m$ containing the positions of the blue connection points in increasing order.</li>
+<li>This procedure should return the minimum total length of wires, among all valid wiring schemes.</li>
+<li>Note that the return type of this procedure is <code>int64</code>.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<pre>
+<code>min_total_length([1, 2, 3, 7], [0, 4, 5, 9, 10])
+</code></pre>
+<p>The figure below illustrates this example.</p>
+<p><img alt="" src="./assets/20077/9c89b673-44c7-4782-b8ad-424d8fe41219"/></p>
+<ul>
+<li>The tower is shown horizontally.</li>
+<li>In the black-and-white printed version of the problem statement the red connection points are dark and the blue ones are light.</li>
+<li>There are $4$ red connection points, located at positions $1, 2, 3,$ and $7$.</li>
+<li>There are $5$ blue connection points, located at positions $0, 4, 5, 9,$ and $10$.</li>
+<li>One optimal solution is shown in the figure above.</li>
+<li>In this solution, the total length of the wires is $1 + 2 + 2 + 2 + 3 = 10$, which is optimal. So, the procedure should return $10$.</li>
+<li>Note that two wires are connected to the connection point at position $7$.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $\;\; n \;\; m$</li>
+<li>line $2$: $\;\; r[0] \;\; r[1] \; \ldots \; r[n-1]$</li>
+<li>line $3$: $\;\; b[0] \;\; b[1] \; \ldots \; b[m-1]$</li>
+</ul>
+<p>The sample grader prints a single line containing the return value of <code>min_total_length</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>wiring.h</li>
 <li>wiring.cpp</li>
 <li>grader.cpp</li>
 <li>01.in</li>
 <li>01.out</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2017 &gt; Day 1 2번</p><ul><li>문제를 만든 사람: Aleksandar Ilić</li></ul></section>
 <section data-kind="judge-info"><ul>

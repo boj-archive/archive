@@ -11,9 +11,112 @@
 <li>$x[i]$ and $y[i]$ are even integers (for all $0 \le i \le n - 1$).</li>
 <li>No two fountains have the same location.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$x[i] = 2$ (for all $0 \le i \le n - 1$)</p>
+</td></tr><tr><td>2</td><td>10</td><td><p>$2 \le x[i] \le 4$ (for all $0 \le i \le n - 1$)</p>
+</td></tr><tr><td>3</td><td>15</td><td><p>$2 \le x[i] \le 6$ (for all $0 \le i \le n - 1$)</p>
+</td></tr><tr><td>4</td><td>20</td><td><p>There is at most one way of constructing the roads, such that one can travel between any two fountains by moving along roads.</p>
+</td></tr><tr><td>5</td><td>20</td><td><p>There do not exist four fountains that form the corners of a 2 × 2 square.</p>
+</td></tr><tr><td>6</td><td>30</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+int construct_roads(int[] x, int[] y)</pre>
+<ul>
+<li>$x$, $y$: two arrays of length $n$. For each $i$ ($0 \le i \le n - 1$), fountain $i$ is a point $(x[i], y[i])$, where $x[i]$ and $y[i]$ are even integers.</li>
+<li>If a construction is possible, this procedure should make exactly one call to <code>build</code> (see below) to report a solution, following which it should return $1$.</li>
+<li>Otherwise, the procedure should return $0$ without making any calls to <code>build</code>.</li>
+<li>This procedure is called exactly once.</li>
+</ul>
+<p>Your implementation can call the following procedure to provide a feasible construction of roads and a placement of benches:</p>
+<pre>
+void build(int[] u, int[] v, int[] a, int[] b)</pre>
+<ul>
+<li>Let $m$ be the total number of roads in the construction.</li>
+<li>$u$, $v$: two arrays of length $m$, representing the roads to be constructed. These roads are labeled from $0$ to $m - 1$. For each $j$ ($0 \le j \le m - 1$), road $j$ connects fountains $u[j]$ and $v[j]$. Each road must be a horizontal or vertical line segment of length $2$. Any two distinct roads can have at most one point in common (a fountain). Once the roads are constructed, it should be possible to travel between any two fountains by moving along roads.</li>
+<li>$a$, $b$: two arrays of length $m$, representing the benches. For each $j$ ($0 \le j \le m - 1$), a bench is placed at $(a[j], b[j])$, and is assigned to road $j$. No two distinct benches can have the same location.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p>Consider the following call:</p>
+<pre>
+construct_roads([4, 4, 6, 4, 2], [4, 6, 4, 2, 4])</pre>
+<p>This means that there are $5$ fountains:</p>
+<ul>
+<li>fountain $0$ is located at $(4, 4)$,</li>
+<li>fountain $1$ is located at $(4, 6)$,</li>
+<li>fountain $2$ is located at $(6, 4)$,</li>
+<li>fountain $3$ is located at $(4, 2)$,</li>
+<li>fountain $4$ is located at $(2, 4)$.</li>
+</ul>
+<p>It is possible to construct the following $4$ roads, where each road connects two fountains, and place the corresponding benches:</p>
+<table>
+<thead>
+<tr>
+<th>Road label</th>
+<th>Labels of the fountains the road connects</th>
+<th>Location of the assigned bench</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0$</td>
+<td>$0$, $2$</td>
+<td>$(5, 5)$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$0$, $1$</td>
+<td>$(3, 5)$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$3$, $0$</td>
+<td>$(5, 3)$</td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>$4$, $0$</td>
+<td>$(3, 3)$</td>
+</tr>
+</tbody>
+</table>
+<p>This solution corresponds to the following diagram:</p>
+<p><img alt="" src="./assets/22025/7d7995b9-0f73-437b-8e71-af003531312b"/></p>
+<p>To report this solution, <code>construct_roads</code> should make the following call:</p>
+<ul>
+<li><code>build([0, 0, 3, 4], [2, 1, 0, 0], [5, 3, 5, 3], [5, 5, 3, 3])</code></li>
+</ul>
+<p>It should then return $1$.</p>
+<p>Note that in this case, there are multiple solutions that satisfy the requirements, all of which would be considered correct. For example, it is also correct to call <code>build([1, 2, 3, 4], [0, 0, 0, 0], [5, 5, 3, 3], [5, 3, 3, 5])</code> and then return $1$.</p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<p>Consider the following call:</p>
+<pre>
+construct_roads([2, 4], [2, 6])</pre>
+<p>Fountain $0$ is located at $(2, 2)$ and fountain $1$ is located at $(4, 6)$. Since there is no way to construct roads that satisfy the requirements, construct_roads should return $0$ without making any call to <code>build</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$ : $n$</li>
+<li>line $2 + i$ ($0 \le i \le n - 1$): $x[i]$ $y[i]$</li>
+</ul>
+<p>The output of the sample grader is in the following format:</p>
+<ul>
+<li>line $1$: the return value of <code>construct_roads</code></li>
+</ul>
+<p>If the return value of <code>construct_roads</code> is $1$ and <code>build(u, v, a, b)</code> is called, the grader then additionally prints:</p>
+<ul>
+<li>line $2$: $m$</li>
+<li>line $3 + j$ ($0 \le j \le m - 1$): $u[j]$ $v[j]$ $a[j]$ $b[j]$</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>parks.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2021 &gt; Day 1 3번</p><ul><li>문제를 만든 사람: Pavle Martinović</li></ul></section>
 <section data-kind="judge-info"><ul>

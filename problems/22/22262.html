@@ -23,6 +23,10 @@
 <li>1 ≤ y ≤ N</li>
 <li>1 ≤ a ≤ b ≤ N</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>17</td><td><p>1 ≤ N, Q ≤ 8</p>
+</td></tr><tr><td>2</td><td>23</td><td><p>There will never be any black squares.</p>
+</td></tr><tr><td>3</td><td>26</td><td><p>1 ≤ N, Q ≤ 7000</p>
+</td></tr><tr><td>4</td><td>34</td><td></td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">4 5
@@ -40,6 +44,35 @@ xx..
 3
 1
 </pre>
+<div data-kind="sample-explain"><p>Using <code>−−</code> to denote a tile, the 11 patterns for the first query are:</p>
+<pre>
+.x.x    .x.x    .x.x    .x.x
+xx..    xx..    xx--    xx|.
+...x    .--x    --.x    ..|x
+
+.x.x    .x.x    .x|x    .x|x
+xx..    xx--    xx|.    xx|.
+--.x    .--x    .--x    ...x
+
+.x.x    .x.x    .x|x
+xx--    xx|.    xx|.
+...x    --|x    --.x</pre>
+<p>For the second query, tiles are restricted to column 3. These are the 3 patterns:</p>
+<pre>
+.    .    |
+.    |    |
+.    |    .</pre>
+<p>After the first update, the bathroom floor will look like this:</p>
+<pre>
+.x.x
+xxx.
+...x</pre>
+<p>There are only 3 possible patterns now for the third query:</p>
+<pre>
+.x.x    .x.x    .x.x
+xxx.    xxx.    xxx.
+...x    --.x    .--x</pre>
+<p>For the last query, no tile can be placed in column 3 alone. There is only one pattern, the current one.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">2 1
@@ -50,6 +83,10 @@ xx
 </pre>
 <pre data-kind="sample-output">7
 </pre>
+<div data-kind="sample-explain"><p>Using <code>−−</code> to denote a tile, the 7 patterns are:</p>
+<pre>
+..    ..    .|    --    |.    --    ||
+..    --    .|    ..    |.    --    ||</pre></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">14 2

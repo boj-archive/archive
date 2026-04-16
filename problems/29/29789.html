@@ -13,6 +13,141 @@
 </ul>
 <hr/>
 <p><sup>*</sup> After all, you want to open the safe yourself—it would be no fun to have someone else open it and hand you the medal after the competition!</p></section>
+<section data-kind="subtask"><div><p>We always have $2 ≤ N ≤ 45\,000$.</p>
+</div><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>30</td><td><p>There is no room with $3$ doors.</p>
+</td></tr><tr><td>2</td><td>30</td><td><p>There is precisely one room with $2$ doors.</p>
+</td></tr><tr><td>3</td><td>40</td><td><p>No further constraints.</p>
+</td></tr></tbody></table></div><div><p>In all subtasks, your actual score depends on the maximum number $T_{\max}$ of ties left behind by your assistant in a room (i.e. the largest number $T[i]$ in the return value of mark) according to the following table:</p>
+<table>
+<tbody>
+<tr>
+<th>$T_{\max}$</th>
+<th>$[0, 1]$</th>
+<th>$2$</th>
+<th>$[3, 10^9]$</th>
+</tr>
+<tr>
+<th>score</th>
+<td>$100%%$</td>
+<td>$40%%$</td>
+<td>$30%%$</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+<section data-kind="custom" data-custom-id="comm">
+<p>This is a communication task in which your program is run twice for each testcase. You must implement the following two functions:</p>
+<pre>
+vector&lt;int&gt; mark(vector&lt;pair&lt;int, int&gt;&gt; F, int safe)</pre>
+<ul>
+<li>$F$ describes the floor plan by specifying the doors: $F$ contains $N - 1$ pairs $(u, v)$ with $1 ≤ u, v ≤ N$ and $u \ne v$, which means that there is a door between rooms $u$ and $v$;</li>
+<li>$safe$ is the room with the safe.</li>
+</ul>
+<p>Your function should return a vector $T$ that consists of $N$ integers $T[0], \dots , T[N - 1]$ with $0 ≤ T[i] ≤ 10^9$: $T[i]$ is the number of ties your assistant leaves behind in room $i + 1$. The numbers $T[i]$ should be as small as possible.</p>
+<pre>
+void locate(vector&lt;pair&lt;int, int&gt;&gt; F, int curr, int t)</pre>
+<p>$F$ describes the same floor plan (but possibly with a different numbering of the rooms and a different ordering of the doors!), $curr$ is the room you are currently in, and $t$ is the number of ties you found there.</p>
+<p>Inside this function you can call the grader function <code>int visit(int v)</code> in order to move from your current room to room $v$ (according to the room numbering in your version of the floor plan, $1 ≤ v ≤ N$); this function returns the number of ties your assistant left behind in room $v$. There must be a door connecting room $v$ to your current room, and you can only call this function a limited number of times per testcase (see above).</p>
+<p>When your function <code>locate</code> returns, you have to be in the room with the safe.</p>
+<p>For each testcase, in the first run the function <code>mark</code> is called, while in the second run <code>locate</code> is called. If you call <code>visit</code> too often, with invalid parameters, or during the first run of your program, your submission will be immediately terminated and judged as <strong>Not correct</strong> for the corresponding testcase. You must not write to standard output or read from standard input; otherwise, you may receive the verdict <strong>Security violation!</strong>.</p>
+<p>You must include the file <code>incursion.h</code> in your source code. To test your program locally, you can link it with <code>sample_grader.cpp</code> which can be found in the attachment for this task in CMS. See below for a description of the sample grader, and see <code>sample_grader.cpp</code> for instructions on how to run it with your program. Beware that for simplicity this sample grader does <em>not</em> run your program twice, but instead calls both <code>mark</code> and <code>locate</code> (exactly once) as part of a single run. The attachment also contains a sample implementation as <code>incursion_sample.cpp</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_b">
+<p>We always have $2 ≤ N ≤ 45\,000$.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>In all subtasks, your actual score depends on the maximum number $T_{\max}$ of ties left behind by your assistant in a room (i.e. the largest number $T[i]$ in the return value of mark) according to the following table:</p>
+<table>
+<tbody>
+<tr>
+<th>$T_{\max}$</th>
+<th>$[0, 1]$</th>
+<th>$2$</th>
+<th>$[3, 10^9]$</th>
+</tr>
+<tr>
+<th>score</th>
+<td>$100%%$</td>
+<td>$40%%$</td>
+<td>$30%%$</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="exa">
+<p>Consider a testcase with $N = 3$ and the following floor plan:</p>
+<p><img alt="" src="./assets/29789/a3c2df79-9bd6-47f8-8f4e-657370b3ead1"/></p>
+<p>The first number in each room refers to your assistant’s numbering and the second one to your own numbering. The safe is located in the large room at the bottom (shaded in yellow) while your starting location is in the upper right room (drawn with a bold outline).</p>
+<p>In the first run of your program, the grader calls your function <code>mark</code> as <code>mark({{1, 2}, {2, 3}}, 1)</code>. Assume this returns <code>{2, 2, 0}</code>, i.e. your assistant leaves behind two ties in rooms $1$ and $2$ each, but no tie in room $3$.</p>
+<p>In the second run of your program, the grader calls your function <code>locate</code> as <code>locate({{1, 3}, {2, 3}}, 1, 0)</code>. Then, an interaction between your program and the grader could look as follows:</p>
+<table>
+<tbody>
+<tr>
+<th>Your program</th>
+<th>Return value</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td><code>visit(3)</code></td>
+<td><code>2</code></td>
+<td>
+<p>you visit room $3$ in your numbering</p>
+<p>this is room $2$ in your assistant’s numbering, in which he left behind two ties</p>
+</td>
+</tr>
+<tr>
+<td><code>visit(1)</code></td>
+<td><code>0</code></td>
+<td>
+<p>(re)visit your room $1$…</p>
+<p>… corresponding to your assistant’s room $3$, which contains no ties</p>
+</td>
+</tr>
+<tr>
+<td><code>visit(3)</code></td>
+<td><code>2</code></td>
+<td>
+<p>(re)visit your room $3$…</p>
+<p>… which still has two ties</p>
+</td>
+</tr>
+<tr>
+<td><code>visit(2)</code></td>
+<td><code>2</code></td>
+<td>
+<p>visit your room $2$…</p>
+<p>… corresponding to your assistant’s room $1$, with two ties</p>
+</td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td> </td>
+<td>
+<p>you are sure that room $2$ contains the safe</p>
+<p>as this corresponds to room $1$ in your assistant’s numbering, your program is judged correct</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Here you passed through four doors, while the number $d$ of doors on the direct path from your starting location to the room with the safe is two.</p>
+<p>This interaction is reproduced by incursion_sample.cpp on the public testcase.</p>
+</section>
+<section data-kind="custom" data-custom-id="gra">
+<p>The sample grader first expects on standard input the integers $N$ and $safe$. Afterwards, it expects the floor plan $F$ as a sequence of $N - 1$ pairs of integers $1 ≤ u, v ≤ N$ ($u \ne v$).</p>
+<p>It will then call <code>mark(F, safe)</code> and write its return value $T$ to standard output. After this, it expects your starting location $curr$ and will call <code>locate(F, curr, T[curr - 1])</code>; <em>note that the sample grader will not change the numbering of rooms and doors</em>. It will then write to standard output a protocol of all calls to <code>visit</code> by your program.</p>
+<p>Upon termination, the sample grader writes one of the following messages to standard output:</p>
+<p><strong>Invalid input.</strong> The input to the grader via standard input was not of the above form.</p>
+<p><strong>Invalid call to visit.</strong> You called <code>visit</code> from <code>mark</code> or with an invalid parameter.</p>
+<p><strong>Invalid return value of mark.</strong> The call to <code>mark</code> did not return a vector $T$ of length $N$ or at least one of the values $T[i]$ was either negative or larger than $10^9$.</p>
+<p><strong>Correct</strong>: at most $T_{\max}$ tie(s) per room. The function <code>locate</code> returned while in room $safe$, and the largest value in $T$ is $T_{\max}$.</p>
+<p><strong>Not correct: current position is $curr$.</strong> The function <code>locate</code> returned while in room $curr \ne safe$.</p>
+<p>In contrast, the grader actually used to judge your program will only output <strong>Not correct</strong> (for any of the above errors), <strong>Security violation!</strong>, <strong>Partially correct</strong>, or <strong>Correct</strong>. Moreover, the grader is <em>adaptive</em>, i.e. its behavior may depend on the actions of your program in the current as well as in earlier runs. Both the sample grader and the grader used to judge your program will terminate your program automatically whenever one of the above errors occurs.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>incursion.h</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2023 &gt; Day 2 5번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

@@ -10,10 +10,97 @@
 <li>$1 \le N \le 500$</li>
 <li>$50 \le V \le 5~000$</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$V = 5~000$ and the museum never swaps art collections.</p>
+</td></tr><tr><td>2</td><td>10</td><td><p>$V \ge 1~000$ and the museum never swaps art collections.</p>
+</td></tr><tr><td>3</td><td>5</td><td><p>$N \le 100$, $V = 5~000$</p>
+</td></tr><tr><td>4</td><td>15</td><td><p>$V = 5~000$</p>
+</td></tr><tr><td>5</td><td>15</td><td><p>$V \ge 500$</p>
+</td></tr><tr><td>6</td><td>35</td><td><p>$V \ge 100$</p>
+</td></tr><tr><td>7</td><td>15</td><td><p>$V \ge 50$</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="communication">
+<p>This is a communication task. You must implement the function <code>void solve(int N, int V)</code> where $N$ is the number of rooms of the museum, numbered 1 to $N$, and $V$ is the maximal number of visits you are allowed to make. For each testcase, this function is called exactly once. In the function, you can use the following other functions provided by the grader:</p>
+<ul>
+<li><code>void schedule(int i, int j)</code> schedules a comparison of rooms $i$ and $j$ during your next visit ($1 \le i, j \le N$, $i \ne j$). Immediately after a call to this function, the museum can decide to swap the art collections of rooms $i$ and $j$.</li>
+<li><code>vector visit()</code> visits the museum and performs all scheduled comparisons. This function returns an array with exactly one entry for each scheduled comparison since your last visit to the museum (that is, for each call to <code>schedule</code> since the last call to <code>visit</code> or the beginning of the program). The entry at index $k$ is 1 if the art in room $i$ has a higher aesthetic value than in room $j$, and 0 otherwise. Here, $i$ and $j$ are the rooms from the ($k + 1$)-th scheduled comparison.</li>
+<li><code>void answer(vector r)</code> publishes your list of all the rooms of the museum ordered by decreasing aesthetic value. $r$ must be an array of length $N$; its $i$-th entry is the room with the ($i + 1$)-th most aesthetic art collection during your last visit to the museum. You must call <code>answer</code> exactly once; your program will be automatically terminated afterwards.</li>
+</ul>
+<p>If any of your function calls does not match the above format, if a room is passed more than once as a parameter to <code>schedule</code> between two calls to <code>visit</code>, or if you call <code>visit</code> more than $V$ times, your program will be immediately terminated and judged as <code>Not correct</code> for the respective testcase.</p>
+<p>If you use C++, you must include the file <code>swaps.h</code> in your source code. To test your program locally, you can link your program with <code>sample_grader.cpp</code> which can be found in the attachment for this task in CMS (see below for a description of the sample grader). The attachment also contains a sample implementation with additional explanations as <code>swaps_sample.cpp</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<p>Consider a testcase with $N = 4$ and $V = 50$ where initially the rooms are ordered 1, 2, 3, 4 by decreasing aesthetic value. At the beginning, the grader calls your function <code>solve</code> as <code>solve(4, 50)</code>. Then, one possible interaction between your program and the grader could look as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Your program</th>
+<th>Return value</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schedule(1, 2)</code></td>
+<td> </td>
+<td>schedules to compare the art in rooms 1 and 2</td>
+</tr>
+<tr>
+<td><code>schedule(3, 4)</code></td>
+<td> </td>
+<td>schedules to compare the art in rooms 3 and 4</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>the museum swaps the art of rooms 3 and 4</td>
+</tr>
+<tr>
+<td><code>visit()</code></td>
+<td><code>{1, 0}</code></td>
+<td>visits the museum and performs all comparisons; the art in room 1 and 4 has a higher aesthetic value than in room 2 and 3 respectively</td>
+</tr>
+<tr>
+<td><code>schedule(2, 4)</code></td>
+<td> </td>
+<td>schedules to compare the art in rooms 2 and 4</td>
+</tr>
+<tr>
+<td><code>visit()</code></td>
+<td><code>{1}</code></td>
+<td>visits the museum; the art in room 2 has a higher aesthetic value than in room 4</td>
+</tr>
+<tr>
+<td><code>answer({1, 2, 4, 3})</code></td>
+<td> </td>
+<td>you are convinced that the rooms are ordered 1, 2, 4, 3 by decreasing aesthetic value</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>the solution is correct and is accepted</td>
+</tr>
+</tbody>
+</table>
+<p>Note that the above queries are of course not sufficient to determine the order of the rooms with certainty: for example, the order 2, 1, 4, 3 is also consistent with all answers to <code>visit</code>. This order is obtained when starting from 4, 1, 2, 3 and swapping the art of rooms 2 and 4 after the last call to <code>schedule</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader expects on standard input the numbers $N$ and $V$ as well as a list of $N$ integers, the rooms ordered by decreasing aesthetic value at the beginning of <code>solve</code>. Then, the grader writes to standard output a protocol of all grader functions called by your program. Whenever <code>schedule(i, j)</code> is called, the grader expects on standard input the number 1 if the art collections of rooms $i$ and $j$ should be swapped at that point in time, or 0 otherwise. At the end, the grader writes one of the following messages to standard output:</p>
+<ul>
+<li><code>Invalid input.</code> The input to the grader via standard input was not of the above format.</li>
+<li><code>Invalid schedule.</code> The function <code>schedule</code> was called with invalid parameters.</li>
+<li><code>Out of visits.</code> The function <code>visit</code> was called more than $V$ times.</li>
+<li><code>Invalid answer.</code> The function <code>answer</code> was called with invalid parameters.</li>
+<li><code>Wrong answer.</code> The function <code>answer</code> was called with a wrong list of rooms.</li>
+<li><code>No answer.</code> The function <code>solve</code> terminated without calling <code>answer</code>.</li>
+<li><code>Correct: v visit(s) used.</code> None of the above cases occurred and the function <code>visit</code> was called $v$ times.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>sample_grader.cpp</li>
 <li>swaps.h</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2021 E번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

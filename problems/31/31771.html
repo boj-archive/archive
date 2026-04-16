@@ -22,6 +22,40 @@ AGTCAACG
 1
 1
 </pre>
+<div data-kind="sample-explain"><p>In this test case, the third line of the output is 5 because we see that there are exactly 5 pairs of $K$ and $L$ that allow for three "winning" gene candidates. These candidates are (where $p_i$ is $0$-indexed):</p>
+<pre>
+(4,2) -&gt; P = [0,3,4]
+(5,3) -&gt; P = [0,3,4]
+(6,4) -&gt; P = [0,3,4]
+(6,5) -&gt; P = [0,1,3]
+(6,6) -&gt; P = [0,1,2]
+</pre>
+<p>To see how (4,2) leads to these results, we take all $4$-mers</p>
+<pre>
+AGTC
+GTCA
+TCAA
+CAAC
+AACG
+</pre>
+<p>For each $4$-mer, we identify the lexicographically minimal length 2 substring</p>
+<pre>
+AGTC -&gt; AG
+GTCA -&gt; CA
+TCAA -&gt; AA
+CAAC -&gt; AA
+AACG -&gt; AA
+</pre>
+<p>We take the positions of all these substrings in the original string and add them to a set $P$ to get $P = [0,3,4]$.</p>
+<p>On the other hand, if we focus on the pair $(4,1)$, we see that this only leads to $2$ total "winning" gene candidates. If we take all $4$-mers and identify the lexicographically minimum length $1$ substring (using A and A' and A* to distinguish the different As), we get</p>
+<pre>
+AGTC -&gt; A
+GTCA' -&gt; A'
+TCA'A* -&gt; A'
+CA'A*C -&gt; A'
+A'A*CG -&gt; A'
+</pre>
+<p>While both A' and A* are lexicographically minimal in the last 3 cases, the leftmost substring takes precedence so A' is counted as the only candidate in all of these cases. This means that $P = [0,4]$.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2023-2024 Season &gt; USACO 2024 US Open Contest &gt; Silver 3번</p></section>

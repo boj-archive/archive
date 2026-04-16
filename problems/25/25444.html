@@ -8,6 +8,65 @@
 <p>You need to write a program which will confirm that Mr. Malnar, if the rumors are true, was able to gather enough information to determine the longest sub-palindrome of the secret string choosen by the volounteer.</p>
 <hr/>
 <p><sup>1</sup>A <em>palindrome</em> is a string that reads the same backward or forward. A <em>substring</em> of a string is a string made up from the $l$-th through the $r$-rh letter of that string, for some $1 ≤ l ≤ r ≤ N$. A <em>sub-palindrome</em> is a substring which is also a palindrome.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>13</td><td><p>$1 ≤ N ≤ 7\,500$</p>
+</td></tr><tr><td>2</td><td>25</td><td><p>$1 ≤ N ≤ 65\,000$</p>
+</td></tr><tr><td>3</td><td>25</td><td><p>$1 ≤ N ≤ 100\,000$, the secret string consists of letters <code>a</code> and <code>b</code> only</p>
+</td></tr><tr><td>4</td><td>37</td><td><p>$1 ≤ N ≤ 100\,000$</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="interaction">
+<p>This is an interactive task. Your program must communicate with a program made by the organizers which simulates the behaviour of the volounteer from the task description.</p>
+<p>Before interaction, your program should read an integer $N$, the length of the secret string, from the standard input task statement.</p>
+<p>After that, your program can send query requests by writing to the standard output. Each query must be printed in a separate line and have the form “<code>?</code> $l$ $r$”, where $1 ≤ l ≤ r ≤ N$ holds. After each query has been written, your program should <strong>flush</strong> the output and read the <em>answer</em> from the standard input. The answer is a $1$ if the substring $[l, r]$ is a palindrome, or $0$ if it’s not. <strong>Your program can make at most $200\,000$ such queries.</strong></p>
+<p>After your program has deduced the length of the longest sub-palindrome, it should write a line to the standard output in the form “<code>!</code> $L$”, where $L$ is the said length. After that, your program should <em>flush</em> the output once more and gracefully terminate its execution.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Input</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> </td>
+<td><code>5</code></td>
+<td>The secret string has length $5$. In this example, the volounteer chose the string <code>neven</code>.</td>
+</tr>
+<tr>
+<td><code>? 1 1 </code></td>
+<td><code>1 </code></td>
+<td>Substring <code>n</code> is a palindrome.</td>
+</tr>
+<tr>
+<td><code>? 2 3 </code></td>
+<td><code>0 </code></td>
+<td>Substring <code>ev</code> isn’t a palindrome.</td>
+</tr>
+<tr>
+<td><code>? 2 4 </code></td>
+<td><code>1 </code></td>
+<td>Substring <code>eve</code> is a palindrome.</td>
+</tr>
+<tr>
+<td><code>? 3 5 </code></td>
+<td><code>0 </code></td>
+<td>Substring <code>ven</code> isn’t a palindrome.</td>
+</tr>
+<tr>
+<td><code>? 1 5 </code></td>
+<td><code>1 </code></td>
+<td>Substring <code>neven</code> is a palindrome.</td>
+</tr>
+<tr>
+<td><code>! 5 </code></td>
+<td> </td>
+<td>Correct, the longest sub-palindrome is the whole string <code>neven</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2022 &gt; Croatian Olympiad in Informatics 2022 1번</p><ul><li>데이터를 추가한 사람: kyo20111</li></ul></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

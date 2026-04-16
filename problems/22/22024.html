@@ -18,9 +18,201 @@
 <li>$0 \le u[j], v[j] \le n - 1$ and $u[j] \ne v[j]$ for all $0 \le j \le m - 1$</li>
 <li>$0 \le c[j] \le n - 1$ for all $0 \le j \le m - 1$</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>9</td><td><p>$c[j] = 0$ for all $0 \le j \le m - 1$ and $n, m \le 200$</p>
+</td></tr><tr><td>2</td><td>11</td><td><p>$n, m \le 200$</p>
+</td></tr><tr><td>3</td><td>17</td><td><p>$n, m \le 2000$</p>
+</td></tr><tr><td>4</td><td>30</td><td><p>$c[j] \le 29$ (for all $0 \le j \le m - 1$) and $r[i] \le 29$ (for all $0 \le i \le n - 1$)</p>
+</td></tr><tr><td>5</td><td>33</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You are to implement the following procedure:</p>
+<pre>
+int[] find_reachable(int[] r, int[] u, int[] v, int[] c)</pre>
+<ul>
+<li>$r$: an array of length $n$. For each $i$ ($0 \le i \le n - 1$), the key in room $i$ is of type $r[i]$.</li>
+<li>$u$, $v$: two arrays of length $m$. For each $j$ ($0 \le j \le m - 1$), connector $j$ connects rooms $u[j]$ and $v[j]$.</li>
+<li>$c$: an array of length $m$. For each $j$ ($0 \le j \le m - 1$), the type of key needed to traverse connector $j$ is $c[j]$.</li>
+<li>This procedure should return an array $a$ of length $n$. For each $0 \le i \le n - 1$, the value of $a[i]$ should be $1$ if for every $j$ such that $0 \le j \le n - 1$, $p[i] \le p[j]$. Otherwise, the value of $a[i]$ should be $0$.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<p>Consider the following call:</p>
+<pre>
+find_reachable([0, 1, 1, 2],
+               [0, 0, 1, 1, 3], [1, 2, 2, 3, 1], [0, 0, 1, 0, 2])</pre>
+<p>If the player starts the game in room $0$, they can perform the following sequence of actions:</p>
+<table>
+<thead>
+<tr>
+<th>Current room</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0$</td>
+<td>Collect key of type $0$</td>
+</tr>
+<tr>
+<td>$0$</td>
+<td>Traverse connector $0$ to room $1$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>Collect key of type $1$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>Traverse connector $2$ to room $2$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>Traverse connector $2$ to room $1$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>Traverse connector $3$ to room $3$</td>
+</tr>
+</tbody>
+</table>
+<p>Hence room $3$ is reachable from room $0$. Similarly, we can construct sequences showing that all rooms are reachable from room $0$, which implies $p[0] = 4$. The table below shows the reachable rooms for all starting rooms:</p>
+<table>
+<thead>
+<tr>
+<th>Starting room $i$</th>
+<th>Reachable rooms</th>
+<th>$p[i]$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0$</td>
+<td>$[0, 1, 2, 3]$</td>
+<td>$4$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$[1, 2]$</td>
+<td>$2$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$[1, 2]$</td>
+<td>$2$</td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>$[1, 2, 3]$</td>
+<td>$3$</td>
+</tr>
+</tbody>
+</table>
+<p>The smallest value of $p[i]$ across all rooms is $2$, and this is attained for $i = 1$ or $i = 2$. Therefore, this procedure should return $[0, 1, 1, 0]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="example2">
+<pre>
+find_reachable([0, 1, 1, 2, 2, 1, 2],
+               [0, 0, 1, 1, 2, 3, 3, 4, 4, 5],
+               [1, 2, 2, 3, 3, 4, 5, 5, 6, 6],
+               [0, 0, 1, 0, 0, 1, 2, 0, 2, 1])</pre>
+<p>The table below shows the reachable rooms:</p>
+<table>
+<thead>
+<tr>
+<th>Starting room $i$</th>
+<th>Reachable rooms</th>
+<th>$p[i]$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0$</td>
+<td>$0, 1, 2, 3, 4, 5, 6]$</td>
+<td>$7$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$[1, 2]$</td>
+<td>$2$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$[1, 2]$</td>
+<td>$2$</td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>$[3, 4, 5, 6]$</td>
+<td>$4$</td>
+</tr>
+<tr>
+<td>$4$</td>
+<td>$[4, 6]$</td>
+<td>$2$</td>
+</tr>
+<tr>
+<td>$5$</td>
+<td>$[3, 4, 5, 6]$</td>
+<td>$4$</td>
+</tr>
+<tr>
+<td>$6$</td>
+<td>$[4, 6]$</td>
+<td>$2$</td>
+</tr>
+</tbody>
+</table>
+<p>The smallest value of $p[i]$ across all rooms is $2$, and this is attained for $i \in \{1, 2, 4, 6\}$. Therefore, this procedure should return $[0, 1, 1, 0, 1, 0, 1]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="example3">
+<pre>
+find_reachable([0, 0, 0], [0], [1], [0])</pre>
+<p>The table below shows the reachable rooms:</p>
+<table>
+<thead>
+<tr>
+<th>Starting room $i$</th>
+<th>Reachable rooms</th>
+<th>$p[i]$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0$</td>
+<td>$[0, 1]$</td>
+<td>$2$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$[0, 1]$</td>
+<td>$2$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$[2]$</td>
+<td>$1$</td>
+</tr>
+</tbody>
+</table>
+<p>The smallest value of $p[i]$ across all rooms is $1$, and this is attained when $i = 2$. Therefore, this procedure should return $[0, 0, 1]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $n$ $m$</li>
+<li>line $2$: $r[0]$ $r[1]$ $\cdots$ $r[n - 1]$</li>
+<li>line $3 + j$ ($0 \le j \le m - 1$): $u[j]$ $v[j]$ $c[j]$</li>
+</ul>
+<p>The sample grader prints the return value of find_reachable in the following format:</p>
+<ul>
+<li>line 1: $a[0]$ $a[1]$ $\cdots$ $a[n - 1]$</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>keys.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2021 &gt; Day 1 2번</p><ul><li>문제를 만든 사람: Tadija Šebez</li></ul></section>
 <section data-kind="judge-info"><ul>

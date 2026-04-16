@@ -13,12 +13,88 @@
 <li>$1 ≤ P[i] ≤ N$ for each $i$ such that $0 ≤ i &lt; N$.</li>
 <li>All values in $P$ are distinct.</li>
 </ul></section>
-<section data-kind="scoring"><p>Let $M$ be the minimum value of $K$ for which your solution successfully performs the trick across all test cases.</p>
+<section data-kind="custom" data-custom-id="impl">
+<p>The <strong>first</strong> procedure that you have to implement:</p>
+<pre>
+std::vector&lt;int&gt; Alicia(std::vector&lt;int&gt; P)</pre>
+<ul>
+<li>$P$: array of length $N$, representing the selected permutation.</li>
+</ul>
+<p>This procedure should return an array $Q$ of length $N$, representing the card flips Alicia performs. For each index $i$ ($0 ≤ i ≤ N − 1$), the values in $Q$ must be set as follows:</p>
+<ul>
+<li>$Q[i] = −1$ if Alicia flips card $i$, and</li>
+<li>$Q[i] = P[i]$ otherwise.</li>
+</ul>
+<p>The <strong>second</strong> procedure that you have to implement:</p>
+<pre>
+std::vector&lt;int&gt; Beatriz(std::vector&lt;int&gt; Q)</pre>
+<ul>
+<li>$Q$: array of length $N$, as returned by <code>Alicia</code>. This array specifies the configuration of the cards when Beatriz enters.</li>
+</ul>
+<p>This procedure should return an array $B$ of length $N$, representing the original permutation $P$, that is, $B[i] = P[i]$ should hold for each $i$ ($0 ≤ i ≤ N − 1$).</p>
+<p>In each test case, the two procedures are called exactly once, as follows:</p>
+<ul>
+<li>During the first run of the program:
+	<ul>
+<li><code>Alicia</code> is called with the original permutation $P$.</li>
+<li>For the array $Q$ returned by <code>Alicia</code>:
+		<ul>
+<li>If the array does not conform to the constraints described above, you receive an <code>Wrong Answer</code> verdict.</li>
+<li>Otherwise, array $Q$ is stored by the grading system.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>During the second run of the program:
+	<ul>
+<li><code>Beatriz</code> is called with the array $Q$.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>Let $M$ be the minimum value of $K$ for which your solution successfully performs the trick across all test cases.</p>
 <ul>
 <li>If $M = 0$ or your solution fails to correctly reconstruct the permutation $P$ in any test case, you receive $0$ points.</li>
 <li>Otherwise, your score is: $$\min(20 + 5 \cdot M, 100)$$</li>
 </ul>
-<p>In particular, a full score is achieved if $M = 16$.</p></section>
+<p>In particular, a full score is achieved if $M = 16$.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Consider a scenario where $N = 6$ and $P = [2, 4, 3, 1, 5, 6]$. The procedure <code>Alicia</code> is called as:</p>
+<pre>
+Alicia([2, 4, 3, 1, 5, 6])</pre>
+<p>Suppose Alicia uses the following strategy: flip every card $i$ such that $P[i] = i + 1$. In this case, the condition holds for$ i = 2, 4$, and $5$. Hence, the procedure returns the array $[2, 4,−1, 1,−1,−1]$.</p>
+<p>Now, the procedure <code>Beatriz</code> is called as:</p>
+<pre>
+Beatriz([2, 4, -1, 1, -1, -1])</pre>
+<p>Knowing the strategy of Alice, she finds and returns the original array $P = [2, 4, 3, 1, 5, 6]$.</p>
+<p>In this case, $K = 3$, as three cards were flipped. However, if submitted, this strategy would receive a score of $0$, because there exist permutations where no index $i$ satisfies $P[i] = i + 1$.</p>
+<p>Note that this example does not satisfy the constraint $N = 256$ and therefore will not be used during grading. The downloadable attachment for this task includes a sample input for the grader with $N = 256$. The same permutation $P$ is used in Subtask 0 during evaluation.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>Input format:</p>
+<pre>
+N
+P[0] P[1] ... P[N-1]</pre>
+<p>Output format:</p>
+<pre>
+S
+Q[0] Q[1] ... Q[S-1]
+T
+B[0] B[1] ... B[T-1]</pre>
+<p>Here:</p>
+<ul>
+<li>$S$ is the length of the array $Q$ returned by <code>Alicia</code>.</li>
+<li>$T$ is the length of the array $B$ returned by <code>Beatriz</code>.</li>
+</ul>
+<p>Note that while $N = 256$ holds for all testcases in this task, you may use the sample grader with any value of $N$.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>magic.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2025 &gt; Practice 4번</p></section>
 <section data-kind="judge-info"><ul>
 <li>100점 이상을 획득해야 <span></span>를 받는다.</li>

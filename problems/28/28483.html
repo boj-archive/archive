@@ -7,8 +7,78 @@
 <section data-kind="constraint"><ul>
 <li>$1 ≤ K ≤ 20$</li>
 </ul></section>
-<section data-kind="scoring"><p>If, during its execution, your solution gives a correct answer to a test using no more than $10\,000$ calls to the <code>weigh</code> function, a coefficient will be calculated for that test according to the formula $coef = \min\left(1, \frac{11}{9} \times \left( \frac{author+1}{yours+1} \right)\right)$, where $author$ is the <u><strong>maximum</strong></u> count of calls to the weigh function, performed by one of the intended author's solutions (see subtasks below), while $yours$ is the count of the call to the <code>weigh</code> function, performed by your solution. Otherwise, for that test $coef$ will have a value of $0$.</p>
-<p>Each subtask consists of a certain number of groups, each group having exactly three tests. Each of the groups is evaluated <strong>independently</strong>, and the number of points, you will receive for it, is equal to the product of the number of points provided for it and the minimum value of the coefficient $coef$ for a test in this group.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$author \le 40$, $K ≤ 5$</p>
+</td></tr><tr><td>2</td><td>10</td><td><p>$author \le 250$, There is only one heavy or one light coin.</p>
+</td></tr><tr><td>3</td><td>20</td><td><p>$author \le 1000$, There are no more than $K$ heavy or no more than $K$ light coins.</p>
+</td></tr><tr><td>4</td><td>25</td><td><p>$author \le 100$, $K ≤ 10$</p>
+</td></tr><tr><td>5</td><td>40</td><td><p>$author \le 500$</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>Your function should have the following format:</p>
+<pre>
+pair&lt;int, int&gt; count_heavy(int k)</pre>
+<p>It will receive as a parameter the number $K$ (we remind you that the number of coins is $2^K$) and have to return a pair of two integers – the number of heavy coins and the unique number of one such coin.</p>
+<p>To communicate with the jury program, the following function is provided to you:</p>
+<pre>
+int weigh(const vector&lt;int&gt; &amp;a, const vector&lt;int&gt; &amp;b)</pre>
+<p>It takes as parameters two vectors containing the numbers of the coins for the weighing. The vectors must have an equal number of elements and must not contain repeating numbers. The function will return a value:</p>
+<ul>
+<li>$0$, if the two sets of coins have equal total weight;</li>
+<li>$-1$, if the total weight of the coins whose numbers are in vector $a$ is less than the total weight of the coins whose numbers are in $b$;</li>
+<li>$+1$, if the total weight of the coins whose numbers are in vector $a$ is more than the total weight of the coins whose numbers are in $b$.</li>
+</ul>
+<p>Note that the complexity of the function <code>weigh</code> is proportional to the total number of elements in the vectors received as parameters.</p>
+<p>You must submit the file <code>coins.cpp</code> to the system which contains the <code>count_heavy</code> function. It may contain other code and functions necessary for your work, but it must not contain the <code>main</code> function. Also, you must not read from the standard input or print to the standard output. Your program must also include the <code>coins.h</code> header file by instruction to the preprocessor:</p>
+<pre>
+#include "coins.h"</pre>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>If, during its execution, your solution gives a correct answer to a test using no more than $10\,000$ calls to the <code>weigh</code> function, a coefficient will be calculated for that test according to the formula $coef = \min\left(1, \frac{11}{9} \times \left( \frac{author+1}{yours+1} \right)\right)$, where $author$ is the <u><strong>maximum</strong></u> count of calls to the weigh function, performed by one of the intended author's solutions (see subtasks below), while $yours$ is the count of the call to the <code>weigh</code> function, performed by your solution. Otherwise, for that test $coef$ will have a value of $0$.</p>
+<p>Each subtask consists of a certain number of groups, each group having exactly three tests. Each of the groups is evaluated <strong>independently</strong>, and the number of points, you will receive for it, is equal to the product of the number of points provided for it and the minimum value of the coefficient $coef$ for a test in this group.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<table>
+<tbody>
+<tr>
+<td>Contestant function</td>
+<td>The jury’s program</td>
+</tr>
+<tr>
+<td> </td>
+<td>Calls <code>count_heavy(2)</code></td>
+</tr>
+<tr>
+<td>Calls <code>weigh({0, 1}, {2, 3})</code></td>
+<td>Returns value <code>-1</code></td>
+</tr>
+<tr>
+<td>Calls <code>weigh({1, 2}, {0, 3})</code></td>
+<td>Returns value <code>+1</code></td>
+</tr>
+<tr>
+<td>Calls <code>weigh({1}, {2})</code></td>
+<td>Returns value <code>0</code></td>
+</tr>
+<tr>
+<td>Returns <code>{3, 2}</code></td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="test">
+<p>For local testing you are provided with the files <code>coins.h</code> and <code>Lgrader.cpp</code>. Place your file <code>coins.cpp</code> and the two provided files in the same folder. Then compile the three files together. In such a way, you will obtain a program to check the correctness of your function. The program will require the following sequence of data:</p>
+<ul>
+<li>on the first line: one positive integer denoting the value of $K$.</li>
+<li>on the second line: $2^K$ numbers with values $1$ or $0$ depending if the corresponding coin is heavy or light.</li>
+</ul>
+<p>The program will output information about the calls of the <code>weigh</code> function, the answer that your function <code>count_heavy</code> has returned and a message indicating whether the answer is correct or not.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>coins.h Lgrader.cpp</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2022 &gt; Group B (Juniors) 1번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

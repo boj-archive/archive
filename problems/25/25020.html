@@ -14,9 +14,126 @@
 <li>$0 \le B[i] \le 10^8 $ (모든 $0 \le i \le N-2$)</li>
 <li>$0 \le L[i] \le U[i] \le N-1 $ (모든 $0 \le j \le M-1$)</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>3</td><td><p>$A[i] \le 1\,000$ ($0 \le i \le N-1$), $B[i] \le 1\,000$ ($0 \le i \le N - 2$), $U[j] - L[j] \leq 2$ ($0 \le j \le M-1$)</p>
+</td></tr><tr><td>2</td><td>15</td><td><p>$M \le 100$</p>
+</td></tr><tr><td>3</td><td>36</td><td><p>$N \le 5\,000$</p>
+</td></tr><tr><td>4</td><td>23</td><td><p>$L[j] = 0$ (모든 $0 \le j \le M-1$)</p>
+</td></tr><tr><td>5</td><td>23</td><td><p>추가 제약 조건 없음</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 아래 함수를 구현해야 한다.</p>
+<pre>
+vector&lt;int&gt; testset(vector&lt;int&gt; A, vector&lt;int&gt; B, vector&lt;int&gt; L, vector&lt;int&gt; U)</pre>
+<ul>
+<li>이 함수는 단 한 번만 호출된다.</li>
+<li>$A$: 길이가 $N$인 정수 배열. 모든 $i$ $(0 \le i \le N - 1)$에 대해, $A[i]$는 난이도가 $i$단계로 평가된 문제의 개수이다. </li>
+<li>$B$: 길이가 $N-1$인 정수 배열. 모든 $i$ $(0 \le i \le N - 2)$에 대해, $B[i]$는 난이도가 $i$단계 혹은 $i+1$단계로 평가된 문제의 개수이다.</li>
+<li>$L$, $U$: 길이가 $M$인 정수 배열. 모든 $j$ $(0 \le j \le M - 1)$에 대해,  $L[j]$, $U[j]$는 각각 $j$번 기업이 원하는 문제의 최소 난이도와 최대 난이도이다.</li>
+<li>이 함수는 길이가 $M$인 정수 배열 $S$를 반환해야 한다. 모든 $j$ $(0 \le j \le M - 1)$에 대해,  $S[j]$는 $j$번 기업에게 판매 가능한 $L[j]$단계에서 $U[j]$단계의 문제로 이루어진 세트의 최대 개수이다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<h3>예제</h3>
+<p>$N = 4$, $M = 2$, $A = [2, 3, 1, 1]$, $B = [1, 3, 2]$, $L = [0, 1]$, $U = [3, 2]$ 인 경우를 생각해 보자. </p>
+<p>그레이더는 다음과 같이 함수를 호출한다.</p>
+<pre>
+testset({2, 3, 1, 1}, {1, 3, 2}, {0, 1}, {3, 2})</pre>
+<p>0번 기업은 난이도가 0단계 이상, 3단계 이하인 문제를 원한다. 다음과 같은 방식으로 3개의 세트를 만들 수 있으며, 난이도가 1단계인 문제 하나만 남아 더 이상의 세트를 만드는 것은 불가능하다.</p>
+<table>
+<thead>
+<tr>
+<th> </th>
+<th>0 단계</th>
+<th>1 단계</th>
+<th>2 단계</th>
+<th>3 단계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>세트 1</th>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<th>세트 2</th>
+<td>0</td>
+<td>1</td>
+<td><span style="color:#d3d3d3">1</span>-<strong>2</strong></td>
+<td><span style="color:#d3d3d3">2</span>-<strong>3</strong></td>
+</tr>
+<tr>
+<th>세트 3</th>
+<td><strong>0</strong>-<span style="color:#d3d3d3">1</span></td>
+<td><strong>1</strong>-<span style="color:#d3d3d3">2</span></td>
+<td><span style="color:#d3d3d3">1</span>-<strong>2</strong></td>
+<td><span style="color:#d3d3d3">2</span>-<strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>1번 기업은 난이도가 1단계 이상, 2단계 이하인 문제를 원한다. 다음과 같은 방식으로 5개의 세트를 만들 수 있으며, 가능한 모든 문제를 사용해 더 이상의 세트를 만드는 것은 불가능하다.</p>
+<table>
+<thead>
+<tr>
+<th> </th>
+<th>1 단계</th>
+<th>2 단계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>세트 1</th>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<th>세트 2</th>
+<td>1</td>
+<td><span style="color:#d3d3d3">1</span>-<strong>2</strong></td>
+</tr>
+<tr>
+<th>세트 3</th>
+<td>1</td>
+<td><span style="color:#d3d3d3">1</span>-<strong>2</strong></td>
+</tr>
+<tr>
+<th>세트 4</th>
+<td><span style="color:#d3d3d3">0</span>-<strong>1</strong></td>
+<td><strong>2</strong>-<span style="color:#d3d3d3">3</span></td>
+</tr>
+<tr>
+<th>세트 5</th>
+<td><strong>1</strong>-<span style="color:#d3d3d3">2</span></td>
+<td><strong>2</strong>-<span style="color:#d3d3d3">3</span></td>
+</tr>
+</tbody>
+</table>
+<p>그러므로, 호출된 <code>testset</code> 함수는 $S=[3, 5]$를 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line 1: $N$ $M$</li>
+<li>Line 2: $A[0]$ $A[1]$ $\cdots$ $A[N-1]$</li>
+<li>Line 3: $B[0]$ $B[1]$ $\cdots$ $B[N-2]$</li>
+<li>Line $4 + j$ $(0 \le j \le M-1)$: $L[j]$ $U[j]$</li>
+</ul>
+<p>Sample grader의 출력 형식은 아래와 같다.</p>
+<ul>
+<li>Line $1 + j$ $(0 \le j \le M-1)$: $S[j]$</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>첨부</h3>
+<ul>
 <li>codingtest_public.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2022 &gt; 2차 선발고사 1번</p><ul><li>문제를 만든 사람: august14</li></ul></section>
 <section data-kind="judge-info"><ul>

@@ -18,9 +18,84 @@
 <li>The distance between any two distinct small towns is between 1 and 1,000,000 inclusive.</li>
 </ul>
 <p>The number of queries your program may make is limited. The limit varies by subtask, as given in the table below. If your program tries to exceed the limit on the number of queries, it will be terminated and it will be assumed to have given an incorrect answer.</p></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>13</td><td><ul>
+<li>Number of queries: N(N-1)/2</li>
+<li>Find balanced hub: NO</li>
+</ul>
+</td></tr><tr><td>2</td><td>12</td><td><ul>
+<li>Number of queries: ⌈7N/2⌉</li>
+<li>Find balanced hub: NO</li>
+</ul>
+</td></tr><tr><td>3</td><td>13</td><td><ul>
+<li>Number of queries: N(N-1)/2</li>
+<li>Find balanced hub: YES</li>
+</ul>
+</td></tr><tr><td>4</td><td>10</td><td><ul>
+<li>Number of queries: ⌈7N/2⌉</li>
+<li>Find balanced hub: YES</li>
+<li>Each large city is connected to <strong>exactly</strong> three settlements.</li>
+</ul>
+</td></tr><tr><td>5</td><td>13</td><td><ul>
+<li>Number of queries: 5N</li>
+<li>Find balanced hub: YES</li>
+</ul>
+</td></tr><tr><td>6</td><td>39</td><td><ul>
+<li>Number of queries: ⌈7N/2⌉</li>
+<li>Find balanced hub: YES</li>
+</ul>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>Initially, the only information you have about the network of settlements and highways is the number <em>N</em> of small towns. You do not know the number of large cities. You also do not know anything about the layout of highways in the country. You can only obtain new information by asking queries about distances between pairs of small towns.</p>
+<p>Your task is to determine:</p>
+<ul>
+<li>In all subtasks: the distance <em>R</em>.</li>
+<li>In subtasks 3 to 6: whether there is a balanced hub in the network.</li>
+</ul>
+<p>You need to implement the function <code>hubDistance</code>. The grader will evaluate multiple test cases in a single run. The number of test cases per run is at most 40. For each test case the grader will call your function <code>hubDistance</code> exactly once. Make sure that your function initializes all necessary variables every time it is called.</p>
+<ul>
+<li><code>hubDistance(N, sub)</code>
+<ul>
+<li><code>N</code>: the number of small towns.</li>
+<li><code>sub</code>: the subtask number (explained in the Subtasks section).</li>
+<li>If <code>sub</code> is 1 or 2, the function can return either <em>R</em> or -<em>R</em>.</li>
+<li>If <code>sub</code> is greater than 2, if there exists a balanced hub then the function must return <em>R</em>, otherwise it must return -<em>R</em>.</li>
+</ul>
+</li>
+</ul>
+<p>Your function <code>hubDistance</code> can obtain information about the network of highways by calling the grader function <code>getDistance(i, j)</code>. This function returns the distance between the small towns <em>i</em> and <em>j</em>. Note that if <em>i</em> and <em>j</em> are equal, the function returns 0. It also returns 0 when the arguments are invalid.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>Note that the subtask number is a part of the input. The sample grader changes its behavior according to the subtask number.</p>
+<p>The sample grader reads the input from file <code>towns.in</code> in the following format:</p>
+<ul>
+<li>line 1: Subtask number and the number of test cases.</li>
+<li>line 2: <em>N</em><sub>1</sub>, the number of small towns in the first test case.</li>
+<li>following <em>N</em><sub>1</sub> lines: The <em>j</em>-th number (1 ≤ <em>j</em> ≤ <em>N</em><sub>1</sub>) in the <em>i</em>-th of these lines (1 ≤ <em>i</em> ≤ <em>N</em><sub>1</sub>) is the distance between small towns <em>i</em> - 1 and <em>j</em> - 1.</li>
+<li>The next test cases follow. They are given in the same format as the first test case.</li>
+</ul>
+<p>For each test case, the sample grader prints the return value of <code>hubDistance</code> and the number of calls made on separate lines.</p>
+<p>The input file corresponding to the example above is:</p>
+<pre>
+1 1
+11
+0 17 18 20 17 12 20 16 23 20 11
+17 0 23 25 22 17 25 21 28 25 16
+18 23 0 12 21 16 24 20 27 24 17
+20 25 12 0 23 18 26 22 29 26 19
+17 22 21 23 0 9 21 17 26 23 16
+12 17 16 18 9 0 16 12 21 18 11
+20 25 24 26 21 16 0 10 29 26 19
+16 21 20 22 17 12 10 0 25 22 15
+23 28 27 29 26 21 29 25 0 21 22
+20 25 24 26 23 18 26 22 21 0 19
+11 16 17 19 16 11 19 15 22 19 0</pre>
+<p>This format is quite different from specifying the list of highways. Note that you are allowed to modify sample graders, so that they use a different input format.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>graders.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2015 &gt; Day 2 6번</p></section>
 <section data-kind="judge-info"><ul>

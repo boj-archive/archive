@@ -31,9 +31,22 @@
 
 ! 1
 </pre>
+<div data-kind="sample-explain"><p>There are $3$ prizes and $2$ students waiting in this example. Suppose the order of the prizes is $3, 1, 2$; that is, the first box contains the prize for the $3$rd place, the second box the prize of the $1$st place, and the third box the prize for the $2$nd place.</p>
+<p>The student who got the $1$st place enters first. The program asks the teacher to weigh the boxes $1$ and $2$ and gets the response that the box $2$ contains the better prize. Then the program asks the teacher to weigh the boxes $2$ and $3$ and gets the response that again the box $2$ contains the better prize. Thus, the prize for the $1$st place must be in the box $2$ and the program outputs this as the answer.</p>
+<p>The student who got the $3$rd place enters next. The program asks the teacher to weigh the boxes $1$ and $3$ and gets the response that in this pair, the box $3$ contains the better prize. Thus, the prize for the $3$rd place must be in the box $1$ and the program outputs this as the answer.</p>
+<p>With that, all the queries are processed and the program quites, having accumulated $2 \cdot 2 + 1 \cdot 1 = 5$ penalty points ($2$ weighings with $2$ students waiting and $1$ weighing with $1$ student waiting); thus the program scores $100 \%$ in this test case.</p></div>
 </div>
 </section>
-<section data-kind="scoring"><p>In this task, a program that gives the wrong prize to any student will get $0$ points for that test case. A program that gives the correct prizes to all students will get points according to how much time in total the students spent waiting for their prizes. Specifically, each weighing while there are $p$ students waiting will give the program $p$ penalty points and the program's score for a test case is $$10 \cdot \min(0.1 + 0.9^{100 \cdot P / Q - 99}, 1)$$ of the value of the test case, where $Q = N \cdot M \cdot \log_2(N \cdot M) / 2$ and $P$ is the sum of penalty points the program got in the test case. You may assume that in all test cases, the orders of both the prizes and the students are chosen randomly.</p></section>
+<section data-kind="custom" data-custom-id="comm">
+<p>This is an interactive task. When your program starts, the first line of input contains $N$, the number of prizes $N$ ($1 \le N \le 100$), and $M$, the number of students lined up ($1 \le M \le N$). The prizes are numbered $1 \ldots N$ in their order on the shelf.</p>
+<p>Then the grading system will give $M$ queries to your program. The program must process and answer each query; then the grading system gives the next query. After answering the last query, your program should quit.</p>
+<p>Each query is given as integer $K$ ($1 \le K \le N$), indicating the rank of the next student coming to collect their prize (there were no ties in the contest).</p>
+<p>To process the query, your program may ask the teacher to perform a number of weighings. To request a weighing, the program should output a line of the form '<code>?</code> $A$ $B$', where $A$ and $B$ are the numbers of two prize boxes ($1 \le A \le N$, $1 \le B \le N$, $A \ne B$). In response, the grading system will give the result of the weighing on the next line of input: '<code>&lt;</code>' if the prize in the box $A$ is for the student with the better rank, or '<code>&gt;</code>' otherwise.</p>
+<p>When the program has identified the box holding the prize intended for the student ranked $K$-th, it should output a line of the form '<code>!</code> $C$', where $C$ is the number of the box ($1 \le C \le N$); with that, the query is processed. If there are more queries, the grading system will issue the next one on the next input line. When the program has answered all the queries, it should quit.</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>In this task, a program that gives the wrong prize to any student will get $0$ points for that test case. A program that gives the correct prizes to all students will get points according to how much time in total the students spent waiting for their prizes. Specifically, each weighing while there are $p$ students waiting will give the program $p$ penalty points and the program's score for a test case is $$10 \cdot \min(0.1 + 0.9^{100 \cdot P / Q - 99}, 1)$$ of the value of the test case, where $Q = N \cdot M \cdot \log_2(N \cdot M) / 2$ and $P$ is the sum of penalty points the program got in the test case. You may assume that in all test cases, the orders of both the prizes and the students are chosen randomly.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2021-22 &gt; Open Competition 7번</p></section>
 <section data-kind="judge-info"><ul>
 <li>110점 이상을 획득해야 <span></span>를 받는다.</li>

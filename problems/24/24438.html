@@ -3,6 +3,67 @@
 <header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
 <section data-kind="description"><p>I forgot my password again! I am sitting at my computer punching in wrong passwords. All I remember is that my password contains only lowercase letters. Luckily, the login system responds with more than just "wrong password". It also tells me the length of the longest prefix of my input that occurs as a (not necessarily contiguous) subsequence in the password. Formally, for a password P=p<sub>1</sub> p<sub>2</sub> … p<sub>N</sub> and input Q=q<sub>1</sub> q<sub>2</sub> …q<sub>N</sub>, the login system’s answer is the largest L for which there exist indices 1≤ k<sub>1</sub> &lt; k<sub>2</sub> &lt; … &lt; k<sub>L</sub> ≤ N such that q<sub>i</sub> = p<sub>k<sub>i</sub></sub> for all 1 ≤ i ≤ L. The system also tells me N, the length of my password, and S, meaning my password only uses the first S letters of the alphabet. For example, S = 4 means my password only contains a, b, c and d (but not necessarily all of them).</p>
 <p>Please help me recover my password!</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p>N ≤ S ≤ 26; all the letters in the password are distinct</p>
+</td></tr><tr><td>2</td><td>20</td><td><p>2 ≤ N ≤ 100 and 2 ≤ S ≤ 4</p>
+</td></tr><tr><td>3</td><td>20</td><td><p>2 ≤ N ≤ 2,000 and 2 ≤ S ≤ 20</p>
+</td></tr><tr><td>4</td><td>30</td><td><p>2 ≤ N ≤ 3,500</p>
+</td></tr><tr><td>5</td><td>20</td><td><p>2 ≤ N ≤ 5,000</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="imple">
+<p>This problem is interactive. You should implement the function</p>
+<pre>
+string guess(int n, int s);</pre>
+<ul>
+<li>Arguments: N and S as described above.</li>
+<li>Return value: the correct password.</li>
+</ul>
+<p>Your program may call the function</p>
+<pre>
+int query(string str);</pre>
+<ul>
+<li>Argument: a string of 1 to N letters from among the first S letters of the alphabet.</li>
+<li>Return value: an integer between 0 and the length of str, representing the login system’s answer to your query.</li>
+<li>To avoid compiler errors, you should declare this function using the exact text above, anywhere in the global scope before calling it.</li>
+<li>You may call this function at most 50,000 times for each test case.</li>
+</ul>
+<p>Your program may define additional functions.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<p>A sample grader.cpp is provided for you to test your code locally. The sample grader reads the input from the file password.in in the format:</p>
+<ul>
+<li>line 1: N S</li>
+<li>line 2: password</li>
+</ul>
+<p>You can compile the grader together with your solution. Then you can run the resulting binary to test your guessing strategy against the given input.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Let the password be <code>aab</code>. The grader calls <code>guess(3, 2)</code>. The call log may be</p>
+<table>
+<tbody>
+<tr>
+<th>Call</th>
+<th>Return value</th>
+</tr>
+<tr>
+<td><code>guess("ab")</code></td>
+<td><code>2 </code></td>
+</tr>
+<tr>
+<td><code>guess("abb") </code></td>
+<td><code>2 </code></td>
+</tr>
+<tr>
+<td><code>guess("bab") </code></td>
+<td><code>1 </code></td>
+</tr>
+<tr>
+<td><code>guess("aab") </code></td>
+<td><code>3</code></td>
+</tr>
+</tbody>
+</table>
+<p>At this point, <code>guess(3, 2)</code> should return <code>"aab"</code>.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Romanian Master of Informatics &gt; Romanian Master of Informatics 2018 2번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

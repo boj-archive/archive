@@ -10,11 +10,111 @@
 <section data-kind="constraint"><ul>
 <li>100 ≤ N ≤ 2000</li>
 </ul></section>
-<section data-kind="scoring"><p>Every test is scored separately and the number of points you’ll receive for it depends on the number of queries Q your program has performed before returning the sorted sequence:</p>
+<section data-kind="custom" data-custom-id="implementation">
+<p>Your program should implement a <code>solve</code> function that will be called exactly once and should the sorted sequence of pairs. Its prototype must be:</p>
+<pre>
+std::vector&lt;std::pair&lt;int, int&gt;&gt; solve(int n);</pre>
+<p>Your program can repeatedly call the function cmp, which has the following prototype:</p>
+<pre>
+bool cmp(int a, int b, int c, int d);</pre>
+<p>We refer to a call of this function as a <em>query</em> and it returns true, if A<sub>a</sub> + A<sub>b</sub> &lt; A<sub>c</sub> + A<sub>d</sub>, and false otherwise. The condition 0 ≤ a, b, c, d &lt; N, should hold for all queries your program performs.</p>
+<p>You should write a program called sqsort.cpp, which implements the solve function but it must not contain a main function. Also, it must not interact with the standard input and output and it should include the header file sqsort.h using the following preprocessor directive:</p>
+<pre>
+#include "sqsort.h"</pre>
+<p>As long as it fulfills these conditions, your program can contain any sort of helper functions, classes, variables, etc.</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<p>Every test is scored separately and the number of points you’ll receive for it depends on the number of queries Q your program has performed before returning the sorted sequence:</p>
 <ul>
 <li>0 points, if Q &gt; 5 × 10<sup>7</sup> or if the sequence returned by <code>solve</code> is not sorted as described above</li>
 <li>min(1, ((2N<sup>2</sup>+1)/(Q+1))<sup>1.25</sup>) × P where P is the maximum possible score for the test, otherwise</li>
-</ul></section>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="local">
+<p>You are provided with the files sqsort.h and Lgrader.cpp, which you can compile together with your program. On starting, the program will read an integer N, followed by an array of integers A<sub>0</sub>, A<sub>1</sub>, ..., A<sub>N−1</sub>. Then it will call your <code>solve</code> function and answer its <code>cmp</code> queries. Finally, it will print the total number of queries your program used to produce a sorted sequence or a message that the sequence is not sorted. You can modify these files however you want. The jury’s grader is guaranteed to behave equivalently to Lgrader.cpp and will not adapt to your queries.</p>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Actions of <code>sqsort</code></th>
+<th>Actions and responses of the jury</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.</td>
+<td> </td>
+<td><code>solve(3)</code></td>
+</tr>
+<tr>
+<td>2.</td>
+<td><code>cmp(0, 1, 0, 1)</code></td>
+<td><code>return true</code></td>
+</tr>
+<tr>
+<td>3.</td>
+<td><code>cmp(0, 2, 0, 0)</code></td>
+<td><code>return true</code></td>
+</tr>
+<tr>
+<td>4.</td>
+<td><code>cmp(0, 2, 0, 1)</code></td>
+<td><code>return false</code></td>
+</tr>
+<tr>
+<td>5.</td>
+<td><code>cmp(1, 2, 1, 1)</code></td>
+<td><code>return false</code></td>
+</tr>
+<tr>
+<td>6.</td>
+<td><code>cmp(2, 2, 1, 2)</code></td>
+<td><code>return false</code></td>
+</tr>
+<tr>
+<td>7.</td>
+<td><code>cmp(1, 1, 0, 1)</code></td>
+<td><code>return true</code></td>
+</tr>
+<tr>
+<td>8.</td>
+<td><code>cmp(1, 2, 0, 1)</code></td>
+<td><code>return true</code></td>
+</tr>
+<tr>
+<td>9.</td>
+<td><code>cmp(2, 2, 0, 1)</code></td>
+<td><code>return false</code></td>
+</tr>
+<tr>
+<td>10.</td>
+<td><code>cmp(2, 2, 0, 2)</code></td>
+<td><code>return true</code></td>
+</tr>
+<tr>
+<td>11.</td>
+<td><code>return {(1, 1), (1, 2), (0, 1), (2, 2), (0, 2), (0, 0)}</code></td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>N = 3. The array А is equal to {5, 1, 3} but the solve function is not given this.</li>
+<li>A<sub>0</sub> + A<sub>1</sub> = 6 &lt; 10 = A<sub>0</sub> + A<sub>0</sub></li>
+<li>A<sub>0</sub> + A<sub>2</sub> = 8 &lt; 10 = A<sub>0</sub> + A<sub>0</sub></li>
+<li>A<sub>0</sub> + A<sub>2</sub> = 8 ≥ 6 = A<sub>0</sub> + A<sub>1</sub></li>
+<li>A<sub>1</sub> + A<sub>2</sub> = 4 ≥ 2 = A<sub>1</sub> + A<sub>1</sub></li>
+<li>A<sub>2</sub> + A<sub>2</sub> = 6 ≥ 4 = A<sub>1</sub> + A<sub>2</sub></li>
+<li>A<sub>1</sub> + A<sub>1</sub> = 2 &lt; 6 = A<sub>0</sub> + A<sub>1</sub></li>
+<li>A<sub>1</sub> + A<sub>2</sub> = 4 &lt; 6 = A<sub>0</sub> + A<sub>1</sub></li>
+<li>A<sub>2</sub> + A<sub>2</sub> = 6 ≥ 6 = A<sub>0</sub> + A<sub>1</sub></li>
+<li>A<sub>2</sub> + A<sub>2</sub> = 6 &lt; 8 = A<sub>0</sub> + A<sub>2</sub></li>
+<li>A<sub>1</sub> + A<sub>1</sub> ≤ A<sub>1</sub> + A<sub>2</sub> ≤ A<sub>0</sub> + A<sub>1</sub> ≤ A<sub>2</sub> + A<sub>2</sub> ≤ A<sub>0</sub> + A<sub>2</sub> ≤ A<sub>0</sub> + A<sub>0</sub></li>
+</ol>
+<p>The program used 9 queries and managed to correctly sort the sequence.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2020 &gt; Group A (Seniors) 2번</p></section>
 <section data-kind="judge-info"><ul>
 <li>100점 이상을 획득해야 <span></span>를 받는다.</li>

@@ -23,6 +23,61 @@
 <li>$X[0] = Y [0]$</li>
 <li>$0 ≤ T[k] ≤ B[k] &lt; N$ and $0 ≤ L[k] ≤ R[k] &lt; N$ for each $k$ such that $0 ≤ k &lt; Q$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$N ≤ 2$; $Q ≤ 10$</p>
+</td></tr><tr><td>2</td><td>7</td><td><p>$N ≤ 200$; $Q ≤ 200$</p>
+</td></tr><tr><td>3</td><td>7</td><td><p>$T[k] = B[k] = 0$ (for each $k$ such that $0 ≤ k &lt; Q$)</p>
+</td></tr><tr><td>4</td><td>10</td><td><p>$N ≤ 5000$</p>
+</td></tr><tr><td>5</td><td>8</td><td><p>$X[i] = Y [i] = 0$ (for each $i$ such that $0 ≤ i &lt; N$)</p>
+</td></tr><tr><td>6</td><td>22</td><td><p>$T[k] = B[k]$ and $L[k] = R[k]$ (for each $k$ such that $0 ≤ k &lt; Q$)</p>
+</td></tr><tr><td>7</td><td>19</td><td><p>$T[k] = B[k]$ (for each $k$ such that $0 ≤ k &lt; Q$)</p>
+</td></tr><tr><td>8</td><td>22</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>You should implement the following procedure.</p>
+<pre>
+std::vector&lt;long long&gt; mosaic(
+    std::vector&lt;int&gt; X, std::vector&lt;int&gt; Y,
+    std::vector&lt;int&gt; T, std::vector&lt;int&gt; B,
+    std::vector&lt;int&gt; L, std::vector&lt;int&gt; R)</pre>
+<ul>
+<li>$X$, $Y$: arrays of length $N$ describing the colours of the tiles in the topmost row and the leftmost column, respectively.</li>
+<li>$T$, $B$, $L$, $R$: arrays of length $Q$ describing the questions asked by Yasmin.</li>
+<li>The procedure should return an array $C$ of length $Q$, such that $C[k]$ provides the answer to question $k$ ($0 ≤ k &lt; Q$).</li>
+<li>This procedure is called exactly once for each test case.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<p>Consider the following call.</p>
+<pre>
+mosaic([1, 0, 1, 0], [1, 1, 0, 1], [0, 2], [3, 3], [0, 0], [3, 2])</pre>
+<p>This example is illustrated in the pictures below. The left picture shows the colours of the tiles in the mosaic. The middle and right pictures show the subrectangles Yasmin asked about in the first and second question, respectively.</p>
+<p><img alt="" src="./assets/32268/2e634bb0-8b66-4153-9ae6-890a7a05413d"/></p>
+<p>The answers to the questions (that is, the numbers of ones in the shaded rectangles) are $7$ and $3$, respectively. Hence, the procedure should return $[7, 3]$.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>Input format:</p>
+<pre>
+N
+X[0] X[1] ... X[N-1]
+Y[0] Y[1] ... Y[N-1]
+Q
+T[0] B[0] L[0] R[0]
+T[1] B[1] L[1] R[1]
+...
+T[Q-1] B[Q-1] L[Q-1] R[Q-1]</pre>
+<p>Output format:</p>
+<pre>
+C[0]
+C[1]
+...
+C[S-1]</pre>
+<p>Here, $S$ is the length of the array $C$ returned by <code>mosaic</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>mosaic.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2024 &gt; Day 2 5번</p><ul><li>문제를 만든 사람: Prabowo Djonatan</li></ul></section>
 <section data-kind="judge-info"><ul>

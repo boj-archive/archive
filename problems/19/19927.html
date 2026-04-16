@@ -20,9 +20,67 @@
 <li>$2 \leq H \cdot W$</li>
 <li>$1 \leq K \leq H+W-2$</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$\max(H, W) \leq 3$</p>
+</td></tr><tr><td>2</td><td>11</td><td><p>$\max(H, W) \leq 10$</p>
+</td></tr><tr><td>3</td><td>11</td><td><p>$\max(H, W) \leq 30$</p>
+</td></tr><tr><td>4</td><td>15</td><td><p>$\max(H, W) \leq 100$</p>
+</td></tr><tr><td>5</td><td>12</td><td><p>$\min(H, W)=1$</p>
+</td></tr><tr><td>6</td><td>8</td><td><p>Pixel in row $0$ and column $0$ is black in each image.</p>
+</td></tr><tr><td>7</td><td>14</td><td><p>$K=1$</p>
+</td></tr><tr><td>8</td><td>19</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+<code>void construct_network(int H, int W, int K)
+</code></pre>
+<ul>
+<li>$H, W$: dimensions of each image taken by the robot's camera</li>
+<li>$K$: a positive integer</li>
+<li>This procedure should produce a robot's program. For any image taken by the robot's camera, this program should determine whether the distance between the two black pixels in the image is exactly $K$.</li>
+</ul>
+<p>This procedure should call one or more of the following procedures to append instructions to the robot's program (which is initially empty):</p>
+<pre>
+<code>int add_not(int N)
+int add_and(int[] Ns)
+int add_or(int[] Ns)
+int add_xor(int[] Ns)
+</code></pre>
+<ul>
+<li>Append a <code>NOT</code>, <code>AND</code>, <code>OR</code>, or <code>XOR</code> instruction, respectively.</li>
+<li>$N$ (for <code>add_not</code>): the index of the cell from which the appended <code>NOT</code> instruction reads its input</li>
+<li>$Ns$ (for <code>add_and</code>, <code>add_or</code>, <code>add_xor</code>): array containing the indices of the cells from which the appended <code>AND</code>, <code>OR</code>, or <code>XOR</code> instruction reads its inputs</li>
+<li>Each procedure returns the index of the cell that stores the output of the instruction. The consecutive calls to these procedures return consecutive integers starting from $H \cdot W$.</li>
+</ul>
+<p>The robot's program can consist of at most $10\,000$ instructions. The instructions can read at most $1\,000\,000$ values in total. In other words, the total length of $Ns$ arrays in all calls to <code>add_and</code>, <code>add_or</code> and <code>add_xor</code> plus the number of calls to <code>add_not</code> cannot exceed $1\,000\,000$.</p>
+<p>After appending the last instruction, procedure <code>construct_network</code> should return. The robot's program will then be evaluated on some number of images. Your solution passes a given test case if for each of these images, the output of the last instruction is $1$ if and only if the distance between the two black pixels in the image is equal to $K$.</p>
+<p>The grading of your solution may result in one of the following error messages:</p>
+<ul>
+<li><code>Wrong Answer [1]</code>: an empty array was given as the input to <code>add_and</code>, <code>add_or</code>, or <code>add_xor</code>.</li>
+<li><code>Wrong Answer [2]</code>: an incorrect (possibly negative) cell index was provided as the input to  <code>add_and</code>, <code>add_or</code>, <code>add_xor</code>, or <code>add_not</code>.</li>
+<li><code>Wrong Answer [3]</code>: your procedure attempted to add more than $10\,000$ instructions.</li>
+<li><code>Wrong Answer [4]</code>: the instructions read more than $1\,000\,000$ values in total.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Assume $H=2$, $W=3$, $K=3$. There are only two possible images where the distance between the black pixels is $3$.</p>
+<p><img alt="" src="./assets/19927/605d6306-bfc0-450c-9c2a-a689356c1270"/></p>
+<ul>
+<li>Case 1: black pixels are $0$ and $5$</li>
+<li>Case 2: black pixels are $2$ and $3$</li>
+</ul>
+<p>A possible solution is to build a robot's program by making the following calls:</p>
+<ol>
+<li><code>add_and([0, 5])</code>, which adds an instruction that outputs $1$ if and only if the first case holds. The output is stored in cell $6$.</li>
+<li><code>add_and([2, 3])</code>, which adds an instruction that outputs $1$ if and only if the second case holds. The output is stored in cell $7$.</li>
+<li><code>add_or([6, 7])</code>, which adds an instruction that outputs $1$ if and only if one of the cases above holds.</li>
+</ol>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>vision.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2019 &gt; Day 2 5번</p><ul><li>문제를 만든 사람: Danylo Mysak</li></ul></section>
 <section data-kind="judge-info"><ul>

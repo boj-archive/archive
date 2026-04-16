@@ -62,6 +62,7 @@
 2
 
 </pre>
+<div data-kind="sample-explain"><p><img alt="" src="./assets/33034/1f75a18e-0e88-4d56-ac97-2a365acb8231"/></p></div>
 </div>
 </section>
 <section data-kind="hint"><p>We show the sample from the point of view of the hoglins.</p>
@@ -69,6 +70,24 @@
 <p>Crosses mark blocked cells.</p>
 <p>White cells mark the range which the hoglin considers to be accessible; other cells are marked gray.</p>
 <p>On the right is the action that was performed by either Hermione or the hoglin to get to this state from the previous one.</p></section>
+<section data-kind="custom" data-custom-id="inter">
+<p>First, the testing system will write two integers $n$ and $k$ ($1 \le n \le 10^{18}; 1 \le k \le 800)$ --- the number of cells in Hogwarts' hallway and the number of hoglins that should be caught. Then the catching process begins.</p>
+<p>The following interaction proceeds in rounds as described in the problem statement.</p>
+<p>At the start of each round, your program should output Hermione's action --- an integer $p$ ($0 \le p \le n$) representing the position of the cell Hermione is going to block. If $p = 0$ or the cell at position $p$ is already blocked, she does nothing in this round.</p>
+<p>Then, if the current position of the hoglin is at the newly blocked cell $p$, the hoglin is caught; the testing system outputs <code>2</code>, all the blocked cells become free, and interaction rounds start again. In case you caught the $k$-th hoglin, the testing system outputs <code>3</code> instead of <code>2</code>, and your program should immediately stop execution.</p>
+<p>Otherwise, the hoglin attempts to move according to the rules described in the problem statement. If in the process it bumps into any blocked cell, the testing system outputs <code>1</code>; otherwise, it outputs <code>0</code>.</p>
+<p>If your $200\,000$-th action does not catch the $k$-th hoglin, the testing system outputs <code>-1</code> instead of its usual answer, and your program should immediately stop execution to guarantee the "Wrong Answer" verdict.</p>
+<p>The interactor in this problem is not adaptive. It is guaranteed that the hoglins follow the rules described in the problem statement. The starting cell for each hoglin is chosen uniformly at random and their moves are chosen uniformly at random from the range of cells that they consider accessible.</p>
+<p>The problem has at most $15$ tests.</p>
+<p>Here is the summary of all possible interactor answers:</p>
+<ul>
+<li><code>-1</code> --- too many actions;</li>
+<li><code>0</code> --- hoglin moved successfully, did not bump;</li>
+<li><code>1</code> --- hoglin attempted to move, bumped into blocked cell;</li>
+<li><code>2</code> --- hoglin is caught, interaction starts again;</li>
+<li><code>3</code> --- hoglin is caught, stop.</li>
+</ul>
+</section>
 <section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; Northern Eurasia Finals 2024 H번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

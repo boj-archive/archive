@@ -30,6 +30,11 @@
 <p>When athletes $i$ and $j$ compete, the confrontation lasts exactly $\min(a_i, a_j)$ seconds, at which moment the weaker contestant breaks composure and both contestants start smiling and giggling within a fraction of a second. For instance, if Anna competes against Esther, the contest lasts for $431$ seconds. Importantly, to an outside observer the actual <em>winner</em> of the confrontation (in this case, Esther) is impossible to determine, only the <em>duration</em> of the contest is measurable.</p>
 <p>Your goal is to estimate the values $a_1,\ldots, a_n$ using as few staring contests as possible. Clearly, the strength of the strongest athlete can never be determined, so you are allowed to underestimate one of the $a_i$.</p></section>
 <section data-kind="constraint"><p>The number $n$ of athletes satisfies $2\leq n\leq 1500$. The imperturbability $a_i$ of each athlete satisfies $1\leq a_i\leq 86\,400$, they are all different. You can use at most $3000$ queries; your final line of output, <em>i.e.</em>, the line starting with <code>!</code>, is not counted as a query.</p></section>
+<section data-kind="subtask"><div><p>For subtask $3$, your score is the minimum score among all test cases in the subtask. The score for each test case depends on the number of queries you use; fewer queries are better: Suppose you use $q$ queries. If $q \le n+25$, then you get the full $80$ points. If $q &gt; 3000$, then you get no points. Otherwise, you get $118.2 - 12 \cdot \ln(q - n)$ points, rounded to the nearest integer. For instance, for $n = 1500$ and $q = 3000$, you get $30$ points.</p>
+</div><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>9</td><td><p>$n\leq 50$</p>
+</td></tr><tr><td>2</td><td>11</td><td><p>$n\leq 1000$</p>
+</td></tr><tr><td>3</td><td>80</td><td><p>$1000 &lt; n\leq 1500$</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">3
@@ -52,6 +57,14 @@
 ! 431 431 121
 </pre>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="interaction">
+<p>This is an interactive problem. The interaction begins with you reading a single line containing the integer $n$. You may then ask queries of the form "<code>?</code> $i$ $j$" such that $1\leq i\leq n$ and $1\leq j\leq n$ and $i\neq j$. The response to a query is a single integer: the value $\min(a_i, a_j)$. The interaction ends with you printing a single line consisting of <code>!</code> followed by $n$ estimates in the form of integers $b_1$, $\ldots$, $b_n$, separated by spaces. This must be your final line of output.</p>
+<p>Your submission is correct if $b_i=a_i$ for every contestant $i$ except one, which you may underestimate. To be precise, we require $b_i\leq a_i$ for all $1\leq i\leq n$ and allow $b_k \neq a_k$ for at most one $k$.</p>
+<p>The interactor is <em>non-adaptive</em>, meaning that the $a_1,\ldots, a_n$ are determined before the interaction begins.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_b">
+<p>For subtask $3$, your score is the minimum score among all test cases in the subtask. The score for each test case depends on the number of queries you use; fewer queries are better: Suppose you use $q$ queries. If $q \le n+25$, then you get the full $80$ points. If $q &gt; 3000$, then you get no points. Otherwise, you get $118.2 - 12 \cdot \ln(q - n)$ points, rounded to the nearest integer. For instance, for $n = 1500$ and $q = 3000$, you get $30$ points.</p>
 </section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2023 B번</p></section>

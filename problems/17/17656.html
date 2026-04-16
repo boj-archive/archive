@@ -11,6 +11,126 @@
 <section data-kind="constraint"><ul>
 <li>$1 ≤ N ≤ 100 000$</li>
 </ul></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>Your function run needs to have the following prototype:</p>
+<pre>
+void run(int n);</pre>
+<p>It will get called only once and will receive as an argument the whole positive number $N$  – the length of the long side of the park (the total number of interesting places is $2N + 2$).</p>
+<p>To communicate with the jury’s program you can use the following two functions:</p>
+<pre>
+bool get_xor(const std::vector&lt;std::pair&lt;int, int&gt;&gt;&amp; edges);
+void state_direction(const std::pair&lt;int, int&gt;&amp; edge, bool direction);</pre>
+<p>On each call of <code>get_xor</code> the result of the XOR operation of the directions of the alleys in the vector edges, is going to be returned. Each alley is represented as a pair of the numbers of the two places it connects (irrespective of order). Please note, that the complexity of the function <code>get_xor</code> (for both time and space) is linear on the number of alleys in the question.</p>
+<p>Your function must call <code>state_direction</code> for each alley (again represented in the same way) with the found direction, which is stated with the parameter <code>direction</code>. If at any moment your program calls one of the two functions with an invalid alley or <code>state_direction</code> with the wrong direction, you will receive zero points for that test. You will also receive zero points for a test, if there are alleys, for which your function didn’t call <code>state_direction</code>.</p>
+<p>Send a file called <code>park.cpp</code> to the grading system. In it, besides the function <code>run</code>, you can have any sort of helping functions, classes, variables and so on. However, it must not contain a <code>main</code> function and it must include the header <code>park.h</code> with an instruction to the pre-processor <code>#include "park.h"</code> in its beginning.</p>
+</section>
+<section data-kind="custom" data-custom-id="grading">
+<p>Your solution will receive points, different from $0$, if for each test it successfully performs the task in the given time limit and the number of questions asked by calling the function <code>get_xor</code> for each test is not above $3N$. The amount of points received will be as follows ($Q$ – number of calls of <code>get_xor</code> for a single test; $\lceil x \rceil$ – the smallest whole number $≥ x$):</p>
+<ul>
+<li>15 points : $Q ≤ 3N$ for all tests, but $Q &gt; 2N$ even for a single test.</li>
+<li>45 points: $Q ≤ 2N$ for all tests, but $Q &gt; \lceil \frac{3}{2}N \rceil$ even for a single test.</li>
+<li>70 points: $Q ≤ \lceil \frac{3}{2}N \rceil$ for all tests, but $Q &gt; \lceil \frac{16}{11}N \rceil$ even for a single test.</li>
+<li>100 points: $Q ≤ \lceil \frac{16}{11}N \rceil$ for all tests.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="localtesting">
+<p>You are given the file Lgrader.cpp, which you can compile together with your program to test it. When started it will ask you about $N$ and after that about the directions of all alleys one after another (0 or 1). It will print out the communication which is happening. You can modify this file however you want.</p>
+</section>
+<section data-kind="custom" data-custom-id="testing">
+<p>On some particular tests (unknown to you) the jury’s program will adapt to the questions your program asks, meaning the directions of the alleys in the park will turn out different depending on what queries are sent. If you test your program on the grading system, you will not have access to the adaptive option. The format of the input file must be the following: the natural number $N$, followed by $4N + 1$ zeroes and ones – the directions of the alleys one after another (1-2, 1-3, 2-3, 2-4, …, k-(k+1), k-(k+2), …).</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Actions of <code>run</code></th>
+<th>Actions and answers of the jury</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.</td>
+<td> </td>
+<td><code>run(2)</code></td>
+</tr>
+<tr>
+<td>2.</td>
+<td><code>state_direction({1,2}, 1)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td>3.</td>
+<td><code>state_direction({1,3}, 1)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td>4.</td>
+<td><code>state_direction({4,6}, 1)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td>5.</td>
+<td><code>state_direction({5,6}, 1)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td>6.</td>
+<td><code>get_xor({{3,4},{3,5},{4,5}})</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>7.</td>
+<td><code>get_xor({{3,5}})</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>8.</td>
+<td><code>state_direction({3,4}, 1)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td>9.</td>
+<td><code>state_direction({3,5}, 1)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td>10.</td>
+<td><code>state_direction({4,5}, 1)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td>11.</td>
+<td><code>get_xor({{2,3},{2,4}})</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>12.</td>
+<td><code>state_direction({2,3}, 1)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td>13.</td>
+<td><code>state_direction({2,4}, 1)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td>14.</td>
+<td>The function terminates.</td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p>1. The jury’s program calls <code>run</code> with $N = 2$.</p>
+<p>2-5. <code>Run</code> states the directions of the alleys from the entrance and to the exit.</p>
+<p>6-7. <code>Run</code> asks about two XORs and gets 1 for both. Let’s examine the two possibilities for the alleys:</p>
+<p><img alt="" src="./assets/17656/ef2aa671-922a-4849-ae95-42086cd87e8b"/></p>
+<p>8-10. The second option contains a cycle, but there aren’t any cycles in the park, so <code>run</code> states the directions from the first option.</p>
+<p>11. <code>Run</code> asks for the XOR of the directions of two alleys and gets 0. Therefore, their directions are the same:</p>
+<p><img alt="" src="./assets/17656/f2df408f-af42-4360-bd47-412cd67cb6db"/></p>
+<p>12-13. In the first options all alleys from/to place 2 go in it, but there is only one such place in the park (the exit) and this is not it, so <code>run</code> states the directions from the second option.</p>
+<p>14. <code>Run</code> terminates. 3 queries were used.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2018 &gt; Group A (Seniors) 4번</p></section>
 <section data-kind="judge-info"><ul>
 <li>100점 이상을 획득해야 <span></span>를 받는다.</li>

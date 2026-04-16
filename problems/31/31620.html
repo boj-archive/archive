@@ -25,6 +25,13 @@ A   B   C</pre></section>
 <li>1 ≦ C ≦ 10<sup>9</sup>．</li>
 <li>N, A, B, C は整数である．</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>4</td><td><p>N = 3．</p>
+</td></tr><tr><td>2</td><td>22</td><td><p>N ≦ 300．</p>
+</td></tr><tr><td>3</td><td>19</td><td><p>N ≦ 10 000．</p>
+</td></tr><tr><td>4</td><td>9</td><td><p>N は 3 の倍数，A = 10<sup>9</sup>，B = 10<sup>9</sup>，C = 1．</p>
+</td></tr><tr><td>5</td><td>10</td><td><p>A = 10<sup>9</sup>，B = 10<sup>9</sup>，C = 1．</p>
+</td></tr><tr><td>6</td><td>36</td><td><p>追加の制約はない．</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">6
@@ -33,6 +40,15 @@ GRBBRG
 </pre>
 <pre data-kind="sample-output">16
 </pre>
+<div data-kind="sample-explain"><p>例えば以下のように 4 回の操作を行ったとき，点灯しているライトの色の並びが <code>RGB</code> の繰り返しになる．消灯しているライトを <code>-</code> で表す．</p>
+<ol>
+<li>3 円を払って点灯しているライトのうち最も左にあるライト 1 を消灯させる．それぞれのライトの状態は文字列 <code>-RBBRG</code> で表される．</li>
+<li>4 円を払って点灯しているライトのうち最も右にあるライト 6 を消灯させる．それぞれのライトの状態は文字列 <code>-RBBR-</code> で表される．</li>
+<li>4 円を払って点灯しているライトのうち最も右にあるライト 5 を消灯させる．それぞれのライトの状態は文字列 <code>-RBB--</code> で表される．</li>
+<li>5 円を払ってライト 3 を選び，緑色へ点灯し直す．それぞれのライトの状態は文字列 <code>-RGB--</code> で表される．</li>
+</ol>
+<p>16 円未満の金額を払って点灯しているライトの色の並びを <code>RGB</code> の繰り返しにすることはできないため，16 を出力する．</p>
+<p>この入力例は小課題 2,3,6 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">3
@@ -41,6 +57,14 @@ BRG
 </pre>
 <pre data-kind="sample-output">3
 </pre>
+<div data-kind="sample-explain"><p>例えば以下のように 3 回の操作を行ったとき，点灯しているライトの色の並びが <code>RGB</code> の繰り返しになる．消灯しているライトを <code>-</code> で表す．</p>
+<ol>
+<li>1 円を払ってライト 2 を選び，緑色へ点灯し直す．それぞれのライトの状態は文字列 <code>BGG</code> で表される．</li>
+<li>1 円を払ってライト 3 を選び，青色へ点灯し直す．それぞれのライトの状態は文字列 <code>BGB</code> で表される．</li>
+<li>1 円を払ってライト 1 を選び，赤色へ点灯し直す．それぞれのライトの状態は文字列 <code>RGB</code> で表される．</li>
+</ol>
+<p>3 円未満の金額を払って点灯しているライトの色の並びを <code>RGB</code> の繰り返しにすることはできないため，3 を出力する．</p>
+<p>この入力例は小課題 1,2,3,4,5,6 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">3
@@ -49,6 +73,14 @@ GRB
 </pre>
 <pre data-kind="sample-output">27
 </pre>
+<div data-kind="sample-explain"><p>例えば以下のように 3 回の操作を行ったとき，点灯しているライトの色の並びが <code>RGB</code> の繰り返しになる．消灯しているライトを <code>-</code> で表す．</p>
+<ol>
+<li>9 円を払って点灯しているライトのうち最も左にあるライト 1 を消灯させる．それぞれのライトの状態は文字列 <code>-RB</code> で表される．</li>
+<li>9 円を払って点灯しているライトのうち最も左にあるライト 2 を消灯させる．それぞれのライトの状態は文字列 <code>--B</code> で表される．</li>
+<li>9 円を払って点灯しているライトのうち最も左にあるライト 3 を消灯させる．それぞれのライトの状態は文字列 <code>---</code> で表される．</li>
+</ol>
+<p>27 円未満の金額を払って点灯しているライトの色の並びを <code>RGB</code> の繰り返しにすることはできないため，27 を出力する．1 つも点灯しているライトが存在しない場合も条件を満たすものとすることに注意せよ．</p>
+<p>この入力例は小課題 1,2,3,6 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="4">
 <pre data-kind="sample-input">9
@@ -57,6 +89,8 @@ RGBRGBRGB
 </pre>
 <pre data-kind="sample-output">0
 </pre>
+<div data-kind="sample-explain"><p>既にライトの色の並びは <code>RGB</code> の繰り返しになっているため，0 を出力する．</p>
+<p>この入力例は小課題 2,3,4,5,6 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="5">
 <pre data-kind="sample-input">20
@@ -65,6 +99,7 @@ BRGBRGBBGBBBGRRBBBRB
 </pre>
 <pre data-kind="sample-output">2000000008
 </pre>
+<div data-kind="sample-explain"><p>この入力例は小課題 2,3,5,6 の制約を満たす．</p></div>
 </div>
 <div data-kind="sample" data-index="6">
 <pre data-kind="sample-input">23
@@ -73,6 +108,7 @@ BBGRGBBBBBBGRRGGGGBGGGG
 </pre>
 <pre data-kind="sample-output">10107224827
 </pre>
+<div data-kind="sample-explain"><p>この入力例は小課題 2,3,6 の制約を満たす．</p></div>
 </div>
 </section>
 <section data-kind="source"><p></p>

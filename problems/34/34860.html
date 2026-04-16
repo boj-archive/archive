@@ -76,7 +76,99 @@ N
 E
 
 </pre>
+<div data-kind="sample-explain"><p>The above shows a sample interaction when the city layout and Dabi’s initial position are the same as in Figure 1.</p>
+<p>To flush, you need to do the following right after writing a command and a newline:</p>
+<ul>
+<li><code>fflush(stdout)</code> in C;</li>
+<li><code>std::cout &lt;&lt; std::flush</code> in C++;</li>
+<li><code>System.out.flush()</code> in Java or Kotlin;</li>
+<li><code>sys.stdout.flush()</code> in Python.</li>
+</ul>
+<p><strong>A testing tool is provided to help you develop your solution, so it is not mandatory to use it.</strong> If you want to use it, you can download the attachment <code>testing_tool.py</code> from the <em>DOMjudge Problemset</em> page. You can run the testing tool to see how your program interacts for a specific city layout. <strong>This testing tool can be used regardless of the language of your program as follows.</strong> The same explanation is also included in the comments of <code>testing_tool.py</code>.</p>
+<p><strong>Usage</strong>: <code>python3 testing_tool.py -f &lt;inputfile&gt; &lt;program&gt;</code></p>
+<p>Use the <code>-f</code> parameter to specify the input file, e.g. <code>input.in</code>.</p>
+<p><strong>Format of the input file</strong>: The first line contains two integers $h$ and $w$. The next $h$ lines each contain a string of length $w$, describing the map of the city. Each character represents a cell type as follows:</p>
+<ul>
+<li>‘<code>#</code>’: A wall cell.</li>
+<li>‘<code>.</code>’: An empty cell.</li>
+<li>‘<code>k</code>’: The empty cell containing the key.</li>
+<li>‘<code>t</code>’: The empty cell containing the treasure chest.</li>
+<li>‘<code>v</code>’: The empty cell where Dabi initially stands.</li>
+<li>‘<code>A</code>’, ‘<code>B</code>’, ‘<code>C</code>’, ‘<code>D</code>’, ‘<code>E</code>’, ‘<code>F</code>’: Teleport cells, where each letter represents one teleport pair.</li>
+</ul>
+<p><strong>Example</strong>: The city shown in Figure 1 is represented as follows.</p>
+<pre>
+7 9
+#########
+###...###
+#...A.v##
+#.B.....#
+#...A.Bt#
+##k.....#
+#########</pre>
+<p>The tool is provided as-is, and you should feel free to make whatever alterations or augmentations you like to it. <strong>Note that it is not guaranteed that a program that passes the testing tool will be accepted.</strong> For example, the testing tool <strong>does not verify</strong> whether Dabi reaches the treasure chest using the minimum possible number of actions after picking up the key; instead, it only reports how many actions were taken.</p>
+<p>If you have a C++ solution stored in a file called “<code>sol.cpp</code>”, you must first compile using “<code>g++ sol.cpp -o sol</code>” and then invoke the testing tool with:</p>
+<pre>
+python3 testing_tool.py -f input.in ./sol</pre>
+<p>If you have a Python solution that you would run using “<code>pypy3 solution.py</code>”, you can invoke the testing tool with:</p>
+<pre>
+python3 testing_tool.py -f input.in pypy3 solution.py</pre>
+<p>If you have a Java solution that you would run using “<code>java MyClass</code>”, you can invoke the testing tool with:</p>
+<pre>
+python3 testing_tool.py -f input.in java MyClass</pre>
+<p>If you have a Kotlin solution that you would run using “<code>kotlin SolutionKt</code>”, you can invoke the testing tool with:</p>
+<pre>
+python3 testing_tool.py -f input.in kotlin SolutionKt</pre></div>
 </div>
+</section>
+<section data-kind="custom" data-custom-id="interaction">
+<p>This is an <strong>interactive</strong> problem. Your submitted program will interact with an <strong>interactor</strong> inside the grading server, which reads input from and writes output to your program. Your program must control Dabi by printing commands and reading the interactor’s replies. After every line of output, you must immediately <strong>flush</strong> the output.</p>
+</section>
+<section data-kind="custom" data-custom-id="initlal">
+<p>At the beginning of the interaction, the interactor provides information about Dabi’s current cell. The information is given as a single line containing six characters without spaces:</p>
+<ul>
+<li>Each of the six characters is either ‘<code>0</code>’ or ‘<code>1</code>’.</li>
+<li>For the first four characters, ‘<code>1</code>’ means that the adjacent cell in that direction is a wall, and ‘<code>0</code>’ means that the adjacent cell in that direction is not a wall. The order of directions is north, south, east, and west.</li>
+<li>The fifth character is ‘<code>1</code>’ if the key is present on Dabi’s current cell and has not yet been picked up; otherwise, it is ‘<code>0</code>’.</li>
+<li>The sixth character is ‘<code>1</code>’ if the treasure chest is on Dabi’s current cell; otherwise, it is ‘<code>0</code>’.</li>
+<li>Since the key and the treasure chest are on different cells, the fifth and sixth characters are never both ‘<code>1</code>’.</li>
+</ul>
+<p>For example, “<code>100010</code>” means that there is a wall to the north, the other three directions are open, the unpicked key is on the current cell, and there is no treasure.</p>
+</section>
+<section data-kind="custom" data-custom-id="comm">
+<p>Your program may repeatedly output exactly one of the following commands until the interactor outputs “<code>correct</code>” or terminates the interaction.</p>
+<ol>
+<li>“<code>N</code>”, “<code>S</code>”, “<code>E</code>”, or “<code>W</code>”
+
+<ul>
+<li>Move one step in the chosen direction—“<code>N</code>” (north), “<code>S</code>” (south), “<code>E</code>” (east), or “<code>W</code>” (west). The target cell must <strong>not</strong> be a wall. If it is a teleport cell, Dabi will be teleported according to the rules described above.</li>
+<li>Attempting to move into a wall causes the interactor to output “<code>wrong</code>”.</li>
+</ul>
+</li>
+<li>“<code>K</code>”
+<ul>
+<li>Pick up the key on the current cell. After this action, the treasure chest opens, and from that moment Dabi must reach the treasure cell in the <strong>minimum</strong> possible number of actions.</li>
+<li>If there is no unpicked key on the current cell, the interactor outputs “<code>wrong</code>”.</li>
+</ul>
+</li>
+</ol>
+<p>Each command must be printed on its own line and immediately flushed. The total number of commands issued <strong>must not exceed</strong> $230\,611$.</p>
+</section>
+<section data-kind="custom" data-custom-id="response">
+<p>After each action, the interactor responds as follows:</p>
+<ul>
+<li>The interactor outputs “<code>correct</code>” if Dabi has already picked up the key and has just reached the treasure cell using the minimum possible number of actions.</li>
+<li>The interactor immediately terminates the interaction if any rule is violated—for example, a malformed command, an invalid move, attempting to pick up a nonexistent or already collected key, exceeding $230\,611$ actions in total, or reaching the treasure through a route that does not use the minimum possible number of actions after the key has been collected.</li>
+<li>Otherwise, the interactor outputs a six-character string describing Dabi’s new current cell, in the same format as the initial input.</li>
+</ul>
+<p>Receiving “<code>correct</code>” means that your program has successfully completed the mission and should terminate gracefully. <strong>Do not forget to flush the output</strong> after printing each command.</p>
+<p>The city layout is fixed throughout the interaction; the interactor is <strong>not adaptive</strong>.</p>
+<p>The time and memory used by the interactor are also included in the calculation of your program’s execution time and memory usage. You can assume that the maximum time used by the interactor is 1 second and the maximum amount of memory is 64 MiB.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>testing_tool.py visualizer.html</li>
+</ul>
 </section>
 <section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; 2025 ICPC Asia Seoul Regional A번</p><ul><li>문제를 만든 사람: yclock</li></ul></section>
 <section data-kind="judge-info"><ul>

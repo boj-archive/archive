@@ -13,6 +13,11 @@
 <section data-kind="output"><p>Your program should output a single number, the minimal expected number of passes if you choose the order of the boarding groups and the assignment of the passengers to the front and back optimally.</p>
 <p>Your answer will be accepted if its absolute error is at most $0.001$.</p></section>
 <section data-kind="constraint"><p>We always have $1 ≤ G ≤ 15$ and $1 ≤ N ≤ 100\,000$.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$G = 1$, i.e. there is only one boarding group.</p>
+</td></tr><tr><td>2</td><td>25</td><td><p>$G ≤ 7$ and $N ≤ 100$</p>
+</td></tr><tr><td>3</td><td>30</td><td><p>$G ≤ 10$ and $N ≤ 10\,000$</p>
+</td></tr><tr><td>4</td><td>40</td><td><p>No further constraints.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">AACCAA
@@ -42,6 +47,9 @@
 <section data-kind="hint"><p>In the first example, group <code>C</code> should board before group <code>A</code> and the passengers in the $1$st, $2$nd, and $3$rd seats should board from the front while the rest should board from the back.</p>
 <p>This makes it impossible for the two passengers of group <code>C</code> to pass each other, and they will not pass any passenger of group <code>A</code> since group <code>C</code> boards first. Moreover, the passengers of group <code>A</code> will not pass any passenger of group <code>C</code> since all passengers of group <code>A</code> boarding from the front are seated in front of the passengers of group <code>C</code> and all passengers of group <code>A</code> boarding from the back are seated behind the passengers of group <code>C</code>.</p>
 <p>Therefore, the only possible passes are the passenger in the $2$nd seat passing the passenger in the $1$st seat, which will only happen if the passenger in the $1$st seat boards before the passenger in the $2$nd seat, and the same for the passengers in the $5$th and $6$th seats. Since each of these events occurs with a probability of $50%%$, it follows that the expected number of passes is equal to $1$.</p></section>
+<section data-kind="custom" data-custom-id="notes">
+<p>Given an order of the boarding groups and an assignment of the passengers to the front and back, the expected number of passes is defined as $$1 ⋅ p_1 + 2 ⋅ p_2 + 3 ⋅ p_3 + \cdots$$ where $p_k$ is the probability that there are exactly $k$ passes during boarding. Put differently, this is the average number of passes among all possible orders of the passengers in each boarding group.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2022 F번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

@@ -24,6 +24,72 @@
 <li>각 지각 변동 이벤트 후, 모든 관측탑의 높이는 $1$ 이상이다. 즉, $1 \le H[i]$ $(0 \le i \le N-1)$</li>
 <li>측정 이벤트는 최소 한 번 일어난다.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>17</td><td><p>$N, Q \le 150\,000$. 모든 측정 이벤트에서 $L = 0$, $R = N-1$이다.</p>
+</td></tr><tr><td>2</td><td>6</td><td><p>$N, Q \le 150\,000$. 지각 변동 이벤트가 일어나지 않는다.</p>
+</td></tr><tr><td>3</td><td>12</td><td><p>$N, Q \le 150\,000$.</p>
+</td></tr><tr><td>4</td><td>19</td><td><p>모든 관측 이벤트에서 $I = 0$이다. 모든 지각 변동 이벤트에서 $L = R$이다. 지각 변동 이벤트는 최대 $30\,000$번 일어난다.</p>
+</td></tr><tr><td>5</td><td>21</td><td><p>모든 측정 이벤트에서 $L = R$이다. 모든 지각 변동 이벤트에서 $L = R$이며 $V \ge 0$이다.</p>
+</td></tr><tr><td>6</td><td>25</td><td><p>추가적인 제약조건이 없다.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="func">
+<h3>함수 목록 및 정의</h3>
+<p>다음 함수를 구현해야 한다.</p>
+<pre>
+vector&lt;long long&gt; tower_events(vector&lt;int&gt; H, vector&lt;vector&lt;int&gt;&gt; E)</pre>
+<ul>
+<li>$H$: 크기가 $N$인 정수 배열.</li>
+<li>$E$: 크기가 $Q$인 배열들의 배열. 각 값은 이벤트를 나타내는 배열이다.</li>
+<li>이 함수는 크기가 $K$인 정수 배열 $X$를 반환해야 한다. $X[i]$는 $i$번 측정 이벤트의 결과값이어야 한다. ($0 \le i \le K-1$)</li>
+<li>이 함수는 단 한 번만 호출된다.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<h3>예제</h3>
+<p>예제 1</p>
+<p>다음 호출을 생각해보자:</p>
+<pre>
+tower_events([1, 2, 3, 4, 5], [[0], [1, 3], [1, 2, 1], [1], [0, 4]])</pre>
+<ul>
+<li>첫 번째 이벤트 이후 $H = [1,2,3,4,5]$, $S = [0,1,1,1,1]$이다.</li>
+<li>두 번째 이벤트인 $0$번 측정 이벤트의 결과값은 $S[1] + S[2] + S[3] = 3$이다.</li>
+<li>세 번째 이벤트 이후 $H = [1,3,4,4,5]$, $S = [0,1,1,1,1]$이다.</li>
+<li>네 번째 이벤트 이후 $H = [1,3,4,4,5]$, $S = [0,1,2,1,2]$이다.</li>
+<li>마지막 이벤트인 $1$번 측정 이벤트의 결과값은 $S[0] + \cdots + S[4] = 6$이다.</li>
+</ul>
+<p>따라서 함수는 $[3,6]$을 반환해야 한다.</p>
+<p>예제 2</p>
+<p>다음 호출을 생각해보자:</p>
+<pre>
+tower_events([7, 7, 9, 5, 8, 10, 2, 9, 2, 2], [[1], [6, 8, 6], [1], [1, 9], [3], [8], [2, 4], [5], [1, 1, 7], [1], [0, 9]])</pre>
+<p>함수는 $[5, 3, 10]$을 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>샘플 그레이더</h3>
+<p>샘플 그레이더의 입력 형식은 다음과 같다.</p>
+<ul>
+<li>line $1$: $N$ $Q$</li>
+<li>line $2$: $H[0]$ $H[1]$ $\cdots$ $H[N-1]$</li>
+<li>모든 $0 \le i \le Q-1$에 대해:
+<ul>
+<li>line $3+i$: $|E[i]|$ $E[i][0]$ $\cdots$ $E[i][|E[i]|-1]$</li>
+</ul>
+</li>
+</ul>
+<p>샘플 그레이더는 다음 형식으로 답을 출력한다:</p>
+<ul>
+<li>모든 $0 \le i \le K-1$에 대해:
+<ul>
+<li>line $1+i$: $X[i]$</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<h3>첨부</h3>
+<ul>
+<li>tower.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2026 &gt; 2차 선발고사 4번</p><ul><li>문제를 만든 사람: moonrabbit2</li></ul></section>
 <section data-kind="judge-info"><ul>

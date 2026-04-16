@@ -34,6 +34,82 @@
 <li>$0 \le F[i][j] \le 1$ (for each $i$ and $j$ such that $0 \le i \lt N$ and $0 \le j \lt N$)</li>
 <li>There is at least one empty cell in the forest. In other words, $F[i][j] = 0$ for some $0 \le i \lt N$ and $0 \le j \lt N$.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>번호</th><th>배점</th><th>제한</th></thead><tbody><tr><td>1</td><td>6</td><td><p>There is at most one cell containing a tree.</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>$N \le 3$</p>
+</td></tr><tr><td>3</td><td>22</td><td><p>$N \le 7$</p>
+</td></tr><tr><td>4</td><td>18</td><td><p>$N \le 30$</p>
+</td></tr><tr><td>5</td><td>16</td><td><p>$N \le 500$</p>
+</td></tr><tr><td>6</td><td>30</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div><div><p>In each subtask, you can obtain 25% of the subtask score if your program judges correctly whether the set consisting of <em>all</em> the empty cells is a regular stadium.</p>
+<p>More precisely, for each test case in which the set consisting of all the empty cells is a regular stadium, your solution:</p>
+<ul>
+<li>gets full points if it returns the correct answer (which is the size of the set consisting of all the empty cells).</li>
+<li>gets 0 points otherwise.</li>
+</ul>
+<p>For each test case in which the set consisting of all the empty cells is <em>not</em> a regular stadium, your solution:</p>
+<ul>
+<li>gets full points if it returns the correct answer.</li>
+<li>gets 0 points if it returns the size of the set consisting of all the empty cells.</li>
+<li>gets 25% of the points if it returns any other value.</li>
+</ul>
+<p>The score for each subtask is the minimum of the points for the test cases in the subtask.</p>
+</div></section>
+<section data-kind="custom" data-custom-id="imp">
+<p>You should implement the following procedure.</p>
+<pre>
+<code>int biggest_stadium(int N, int[][] F)
+</code></pre>
+<ul>
+<li>$N$: the size of the forest.</li>
+<li>$F$: an array of length $N$ containing arrays of length $N$, describing cells in the forest. For each $r$ and $c$ such that $0 \le r \lt N$ and $0 \le c \lt N$, $F[r][c] = 0$ means that cell $(r, c)$ is empty, and $F[r][c] = 1$ means that it contains a tree.</li>
+<li>This procedure should return the maximum size of a regular stadium that can be built in the forest.</li>
+<li>This procedure is called exactly once for each test case.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex">
+<p>Consider the following call:</p>
+<pre>
+<code>biggest_stadium(5, [[0, 0, 0, 0, 0],  
+                    [1, 0, 0, 0, 0], 
+                    [0, 0, 0, 0, 0], 
+                    [0, 0, 0, 0, 0], 
+                    [0, 0, 1, 0, 0]])
+</code></pre>
+<p>In this example, the forest is displayed on the left and a regular stadium of size $20$ is displayed on the right of the following figure:</p>
+<p><img alt="" src="./assets/29747/e4ba9195-7a07-4d8c-9bbb-f0430c489809"/></p>
+<p>Since there is no regular stadium of size $21$ or greater, the procedure should return $20$.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>In each subtask, you can obtain 25% of the subtask score if your program judges correctly whether the set consisting of <em>all</em> the empty cells is a regular stadium.</p>
+<p>More precisely, for each test case in which the set consisting of all the empty cells is a regular stadium, your solution:</p>
+<ul>
+<li>gets full points if it returns the correct answer (which is the size of the set consisting of all the empty cells).</li>
+<li>gets 0 points otherwise.</li>
+</ul>
+<p>For each test case in which the set consisting of all the empty cells is <em>not</em> a regular stadium, your solution:</p>
+<ul>
+<li>gets full points if it returns the correct answer.</li>
+<li>gets 0 points if it returns the size of the set consisting of all the empty cells.</li>
+<li>gets 25% of the points if it returns any other value.</li>
+</ul>
+<p>The score for each subtask is the minimum of the points for the test cases in the subtask.</p>
+</section>
+<section data-kind="custom" data-custom-id="grad">
+<p>The sample grader reads the input in the following format: </p>
+<ul>
+<li>line $1$: $N$</li>
+<li>line $2 + i$ ($0 \le i \lt N$): $F[i][0]$ $F[i][1]$ $\ldots$ $F[i][N - 1]$</li>
+</ul>
+<p>The sample grader prints your answer in the following format:</p>
+<ul>
+<li>line $1$: the return value of <code>biggest_stadium</code></li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>soccer.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2023 &gt; Day 1 3번</p><ul><li>문제를 만든 사람: Hirotaka Yoneda, Masataka Yoneda</li></ul></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

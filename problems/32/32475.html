@@ -23,6 +23,82 @@
 <li>$1 ≤ $<code>newValue</code>$ ≤ 10^9$</li>
 <li>The values in $A$ are all different at all times, including after updates.</li>
 </ul></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>You must implement three functions. Your first function <code>init</code> must have the following prototype:</p>
+<pre>
+void init(std::vector&lt;int&gt; A, int D)</pre>
+<p>It will be called once in the beginning of the test and will supply you with the array $A$ and the value $D$.</p>
+<p>Your other two functions <code>updateValue</code> and <code>isWinning</code> must have the following prototypes:</p>
+<pre>
+void updateValue(int index, int newValue)
+bool isWinning(int startIndex)</pre>
+<p>The total number of calls to either of the two functions will be $Q$ (refer to the constraints section) and all calls will be done after the call to init.</p>
+<p>The <code>updateValue</code> function must process an update query and set $A_{index}$ to <code>newValue</code>. It is guaranteed that after the updates all values in $A$ are still different.</p>
+<p>The <code>isWinning</code> function must process a question query and return <code>true</code> if Klimi can win the game on the current array, given that the piece starts in cell <code>startIndex</code>. It must return <code>false</code> otherwise.</p>
+<p>Your program must implement the three functions, but should not contain a function main. Also, it must not read from the standard input or print to the standard output. Your program must also include the header file <code>game.h</code> by an instruction to the preprocessor: <code>#include "game.h"</code></p>
+<p>As long as it respects these conditions, your program can contain any helper functions, variables, constants, and so on.</p>
+</section>
+<section data-kind="custom" data-custom-id="local">
+<p>You are given the files <code>Lgrader.cpp</code> and <code>game.h</code>, which you can compile together with your code to test it. The input format of the grader is:</p>
+<ul>
+<li>$N$ $D$</li>
+<li>$A_0$ $A_1$ $\dots$ $A_{N-1}$</li>
+<li>$Q$</li>
+<li>&lt;$Q$ lines of queries&gt;</li>
+</ul>
+<p>Where the format of the queries is:</p>
+<ul>
+<li>$1$ <code>ind</code> <code>val</code> — Update query setting $A_{ind} = val$</li>
+<li>$2$ <code>ind</code> — Question query for the piece starting in <code>ind</code></li>
+</ul>
+<p>For each query of type $2$, the grader will print $0$ if your function returned <code>false</code> and $1$ if your function returned <code>true</code></p>
+</section>
+<section data-kind="custom" data-custom-id="exam">
+<p>Suppose $A = [1, 7, 4, 9, 30, 2]$, $D = 2$, and $Q = 5$. An example sequence of calls is:</p>
+<ul>
+<li>Call to <code>init({1, 7, 4, 9, 30, 2}, 2)</code></li>
+<li>Call to <code>isWinning(0)</code> which returns <code>true</code></li>
+<li>Call to <code>isWinning(1)</code> which returns <code>false</code></li>
+<li>Call to <code>updateValue(4, 8)</code></li>
+<li>Call to <code>isWinning(0)</code> which returns <code>false</code></li>
+<li>Call to <code>isWinning(1)</code> which returns <code>true</code></li>
+</ul>
+<p>The array after the update call is $[1, 7, 4, 9, 8, 2]$. It can be shown that those are the correct answers to the questions if both girls play optimally.</p>
+<p>In the format of the local grader this looks as follows:</p>
+<table>
+<tbody>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+<tr>
+<td>
+<pre>
+6 2
+1 7 4 9 30 2
+5
+2 0
+2 1
+1 4 8
+2 0
+2 1</pre>
+</td>
+<td>
+<pre>
+1
+0
+0
+1</pre>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="attch">
+<ul>
+<li>game.h Lgrader.cpp</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2024 &gt; Senior 5번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

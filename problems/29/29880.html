@@ -9,6 +9,92 @@
 <hr/>
 <p><sup>*</sup> After all, you sold all the fancy ones to the other contestants!</p>
 <p><sup>†</sup> Due to the late-night task preparations they are simply too exhausted to move.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$R = 10$, $H = 1$ and both chairmen are located at the same position.</p>
+</td></tr><tr><td>2</td><td>5</td><td><p>$R = H = 20$</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>$R = 30$, $H = 2$</p>
+</td></tr><tr><td>4</td><td>75</td><td><p>$R = 75$, $H = 1$</p>
+</td></tr></tbody></table></div><div><p>In Subtask 4, your actual score depends on the maximum number $r_\max$ of robots sent out over all testcases in this subtask according to the following piecewise linear function:</p>
+<p><img alt="" src="./assets/29880/d426eb02-d992-4682-b74b-2dcdb7516e83"/></p>
+<p>In particular, to get full score you must not make more than 26 calls to <code>send</code> per testcase in the last subtask. You can also find a table listing all the individual scores in the attachments for this task as <code>score_table.txt</code>.</p>
+</div></section>
+<section data-kind="custom" data-custom-id="communication">
+<p>This is a communication task. You must implement the function <code>pair&lt;int, int&gt; scout(int R, int H)</code> where $R$ and $H$ are as described above. For each testcase, this function is called exactly once and should return a pair of two integers $1 ≤ a, b ≤ 1\,000$ ($a = b$ is allowed), the positions of the two chairmen. Inside <code>scout</code>, you can use the following other functions provided by the grader:</p>
+<ul>
+<li><code>void send(vector&lt;int&gt; P)</code> sends a robot to scout the positions $P[0], \dots , P[k - 1]$ (where $k$ is the length of the array $P$). The positions $P[i]$ must be pairwise distinct integers between $1$ and $1\,000$. You can call this function at most $R$ times per testcase.</li>
+<li><code>vector&lt;int&gt; wait( )</code> waits an hour. This function returns an array with exactly one entry for each robot sent out one hour ago (by a call to <code>send</code> after the previous call to <code>wait</code> or after the beginning of the program). The entry at index $i$ is $1$ if the $(i + 1)$-th of these robots has detected at least one chairman at its scouted positions, and $0$ otherwise. You can call this function at most $H$ times per testcase.</li>
+</ul>
+<p>If any of your function calls does not satisfy the above constraints, your program will be immediately terminated and judged as <strong>Not correct</strong> for the respective testcase. You must not write to standard output or read from standard input; otherwise, you may receive the verdict <strong>Security violation!</strong>. You are however free to write to the standard error stream (stderr).</p>
+<p>You must include the file <code>avoid.h</code> in your source code. To test your program locally, you can link it with <code>sample_grader.cpp</code>, which can be found in the attachment for this task in CMS. See below for a description of the sample grader, and see <code>sample_grader.cpp</code> for instructions on how to run it with your program. The attachment also contains a sample implementation as <code>avoid_sample.cpp</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>In Subtask 4, your actual score depends on the maximum number $r_\max$ of robots sent out over all testcases in this subtask according to the following piecewise linear function:</p>
+<p><img alt="" src="./assets/29880/d426eb02-d992-4682-b74b-2dcdb7516e83"/></p>
+<p>In particular, to get full score you must not make more than 26 calls to <code>send</code> per testcase in the last subtask. You can also find a table listing all the individual scores in the attachments for this task as <code>score_table.txt</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Consider a testcase with $R = 75$ and $H = 20$ where the chairmen are located at positions $13$ and $37$. First, the grader calls your function <code>scout</code> as <code>scout(75, 20)</code>. Then, an interaction between your program and the grader could look as follows:</p>
+<table>
+<tbody>
+<tr>
+<th>Your program</th>
+<th>Return value</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td><code>send({42, 13, 37}) </code></td>
+<td><code>—</code></td>
+<td>send a robot to positions $13$, $37$ and $42$</td>
+</tr>
+<tr>
+<td><code>send({47, 11})</code></td>
+<td><code>— </code></td>
+<td>send a robot to positions $11$ and $47$</td>
+</tr>
+<tr>
+<td><code>wait( ) </code></td>
+<td><code>{1, 0} </code></td>
+<td>wait an hour for the return of the robots; only the first robot has detected a chairman</td>
+</tr>
+<tr>
+<td><code>send({42}) </code></td>
+<td><code>— </code></td>
+<td>send a robot to position $42$</td>
+</tr>
+<tr>
+<td><code>wait( ) </code></td>
+<td><code>{0}</code></td>
+<td>wait an hour; there is no chairman at position $42$</td>
+</tr>
+<tr>
+<td><code>return {13, 37} </code></td>
+<td><code>— </code></td>
+<td>you are convinced that the chairmen are located at positions $13$ and $37$</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>the solution is correct and is accepted</td>
+</tr>
+</tbody>
+</table>
+<p>Returning the pair <code>{37, 13}</code> would be accepted as well. Note that the above queries are of course not sufficient to determine the positions of the chairmen with certainty: For example, both being at position $37$ or one chairman being at position $13$ while the other is at position $100$ would also be consistent with all answers to <code>wait</code>, so the grader could also have rejected this solution.</p>
+<p>The above interaction is reproduced by <code>avoid_sample.cpp</code> on the public testcase.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader first expects on standard input the integers $R$ and $H$ and the positions $a$ and $b$ of the chairmen ($1 ≤ a, b ≤ 1\,000$). Then, the grader calls <code>scout(R, H)</code> and writes to standard output a protocol of all grader functions called by your program. Upon termination, it writes one of the following messages to standard output:</p>
+<p><strong>Invalid input.</strong> The input to the grader via standard input was not of the above format.</p>
+<p><strong>Invalid send.</strong> You called <code>send</code> with invalid parameters.</p>
+<p><strong>Out of robots.</strong> You called <code>send</code> more than $R$ times.</p>
+<p><strong>Out of time.</strong> You called <code>wait</code> more than $H$ times.</p>
+<p><strong>Wrong answer.</strong> The positions returned by <code>scout</code> are not the positions of the chairmen.</p>
+<p><strong>Correct: $r$ robot(s) used, $h$ hour(s) passed.</strong> The positions returned by <code>scout</code> are the positions of the chairmen, there were $r$ calls to <code>send</code>, and there were $h$ calls to <code>wait</code>.</p>
+<p>In contrast, the grader actually used to judge your program will only output <strong>Not correct</strong> (for any of the above errors), <strong>Security violation!</strong>, or <strong>Correct: $r$ robot(s) used, $h$ hour(s) passed</strong>. Moreover, the grader is adaptive, i.e. the positions of the chairmen may depend on the behavior of your program in the current as well as in earlier runs. Both the sample grader and the grader used to judge your program will terminate your program automatically whenever one of the above errors occurs.</p>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>avoid.h sample_grader.cpp</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2023 &gt; Day 2 6번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

@@ -13,42 +13,216 @@
 <p>Note that the time limit is sufficient for each archaeologist to call set_light once in every room that they visit.</p>
 <p>Note: The distance of a room x from room 0 is the number of corridors along the shortest path from room 0 to room x. The furthest room from room 0 is the room with largest distance from room 0. When we say that the map forms a perfect binary tree, we mean that each dead-end room has the same distance from room 0, and at each non-dead-end room the archaeologist has exactly two corridors to choose from (apart from the corridor from which they entered the room).</p></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (6 Points)</h3>
-<ul>
-<li>L = 1</li>
-<li>map[i] = 0 for all 1 ≤ i &lt; N</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (14 Points)</h3>
-<ul>
-<li>L = N</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (15 Points)</h3>
-<ul>
-<li>L is the number of corridors between room 0 and the furthest room from it</li>
-<li>The map forms a perfect binary tree</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (18 Points)</h3>
-<ul>
-<li>L is the number of corridors between room 0 and the furthest room from it</li>
-<li>The map array has no unique elements except for the value −1</li>
-</ul>
+<h3>Subtask 4</h3>
+
 </section>
 <section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (47 Points)</h3>
-<ul>
-<li>L is the number of corridors between room 0 and the furthest room from it</li>
-</ul>
+<h3>Subtask 5</h3>
+
 </section>
-<section data-kind="attachment"><ul>
+<section data-kind="custom" data-custom-id="implementation">
+<p>This is a communication task. You need to implement the strategy that each archaeologist should follow in order to collectively explore all the rooms. Remember that each archaeologist does not know how many other archaeologists have already entered the ruins.</p>
+<p>You should implement the following procedure:</p>
+<pre>
+void archaeologist(int N, int K, int L, int[] map, int lightlevel, int[] paths)</pre>
+<ul>
+<li>N: the number of rooms in the ruins</li>
+<li>K: the number of archaeologists</li>
+<li>L: the maximum illumination level</li>
+<li>map: an array of size N, where map[0] = −1 and for all i ≥ 1 room i is directly connected to room map[i]</li>
+<li>lightlevel: the current illumination level of room 0</li>
+<li>paths: an array containing the illumination level at the end of each corridor of room 0 (other than the corridor from which the archaeologist entered room 0) — this array is shuffled arbitrarily before being given to you</li>
+</ul>
+<p>Each invocation of the <code>archaeologist</code> procedure represents the behaviour of one archaeologist — all archaeologists start from room 0. The <code>archaeologist</code> procedure will be called exactly K times in sequence.</p>
+<p>From within the <code>archaeologist</code> procedure, you may call the following two procedures, which are implemented for you in the grader:</p>
+<pre>
+void set_light(int level)</pre>
+<ul>
+<li>This procedure sets the illumination level of the current room.</li>
+<li><code>level</code>: the new illumination level, which must be between 0 and L inclusive</li>
+</ul>
+<pre>
+(int, int[]) take_path(int corridor)</pre>
+<ul>
+<li>This procedure is called to make the archaeologist take a corridor into an adjacent room.</li>
+<li><code>corridor</code>: the index of the corridor to take</li>
+<li>This procedure returns two values — the first value is the label of the new room that the archaeologist ends up in, and the second value is an array containing the illumination level at the end of each corridor of this new room (other than the corridor from which the archaeologist came from). Similarly, the second value is an array that is shuffled arbitrarily before being given to you.</li>
+</ul>
+<p>The index of the corridor that is passed into <code>take_path</code> is the index into the <code>paths</code> array of <code>archaeologist</code> (if we are currently in room 0) or array returned by the previous invocation of <code>take_path</code> (if we are currently in some room other than room 0).</p>
+<p>Note: Invocations of the <code>archaeologist</code> procedure may be made on different processes, but we do not guarantee that every invocation is made on a different process from all other invocations. You should not rely on data that may be modified by previous invocations of the <code>archaeologist</code> procedure, such as global variables. Furthermore, you must not prematurely end execution of the process, e.g. by calling <code>exit()</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>A grader is provided for both C++ and Java (called <code>stub.cpp</code> and <code>stub.java</code> respectively), which reads from standard input. This grader is meant only to aid you when implementing your solution.</p>
+<p>The input format for this grader is described below.</p>
+<p>The first line contains three integers, N, K, and L, as described in the statement.</p>
+<p>The second line contains N − 1 integers. The i<sup>th</sup> integer is <code>map[i]</code>. <code>map[0]</code> is implicitly set to −1, and hence is not part of the input file.</p>
+<p>The grader prints debugging output when each archaeologist is invoked, and when <code>set_light</code> or <code>take_path</code> is called. The final line of the grader output will be <code>All rooms explored successfully</code> if your strategy managed to explore all rooms, or <code>Not all rooms were explored</code> otherwise.</p>
+</section>
+<section data-kind="custom" data-custom-id="sampleinteraction">
+<p>This testcase is valid for subtasks 3, 4, and 5.</p>
+<table>
+<tbody>
+<tr>
+<td>Input</td>
+</tr>
+<tr>
+<td>
+<pre>
+7 4 2
+0 0 1 1 2 2</pre>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Sample interaction for archaeologist #1</p>
+<p>Grader calls <code>archaeologist(7, 4, 2, [-1, 0, 0, 1, 1, 2, 2], 0, [0, 0])</code></p>
+<table>
+<thead>
+<tr>
+<th>Function call</th>
+<th>Return value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_light(1)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>take_path(0) </code></td>
+<td><code>(1, [0, 0])</code></td>
+</tr>
+<tr>
+<td><code>take_path(1) </code></td>
+<td><code>(4, [])</code></td>
+</tr>
+<tr>
+<td><code>set_light(2)</code></td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p>Sample interaction for archaeologist #2</p>
+<p>Grader calls <code>archaeologist(7, 4, 2, [-1, 0, 0, 1, 1, 2, 2], 1, [0, 0])</code></p>
+<table>
+<thead>
+<tr>
+<th>Function call</th>
+<th>Return value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_light(0)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>take_path(0) </code></td>
+<td><code>(2, [0, 0]) </code></td>
+</tr>
+<tr>
+<td><code>set_light(1)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>take_path(1) </code></td>
+<td><code>(6, []) </code></td>
+</tr>
+<tr>
+<td><code>set_light(1)</code></td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p>Sample interaction for archaeologist #3</p>
+<p>Grader calls <code>archaeologist(7, 4, 2, [-1, 0, 0, 1, 1, 2, 2], 0, [1, 0])</code></p>
+<table>
+<thead>
+<tr>
+<th>Function call</th>
+<th>Return value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_light(2)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>take_path(1) </code></td>
+<td><code>(1, [2, 0]) </code></td>
+</tr>
+<tr>
+<td><code>set_light(0)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>take_path(1) </code></td>
+<td><code>(3, [])</code></td>
+</tr>
+</tbody>
+</table>
+<p>Sample interaction for archaeologist #4</p>
+<p>Grader calls <code>archaeologist(7, 4, 2, [-1, 0, 0, 1, 1, 2, 2], 2, [1, 0])</code></p>
+<table>
+<thead>
+<tr>
+<th>Function call</th>
+<th>Return value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_light(1)</code></td>
+<td> </td>
+</tr>
+<tr>
+<td><code>take_path(0) </code></td>
+<td><code>(2, [0, 1]) </code></td>
+</tr>
+<tr>
+<td><code>take_path(0) </code></td>
+<td><code>(5, []) </code></td>
+</tr>
+<tr>
+<td><code>set_light(1)</code></td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="sampleinteractionexp">
+<p>The map of the ruins looks like this, where the entrance is directly connected to room 0:</p>
+<p><img alt="" src="./assets/22260/9a4064a3-aad3-4e9c-beba-c7b92a1fe49c"/></p>
+<p>The diagrams that follow show, for each archaeologist, initially and after each call of <code>take_path</code>, where the archaeologist is and the information that they have been given. The diagrams are ordered from left to right, as the archaeologist goes deeper into the ruins. The arrow denotes the current location of the archaeologist. Black circles represent a room with an illumination level of 0, gray circles represent a room with an illumination level of 1, and white circles represent a room with an illumination level of 2, the maximum allowed. The numbers in the circles represent the room number, with question marks representing room numbers that the archaeologist does not yet know. Remember that the list of illumination levels presented to your program may be shuffled arbitrarily.</p>
+<p>Diagrams for archaeologist #1</p>
+<p><img alt="" src="./assets/22260/96ff6aa9-3cc5-4acf-af9f-6ecbf0316543"/></p>
+<p>Diagrams for archaeologist #2</p>
+<p><img alt="" src="./assets/22260/5ce74429-ac8e-48cb-ad00-670230801b1b"/></p>
+<p>Diagrams for archaeologist #3</p>
+<p><img alt="" src="./assets/22260/deda9c83-f6dd-4237-b6a1-7a4bbaecd13a"/></p>
+<p>Diagrams for archaeologist #4</p>
+<p><img alt="" src="./assets/22260/89484ca6-7f96-4298-b70b-2679d97dfca7"/></p>
+<p>After all four archaeologists have executed their strategies, all rooms will have been explored by at least one archaeologist.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>archaeologist.h</li>
 <li>stub.cpp</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (Singapore) &gt; NOI 2021 B번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

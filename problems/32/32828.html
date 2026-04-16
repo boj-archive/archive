@@ -64,5 +64,52 @@ W E E W B W B B
 </pre>
 </div>
 </section>
+<section data-kind="custom" data-custom-id="inp">
+<p>The initial configuration of the WEB machine is given from standard input. The first line of input contains a positive integer $s$ ($5 ≤ s ≤ 100$), the number of slots of the machine. The second line contains a sequence of $s$ characters indicating the initial state of the wheel. The character in the second line is one of <code>W</code>, <code>B</code>, and <code>E</code> indicating a white ball, a blue ball, and an empty slot, respectively. The characters are given in clockwise and separated by space. The first character indicates the slot under the head of the machine. The character <code>E</code>’s are given consecutively in groups.</p>
+</section>
+<section data-kind="custom" data-custom-id="outp">
+<p>The final configuration of the machine is given from standard output. Your WEB program is to sort the balls in the initial WEB machine resulting in the final configuration. The final configuration is a sequence of $s$ characters indicating the final state of the wheel. The balls should be sorted in the order with the white ball(s), the empty slots, and the blue ball(s) clockwise starting from the head.</p>
+</section>
+<section data-kind="custom" data-custom-id="submit">
+<p>You have to submit a WEB program, say <code>sort.web</code>, to operate on the WEB machine of a given initial configuration. The WEB program should convert the initial configuration to the final configuration as Tim wanted. You should select Text as the submission language.</p>
+</section>
+<section data-kind="custom" data-custom-id="sim">
+<p>For testing purposes, you are provided with a WEB machine simulator, which can read the WEB program file and the initial configuration of the WEB machine. The simulator is just for your convenience, so it is not mandatory to use it. If you want to use it, you can download the attachment <code>wm.py</code>. It can detect some kinds of errors, either syntax or run-time errors; it shows the final configuration resulting from the execution of the WEB program given an initial configuration; it counts the number of steps required to execute the WEB program — see the function $σ$ described later. The final configuration is shown in the standard output and the errors are shown in the standard error: the syntax error is reported as <code>Wrong Answer [1]</code> and the run-time error is reported as <code>Wrong Answer [2]</code>. The number of steps is also shown in the standard error. Though the simulator is useful for testing WEB programs, it may not provide complete information for evaluating your code. You just use it as a reference for testing a WEB program. Note that passing the simulator does not guarantee that the WEB program will be accepted by the auto-judge system.</p>
+<p>The simulator assumes the WEB program file as the first argument in the command line and the initial configuration is read from the standard input. For example, the following command will execute the WEB program file named <code>sort.web</code> for the first sample input using the simulator <code>wm.py</code>:</p>
+<pre>
+&gt; python wm.py sort.web
+8
+B B E E E W B W</pre>
+<p>where the first character in the first line (<code>&gt;</code>) denotes the prompt. The simulator is executable on a Python interpreter of version greater than or equal to 3.9. You may test the following code for <code>sort.web</code> to get the configuration in Fig. 2:</p>
+<pre>
+X = RightStar B
+Stop</pre>
+<p>The simulator will force to terminate the execution of the WEB program within a certain number of steps. The number of steps of instructions is calculated by the function $σ$, which is defined as follows:</p>
+<ul>
+<li>$σ($<code>Pick</code>$) = 1$,</li>
+<li>$σ($<code>Drop</code>$) = 1$,</li>
+<li>$σ($<code>Left</code>$) = 1$,</li>
+<li>$σ($<code>Right</code>$) = 1$,</li>
+<li>$σ($<code>LeftStar</code> $C) = k$ where $k$ is the number of slots rotated clockwise,</li>
+<li>$σ($<code>RightStar</code> $C) = k$ where $k$ is the number of slots rotated counterclockwise,</li>
+<li>$σ($<code>Jump</code> $0) = ∞$,</li>
+<li>$σ($<code>Jump</code> $n) = 1$ for nonzero $n$,</li>
+<li>$σ($<code>Jump</code> $0$ <code>if</code> $C) = ∞$ if $C$ is true and $1$ otherwise,</li>
+<li>$σ($Jump $n$ <code>if</code> $C) = 1$ for nonzero $n$,</li>
+<li>$σ(X = e_1 + e_2) = 1$,</li>
+<li>$σ(X = e_1 - e_2) = 1$,</li>
+<li>$σ(X = e) = 1 + σ(e)$ where $σ(e) = σ(I)$ if $e$ is a star instruction $I$ and $σ(e) = 0$ otherwise, and</li>
+<li>$σ($<code>Stop</code>$) = 1$.</li>
+</ul>
+<p>Note that the number of steps of the star instructions (<code>LeftStar</code> and <code>RightStar</code>) can vary depending on the condition. Also, note that the number of steps of the jump instructions for $0$, say <code>Jump</code> $0$ or <code>Jump</code> $0$ <code>if</code> $C$ for any valid condition $C$, is infinite. A copying assignment, say <code>X = Y</code>, is covered by the case of $σ(X = e)$ where $e$ is not a star instruction. Therefore, $σ($X = Y$) = 1$.</p>
+</section>
+<section data-kind="custom" data-custom-id="const">
+<p>Your WEB program should complete the execution in $70\,000$ steps. If the number of steps exceeds the limit, $70\,000$ steps, the auto-judge and the simulator force to terminate the WEB program — it is regarded as time out.</p>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>wm.py</li>
+</ul>
+</section>
 <section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Seoul Nationalwide Internet Competition 2024 K번</p></section>
 </article>

@@ -13,10 +13,105 @@
 <li>$1 \le A, x_i ≤ 10^{17}$</li>
 <li>$3 \le 𝐾 \le 10$</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$S = N$, $170 \le N \le 1~000$, $K = 3$</p>
+</td></tr><tr><td>2</td><td>15</td><td><p>$S = N$, $N \ge 170$</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>$S \ge 170$, $x_{i+1} - x_i \le A/K$ for all $1 \le i \le N - 1$</p>
+</td></tr><tr><td>4</td><td>15</td><td><p>$S \ge 170$, $x_{i+1} - x_i \le A$ for all $1 \le i \le N - 1$</p>
+</td></tr><tr><td>5</td><td>15</td><td><p>$S \ge 170$</p>
+</td></tr><tr><td>6</td><td>20</td><td><p>$S \ge 40$, $x_{i+1} - x_i \le A$ for all $1 \le i \le N - 1$</p>
+</td></tr><tr><td>7</td><td>20</td><td><p>$S \ge 40$</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="communication">
+<p>This is a communication task. You must implement the function <code>void solve(int N, int K, long long A, int S)</code> where $N$, $K$, $A$ and $S$ are as described above. The individual difficulties $x_1 &lt; x_2 &lt; \cdots &lt; X_N$ are initially kept hidden from your program. For each testcase, this function is called exactly once. In the function, you can use the following other functions provided by the grader:</p>
+<ul>
+<li><code>long long skim(int i)</code> skims through the $i$-th book and returns its difficulty $x_i$ ($1 \le i \le N$).</li>
+<li><code>void answer(vector v)</code> buys your selection of books. This function has to be called with $v = \{i_1, \dots, i_K\}$ ($1 \le i_1, \cdots , i_K \le N$) where the $i_j$’s are pairwise distinct and satisfy $A \le x_{i_1} + \cdots + x_{i_K} \le 2A$.</li>
+<li><code>void impossible()</code> states that it is impossible to buy a set of $K$ books with the desired difficulty.</li>
+</ul>
+<p>If there exists a selection of $K$ books with the desired difficulty, you must call <code>answer</code> exactly once. Otherwise, you must call <code>impossible</code> exactly once. Your program will be automatically terminated after a call to one of these two functions.</p>
+<p>If any of your function calls does not match the above format, or if you call <code>skim</code> more than $S$ times, your program will be immediately terminated and judged as <strong>Not correct</strong> for the respective testcase.</p>
+<p>If you use C++, you must include the file <code>books.h</code> in your source code. To test your program locally, you can link your program with <code>sample_grader.cpp</code> which can be found in the attachment for this task in CMS (see below for a description of the sample grader). The attachment also contains a sample implementation with additional explanations as <code>books_sample.cpp</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<p>Consider a testcase with $N = 15$, $K = 3$, $A = 42$, and $S = 8$. At the beginning, the grader calls your function <code>solve</code> as <code>solve(15, 3, 42, 8)</code>. Then, two possible interactions between your program and the grader could look as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Your program</th>
+<th>Return value</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skim(1)</code></td>
+<td><code>1337</code></td>
+<td>The first (i.e., easiest) book has difficulty 1337</td>
+</tr>
+<tr>
+<td><code>impossible()</code></td>
+<td> </td>
+<td>Thanks to your magical intuition, you have decided that there is no valid solution.</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>The solution is correct and is accepted.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Your program</th>
+<th>Return value</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skim(1)</code></td>
+<td><code>7</code></td>
+<td>The first book has difficulty 7.</td>
+</tr>
+<tr>
+<td><code>skim(15)</code></td>
+<td><code>21</code></td>
+<td>The last book has difficulty 21. Since the sequence of difficulties is strictly increasing, the sequence contains all integers from 7 to 21. Any valid set of values from the sequence with sum between 42 and 84 is acceptable.</td>
+</tr>
+<tr>
+<td><code>answer({11, 15, 7})</code></td>
+<td> </td>
+<td>You answer with the book numbers 11, 15, 7, which correspond to difficulties 17, 21, 13.</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>The solution is correct and is accepted.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader expects on standard input two lines. The first line should contain the four integers $N$, $K$, $A$ and $S$. The second line should contain a list of 𝑁 integers, the sequence of difficulties $x_1, x_2, \dots, x_N$ which has to be strictly increasing. Then, the grader writes to standard output a protocol of all grader functions called by your program. At the end, the grader writes one of the following messages to standard output:</p>
+<ul>
+<li><code>Invalid input.</code> The input to the grader via standard input was not of the above format.</li>
+<li><code>Invalid skim.</code> The function <code>skim</code> was called with invalid parameters.</li>
+<li><code>Out of books to skim.</code> The function <code>skim</code> was called more than $S$ times.</li>
+<li><code>Invalid answer.</code> The function <code>answer</code> was called with invalid parameters.</li>
+<li><code>Wrong answer.</code> The function <code>answer</code> was called with a wrong selection of books.</li>
+<li><code>No answer.</code> The function <code>solve</code> terminated without calling <code>answer</code> or <code>impossible</code>.</li>
+<li><code>Impossible (not checked): s book(s) skimmed.</code> None of the above cases occurred, the function <code>skim</code> was called 𝑠 times and the function <code>impossible</code> was called. It is not checked wether this is the correct answer.</li>
+<li><code>Correct: s book(s) skimmed.</code> None of the above cases occurred and the function <code>skim</code> was called $s$ times.</li>
+</ul>
+<p>In contrast, the grader which is used for the evaluation of your submission will only output <code>Not correct</code> (for any of the above errors) or <code>Correct</code>. Both the sample grader and the grader used for evaluation will terminate your program automatically whenever one of the above errors occurs or if your program calls <code>answer</code> or <code>impossible</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>books.h</li>
 <li>sample_grader.cpp</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2021 A번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

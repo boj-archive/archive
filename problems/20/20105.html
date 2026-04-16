@@ -78,51 +78,55 @@
 </table></section>
 <section data-kind="hint"><p>실제 IOI 문제와는 다르게 파일 하나에 모두 모아서 제출해야 한다.</p></section>
 <section data-kind="subtask" data-index="1">
-<h3>Subtask 1 (8 Points)</h3>
-<ul>
-<li>N ≤ 5 000.</li>
-<li>You can use at most M = 65 000 bits.</li>
-</ul>
+<h3>Subtask 1</h3>
+
 </section>
 <section data-kind="subtask" data-index="2">
-<h3>Subtask 2 (9 Points)</h3>
-<ul>
-<li>N ≤ 100 000.</li>
-<li>You can use at most M = 2 000 000 bits.</li>
-</ul>
+<h3>Subtask 2</h3>
+
 </section>
 <section data-kind="subtask" data-index="3">
-<h3>Subtask 3 (9 Points)</h3>
-<ul>
-<li>N ≤ 100 000.</li>
-<li>K ≤ 25 000.</li>
-<li>You can use at most M = 1 500 000 bits.</li>
-</ul>
+<h3>Subtask 3</h3>
+
 </section>
 <section data-kind="subtask" data-index="4">
-<h3>Subtask 4 (35 Points)</h3>
-<ul>
-<li>N ≤ 5 000.</li>
-<li>You can use at most M = 10 000 bits.</li>
-</ul>
+<h3>Subtask 4</h3>
+
 </section>
 <section data-kind="subtask" data-index="5">
-<h3>Subtask 5 (39 Points)</h3>
+<h3>Subtask 5</h3>
+
+</section>
+<section data-kind="custom" data-custom-id="implementation">
+<pre>
+void ComputeAdvice(int *C, int N, int K, int M);
+void WriteAdvice(unsigned char a);
+void Assist(unsigned char *A, int N, int K, int R);
+void PutBack(int T);
+int GetRequest();
+</pre>
+<p>These routines must behave as described above. Of course you are free to implement other routines for their internal use. For C/C++ programs, your internal routines should be declared static, as the sample grader will link them together. Alternately, just avoid having two routines (one in each program) with the same name. Your submissions must not interact in any way with standard input/output, nor with any other file.</p>
+<p>When programming your solution, you also have to take care of the following instructions (the templates you can find in your contest environment already satisfy the requirements listed below).</p>
+<p>At the beginning of your solution, you have to include the file advisor.h and assistant.h, respectively, in the advisor and in the assistant. This is done by including in your source the line:</p>
+<pre>
+#include "advisor.h"</pre>
+<p>The two files advisor.h and assistant.h will be provided to you in a directory inside your contest environment and will also be offered by the contest Web interface. You will also be provided (through the same channels) with code and scripts to compile and test your solution. Specifically, after copying your solution into the directory with these scripts, you will have to run compile_c.sh or compile_cpp.sh (depending on the language of your code).</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader will accept input formatted as follows:</p>
 <ul>
-<li>N ≤ 100 000.</li>
-<li>K ≤ 25 000.</li>
-<li>You can use at most M = 1 800 000 bits.</li>
+<li>line 1: N, K, M;</li>
+<li>lines 2, …, N + 1: C[i].</li>
 </ul>
-<p>The score for this subtask depends on the length R of the advice your program communicates. More precisely, if R<sub>max</sub> is the maximum (over all test cases) of the length of the advice sequence produced by your routine <code>ComputeAdvice</code>, your score will be:</p>
+<p>The grader will first execute the routine <code>ComputeAdvice</code>. This will generate a file advice.txt, containing the individual bits of the advice sequence, separated by spaces and terminated by a 2.</p>
+<p>Then it will proceed to execute your Assist routine, and generate output in which each line is either of the form "<code>R [number]</code>", or of the form "<code>P [number]</code>". Lines of the first type indicate calls to <code>GetRequest()</code> and the replies received. Lines of the second type represent calls to <code>PutBack()</code> and the colors chosen to put back. The output is terminated by a line of the form "<code>E</code>".</p>
+<p>Please note that on the official grader the running time of your program may differ slightly from the time on your local computer. This difference should not be significant. Still, you are invited to use the test interface in order to verify whether your solution runs within the time limit.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
 <ul>
-<li>39 points if R<sub>max</sub> ≤ 200 000;</li>
-<li>39 (1 800 000 - R<sub>max</sub>) / 1 600 000 points if 200 000 &lt; R<sub>max</sub> &lt; 1 800 000;</li>
-<li>0 points if R<sub>max</sub> ≥ 1 800 000.</li>
+<li>env.zip</li>
 </ul>
 </section>
-<section data-kind="attachment"><ul>
-<li>env.zip</li>
-</ul></section>
 <section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2012 &gt; Day 2 5번</p><ul><li>문제를 만든 사람: Richard Královič</li></ul></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

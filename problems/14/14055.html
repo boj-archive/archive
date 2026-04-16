@@ -34,6 +34,10 @@
 99
 98
 </pre>
+<div data-kind="sample-explain"><p>If there are 2 pirates left, pirate 2 can propose that all of the gold coins go to him. Only 1 vote is required for this proposal to pass, so he can guarantee that it passes by voting for it.</p>
+<p>If there are 3 pirates left, pirate 3 needs someone else to vote for his proposal. He can ensure this by giving 1 coin to pirate 1 and 99 to himself. Pirate 1 knows that if the proposal doesn’t pass, he will receive nothing. So a single coin is enough to secure his vote.</p>
+<p>If there are 4 pirates left, pirate 4 gives 1 gold coin to pirate 2 and 99 to himself.</p>
+<p>If there are 5 pirates left, pirate 5 gives 1 gold coin to pirates 1 and 3 and keeps 98 coins for himself.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">5
@@ -50,6 +54,9 @@
 -1
 100
 </pre>
+<div data-kind="sample-explain"><p>In this case, a full consensus is required for a proposal to pass, except when there are 5 pirates, in which case only 4 of the 5 votes are required.</p>
+<p>If there is full consensus required, and there are 2 or more pirates, the youngest pirate will vote against the proposal to maximize their coins and also throw the most pirates overboard.</p>
+<p>In the case where there are 5 pirates, the oldest pirate will propose to give himself 100 coins. Everyone except the youngest pirate will vote ’yes’, because if this proposal doesn’t pass, the youngest pirate will get all of them thrown overboard and then take the coins for himself when only he remains. Since the pirates don’t want to be thrown overboard, they will vote ’yes’, even though the oldest pirate will offer them nothing.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">4
@@ -64,6 +71,8 @@
 99
 97
 </pre>
+<div data-kind="sample-explain"><p>The first three cases were explained in Sample Input 1.</p>
+<p>When there are 4 pirates, the oldest pirate needs 3 votes. He will give 2 coins to the youngest pirate and 1 coin to the second-youngest pirate, keeping the rest for himself.</p></div>
 </div>
 <div data-kind="sample" data-index="4">
 <pre data-kind="sample-input">4
@@ -78,6 +87,8 @@
 1
 -1
 </pre>
+<div data-kind="sample-explain"><p>The situation is the same as in Example 3, but now there are only 2 coins. With 1, 2 or 3 pirates, we have the same situations as in Example 3.</p>
+<p>With 4 pirates, the oldest pirate does not have enough coins to ensure the 3 votes which he needs, so he will be thrown overboard.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2016 &gt; CCO 2016 6번</p></section>

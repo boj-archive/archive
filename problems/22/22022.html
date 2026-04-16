@@ -23,9 +23,75 @@
 <li>There exists a finite sequence of instructions to move the robot from $(c, d)$ to $(0, 0)$</li>
 <li>$q = 700$</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>20</td><td><p>$n \le 2$</p>
+</td></tr><tr><td>2</td><td>20</td><td><p>$g[i][j] = 0$ (for all $0 \le i \le n - 1$, $0 \le j \le m - 1$)</p>
+</td></tr><tr><td>3</td><td>20</td><td><p>$a = c$, $b = d$</p>
+</td></tr><tr><td>4</td><td>40</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement the following procedure:</p>
+<pre>
+void construct_instructions(bool[][] g, int q, int a, int b, int c, int d)</pre>
+<ul>
+<li>$g$: a 2-dimensional array of size $n \times m$. For each $i$, $j$ ($0 \le i \le n - 1$, $0 \le j \le m - 1$), $g[i][j] = 1$ if cell $(i, j)$ is a wall, and $g[i][j] = 0$ otherwise.</li>
+<li>$q$: the maximum number of instructions that you are allowed to use.</li>
+<li>$a$, $b$, $c$, $d$: the possible starting location of the robot is either $(a, b)$ or $(c, d)$</li>
+</ul>
+<p>This procedure should call one or more of the following procedures to construct the sequence of instructions:</p>
+<pre>
+void up()
+void down()
+void left()
+void right()</pre>
+<p>After appending the last instruction, <code>construct_instructions</code> should return.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Consider the following call:</p>
+<pre>
+construct_instructions([[0,0],[0,1]], 700, 1, 0, 0, 1)</pre>
+<p>The grid has a single wall at $(1, 1)$.</p>
+<p>If the robot begins at $(1, 0)$, the following happens when <code>up()</code> followed by <code>left()</code> is executed:</p>
+<table>
+<thead>
+<tr>
+<th>Action taken</th>
+<th>New location</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>up()</code></td>
+<td>$(0, 0)$</td>
+<td>$(0, 0)$ is not a wall</td>
+</tr>
+<tr>
+<td><code>left()</code></td>
+<td>$(0, 0)$</td>
+<td>Robot does not move left since $y = 0$</td>
+</tr>
+</tbody>
+</table>
+<p>Similarly, if the robot begins at $(0, 1)$, it remains at $(0, 1)$ after <code>up()</code> and moves to $(0, 0)$ after <code>left()</code>.</p>
+<p>The program should call <code>up()</code> followed by <code>left()</code> before returning to output this construction.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line 1 : $n$ $m$ $q$ $a$ $b$ $c$ $d$</li>
+<li>line $2 + i$ ($0 \le i \le n - 1$): $g[i][0]$ $g[i][1]$ $\cdots$ $g[i][m - 1]$</li>
+</ul>
+<p>The sample grader prints the output in the following format:</p>
+<ul>
+<li>line 1: the number of instructions used</li>
+<li>line 2: a string containing all the instructions used. For every call to <code>up()</code>, <code>down()</code>, <code>left()</code>, <code>right()</code>, the grader will print a single character, <code>U</code>, <code>D</code>, <code>L</code> or <code>R</code> respectively.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>robot.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2021 &gt; Practice 3번</p></section>
 <section data-kind="judge-info"><ul>

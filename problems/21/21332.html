@@ -32,6 +32,40 @@
 </pre>
 </div>
 </section>
+<section data-kind="custom" data-custom-id="example">
+<p>Consider a competition with $N = 4$ rounds, where Mårten has $K = 5$ magicks at the start of the show. The round intervals are $[3, 5]$ for the first round, $[-2, 2]$ for the second round, $[-2, 0]$ for the third round, and $[2, 6]$ for the last round.</p>
+<p>The optimal play from Mårten is then to do nothing in the first round ($0$ points), remove two rabbits in the second ($|-2 - 0| = 2$ points), do nothing in the third round ($|0 - (-1)| = 1$ point), and create 2 rabbits in the last round ($|2 - 4| = 2$ points).</p>
+<p>This totals $0 + 2 + 1 + 2 = 5$ points, which is the best possible score. Note that there are several optimal strategies in the example. In total, he used $0 + 2 + 0 + 2 = 4$ magicks, leaving an unused magick after the last round.</p>
+</section>
+<section data-kind="custom" data-custom-id="task">
+<p>Given all the rounds of the competition, you are to determine the maximum score Mårten can get, and construct instructions for him.</p>
+<p>You should implement the function <code>magic_score(N, K, L, R)</code>.</p>
+<ul>
+<li><code>magic_score(N, K, L, R)</code> - this function will be called exactly once by the judge.
+
+	<ul>
+<li><code>N</code>: the number of rounds in the competition.</li>
+<li><code>K</code>: the amount of magicks Mårten has in the beginning of the show.</li>
+<li><code>L</code>: an array with $N$ elements, containing the values <code>L[i]</code> as descriped in the task.</li>
+<li><code>R</code>: an array with $N$ elements, containing the values <code>R[i]</code> as descriped in the task.</li>
+<li>$-1\,000\,000 \le L[i] \le R[i] \le 1\,000\,000$</li>
+<li>$L[i] + R[i]$ is even</li>
+<li>The function should return the maximum score Mårten can obtain.</li>
+</ul>
+</li>
+</ul>
+<p>Additionally, you should call the function <code>trick(X)</code> to tell Mårten what he should do in each round.</p>
+<ul>
+<li><code>trick(X)</code> - this function should be called by your program once for every round. The $i$:th call should give the instruction to Mårten in the $i$:th round if Mårten wants to play optimally.
+
+	<ul>
+<li><code>X</code>: this parameter should give the value $S_i$ of each of Mårten's rounds. If Mårten should add rabbits, this value should be the number of rabbits Mårten should add. If he should remove rabbits, it should be the negative value of the number of rabbits he removes. If he should not do any trick in the round, the value should be $0$. </li>
+<li>The function has no return value.</li>
+</ul>
+</li>
+</ul>
+<p>A code skeleton containing the function to be implemented, together with a sample grader, can be found at attachments.zip.</p>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2016 &gt; KATT1 B번</p><ul><li>문제를 만든 사람: Johan Sannemo</li></ul></section>
 <section data-kind="judge-info"><ul>

@@ -12,9 +12,63 @@
 <li>모든 $i$에 대해 $0 ≤ U[i], V[i] ≤ N - 1$; $U[i] \ne V[i]$ ($0 ≤ i ≤ N - 2$)</li>
 <li>모든 $i$에 대해 $1 ≤ W[i] ≤ 1\,000\,000$ ($0 ≤ i ≤ N - 2$)</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>7</td><td><p>$N ≤ 20$</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>모든 $i$에 대해 $U[i] = i$; $V[i] = i + 1$ ($0 ≤ i ≤ N - 2$)</p>
+</td></tr><tr><td>3</td><td>13</td><td><p>$N ≤ 2\,000$</p>
+</td></tr><tr><td>4</td><td>17</td><td><p>모든 $i$에 대해 $B[i] ≤ 30$ ($0 ≤ i ≤ N - 1$)</p>
+</td></tr><tr><td>5</td><td>29</td><td><p>$B[i] \ne 0$인 $i$가 $2\,000$개 이하. ($0 ≤ i ≤ N - 1$)</p>
+</td></tr><tr><td>6</td><td>26</td><td><p>추가적인 제약 조건이 없다.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 아래 함수를 구현해야 한다.</p>
+<pre>
+vector&lt;long long&gt; travel(vector&lt;long long&gt; A, vector&lt;int&gt; B, vector&lt;int&gt; U, vector&lt;int&gt; V, vector&lt;int&gt; W)</pre>
+<ul>
+<li>이 함수는 단 한 번만 호출된다.</li>
+<li>$A$: 크기가 $N$인 정수 배열. 모든 $i$ ($0 ≤ i ≤ N - 1$)에 대해, $A[i]$는 $i$번 도시에서 출발하는 택시의 기본 요금이다.</li>
+<li>$B$: 크기가 $N$인 정수 배열. 모든 $i$ ($0 ≤ i ≤ N - 1$)에 대해, $B[i]$는 $i$번 도시에서 출발하는 택시의 이동 거리(km)당 요금이다.</li>
+<li>$U$, $V$, $W$: 크기가 $N - 1$인 정수 배열. 모든 $i$ ($0 ≤ i ≤ N - 2$)에 대해, $U[i]$번 도시와 $V[i]$번 도시를 잇는 길이 $W[i]$ km의 도로가 있다.</li>
+<li>이 함수는 크기가 $N - 1$인 배열 $C$를 반환해야 한다. 모든 $i$ ($0 ≤ i ≤ N - 2$)에 대해, $C[i]$는 $0$번 도시에서 출발해 $i + 1$번 도시까지 가는 데 필요한 최소 비용과 같아야 한다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line $1$: $N$</li>
+<li>Line $2$: $A[0]$ $A[1]$ $\cdots$ $A[N - 1]$</li>
+<li>Line $3$: $B[0]$ $B[1]$ $\cdots$ $B[N - 1]$</li>
+<li>Line $4 + i$ ($0 ≤ i ≤ N - 2$): $U[i]$ $V[i]$ $W[i]$</li>
+</ul>
+<p>Sample grader는 다음을 출력한다.</p>
+<ul>
+<li>Line $i$: <code>travel</code>이 반환한 배열의 $i$번째 원소</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="example1">
+<h3>예제 1</h3>
+<p>$N = 5$, $A = [10, 5, 13, 4, 3]$, $B = [10, 7, 5, 9, 1]$, $U = [1, 0, 3, 2]$, $V = [0, 2, 2, 4]$, $W = [1, 5, 10, 3]$인 경우를 생각해 보자.</p>
+<p>그레이더는 다음 함수를 호출한다.</p>
+<pre>
+travel([10, 5, 13, 4, 3], [10, 7, 5, 9, 1], [1, 0, 3, 2], [0, 2, 2, 4], [1, 5, 10, 3])</pre>
+<p>아래 그림은 IOI 나라의 지도를 나타낸다.</p>
+<p><img alt="" src="./assets/27510/8b6a9fc8-6cab-40c3-bf29-b3fbc19847da"/></p>
+<ul>
+<li>$0$번 도시에서 $1$번 도시로 이동할 때는 $0$번 도시에서 택시를 타서 $1$번 도시로 가는 방법이 최적이며 이때 총 비용은 $20$원이다.</li>
+<li>$0$번 도시에서 $2$번 도시로 이동할 때는 $0$번 도시에서 택시를 타서 $2$번 도시로 가는 방법이 최적이며 이때 총 비용은 $60$원이다.</li>
+<li>$0$번 도시에서 $4$번 도시로 이동할 때는 $0$번 도시에서 택시를 타서 $1$번 도시로 간 다음, 택시를 갈아타고 다시 $0$번과 $2$번 도시를 거쳐 $4$번 도시로 가는 방법이 최적이며 이때 총 비용은 $88$원이다.</li>
+<li>$0$번 도시에서 $3$번 도시로 이동할 때는 $0$번 도시에서 택시를 타서 $1$번 도시로 간 다음, 택시를 갈아타고 $0$번과 $2$번 도시를 거쳐 $4$번 도시로 간 다음, 택시를 다시 갈아타고 $2$번 도시를 거쳐 $3$번 도시로 가는 방법이 최적이며 이때 총 비용은 $104$원이다.</li>
+</ul>
+<p>함수는 $[20, 60, 104, 88]$을 반환해야 한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>첨부</h3>
+<ul>
 <li>taxi_public.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2023 &gt; 1차 선발고사 3번</p><ul><li>문제를 만든 사람: blackking26</li></ul></section>
 <section data-kind="judge-info"><ul>

@@ -57,6 +57,143 @@
 <li>$2 ≤ n ≤ 10^9$</li>
 <li>$1 ≤ x[i] ≤ 10^{18}$ for each call to <code>collisions()</code>.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>8</td><td><p>$n ≤ 500\, 000$</p>
+</td></tr><tr><td>2</td><td>17</td><td><p>$n ≤ 1\, 000\, 000$</p>
+</td></tr><tr><td>3</td><td>75</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div><div><p>In the last subtask, you can get partial score. Let $q$ be the maximum total cost among all invocations of <code>hack()</code> over every test case of the subtask. Your score for this subtask is calculated according to the following table:</p>
+<table>
+<tbody>
+<tr>
+<th>Condition</th>
+<th>Points</th>
+</tr>
+<tr>
+<td>$1\, 000\, 000 &lt; q$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$110\, 000 &lt; q ≤ 1\, 000\, 000$</td>
+<td>$75 \cdot \log_{50}{\left(\displaystyle\frac{10^6}{q−90000}\right)}$</td>
+</tr>
+<tr>
+<td>$q ≤ 110\, 000$</td>
+<td>$75$</td>
+</tr>
+</tbody>
+</table>
+<p>If, in any of the test cases, the calls to the procedure <code>collisions()</code> do not conform to the constraints described in Implementation Details, or the number returned by <code>hack()</code> is incorrect, the score of your solution for that subtask will be $0$.</p>
+</div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>You should implement the following procedure:</p>
+<pre>
+int hack()</pre>
+<ul>
+<li>This procedure should return an integer – the hidden value of $n$.</li>
+<li>For each test case, the grader may call this function more than once. Each call should be processed as a separately new scenario.</li>
+</ul>
+<p>Within this procedure, you may call the following procedure:</p>
+<pre>
+long long collisions(std::vector&lt;long long&gt; x)</pre>
+<ul>
+<li>$x$: an array of distinct numbers, where $1 ≤ x[i] ≤ 10^{18}$ for each $i$.</li>
+<li>This function returns the number of collisions created by inserting the elements of $x$ to an <code>unordered_set</code>.</li>
+<li>This procedure can be called multiple times. The sum of length of $x$ over all calls within one call to <code>hack()</code> must not exceed $1\, 000\, 000$.</li>
+</ul>
+<p>Note: <strong>Since the procedure <code>hack()</code> will be called more than once, contestants need to pay attention to the impact of the remaining data of the previous call on the current call, especially the state stored in global variables.</strong></p>
+<p>The cost limit of $1\, 000\, 000$ applies to each test case. In general, if there are $t$ calls to <code>hack()</code>, you may use a total cost of no more than $t \times 1\, 000\, 000$, with each individual call to <code>hack()</code> using a cost no more than $1\, 000\, 000$.</p>
+<p>The interactor is not adaptive, i.e. the values of $n$ are fixed before the start of interaction.</p>
+</section>
+<section data-kind="custom" data-custom-id="exa">
+<p>Suppose, there are $2$ multitests. The grader will make a following call:</p>
+<pre>
+hack()</pre>
+<p>Let's say, within the function, you make following calls:</p>
+<table>
+<tbody>
+<tr>
+<th>Call</th>
+<th>Returned value</th>
+</tr>
+<tr>
+<td><code>collisions([2, 15, 7, 27, 8, 30])</code></td>
+<td>$4$</td>
+</tr>
+<tr>
+<td><code>collisions([1, 2, 3])</code></td>
+<td>$0$</td>
+</tr>
+<tr>
+<td><code>collisions([10, 20, 30, 40, 50])</code></td>
+<td>$10$</td>
+</tr>
+</tbody>
+</table>
+<p>After that, if you find that the value of $n$ is $5$, the procedure <code>hack()</code> should return $5$.</p>
+<p>Then grader will make another call:</p>
+<pre>
+hack()</pre>
+<p>Let's say, within the function, you make following calls:</p>
+<table>
+<tbody>
+<tr>
+<th>Call</th>
+<th>Returned value</th>
+</tr>
+<tr>
+<td><code>collisions([1, 3])</code></td>
+<td>$1$</td>
+</tr>
+<tr>
+<td><code>collisions([2, 4])</code></td>
+<td>$1$</td>
+</tr>
+</tbody>
+</table>
+<p>The only $n$ which satisfies the queries is $2$. So, the procedure <code>hack()</code> should return $2$.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>In the last subtask, you can get partial score. Let $q$ be the maximum total cost among all invocations of <code>hack()</code> over every test case of the subtask. Your score for this subtask is calculated according to the following table:</p>
+<table>
+<tbody>
+<tr>
+<th>Condition</th>
+<th>Points</th>
+</tr>
+<tr>
+<td>$1\, 000\, 000 &lt; q$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$110\, 000 &lt; q ≤ 1\, 000\, 000$</td>
+<td>$75 \cdot \log_{50}{\left(\displaystyle\frac{10^6}{q−90000}\right)}$</td>
+</tr>
+<tr>
+<td>$q ≤ 110\, 000$</td>
+<td>$75$</td>
+</tr>
+</tbody>
+</table>
+<p>If, in any of the test cases, the calls to the procedure <code>collisions()</code> do not conform to the constraints described in Implementation Details, or the number returned by <code>hack()</code> is incorrect, the score of your solution for that subtask will be $0$.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $t$</li>
+</ul>
+<p>Then, $t$ lines follow, each containing a value of $n$:</p>
+<ul>
+<li>line $1$: $n$</li>
+</ul>
+<p>For each test case, let $m$ be the return value of <code>hack()</code>, and $c$ be the total cost of all queries. The sample grader prints your answer in the following format:</p>
+<ul>
+<li>line $1$: $m$ $c$</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="att">
+<ul>
+<li>hack.zip</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2025 A번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

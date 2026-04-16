@@ -10,12 +10,70 @@
 <li>$1 \leq T \leq 1000$,</li>
 <li>$0 \leq c \leq 63$.</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>10</td><td><p>$c &lt; 2$, $k = 1$</p>
+</td></tr><tr><td>2</td><td>15</td><td><p>$c &lt; 3$, $k = 1$</p>
+</td></tr><tr><td>3</td><td>10</td><td><p>$k = 64$</p>
+</td></tr><tr><td>4</td><td>15</td><td><p>$k = 8$</p>
+</td></tr><tr><td>5</td><td>50</td><td><p>$k = 1$</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>You should implement two different procedures:</p>
+<pre>
+<code>int[] coin_flips(int[] b, int c)
+</code></pre>
+<ul>
+<li>This procedure plays for Arnavaz.</li>
+<li>$b$: an integer array of length $64$, demonstrating the chessboard that Zahhak presents to Arnavaz. The value of $b[i]$ (for $0 \leq i \leq 63$) is either $0$ or $1$, which indicates the coin on cell $i$ is heads or tails, respectively.</li>
+<li>$c$: label of the cell that contains the cursed coin.</li>
+<li>It should return an array containing labels of the cells that Arnavaz flips their coins. Its length should be between $1$ and $k$, inclusive. It can contain a value more than once.</li>
+</ul>
+<pre>
+<code>int find_coin(int[] b)
+</code></pre>
+<ul>
+<li>This procedure plays for Shahrnaz.</li>
+<li>$b$: an integer array of length $64$, demonstrating the chessboard that Zahhak presents to Shahrnaz (after Arnavaz has flipped some coins). </li>
+<li>It should return $c$, the position of the cursed coin.</li>
+</ul>
+<p>There are $T$ scenarios. For each scenario, the grader calls the procedure <code>coin_flips</code>. Based on its returned value, the grader updates the chessboard and calls the procedure <code>find_coin</code>. Note that in the judging system these procedures are called in separate programs. In the first program, procedure <code>coin_flips</code> is called once for each scenario. Invocations of procedure <code>find_coin</code> are made in the second program. The behavior of your implementation for each scenario must be independent of the order of the scenarios, as scenarios might not have the same order in the two programs.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<p>Suppose the sisters decide that Arnavaz only flips the cursed coin and Shahrnaz reports the position of one of the coins with tails facing up, or $0$ if there is no such coin. Clearly, this is just an example, not a correct strategy.</p>
+<p>The grader makes the following procedure call:</p>
+<pre>
+<code>coin_flips([0,0,...,0,0], 63)
+</code></pre>
+<p>In this example, $b$ is an array of length $64$ filled with $0$'s which means all coins on the chessboard have heads facing up. This procedure returns an integer array of length $1$, containing a single value $[63]$.</p>
+<p>Then the grader flips the coin in the cell number $63$ and makes the following procedure call:</p>
+<pre>
+<code>find_coin([0,0,...,0,1])
+</code></pre>
+<p>This procedure returns $63$, and it is the correct position of the cursed coin.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $\;\;T$</li>
+<li>block $i$ (for $0 \leq i \leq T-1$): a block of $9$ lines, representing scenario $i$.
+	<ul>
+<li>line $1$: $\;\;c$</li>
+<li>line $2+j$ (for $0 \leq j \leq 7$): a binary (<code>0</code>/<code>1</code>) string of length $8$ representing row $j$ of table $b$</li>
+</ul>
+</li>
+</ul>
+<p>The sample grader writes the output in the following format:</p>
+<ul>
+<li>line $1+i$ (for $0 \leq i \leq T-1$): the verdict of your solution for scenario $i$.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<ul>
 <li>coins.cpp</li>
 <li>coins.h</li>
 <li>grader.cpp</li>
 <li>01.in</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2017 &gt; Practice 3번</p></section>
 <section data-kind="judge-info"><ul>

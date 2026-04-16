@@ -28,10 +28,93 @@
 <li>$3 \le N \le 200$ </li>
 <li>$1 \le K &lt; \frac{N}{2}$</li>
 </ul></section>
-<section data-kind="scoring"><p><code>encode_map</code> 함수에서 올바른 그림을 만들고, <code>decode_map</code> 함수에서 철도망을 정확하게 알아낸 경우에만 해당 데이터를 맞힌 것으로 채점된다. 특히, <code>decode_map</code> 함수가 리턴한 배열에 가짜 철로가 하나라도 포함되어 있으면 해당 데이터의 점수는 0이다. <code>encode_map</code> 함수와 <code>decode_map</code> 함수가 리턴하는 배열에서 원소의 순서는 중요하지 않다.</p></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>4</td><td><p>$N \le 4$</p>
+</td></tr><tr><td>2</td><td>13</td><td><p>$K = 1$</p>
+</td></tr><tr><td>3</td><td>11</td><td><p>각각의 역에 연결된 철로는 최대 두 개이다.</p>
+</td></tr><tr><td>4</td><td>29</td><td><p>임의의 역에서 최대 $\lfloor \frac{N}{2} \rfloor$개의 철로를 거쳐 다른 임의의 역으로 이동할 수 있다.</p>
+</td></tr><tr><td>5</td><td>43</td><td><p>추가적인 제약 조건이 없다.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implemenatation">
+<h3>함수 목록 및 정의</h3>
+<p>여러분은 다음 두 함수를 구현해야 한다. </p>
+<pre>
+vector&lt; pair&lt;int, int&gt; &gt; encode_map(int N, int K, int &amp;X, vector&lt; pair&lt;int, int&gt; &gt; E)</pre>
+<ul>
+<li>인자로 주어지는 정수 <code>N</code>은 B나라의 철도망에 있는 역의 개수 $N$을 의미한다. 모든 역은 1 이상 $N$ 이하인 정수로 표현된다.  </li>
+<li>인자로 주어지는 정수 <code>K</code>는 추가할 가짜 철로의 개수 $K$를 의미한다.</li>
+<li><code>X</code>는 특별한 표시를 할 역의 번호를 기록하기 위한 인자이다. 함수가 종료될 때 <code>X</code>에는 $1$ 이상 $N$ 이하의 양의 정수가 저장되어 있어야 한다.</li>
+<li>인자로 주어지는 배열 <code>E</code>의 크기는 $N-1$이다. <code>E</code>는 B나라의 철도망을 나타내는데, 순서쌍 $(a, b)$가 <code>E</code>에 저장되어 있다는 것은 역 $a$와 역 $b$가 직접 철로로 연결되어 있다는 뜻이다.</li>
+<li>이 함수는 $K$개의 순서쌍 $(a, b)$가 저장된 배열을 반환하는데, 이는 가짜 철로로 서로 다른 두 역 $a$와 $b$를 연결한다는 뜻이다. 진짜이든 가짜이든, 이미 철로로 연결된 두 역 $a$와 $b$를 다시 가짜 철로로 연결할 수는 없다.</li>
+</ul>
+<pre>
+vector&lt; pair&lt;int, int&gt; &gt; decode_map(int N, int K, int X, vector&lt; pair&lt;int, int&gt; &gt; E)</pre>
+<ul>
+<li>인자로 주어지는 정수 <code>N</code>은 B나라의 철도망에 있는 역의 개수 $N$을 의미한다. 모든 역은 1 이상 $N$ 이하인 정수로 표현된다. 그림을 보내는 과정에서 역의 번호가 모두 지워졌기 때문에, <strong>이 함수에서 사용하는 역의 번호는 실제 역의 번호와 다를 수 있다</strong>. 즉, 이 함수에서 사용하는 역의 번호는 <code>encode_map</code> 함수에서 사용한 역의 번호를 어떤 전단사 함수로 계산한 결과이다.</li>
+<li>인자로 주어지는 정수 <code>K</code>는 추가된 가짜 철로의 개수 $K$를 의미한다. </li>
+<li>인자로 주어지는 정수 <code>X</code>는 특별한 표시가 되어 있는 역의 번호를 의미한다.</li>
+<li>인자로 주어지는 배열 <code>E</code>의 크기는 $N+K-1$이다. <code>E</code>는 A나라로 전달된 그림을 나타내는데, 순서쌍 $(a, b)$가 <code>E</code>에 저장되어 있다는 것은 그림에서 역 $a$와 역 $b$가 직접 진짜/가짜 철로로 연결되어 있다는 뜻이다. 참고로, <code>E</code>에서 원소의 순서는 아무 의미가 없다.</li>
+<li>이 함수는 <code>encode_map</code> 함수로 만든 그림에서 원래 그림을 복원하는 역할을 한다. 즉, 이 함수는 $N-1$개의 순서쌍 $(a, b)$가 저장된 배열을 반환하는데, 여기에 B나라의 철도망이 저장되어 있어야 한다.</li>
+</ul>
+<p>제출하는 소스 코드의 어느 부분에서도 입출력 함수를 실행해서는 안 된다.</p>
+<p>각각의 테스트 케이스는 하나 이상의 독립적인 시나리오를 포함한다. $T$개의 시나리오를 포함하는 테스트 케이스 하나에 대해서, 위의 함수를 호출하는 프로그램은 다음과 같이 정확히 두 번 실행된다.</p>
+<p>프로그램이 첫 번째로 실행될 때는 다음과 같다.</p>
+<ul>
+<li><code>encode_map</code> 함수가 $T$번 호출된다.</li>
+<li><code>encode_map</code> 함수의 실행 결과가 채점 시스템에 저장된다.</li>
+<li><code>decode_map</code> 함수는 호출되지 않는다.</li>
+</ul>
+<p>프로그램이 두 번째로 실행될 때는 다음과 같다.</p>
+<ul>
+<li><code>decode_map</code>} 함수가 여러 번 호출된다. 각각의 호출에서 <strong>임의의</strong> 시나리오가 선택되며, 이 시나리오에서 <code>encode_map</code> 함수로 만든 그림이 <code>decode_map</code> 함수의 입력으로 사용된다.</li>
+<li><code>encode_map</code> 함수는 호출되지 않는다.</li>
+</ul>
+<p>이 문제에서 프로그램의 실행 시간과 메모리 사용량은 두 번의 실행을 합하여 계산된다.</p>
+</section>
+<section data-kind="custom" data-custom-id="scoring">
+<h3>채점 기준</h3>
+<p><code>encode_map</code> 함수에서 올바른 그림을 만들고, <code>decode_map</code> 함수에서 철도망을 정확하게 알아낸 경우에만 해당 데이터를 맞힌 것으로 채점된다. 특히, <code>decode_map</code> 함수가 리턴한 배열에 가짜 철로가 하나라도 포함되어 있으면 해당 데이터의 점수는 0이다. <code>encode_map</code> 함수와 <code>decode_map</code> 함수가 리턴하는 배열에서 원소의 순서는 중요하지 않다.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<h3>예제</h3>
+<p>$N=6$, $K=1$, 철로 <code>E</code> = $[(1, 2), (1, 3), (1, 4), (4, 5), (4, 6)]$인 경우를 생각해 보자.</p>
+<p>그레이더는 다음 함수를 호출한다.</p>
+<pre>
+encode_map(6, 1, X, [(1, 2), (1, 3), (1, 4), (4, 5), (4, 6)])</pre>
+<p>왼쪽 그림은 B나라의 철도망을 나타낸다. 가짜 철로 $(4, 2)$를 추가하고, $1$번 역에 특별한 표시를 하면 오른쪽 그림을 얻을 수 있다. 이 경우 <code>encode_map</code> 함수는 <code>[(4, 2)]</code>를 반환하며, <code>X</code>에는 $1$이 저장된다. 이 외에도 다른 답이 존재할 수 있다.</p>
+<p><img alt="" src="./assets/22029/ca1a743f-e239-4247-94fb-975a787e6c71"/></p>
+<p>다음으로, 그레이더는 아래의 함수를 호출한다. 마지막 인자로 주어지는 배열의 원소 순서는 바뀔 수 있다.</p>
+<pre>
+decode_map(6, 1, 2, [(1, 5), (2, 3), (2, 4), (2, 5), (3, 5), (5, 6)])</pre>
+<p>입력이 나타내는 그림은 다음과 같다. 역의 번호가 <code>encode_map</code> 함수에서 사용한 것과 다름에 유의하라.</p>
+<p><img alt="" src="./assets/22029/6af713b0-4704-446e-bd28-540441136f34"/></p>
+<p>이 함수는 <code>[(3, 2), (4, 2), (5, 6), (1, 5), (5, 2)]</code>를 반환한다. 원소의 순서는 바뀔 수 있다.</p>
+<p>이 예제는 2, 4, 5번 부분문제의 조건을 만족한다.</p>
+</section>
+<section data-kind="custom" data-custom-id="grader">
+<h3>샘플 그레이더</h3>
+<p>Sample grader는 아래와 같은 형식으로 입력을 받는다.</p>
+<ul>
+<li>Line 1: $T$</li>
+</ul>
+<p>이후 각각 하나의 시나리오를 나타내는 $T$개의 블록이 따라온다. 각 블록의 형식은 다음과 같다.</p>
+<ul>
+<li>Line 1: $N$ $K$</li>
+<li>Line $1+i$ $(1 \le i \le N-1)$: $a_i$ $b_i$</li>
+</ul>
+<p>$a_i$, $b_i$ 쌍은 $a_i$번 역과 $b_i$번 역을 잇는 철로가 존재함을 의미한다.</p>
+<p>Sample grader는 각 시나리오에 대해 아래와 같은 형식으로 출력한다.</p>
+<ul>
+<li>Line 1: 함수 <code>encode_map</code>이 반환한 배열</li>
+<li>Line 2: 함수 <code>decode_map</code>이 반환한 배열</li>
+</ul>
+<p>Sample grader는 실제 채점에서 사용하는 그레이더와 다를 수 있음에 유의하라.</p>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>첨부</h3>
+<ul>
 <li>railroad_public.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2021 &gt; 1차 선발고사 4번</p><ul><li>문제를 만든 사람: dlalswp25</li></ul></section>
 <section data-kind="judge-info"><ul>

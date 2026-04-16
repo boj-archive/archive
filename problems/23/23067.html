@@ -13,6 +13,12 @@
 <p>For each $i$, if $a_i$ equals -1, then the $i$-th location is a playground, otherwise it is a shop and $a_i$ specifies the number of candies in it. It is possible for a shop to have no candies (i.e. $a_i$ can be zero).</p>
 <p>At least one location will be a playground.</p></section>
 <section data-kind="output"><p>Output the number of candies Wilco will buy.</p></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>8</td><td><p>$1 \le N \le 20$, $|a_i| \le 1$</p>
+</td></tr><tr><td>2</td><td>10</td><td><p>$1 \le N \le 300$, $|a_i| \le 1$</p>
+</td></tr><tr><td>3</td><td>30</td><td><p>$1 \le N \le 300$, $-1 \le a_i \le 10\,000$</p>
+</td></tr><tr><td>4</td><td>25</td><td><p>$1 \le N \le 5\,000$, $-1 \le a_i \le 10\,000$</p>
+</td></tr><tr><td>5</td><td>27</td><td><p>$1 \le N \le 500\,000$, $-1 \le a_i \le 10\,000$</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">5
@@ -20,6 +26,7 @@
 </pre>
 <pre data-kind="sample-output">2
 </pre>
+<div data-kind="sample-explain"><p>Tom goes to the shop at the second location (at that time Wilco is in-between first and second location), he buys a candy there and brings it to the playground. At the moment he reaches the playground Wilco arrives at the second location. Tom then immediately goes to the shop at the third location, arriving at the same time as Wilco. He buys a candy and brings it back to the playground. At that point Wilco is at the fourth location and Tom is not able to buy anymore candy before Wilco. So in the end Wilco buys candies at the final two shops.</p></div>
 </div>
 <div data-kind="sample" data-index="2">
 <pre data-kind="sample-input">8
@@ -27,6 +34,7 @@
 </pre>
 <pre data-kind="sample-output">1
 </pre>
+<div data-kind="sample-explain"><p>Tom buys a candy at the second location and carries it to the second playground at the fifth location. He then buys a candy at the last location and brings it to the fifth location. At this point Wilco is at the sixth location. He then goes to the last location one more time and reaches just before Wilco. At that point Wilco is in-between seventh and eight location. He buys a candy there. He cannot drop this candy and buy another in time so Wilco will be able to buy a candy at last location.</p></div>
 </div>
 <div data-kind="sample" data-index="3">
 <pre data-kind="sample-input">8
@@ -34,6 +42,7 @@
 </pre>
 <pre data-kind="sample-output">1
 </pre>
+<div data-kind="sample-explain"><p>In the beginning both Tom and Wilco are located at the first location which is a shop. Tom buys one candy before Wilco. Next, Tom drops that candy at the second location and goes to the third location, buys a candy and brings it to one of the playgrounds nearby. Then he comes back just in time as Wilco arrives at the third location so he can buy another candy before him. He brings it to the playground at the fourth location, then goes to the fifth location and buys a candy there. He drops that candy at one of the nearby playgrounds and comes back to the fifth location just in time as Wilco arrives to the fifth location so he buys another candy and brings it to playground at sixth location. He repeats the same for the last shop.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2021 &gt; Day 2 5번</p></section>

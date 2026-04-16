@@ -15,6 +15,13 @@
 <li>1 ≤ c<sub>i</sub> ≤ n, for each service i such that 1 ≤ i ≤ s.</li>
 <li>The data centers will always have enough machines for the new services.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>12</td><td><p>n ≤ 100, s = 0.</p>
+</td></tr><tr><td>2</td><td>12</td><td><p>n ≤ 100, s ≤ 10.</p>
+</td></tr><tr><td>3</td><td>9</td><td><p>n ≤ 50 000, s ≤ 100.</p>
+</td></tr><tr><td>4</td><td>26</td><td><p>Each data center has initially at most 1 000 machines.</p>
+</td></tr><tr><td>5</td><td>18</td><td><p>c<sub>i</sub> = 1 for all services from 1 to s.</p>
+</td></tr><tr><td>6</td><td>23</td><td><p>No further constraints.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">5 4
@@ -26,6 +33,65 @@
 </pre>
 <pre data-kind="sample-output">11 10 10 9 8
 </pre>
+<div data-kind="sample-explain"><table>
+<tbody>
+<tr>
+<th>Step</th>
+<th>Available Machines</th>
+<th>Operations</th>
+</tr>
+<tr>
+<td>Beginning</td>
+<td>20 12 10 15 18</td>
+<td> </td>
+</tr>
+<tr>
+<td>Service #1: before launching</td>
+<td>20 18 15 12 10</td>
+<td>Sort the data centers in descending order.</td>
+</tr>
+<tr>
+<td>Service #1: after launching</td>
+<td>17 15 12 9 10</td>
+<td>Use 3 machines in each of the top 4 data centers.</td>
+</tr>
+<tr>
+<td>Service #2: before launching</td>
+<td>17 15 12 10 9</td>
+<td>Sort the data centers in descending order.</td>
+</tr>
+<tr>
+<td>Service #2: after launching</td>
+<td>13 15 12 10 9</td>
+<td>Use 4 machines in the top data center.</td>
+</tr>
+<tr>
+<td>Service #3: before launching</td>
+<td>15 13 12 10 9</td>
+<td>Sort the data centers in descending order.</td>
+</tr>
+<tr>
+<td>Service #3: after launching</td>
+<td>14 12 11 10 9</td>
+<td>Use 1 machine in each of the top 3 data centers.</td>
+</tr>
+<tr>
+<td>Service #4: before launching</td>
+<td>14 12 11 10 9</td>
+<td>Sort the data centers in descending order.</td>
+</tr>
+<tr>
+<td>Service #4: after launching</td>
+<td>10 8 11 10 9</td>
+<td>Use 4 machines in each of the top 2 data centers.</td>
+</tr>
+<tr>
+<td>End</td>
+<td>11 10 10 9 8</td>
+<td>Sort the data centers in descending order.</td>
+</tr>
+</tbody>
+</table></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2022 &gt; Day 2 A번</p></section>

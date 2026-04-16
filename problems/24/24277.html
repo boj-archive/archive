@@ -8,6 +8,67 @@
 <li>1 ≤ N ≤ 5∙10<sup>5</sup></li>
 <li>1 ≤ Q ≤ 10<sup>6</sup></li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>N ≤ 10<sup>3</sup>, Q ≤ 10, <code>k</code> = N</p>
+</td></tr><tr><td>2</td><td>7</td><td><p>N ≤ 5∙10<sup>3</sup>, Q ≤ 10<sup>3</sup>, <code>k</code> = N</p>
+</td></tr><tr><td>3</td><td>12</td><td><p>N ≤ 10<sup>2</sup>, Q ≤ 10<sup>3</sup></p>
+</td></tr><tr><td>4</td><td>18</td><td><p>N ≤ 10<sup>5</sup>, Q ≤ 10<sup>5</sup>, <code>k</code> = N</p>
+</td></tr><tr><td>5</td><td>24</td><td><p>N ≤ 5∙10<sup>5</sup>, Q ≤ 10<sup>6</sup>, We look for extension only on the left of a substring.</p>
+</td></tr><tr><td>6</td><td>34</td><td><p>N ≤ 5∙10<sup>5</sup>, Q ≤ 10<sup>6</sup></p>
+</td></tr></tbody></table></div><div><p>Answers on the tests for the fifth subtask, that meet the conditions in the original statement for the task, are also considered correct!</p>
+</div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>The function <code>start()</code> has the prototype:</p>
+<pre>
+void start(char w[]);</pre>
+<p>It is called once by the program of the jury with one parameter <code>w</code> – the string, loaded on the tablet. The string <code>w</code> is null-terminated, i.e. the string is terminated with the '<code>\0</code>' character. This character is not counted in the length of the string. The other function <code>round()</code>, for processing one round, has the prototype:</p>
+<pre>
+int round(int m, int k);</pre>
+<p>The parameters are the integers that are the constraints for the wanted substring. Here the following conditions hold 1 ≤ <code>m</code> ≤ <code>k</code> ≤ N, where N is the length of the word <code>w</code>. When the function finds the answer for the current round, it has to return one integer – the points for the round.</p>
+<p>You have to submit to the system only the file Sgame.cpp, which has the functions <code>start()</code> and <code>round()</code>. This file can contain also other lines of code and functions, needed for your work, but it shouldn’t have the function <code>main()</code>.</p>
+<p>At the beginning of your file you have to include this line: <code>#include "Sgame.h"</code>.</p>
+</section>
+<section data-kind="custom" data-custom-id="subtask_scoring_a">
+<p>Answers on the tests for the fifth subtask, that meet the conditions in the original statement for the task, are also considered correct!</p>
+</section>
+<section data-kind="custom" data-custom-id="sample">
+<p>Let the string <code>w</code>, loaded on the tablet, is <code>abcabcabcdedea</code> and there are 3 rounds. The program of the jury will call your function in this way: <code>start(w)</code>. After it finishes its work, the program of the jury will call your function <code>round</code> three times:</p>
+<table>
+<thead>
+<tr>
+<th>Calling function <code>round</code></th>
+<th>Correct answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>round(1,2)</code></td>
+<td><code>4</code></td>
+<td>The substring with most occurrences is <code>a</code>. Because it can’t be extended on the left or on the right to make a substring with 4 or more occurrences, this substring is the answer.</td>
+</tr>
+<tr>
+<td><code>round(2,3)</code></td>
+<td><code>3</code></td>
+<td>The substring with most occurrences is <code>ab</code>. It can be extended on the right at most as <code>abc</code>, which also has three occurrences. This is possible because of <code>k</code> = 3. Another possible answer is <code>bc</code>.</td>
+</tr>
+<tr>
+<td><code>round(2,2)</code></td>
+<td><code>2</code></td>
+<td>Here because <code>k</code> is only 2, neither <code>ab</code>, nor <code>bc</code> are valid answers. That’s why the substring with the most occurrences is <code>de</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-kind="custom" data-custom-id="local">
+<p>You are given the files Lgrader.cpp and Sgame.h for local testing. You have to place them in the same folder as your program Sgame.cpp and you have to compile the file Lgrader.cpp. In such a way, you will make a program to check the correctness of your functions. The program will require the following sequence of data from the standard input:</p>
+<ul>
+<li>on the first line: the string <code>w</code>.</li>
+<li>on the second line: one positive integer</li>
+<li>the number of rounds Q.</li>
+<li>on the last Q lines: on each line, there have to be two positive integers – the length <code>m</code> and the length <code>k</code> for each round.</li>
+</ul>
+<p>The output of the program will be Q integers – the points that you find for each round.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2019 &gt; Group A (Seniors) 2번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

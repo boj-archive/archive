@@ -21,6 +21,13 @@
 <li>$0 ≤ A ≤ 2^{15}$</li>
 <li>$B = -1$ or $B = 1, 2, 4, 8, \dots , 2^{14} , 2^{15}$</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>7</td><td><p>$2 ≤ N,M ≤ 10$</p>
+</td></tr><tr><td>2</td><td>8</td><td><p>$B = 2$</p>
+</td></tr><tr><td>3</td><td>11</td><td><p>$B = -1$</p>
+</td></tr><tr><td>4</td><td>19</td><td><p>$3 ≤ N ≤ 10$</p>
+</td></tr><tr><td>5</td><td>38</td><td><p>$B = 1, 2, 4, 8, 16$ or $32$</p>
+</td></tr><tr><td>6</td><td>17</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
 <section data-kind="samples">
 <div data-kind="sample" data-index="1">
 <pre data-kind="sample-input">4 10
@@ -46,6 +53,16 @@
 1
 0
 </pre>
+<div data-kind="sample-explain"><p>Let's consider how these exchanges take place.</p>
+<ul>
+<li>$1, 2, 5,-1$ - Farmer $1$ gives $5$ units of money to farmer $2$, which lets us know that the cheese of farmer $2$ values $5$ more than the one of farmer $1$. We regard this exchange as valid, and write it down.</li>
+<li>$1, 2, 5, 16$ - Farmer $1$ gives $5$ units of money to farmer $2$, and they use $16$ as the minimum banknote to cover the rest (which is still consistent with the fact that the cheese of the second farmer is $5$ units more expensive than one of the first one). A possibility might be that, after the first amount of $5$ money, farmer $1$ brings, he also gives a banknote of $16$, and farmer $2$ gives a single banknote of $16$. Thus, the difference is $5$ as it is expected.</li>
+<li>$2, 3, 0, 4$ - Farmer $2$ gives $0$ units of money to farmer $3$, and they use banknotes which are at least of size $4$ to cover the rest. We consider the exchange as valid since we still did not get to any contradiction.</li>
+<li>$2, 1, 1, 2$ - Farmer $2$ gives $1$ unit of money to farmer $1$, and then they use banknotes of value at least $2$. This exchange is yet again consistent, since $1$ could give three banknotes of value $2$ back to farmer $2$, with a total worth of $6$, which is consistent with the fact that the cheese of person $1$ is worth $5$ units less than the one of farmer $2$.</li>
+<li>$1, 3, 0, 8$ - Farmer $1$ gives $0$ units of money to farmer $3$, and then they use banknotes of worth at least $8$. This exchange is inconsistent with the previous exchanges, so we mark it as inconsistent and don't further use it.</li>
+<li>$1, 3, 1, 8$ - Farmer $1$ gives $1$ units of money to farmer $3$, and then they use banknotes of worth at least $8$. This exchange is actually valid.</li>
+</ul>
+<p>Note that the lack of descriptions for the last two exchanges provided is intentional, and not explaining the last four exchanges is yet again, intentional. The contestant should try to figure out the configurations themselves.</p></div>
 </div>
 </section>
 <section data-kind="source"><p>Olympiad &gt; European Junior Olympiad in Informatics &gt; eJOI 2024 2번</p></section>

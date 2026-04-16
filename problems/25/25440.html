@@ -22,9 +22,79 @@
 <li>$0 \le L \le R \le N - 1$</li>
 <li>$1 \le D \le 10^9$</li>
 </ul></section>
-<section data-kind="attachment"><ul>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>4</td><td><p>There exists a tower $k$ ($0 \le k \le N - 1$) such that</p>
+<ul>
+<li>for each $i$ such that $0\le i\le k-1$: $H[i] \lt H[i + 1]$, and</li>
+<li>for each $i$ such that $k \le i \le N - 2$: $H[i] \gt H[i + 1]$.</li>
+</ul>
+</td></tr><tr><td>2</td><td>11</td><td><p>$Q = 1$, $N \le 2000$</p>
+</td></tr><tr><td>3</td><td>12</td><td><p>$Q = 1$</p>
+</td></tr><tr><td>4</td><td>14</td><td><p>$D = 1$</p>
+</td></tr><tr><td>5</td><td>17</td><td><p>$L = 0$, $R = N - 1$</p>
+</td></tr><tr><td>6</td><td>19</td><td><p>The value of $D$ is the same across all <code>max_towers</code> calls.</p>
+</td></tr><tr><td>7</td><td>23</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<h3>Implementation Details</h3>
+<p>You should implement the following procedures:</p>
+<pre>
+<code>void init(int N, int[] H)
+</code></pre>
+<ul>
+<li>$N$: the number of radio towers.</li>
+<li>$H$: an array of length $N$ describing the tower heights.</li>
+<li>This procedure is called exactly once, before any calls to <code>max_towers</code>.</li>
+</ul>
+<pre>
+<code>int max_towers(int L, int R, int D)
+</code></pre>
+<ul>
+<li>$L$, $R$: the boundaries of a range of towers.</li>
+<li>$D$: the value of $\delta$.</li>
+<li>This procedure should return the maximum number of radio towers Pak Dengklek can lease for his new radio network if he is only allowed to lease towers between tower $L$ and tower $R$ (inclusive) and the value of $\delta$ is $D$.</li>
+<li>This procedure is called exactly $Q$ times.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<h3>Example</h3>
+<p>Consider the following sequence of calls:</p>
+<pre>
+<code>init(7, [10, 20, 60, 40, 50, 30, 70])
+</code></pre>
+<pre>
+<code>max_towers(1, 5, 10)
+</code></pre>
+<p>Pak Dengklek can lease towers $1$, $3$, and $5$. The example is illustrated in the following picture, where shaded trapezoids represent leased towers.</p>
+<p><img alt="" src="./assets/25440/e1d8f904-dde2-40d1-b18a-c406f8546d38"/></p>
+<p>Towers $3$ and $5$ can communicate using tower $4$ as an intermediary, since $40 \le 50 - 10$ and $30 \le 50 - 10$. Towers $1$ and $3$ can communicate using tower $2$ as an intermediary. Towers $1$ and $5$ can communicate using tower $3$ as an intermediary. There is no way to lease more than $3$ towers, therefore the procedure should return $3$.</p>
+<pre>
+<code>max_towers(2, 2, 100)
+</code></pre>
+<p>There is only $1$ tower in the range, thus Pak Dengklek can only lease $1$ tower. Therefore the procedure should return $1$.</p>
+<pre>
+<code>max_towers(0, 6, 17)
+</code></pre>
+<p>Pak Dengklek can lease towers $1$ and $3$. Towers $1$ and $3$ can communicate using tower $2$ as an intermediary, since $20 \le 60 - 17$ and $40 \le 60 - 17$. There is no way to lease more than $2$ towers, therefore the procedure should return $2$.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<h3>Sample Grader</h3>
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>line $1$: $N \, Q$</li>
+<li>line $2$: $H[0] \, H[1] \, \ldots \, H[N - 1]$</li>
+<li>line $3 + j$ ($0 \le j \le Q - 1$): $L \, R \, D$ for question $j$</li>
+</ul>
+<p>The sample grader prints your answers in the following format:</p>
+<ul>
+<li>line $1 + j$ ($0 \le j \le Q - 1$): the return value of <code>max_towers</code> for question $j$</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attachment">
+<h3>Attachment</h3>
+<ul>
 <li>towers.zip</li>
-</ul></section>
+</ul>
+</section>
 <section data-kind="source"><p></p>
 <p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2022 &gt; Day 1 3번</p><ul><li>문제를 만든 사람: Kevin Luiz Ponte Pucci</li></ul></section>
 <section data-kind="judge-info"><ul>

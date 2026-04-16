@@ -8,6 +8,66 @@
 <li>3 ≤ N ≤ 5 × 10<sup>5</sup></li>
 <li>3 ≤ M ≤ 1.5 × 10<sup>6</sup></li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>15</td><td><p>N ≤ 7, M ≤ 21</p>
+</td></tr><tr><td>2</td><td>40</td><td><p>N ≤ 10<sup>3</sup>, M ≤ 5 × 10<sup>3</sup></p>
+</td></tr><tr><td>3</td><td>25</td><td><p>N ≤ 10<sup>5</sup>, M ≤ 5 × 10<sup>5</sup></p>
+</td></tr><tr><td>4</td><td>20</td><td><p>N ≤ 5 × 10<sup>5</sup>, M ≤ 1.5 × 10<sup>6</sup></p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>The function <code>find_reverse</code> must have the following prototype:</p>
+<pre>
+std::string find_reverse (int N, int M, int connections[][2]);</pre>
+<p>It is called only once by the jury’s program with three parameters: N – the number of spaces in the new board, M – the number of directed connections in Deni’s list and the array connections which has M rows, each consisting of two numbers x and y – the beginning and ending spaces for the directed connection. This function should return a binary string of length M – in the order of the array connections, for each connection you have to put ‘1’ in the string, if the connection has to be reversed and ‘0’, otherwise. If there is more than one solution, you can return any of them.</p>
+<p>You have to submit to the system the file monopoly.cpp, which contains implementation of the function find_reverse. The file may contain other functions and code, needed for your program, but it must not contain a main function – main. Also, you should not try to read from the standard input nor try to write to the standard output!</p>
+</section>
+<section data-kind="custom" data-custom-id="localtseeting">
+<p>For local testing you are given the file Lgrader.cpp. You have to place it in the same folder as your program monopoly.cpp and you have to compile together the files Lgrader.cpp and monopoly.cpp. In such a way, you will make a program to check the correctness of your function. The program will require the following sequence of data from the standard input:</p>
+<ul>
+<li>on the first line: two integers – the number of spaces N and the number of connections M of the new board.</li>
+<li>on the last M lines: on each line there have to be two integers x and y – the beginning and ending spaces for each directed connection.</li>
+</ul>
+<p>The output of the program will be the binary string that you found.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<pre>
+6 12
+1 2
+1 5
+2 3
+2 5
+3 4
+3 6
+4 1
+4 5
+5 3
+5 6
+6 1
+6 4</pre>
+</td>
+<td>
+<pre>
+100000101011</pre>
+</td>
+<td>
+<p>The connections that are reversed are: (1,2), (4, 1), (5, 3), (6, 1), (6, 4).</p>
+<p><img alt="" src="./assets/24259/98ab4e05-f5ed-4ad0-a99f-6df111344461"/></p>
+<p>The figure above is showing the spaces, firstly, with the directed connections from Deni’s list and, secondly, after reversing the direction of the connections with corresponding ‘1’ in the output. Clearly, in the beginning using the directed connections (1, 2), (2, 3), (3, 4) and (4, 1) we can start from space 1 and moving along these directed connections, we will return to that space. One can see that Deni’s condition holds in the resulting board. Notice that there are other valid solutions:</p>
+<p>(4, 1), (5, 3), (6, 1), (6, 4)</p>
+<p>(1, 5), (2, 3), (2, 5), (3, 4), (3, 6), (4, 5), (5, 6)</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2021 &gt; Group B (Juniors) 4번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

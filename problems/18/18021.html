@@ -76,6 +76,20 @@ done
 </pre>
 </div>
 </section>
+<section data-kind="custom" data-custom-id="implementation">
+<p>This is an interactive problem, proceeding in rounds. In each round of interaction, your program first reads information about your current surroundings, and then responds by taking an action.</p>
+<p>The information about your current surroundings is given on a single line. The line starts with four characters $c_N$, $c_E$, $c_S$ and $c_W$ describing the surroundings of the cell you just walked to (or for the first round, the starting cell), in the directions north, east, south and west respectively. Each character is either '<code>#</code>', indicating that the cell in that direction is a wall, or '<code>.</code>', indicating that you can walk there. Then on the same line follows either the word "<code>trap</code>" if the cell you walked to is a trapdoor, or "<code>ok</code>" if it is not. If the cell is a trapdoor, the line contains a third string, describing the surroundings of the endpoint of the trapdoor in the same format as above.</p>
+<p>There are two types of actions: moving to an adjacent cell, and reporting that you are done. To move to an adjacent cell, output a single line containing one of '<code>N</code>', '<code>E</code>', '<code>S</code>', and '<code>W</code>', corresponding to moving north, east, south, and west respectively. To report that you are done, output a line containing "<code>done</code>", followed by a complete map of the dungeon. Output the map as a rectangular grid of minimum size, including all walls seen. First output a line with two integers $h$ and $w$ indicating the height and width of the grid. Then output $h$ lines (from north to south) each containing exactly $w$ characters (from west to east), using the following symbols:</p>
+<ol>
+<li>'<code>#</code>' for walls, and for other unreachable cells that are outside the dungeon.</li>
+<li>'<code>S</code>' for your starting position.</li>
+<li>'<code>A</code>' and '<code>B</code>' for the locations of the two trapdoors.</li>
+<li>'<code>a</code>' and '<code>b</code>' for the corresponding locations of the endpoints of the two trapdoors.</li>
+<li>'<code>.</code>' for the remaining walkable cells.</li>
+</ol>
+<p>It does not matter which of the trapdoors you label '<code>A</code>' and which of them you label '<code>B</code>', as long as '<code>a</code>' is the endpoint of the trapdoor labelled '<code>A</code>', and similarly for '<code>b</code>'. If there is only one trapdoor, you may label it either '<code>A</code>' or '<code>B</code>'. After outputting the map the interaction ends and your program should exit.</p>
+<p>There are at most $500$ reachable positions in the dungeon. Your solution may take at most $10^5$ steps. If you attempt to walk into a wall, your program will be judged as Wrong Answer. <em>To facilitate testing of your solutions, we provide a simple tool that you can download from the Kattis page for this problem.</em> Remember to flush your standard output buffer after each action!</p>
+</section>
 <section data-kind="source"><p></p>
 <p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Nordic Collegiate Programming Contest &gt; NCPC 2019 D번</p><ul><li>문제를 만든 사람: Per Austrin</li></ul></section>
 <section data-kind="judge-info"><ul>

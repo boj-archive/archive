@@ -23,6 +23,59 @@
 <li>0 ≤ <em>A</em>[<em>j</em>], <em>B</em>[<em>j</em>], <em>X</em>, <em>Y</em> &lt; <em>N</em> and <em>X</em> ≠ <em>Y</em> and <em>A</em>[<em>j</em>] ≠ <em>B</em>[<em>j</em>] for all <em>j</em> (0 ≤ <em>j</em> &lt; <em>U</em>)</li>
 <li>0 ≤ <em>V</em> ≤ <em>U</em></li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>17</td><td><p><em>Q</em>, <em>U</em> ≤ 1000</p>
+</td></tr><tr><td>2</td><td>14</td><td><p><em>V</em> = <em>U</em> for all questions</p>
+</td></tr><tr><td>3</td><td>18</td><td><p><em>H<sub>i</sub></em> ∈ {0, 1} for all shamans <em>i</em></p>
+</td></tr><tr><td>4</td><td>21</td><td><p><em>U</em>, <em>N</em> ≤ 10000</p>
+</td></tr><tr><td>5</td><td>30</td><td><p>No additional constraints</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="library">
+<p>This is an interactive task. You should implement the following functions:</p>
+<ul>
+<li><code>void init(int N, int D, int H[])</code><br/>
+<em>N</em> is the number of shamans, <em>D</em> is the maximum number of trusted friends a shaman can have at any given point, and <em>H</em> is an array of size <em>N</em>, where <em>H</em>[<em>i</em>] denotes the altitude of shaman <em>i</em> (for 0 ≤ <em>i</em> &lt; <em>N</em>).</li>
+<li><code>void curseChanges(int U, int A[], int B[])</code><br/>
+<em>U</em> is the number of days, and <em>A</em> and <em>B</em> are arrays of size <em>U</em>, such that <em>A</em>[<em>i</em>] and <em>B</em>[<em>i</em>] are the pair of shamans who started or stopped trusting each other at the end of day <em>i</em> (for 0 ≤ <em>i</em> &lt; <em>U</em>). That is, if <em>A</em>[<em>i</em>] and <em>B</em>[<em>i</em>] trusted each other on day <em>i</em>, they did not trust each other on day <em>i</em> + 1, or vice versa.</li>
+<li><code>int question(int X, int Y, int V)</code><br/>
+<em>X</em> is the suspected <em>Thief</em>, <em>Y</em> is the suspected <em>Evil Shaman</em>, and <em>V</em> is the suspected day. You should return the minimum distance the whispered formula had to travel from some trusted friend <em>X</em>' of <em>X</em> to a trusted friend <em>Y</em>' of <em>Y</em><br/>
+	In case someone trusted both <em>X</em> and <em>Y</em> (i.e. <em>X</em>' = <em>Y</em>'), you should return 0. If <em>X</em> or <em>Y</em> had no trusting friends, return 10<sup>9</sup>.</li>
+</ul>
+<p>The first two functions will each be invoked exactly once, in the order they appear above, at the beginning of program execution. Following this, the question function will be invoked multiple times. Denote the number of invocations by <em>Q</em>.</p>
+</section>
+<section data-kind="custom" data-custom-id="example">
+<pre>
+init  N=6, D=5, H={ 2, 42, 1000, 54, 68, 234 }) ;
+
+// Day:                1. 2. 3. 4. 5. 6. 7. 8. 9.10.11.
+curseChanges(U=11, A={ 0, 2, 3, 3, 3, 1, 5, 0, 3, 1, 3 },
+                   B={ 1, 0, 4, 5, 5, 3, 3, 5, 0, 3, 5 });
+
+question(X=0, Y=3, V= 4) returns 26;
+// Explanation: |H[1]-H[4]| = 26
+
+question(X=3, Y=0, V= 8) returns 0;
+// Explanation: |H[1]-H[1]| = 0 or |H[5]-H[5]| = 0
+
+question(X=0, Y=5, V= 5) returns 1000000000;
+// Explanation: Y has no trusting friends on day 5
+
+question(X=3, Y=0, V=11) returns 14;
+// Explanation: |H[4]-H[3]| = 14
+</pre>
+<p><img alt="" src="./assets/19682/3be0ecdc-e01c-45b1-9d16-ade74579066c"/></p>
+<p>Figure 1: The four questions from the example illustrated</p>
+<p><img alt="" src="./assets/19682/976d30a5-36cf-4c4a-9191-af4b410cacd8"/></p>
+<p>Figure 2: Evolution of friendships (trust) in the example</p>
+<p>Figure 1 illustrates the answers to the questions in the above example, and figure 2 shows the friendships (trust) each day.</p>
+<p><strong>Detailed Example</strong>: For the first question, the <em>Thief</em> is <em>X</em> = 0 the <em>Evil Shaman</em> is <em>Y</em> = 3, and the formula was whispered on day <em>V</em> = 4. The trusting friends of <em>X</em> are 1 and 2, and the trusting friends of <em>Y</em> are 4 and 5, hence the possible paths for the whisper are:</p>
+<ul>
+<li>1 → 4, distance: 26,</li>
+<li>1 → 5, distance: 192,</li>
+<li>2 → 4, distance: 932, and</li>
+<li>2 → 5, distance: 766.</li>
+</ul>
+<p>Therefore, the answer is 26, the shortest distance.</p>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2020 &gt; Day 2 4번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>

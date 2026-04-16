@@ -14,6 +14,125 @@
 <li>$1 ≤ T[i],C[i] ≤ 10^9$.</li>
 <li>$1 ≤ L[i] ≤ R[i] ≤ 10^9$.</li>
 </ul></section>
+<section data-kind="subtask"><div><table><thead><th>Number</th><th>Points</th><th>Constraints</th></thead><tbody><tr><td>1</td><td>5</td><td><p>$N,M,A[i],B[i],L[i],R[i] ≤ 10^3$ and $W ≤ 10$.</p>
+</td></tr><tr><td>2</td><td>5</td><td><p>$W = 0$.</p>
+</td></tr><tr><td>3</td><td>30</td><td><p>No two meals overlap in time. Formally, for any time $z$ where $1 ≤ z ≤ 10^9$, there is at most one $i$ ($0 ≤ i &lt; W$) such that $L[i] ≤ z ≤ R[i]$.</p>
+</td></tr><tr><td>4</td><td>60</td><td><p>No additional constraints.</p>
+</td></tr></tbody></table></div></section>
+<section data-kind="custom" data-custom-id="impl">
+<p>You need to implement the following function:</p>
+<pre>
+long long solve(int N, int M, int W, std::vector&lt;int&gt; T,
+                std::vector&lt;int&gt; X, std::vector&lt;int&gt; Y,
+                std::vector&lt;int&gt; A, std::vector&lt;int&gt; B, std::vector&lt;int&gt; C,
+                std::vector&lt;int&gt; L, std::vector&lt;int&gt; R);</pre>
+<ul>
+<li>$N$: The number of planets.</li>
+<li>$M$: The number of interstellar train routes.</li>
+<li>$W$: The number of meals.</li>
+<li>$T$: An array with a length of $N$. $T[i]$ represents the cost of each meal on Planet $i$.</li>
+<li>$X,Y ,A,B,C$: five arrays with a length of $M$. The tuple $(X[i],Y[i],A[i],B[i],C[i])$ describes the $i$-th train route.</li>
+<li>$L, R$: Two arrays with a length of $W$. The pair $(L[i],R[i])$ describes the time interval to have the $i$-th meal.</li>
+<li>This function should return the minimum cost to reach Planet $N - 1$ from Planet $0$ if you can reach Planet $N - 1$, and $-1$ if you cannot do so.</li>
+<li>For each test case, this function will be called exactly once.</li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="ex1">
+<p>Consider the following call:</p>
+<pre>
+solve(3, 3, 1, {20, 30, 40}, {0, 1, 0}, {1, 2, 2},
+        {1, 20, 18}, {15, 30, 40}, {10, 5, 40}, {16}, {19});</pre>
+<p>One way to reach planet $N - 1$ is by taking Train $0$ and then Train $1$, which costs $45$ (the detailed calculation is shown below).</p>
+<table>
+<tbody>
+<tr>
+<th>Time</th>
+<th>Action</th>
+<th>Cost (if any)</th>
+</tr>
+<tr>
+<td>$1$</td>
+<td>Take Train $0$ in Planet $0$</td>
+<td>$10$</td>
+</tr>
+<tr>
+<td>$15$</td>
+<td>Arrive in Planet $1$</td>
+<td> </td>
+</tr>
+<tr>
+<td>$16$</td>
+<td>Take meal $0$ in Planet $1$</td>
+<td>$30$</td>
+</tr>
+<tr>
+<td>$20$</td>
+<td>Take Train $1$ in Planet $1$</td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$30$</td>
+<td>Arrive in Planet $2$</td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p>A better way to reach planet $N - 1$ is by taking Train $2$ only, which costs $40$ (the detailed calculation is shown below).</p>
+<table>
+<tbody>
+<tr>
+<th>Time</th>
+<th>Action</th>
+<th>Cost (if any)</th>
+</tr>
+<tr>
+<td>$18$</td>
+<td>Take Train $2$ in Planet $0$</td>
+<td>$40$</td>
+</tr>
+<tr>
+<td>$19$</td>
+<td>Take meal $0$ on Train $2$</td>
+<td> </td>
+</tr>
+<tr>
+<td>$40$</td>
+<td>Arrive in Planet $2$</td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p>In this way of reaching planet $N - 1$, it's also valid to take meal $0$ at time $18$.</p>
+<p>Therefore, the function should return $40$.</p>
+</section>
+<section data-kind="custom" data-custom-id="ex2">
+<p>Consider the following call:</p>
+<pre>
+solve(3, 5, 6, {30, 38, 33}, {0, 1, 0, 0, 1}, {2, 0, 1, 2, 2},
+        {12, 48, 26, 6, 49}, {16, 50, 28, 7, 54}, {38, 6, 23, 94, 50},
+        {32, 14, 42, 37, 2, 4}, {36, 14, 45, 40, 5, 5});</pre>
+<p>The optimal path is to take Train $0$ with a cost of $38$. Meal $1$ can be taken for free on Train $0$. Meals $0$, $2$, and $3$ must be taken on Planet $2$ for $33 \times 3 = 99$. Meals $4$ and $5$ must be taken on Planet $0$ for $30 \times 2 = 60$. The total cost is $38 + 99 + 60 = 197$.</p>
+<p>Therefore, the function should return $197$.</p>
+</section>
+<section data-kind="custom" data-custom-id="samplegrader">
+<p>The sample grader reads the input in the following format:</p>
+<ul>
+<li>Line $1$: $N$ $M$ $W$</li>
+<li>Line $2$: $T[0]$ $T[1]$ $T[2]$ $\cdots$ $T[N - 1]$</li>
+<li>Line $3 + i$ ($0 ≤ i &lt; M$): $X[i]$ $Y[i]$ $A[i]$ $B[i]$ $C[i]$</li>
+<li>Line $3 + M + i$ ($0 ≤ i &lt; W$): $L[i]$ $R[i]$</li>
+</ul>
+<p>The sample grader prints your answers in the following format:</p>
+<ul>
+<li>Line $1$: the return value of <code>solve</code></li>
+</ul>
+</section>
+<section data-kind="custom" data-custom-id="attach">
+<ul>
+<li>0-01.in 0-02.in compile_cpp.sh run_cpp.sh stub.cpp train.cpp train.h</li>
+<li>sample-1.in sample-1.out sample-2.in sample-2.out</li>
+</ul>
+</section>
 <section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2024 B번</p></section>
 <section data-kind="judge-info"><ul>
 <li>예제는 채점하지 않는다.</li>
