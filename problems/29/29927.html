@@ -1,0 +1,53 @@
+<article data-problem-id="29927" data-locale="en">
+<h1 data-kind="title">29927. Värvide segamine</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1.2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Ehituspoes on masin, mis oskab punasest, rohelisest ja sinisest värvist (nimetame neid edaspidi põhivärvideks) segada kokku erinevaid värvitoone. Iga värvitoon, mida masin oskab kokku segada, on antud RGB-koodiga, mis näitab, kui palju mingit põhivärvi kulub. Kood on esitatud kolme 16-bitise arvuga. Ostjad soovivad saada mingeid spetsiifilisi värvitoone, mis on samuti antud oma RGB-koodidega. Masin aga ei pruugi osata teha täpselt nõutud tooni ning valib seetõttu lähima võimaliku vaste. "Lähedust" mõõdetakse 3D Manhattani kaugusega värviruumis. Näiteks värvitoonide "100 50 0" ja "20 25 10" vaheline kaugus on vastavate põhivärvide omavaheliste kauguste summa ehk $|100-20|+|50-25|+|0-10|=115$. Mõnel päeval on aga masinal mõni põhivärvidest (punane, roheline või sinine) hoopiski otsas. Sellisel juhul esitavad ostjad ka vaid selliseid soove, kus seda põhivärvi vaja ei ole. Masina konstrueerimisel on arvestatud, et võimalikud toonid oleksid värviruumis võimalikult ühtlaselt esindatud --- seetõttu võib eeldada, et võimalikud toonid on enam-vähem juhuslikud ja esindatud võrdse tõenäosusega. Kõik toonid, mida masin oskab teha, on omavahel erinevad, aga klientide soovid võivad kattuda.</p></section>
+<section data-kind="input"><p>Tekstifaili esimesel real on värvitoonide arv $1 \le N \le 100\,000$, mida masin oskab teha, ning soovide arv $1 \le Q \le 100\,000$, mida masinalt küsitakse. Järgmisel $N + Q$ real on igaühel 3 täisarvu lõigust $0 \ldots 65535$ ehk värvide RGB-koodid. Neist esimesel $N$ real on masinas segatavate värvitoonide koodid ja viimasel $Q$ real on ostjate soovitud värvide RGB-koodid.</p></section>
+<section data-kind="output"><p>Tekstifaili väljastada $Q$ rida, igale reale üks täisarv: iga ostja soovitud värvi kohta sellele lähima värvi number, mida masin segada oskab. Masina segatavad värvid on nummerdatud $0 \ldots N-1$ sisendis toodud järjekorras. Kui kaks värvi on samal kaugusel, väljastada väiksema numbriga värv.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+200 0 0
+8 0 0
+100 0 0
+8 0 0
+300 0 0
+150 0 0
+</pre>
+<pre data-kind="sample-output">1
+0
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 3
+75 25 0
+100 100 0
+150 50 0
+100 50 0
+50 100 0
+200 30 0
+</pre>
+<pre data-kind="sample-output">0
+1
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4 3
+5 5 5
+200 200 200
+150 10 10
+0 0 255
+0 0 0
+10 10 200
+175 105 105
+</pre>
+<pre data-kind="sample-output">0
+3
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2019-20 &gt; Final Round 5번</p></section>
+</article>

@@ -1,0 +1,55 @@
+<article data-problem-id="21810" data-locale="en">
+<h1 data-kind="title">21810. MalnaRISC</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>It’s early in the morning and Croatian IOI team is starting to assemble at the Zagreb airport. The trip is long with the final destination being Singapore with a layover in Amsterdam. Mr. Malar drank the last drop of his grapefruit-based beverage and ordered the team to proceed to the gate. As it usually happens, he disappeared after the security check and somehow managed to show up just a few minutes before boarding.</p>
+<p><strong>Olympian 1:</strong> Where were you?! I swear you’re gonna miss the next flight if you keep doing this.</p>
+<p><strong>Mr. Malnar:</strong> It’s not my fault this time, the security wouldn’t let me through. They thought I might be a terrorist.</p>
+<p><strong>Olympian 2:</strong> A terrorist?! You wouldn’t hurt a fly. What happened?</p>
+<p><strong>Mr. Malnar:</strong> Ah, they found <em>MalnaRISC</em> (<em>Reduced Instruction Set Computer</em>) and refused to believe me that I am capable of building my own processor. They let me go once I explained how efficient it is at sorting integers.</p>
+<p><strong>Olympian 3:</strong> I also wouldn’t believe you. As a matter of fact, I still don’t. What makes your processor so interesting?</p>
+<p><strong>Mr. Malnar:</strong> You are members of our national IOI team, I shouldn’t need to explain anything to you. Here is the documentation, figure it out yourselves.</p>
+<p><strong>Olympian 4:</strong> Give that to me, I’ll solve this year’s COI on it using the assembly.</p>
+<p>The assembly language for <em>MalnaRISC</em> contains a single instruction:</p>
+<ul>
+<li><code>CMPSWP</code> $R_i$ $R_j$ – swaps the values in registers $R_i$ and $R_j$ if $R_i &gt; R_j$ holds.</li>
+</ul>
+<p>What’s special about <em>MalnaRISC</em> is that all instructions written in the same line will execute in parallel during a single nanosecond. Naturally, each register can only be used at most once as an argument in a single line.</p>
+<p>It is known that registers $R_1, R_2, \dots , R_N$ contain some integers. Write an efficient code in assembly that sorts these values in non-descending order.</p></section>
+<section data-kind="input"><p>The only line contains an integer $N$ from the task description.</p></section>
+<section data-kind="output"><p>Output an integer $t$ into the first line denoting the execution time of your program (in nanoseconds).</p>
+<p>In the next $t$ lines output the assembly code that sorts the values in the $N$ registers. Each line should contain at least one instruction, and each register should only be mentioned once in a single line. Each instruction needs to be of the form "<code>CMPSWP</code> $R_i$ $R_j$" ($1 \le i, j \le N$), and the instructions in a single line need to be separated by a single space character.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+</pre>
+<pre data-kind="sample-output">1
+CMPSWP R1 R2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+</pre>
+<pre data-kind="sample-output">3
+CMPSWP R1 R2
+CMPSWP R1 R3
+CMPSWP R2 R3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+</pre>
+<pre data-kind="sample-output">4
+CMPSWP R1 R3
+CMPSWP R2 R4
+CMPSWP R1 R2 CMPSWP R3 R4
+CMPSWP R2 R3
+</pre>
+</div>
+</section>
+<section data-kind="scoring"><p>If you have outputted a correct program on some subtask that correctly sorts the values in registers in $t$ nanoseconds, your solutions will be scored according to the following expression: $$points(t) =  \begin{cases} 0  &amp; t &gt; t_1 \\ 100 + \frac{200}{t-t_2} &amp; t_1 \ge t &gt; t_2 \\ 300 + \frac{700(t_2-t+1)}{t_2-t_3} &amp; t_2 \ge t &gt; t_3 \\ 1000 &amp; t_3 \ge t\end{cases}$$</p>
+<p>The points for each subtask will be rounded down to nearest integer.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2021 &gt; Croatian Olympiad in Informatics 2021 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

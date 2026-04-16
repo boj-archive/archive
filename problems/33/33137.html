@@ -1,0 +1,78 @@
+<article data-problem-id="33137" data-locale="en">
+<h1 data-kind="title">33137. Cindy’s Christmas Challenge</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1.5" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The Christmas season is approaching! The town of Who-ville is getting colorful again, and so are the houses of its citizens, the Whos.</p>
+<p>Cindy Lou Who, a young girl living in the city, has a very peculiar Christmas tradition: Cindy goes through her neighborhood, door-to-door, asking for red and blue Christmas tree balls. She gathers all the balls she collects and arranges them in her backyard. This Christmas, Cindy collected $R$ red balls and $B$ blue balls, which she arranged in a sequence with all red balls first, followed by all blue balls. Cindy called this arrangement an $(R, B)$-sequence.</p>
+<p>Near Who-ville lives Grinch, a cranky and solitary creature who hates Christmas and envies the Whos’ holiday cheer. He sneaked into Cindy’s backyard at night and replaced her $(R, B)$-sequence with an arbitrary sequence $S$ of red, blue, and green balls (which isn’t a color Cindy likes, as it doesn’t contrast well with Christmas trees).</p>
+<p>The Whos, known for their cheerful Christmas spirit, immediately offered to help Cindy recover her $(R, B)$-sequence. Although she was initially mad at whoever messed in her backyard, she came up with an idea to turn this into a joyful Christmas game.</p>
+<p>The game works as follows. For each citizen, Cindy will pick a contiguous subsequence, $S_L, S_{L+1}, \dots , S_U$, from Grinch’s sequence and ask the citizen for the minimum number of operations needed to transform the subsequence into an $(R, B)$-sequence. An operation consists of adding, removing or replacing a ball at any position within the subsequence. Note that each subsequence is not actually transformed into an $(R, B)$-sequence; the citizen must just inform the minimum number of operations required.</p>
+<p>Your task is to compute, for each Who, the minimum number of operations required for their assigned contiguous subsequence.</p>
+<p><img alt="" src="./assets/33137/63c4eb58-5822-4f11-8939-c266d83b12b9"/></p>
+<p>As an example, for $R = 3$ and $B = 2$, consider the picture above. At the top of the picture is Cindy’s original $(3, 2)$-sequence (1). Below that is the sequence $S$ after Grinch’s attack (2). A possible contiguous subsequence with $L = 3$ and $U = 5$ follows (3). Finally, a way to transform the subsequence into a $(3, 2)$-sequence using four operations is shown, replacing the first two balls with red balls and adding two blue balls at the end (4). Four is the minimum number of operations required for this contiguous subsequence.</p></section>
+<section data-kind="input"><p>The first line contains two integers $R$ and $B$ ($1 ≤ R, B ≤ 10^6$), indicating respectively the number of red balls and the number of blue balls in Cindy’s $(R, B)$-sequence.</p>
+<p>The second line contains a string $S$ ($1 ≤ |S| ≤ 5 \cdot 10^5 $) describing Grinch’s sequence. Each character in $S$ is one of the uppercase letters “<code>R</code>”, “<code>B</code>” or “<code>G</code>”, indicating respectively a red, blue or green ball.</p>
+<p>The third line contains an integer $W$ ($1 ≤ W ≤ 10^5$) representing the number of citizens in Who-ville.</p>
+<p>Each of the next $W$ lines describes a contiguous subsequence of $S$ with two integers $L$ and $U$ ($1 ≤ L ≤ U ≤ |S|$), indicating that the subsequence $S_L, S_{L+1}, \dots , S_U$ is assigned to a citizen.</p></section>
+<section data-kind="output"><p>For each contiguous subsequence described in the input, output a line with an integer indicating the minimum number of operations needed to transform the subsequence into an $(R, B)$-sequence. Output the results in the same order that the corresponding subsequences appear in the input.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2
+RRBGRB
+3
+3 5
+1 5
+1 3
+</pre>
+<pre data-kind="sample-output">4
+3
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 3
+RRGRBR
+6
+1 3
+1 2
+1 4
+3 3
+3 5
+5 6
+</pre>
+<pre data-kind="sample-output">3
+3
+3
+5
+3
+4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 6
+GRBBBB
+4
+4 5
+1 4
+5 6
+2 2
+</pre>
+<pre data-kind="sample-output">9
+8
+9
+10
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">1 1
+RB
+2
+1 1
+1 2
+</pre>
+<pre data-kind="sample-output">1
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Latin America Regional Contests &gt; Latin America Regional Contests 2024 C번</p></section>
+</article>

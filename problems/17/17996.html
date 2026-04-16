@@ -1,0 +1,36 @@
+<article data-problem-id="17996" data-locale="en">
+<h1 data-kind="title">17996. Interstellar Travel</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are planning to travel in interstellar space in hope of finding habitable planets. You have already identified <em>n</em> stars that can recharge your spaceship via its solar panels. The only work left is to decide the orientation of the spaceship that maximizes the distance it can travel.</p>
+<p>Space is modeled as a 2D plane, with the Earth at the origin. The spaceship can be launched from the Earth in a straight line, in any direction. A star can provide enough energy to travel a certain distance if the spaceship is launched at a certain angle with the <em>X</em>-axis. If the angle is not perfectly aligned, then the spaceship gets less energy.</p>
+<p>Each star has a distance <em>t</em> that the spaceship can travel if launched at an angle <em>a</em> with the <em>X</em>-axis, and a multiplier <em>s</em> which indicates the decay of distance as angles diverge from <em>a</em>. if the launch direction makes an angle of <em>b</em> with the <em>X</em>-axis, then the spaceship gets enough energy to travel a distance of:</p>
+<p>max(0, <em>t</em> - <em>s</em> · dist[<em>a</em>, <em>b</em>])</p>
+<p>where dist[<em>a</em>, <em>b</em>] is the minimum non-negative radians needed to go between angles <em>a</em> and <em>b</em>. The total distance that the spaceship can travel is simply the sum of the distances that each star contributes.</p>
+<p>Find the maximum distance that the starship can travel.</p></section>
+<section data-kind="input"><p>The first line of input contains a single integer <em>n</em> (1 ≤ <em>n</em> ≤ 10<sup>5</sup>), which is the number of stars.</p>
+<p>Each of the next <em>n</em> lines contains three space-separated real numbers</p>
+<p><em>t</em> (0.0 &lt; <em>t</em> ≤ 1000.0) <em>s</em> (0.0 ≤ <em>s</em> ≤ 100.0) <em>a</em> (0.0 ≤ <em>a</em> &lt; 2π)</p>
+<p>where <em>t</em> is the greatest distance that star’s energy can support, <em>s</em> is that star’s decay multiplier, and <em>a</em> is the best angle for achieving the greatest distance from energy from that star.</p></section>
+<section data-kind="output"><p>Output a single real number, which is the maximum distance that the spacecraft can travel. Your answer must be accurate to within 10<sup>-6</sup> absolute or relative error.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+100 1 1
+100 1 1.5
+</pre>
+<pre data-kind="sample-output">199.500000
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+100 1 0.5
+200 1 1
+100 0.5 1.5
+10 2 3
+</pre>
+<pre data-kind="sample-output">405.500000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Southeast USA Regional &gt; 2019 Southeast USA Regional Programming Contest &gt; Division 1 F번</p><p>ICPC &gt; Regionals &gt; North America &gt; Pacific Northwest Regional &gt; 2019 ICPC Pacific Northwest Region &gt; Division 1 J번</p></section>
+</article>

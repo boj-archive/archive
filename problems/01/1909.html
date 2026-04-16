@@ -1,0 +1,37 @@
+<article data-problem-id="1909" data-locale="ko">
+<h1 data-kind="title">1909. 냄새 싫어</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>월드 캠프가 계속될수록, 씻지 않아 냄새를 풍기는 사람들이 늘어 가고 있다. 이에 따라 당신은 교실에서 한 지점에서 다른 지점으로 이동할 일이 생겼을 때, 냄새나는 사람들이 앉아 있는 자리로부터 최대한 멀리 떨어진 경로를 따라 걸어가고 싶어졌다. 이를 해결하는 프로그램을 작성하라.</p>
+<p>교실은 좌표 평면으로 표현된다. 친구들이 앉아 있는 좌표 (x,y), 시작지점과 목적지점의 좌표 (sx,sy), (tx,ty)는 교실의 가로 세로 크기 Wx, Wy에 대해 1≤x, sx, tx≤Wx, 1≤y, sy, ty≤Wy를 만족한다. Wx, Wy는 2≤Wx, Wy≤1,000를 만족한다. 냄새나는 사람들의 수 n은 1≤n≤Wx*Wy- 2 를 만족한다.</p>
+<p>좌표 평면에서 x축 혹은 y축에 평행하게 (가로 혹은 세로 방향으로) 1만큼씩 움직여, 시작지점에서 목적지점까지 이동하며 거친 점들의 자취를 하나의 경로라고 한다. 단, 점들의 좌표는 항상 양의 정수를 유지해야 한다. 냄새나는 사람들과 어떤 경로와의 거리는, 경로 위의 임의의 점과, 임의의 냄새나는 사람들이 앉아 있는 점들 사이의 거리 중 가장 짧은 것으로 정의된다. 가능한 경로 중, 냄새나는 사람들과의 거리가 가장 먼 경로를 최적의 경로라고 할 수 있다.</p>
+<p>여러분이 할 일은, 시작지점과 목적지점, 냄새나는 사람들이 앉아 있는 위치가 주어졌을 때, 최적의 경로를 따라 이동할 경우, 냄새나는 사람들과 경로와의 거리가 얼마인지 구하는 것이다.</p></section>
+<section data-kind="input"><p>첫 줄에 교실의 크기를 나타내는 두 정수 Wx, Wy가 주어진다. 둘째 줄에는 시작지점과 목적지점의 좌표를 나타내는 네 정수 sx, sy, tx, ty가 주어진다. 셋째 줄에는 냄새나는 사람들의 수 n이 주어진다. 넷째 줄부터는 한 줄에 하나씩 냄새나는 사람들이 앉아있는 곳의 좌표 xi, yi가 주어진다. 시작지점과 도착지점에는 냄새나는 사람들이 앉아있지 않다.</p></section>
+<section data-kind="output"><p>최적의 경로로 이동할 때, 냄새나는 사람들과 경로와의 거리가 얼마인지를 구해서, 첫 줄에 그 제곱값을 출력한다. 무슨 수를 쓰더라도 냄새나는 사람들이 있는 위치를 피해갈 수 없을 경우, 출력값은 0이 된다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5
+1 1 5 5
+2
+3 3
+4 2</pre>
+<pre data-kind="sample-output">4</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" height="237" src="./assets/1909/f4628c68-35ab-4c1a-885f-4387136c361a.png" width="262"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 2005/2006 &gt; Stage 1 5번</p><ul><li>문제를 번역한 사람: author6</li><li>문제의 오타를 찾은 사람: adh0463</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Frogs</h1>
+<section data-kind="description"><p>A scourge of frogs destroying all the crop has started in Byteotia. A farmer named Byteasar has decided to fight the vermin with peculiar "scarefrogs", that he has set up at certain points of his field. While moving from one place to another, every frog tries to keep as far of them as possible, i.e. maximizes the distance to the closest scarefrog.</p>
+<p>The field that belongs to Byteasar has rectangular shape. The frogs leap in directions parallel to the field's sides and their leaps are unitary (of length ). The scarefrogs-distance, for a given frog's route, is the minimum of all distances from all scarefrogs at all inter-leap-points of the route.</p>
+<p>Byteasar already knows the most common starting and destination points of the frogs' routes, therefore he experiments with various deployments of the scarefrogs. He asks you for help, namely he would like you to write a programme that calculates the maximum (over all routes) scarefrogs-distance for a given deployment of scarefrogs - which we call in short the frogshold distance.</p>
+<p>Write a programme that:</p>
+<ul>
+<li>reads from the standard input the size of the field, the coordinates of the screfrogs and the source and target position of a frog,</li>
+<li>determines the frogshold distance (the maximum scarefrogs-distance a frog may achieve while still being able to reach the target point)</li>
+<li>writes the square of this number to the standard output.</li>
+</ul></section>
+<section data-kind="input"><p>The first line of the input contains two integers: w<sub>x</sub> and w<sub>y</sub> separated by a single space - the breadth and length of the field (2 ≤ w<sub>x</sub>, w<sub>y</sub> ≤ 1 000). The second line of the input contains four integers: p<sub>x</sub>, p<sub>y</sub>, k<sub>x</sub> and k<sub>y</sub> separated by single spaces; (p<sub>x</sub>, p<sub>y</sub>) is the initial position of the frog, (k<sub>x</sub>, k<sub>y</sub>) is the target (final) position of the frog (1 ≤ p<sub>x</sub>, k<sub>x</sub> ≤ w<sub>x</sub>, 1 ≤ p<sub>y</sub>, k<sub>y</sub> ≤ w<sub>y</sub>). The third line of the standard input contains one integer n - the number of scarefrogs deployed on the field (1 ≤ n ≤ w<sub>x</sub>·w<sub>y</sub>). The following n lines contain the coordinates of subsequent scarefrogs. The line no. i+3 for 1 ≤ i ≤ n contains two integers x<sub>i</sub> and y<sub>i</sub> separated by a single space - these are the coordinates of the ith scarefrog (1 ≤ x<sub>i</sub> ≤ w<sub>x</sub>, 1 ≤ y<sub>i</sub> ≤ w<sub>y</sub>). No two scarefrogs occupy the same position and none of them is at the point (p<sub>x</sub>, p<sub>y</sub>) nor (k<sub>x</sub>, k<sub>y</sub>)</p></section>
+<section data-kind="output"><p>In the first and only line of the standard output one integer should be written, namely the square of the frogshold distance. If the frog cannot avoid leaping directly on some scarefrog the result is 0.</p></section>
+<section data-kind="hint"><p><img alt="" src="./assets/1909/b16eba85-69b4-4268-b6f1-6cdf8133fe57.png"/></p></section>
+</section>
+</article>

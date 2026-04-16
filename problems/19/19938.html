@@ -1,0 +1,46 @@
+<article data-problem-id="19938" data-locale="en">
+<h1 data-kind="title">19938. Stations</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="20" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span><span data-kind="tag" data-tag="two-steps"></span></header>
+<section data-kind="description"><p>Singapore's Internet Backbone (SIB) consists of $n$ stations, which are assigned <strong>indices</strong> from $0$ to $n-1$. There are also $n-1$ bidirectional links, numbered from $0$ to $n-2$. Each link connects two distinct stations. Two stations connected with a single link are called neighbours.</p>
+<p>A path from station $x$ to station $y$ is a sequence of distinct stations $a_0,a_1,\cdots,a_p$, such that $a_0=x$, $a_p=y$, and every two consecutive stations in the path are neighbours. There is <strong>exactly one</strong> path from any station $x$ to any other station $y$.</p>
+<p>Any station $x$ can create a packet (a piece of data) and send it to any other station $y$, which is called the packet's <strong>target</strong>. This packet must be routed along the unique path from $x$ to $y$ as follows. Consider a station $z$ that currently holds a packet, whose target station is $y$ ($z \neq y$). In this situation station $z$: 1. executes a <strong>routing procedure</strong> that determines the neighbour of $z$ which is on the unique path from $z$ to $y$, and 2. forwards the packet to this neighbour.</p>
+<p>However, stations have limited memory and do not store the entire list of the links in SIB to use it in the routing procedure.</p>
+<p>Your task is to implement a routing scheme for SIB, which consists of two procedures.</p>
+<ul>
+<li>The first procedure is given $n$, the list of the links in the SIB and an integer $k \geq n-1$ as the inputs. It assigns each station a <strong>unique</strong> integer <strong>label</strong> between $0$ and $k$, inclusive. </li>
+<li>
+<p>The second procedure is the routing procedure, which is deployed to all stations after labels are assigned. It is given <strong>only</strong> the following inputs:</p>
+<ul>
+<li>$s$, the <strong>label</strong> of the station that currently holds a packet,</li>
+<li>$t$, the <strong>label</strong> of the packet's target station ($t \neq s$),</li>
+<li>$c$, the list of the <strong>labels</strong> of all neighbours of $s$.</li>
+</ul>
+<p>It should return the <strong>label</strong> of the neighbour of $s$ that the packet should be forwarded to.</p>
+</li>
+</ul>
+<p>In one subtask, the score of your solution depends on the value of the maximum label assigned to any station (in general, smaller is better).</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 \leq r \leq 10$</li>
+</ul>
+<p>For each call to <code>label</code>:</p>
+<ul>
+<li>$2 \leq n \leq 1000$</li>
+<li>$k \geq n-1$</li>
+<li>$0 \leq u[i], v[i] \leq n - 1$ (for all $0 \leq i \leq n - 2$)</li>
+</ul>
+<p>For each call to <code>find_next_station</code>, the input comes from an arbitrarily chosen previous call to <code>label</code>. Consider the labels it produced. Then:</p>
+<ul>
+<li>$s$ and $t$ are labels of two different stations.</li>
+<li>$c$ is the sequence of all labels of neighbours of the station with label $s$, in ascending order.</li>
+</ul>
+<p>For each test case, the total length of all arrays $c$ passed to the procedure <code>find_next_station</code> does not exceed $100\;000$ for all scenarios combined.</p></section>
+<section data-kind="attachment"><ul>
+<li>stations.zip</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2020 &gt; Day 2 6번</p><ul><li>문제를 만든 사람: Mikhail Tikhomirov</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

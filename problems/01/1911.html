@@ -1,0 +1,44 @@
+<article data-problem-id="1911" data-locale="ko">
+<h1 data-kind="title">1911. 흙길 보수하기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>어젯밤 겨울 캠프 장소에서 월드 본원까지 이어지는, 흙으로 된 비밀길 위에 폭우가 내려서 N(1 ≤ N ≤ 10,000)개의 물웅덩이가 생겼다. 월드학원은 물웅덩이를 덮을 수 있는 길이가 L(1 ≤ L ≤ 1,000,000)인 널빤지들을 충분히 가지고 있어서, 이들로 다리를 만들어 물웅덩이들을 모두 덮으려고 한다. 물웅덩이들의 위치와 크기에 대한 정보가 주어질 때, 모든 물웅덩이들을 덮기 위해 필요한 널빤지들의 최소 개수를 구하여라.</p></section>
+<section data-kind="input"><p>첫째 줄에 두 정수 N과 L이 들어온다.</p>
+<p>둘째 줄부터 N+1번째 줄까지 총 N개의 줄에 각각의 웅덩이들의 정보가 주어진다. 웅덩이의 정보는 웅덩이의 시작 위치와 끝 위치로 이루어진다. 각 위치는 0 이상 1,000,000,000 이하의 정수이다. 입력으로 주어지는 웅덩이는 겹치지 않는다.</p></section>
+<section data-kind="output"><p>첫째 줄에 모든 물웅덩이들을 덮기 위해 필요한 널빤지들의 최소 개수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+1 6
+13 17
+8 12
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>아래와 같이 5개의 널빤지가 필요하다.</p>
+<pre>
+111222..333444555.... // 길이 3인 널빤지
+.MMMMM..MMMM.MMMM.... // 웅덩이
+012345678901234567890 // 좌표</pre></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2004-2005 Season &gt; USACO US Open 2005 Contest &gt; Silver 4번</p><ul><li>잘못된 번역을 찾은 사람: skeep194</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Muddy roads</h1>
+<section data-kind="description"><p>Farmer John has a problem: the dirt road from his farm to town has suffered in the recent rainstorms and now contains (1 ≤ N ≤ 10,000) mud pools.</p>
+<p>Farmer John has a collection of wooden planks of length (1 ≤ L ≤ 1,000,000) that he can use to bridge these mud pools. He can overlap planks and the ends do not need to be anchored on the ground. However, he must cover each pool completely.</p>
+<p>Given the mud pools, help FJ figure out the minimum number of planks he needs in order to completely cover all the mud pools.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: Two space-separated integers: N and L</li>
+<li>Lines 2..N+1: Line i+1 contains two space-separated integers: s<sub>i</sub> and e<sub>i</sub> (0 ≤ s<sub>i</sub> &lt; e<sub>i</sub> ≤ 1,000,000,000) that specify the start and end points of a mud pool along the road. The mud pools will not overlap. These numbers specify points, so a mud pool from 35 to 39 can be covered by a single board of length 4. Mud pools at (3,6) and (6,9) are not considered to overlap.</li>
+</ul></section>
+<section data-kind="output"><ul>
+<li>Line 1: The miminum number of planks FJ needs to use.</li>
+</ul></section>
+<section data-kind="hint"><p>FJ needs to use planks of length 3 to cover 3 mud pools. The mud pools cover regions 1 to 6, 8 to 12, and 13 to 17.</p>
+<p>FJ can cover the mud pools with five planks of length 3 in the following way:</p>
+<pre>
+                   111222..333444555....
+                   .MMMMM..MMMM.MMMM....
+                   012345678901234567890</pre></section>
+</section>
+</article>

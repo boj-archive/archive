@@ -1,0 +1,108 @@
+<article data-problem-id="3899" data-locale="ko">
+<h1 data-kind="title">3899. 도로 지도</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="20" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	어떤 도시의 도로 지도가 주어졌을 때, 주어진 두 점 사이의 최단거리를 찾는 프로그램을 작성하시오.</p>
+<p>
+	도로 지도는 평면 위의 선분의 집합으로 표현한다.</p>
+<p>
+<img alt="" src="./assets/3899/14479645-799e-4ee4-9df8-b8911b213caf.png"/></p>
+<p>
+	위의 그림은 도로 지도의 예이다. 어떤 선분은 도로를 나타내고, 나머지 선분은 어떤 방향으로 움직일 수 없는지를 나타내는 표지판이다. 위의 그림에서는 AE, AM, MQ, EQ, CP, HJ는 도로를 나타내고, 나머지는 표지판을 나타낸다. 어떤 선분의 양 끝점 중, 한 끝점은 선분과 만나고, 다른 끝점은 그렇지 않다면, 그 선분은 표지판을 나타내는 선분이다.</p>
+<p>
+	그림에서 표지판 BF는 점 B에서 차는 왼쪽에서 오른쪽으로 움직일 수 있지만, 반대방향으로는 움직일 수 없다는 뜻이다. 표지판과 도로가 이루는 각 중, 둔각이 있는 방향에서 예각쪽으로는 이동할 수 없다. (각 CBF는 둔각이고, ABF는 예각이다) 따라서, 위의 지도에서 P에서 M으로 가거나, M에서 P로는 갈 수가 없다. 만약, 표지판과 도로가 직각을 이루는 경우에는 그 표지판을 지날 수 없다는 뜻이다. 위의 그림에서는 IL때문에, H에서 J로, J에서 H로 갈 수가 없다.</p>
+<p>
+	두 점이 주어졌을 때, 위의 규칙을 지키면서 가장 짧은 경로를 찾는 프로그램을 작성하시오. 두 점 (x<sub>1</sub>, y<sub>1</sub>), (x<sub>2</sub>, y<sub>2</sub>)사이의 거리는 루트((x<sub>2</sub>-x<sub>1</sub>)<sup>2</sup>+(y<sub>2</sub>-y<sub>1</sub>)<sup>2</sup>)와 같다.</p></section>
+<section data-kind="input"><p>
+	첫째 줄에 테스트 케이스의 개수 T가 주어진다. 각 테스트 케이스는 다음과 같이 구성되어 있다.</p>
+<p>
+	테스트 케이스의 첫째 줄에는 선분의 개수 n이 주어진다. n은 200보다 작거나 같은 자연수이다. 둘째 줄에는 x<sub>s</sub>와 y<sub>s</sub>가, 셋째 줄에는 x<sub>g</sub>와 y<sub>g</sub>가 우어진다. (x<sub>s</sub>,s<sub>y</sub>)는 시작점, (x<sub>g</sub>,y<sub>g</sub>)는 끝점이고, 두 점 사이의 최단 거리를 계산하면 된다. (x<sub>s</sub>,y<sub>s</sub>)는 (x<sub>g</sub>,y<sub>g</sub>)는 같지 않으며, 최단 경로는 항상 유일하다.</p>
+<p>
+	다음 줄부터 n개의 줄에는 선분의 정보가 주어진다. 선분의 정보는 x<sub>1</sub><sup>k</sup> y<sub>1</sub><sup>k</sup> x<sub>2</sub><sup>k</sup> y<sub>2</sub><sup>k</sup>와 같은 형식으로 주어지며, k번째 선분의 양 끝점이다. (x<sub>1</sub><sup>k</sup>,y<sub>1</sub><sup>k</sup>)와 (x<sub>2</sub><sup>k</sup>,y<sub>2</sub><sup>k</sup>)는 같지 않고, 두 선분이 교차하는 경우는 없다. 즉, 선분은 항상 끝점을 공유한다.</p>
+<p>
+	모든 좌표는 1000보다 작거나 같은 음이 아닌 정수이다.</p></section>
+<section data-kind="output"><p>
+	각각의 테스트 케이스에 대해서, 입력으로 주어진 시작점과 끝점사이의 최단 경로 중 교차점을 모두 출력한다. 각 테스트 케이스의 마지막 줄에는 0을 출력한다.</p>
+<p>
+	교차점은 적어도 두 선분이 만나는 점을 말하며, x좌표와 y좌표를 공백으로 구분해서 출력한다. 만약 시작점에서 끝점으로 가는 경로가 없을 때는 -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+8
+1 1
+4 4
+1 1 4 1
+1 1 1 4
+3 1 3 4
+4 3 5 3
+2 4 3 5
+4 1 4 4
+3 3 2 2
+1 4 4 4
+9
+1 5
+5 1
+5 4 5 1
+1 5 1 1
+1 5 5 1
+2 3 2 4
+5 4 1 5
+3 2 2 1
+4 2 4 1
+1 1 5 1
+5 3 4 3
+11
+5 5
+1 0
+3 1 5 1
+4 3 4 2
+3 1 5 5
+2 3 2 2
+1 0 1 2
+1 2 3 4
+3 4 5 5
+1 0 5 2
+4 0 4 1
+5 5 5 1
+2 3 2 4
+</pre>
+<pre data-kind="sample-output">1 1
+3 1
+3 4
+4 4
+0
+-1
+5 5
+5 2
+3 1
+1 0
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2007 in Tokyo E번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Geometric Map</h1>
+<section data-kind="description"><p>Your task in this problem is to create a program that ﬁndsthe shortest path between two given locations on a given street map, which is represented as a collection of line segments on a plane.</p>
+<p><img alt="" src="./assets/3899/9c293c5c-d45f-459a-9b6b-b27bb2162ec0.png"/></p>
+<p>Figure 4 is an example of a street map, where some line segments represent streets and the others are signs indicating the directions in which cars cannot move. More concretely, AE, AM, MQ, EQ, CP and HJ represent the streets and the others are signs in this map. In general, an end point of a sign touches one and only one line segment representing a street and the other end point is open. Each end point of every street touches one or more streets, but no signs.</p>
+<p>The sign BF, for instance, indicates that at B cars may move left to right but may not in the reverse direction. In general, cars may not move from the obtuse angle side to the acute angle side at a point where a sign touches a street (note that the angle CBF is obtuse and the angle ABF is acute). Cars may directly move neither from P to M nor from M to P since cars moving left to right may not go through N and those moving right to left may not go through O. In a special case where the angle between a sign and a street is rectangular, cars may not move in either directions at the point. For instance, cars may directly move neither from H to J nor from J to H.</p>
+<p>You should write a program that ﬁnds the shortest path obeying these traﬃc rules. The length of a line segment between (x<sub>1</sub>, y<sub>1</sub>) and (x<sub>2</sub>, y<sub>2</sub>) is sqrt((x<sub>2</sub>-x<sub>1</sub>)<sup>2</sup>+(y<sub>2</sub>-y<sub>1</sub>)<sup>2</sup>)</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, each in the following format.</p>
+<pre>
+n
+x<sub>s</sub> y<sub>s</sub>
+x<sub>g</sub> y<sub>g</sub>
+x<sub>1</sub><sup>1</sup> y<sub>1</sub><sup>1</sup> x<sub>2</sub><sup>1</sup> y<sub>2</sub><sup>1</sup>
+...
+x<sub>1</sub><sup>k</sup> y<sub>1</sub><sup>k</sup> x<sub>2</sub><sup>k</sup> y<sub>2</sub><sup>k</sup>
+...
+x<sub>1</sub><sup>n</sup> y<sub>1</sub><sup>n</sup> x<sub>2</sub><sup>n</sup> y<sub>2</sub><sup>n</sup></pre>
+<p>n, representing the number of line segments, is a positive integer less than or equal to 200.</p>
+<p>(x<sub>s</sub>,y<sub>s</sub>) and (x<sub>g</sub>,y<sub>g</sub>) are the start and goal points, respectively. You can assume that (x<sub>s</sub>,y<sub>s</sub>) ≠ (x<s>g</s>,y<s>g</s>) and that each of them is located on an end point of some line segment representing a street. You can also assume that the shortest path from (x<sub>s</sub>,y<sub>s</sub>) to (x<sub>g</sub>,y<sub>g</sub>) is unique</p>
+<p>(x<sub>k</sub><sup>1</sup>,y<sub>k</sub><sup>1</sup>) and (x<sub>k</sub><sup>2</sup>,y<sub>k</sub><sup>2</sup>) are the two end points of the kth line segment. You can assume that (x<sub>k</sub><sup>1</sup>,y<sub>k</sub><sup>1</sup>) ≠ (x<sub>k</sub><sup>2</sup>,y<sub>k</sub><sup>2</sup>). Two line segments never cross nor overlap. That is, if they share a point, it is always one of their end points.</p>
+<p>All the coordinates are non-negative integers less than or equal to 1000. The end of the input is indicated by a line containing a single zero.</p></section>
+<section data-kind="output"><p>For each input dataset, print every street intersection point on the shortest path from the start point to the goal point, one in an output line in this order, and a zero in a line following those points. Note that a street intersection point is a point where at least two line segments representing streets meet. An output line for a street intersection point should contain its xand y-coordinates separated by a space.</p>
+<p>Print −1 if there are no paths from the start point to the goal point.</p></section>
+</section>
+</article>

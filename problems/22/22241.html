@@ -1,0 +1,90 @@
+<article data-problem-id="22241" data-locale="en">
+<h1 data-kind="title">22241. HAPPINESS</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>Monetary system in X-land is a bit strange. There are banknotes with values of all integer numbers from 1 to M. There is another strange rule in the shops of X-land – the customer can never receive change, but also cannot leave a tip – in other words the customer must always pay the exact value of his purchases. If he does not have the exact sum for his purchase, then he cannot buy. Imagine what inconvenience this creates for the customers.</p>
+<p>Niya is a girl from X-land. Like all other persons, she constantly fights against the rules described above. She always knows her set of banknotes – let’s assume their values are a<sub>1</sub>, a<sub>2</sub>, ...,a<sub>N</sub>. All those values are between 1 and M and she may possess more than one banknote of a kind. Also the sequence of values a<sub>1</sub>, a<sub>2</sub>, ...,a<sub>N</sub>, is not ordered in any way. Niya feels happy, when entering a shop, she may buy any combination of goods with total price equal to any number between 1 and the total sum of her banknotes a<sub>1</sub> + a<sub>2</sub> + ... + a<sub>N</sub>. In that case, when she is shopping, she must only consider her total amount of money without making complicated calculations of whether she can buy (or not) with her banknotes.</p>
+<p>Remark: Let us sort a<sub>1</sub>, a<sub>2</sub>, ... ,a<sub>N</sub> in ascending order. Let us denote S<sub>i</sub> = 1 + a<sub>1</sub> +  a<sub>2</sub> + ... + a<sub>i</sub>. Necessary and sufficient condition to be able to represent each number between 1 and a<sub>1</sub> + a<sub>2</sub> + ... + a<sub>N</sub> as a sum of elements from the multiset a<sub>1</sub>, a<sub>2</sub>, ..., a<sub>N</sub>, is that the following inequality S<sub>i</sub> ≥ a<sub>i+1</sub> held true for each i &gt; 1 and a<sub>1</sub> = 1.</p>
+<p>As expected, Niya’s set of banknotes is changing after each purchase and also after each wage she receives – that’s why her happiness is variable. You can help the girl with a program. Your program will receive as an input the initial set of Niya’s banknotes and all the events that happen – purchases and wages. The program should be able to determine if Niya is happy in the beginning and after each event.</p>
+<p>We should note that Niya feels happy also when she doesn’t have any money – then she just skips shopping and goes jogging.</p>
+<p>Write functions <code>init()</code> and <code>is_happy()</code>, which will be compiled with jury’s grader. These functions should serve to determine Niya’s happiness at the beginning and after each event. The functions will receive as parameters the starting set of banknotes and the sets of banknotes that are removed from the set (on purchases) and added to the set (on receiving wage).</p>
+<p>You should submit to the grading system a file <code>happiness.cpp</code>, which contains functions:</p>
+<ul>
+<li><code>bool init(int coinsCount, long long maxCoinSize, long long coins[])</code>.</li>
+<li><code>bool is_happy(int event, int coinsCount, long long coins[])</code>.</li>
+</ul>
+<p>Parameters description:</p>
+<ul>
+<li><code>coinsCount</code> – number of banknotes that are received (starting set or wage) or discarded (shopping).</li>
+<li><code>maxCoinSize</code> – maximum value of one banknote.</li>
+<li><code>coins[]</code> – array, in which in random order are given values of the banknotes (index starts from 0).</li>
+<li><code>event</code> – event’s type :
+	<ul>
+<li>-1 – Shopping;</li>
+<li>1 – Receiving wage.</li>
+</ul>
+</li>
+</ul>
+<p>The function <code>init</code> is called once by the grader at the beginning to set the starting set of Niya’s banknotes and then grader calls Q times function <code>is_happy</code> with <code>event</code> = -1 (shopping) or <code>event</code> = 1 (wage). After each call the called function should return true, if Niya feels happy with her current set of banknotes or false if she doesn’t.</p>
+<p>File <code>happiness.cpp</code> should NOT contain function <code>main()</code>, but can contain other declarations and functions, necessary for correct working of functions <code>init</code> and <code>is_happy</code>. Your program should contain <code>#include "happiness.h"</code> in the beginning</p></section>
+<section data-kind="constraint"><p>Let Nc denote the number of Niya’s banknotes at any given moment and K – the number of banknotes, used in any purchase or wage. Then we have:</p>
+<ul>
+<li>0 ≤ Nc ≤ 200 000</li>
+<li>0 ≤ Q ≤ 100 000</li>
+<li>1 ≤ M ≤ 10<sup>12</sup></li>
+<li>1 ≤ K ≤ 5</li>
+</ul>
+<p>It is guaranteed that in any call of <code>is_happy</code> with <code>event</code> = −1 (shopping) the set of banknotes given in <code>coins[]</code> is a subset of current Niya’s set of banknotes.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 100
+4 8 1 2 16
+2
+-1 2 2 8
+1 3 7 9 2
+</pre>
+<pre data-kind="sample-output">1
+0
+1
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (10 Points)</h3>
+<ul>
+<li>Nc ≤ 300</li>
+<li>M ≤ 100</li>
+<li>Q ≤ 100</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (20 Points)</h3>
+<ul>
+<li>Nc ≤ 20000</li>
+<li>M ≤ 10<sup>12</sup></li>
+<li>Q ≤ 1000</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3 (30 Points)</h3>
+<ul>
+<li>Nc ≤ 200000</li>
+<li>M ≤ 1000000</li>
+<li>Q ≤ 100000</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>Subtask 4 (40 Points)</h3>
+<ul>
+<li>Nc ≤ 200000</li>
+<li>M ≤ 10<sup>12</sup></li>
+<li>Q ≤ 100000</li>
+</ul>
+</section>
+<section data-kind="attachment"><ul>
+<li>happiness.h</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; Balkan Olympiad in Informatics &gt; BOI 2015 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

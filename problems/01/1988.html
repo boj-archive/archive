@@ -1,0 +1,39 @@
+<article data-problem-id="1988" data-locale="ko">
+<h1 data-kind="title">1988. 낮잠 시간</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>동혁이는 낮잠 시간을 N개의 구간으로 나누어서 그 중 B개의 구간동안만 잠을 자려고 한다. B개의 구간이 연속일 필요는 없다. 각 구간동안에 동혁이가 얻을 수 있는 피로 회복량이 정해져 있는데, 동혁이는 이 양을 최대화 하려고 한다. 잠을 설치는 경우가 한 예이다.</p>
+<p>예를 들어 구간을 5개로 나누었을 경우, B=3이고 [2 3 4]구간에 잠을 자기로 했다고 치자. 잠을 들기 위해서는 준비 시간이 필요하기 때문에 이 준비 시간 동안에는 피로 회복이 되지 않는다. 각 분할의 첫 구간에서는 피로가 회복되지 않는 것이다. 따라서 [2 3 4] 구간에 잠을 자면 [2]구간에서는 회복을 못하고 [3 4]구간에서만 회복할 수 있다. 이 구간은 N번째 구간과 1번째 구간이 이어져있지 않다고 생각하자.</p>
+<p>동혁이가 어떻게 하면 피로회복을 최대로 할 수 있는지 구해보자.</p></section>
+<section data-kind="input"><p>첫 줄에 두 정수 N과 B가 주어진다. N은 3 이상 3,000 이하, B는 2 이상 N 이하이다. 다음으로 N줄에 걸쳐 피로회복량이 주어지고, 이 값은 0 이상 200,000 이하의 정수이다.</p></section>
+<section data-kind="output"><p> 첫 줄에 가능한 최대 피로회복량을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 3
+0
+3
+1
+4
+2
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>가령 [1] [4 5]와 같이 선택한다면 0 + 0 + 2 가 된다. (구간을 여러 분할하면 여러 분할의 각 첫 구간은 피로 회복을 할 수 없다) 위의 예에서는 [3 5]구간을 선택하면 0 + 4 + 2 가 되어 최대가 된다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2004-2005 Season &gt; USACO January 2005 Contest &gt; Gold 3번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Naptime</h1>
+<section data-kind="description"><p>Goneril is a very sleep-deprived cow. Her day is partitioned into N (3 &lt;= N &lt;= 3,830) equal time periods but she can spend only B (2 &lt;= B &lt; N) not necessarily contiguous periods in bed. Due to her bovine hormone levels, each period has its own utility U_i (0 &lt;= U_i &lt;= 200,000), which is the amount of rest derived from sleeping during that period. These utility values are fixed and are independent of what Goneril chooses to do, including when she decides to be in bed. </p>
+<p>With the help of her alarm clock, she can choose exactly which periods to spend in bed and which periods to spend doing more critical items such as writing papers or watching baseball. However, she can only get in or out of bed on the boundaries of a period. </p>
+<p>She wants to choose her sleeping periods to maximize the sum of the utilities over the periods during which she is in bed. Unfortunately, every time she climbs in bed, she has to spend the first period falling asleep and gets no sleep utility from that period. </p>
+<p>The periods wrap around in a circle; if Goneril spends both periods N and 1 in bed, then she does get sleep utility out of period 1. </p>
+<p>What is the maximum total sleep utility Goneril can achieve?</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: Two space-separated integers: N and B </li>
+<li>Lines 2..N+1: Line i+1 contains a single integer, U_i, between 0 and 200,000 inclusive</li>
+</ul></section>
+<section data-kind="output"><p>The day is divided into 5 periods, with utilities 2, 0, 3, 1, 4 in that order. Goneril must pick 3 periods.</p></section>
+<section data-kind="hint"><p>The day is divided into 5 periods, with utilities 2, 0, 3, 1, 4 in that order. Goneril must pick 3 periods. </p>
+<p>Goneril can get total utility 6 by being in bed during periods 4, 5, and 1, with utilities 0 [getting to sleep], 4, and 2 respectively.</p></section>
+</section>
+</article>

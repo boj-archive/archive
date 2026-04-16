@@ -1,0 +1,69 @@
+<article data-problem-id="7166" data-locale="en">
+<h1 data-kind="title">7166. Värvipalett</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>Tarkvarafirma Gold \&amp; Silver Soft on arendamas uut graafikaprogrammi. Üks selle mooduleid on värvipaleti haldus. Programmi käivitudes on palett tühi. Edasi võib kasutaja lisada paletti uusi värve või küsida, milline paletis olevatest värvidest on antud värvile sarnaseim.</p>
+<p>Värve esitatakse $K$-bitiste arvudena (väärtustega $0$ kuni $2^K-1$) ja kahe värvi sarnasuseks loetakse nende esitustes kokkulangevate bittide arvu. Näiteks $K = 5$ korral on värvide <code>00110</code> ja <code>10101</code> sarnasus $2$, sest kokku langevad ainult vasakult teise ja kolmanda biti väärtused.</p>
+<p>Kirjutada programmile värvipaleti haldamise moodul, milles on järgmised funktsioonid:</p>
+<table>
+<tbody>
+<tr>
+<th>Funktsioon</th>
+<th>Kirjeldus</th>
+</tr>
+<tr>
+<td><code>void init(int k, int n)</code></td>
+<td>Paleti initsialiseerimine $k$-bitiste värvide kasutamiseks. Seda funktsiooni kutsutakse välja üks kord programmi töö alguses ja sellele järgnevad kokku $n$ <code>add</code> ja <code>find</code> väljakutset.</td>
+</tr>
+<tr>
+<td><code>void add(int c)</code></td>
+<td>Värvi $c$ lisamine paletti.</td>
+</tr>
+<tr>
+<td><code>int find(int c)</code></td>
+<td>Värvile $c$ paletist parima vaste leidmine. Funktsioon peab tagastama paletis olevate värvide hulgast värviga $c$ maksimaalselt sarnase. Kui maksimaalselt sarnaseid on mitu, tagastada ükskõik milline neist. Seda funktsiooni kutsutakse välja ainult siis, kui paletis on juba vähemalt üks värv.</td>
+</tr>
+<tr>
+<td><code>void done()</code></td>
+<td>Töö lõpp. Seda funktsiooni kutsutakse välja üks kord programmi töö lõpus.</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="input"><p>Tekstifaili esimesel real on värvide esitamiseks kasutatavate bittide arv $K$ ($1 \le K \le 20$) ja operatsioonide arv $N$ ($1 \le N \le 10^6$). Järgmisel $N$ real on igaühel täisarvud $T_i$ ja $C_i$ ($0 \le C_i &lt; 2^K$), kus $T_i = 1$ tähendab värvi $C_i$ lisamist paletti ja $T_i = 2$ värvile $C_i$ parima vaste leidmist paletist.</p></section>
+<section data-kind="output"><p>Tekstifaili väljastatakse hindamisprogrammi ja mooduli vahelise suhtluse logi.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3
+1 1
+2 0
+2 1
+</pre>
+<pre data-kind="sample-output">init(2, 3)
+add(1)
+find(0) = 1
+find(1) = 1
+done()
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 5
+1 0
+1 7
+2 1
+1 1
+2 1
+</pre>
+<pre data-kind="sample-output">init(3, 5)
+add(0)
+add(7)
+find(1) = 0
+add(1)
+find(1) = 1
+done()
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2016-17 &gt; Second Selection Competition 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

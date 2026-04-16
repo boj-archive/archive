@@ -1,0 +1,34 @@
+<article data-problem-id="22926" data-locale="en">
+<h1 data-kind="title">22926. Ketek Counting</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="64" data-unit="MiB" data-extra="No Bonus Memory"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Define a <em>Ketek</em> to be a sentence that reads the same forwards and backwards, by word. For example, 'fall leaves after leaves fall' is a <em>Ketek</em> since the words in reverse order are the same as the original order.</p>
+<p>Given a string consisting of lower-case letters and the character '<code>?</code>', count the number of distinct <em>Keteks</em> you can make by replacing every '<code>?</code>' with lower-case letters (one letter per '<code>?</code>'), and optionally adding spaces between any letters. Note that a <em>Ketek</em> cannot contain any <code>?</code>'s; they all must be replaced exclusively by lower-case letters.</p>
+<p>For example, if we start with the string '<code>ababa</code>', we can form 3 different <em>Keteks</em>: '<code>ababa</code>', '<code>a bab a</code>' and '<code>a b a b a</code>'.</p>
+<p>If we start with the string '<code>?x?z</code>' instead, we can form 703 different <em>Keteks</em>:</p>
+<ul>
+<li>There are $26^2 = 676$ ways to replace the <code>?</code>'s and form a one-word <em>Ketek</em>.</li>
+<li>Add spaces to form '<code>? x? z</code>'. There are $26$ ways to form a <em>Ketek</em> (the first '<code>?</code>' must be <code>z</code>; the other can be any lower-case letter).</li>
+<li>Add a space to form '<code>?x ?z</code>'. There is no way to form a <em>Ketek</em>.</li>
+<li>Add spaces to form '<code>? x ? z</code>'. There is one way to form a <em>Ketek</em> (the first '<code>?</code>' must be <code>z</code>; the second must be <code>x</code>).</li>
+</ul>
+<p>The total is $676 + 26 + 0 + 1 = 703$.</p>
+<p>Two <em>Keteks</em> are different if they have a different number of words, or there is some word index where the words are not the same.</p></section>
+<section data-kind="input"><p>The single line of input contains a string $s$ ($1 \le |s| \le 30\,000$), which consists of lower-case letters ('<code>a</code>'--'<code>z</code>') and the character '<code>?</code>'.</p></section>
+<section data-kind="output"><p>Output the number of distinct <em>Keteks</em> that can be formed by replacing the <code>?</code>'s with lower-case letters and adding spaces. Since this number may be large, output it modulo $998\,244\,353$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">ababa
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">?x?z
+</pre>
+<pre data-kind="sample-output">703
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; North America Championship &gt; North America Championship 2021 E번</p><p>Camp &gt; Petrozavodsk Programming Camp &gt; Summer 2021 &gt; Day 2: The American Contest E번</p><ul><li>문제를 만든 사람: Lewin Gan</li></ul></section>
+</article>

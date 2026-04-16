@@ -1,0 +1,74 @@
+<article data-problem-id="29834" data-locale="en">
+<h1 data-kind="title">29834. Metroovõrgu tsoonid</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mõõdukalt Tähelepanuväärses Linnas on suur metroovõrk. Metroovõrk koosneb $N$ jaamast, mis on nummerdatud $1, \ldots, N$, ning $M$ neid ühendavast raudteelõigust. On teada, et ükski raudteelõik ei ühenda jaama iseendaga, et ükski raudteelõikude paar ei ühenda sama jaamapaari ja et mööda neid raudteelõike on võimalik sõita igast jaamast igasse teise jaama. Iga jaama kohta on teada tema asukoht $(x; y)$ koordinaattasandil, kus linna keskpunkt asub punktis $(0; 0)$. Et metroojaamad asuvad maa all, võib ka juhtuda, et linnas on mitu samade koordinaatidega metroojaama, erinevatel sügavustel.</p>
+<p>Suurtes linnades on tavaks jaotada metroovõrk tsoonideks. Sama plaan on käiku minemas ka Mõõdukalt Tähelepanuväärses Linnas. Lihtsuse mõttes otsustati jaamad jaotada tsoonidesse selle järgi, kui kaugel on nad linna keskpunktist.</p>
+<p>Selleks joonistab planeerija linnakaardile $k - 1$ ringjoont, kõik keskpunktiga $(0; 0)$ ja iga järgmine eelmisest suurema raadiusega. Siis:</p>
+<ul>
+<li>1. tsoon koosneb jaamadest, mis jäävad 1. ringjoone sisse.</li>
+<li>2. tsoon koosneb jaamadest, mis jäävad 1. ringjoone peale või 1. ja 2. ringjoone vahele.</li>
+<li>3. tsoon koosneb jaamadest, mis jäävad 2. ringjoone peale või 2. ja 3. ringjoone vahele.</li>
+<li>$\ldots$</li>
+<li>$k$. tsoon koosneb jaamadest, mis jäävad $(k-1)$. ringjoone peale või sellest väljapoole.</li>
+</ul>
+<p>Sinu ülesanne on planeerijat aidata. Tsoonisüsteemi heaks toimimiseks on veel mõned nõuded:</p>
+<ul>
+<li>Igas tsoonis peab olema vähemalt üks jaam.</li>
+<li>Igast $a$. tsooni jaamast peab olema võimalik liikuda mistahes $b$. tsooni jaama nii, et ei läbita ühtki jaama, mille tsooni number on suurem kui $\max(a, b)$.</li>
+<li>Tsoonide arv peab olema maksimaalne, mille juures on veel võimalik mõlemad eelmised nõuded rahuldada.</li>
+</ul>
+<p>Joonisel 1 on näitena toodud üks võimalik metroovõrgustik ja tingimustele vastav tsoonideks jaotus. Esimesse tsooni kuuluvad jaamad 1, 2 ja 3; teise tsooni kuuluvad jaamad 5, 6 ja 7 ning kolmandasse tsooni ainult jaam 4. On selge, et igas tsoonis on vähemalt üks jaam.</p>
+<p>Samuti kehtib teine nõue. Vaatame näiteks jaamu 1 ja 6, mis asuvad vastavalt 1. ja 2. tsoonis. Näeme, et jaamast 1 on võimalik liikuda jaama 6 kasutades ainult 1. ja 2. tsooni jaamu, näiteks $1 \to 5 \to 6$ või $1 \to 2 \to 3 \to 6$. Samuti on näiteks jaamast 1 võimalik liikuda jaama 3, läbides ainult 1. tsooni jaamu: $1 \to 2 \to 3$.</p>
+<p>Saab näidata, et 3 on antud metroovõrgu korral suurim võimalik tsoonide arv.</p></section>
+<section data-kind="input"><p>Sisendi esimesel real on kaks täisarvu $N$ ($2 \le N \le 3 \cdot 10^5$) ja $M$ ($1 \le M \le 3 \cdot 10^5$).</p>
+<p>Neile järgnevad $N$ rida, mis kirjeldavad jaamade asukohti. Nendest $i$-s rida koosneb kahest täisarvust $x_i$ ja $y_i$ ($-10^9 \le x_i, y_i \le 10^9$), mis tähendavad, et jaam $i$ asub punktis $(x_i; y_i)$.</p>
+<p>Neile järgnevad $M$ rida, mis kirjeldavad jaamade vahelisi raudteelõike. Nendest $j$-s rida koosneb kahest täisarvust $u$ ja $v$ ($1 \le u, v \le N$, $u \ne v$), mis tähendavad, et jaamad $u$ ja $v$ on omavahel raudteelõiguga ühendatud.</p></section>
+<section data-kind="output"><p>Väljundi esimesele reale väljastada $K$ --- suurim võimalik tsoonide arv.</p>
+<p>Teisele reale väljastada $K - 1$ täisarvu $D_1, D_2, \ldots, D_{K - 1}$ ($0 &lt; D_1 &lt; D_2 &lt; \cdots &lt; D_{K - 1} \le 2 \cdot 10^{18}$), mis näitavad, et:</p>
+<ul>
+<li>tsoon number 1 koosneb jaamadest, mille kaugus keskpunktist on intervallis $\left[0, \sqrt{D_1}\right)$;</li>
+<li>tsoon number $i$ ($1 &lt; i &lt; K$) koosneb jaamadest, mille kaugus keskpunktist on intervallis $\left[\sqrt{D_{i - 1}}, \sqrt{D_i}\right)$;</li>
+<li>tsoon number $K$ koosneb jaamadest, mille kaugus keskpunktist on intervallis $\left[\sqrt{D_{K - 1}}, \infty\right)$.</li>
+</ul>
+<p>Kui suurim võimalik tsoonide arv $K = 1$, siis peab teine rida olema tühi.</p>
+<p>Kui tsoonideks jaotamiseks on mitu võimalust, väljastada ükskõik milline neist.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 8
+-1 0
+2 2
+1 0
+-6 2
+-4 -3
+-3 -4
+0 -5
+1 2
+2 3
+1 5
+1 7
+3 6
+4 5
+5 6
+6 7
+</pre>
+<pre data-kind="sample-output">3
+12 30
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 4
+2 2
+-2 -2
+3 -3
+-3 3
+1 3
+3 2
+1 4
+4 2
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2022-23 &gt; Preliminary Round 6번</p></section>
+</article>

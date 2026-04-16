@@ -1,0 +1,155 @@
+<article data-problem-id="4924" data-locale="ko">
+<h1 data-kind="title">4924. 정수론 싫어</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>정수론 중간고사를 마치고 집으로 돌아온 상근이는 패닉에 빠졌다. 유일하게 공부를 하지 않은 것이 오일러 피 함수(Euler's totient function, \(\varphi \))였는데, 그 함수에 관한 문제만 나왔기 때문이다. 상근이는 너무 억울했고, 직접 Totient 함수를 만들기로 했다.</p>
+<p>정수론에서 양의 정수의 소인수는 그 정수를 나머지 없이 나눌 수 있는 소수이다. 상근이는 $n \ge 2$에서 함수 $F(n)$을 곱이 $n$이 되는 감소하지 않는 소수의 리스트로 정의했다. 예를 들어, $F(8) = \ll 2,2,2 \gg$, $F(60) = \ll 2,2,3,5 \gg$, $F(71) = \ll 71 \gg$ 이다. $O(n)$은 $F(n)$의 길이이다. 예를 들어, $O(8) = 3$, $O(60) = 4$, $O(71) = 1$ 이 된다. 마지막으로, 양의 정수에 대해서 \(p(n)\)을 다음과 같이 정의했다.</p>
+<p>\(p(n) = \begin{cases} 0 &amp; \text{if } n = 1 \\ -1 &amp; \text{if } n \text{ is a prime number} \\ O(n) &amp; \text {otherwise} \end{cases}\)</p>
+<p>아래 표에는 \(p(n)\)의 첫 20개 값이 나와있다.</p>
+<table>
+<thead>
+<tr>
+<th>$n$</th>
+<th>$1$</th>
+<th>$2$</th>
+<th>$3$</th>
+<th>$4$</th>
+<th>$5$</th>
+<th>$6$</th>
+<th>$7$</th>
+<th>$8$</th>
+<th>$9$</th>
+<th>$10$</th>
+<th>$11$</th>
+<th>$12$</th>
+<th>$13$</th>
+<th>$14$</th>
+<th>$15$</th>
+<th>$16$</th>
+<th>$17$</th>
+<th>$18$</th>
+<th>$19$</th>
+<th>$20$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>$p(n)$</th>
+<td>$0$</td>
+<td>$-1$</td>
+<td>$-1$</td>
+<td>$2$</td>
+<td>$-1$</td>
+<td>$2$</td>
+<td>$-1$</td>
+<td>$3$</td>
+<td>$2$</td>
+<td>$2$</td>
+<td>$-1$</td>
+<td>$3$</td>
+<td>$-1$</td>
+<td>$2$</td>
+<td>$2$</td>
+<td>$4$</td>
+<td>$-1$</td>
+<td>$3$</td>
+<td>$-1$</td>
+<td>$3$</td>
+</tr>
+</tbody>
+</table>
+<p>$a \le b$를 만족하는 두 양의 정수 $a$와 $b$에 대해서, 상근이는 자신의 Totient 함수인 \(\varphi(a,b)\)를 다음과 같이 정의했다.</p>
+<p>\(\varphi (a,b)= ( \sum _{ k=a }^{ b }{ p(k) }  )  - (b-a+1)\)</p>
+<p>예를 들어, \(\varphi(1,4) = -4\), \(\varphi(16,16) = 3\), \(\varphi(8,12) = 4\) 이다.</p>
+<p>구간 $[L, U]$가 주어졌을 때, 가장 큰 값을 갖는 \(\varphi\)를 찾는 프로그램을 작성하시오.</p>
+<p>즉, $L \le U$를 만족하는 두 양의 정수 $L$과 $U$가 주어졌을 때, 가장 큰 \(\varphi(a,b)\) ($L \le a \le b \le U$) 를 찾는 프로그램을 작성하시오. 예를 들어, 구간 $[1,20]$에서 가장 큰 \(\varphi\)는 7이다. (\(\varphi(8,16)\))</p></section>
+<section data-kind="input"><p>입력은 7,000개 이하의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 한 줄로 이루어져 있고, $L$과 $U$가 주어진다. ($1 \le L \le U &lt; 1,000,000$)</p>
+<p>입력의 마지막 줄에는 $-1$이 두 개 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 주어진 구간 $[L, U]$에서 찾을 수 있는 가장 큰 \(\varphi\) 값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 5
+1 20
+10 20
+900000 901000
+-1 -1
+</pre>
+<pre data-kind="sample-output">1. 1
+2. 7
+3. 5
+4. 2551
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2006 Arab Collegiate Programming Contest F번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: corea</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Johnny Hates Number Theory</h1>
+<section data-kind="description"><p>Johnny hates Number Theory! Actually, back in 2002, we came to know that Johnny couldn’t count and in 2005 we knew that Johnny couldn’t yet add. (But we did know in 2003 that Johnny was street smart enough to solve diﬃcult graph problems!) Why Johnny decided to study Number Theory is incomprehensible to us.</p>
+<p>Anyhow, back to Johnny. Johnny just failed his comprehensive exam and that was all because of Euler’s Totient function (\(\varphi\)). Johnny is so angry that he decides to create his own Totient function. Here’s how he described it to his advisor:</p>
+<p>In number theory, the prime factors of a positive integer are the prime numbers that divide into that integer exactly, without leaving a remainder. Johnny deﬁnes function F(n), for $n \ge 2$, to be the non-decreasing list of prime numbers whose product is $n$. For example, $F(8) = \ll 2,2,2 \gg$, $F(60) = \ll 2,2,3,5 \gg$, and $F(71) = \ll 71 \gg$ ($71$ is a prime.) Let $O(n)$ be the length of the list $F(n)$ (i.e. its ordinal.) For example, $O(8) = 3$, $O(60) = 4$, and $O(71) = 1$. Johnny also deﬁnes function \(p(n)\) over positive integers as follows:</p>
+<p>\(p(n) = \begin{cases} 0 &amp; \text{if } n = 1 \\ -1 &amp; \text{if } n \text{ is a prime number} \\ O(n) &amp; \text {otherwise} \end{cases}\)</p>
+<p>The following table illustrates \(p(n)\) for the ﬁrst twenty positive integers:</p>
+<table>
+<thead>
+<tr>
+<th>$n$</th>
+<th>$1$</th>
+<th>$2$</th>
+<th>$3$</th>
+<th>$4$</th>
+<th>$5$</th>
+<th>$6$</th>
+<th>$7$</th>
+<th>$8$</th>
+<th>$9$</th>
+<th>$10$</th>
+<th>$11$</th>
+<th>$12$</th>
+<th>$13$</th>
+<th>$14$</th>
+<th>$15$</th>
+<th>$16$</th>
+<th>$17$</th>
+<th>$18$</th>
+<th>$19$</th>
+<th>$20$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>$p(n)$</th>
+<td>$0$</td>
+<td>$-1$</td>
+<td>$-1$</td>
+<td>$2$</td>
+<td>$-1$</td>
+<td>$2$</td>
+<td>$-1$</td>
+<td>$3$</td>
+<td>$2$</td>
+<td>$2$</td>
+<td>$-1$</td>
+<td>$3$</td>
+<td>$-1$</td>
+<td>$2$</td>
+<td>$2$</td>
+<td>$4$</td>
+<td>$-1$</td>
+<td>$3$</td>
+<td>$-1$</td>
+<td>$3$</td>
+</tr>
+</tbody>
+</table>
+<p>Given two positive integers $a$ and $b$ where $a \le b$, Johnny deﬁnes his very own Totient function \(\varphi(a,b)\) as follows:</p>
+<p>\(\varphi (a,b)= ( \sum _{ k=a }^{ b }{ p(k) }  )  - (b-a+1)\)</p>
+<p>For example, \(\varphi(1,4) = -4\), \(\varphi(16,16) = 3\), and \(\varphi(8,12) = 4\).</p>
+<p>For his dissertation, Johnny needs a program that determines the maximal \(\varphi\) within a given range $[L, U]$. In other words, given two positive integers $L$, $U$ such that $L \le U$, the program must ﬁnd the maximum \(\varphi(a, b)\) where $L \le a \le b \le U$. For example, the maximal \(\varphi\) within the range $[1,20]$ is $7$ (which is \(\varphi(8,16)\).)</p>
+<p>Write the program Johnny needs!</p></section>
+<section data-kind="input"><p>Your program will be tested on at most 7000 test cases. Each test case is speciﬁed on a single line. Each test case is speciﬁed using two positive integers $L$ and $U$ separated by one or more spaces, and satisfying the following property: $1 \le L \le U &lt; 1,000,000$.</p>
+<p>The end of the test cases is indicated by a line made of two $-1$’s. That last line is is not part of the test cases.</p></section>
+<section data-kind="output"><p>For each test case, output the result on a single line using the following format:</p>
+<pre>
+k. result</pre>
+<p>Where k is the test case number (starting at 1,) and result is the maximal \(\varphi\) that can be found within the range $[L, U]$.</p></section>
+</section>
+</article>

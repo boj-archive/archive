@@ -1,0 +1,54 @@
+<article data-problem-id="30902" data-locale="en">
+<h1 data-kind="title">30902. Exponentiation</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In her spare time, Zoe develops an online calculator. Unfortunately, the calculator was targeted by a denial-of-service attack last week. The attacker created a lot of integer variables, exponentiated them with each other, and tried to do a bunch of comparisons. The huge integers were too much for the server to handle, so it crashed. Before Zoe fixes the issue, she decides to actually perform the calculations that the attacker requested.</p>
+<p>There are $n$ integer variables $x_1, x_2, \dots, x_n$. At the start, each variable is set to $2023$. You have to perform $m$ instructions of the following two types:</p>
+<ul>
+<li><em>Operations</em>, of the form "<code>!</code> $i$ $j$", where $i \neq j$. This means that $x_i$ gets set to $x_i^{x_j}$.</li>
+<li><em>Queries</em>, of the form "<code>?</code> $i$ $j$", where $i \neq j$. This means that you should print '<code>&gt;</code>' if $x_i$ is greater than $x_j$, '<code>=</code>' if $x_i$ is equal to $x_j$, and '<code>&lt;</code>' if $x_i$ is smaller than $x_j$.</li>
+</ul>
+<p>Consider the first sample. After the $5$ operations, the values of the variables are: $$\begin{align*} x_1&amp;=\left({2023}^{2023}\right)^{{2023}^{2023}},&amp; x_2&amp;=\left({2023}^{{2023}^{2023}}\right)^{2023},&amp; x_3&amp;={2023},&amp; x_4&amp;={2023}^{2023}. \end{align*}$$</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with two integers $n$ and $m$ ($2 \leq n \leq 1000$, $1 \leq m \leq 1000$), the number of variables and the number of instructions.</li>
+<li>$m$ lines, each containing a character $c$ (either '<code>!</code>' or '<code>?</code>') and two integers $i$ and $j$ ($1 \leq i, j \leq n$, $i \neq j$), describing the instructions.</li>
+</ul></section>
+<section data-kind="output"><p>For every query in the input, output its answer.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 8
+! 1 4
+! 2 1
+! 4 3
+! 1 4
+! 2 3
+? 3 4
+? 2 4
+? 2 1
+</pre>
+<pre data-kind="sample-output">&lt;
+&gt;
+=
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 9
+! 2 4
+! 1 2
+? 3 1
+? 1 2
+! 2 3
+? 1 2
+! 1 3
+! 3 2
+? 1 3
+</pre>
+<pre data-kind="sample-output">&lt;
+&gt;
+&gt;
+&lt;
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2023 E번</p></section>
+</article>

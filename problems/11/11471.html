@@ -1,0 +1,36 @@
+<article data-problem-id="11471" data-locale="en">
+<h1 data-kind="title">11471. Fygon</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Frederick is a young programmer. He participates in all programming contests he can find and always uses his favorite programming language Fygon. Unfortunately, he often receives Time Limit Exceeded outcome, even when his algorithm is asymptotically optimal. That’s because the Fygon interpreter is very slow. Nevertheless, Frederick likes Fygon so much, that he uses non-asymptotical optimizations to fit the solution into time limit. To make it easier, he asks you to write a program, which will be able to estimate the exact number of operations that his Fygon program makes.</p>
+<p>For simplicity, we will assume that Fygon has only two statements. The first statement is <code>lag</code>. It substitutes almost any other statement. The second statement is a <code>for</code> loop:</p>
+<pre>
+for &lt;variable&gt; in range (&lt;limit&gt;):
+    &lt;body&gt;</pre>
+<p>This means that <code>&lt;variable&gt;</code> iterates over values from 0 to <code>&lt;limit&gt;</code>−1. In Fygon <code>&lt;variable&gt;</code> is a lowercase letter from a to z, and <code>&lt;limit&gt;</code> is either already defined <code>&lt;variable&gt;</code> or a positive integer constant. The <code>&lt;body&gt;</code> of the loop is indented by four spaces and contains at least one statement.</p>
+<p>The program receives the input in the variable n. This variable has special meaning and cannot be used as a loop variable.</p>
+<p>Your task is to find the formula that calculates the number of performed <code>lag</code> operations by the given Fygon program, depending on the value of the variable n.</p></section>
+<section data-kind="input"><p>The input file contains the Fygon program. No two loops use the same variable as iterators. Each variable used inside a <code>range</code> is either n or declared in some outer loop.</p>
+<p>The program has at most 20 statements and at most 6 of them are loops. All integer constants are from 1 to 9. Outpu</p></section>
+<section data-kind="output"><p>Output the formula for the number of performed <code>lag</code> operations depending on n. The length of the formula should be at most 100 characters (excluding spaces). The formula should correspond to the following grammar:</p>
+<pre>
+⟨Expression⟩ ::= ⟨Product⟩ ( (‘+’ | ‘-’) ⟨Product⟩) <sup>*</sup>
+   ⟨Product⟩ ::= ⟨Value⟩ (‘*’⟨Value⟩) <sup>*</sup>
+     ⟨Value⟩ ::= ‘n’ | ⟨Number⟩ | ‘-’⟨Value⟩ | ‘(’⟨Expression⟩‘)’
+    ⟨Number⟩ ::= [‘0’..‘9’] <sup>+</sup> (‘/’ [‘0’..‘9’] <sup>+</sup>) <sup>?</sup></pre></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">for i in range(n):
+    for j in range(i):
+        lag
+for x in range(5):
+    for y in range(n):
+        for z in range(n):
+            lag
+    lag
+</pre>
+<pre data-kind="sample-output">1/2 * n * (n-1) + 5 * (n*n + 1)
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2015 F번</p></section>
+</article>

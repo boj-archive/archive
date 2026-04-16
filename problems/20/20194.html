@@ -1,0 +1,72 @@
+<article data-problem-id="20194" data-locale="ko">
+<h1 data-kind="title">20194. 경계 로봇</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span></header>
+<section data-kind="description"><p>비밀 연구소의 높은 장벽 앞에는 침입자를 식별할 수 있는 N개의 센서가 놓여 있다. 장벽은 일직선으로 뻗어있어서, 직선 상의 구간 [0, L]로 나타내고, 센서는 이 구간 안에 놓인 점으로 나타내자.</p>
+<p>센서는 식별 범위 r를 가지며, 이 범위는 모든 센서에 대하여 동일하다. 다시 말해서, 점 p에 있는 센서는 구간 [p − r, p + r]에 속한 침입자를 식별할 수 있다. 이 구간을 센서의 식별 구간이라고 한다.</p>
+<p>장벽의 경계를 담당하는 하나의 로봇이 존재하고, 이 로봇은 초기에 장벽의 왼쪽 끝에 위치한다. 로봇은 장벽을 따라 좌우로 움직이면서 센서를 실어서 옮길 수 있다. 로봇은 자기 위치에서만 센서를 실거나 놓을 수 있다. 그러나, 로봇이 한 번에 실을 수 있는 센서의 개수에는 제한이 없다.</p>
+<p>모든 센서의 식별 구간의 합집합이 장벽 [0, L]을 완전히 포함한다면, 센서가 완벽한 경계에 있다고 한다. 로봇은 완벽한 경계를 위하여 필요하면 센서를 실어서 옮겨야 한다. 이때, 로봇이 움직인 총 거리를 최소화해야 한다.</p>
+<p>장벽 [0, L]과 센서 N개의 초기 위치, 센서의 식별 범위 r이 주어질 때, 완벽한 경계를 위해서 로봇이 움직여야 하는 총 거리의 최솟값을 출력하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 각각 센서의 개수와 장벽의 길이, 센서의 식별 범위를 나타내는 세 정수 N, L, r이 공백을 사이에 두고 주어진다.</p>
+<p>두 번째 줄에 센서들의 초기 위치를 나타내는 N개의 정수가 공백을 사이에 두고 단조증가하는 순서대로 주어진다. 즉, N개의 정수가 정렬된 상태로 주어진다.</p></section>
+<section data-kind="output"><p>만약 센서들을 어떻게 배치하더라도 완벽한 경계를 할 수 없다면, 첫 번째 줄에 −1을 출력한다.</p>
+<p>만일 완벽한 경계가 가능하다면, 첫 번째 줄에 완벽한 경계를 위해 로봇이 움직여야 하는 총 거리의 최솟 값을 출력한다. 이 값은 항상 정수임을 증명할 수 있다.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ N ≤ 1 000 000</li>
+<li>1 ≤ L ≤ 10<sup>12</sup></li>
+<li>1 ≤ r ≤ 10<sup>12</sup></li>
+<li>L과 r은 모두 정수이다.</li>
+<li>모든 센서의 초기 위치는 0 이상 L 이하인 정수이다.</li>
+<li>모든 센서의 초기 위치는 단조증가하는 순서대로 주어진다.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 7 2
+3 6
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 10 3
+0 0
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">1 4 2
+2
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">1 4 1
+2
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>첫 번째 예제의 경우, 다음과 같이 로봇이 움직이는 것이 최적이다.</p>
+<ol>
+<li>0에 위치한 로봇이 3으로 이동한다.</li>
+<li>현 위치에 놓여 있는 센서를 싣는다.</li>
+<li>3에 위치한 로봇이 2로 이동한다.</li>
+<li>실은 센서를 현 위치에 놓는다.</li>
+</ol>
+<p>이때, 센서의 최종 위치는 2, 6이며, 센서의 식별 구간의 합집합은 [0, 8]로, 장벽 [0, 7]을 완전하게 포함한다. 로봇이 움직인 총 거리는 4이며, 이보다 적게 움직여서 완벽한 경계를 할 수 없으므로, 답은 4이다.</p>
+<p>두 번째 예제의 경우, 다음과 같이 로봇이 움직이는 것이 최적이다.</p>
+<ol>
+<li>현 위치 0에 놓여 있는 센서 두 개를 모두 싣는다.</li>
+<li>0에 위치한 로봇이 1.5로 이동한다.</li>
+<li>실은 센서 중 하나를 현 위치에 놓는다.</li>
+<li>1.5에 위치한 로봇이 7로 이동한다.</li>
+<li>남은 센서 하나를 현 위치에 놓는다. 이와 같이, 로봇이 센서를 정수가 아닌 위치에 놓을 수 있음에 유의하라</li>
+</ol></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; 한국정보올림피아드 &gt; KOI 2020 2차대회 &gt; 고등부 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

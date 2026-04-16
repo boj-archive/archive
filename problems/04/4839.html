@@ -1,0 +1,39 @@
+<article data-problem-id="4839" data-locale="ko">
+<h1 data-kind="title">4839. 소진법</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>2보다 크거나 같은 자연수 b가 주어졌을 때, 모든 양의 정수 n을 b진법으로 표현하는 방법은 유일하다.</p>
+<p>n = a<sub>0</sub> + a<sub>1</sub>*b + a<sub>2</sub>*b*b + a<sub>3</sub>*b*b*b + ...</p>
+<p>여기서 a<sub>0</sub>, a<sub>1</sub>, a<sub>2</sub>, a<sub>3</sub>, ...은 0보다 크거나 같고, b-1보다 작거나 같은 값을 가진다.</p>
+<p>p<sub>0</sub>=2, p<sub>1</sub>=3, p<sub>2</sub>=5, ... 과 같이 p<sub>i</sub>를 i번째 소수라고 했을 때, 모든 양의 정수 n도 소수를 이용한 진법으로 유일하게 표현할 수 있다. 이를 소진법이라고 한다.</p>
+<p>n = a<sub>0</sub> + a<sub>1</sub>*p<sub>0</sub> + a<sub>2</sub>*p<sub>0*</sub>p<sub>1</sub> + a<sub>3</sub>*p<sub>0</sub>*p<sub>1</sub>*p<sub>2</sub> + ...</p>
+<p>여기서 a<sub>0</sub>, a<sub>1</sub>, a<sub>2</sub>, a<sub>3</sub>, ...은 0보다 크거나 같고, p<sub>i</sub>-1보다 작거나 같은 값을 가진다. 예를 들면, a<sub>3</sub>은 0보다 크거나 같고, p<sub>3</sub>-1보다 작거나 같다.</p>
+<p>양의 정수 n이 주어졌을 때, 이를 소진법으로 나타내는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 한 줄로 이루어져 있고, n을 포함하고 있다. n은 양의 정수로 2<sup>31</sup>-1보다 작거나 같다. 마지막 줄에는 0이 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 입력으로 주어진 수, 공백, 등호, 공백을 출력하고 문제 설명에 나온 것 같이 소진법으로 나타내 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">123
+456
+123456
+0
+</pre>
+<pre data-kind="sample-output">123 = 1 + 1*2 + 4*2*3*5
+456 = 1*2*3 + 1*2*3*5 + 2*2*3*5*7
+123456 = 1*2*3 + 6*2*3*5 + 4*2*3*5*7 + 1*2*3*5*7*11 + 4*2*3*5*7*11*13
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2008 Rocky Mountain Regional Contest H번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Prime Bases</h1>
+<section data-kind="description"><p>Given any integer base b ≥ 2, it is well known that every positive integer n can be uniquely represented in base b. That is, we can write </p>
+<p>n = a<sub>0</sub> + a<sub>1</sub>*b + a<sub>2</sub>*b*b + a<sub>3</sub>*b*b*b + ...</p>
+<p>where the coefficients a<sub>0</sub>, a<sub>1</sub>, a2, a<sub>3</sub>, ... are between 0 and b-1 (inclusive).</p>
+<p>What is less well known is that if p<sub>0</sub>, p<sub>1</sub>, p<sub>2</sub>, ... are the first primes (starting from 2, 3, 5, ...), every positive integer n can be represented uniquely in the "mixed" bases as: </p>
+<p>n = a<sub>0</sub> + a<sub>1</sub>*p<sub>0</sub> + a<sub>2</sub>*p<sub>0*</sub>p<sub>1</sub> + a<sub>3</sub>*p<sub>0</sub>*p<sub>1</sub>*p<sub>2</sub> + ...</p>
+<p>where each coefficient ai is between 0 and p<sub>i</sub>-1 (inclusive). Notice that, for example, a<sub>3</sub> is between 0 and p<sub>3</sub>-1, even though p<sub>3</sub> may not be needed explicitly to represent the integer n.</p>
+<p>Given a positive integer n, you are asked to write n in the representation above. Do not use more primes than it is needed to represent n, and omit all terms in which the coefficient is 0. </p></section>
+<section data-kind="input"><p>Each line of input consists of a single positive 32-bit signed integer. The end of input is indicated by a line containing the integer 0.</p></section>
+<section data-kind="output"><p>For each integer, print the integer, followed by a space, an equal sign, and a space, followed by the mixed base representation of the integer in the format shown below. The terms should be separated by a space, a plus sign, and a space. The output for each integer should appear on its own line.</p></section>
+</section>
+</article>

@@ -1,0 +1,60 @@
+<article data-problem-id="14764" data-locale="en">
+<h1 data-kind="title">14764. Delivering Goods</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You run a delivery company and must deploy a fleet of vehicles to deliver goods to clients. All of the goods and delivery trucks are initially located at your warehouse.</p>
+<p>The road network consists of one-way streets between junctions. The warehouse and clients are all located at a junction. You know the driving time across each street.</p>
+<p>You guarantee extremely fast shipping: the trucks start driving immediately at the start of the day and each client i will receive the package at time T<sub>i</sub> where T<sub>i</sub> is the shortest possible driving time for a truck to go from the warehouse to the location of the client i.</p>
+<p>What is the minimum number of trucks you have to deploy to ensure this guarantee is met? That is, what is the minimum number of trucks such that it is possible to give each truck a driving route so that every client i is visited by some truck at time T<sub>i</sub>. Assume it takes no time to load the trucks with the appropriate goods at the start of the day, and it takes no time to drop goods off at a client once the truck arrives at the client. These goods are small enough that each truck can carry goods for as many clients as necessary</p></section>
+<section data-kind="input"><p>The input consists of a single test case. The first line of each test case consists of three numbers N, M, and C. Here N denotes the number of junctions in the road network (2 ≤ N ≤ 10<sup>3</sup>), M denotes the number of streets (1 ≤ M ≤ 10<sup>5</sup>), and C denotes the number of clients (1 ≤ C ≤ 300, C &lt; N).</p>
+<p>The junctions are numbered 0 to N − 1. The warehouse is always at junction 0. The second line consists of C distinct integers between 1 and N − 1 indicating the junctions where the clients reside.</p>
+<p>The rest of the input consists of M lines, each containing integers U, V, W where 0 ≤ U, V ≤ N − 1 and U ≠ V . This indicates there is a one-way street from U to V with driving time W. Each street’s driving time W satisfies 1 ≤ W ≤ 10<sup>9</sup>. It will always be possible to reach every client from the warehouse.</p>
+<p>There will be at most one street from a vertex U to another vertex V , but there may be streets from both U to V and from V to U.</p></section>
+<section data-kind="output"><p>Output a single integer that is the minimum number of vehicles required to ensure each client i is visited at time Ti by some vehicle.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 5 3
+1 2 3
+0 1 1
+0 3 1
+0 2 2
+1 2 1
+3 2 1
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 5 3
+1 2 3
+0 1 1
+0 3 1
+0 2 1
+1 2 1
+3 2 1
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">8 11 5
+1 3 4 6 7
+0 1 5
+0 4 1
+0 2 2
+0 6 6
+2 3 1
+2 6 3
+3 5 7
+4 1 5
+5 7 3
+6 5 6
+4 6 4
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first sample, one vehicle can follow the path (0, 1, 2) and the other can follow (0, 3). In the second sample, the only solution is to use paths (0, 1), (0, 2), and (0, 3). In the final sample, one vehicle can follow (0, 1), another (0, 4, 6), and the last one (0, 2, 3, 5, 7).</p></section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2016 Rocky Mountain Regional Contest D번</p><ul><li>문제의 오타를 찾은 사람: bluefire</li></ul></section>
+</article>

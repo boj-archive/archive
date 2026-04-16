@@ -1,0 +1,32 @@
+<article data-problem-id="29481" data-locale="en">
+<h1 data-kind="title">29481. Код Сайлонов</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>На звездном крейсере &lt;&lt;Галактика&gt;&gt; перехватили сообщение Сайлонов. Сообщение представляет собой матрицу $A$ размером $n \times m$, заполненную целыми числами. Естественно, сообщение было закодировано. После допроса одной из сайлонских шестерок было выяснено как производится кодирование матрицы. Берется некоторая матрица $C$ размером два на два. Каждый элемент матрицы $C$ --- целое число, не превосходящее по модулю единицы, при этом элемент $C_{22}$ не равен нулю. Если производится кодирование матрицы $B$, то результатом кодирования будет матрица $A$, имеющая те же размеры, что и $B$. При этом $A_{ij} = B_{i - 1, j - 1} \cdot C_{11} + B_{i - 1, j} \cdot C_{12} + B_{i, j - 1} \cdot C_{21} + B_{ij} \cdot C_{22}$. Если один из индексов выходит за пределы матрицы, то считается, что значение элемента равно нулю.</p>
+<p>Адмирал Адама просит Вас расшифровать сообщение Сайлонов, ведь от этого зависит судьба остатков человечества!</p></section>
+<section data-kind="input"><p>В первой строке входного файла два целых числа $n$ и $m$ ($1 \le n,m \le 20$). Далее следуют $n$ строк по $m$ чисел в каждой --- закодированная матрица $A$. В $i + 1$-ой строке входного файла на $j$-ой позиции стоит число $A_{ij}$. Далее следует строка, содержащая четыре числа $C_{11}$, $C_{12}$, $C_{21}$ и $C_{22}$ --- элементы матрицы $C$.</p>
+<p>Все числа во входном файле целые и не превышают $1000$ по абсолютному значению. $|C_{ij}| \le 1$ для любых $i$ и $j$ и $C_{22} \neq 0$.</p></section>
+<section data-kind="output"><p>В выходной файл выведите $n$ строк по $m$ чисел в каждой --- результат расшифровки матрицы $A$ при кодировании матрицой $C$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+1 2 3
+4 4 4
+7 4 4
+-1 0 0 1
+</pre>
+<pre data-kind="sample-output">1 2 3
+4 5 6
+7 8 9
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 6
+-4 -12 -23 -31 -39 -65
+1 1 -1 -1
+</pre>
+<pre data-kind="sample-output">4 8 15 16 23 42
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2010-2011 Season &gt; September 25, 2010 D번</p></section>
+</article>

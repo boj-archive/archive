@@ -1,0 +1,37 @@
+<article data-problem-id="10790" data-locale="ko">
+<h1 data-kind="title">10790. 달리기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>운동선수 유라의 코치 민혁이는 체력 측정을 위해서 유라에게 l 미터 달리기를 시키려고 한다. 유라는 v<sub>1</sub> m/s 이상 v<sub>2</sub> m/s 이하의 일정한 속력으로 달린다.</p>
+<p>타이머를 이용하여 유라의 기록을 측정하려던 참에, 민혁이는 타이머를 갖고 오는 것을 잊어버렸다. 유라의 속력을 측정하는 것에 차질이 생긴 민혁이는 다른 방법을 이용하여 유라의 속력을 측정해야 한다.</p>
+<p>민혁이는 특정 시점에 시작점과 도착점 사이의 특정 지역에 가서 유라가 이미 왔는지 확인할 수 있다. 이런 방식으로 몇 번 확인하다 보면 +-t/2 m/s의 오차 범위를 감안한 유라의 속력을 구할 수 있다.</p>
+<p>민혁이가 특정 지점에 가서 유라의 도달 여부를 확인하는 데 최소 s초의 시간이 걸린다. 따라서 유라가 달리기를 시작한 후 s초 동안은 유라의 도달 여부를 확인할 수 없으며, 유라의 도달 여부를 확인한 후 그 다음 s초 동안 역시 유라의 도달 여부를 확인할 수 없다.</p>
+<p>민혁이는 최악의 경우에도 최소한의 확인으로 유라의 속력을 측정하려고 한다. 민혁이를 도와 유라의 속력을 측정하는 전략을 짜는 프로그램을 작성하여라.</p></section>
+<section data-kind="input"><p>입력의 첫 번째 줄에는 테스트 케이스의 수 c (1 ≤ c ≤ 100)가 주어진다.</p>
+<p>두 번째 줄부터 c개의 줄에는 정수 l, v<sub>1</sub>, v<sub>2</sub>, t, s (1 ≤ l, v<sub>1</sub>, v<sub>2</sub>, t, s ≤ 10<sup>9</sup>, v<sub>1</sub> &lt; v<sub>2</sub>)가 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서 답을 한 줄에 하나씩 출력한다.</p>
+<p>만약 민혁이가 오차 범위 내에서 유라의 속력을 구할 수 없다면 'impossible'을 출력한다. 그렇지 않은 경우 민혁이가 유라의 속력을 구하기 위한 최소 확인 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1000 1 30 1 1
+60 2 10 2 5
+59 2 10 2 5
+</pre>
+<pre data-kind="sample-output">5
+3
+impossible
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; World Finals &gt; ACM-ICPC World Finals 2015 G번</p><ul><li>문제를 번역한 사람: functionx</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Pipe Stream</h1>
+<section data-kind="description"><p>Your hometown has hired some contractors – including you! – to manage its municipal pipe network. They built the network, at great expense, to supply Flubber to every home in town. Unfortunately, nobody has found a use for Flubber yet, but never mind. It was a Flubber network or a fire department, and honestly, houses burn down so rarely, a fire department hardly seems necessary.</p>
+<p>In the possible event that somebody somewhere decides they want some Flubber, they would like to know how quickly it will flow through the pipes. Measuring its rate of flow is your job.</p>
+<p>You have access to one of the pipes connected to the network. The pipe is l meters long, and you can start the flow of Flubber through this pipe at a time of your choosing. You know that it flows with a constant real-valued speed, which is at least v<sub>1</sub> meters/second and at most v<sub>2</sub> meters/second. You want to estimate this speed with an absolute error of at most t/2 meters/second.</p>
+<p>Unfortunately, the pipe is opaque, so the only thing you can do is to knock on the pipe at any point along its length, that is, in the closed real-valued range [0, l]. Listening to the sound of the knock will tell you whether or not the Flubber has reached that point. You are not infinitely fast. Your first knock must be at least s seconds after starting the flow, and there must be at least s seconds between knocks.</p>
+<p>Determine a strategy that will require the fewest knocks, in the worst case, to estimate how fast the Flubber is flowing. Note that in some cases the desired estimation might be impossible (for example, if the Flubber reaches the end of the pipe too quickly).</p></section>
+<section data-kind="input"><p>The input consists of multiple test cases. The first line of input contains an integer c (1 ≤ c ≤ 100), the number of test cases. Each of the next c lines describes one test case. Each test case contains the five integers l, v<sub>1</sub>, v<sub>2</sub>, t and s (1 ≤ l, v<sub>1</sub>, v<sub>2</sub>, t, s ≤ 10<sup>9</sup> and v<sub>1</sub> &lt; v<sub>2</sub>), which are described above.</p></section>
+<section data-kind="output"><p>For each test case, display the minimal number of knocks required to estimate the flow speed in the worst case. If it might be impossible to measure the flow speed accurately enough, display impossible instead.</p></section>
+</section>
+</article>

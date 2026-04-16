@@ -1,0 +1,95 @@
+<article data-problem-id="33173" data-locale="ja">
+<h1 data-kind="title">33173. マスキングテープ (Masking Tape)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOI 君は，紙とマスキングテープを使い，色塗りをして遊んでいる．</p>
+<p>紙は長方形であり，縦 H 行，横 W 列のマス目が描かれている．上から i 行目 (1 ≦ i ≦ H)，左から j 列目 (1 ≦ j ≦ W) のマスをマス (i, j) と呼ぶ．</p>
+<p>それぞれのマスには色が 1 つ定められている．色は整数で表され，はじめすべてのマスの色は 0 である．</p>
+<p>JOI 君は，この紙とマスキングテープを用いて Q 回の操作を行う． k 回目 (1 ≦ k ≦ Q) の操作は，整数 q<sub>k</sub> の値に応じて以下のように説明される．</p>
+<ul>
+<li>q<sub>k</sub> = 1 のとき，この操作は整数 x<sub>k</sub>, y<sub>k</sub>, c<sub>k</sub> で表される．マス (x<sub>k</sub>, y<sub>k</sub>), (x<sub>k</sub> + 1, y<sub>k</sub>), (x<sub>k</sub>, y<sub>k</sub> + 1), (x<sub>k</sub> + 1, y<sub>k</sub> + 1) それぞれについて，マスがマスキングテープで覆われていなければ，そのマスの色を c<sub>k</sub> に変更する．マスがマスキングテープで覆われているならば，そのマスには何もしない．</li>
+<li>q<sub>k</sub> = 2 のとき，この操作は整数 x<sub>k</sub>, y<sub>k</sub> で表される．マス (x<sub>k</sub>, y<sub>k</sub>), (x<sub>k</sub> + 1, y<sub>k</sub>), (x<sub>k</sub>, y<sub>k</sub> + 1), (x<sub>k</sub> + 1, y<sub>k</sub> + 1) をマスキングテープで覆う．</li>
+</ul>
+<p>Q 回の操作が終わった後，すべてのマスキングテープを剥がす．なお，あるマスのマスキングテープを剥がしたとき，そのマスの色はマスキングテープで覆われる直前の色と同じになる．</p>
+<p>Q 回の操作の情報が与えられたとき，最終的な紙のすべてのマスの色を求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は以下の形式で与えられる．</p>
+<pre>
+H W Q
+(Query 1)
+(Query 2)
+:
+(Query Q)</pre>
+<p>各 (Query k) (1 ≦ k ≦ Q) にはいくつかの整数が空白区切りで書かれている．そのうち 1 個目の整数が q<sub>k</sub> であり，この行の内容は以下のいずれかである．</p>
+<ul>
+<li>q<sub>k</sub> = 1 のとき，この行には続いて 3 個の整数 x<sub>k</sub>, y<sub>k</sub>, c<sub>k</sub> が空白区切りで書かれている．</li>
+<li>q<sub>k</sub> = 2 のとき，この行には続いて 2 個の整数 x<sub>k</sub>, y<sub>k</sub> が空白区切りで書かれている．</li>
+</ul></section>
+<section data-kind="output"><p>最終的な紙のすべてのマスの色を H 行で出力せよ．i 行目 (1 ≦ i ≦ H) には，W 個の整数を空白区切りで出力せよ．ここで，j 番目 (1 ≦ j ≦ W) に出力する整数はマス (i, j) の色とする．</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≦ H ≦ 500．</li>
+<li>2 ≦ W ≦ 500．</li>
+<li>1 ≦ Q ≦ 200 000．</li>
+<li>q<sub>k</sub> は 1 か 2 のいずれかである (1 ≦ k ≦ Q)．</li>
+<li>q<sub>k</sub> = 1 のとき，1 ≦ x<sub>k</sub> ≦ H - 1，1 ≦ y<sub>k</sub> ≦ W - 1，1 ≦ c<sub>k</sub> ≦ 10<sup>9</sup> (1 ≦ k ≦ Q)．</li>
+<li>q<sub>k</sub> = 2 のとき，1 ≦ x<sub>k</sub> ≦ H - 1，1 ≦ y<sub>k</sub> ≦ W - 1 (1 ≦ k ≦ Q)．</li>
+<li>入力される値はすべて整数である．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5 4
+1 2 2 1
+2 1 2
+2 3 3
+1 1 3 5
+</pre>
+<pre data-kind="sample-output">0 0 0 5 0
+0 1 1 5 0
+0 1 1 0 0
+0 0 0 0 0
+0 0 0 0 0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 5 3
+1 1 1 2
+1 3 3 3
+1 2 4 2
+</pre>
+<pre data-kind="sample-output">2 2 0 0 0
+2 2 0 2 2
+0 0 3 2 2
+0 0 3 3 0
+0 0 0 0 0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10 10 10
+2 5 7
+2 5 6
+1 5 6 1
+1 9 2 1
+2 1 1
+1 2 4 2
+2 3 2
+1 2 2 3
+1 9 9 2
+1 8 8 1
+</pre>
+<pre data-kind="sample-output">0 0 0 0 0 0 0 0 0 0
+0 0 3 2 2 0 0 0 0 0
+0 0 0 2 2 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 1 1 0
+0 1 1 0 0 0 0 1 1 2
+0 1 1 0 0 0 0 0 2 2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2024/2025 예선 2 1번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

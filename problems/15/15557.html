@@ -1,0 +1,81 @@
+<article data-problem-id="15557" data-locale="en">
+<h1 data-kind="title">15557. Snake Escaping</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="64" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOI Laboratory has 2L poisonous snakes. The snakes are numbered 0, 1, . . . , 2<sup>L</sup> − 1. Each snake is divided into L parts from the head to the tail. The color of each part is either blue or red. For the poisonous snake i, let i = \(\sum_{k=1}^{L}\)c<sub>k</sub>2<sup>L−k</sup> (0 ≤ c<sub>k</sub> ≤ 1) be the binary expression of i. Then,</p>
+<ul>
+<li>if c<sub>k</sub> = 0, the color of the k-th part of the poisonous snake i from the head is blue, and</li>
+<li>if c<sub>k</sub> = 1, the color of the k-th part of the poisonous snake i from the head is red.</li>
+</ul>
+<p>Each poisonous snake has an integer between 0 and 9, inclusive, called the toxicity. A string S of length 2<sup>L</sup> consisting of 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 is given. The i-th character (1 ≤ i ≤ 2<sup>L</sup>) is the toxicity of the poisonous snake i − 1.</p>
+<p>Since poisonous snakes are quick, they often escape from JOI Laboratory. Complaints are given to JOI Laboratory by people living near the laboratory who saw poisonous snakes escaping from the laboratory.</p>
+<p>You are given a list of complaints for Q days. The complaints for the d-th day (1 ≤ d ≤ Q) is a string T<sub>d</sub> of length L consisting of 0, 1, ?.</p>
+<ul>
+<li>If the j-th character (1 ≤ j ≤ L) of T<sub>d</sub> is 0, this means the j-th part of every poisonous snake escaping from the laboratory on the d-th day is blue,</li>
+<li>If the j-th character (1 ≤ j ≤ L) of T<sub>d</sub> is 1, this means the j-th part of every poisonous snake escaping from the laboratory on the d-th day is red, and</li>
+<li>If the j-th character (1 ≤ j ≤ L) of T<sub>d</sub> is ?, this means no information was given by people concerning the j-th part of poisonous snakes escaping from the laboratory on the d-th day.</li>
+</ul>
+<p>All the complaints are precise information. All the poisonous snakes escaping from the laboratory were kept by the staffs of JOI Laboratory on the same day. It may happen that the same snake escapes on a different day.</p>
+<p>In order to estimate the risk of escaping poisonous snakes, Professor K, the executive director of JOI Laboratory, wants to know the sum of toxicities of the snakes which might escape from the laboratory. Your task is to write a program which calculates, given the list of complaints for Q days, the sum of toxicities of the snakes which might escape from the laboratory for each day.</p>
+<p>Given the string S describing the toxicities of the poisonous snakes and the list of complaints for Q days, write a program which calculates the sum of toxicities of the snakes which might escape from the laboratory for each day.</p>
+<p>Note that the memory limit is small for this task.</p></section>
+<section data-kind="input"><p>Read the following data from the standard input.</p>
+<ul>
+<li>The first line contains two space separated integers L, Q. They are the number of parts of each poisonous snake and the number of days for the complaints, respectively.</li>
+<li>The second line contains a string S of length 2<sup>L</sup>. It describes the toxicities of the poisonous snakes.</li>
+<li>The d-th line (1 ≤ d ≤ Q) of the following Q lines contains a string T<sub>d</sub> of length L. It is the complaints of the d-th day.</li>
+</ul></section>
+<section data-kind="output"><p>Write Q lines to the standard output. The d-th line should contain an integer, the sum of toxicities of the snakes which might escape from the laboratory on d-th day.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ L ≤ 20.</li>
+<li>1 ≤ Q ≤ 1 000 000.</li>
+<li>S is a string of length 2<sup>L</sup>,</li>
+<li>The string S consists of 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.</li>
+<li>Td is a string of length L (1 ≤ d ≤ Q).</li>
+<li>The string T<sub>d</sub> consists of 0, 1, ? (1 ≤ d ≤ Q).</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 5
+12345678
+000
+0??
+1?0
+?11
+???
+</pre>
+<pre data-kind="sample-output">1
+10
+12
+12
+36
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 8
+3141592653589793
+0101
+?01?
+??1?
+?0??
+1?00
+01?1
+??10
+????
+</pre>
+<pre data-kind="sample-output">9
+18
+38
+30
+14
+15
+20
+80
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2017/2018 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

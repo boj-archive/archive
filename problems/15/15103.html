@@ -1,0 +1,77 @@
+<article data-problem-id="15103" data-locale="en">
+<h1 data-kind="title">15103. The Uncertainty of Politics</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You have an upcoming trip to Washington D.C. and you are fascinated with the intricacies of Congressional committee hearings. You wish to attend as many hearings as possible during your trip, and your local representative has provided you with a pass that will get you into the audience of any hearing. But there are some challenges in planning your schedule. Specifically:</p>
+<ol>
+<li>There are many committees, and thus many hearings, some of which take place at overlapping times.</li>
+<li>While the committees are extremely punctual in terms of when to start a hearing, they are notoriously unpredictable in terms of how long the hearing lasts. Fortunately, rules do not actually allow for a filibuster of a committee hearing, so they cannot last forever.</li>
+<li>It is considered rude to enter a hearing that is already underway, or to leave a hearing before it is complete. Given that you do not wish to embarrass the representative who provided your tickets, if you attend you must attend the entire hearing. Fortunately, hearings are very near to each other; as soon as one hearing is done, you can immediately join another hearing that is about to start.</li>
+</ol>
+<p>Well in advance of your trip, Congress publishes a schedule of hearings, indicating for each one the time s at which the hearing will start, and then values a and b which represent, respectively, the shortest and longest possible length of that particular hearing. You are to assume that the actual length of the hearing will be a uniformly random integer over the inclusive interval [a, b].</p>
+<p>Your goal is to develop a strategy that maximizes the expected number of hearings that you can attend during your trip. As an example, consider a situation in which there are four hearings with parameters as follows:</p>
+<table>
+<thead>
+<tr>
+<th>hearing</th>
+<th>s</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Social media and elections</th>
+<td>1</td>
+<td>1</td>
+<td>7</td>
+</tr>
+<tr>
+<th>NASA missions</th>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<th>Oil and gas exploration</th>
+<td>5</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<th>Hurricane recovery efforts</th>
+<td>6</td>
+<td>10</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>For this schedule, the optimal strategy will allow you to achieve an expected value of 2.125 hearings. To achieve this, you begin by attending the NASA hearing, which starts at time 3 and ends with equal probability at either time 5 or time 6 (given the hearing length that is uniformly distributed over {2, 3}). If the NASA hearing does end at time 5 you will immediately head to the oil and gas exploration hearing, and there is a 1/4 chance that hearing will end at time 6, allowing you to make yet a third hearing (about hurricane recovery efforts). If the NASA hearing instead ends at time 6, you will go straight to the hurricane hearing.</p>
+<p>By this strategy you will attend 3 hearings 12.5% of the time and 2 hearings the other 87.5% of the time, and thus expected value of 2.125. Note that if you were to start by attending the social media and elections hearing, you might optimistically make four hearings. However, a careful analysis will demonstrate that if you attend the first hearing, your optimal expected value is only 2.10714.</p></section>
+<section data-kind="input"><p>The input begins with an integer n that designates the total number of scheduled hearings (1 ≤ n ≤ 10<sup>4</sup>). Following that are n lines, each containing three integers s, a, and b, respectively representing the start time, minimum length, and maximum length of a hearing, such that 1 ≤ s ≤ 10<sup>6</sup> and 1 ≤ a ≤ b ≤ 10<sup>6</sup>. The hearings will be listed in nondecreasing order of their start times.</p></section>
+<section data-kind="output"><p>Display the expected number of hearings of an optimal strategy. Your answer should have an absolute or relative error of at most 10<sup>−3</sup>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+1 1 7
+3 2 3
+5 1 4
+6 10 10
+</pre>
+<pre data-kind="sample-output">2.125
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+1 1 7
+1 1 6
+3 2 3
+5 1 4
+6 10 10
+</pre>
+<pre data-kind="sample-output">2.29166667
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2017 Mid-Central Regional Programming Contest I번</p><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2017 South Central USA Regional Programming Contest I번</p></section>
+</article>

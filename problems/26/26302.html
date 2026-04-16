@@ -1,0 +1,79 @@
+<article data-problem-id="26302" data-locale="pl">
+<h1 data-kind="title">26302. Japanski Junak</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Akihise Wada budistički je svečenik iz Yokohame. Ova rečenica na prvu loptu zvuči tipično, međutim Aki je također i vatreni navijač splitskog Hajduka, dugogodišnji član Torcide i ljubitelj hrvatske kulture. U splitskim se nogometnim kuloarima šuška da je i u direktnom kontaktu s Markom Livajom nakon svake utakmice. Ovaj je zadatak inspiriran sljedećim (potpuno autentičnim) nizom poruka koje su razmijenili preko Instagrama.</p>
+<p><strong>Marko:</strong> “Alo Aki, eli bi mi moga objasnit kako se igra oni vaš sudoku, ja ti to ništa ne razumin. . . ”</p>
+<p><strong>Aki:</strong> “Marko-san, rješavanje sudoku zagonetki drevna je umjetnost, tome valja posvetiti cijeli život.”</p>
+<p><strong>Marko:</strong> “Ma nisan ja mislija postat neki velemajstor, samo da mogu maznit ove iz 24 sata posli treninga, to moja baba zna rišit.”</p>
+<p><strong>Aki:</strong> “Te je dosta napast cross-hatchingom i dobar si.”</p>
+<p><strong>Marko:</strong> “Cross šta? Na centaršutima sam najjači.”</p>
+<p>Vjerojatno ste shvatili, potrebno je napisati program koji rješava sudoku zagonetku primjenom metode unakrsnog križanja (engl. <em>cross-hatching</em>).</p>
+<p>Cilj sudoku zagonetke je postaviti brojeve između 1 i 9 na kvadratnu ploču dimenzija 9 × 9 tako da se u svakom retku, stupcu i 3 × 3 bloku nalazi svaki od devet brojeva.</p>
+<p>Metoda unakrsnog križanja radi na način da najprije izaberemo jedan od devet brojeva te, za svako njegovo pojavljivanje na ploči, prekrižimo odgovarajući redak, stupac i 3 × 3 blok. Nakon toga tražimo 3 × 3 blok u kojem taj broj još ne pojavljuje te u bloku postoji točno jedno moguće mjesto za taj broj. Tada taj broj zapišemo na to mjesto.</p>
+<p>Zadana je djelomično ispunjena ploča. Vaš je zadatak ponavljanjem unakrsnog križanja ispravno popuniti što više praznih polja.</p>
+<p>Pritom, početni raspored brojeva na ploči može biti ilegalan, odnosno neki se broj može više puta ponavljati u retku, stupcu ili 3 × 3 bloku. Također je moguće da za vrijeme rješavanja naiđete na situaciju da u neki blok uopće nije moguće postaviti broj. U oba slučaja potrebno je prijaviti grešku.</p></section>
+<section data-kind="input"><p>U svakom od devet redaka ulaza nalazi se točno devet znakova koji predstavljaju sudoku zagonetku. Svi će znakovi biti znamenke od 1 do 9 ili točka (’.’), koja označava prazno polje.</p></section>
+<section data-kind="output"><p>Ako je početni raspored ilegalan ili usred rješavanja naiđete na kontradikciju, ispišite riječ GRESKA.</p>
+<p>Inače, ispišite ploču u istom obliku u kojem je zadana, s popunjenim poljima čiju je vrijednost moguće odrediti ponavljanjem metode unakrsnog križanja.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">91.......
+..9......
+.......9.
+.........
+.........
+.........
+......2..
+.........
+.......7.
+</pre>
+<pre data-kind="sample-output">GRESKA
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">.1.....2.
+.........
+2........
+1........
+....2....
+.........
+.......1.
+....1....
+.....2...
+</pre>
+<pre data-kind="sample-output">.1.....2.
+...2.....
+2........
+1........
+....2....
+.........
+.......1.
+....1....
+..1..2...
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">524.378.9
+..6529473
+397864215
+219476358
+.439.572.
+765382941
+972658134
+63.2415.7
+451793682
+</pre>
+<pre data-kind="sample-output">524137869
+186529473
+397864215
+219476358
+843915726
+765382941
+972658134
+638241597
+451793682
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; The Croatian Programming Contest &gt; CPC 2022 J번</p></section>
+</article>

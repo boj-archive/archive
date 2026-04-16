@@ -1,0 +1,47 @@
+<article data-problem-id="22813" data-locale="en">
+<h1 data-kind="title">22813. Building a Space Station</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are a member of the space station engineering team, and are assigned a task in the construction process of the station. You are expected to write a computer program to complete the task.</p>
+<p>The space station is made up with a number of units, called <i>cells.</i> All cells are sphere-shaped, but their sizes are not necessarily uniform. Each cell is fixed at its predetermined position shortly after the station is successfully put into its orbit. It is quite strange that two cells may be touching each other, or even may be overlapping. In an extreme case, a cell may be totally enclosing another one. I do not know how such arrangements are possible.</p>
+<p>All the cells must be connected, since crew members should be able to walk from any cell to any other cell. They can walk from a cell A to another cell B, if, (1) A and B are touching each other or overlapping, (2) A and B are connected by a `corridor', or (3) there is a cell C such that walking from A to C, and also from B to C are both possible. Note that the condition (3) should be interpreted transitively.</p>
+<p>You are expected to design a configuration, namely, which pairs of cells are to be connected with corridors. There is some freedom in the corridor configuration. For example, if there are three cells A, B and C, not touching nor overlapping each other, at least three plans are possible in order to connect all three cells. The first is to build corridors A-B and A-C, the second B-C and B-A, the third C-A and C-B. The cost of building a corridor is proportional to its length. Therefore, you should choose a plan with the shortest total length of the corridors.</p>
+<p>You can ignore the width of a corridor. A corridor is built between points on two cells' surfaces. It can be made arbitrarily long, but of course the shortest one is chosen. Even if two corridors A-B and C-D intersect in space, they are not considered to form a connection path between (for example) A and C. In other words, you may consider that two corridors never intersect.</p></section>
+<section data-kind="input"><p>The input consists of multiple data sets. Each data set is given in the following format.</p>
+<pre>
+<i>n</i>
+<i>x</i><sub>1</sub> <i>y</i><sub>1</sub> <i>z</i><sub>1</sub> <i>r</i><sub>1</sub>
+<i>x</i><sub>2</sub> <i>y</i><sub>2</sub> <i>z</i><sub>2</sub> <i>r</i><sub>2</sub>
+...
+<i>x</i><sub><i>n</i></sub> <i>y</i><sub><i>n</i></sub> <i>z</i><sub><i>n</i></sub> <i>r</i><sub><i>n</i></sub>
+</pre>
+<p>The first line of a data set contains an integer <i>n</i>, which is the number of cells. <i>n</i> is positive, and does not exceed 100.</p>
+<p>The following <i>n</i> lines are descriptions of cells. Four values in a line are <i>x-</i>, <i>y-</i> and <i>z-</i>coordinates of the center, and radius (called <i>r</i> in the rest of the problem) of the sphere, in this order. Each value is given by a decimal fraction, with 3 digits after the decimal point. Values are separated by a space character.</p>
+<p>Each of <i>x</i>, <i>y</i>, <i>z</i> and <i>r</i> is positive and is less than 100.0.</p>
+<p>The end of the input is indicated by a line containing a zero.</p></section>
+<section data-kind="output"><p>For each data set, the shortest total length of the corridors should be printed, each in a separate line. The printed values should have 3 digits after the decimal point. They may not have an error greater than 0.001.</p>
+<p>Note that if no corridors are necessary, that is, if all the cells are connected without corridors, the shortest total length of the corridors is 0.000.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+10.000 10.000 50.000 10.000
+40.000 10.000 50.000 10.000
+40.000 40.000 50.000 10.000
+2
+30.000 30.000 30.000 20.000
+40.000 40.000 40.000 20.000
+5
+5.729 15.143 3.996 25.837
+6.013 14.372 4.818 10.671
+80.115 63.292 84.477 15.120
+64.095 80.924 70.029 14.881
+39.472 85.116 71.369 5.553
+0
+</pre>
+<pre data-kind="sample-output">20.000
+0.000
+73.834
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2003 Japan Domestic Contest D번</p></section>
+</article>

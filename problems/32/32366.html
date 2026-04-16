@@ -1,0 +1,51 @@
+<article data-problem-id="32366" data-locale="en">
+<h1 data-kind="title">32366. Swipe</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Swipe is a new mobile game that has recently exploded in popularity. In each level of Swipe, you are given 2 rows of integers that can be represented as arrays A and B of size N. The objective of Swipe is to beat each level by turning array A into array B.</p>
+<p>There are two swipe operations you can perform on array A.</p>
+<ul>
+<li>Swipe right: Select the subarray [ℓ, r] and set A<sub>i</sub> = A<sub>ℓ</sub> for all ℓ ≤ i ≤ r.</li>
+<li>Swipe left: Select the subarray [ℓ, r] and set A<sub>i</sub> = A<sub>r</sub> for all ℓ ≤ i ≤ r.</li>
+</ul>
+<p>For example, starting with array A = [0, 1, 2, 3, 4, 5], if we swipe right on [2, 4], we would obtain the array [0, 1, 2, 2, 2, 5]. If instead, we started with the same array A, and swiped left on [3, 5], we would obtain the array [0, 1, 2, 5, 5, 5]. Note that these arrays are 0-indexed.</p>
+<p>Unfortunately, the game is bugged and contains levels that are impossible to beat. Determine if it is possible to transform array A into array B. If it is possible, determine a sequence of swipe operations that transforms array A into array B.</p></section>
+<section data-kind="input"><p>The first line of input will consist of one positive integer N, representing the length of each of the two arrays of integers.</p>
+<p>The second line of input contains N space separated integers contained in array A.</p>
+<p>The third line of input contains N space separated integers contained in array B.</p></section>
+<section data-kind="output"><p>The first line of output will contain <code>YES</code> if there is a sequence of swipes that can transform array A into array B; otherwise, the first line of output will contain <code>NO</code>.</p>
+<p>If the first line of output is <code>YES</code>, the next line contains a non-negative integer K (K ≤ N), indicating the number of swipes.</p>
+<p>Each of the next K lines contain three space-separated values: D<sub>j</sub>, ℓ<sub>j</sub>, and r<sub>j</sub>. The value D<sub>j</sub> will be either <code>R</code> or <code>L</code>, indicating that the jth swipe is either a right or left swipe, respectively. The values ℓ<sub>j</sub> and r<sub>j</sub> indicate the left-end and right-end of the swipe where 0 ≤ ℓ<sub>j</sub> ≤ r<sub>j</sub> &lt; N.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+3 1 2
+3 1 1
+</pre>
+<pre data-kind="sample-output">YES
+1
+R 1 2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+1 2 4 3
+1 4 2 3
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+2 1 4 3
+2 1 4 3
+</pre>
+<pre data-kind="sample-output">YES
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2024 &gt; CCC 2024 Senior Division 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,38 @@
+<article data-problem-id="1800" data-locale="ko">
+<h1 data-kind="title">1800. 인터넷 설치</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>오늘 팀전을 다들 열심히 하시는 것을 보고 원장선생님은 세미나 실에 인터넷을 설치해 주기로 마음을 먹으셨다. 하지만 비 협조적인 코레스코 콘도는 원장님께서 학생들에게 인터넷 선을 연결하는 것에 대해서 일부에 대해 돈을 요구하였다.</p>
+<p>각각의 학생들의 번호가 1부터 N까지 붙여져 있다고 하면 아무나 서로 인터넷 선이 연결되어 있지 않다. P(P&lt;=10,000)개의 쌍만이 서로 이어 질수 있으며 서로 선을 연결하는데 가격이 다르다.</p>
+<p>1번은 다행히 인터넷 서버와 바로 연결되어 있어 인터넷이 가능하다. 우리의 목표는 N번 컴퓨터가 인터넷에 연결하는 것이다. 나머지 컴퓨터는 연결 되어 있거나 연결 안되어 있어도 무방하다.</p>
+<p>하지만 코레스코에서는 K개의 인터넷 선에 대해서는 공짜로 연결해주기로 하였다. 그리고 나머지 인터넷 선에 대해서는 남은 것 중 제일 가격이 비싼 것에 대해서만 가격을 받기로 하였다. 이때 원장선생님이 내게 되는 최소의 값을 구하여라.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 N(1 ≤ N ≤ 1,000), 케이블선의 개수 P(1 ≤ P ≤ 10,000), 공짜로 제공하는 케이블선의 개수 K(0 ≤ K &lt; N)이 주어진다. 다음 P개의 줄에는 케이블이 연결하는 두 컴퓨터 번호와 그 가격이 차례로 들어온다. 가격은 1 이상 1,000,000 이하다.</p></section>
+<section data-kind="output"><p>첫째 줄에 원장선생님이 내게 되는 최소의 돈을 출력한다. 만약 1번과 N번 컴퓨터를 잇는 것이 불가능 하다면 -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 7 1
+1 2 5
+3 1 4
+2 4 8
+3 2 3
+5 2 9
+3 4 7
+4 5 6</pre>
+<pre data-kind="sample-output">4</pre>
+</div>
+</section>
+<section data-kind="hint"><p>1-3 3-2 2-5을 이용하여 인터넷을 연결한다면 그 가격들은 4 3 9원이 나오게 된다.</p>
+<p>하지만 코레스코에서 1개의 케이블은 무상으로 주니까 9원짜리를 뺀 것 중 가장 큰 가격은 4가 된다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2007-2008 Season &gt; USACO January 2008 Contest &gt; Silver 3번</p><ul><li>문제를 번역한 사람: author9</li><li>문제의 오타를 찾은 사람: adream, clone_of_teacher, jh05013, kks227</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Telephone Lines</h1>
+<section data-kind="description"><p>Farmer John wants to set up a telephone line at his farm. Unfortunately, the phone company is uncooperative, so he needs to pay for some of the cables required to connect his farm to the phone system.</p>
+<p>There are N (1 &lt;= N &lt;= 1,000) forlorn telephone poles conveniently numbered 1..N that are scattered around Farmer John's property; no cables connect any them.  A total of P (1 &lt;= P &lt;= 10,000) pairs of poles can be connected by a cable; the rest are too far apart.</p>
+<p>The i-th cable can connect the two distinct poles A_i and B_i, with length L_i (1 &lt;= L_i &lt;= 1,000,000) units if used. The input data set never names any {A_i,B_i} pair more than once. Pole 1 is already connected to the phone system, and pole N is at the farm. Poles 1 and N need to be connected by a path of cables; the rest of the poles might be used or might not be used.</p>
+<p>As it turns out, the phone company is willing to provide Farmer John with K (0 &lt;= K &lt; N) lengths of cable for free. Beyond that he will have to pay a price equal to the length of the longest remaining cable he requires (each pair of poles is connected with a separate cable), or 0 if he does not need any additional cables.</p>
+<p>Determine the minimum amount that Farmer John must pay.</p></section>
+<section data-kind="input"><p>* Line 1: Three space-separated integers: N, P, and K</p>
+<p>* Lines 2..P+1: Line i+1 contains the three space-separated integers: A_i, B_i, and L_i</p></section>
+<section data-kind="output"><p>* Line 1: A single integer, the minimum amount Farmer John can pay. If it is impossible to connect the farm to the phone company, print -1.</p></section>
+<section data-kind="hint"><p>If pole 1 is connected to pole 3, pole 3 to pole 2, and pole 2 to pole 5 then Farmer John requires cables of length 4, 3, and 9. The phone company will provide the cable of length 9, so the longest cable needed has length 4.</p></section>
+</section>
+</article>

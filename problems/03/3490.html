@@ -1,0 +1,73 @@
+<article data-problem-id="3490" data-locale="en">
+<h1 data-kind="title">3490. Calculating Expressions on Turing Machine</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p><strong>Turing Machine</strong></p>
+<p><i>Turing Machine</i> (TM) was defined by mathematician Alan Turing in 1936. You probably expect all the Contest problems to be related to the same topic, so you may now wonder what the Turing Machine has in common with the Antique Theatre. The fact is that Alan Turing had a friend called Fred. And Fred's Grandmother was keen on Antique Tragedies. So we think it is a good idea to give you this problem as a remembrance of Alan Turing.</p>
+<p>Let us describe one particular TM: TM consists of two-way potentially infinite <i>tape</i>, read/write <i>head</i> and a <i>finite automaton</i> control unit. The tape is an infinite one-dimensional sequence of <i>fields</i>. Each field contains one symbol of an <i>alphabet</i> Sigma = {~,0,1,...,M}, where '~' is a special <i>blank</i> symbol. At each moment, there is just a finite number of fields not containing the blank symbol.</p>
+<p>The head is a device capable at each step of reading one symbol from the tape field above which it is positioned, writing another symbol on its place and moving one field to the left or right. As the tape is two-way potentially infinite, the movement is always possible.</p>
+<p>The control unit drives the head. At each time, it is in one state taken from Gamma = {0,1,...,N}. It starts in state 0. At each step the control unit considers its actual state gamma and the symbol under the head sigma. This information determines the symbol to be written on the tape sigma' in place of sigma, the next state to go gamma' and the direction delta (<code>R</code> or <code>L</code> for right or left) for the movement of the head.</p>
+<p>TM description (TMD) is a triple (M,N,P) where P is a set of rules. Each rule is a quintuple (gamma, sigma, sigma', gamma', delta) describing the behaviour of the machine in a particular situation as described in the preceding paragraph. If no rule exists for the current situation, the machine stops, i.e. the calculation is finished. Conflicting (with the same <i>gamma</i> and <i>sigma</i>) rules may not exist.</p>
+<p>In the text form, TMD starts with a line containing positive integers M and N. Then there is an arbitrary number of lines containing each one rule. The rule is described as gamma sigma sigma' gamma' delta, where gamma, sigma, sigma' and gamma' are integers ('~' should be coded as <code>-1</code> and delta from {<code>R</code>, <code>L</code>}, the symbols are separated by spaces. After the last rule, a line immediately follows which contains only the symbol '<code>-</code>'.</p>
+<p>When the machine starts there will be a finite string of symbols from Sigma starting under the head position and continuing to the right. All the remaining fields on the tape are blank.</p>
+<p>Theoretically, TM is equivalent to any general purpose computer. We ask you to at least partly demonstrate it --- you are to write a program generating TMD evaluating arbitrary Turing arithmetic expression (TAE) for any input values. TAE is defined in the following section.</p>
+<p><strong>Turing Arithmetic Expression</strong></p>
+<p>TAE is defined by the following grammar:</p>
+<ul>
+<li><i>TAE</i> -&gt; <i>expr</i></li>
+<li><i>expr</i> -&gt; <i>factor</i> | <i>expr</i> <code>+</code> <i>expr</i></li>
+<li><i>factor</i> -&gt; <code>(</code> <i>expr</i> <code>)</code> | <i>factor</i> <code>*</code> <i>factor</i> | <i>variable</i></li>
+<li><i>variable</i> -&gt; <code>1</code> | <code>2</code> | ... | <code>9</code></li>
+</ul>
+<p>The operators <code>+</code> resp. <code>*</code> operators stand for integer addition resp. multiplication modulo 10 (e.g. 238*17=6); multiplication takes precedence over addition. The syntactic element <i>variable</i> denotes the value of the first, second, etc. up to ninth integer written on the tape of the TM at start time</p>
+<p><strong>Task</strong></p>
+<p>Write a program that for each TAE outputs a TMD evaluating the TAE for any valid contents of the tape. A valid contents of the tape is a sequence of at most nine non-negative integers written left to write (most significant digit first) in a decimal notation using symbols <code>0</code>, ..., <code>9</code> and separated by one blank symbol. All the rest of the tape is blank, the head starts at the most significant digit of the first number. The magnitude of the integers is not specified. Example of a valid tape (underline indicates head position):</p>
+<p>... ~ ~ ~ ~ <u>1</u> 2 3 ~ 4 7 ~ 1 1 ~ ~ ~ ~ ...</p>
+<p>When the TM finished processing the tape should contain the result of the computation starting with the most significant digit under the head and continuing to the right until the first blank. No leading zeros are allowed. The contents of the rest of the tape is insignificant. For example, if the TAE was <code>(1+3)*2</code> and the tape contents as above, the correct answer would be (123+11).47 mod 10 = 8. The correct tape contents would be</p>
+<p>x x x <u>8</u> ~ x x x</p>
+<p>where x stands for any symbol.</p></section>
+<section data-kind="input"><p>The input consists of N cases. The first line of the input contains only positive integer N. Then follow the cases. Each case is described by one line, containing one valid TAE. The line is at most 1000 characters long, does not contain any characters other than <code>0</code>, <code>1</code>, ..., <code>9</code>, <code>(</code>, <code>)</code>, <code>*</code> and <code>+</code>, and is terminated by the newline character.</p></section>
+<section data-kind="output"><p>For each case, print valid TMD that evaluates the TAE for any valid tape contents. You can assume there will be always at least as many integers on the tape, as mentioned in the TAE.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+1
+2
+</pre>
+<pre data-kind="sample-output">9 2
+0 1 1 1 R
+0 2 2 1 R
+0 3 3 1 R
+0 4 4 1 R
+0 5 5 1 R
+0 6 6 1 R
+0 7 7 1 R
+0 8 8 1 R
+0 9 9 1 R
+1 1 1 2 L
+1 2 2 2 L
+1 3 3 2 L
+1 4 4 2 L
+1 5 5 2 L
+1 6 6 2 L
+1 7 7 2 L
+1 8 8 2 L
+1 9 9 2 L
+1 -1 -1 2 L
+-
+9 1
+0 1 1 0 R
+0 2 2 0 R
+0 3 3 0 R
+0 4 4 0 R
+0 5 5 0 R
+0 6 6 0 R
+0 7 7 0 R
+0 8 8 0 R
+0 9 9 0 R
+0 -1 -1 1 R
+-
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 1998 E번</p></section>
+</article>

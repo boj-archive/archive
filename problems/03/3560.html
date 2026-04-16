@@ -1,0 +1,56 @@
+<article data-problem-id="3560" data-locale="en">
+<h1 data-kind="title">3560. Kripke Model</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Testing and quality assurance are very time-consuming stages of software development process. Different techniques are used to reduce cost and time consumed by these stages. One of such techniques is software verification. <em>Model checking</em> is an approach to the software verification based on <em>Kripke models</em>.</p>
+<p>A <em>Kripke model</em> is a 5-tuple $(P, S, S_{0}, R, L)$, where $P$ is a finite set of atomic propositions, $S$ is a finite set of model's states, $S_{0} \subset S$ is a set of initial states, $R \subset S \times S$ is a transition relation, and $L \subset S \times P$ is a truth relation. In this problem we will not take initial states into account and relation $R$ will be a reflexive relation, so $R(s, s)$ will be true for all states $s \in S$.</p>
+<p>A <em>path</em> $\pi$ beginning in state $s$ in the Kripke model is an infinite sequence of states $s_0 s_1 \ldots$ such that $s_0=s$, and for each $i \ge 0$ the $(s_i, s_{i+1}) \in R$. </p>
+<p><em>Temporal logic</em> and its subset <em>Computational tree logic</em> (CTL) are used to describe propositions qualified in terms of time. Kripke models are often used to check properties, described in CTL. </p>
+<p>There are two types of formulae in CTL: <em>state formulae</em> and <em>path formulae</em>. The values of state and path formulae are evaluated for states and paths correspondingly.</p>
+<p>If $p \in P$ then $p$ is a state formula that holds in state $s$ iff $(s, p) \in L$. </p>
+<p>If $f$ is a path formula, then $\mathrm{\mathbf{A}} f$ and $\mathrm{\mathbf{E}} f$ are state formulae, where $\mathrm{\mathbf{A}}$ and $\mathrm{\mathbf{E}}$ are <em>path quantifiers</em>:</p>
+<ul>
+<li>$\mathrm{\mathbf{A}} f$ holds in a state $s$, iff $f$ holds for each path beginning in the state $s$;</li>
+<li>$\mathrm{\mathbf{E}} f$ holds in state $s$, iff there exists a path $\pi$, beginning in the state $s$, such that $f$ holds for $\pi$.</li>
+</ul>
+<p>If $f$ and $g$ are state formulae, then $\mathrm{\mathbf{G}} f$ and $f \mathrm{\mathbf{U}} g$ are path formulae, where $\mathrm{\mathbf{G}}$ and $\mathrm{\mathbf{U}}$ are <em>temporal operators</em>:</p>
+<ul>
+<li>$\mathrm{\mathbf{G}} f$ (Globally) holds for a path $\pi = s_0 s_1 \ldots$ iff  for each $i \ge 0$ the formula $f$ holds in the state $s_i$;</li>
+<li>$f \mathrm{\mathbf{U}} g$ (Until) holds for a path $\pi = s_0 s_1 \ldots$ if there exists $i \ge 0$ such that $f$ holds for each state in the range $s_0, s_1, \ldots, s_{i-1}$, and $g$ holds in state $s_i$;</li>
+</ul>
+<p><em>To verify</em> a property described by a state formula $f$ means to find all states, $f$ holds for. Verification of an arbitrary property is a pretty complex problem. Your problem is much easier --- you are to write a program that verifies a property described by a temporal logic formula $\mathrm{\mathbf{E}} (x \mathrm{\mathbf{U}} (\mathrm{\mathbf{A}} \mathrm{\mathbf{G}} y))$, where $x$ and $y$ are some atomic propositions.</p></section>
+<section data-kind="input"><p>The first line of the input file contains three positive integer numbers $n$, $m$ and $k$ --- number of states, transitions and atomic propositions ($1 \le n \le 10\,000$; $0 \le m \le 100\,000$; $1 \le k \le 26$).</p>
+<p>The following $n$ lines describe one state each. The state $i$ ($1 \le i \le n$) is described by $c_i$ --- a number of atomic propositions which are true for this state and a space-separated list of these atomic propositions ($0 \le c_i \le k$). Atomic propositions are denoted by first $k$ small English letters.</p>
+<p>Next $m$ lines describe transitions. Each of them contains two integer numbers $s$ and $t$ ($1 \le s, t \le n$; $s \ne t$) --- the transition from state $s$ to state $t$. The verified Kripke model contains implicit loop transitions $(s, s)$ for each state $s$ (they are not listed in the input file). No transition is listed in the input file twice.</p>
+<p>The last line of the input file contains the formula of the property to be verified. This formula always has the form <code>E(xU(AGy))</code>, where <code>x</code> and <code>y</code> are some atomic propositions.</p></section>
+<section data-kind="output"><p>The first line of the output file must contain the number of states for which the verified property holds. The following lines must contain the numbers of these states listed in increasing order.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 8 2
+1 a
+1 a
+2 a b
+1 b
+1 b
+1 a
+1 a
+1 2
+2 3
+3 4
+4 5
+5 3
+2 6
+6 7
+7 6
+E(aU(AGb))
+</pre>
+<pre data-kind="sample-output">5
+1
+2
+3
+4
+5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2009 K번</p></section>
+</article>

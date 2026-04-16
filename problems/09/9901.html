@@ -1,0 +1,57 @@
+<article data-problem-id="9901" data-locale="en">
+<h1 data-kind="title">9901. RNA</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>RNA is an important molecule in our body. The structure of an RNA molecule can be described by a pair (<i>S</i>, <i>P</i>) where</p>
+<ol>
+<li><i>S</i> = <i>s</i><sub>1</sub> <i>s</i><sub>2</sub> ... <i>s</i><sub><i>n</i></sub> and <i>P</i> = <i>p</i><sub>1</sub> <i>p</i><sub>2</sub> ... <i>p</i><sub><i>n</i></sub> for some positive integer <i>n</i> ≤ 450.</li>
+<li>Each element <i>s</i><sub><i>i</i></sub> of <i>S</i> is one of the letters <i>A</i>, <i>C</i>, <i>G</i>, <i>U</i>.</li>
+<li>Each element <i>p</i><sub><i>i</i></sub> of <i>P</i> is an asterisk, a left parenthesis, or a right parenthesis.</li>
+<li>Furthermore, the sequence <i>P</i> is a sequence of balanced parentheses. This means, after ignoring the asterisks (if any), each left parenthesis can be matched by a unique succeeding right parenthesis and each right parentheses can be matched by a unique preceding left parenthesis.</li>
+</ol>
+<p>For example, below shows two RNA structures: <i>A</i><sub>1</sub> = (<i>S</i><sub>1</sub>, <i>P</i><sub>1</sub>) (on the left) and <i>A</i><sub>2</sub> = (<i>S</i><sub>2</sub>, <i>P</i><sub>2</sub>) (on the right).</p>
+<pre>
+ACCCGAACUU   AAUAUCCCGAAU
+((**)*(*))   *(**)(**)*()
+</pre>
+<p>Given two RNA structures <i>A</i> = (<i>S</i>,<i>P</i>) and <i>A'</i> = (<i>S'</i>,<i>P'</i>), <i>A'</i> is called a substructure of <i>A</i> if there exist integer <i>i</i> ≤ <i>j</i> such that <i>S'</i> = <i>s</i><sub><i>i</i></sub> ... <i>s</i><sub><i>j</i></sub> and <i>P'</i> = <i>p</i><sub><i>i</i></sub> ... <i>p</i><sub><i>j</i></sub>. (Note that the parentheses of <i>P'</i> should be balanced since <i>A'</i> = (<i>S'</i>,<i>P'</i>) is an RNA structure.) For example, <i>A</i><sub>3</sub> = (<i>S</i><sub>3</sub>, <i>P</i><sub>3</sub>) which is</p>
+<pre>
+CCCG
+(**)
+</pre>
+<p>is a substructure of <i>A</i><sub>1</sub>, but <i>A</i><sub>4</sub> = (<i>S</i><sub>4</sub>, <i>P</i><sub>4</sub>) which is</p>
+<pre>
+ACCCGAACU
+((**)*(*)
+</pre>
+<p>is <b>not</b> a substructure of <i>A</i><sub>1</sub> because <i>P</i><sub>4</sub> is not a sequence of balanced parentheses.<br/>
+<br/>
+For two RNA structures <i>X</i> and <i>Y</i>, if <i>Z</i> is a substructure of both of them, <i>Z</i> is called a common substructure of <i>X</i> and <i>Y</i>, A longest common substructure is a common substructure with maximum length among all common substructures.<br/>
+<br/>
+For example, for the above <i>A</i><sub>1</sub> and <i>A</i><sub>2</sub>, their longest common substructure has length 5 and is</p>
+<pre>
+CCCGA
+(**)*
+</pre>
+<p>Note that the following example is not a common substructure of A1 and A2, because the parentheses are not balanced.</p>
+<pre>
+CCCGAA
+(**)*(
+</pre>
+<p>In this task, given two RNA structures of length at most 450, you are required to report the length of a longest common substructure.<br/>
+ </p></section>
+<section data-kind="input"><p>The input consists of 4 lines. The first two lines are the RNA sequence (first line) and the parenthesis sequence (second line) for the first RNA. The last two lines are the RNA sequence (third line) and the parenthesis sequence (fourth line) for the second RNA. Remember the length of each sequence is at most 450.<br/>
+ </p></section>
+<section data-kind="output"><p>The output contains a single integer which represents the length of a longest common substructure.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">ACCCGAACU
+((**)*(*))
+AAUAUCCCGAAU
+*(**)(**)*()
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (Singapore) &gt; NOI 2004 6번</p></section>
+</article>

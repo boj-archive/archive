@@ -1,0 +1,81 @@
+<article data-problem-id="5461" data-locale="ko">
+<h1 data-kind="title">5461. 고용</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>재현이는 초고층 건물인 "제2사과타워"를 짓기 위해 노동자들을 고용하고 있다. 1번부터 N번까지 총 N명의 노동자들이 지원했는데, i (1 ≤ i ≤ N)번째 노동자는 최저임금 S<sub>i</sub>를 가지고 있어 Si보다 크거나 같은 만큼의 임금을 받아야 하며, 또한 Q<sub>i</sub>라는 건설 자격증 레벨을 가지고 있다.</p>
+<p>최근 정부에서는 건설 자격증을 활성화하기 위해서, 노동자들의 임금을 항상 자격증 레벨에 비례하기 지급하게 하는 규정을 만들었다. 만약 A라는 노동자의 자격증 레벨이 Q<sub>a</sub>이고, B라는 노동자의 자격증 레벨이 Q<sub>b</sub>라면, A의 임금은 Q<sub>a</sub> * k, B의 임금은 Q<sub>b</sub> * k가 되어야 한다. 노동자들에게 지급하는 임금은 정수가 아닌 실수 범위여도 무방하다.</p>
+<p>재현이는 수중에 W달러를 가지고 있으며, 사실 재현이는 자격증에 대해서는 별로 관심이 없고 그저 건물을 빨리 짓고 싶기 때문에, 자격증 레벨과 상관없이 현재 자금 내에서 가장 많은 노동자들을 고용하고 싶어 한다. 만약 고용할 수 있는 노동자의 수가 같다면, 노동자들에게 최소 비용을 지급하는 고용 방안을 원하며, 노동자의 수와 비용이 같다면 어떤 방법이든지 상관 없다. 재현이를 도와, 고용할 수 있는 노동자의 최대 수와 그 때 고용해야 할 노동자를 구하여라.</p></section>
+<section data-kind="input"><p>표준 입력으로부터 다음의 데이터를 읽어야 한다:</p>
+<ul>
+<li>첫째 줄에는 N과 W가 주어진다.</li>
+<li>이후 N개 줄에 각 노동자의 정보가 주어진다. 이후 주어지는 정보의 i번째 줄에는 i번째 노동자의 최저임금 S<sub>i</sub>, 자격증 레벨 Q<sub>i</sub>가 주어진다.</li>
+</ul></section>
+<section data-kind="output"><p>표준 출력에 최대로 고용할 수 있는 노동자의 수 H를 출력하며, 이후 H개의 줄에 고용하고 싶어하는 노동자들의 번호를 출력한다. 노동자들의 번호는 제각기 달라야 하며 순서는 어떤 순서여도 상관없다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 100
+5 1000
+10 100
+8 10
+20 1
+</pre>
+<pre data-kind="sample-output">2
+2
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 4
+1 2
+1 3
+1 3
+</pre>
+<pre data-kind="sample-output">3
+1
+2
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 40
+10 1
+10 2
+10 3
+</pre>
+<pre data-kind="sample-output">2
+2
+3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2009 &gt; Day 1 2번</p><ul><li>문제를 번역한 사람: koosaga</li><li>문제의 오타를 찾은 사람: rdd6584</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Hiring</h1>
+<section data-kind="description"><p>You have to hire workers for a construction project. There are N candidates applying for the job, numbered from 1 to N inclusive. Each candidate k requires that if he is hired, he must be paid at least Sk dollars. Also, each candidate k has a qualification level Qk. The regulations of the construction industry require that you pay your workers in proportion to their qualification level, relative to each other. For example, if you hire two workers A and B, and QA = 3 * QB, then you have to pay worker A exactly three times as much as you pay worker B. You are allowed to pay your workers non-integer amounts of money. This even includes quantities that cannot be written with a finite number of digits in decimal form, such as a third or a sixth of a dollar.</p>
+<p>You have W dollars at hand and you want to hire as many workers as possible. You decide whom to hire and how much to pay them, but you have to meet the minimum salary requirements of those you choose to hire, and you have to obey the industry regulations. You also have to fit within your budget of W dollars.</p>
+<p>The nature of your project is such that the qualification level is completely irrelevant, so you are only interested in maximizing the number of workers without regard to their qualification level. However, if there is more than one way to achieve this, then you want to select the one where the total amount of money you have to pay your workers is as small as possible. In case there is more than one way to achieve this, then you are indifferent among these ways and you would be satisfied with any one of them.</p>
+<p>Write a program that, given the different salary requirements and qualification levels of the candidates, as well as the amount of money you have, determines which candidates you should hire. You must hire as many of them as possible and you must do so with as little money as possible, while complying with the industry regulations specified above. </p>
+<p>The maximum value of W does not fit in 32 bits. You have to use a 64-bit data type, such as long long in C/C++ or int64 in Pascal, in order to store the value of W in a single variable. Please see the technical info sheet for details.</p></section>
+<section data-kind="input"><p>Your program must read from standard input the following data:</p>
+<ul>
+<li>The first line contains the integers N and W, separated by a space.</li>
+<li>The next N lines describe the candidates, one candidate per line. The kth of these lines describes candidate number k and it contains the integers Sk and Qk, separated by a space.</li>
+</ul>
+<ul>
+<li>1 ≤ N ≤ 500,000 The number of candidates</li>
+<li>1 ≤ Sk ≤ 20,000 The minimum salary requirement of candidate k</li>
+<li>1 ≤ Qk ≤ 20,000 The qualification level of candidate k</li>
+<li>1 ≤ W ≤ 10,000,000,000 The amount of money available to you </li>
+</ul></section>
+<section data-kind="output"><p>Your program must write to standard output the following data:</p>
+<ul>
+<li>The first line must contain a single integer H, the number of workers that you hire.</li>
+<li>The next H lines must list the identifying numbers of the candidates you choose to hire (each of them a different number between 1 and N), one per line, in any order.</li>
+</ul></section>
+<section data-kind="hint"><p>Sample 1</p>
+<p>The only combination for which you can afford to hire two workers and still meet all the constraints is if you select workers 2 and 3. You can pay them 80 and 8 dollars respectively and thus fit in your budget of 100. </p>
+<p>Sample 2</p>
+<p>Here you can afford to hire all three workers. You pay 1 dollar to worker 1 and 1.50 dollars each to workers 2 and 3, and you manage to hire everyone with the 4 dollars that you have. </p>
+<p>Sample 3</p>
+<p>Here you cannot afford to hire all three workers, as it would cost you 60 dollars, but you can afford to hire any two of them. You choose to hire workers 2 and 3 because they would cost you the smallest sum of money, compared to the other two-worker combinations. You can pay 10 dollars to worker 2 and 15 dollars to worker 3 for a total of 25 dollars. If you were to hire workers 1 and 2 you would have to pay them at least 10 and 20 dollars respectively. If you were to hire 1 and 3, then you would have to pay them at least 10 and 30 dollars respectively.</p></section>
+</section>
+</article>

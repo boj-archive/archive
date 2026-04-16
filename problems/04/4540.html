@@ -1,0 +1,78 @@
+<article data-problem-id="4540" data-locale="ko">
+<h1 data-kind="title">4540. Q</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>큐에 들어있는 아이템과 큐 연산이 주어진다. 연산을 모두 수행한 이후에 큐에 들어있는 아이템을 구하는 프로그램을 작성하시오.</p>
+<p>큐 연산은 다음과 같은 형식이다.</p>
+<ul>
+<li>시작 위치 to 이동할 위치</li>
+</ul>
+<p>즉, 시작 위치에 있는 아이템을 이동할 위치로 옮기는 연산이다.</p>
+<p>예를 들어, 큐에 들어있는 아이템이 다음과 같은 경우를 생각해보자.</p>
+<p>Item1 Item2 Item3 Item4 Item5</p>
+<p>Item1의 위치가 1번 위치, Item2의 위치가 2번 위치 이다.</p>
+<p>5 to 2 연산을 수행한 후의 큐는 다음과 같다.</p>
+<p>Item1 Item5 Item2 Item3 Item4</p>
+<p>큐 연산 여러 개를 동시에 수행할 수도 있다. 예를 들어, 큐의 내용이 다음과 같을 때</p>
+<p>Item1 Item2 Item3 Item4 Item5 Item6 Item7 Item8</p>
+<p>다음과 같연 연산을 수행하면</p>
+<p>2 to 6; 6 to 3; 4 to 5; 5 to 2; 7 to 4; 8 to 1</p>
+<p>큐는 다음과 같이 된다.</p>
+<p>Item8 Item5 Item6 Item7 Item4 Item2 Item1 Item3</p>
+<p>큐 연산에 포함되지 않는 아이템은 모두 순서를 유지하고, 빈 위치로 이동하게 된다. 서로 다른 두 개의 큐 연산에 대해 시작 위치가 같거나, 이동할 위치가 같은 경우는 없다.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수가 주어진다. 각 테스트 케이스의 첫째 줄에는 아이템의 수 m과 큐 연산의 수 n이 주어진다. (1 ≤ m, n ≤ 20) 둘째 줄에는 큐에 들어있는 아이템의 이름이 주어진다. 이름은 알파벳과 숫자로 이루어져 있으며, 길이는 최대 8이다. 두 아이템의 이름이 같은 경우는 없다. 다음 n개 줄에는 큐 연산이 한 줄에 하나씩 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다, 입력으로 주어진 연산을 모두 수행한 뒤에 큐에 들어있는 원소를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+5 1
+alpha beta gamma delta epsilon
+5 2
+8 6
+a b c d e f g h
+2 6
+6 3
+4 5
+5 2
+7 4
+8 1
+3 2
+foo bar baz
+3 1
+1 3
+</pre>
+<pre data-kind="sample-output">alpha epsilon beta gamma delta
+h e f g d b a c
+baz bar foo
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2006 South Central USA  Regional Programming Contest 2번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: adh0463</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Q</h1>
+<section data-kind="description"><p>You've got a queue. And you just got to mess with it. </p>
+<p>Given a queue of items and a series of queue operations, return the resulting queue. </p>
+<p>Queue operations are defined as follows: </p>
+<p>starting-position to requested-position</p>
+<p>meaning one wants the item at the starting position to be moved to the requested position. So if the queue of items were: </p>
+<p>Item1 Item2 Item3 Item4 Item5</p>
+<p>(Item1 being in position 1, Item2 in position 2, etc.) </p>
+<p>after applying the queue operation: </p>
+<p>5 to 2 </p>
+<p>the resulting queue would be: </p>
+<p>Item1 Item5 Item2 Item3 Item4</p>
+<p>as Item5 (the item in position 5) was moved to position 2. Multiple queue operations are applied at the same time, however; e.g., given the queue of items: </p>
+<p>Item1 Item2 Item3 Item4 Item5 Item6 Item7 Item8</p>
+<p>If the following queue operations were applied: </p>
+<p>2 to 6; 6 to 3; 4 to 5; 5 to 2; 7 to 4; 8 to 1</p>
+<p>then the resulting queue would be: </p>
+<p>Item8 Item5 Item6 Item7 Item4 Item2 Item1 Item3</p>
+<p>As you can see, the queue operations are strictly enforced, with other items (not involved in queue operations) maintaining their order and moving to vacant positions in the queue. Note that no two queue operations will have the same starting-position or same requested-position defined. </p></section>
+<section data-kind="input"><p>Input to this problem will begin with a line containing a single integer x indicating the number of datasets. Each data set consists of three components:</p>
+<ol>
+<li>Start line – A single line, "m n" (1 &lt;= m, n &lt;= 20) where m indicates the number of items in the queue and n indicates the number of queue operations.</li>
+<li>Queue items – A line of short (between 1 and 8 characters) alphanumeric names for the items in the queue. Names are unique for a given data set and contain no whitespace.</li>
+<li>Queue operations – n lines of queue operations in the format "starting-position requested-position".</li>
+</ol></section>
+<section data-kind="output"><p>For each dataset, output the queue after the queue operations have been applied. Print the elements of the queue on a single line, starting from the first and ending with the last, with a single space separating each item. </p></section>
+</section>
+</article>

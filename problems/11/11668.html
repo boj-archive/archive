@@ -1,0 +1,59 @@
+<article data-problem-id="11668" data-locale="ko">
+<h1 data-kind="title">11668. 파이프 청소</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="7" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>린셰핑(Linköping)의 수도 시설은 복잡하다. 린셰핑 근교에는 지하수를 뽑는 수원지가 몇개 있다. 지하수는 파이프를 통해서 전달되는데, 파이프는 직선으로 한 수원지와 한 도시의 지점을 잇는다.</p>
+<p>파이프의 지하 깊이는 모두 같아서. 두 파이프가 교차하면 교차점을 만든다. 교차점에서는 정확히 두개의 파이프만이 만남을 보장한다. 수원지는 교차점으로 치지 않으며, 수원지에서는 0개 이상의 파이프가 출발할 수 있다.</p>
+<p>교차점에는 가끔 이물질이 막히는데, 이러한 이물질은 파이프에 큰 부담을 주어서 싱크홀 현상을 만든다. 최근 캠릿브지 대학의 연구에 의하면, 이러한 싱크홀을 본 린셰핑의 대학생들은 보통 인생의 회의를 느끼고, 공부를 그만두며, 결국 사회의 붕괴를 초래한다고 한다. 사회의 유지를 위해서, 린셰핑의 수도 시설 관리 기업인 Nordic Water Extraction and Redistribution Company (NWERC) 는 로봇을 설계했다. 로봇은 수원지에서 파이프로 집어넣을 수 있으며, 파이프를 한번 왔다갔다하면서 파이프에 있는 모든 교차점을 청소한다. 정부에서는, 교차점에서 로봇이 충돌하는 일을 막기 위해, 두 파이프가 만나는 교차점이 있다면, 오직 한 파이프만이 로봇을 포함할 수 있다는 규정을 만들었다.</p>
+<p>파이프를 청소하는 동안에는 수도 시설이 닫힌다 (이것도 정부 규정이다). 고로, NWERC는 한번의 로봇 청소만으로 모든 파이프를 청소하고자 한다. 당신은, 어떠한 파이프의 부분집합에 동시에 로봇을 삽입해서, 로봇들이 모든 교차점을 청소하고, 두 로봇이 충돌하는 일이 없는지를 판별하여야 한다.</p></section>
+<section data-kind="input"><p>입력은 다음과 같다.</p>
+<ul>
+<li>첫 번째 줄에는 w (1 ≤ w ≤ 1,000), p(1 ≤ p ≤ 1,000) 가 주어진다. w는 수원지의 개수, p는 파이프의 개수를 뜻한다.</li>
+<li>이후 w개의 줄에 x<sub>i</sub> and y<sub>i</sub> (−10 000 ≤ x, y ≤ 10 000) 가 주어진다. i번 수원지의 위치를 뜻한다. (수원지는 1부터 w까지 순서대로 번호가 붙어있다)</li>
+<li>이후 p개의 줄에 세 정수 s (1 ≤ s ≤ w), x, y (−10 000 ≤ x, y ≤ 10 000) 가 주어진다. 파이프가 s번 수원지에서 출발해서 (x, y)에서 종료함을 뜻한다.</li>
+</ul>
+<p>각각의 파이프는 1개의 수원지(=시작점) 만을 포함하며, 3개 이상의 파이프가 만나는 모든 점은 수원지다. 두 파이프는 많아야 1개의 교점을 가지며, 교점은 파이프의 끝점에 있을 수도 있다. 모든 파이프의 길이는 0 초과이다.</p></section>
+<section data-kind="output"><p>판별 결과에 따라 가능하면 "possible", 아니면 "impossible"을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+0 0
+0 2
+2 0
+1 2 3
+2 2 2
+3 0 3
+</pre>
+<pre data-kind="sample-output">impossible
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 3
+0 0
+0 10
+1 5 15
+1 2 15
+2 10 10
+</pre>
+<pre data-kind="sample-output">possible
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2015 C번</p><ul><li>문제를 만든 사람: Gregor Behnke</li><li>문제를 번역한 사람: koosaga</li><li>데이터를 추가한 사람: mym0404</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Cleaning Pipes</h1>
+<section data-kind="description"><p>Linköping has a quite complex water transport system. Around Linköping there are several wells from which water is drawn. The water is then transported to other locations using pipes. Each pipe is a straight canal from one of the wells to some location in the city.</p>
+<p>All the pipes are at the same depth under ground. Therefore, whenever two pipes cross, they form an intersection. Luckily the pipe system was constructed in such a way that exactly two pipes meet at each such intersection. The wells do not count as intersections. Any number of pipes (including zero or more than two) may originate at each well.</p>
+<p>The intersections pose a problem, since dirt (a mixture of lime and other “remains”) tends to get stuck there. This dirt causes the pipes to degrade and collapse, leading to the formation of large sink holes. Such sink holes have a mesmerising effect on the students in Linköping, causing them to neglect their studies and remain uneducated, which in the long run will lead to a collapse of not just the pipe system but of the very fabric of society. Therefore it is imperative that the pipes are regularly cleaned. The Nordic Water Extraction and Redistribution Company (NWERC) – which is in charge of Linköping’s waterpipes – has an ample fleet of robots to perform this task. A robot can be inserted into a pipe at the well where the pipe begins. The robot then goes through the pipe all the way to its end and cleans all intersections along the way. After reaching the end, the robot turns around and returns back to the well where it started. In order to prevent robot collisions, government regulations stipulate that whenever two pipes intersect, at most one of them may contain a robot.</p>
+<p>Since the whole water system has to be shut down while it is being cleaned (another government regulation), the NWERC would like to do the cleaning quickly, by using a single batch of cleaning robots, all started at the same time.</p>
+<p>Your task is to verify whether this can be done – i.e., whether we can simultaneously insert robots into a subset of the pipes in such a way that the robots will clean all intersections and there will be no risk of two robots colliding.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>one line with two integers w (1 ≤ w ≤ 1 000), the number of wells, and p (1 ≤ p ≤ 1 000), the number of pipes;</li>
+<li>w lines, the ith of which contains two integers x<sub>i</sub> and y<sub>i</sub> (−10 000 ≤ x, y ≤ 10 000), the position of well number i (the wells are numbered from 1 to w);</li>
+<li>p lines each with three integers s (1 ≤ s ≤ w), the well at which the pipe starts, and x and y (−10 000 ≤ x, y ≤ 10 000), the position at which the pipe ends.</li>
+</ul>
+<p>Each pipe will contain exactly one well, the one at which it starts. Any point shared by more than two pipes will be a well. Any two pipes share at most one common point. The common point of two pipes may be the endpoint of one or both of them. All pipes have positive length.</p></section>
+<section data-kind="output"><p>If it is possible to clean all intersections as described above, output “possible”. Otherwise, output “impossible”.</p></section>
+</section>
+</article>

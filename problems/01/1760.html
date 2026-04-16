@@ -1,0 +1,42 @@
+<article data-problem-id="1760" data-locale="ko">
+<h1 data-kind="title">1760. N-Rook</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>N-Queen 문제를 풀어본 일이 있을 것이다. 격자판에 N개의 Queen을 배치하되, 각 Queen이 서로를 공격할 수 없게 배치하려면 N은 최대 얼마까지 가능한지를 알아내는 문제이다.</p>
+<p>이번에는 Rook을 가지고 같은 문제를 풀어 보자. Rook은 격자판의 같은 열, 혹은 같은 행에 다른 말이 있을 경우, 그 말을 공격할 수 있는 말이다.</p>
+<p>다만, 이 경우에 문제가 그 가치를 확보하기 위해서는, 격자판을 약간 변형해야 한다. 격자판에 벽과 구덩이를 도입하자.</p>
+<p>벽을 사이에 두고 있는 두 Rook은, 서로 볼 수 없으므로, 서로 공격할 수가 없다. 물론 벽이 놓여 있는 격자에는 Rook을 놓을 수 없다.</p>
+<p>반면, 구덩이를 사이에 두고 있는 두 Rook은 서로 공격을 시도한다. (아마 공격 도중에 구덩이에 빠지겠지만.) 따라서 두 Rook이 구덩이를 사이에 두고 마주보도록 배치해서는 안 된다. 또, 구덩이를 파 놓은 격자에도 Rook을 놓을 수 없다.</p>
+<p>격자판의 모양이 주어졌을 때, Rook을 가장 많이 배치하기 위한 방법을 알아내는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 격자의 크기를 나타내는 두 자연수 N, M이 주어진다. 격자가 N행 M열로 이루어져 있다는 의미이다. (1 ≤ N, M ≤ 100) 둘째 줄부터는 격자의 모양을 나타내는 정보가 한 줄에 한 행씩 주어진다. 0은 빈 격자, 1은 구덩이가 파인 격자, 2는 벽이 놓인 격자를 의미한다.</p></section>
+<section data-kind="output"><p>첫째 줄에 배치할 수 있는 Rook의 최대 개수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4
+2 0 0 0
+2 2 2 1
+0 1 0 2
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>1행 2열과 3행 3열에 하나씩, 총 두 개의 Rook을 배치할 수 있다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2002 &gt; Day 2 5번 (수정)</p><ul><li>문제를 번역한 사람: author10</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Royal guards</h1>
+<section data-kind="description"><p>Once upon a time, there was a kingdom. It had everything a kingdom needs, namely a king and his castle. The ground-plan of the castle was a rectangle that was divided into M×N unit squares. Some of the squares are walls, some of them are free. We will call each of the free squares a room. The king of our kingdom was extremely paranoid, so one day he decided to make hidden pits (with alligators at the bottom) in some of the rooms.</p>
+<p>But this was still not enough. One week later, he decided to place as many guards as possible inside his castle. However, this won't be so simple. The guards are trained so that immediately after they see someone, they shoot at him. And so the king has to place the guards carefully, because if two guards would see each other, they would shoot at themselves! Also evidently the king can't place a guard into a room with a pit.</p>
+<p>Two guards in a room see each other, so each room may contain at most one guard. Two guards in different rooms see each other if and only if the squares corresponding to their rooms are in the same row or in the same column of the plan of the castle and there is no wall between them. (The guard can see only in four directions, much like a rook in chess.)</p>
+<p>Your task is to find out, how many guards can the king place inside his castle (according to the rules above) and to find one possible assignment of that many guards into the rooms.</p></section>
+<section data-kind="input"><p>The first line of the input file contains two numbers M, N, 1&lt;=M,N&lt;=200 - the dimensions of the ground-plan of the castle. The i-th of the following M lines contains N numbers a<sub>i,1</sub>, ..., a<sub>i,N</sub>, separated by single spaces, where:</p>
+<ul>
+<li>a<sub>i,j</sub>=0 means that the square is free (a room without a pit)</li>
+<li>a<sub>i,j</sub>=1 means that the square contains a pit</li>
+<li>a<sub>i,j</sub>=2 means that the square is a wall</li>
+</ul>
+<p>Note that the first coordinate of a square is the row and the second one is the column.</p></section>
+<section data-kind="output"><p>The first line of the output file should contain the maximum number K of guards the king may place inside his castle. The following K lines should contain one possible assignment of K guards into the free rooms of the castle so that no two guards would see each other.</p>
+<p>More precisely, the i-th of these lines should contain two integers r<sub>i</sub>, c<sub>i</sub> separated by a single space - the coordinates of the room where i-th guard will be placed (r<sub>i</sub> is the row and c<sub>i</sub> is the column).</p></section>
+<section data-kind="hint"><p><img alt="" src="./assets/1760/9e6a37df-168b-4b26-bec9-13172b6a43b1.gif"/></p></section>
+</section>
+</article>

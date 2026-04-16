@@ -1,0 +1,67 @@
+<article data-problem-id="5556" data-locale="ko">
+<h1 data-kind="title">5556. 타일</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 타일로 작품을 만드는 예술가이다. 크기가 N × N인 작품을 만들기 위해서 상근이는 1 × 1 타일을 사용한다. 색상은 빨강, 파랑, 노랑 중 하나이다. 작품은 가장 바깥쪽에 빨간색을 붙이고, 그 안쪽에 파란색을 붙이고, 그 안쪽에 노란색을 붙이는 방법으로 만든다. 이것을 N × N 정사각형이 가득 찰 때까지 반복한다. 타일 색은 바깥 쪽부터 순서대로 빨강, 파랑, 노랑, 빨강, 파랑, 노랑, ...이다.</p>
+<p>상근이의 놀라운 미적 감각을 질투하는 창영이는 작품에 K개 타일을 제거했다. 상근이는 새로운 타일을 구입하여, 제거된 부분에 새로운 타일을 붙이려고 한다.</p>
+<p>작품의 한 변의 크기 N, 창영이가 제거한 타일의 개수 K와 위치가 주어졌을 때, 제거된 타일의 색상을 구하는 프로그램을 작성하시오.</p>
+<p>예를 들어, N = 11인 경우 상근이의 작품은 다음과 같다.</p>
+<p><img alt="" src="./assets/5556/c309cb67-f38f-41aa-8547-c3b292bb81a9.png"/></p>
+<p>또, N = 16인 경우에는 아래와 같다.</p>
+<p><img alt="" src="./assets/5556/4d7d4ae6-a711-4115-8fb0-c0844b3c17ee.png"/></p></section>
+<section data-kind="input"><p>첫째 줄에 한 변의 길이 N이 주어진다. (1 ≤ N ≤ 10<sup>9</sup>) 둘째 줄에는 창영이가 제거한 타일의 개수 K가 주어진다. (1 ≤ K ≤ 1000) 다음 줄부터 K개 줄에는 창영이가 제거한 타일의 위치 a<sub>i</sub> b<sub>i</sub>가 제거한 순서대로 주어진다. (1 ≤ a<sub>i</sub> ≤ N, 1 ≤ b<sub>i</sub> ≤ N) 타일은 왼쪽에서 a<sub>i</sub>번째, 위에서 b<sub>i</sub>번째에 있다. 같은 타일을 두 번 이상 제거하는 경우는 없다.</p></section>
+<section data-kind="output"><p>창영이가 제거한 순서대로 타일의 색상을 출력한다. 빨간색은 1, 파란색은 2, 노란색은 3을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">11
+4
+5 2
+9 7
+4 4
+3 9
+</pre>
+<pre data-kind="sample-output">2
+3
+1
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">16
+7
+3 7
+5 2
+11 6
+15 2
+9 7
+8 12
+15 16
+</pre>
+<pre data-kind="sample-output">3
+2
+3
+2
+1
+2
+1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/5556/86ad92b0-7dee-4df2-9d35-8f9fa0967bee.png"/></p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2010/2011 예선 3번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">タイル (Tile)</h1>
+<section data-kind="description"><p>JOI 高校では， 1 × 1 の正方形のタイルを使って N × N の正方形の壁画を作り， 文化祭で展示することになった． タイルの色は，赤，青，黄の 3 種類である． 壁画のデザインは次の通りである． まず，最も外側の周に赤のタイルを貼り，その内側の周に青のタイルを貼る． さらにその内側の周に黄色のタイルを貼る． これを N × N の正方形が埋め尽くされるまで繰り返す． 用いるタイルの色は， 一番外側の周から順番に赤，青，黄，赤，青，黄，…である．</p>
+<p>文化祭が近づいてきたある日， 壁画のうち K 枚のタイルがはがれていることが判明した． そこで，新しいタイルを購入して，はがれた箇所に新しいタイルを貼ることにした．</p>
+<p>入力として壁画の一辺の長さ N と， はがれたタイルの枚数 K， K 枚のはがれたタイルの位置が与えられたとき， はがれたタイルの色を求めるプログラムを作成せよ．</p>
+<p>例えば，N = 11 の場合，11 × 11 の壁画のデザインは下図の通りである． </p>
+<p><img alt="" src="./assets/5556/c309cb67-f38f-41aa-8547-c3b292bb81a9.png"/></p>
+<p>また，N = 16 の場合，16 × 16 の壁画のデザインは下図の通りである． </p>
+<p><img alt="" src="./assets/5556/4d7d4ae6-a711-4115-8fb0-c0844b3c17ee.png"/></p></section>
+<section data-kind="input"><p>入力は全部で 2+K 行からなる． 1 行目には，壁画の一辺の長さ N （1 ≦ N ≦ 1000000000 = 10<sup>9</sup>）が， 2 行目には，はがれたタイルの枚数 K （1 ≦ K ≦ 1000）が書かれている． 2+i 行目（1 ≦ i ≦ K）には，2 つの整数 a<sub>i</sub> と b<sub>i</sub> （1 ≦ a<sub>i</sub> ≦ N, 1 ≦ b<sub>i</sub> ≦ N）が空白区切りで書かれており， i 枚目のはがれたタイルが， 左から ai 列目，上から bi 行目のタイルであることを表す．</p>
+<p>入力の 3 行目から 2+K 行目には同じタイルを表す行が重複して現れることはない． </p></section>
+<section data-kind="output"><p>出力は K 行からなる． 各行は 1 つの整数からなり， i 行目（1 ≦ i ≦ K）の整数は，i 枚目のはがれたタイルが赤のときは 1 を，青のときは 2 を，黄色のときは 3 を表す．</p></section>
+<section data-kind="hint"><p>入力例 1 において，11 × 11 の壁画は以下の図の通りである． 「×」は，はがれたタイルを表す．</p>
+<p><img alt="" src="./assets/5556/86ad92b0-7dee-4df2-9d35-8f9fa0967bee.png"/></p></section>
+</section>
+</article>

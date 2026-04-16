@@ -1,0 +1,49 @@
+<article data-problem-id="27552" data-locale="en">
+<h1 data-kind="title">27552. Tractor Paths</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer John has $N$ ($2\le N\le 2\cdot 10^5$) tractors, where the $i$th tractor can only be used within the inclusive interval $[\ell_i,r_i]$. The tractor intervals have left endpoints $\ell_1&lt;\ell_2&lt;\dots&lt;\ell_N$ and right endpoints $r_1&lt;r_2&lt;\dots&lt;r_N$. Some of the tractors are special.</p>
+<p>Two tractors $i$ and $j$ are said to be <em>adjacent</em> if $[\ell_i,r_i]$ and $[\ell_j,r_j]$ intersect. Farmer John can transfer from one tractor to any adjacent tractor. A <em>path</em> between two tractors $a$ and $b$ consists of a sequence of transfers such that the first tractor in the sequence is $a$, the last tractor in the sequence is $b$, and every two consecutive tractors in the sequence are adjacent. It is guaranteed that there is a path between tractor $1$ and tractor $N$. The length of a path is the number of transfers (or equivalently, the number of tractors within it minus one).</p>
+<p>You are given $Q$ ($1\le Q\le 2\cdot 10^5$) queries, each specifying a pair of tractors $a$ and $b$ ($1\le a&lt;b\le N$). For each query, output two integers:</p>
+<ul>
+<li>The length of any shortest path between tractor $a$ to tractor $b$.</li>
+<li>The number of special tractors such that there exists at least one shortest path from tractor $a$ to tractor $b$ containing it.</li>
+</ul></section>
+<section data-kind="input"><p>The first line contains $N$ and $Q$.</p>
+<p>The next line contains a string of length $2N$ consisting of Ls and Rs, representing the left and right endpoints in sorted order. It is guaranteed that for each proper prefix of this string, the number of Ls exceeds the number of Rs.</p>
+<p>The next line contains a bit string of length $N$, representing for each tractor whether it is special or not.</p>
+<p>The next $Q$ lines each contain two integers $a$ and $b$, specifying a query.</p></section>
+<section data-kind="output"><p>For each query, the two quantities separated by spaces.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 10
+LLLLRLLLLRRRRRRR
+11011010
+1 2
+1 3
+1 4
+1 5
+1 6
+1 7
+1 8
+2 3
+2 4
+2 5
+</pre>
+<pre data-kind="sample-output">1 2
+1 1
+1 2
+2 4
+2 3
+2 4
+2 3
+1 1
+1 2
+1 2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The $8$ tractor intervals, in order, are $[1, 5], [2, 10], [3, 11], [4, 12], [6, 13], [7, 14], [8, 15], [9, 16]$.</p>
+<p>For the $4$th query, there are three shortest paths between the $1$st and $5$th tractor: $1$ to $2$ to $5$, $1$ to $3$ to $5$, and $1$ to $4$ to $5$. These shortest paths all have length $2$.</p>
+<p>Additionally, every tractor $1,2,3,4,5$ is part of one of the three shortest paths mentioned earlier, and since $1,2,4,5$ are special, there are $4$ special tractors such that there exists at least one shortest path from tractor $1$ to $5$ containing it.</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2022-2023 Season &gt; USACO 2023 January Contest &gt; Platinum 1번</p></section>
+</article>

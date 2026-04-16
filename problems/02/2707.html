@@ -1,0 +1,58 @@
+<article data-problem-id="2707" data-locale="ko">
+<h1 data-kind="title">2707. 노말 정렬</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>평범한 방식으로 정렬을 하면, 숫자가 섞여 있는 문자열(string)은 원하는대로 잘 정렬되지 않는다. 예를 들면, xyz100은 xyz2에 앞서는 식으로 말이다. 어떤 프로그램에서는 문자열에 있는 숫자를 숫자로만 취급하여 정렬하는 '노말 정렬'을 사용한다. 다음은 노말 정렬된 예이다.</p>
+<p>XYZ001, XYZ2, XYZ003, XYZ08, XYZ23, XYZ100, XYZQ</p>
+<p>우리는 노말 정렬을 다음과 같은 두 가지 방법으로 확장하고자 한다.</p>
+<ol>
+<li>대소문자는 구분하지 않고 정렬한다. (대문자 취급)</li>
+<li>+,- 부호가 숫자 뒤에 등장하지 않으며, 숫자보다 앞에 등장하면 다음에 나오는 숫자의 일부라고 생각한다.</li>
+</ol>
+<p>예를 들면 123+456+7890은 3개의 숫자가 + 부호로 구분되어 있는 것이고, A+003은 A3과 같다.</p>
+<p>우리의 정렬을 하려면, (라이브러리 정렬 방식을 사용하지만) 비교 방법은 따로 작성해야 한다. 비교하는 부분을 작성하시오 (두 개의 출력가능한 공백이 없는 ASCII 문자 36~126를 입력으로 받는다)</p>
+<p>리턴값은 다음과 같다</p>
+<ul>
+<li>-1 : 첫 번째 문자열이 두 번째 문자열보다 앞서는 경우</li>
+<li>0: 두 문자열이 같은 순서인 경우</li>
+<li>1: 두 번째 문자열이 첫 번째 문자열보다 앞서는 경우</li>
+</ul></section>
+<section data-kind="input"><p>첫째 줄은 데이터 세트 수 N(1 ≤ N ≤ 1000)이 입력으로 들어온다. 각각의 데이터 세트는 한 줄로 구성되어 있으며, 공백으로 구분된 비교할 두 개의 문자열이다.</p></section>
+<section data-kind="output"><p>각각의 데이터 세트에 대해, -1, 0, 1 중 하나의 값을 공백으로 구분하여 한 줄 씩 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+x-3 X0001
+123-456-7890 123+456+7890
+xYz000123J XyZ+123j
+#$%^&amp;*[]- abcdefgh
+Abc47jKL+00123 ABC+47jkL123
+</pre>
+<pre data-kind="sample-output">-1
+1
+0
+-1
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2008 Greater New York Programming Contest F번</p><ul><li>문제를 번역한 사람: baekjoon, exupery</li><li>빠진 조건을 찾은 사람: portableangel</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Extended Normal Order Sort</h1>
+<section data-kind="description"><p>When sorted in standard order, strings with digits in them may not sort to where they are expected. For instance, xyz100 precedes xyz2. In some applications such as listing files, normal order sortmay be used where any string of digits in a character string is treated as a single digit with numerical value given by the digit string. For example, the following are in normal order:</p>
+<p>XYZ001, XYZ2, XYZ003, XYZ08, XYZ23, XYZ100, XYZQ</p>
+<p>We wish to extend normal order sort in two ways:</p>
+<ol>
+<li>Lower case and upper case letters sort the same (with the upper case value).</li>
+<li>If a plus (+) or minus (-) sign precedes a digit and does not follow a digit, it is considered part of the following number for sorting purposes.</li>
+</ol>
+<p>So 123+456+7890 are three numbers separated by plus signs but A+003 is the same as A3.</p>
+<p>To do our sort, we will use a library sort routine but we need to furnish a comparison routine. Write a comparison routine which takes as input two strings of printable, non-space ASCII characters (chr(33)-chr(126)) and returns:</p>
+<ul>
+<li>-1 if the first string should precede the second in extended normal order</li>
+<li>0 it the two strings are the same in extended normal order, or</li>
+<li>1 if the first string should follow the second in extended normal order.</li>
+</ul></section>
+<section data-kind="input"><p>The first line of input contains a single integer N, (1 ≤ N ≤ 1000) which is the number of data sets that follow. Each data set consists of a single line of input containing the two strings to be compared separated by a space.</p></section>
+<section data-kind="output"><p>For each data set, you should generate one line of output with the following values: The data set number as a decimal integer (start counting at one), a space and –1, 0 or 1 depending on whether the first string precedes, is the same as, or follows the second string in extended normal order.</p></section>
+</section>
+</article>

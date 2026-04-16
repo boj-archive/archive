@@ -1,0 +1,69 @@
+<article data-problem-id="2265" data-locale="ko">
+<h1 data-kind="title">2265. 거짓말쟁이</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>로빈슨 크루소가 탄 배는 폭풍우에 난파되었고, 그는 우여곡절 끝에 혼자서 한 섬에 도착하게 되었다. 그는 지치고 절망하였지만 불행 중 다행으로 어릴 때 들은 도착한 섬에 대한 전설을 아직도 생생히 기억할 수 있었다. 그 전설에 따르면 섬에는 선한 사람으로 구성된 종족과 악한 사람으로 구성된 종족이 살고 있다. 그는 살아남기 위해서 선한 종족과 악한 종족을 구별할 필요가 생겼는데, 그것이 그리 쉽지는 않았다. 사람들의 외모는 너무 비슷하여 그것으로 구별할 수가 없었다.</p>
+<p>아직도 희망이 완전히 사라진 것은 아니다. 그는 기억 속에서 다음과 같이 유용한 정보를 끄집어낼 수 있었다. 그 섬에 사는 사람들은 모두 서로 잘 알고 있어서, 각자는 어떤 사람이 선한 종족이고 어떤 사람이 악한 종족인지를 구별할 수 있다. 악한 종족 사람들은 자기 마음에 드는 질문에는 대답을 하지만, 그렇지 않으면 질문한 사람을 저주하여 죽일 수도 있다. 다행히도 어떤 사람에게 다른 사람이 선한 종족인지 아닌지를 묻는 질문은 악한 종족의 비위를 거스르는 것이 아니고 따라서 그 질문은 안전하다. 선한 종족 사람들은 모두 항상 참말만 하는 참말 쟁이고, 악한 종족 사람들은 모두 항상 거짓말만 하는 거짓말쟁이이다. 두 종족 사람의 수가 전설에 나와 있어서 미리 알고 있고, 수세기 동안 그 수는 변하지 않고 있다.</p>
+<p>로빈슨 크루소가 당신에게 도움을 청해왔다. 당신이 할 일은 그를 도와서 그의 질문에 대한 사람들의 대답을 보고 어떤 사람이 선한 종족이고 어떤 사람이 악한 종족인가를 알아내는 것이다.</p></section>
+<section data-kind="input"><p>첫 줄에는 세 정수 n, p<sub>1</sub>, p<sub>2</sub>가 입력된다. n은 로빈슨 크루소가 물은 질문의 수이고, p<sub>1</sub>, p<sub>2</sub>는 각각 선한 종족과 악한 종족 사람의 수이다. 그 후 n개의 줄 각각은 두 정수 x<sub>i</sub>, y<sub>i</sub>와 한 단어 a<sub>i</sub>가 입력된다. x<sub>i</sub>와 y<sub>i</sub>는 섬에 사는 사람의 번호이다. 섬에 사는 사람은 1부터 p<sub>1</sub>+p<sub>2</sub>까지 미리 번호가 매겨져 있다. a<sub>i</sub>는 yes이거나 no인데, x<sub>i</sub>가 말하기를 y<sub>i</sub>가 선한 종족 사람이라고 했다면, yes이고, 그렇지 않으면, no이다. x<sub>i</sub>와 y<sub>i</sub>는 같은 사람 일 수 도 있다. 왜냐하면, "당신은 선한 종족 사람이냐?"라고 물을 수 있기 때문이다. 서로 다른 두 줄에 있는 x<sub>i</sub>와 y<sub>i</sub> 그리고 x<sub>j</sub>와 y<sub>j</sub>가 서로 같을 수도 있는데, 그것은 로빈슨 쿠르소가 흥분하여 같은 사람에게 같은 질문을 했을 수 있기 때문이다. n은 1000이하의 음이 아닌 정수이고, p<sub>1</sub>과 p<sub>2</sub>는 모두 300 이하의 음이 아닌 정수이다. 또한, 모순되는 답변은 주어지지 않는다.</p></section>
+<section data-kind="output"><p>섬에 사는 사람을 모두 선한 종족과 악한 종족으로 분류할 만큼 충분한 정보가 주어져 있으면, 첫째 줄에 선한 종족 사람의 번호를 오름차순으로 출력한다. 만약, p<sub>1</sub> = 0이라 출력할 번호가 없으면, 아무것도 출력하지 않는다. 충분한 정보가 주어져있지 않은 경우에는 첫 줄에 "NO"라고 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 1 1
+1 2 no
+2 1 no
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 2 1
+1 1 yes
+2 2 yes
+3 3 yes
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 2 1
+1 2 yes
+2 3 no
+</pre>
+<pre data-kind="sample-output">1 2
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">5 4 3
+1 2 yes
+1 3 no
+4 5 yes
+5 6 yes
+6 7 no
+</pre>
+<pre data-kind="sample-output">3 4 5 6
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2002 in Kanazawa G번</p><ul><li>잘못된 데이터를 찾은 사람: doju</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">True Liars</h1>
+<section data-kind="description"><p>After having drifted about in a small boat for a couple of days, Akira Crusoe Maeda was finally cast ashore on a foggy island. Though he was exhausted and despaired, he was still fortunate to remember a legend of the foggy island, which he had heard from patriarchs in his childhood. This must be the island in the legend.</p>
+<p>In the legend, two tribes have inhabited the island, one is divine and the other is devilish; once members of the divine tribe bless you, your future is bright and promising, and your soul will eventually go to Heaven; in contrast, once members of the devilish tribe curse you, your future is bleak and hopeless, and your soul will eventually fall down to Hell.</p>
+<p>In order to prevent the worst-case scenario, Akira should distinguish the devilish from the divine. But how? They looked exactly alike and he could not distinguish one from the other solely by their appearances. He still had his last hope, however. The members of the divine tribe are truth-tellers, that is, they always tell the truth and those of the devilish tribe are liars, that is, they always tell a lie.</p>
+<p>He asked some of the whether or not some are divine. They knew one another very much and always responded to him ``faithfully'' according to their individual natures (i.e., they always tell the truth or always a lie). He did not dare to ask any other forms of questions, since the legend says that a devilish member would curse a person forever when he did not like the question. He had another piece of useful information: the legend tells the populations of both tribes. These numbers in the legend are trustworthy since everyone living on this island is immortal and none have ever been born at least these millennia.</p>
+<p>You are a good computer programmer and so requested to help Akira by writing a program that classifies the inhabitants according to their answers to his inquiries.</p></section>
+<section data-kind="input"><p>The input consists of one data set, each in the following fonnat:</p>
+<pre>
+<em>n</em> <em>p</em><sub>1</sub> <em>p</em><sub>2</sub>
+<em>x</em><sub>1</sub> <em>y</em><sub>1</sub> <em>a</em><sub>1</sub>
+<em>x</em><sub>2</sub> <em>y</em><sub>2</sub> <em>a</em><sub>2</sub>
+...
+<em>x</em><sub><em>i</em></sub> <em>y</em><sub><em>i</em></sub> <em>a</em><sub><em>i</em></sub>
+...
+<em>x</em><sub><em>n</em></sub> <em>y</em><sub><em>n</em></sub> <em>a</em><sub><em>n</em></sub>
+</pre>
+<p>The first line has three non-negative integers <em>n</em>, <em>p</em><sub>1</sub>, and <em>p</em><sub>2</sub>. <em>n</em> is the number of questions Akira asked. <em>p</em><sub>1</sub>and <em>p</em><sub>2</sub> are the populations of the divine and devilish tribes, respectively, in the legend. Each of the following <em>n</em> lines has two integers <em>x<sub>i</sub></em>, <em>y<sub>i</sub></em> and one word <em>a<sub>i</sub></em>. <em>x<sub>i</sub></em> and <em>y<sub>i</sub></em> are the identification numbers of inhabitants, each of which is between 1 and <em>p</em><sub>1</sub> + <em>p</em><sub>2</sub>, inclusive. <em>a<sub>i</sub></em> is either 'yes', if the inhabitant <em>x<sub>i</sub></em> said that the inhabitant <em>y<sub>i</sub></em> was a member of the divine tribe, or 'no', otherwise. Note that <em>x<sub>i</sub></em> and <em>y<sub>i</sub></em> can be the same number since "are you a member of the divine tribe?" is a valid question. Note also that two lines may have the same <em>x</em>'s and <em>y</em>'s since Akira was very upset and might have asked the same question to the same one more than once.</p>
+<p>You may assume that <em>n</em> is less than 1000 and that <em>p</em><sub>1</sub> and <em>p</em><sub>2</sub> are less than 300.</p></section>
+<section data-kind="output"><p>If it includes sumffient information to classify all the inhabitants, print the identification numbers of all the divine ones in ascending order, in a line.Otherwise, i.e., if a given data set does not include sufficient information to identify all the divine members, print 'NO' in a line.</p></section>
+</section>
+</article>

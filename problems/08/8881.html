@@ -1,0 +1,34 @@
+<article data-problem-id="8881" data-locale="en">
+<h1 data-kind="title">8881. Harvard</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/8881/d2d360dc-7129-45e0-a594-de72a5b921e8.png"/>The term “Harvard architecture” applies to a computer that has physically separate memories for instructions and data. The term originated with the Harvard Mark I computer, delivered by IBM in 1944, which used paper tape for instructions and relays for data.</p>
+<p>Some modern microcontrollers use the Harvard architecture – but not paper tape and relays! Data memory is organized in banks, each containing the same number of data items. Each data-referencing instruction has a byte offset f to a bank, and a bit a that is used to select the bank to be referenced. If a is 0, then bank 0 is referenced. If a is 1, then the value in a bank select register (BSR) identiﬁes the bank to be used. Assume each instruction takes the same time to execute, and there is an instruction that can set the BSR’s value.</p>
+<p>For example, suppose there are 4 banks of 8 bytes each. To access location 5, either use a single instruction with a = 0 and f = 5, or set the BSR to 0 in one instruction and then use an instruction with a = 1 and f = 5. The ﬁrst approach is faster since it does not require setting the BSR.</p>
+<p>Now suppose (with the same memory) the location to access is 20. Only one approach will work here: execute an instruction that sets the BSR to 2 (unless the BSR already has the value 2) and then use an instruction with a = 1 and f = 4.</p>
+<p>A program is a sequence of operations. Each operation is either</p>
+<ul>
+<li>a variable reference, written as Vi, where i is a positive integer, or</li>
+<li>a repetition, written as Rn &lt;program&gt; E, where n is a positive integer and &lt;program&gt; is an arbitrary program. This operation is equivalent to n sequential occurrences of &lt;program&gt;.</li>
+</ul>
+<p>Your problem is to determine the minimum running time of programs. In particular, given the number and size of the memory banks and a program to be executed, ﬁnd the minimum number of instructions (which reference memory location and possibly set the BSR) that must be executed to run the program. To do this you must identify a mapping of variables to memory banks that yields the smallest execution time, and report that execution time – that is, the number of memory references and BSR register settings required. The BSR’s value is initially undeﬁned, and changes only when an instruction explicitly sets its value.</p></section>
+<section data-kind="input"><p>The input consists of a single test case. A test case consists of two lines. The ﬁrst line contains two integers b and s, where 1 ≤ b ≤ 13 is the number of memory banks and 1 ≤ s ≤ 13 is the number of variables that can be stored in each memory bank. The second line contains a non-empty program with at most 1 000 space-separated elements (each Rn, Vi, and E counts as one element).</p>
+<p>You may assume the following:</p>
+<ul>
+<li>In a repetition Rn, the number of repetitions satisﬁes 1 ≤ n ≤ 10<sup>6</sup>.</li>
+<li>In a loop operation Rn &lt;program&gt; E, the loop body &lt;program&gt; is not empty.</li>
+<li>In a variable reference Vi, the variable index satisﬁes 1 ≤ i ≤ min(b · s, 13).</li>
+<li>The total number of variable references performed by an execution of the program is at most 10<sup>12</sup>.</li>
+</ul></section>
+<section data-kind="output"><p>Display the minimum number of instructions that must be executed to complete the program.</p>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 2
+V1 V2 V1 V1 V2
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; World Finals &gt; ACM-ICPC World Finals 2013 E번</p><ul><li>문제의 오타를 찾은 사람: portableangel</li></ul></section>
+</article>

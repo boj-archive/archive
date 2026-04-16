@@ -1,0 +1,109 @@
+<article data-problem-id="3882" data-locale="ko">
+<h1 data-kind="title">3882. 스무고개</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	어떤 방에 n개의 물건이 있고, 각 물건은 특징을 가지고 있다. 각 특징은 예 또는 아니오로 대답할 수 있는 질문이다.</p>
+<p>
+	특징은 총 종류가 m개가 있다. 이러한 특징을 이용하면 이 방에 있는 모든 물건을 설명할 수 있다. 즉, 모든 물건은 길이가 일정한 불리언 수열로 나타낼 수 있다. 모든 물체는 다른 물체와 적어도 한 특징이 다르다.</p>
+<p>
+	상근이는 어떤 물체를 확인하려고 한다. 따라서, 그 물체의 특징을 알고 있는 사람에게 질문을 할 것이다. 모든 질문은 특징 중 하나이고, 모든 답변은 예 또는 아니오이다. 상근이는 답변을 들은 후에 다음 질문을 고를 수 있다.</p>
+<p>
+	상근이는 질문은 하나 할 때 마다 100원씩 내야 한다. 주머니 사정이 넉넉하지 않은 상근이는 돈을 가능한 적게 내려고 한다. 상근이는 모든 물체의 특징을 알고 있다. 하지만, 찾으려고 하는 물체의 특징은 알고 있지 못한다. 따라서, 상근이는 질문을 하기 전에 전략을 세울 수 있다.</p>
+<p>
+	물체의 특징이 주어졌을 때, 최대 몇 번의 질문을 하면 모든 물체를 구별할 수 있는지 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>
+	입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스의 첫째 줄에는 특징의 개수 m과 물체의 개수 n이 주어진다. (0 &lt; m ≤ 11, 0 &lt; n ≤ 128) 다음 n개의 줄에는 각 물체의 특징이 주어진다. 특징은 길이가 m인 이진 문자열로 각 값은 1(예) 또는 0(아니오)이다. 두 물체의 특징이 같은 경우는 없다.</p></section>
+<section data-kind="output"><p>
+	각 테스트 케이스에 대해서, 최대 몇 번의 질문을 하면 모든 물체를 구별할 수 있는지 출력한다. 가능한 질문을 적게 해야 한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 1
+11010101
+11 4
+00111001100
+01001101011
+01010000011
+01100110001
+11 16
+01000101111
+01011000000
+01011111001
+01101101001
+01110010111
+01110100111
+10000001010
+10010001000
+10010110100
+10100010100
+10101010110
+10110100010
+11001010011
+11011001001
+11111000111
+11111011101
+11 12
+10000000000
+01000000000
+00100000000
+00010000000
+00001000000
+00000100000
+00000010000
+00000001000
+00000000100
+00000000010
+00000000001
+00000000000
+9 32
+001000000
+000100000
+000010000
+000001000
+000000100
+000000010
+000000001
+000000000
+011000000
+010100000
+010010000
+010001000
+010000100
+010000010
+010000001
+010000000
+101000000
+100100000
+100010000
+100001000
+100000100
+100000010
+100000001
+100000000
+111000000
+110100000
+110010000
+110001000
+110000100
+110000010
+110000001
+110000000
+0 0
+</pre>
+<pre data-kind="sample-output">0
+2
+4
+11
+9
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2009 in Tokyo H번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Twenty Questions</h1>
+<section data-kind="description"><p>Consider a closed world and a set of features that are defined for all the objects in the world. Each feature can be answered with “yes” or “no”. Using those features, we can identify any object from the rest of the objects in the world. In other words, each object can be represented as a fixed-length sequence of booleans. Any object is diﬀerent from other objects by at least one feature.</p>
+<p>You would like to identify an object from others. For this purpose, you can ask a series of questions to someone who knows what the object is. Every question you can ask is about one of the features. He/she immediately answers each question with “yes” or “no” correctly. You can choose the next question after you get the answer to the previous question.</p>
+<p>You kindly pay the answerer 100 yen as a tip for each question. Because you don’t have surplus money, it is necessary to minimize the number of questions in the worst case. You don’t know what is the correct answer, but fortunately know all the objects in the world. Therefore, you can plan an optimal strategy before you start questioning.</p></section>
+<section data-kind="input"><p>The input is a sequence of multiple datasets. Each dataset begins with a line which consists of two integers, m and n: the number of features, and the number of objects, respectively. You can assume 0 &lt; m ≤ 11 and 0 &lt; n ≤ 128. It is followed by n lines, each of which corresponds to an object. Each line includes a binary string of length m which represent the value (“yes” or “no”) of features. There are no two identical objects.</p></section>
+<section data-kind="output"><p>For each dataset, minimize the maximum number of questions by which every object is identifiable and output the result.</p></section>
+</section>
+</article>

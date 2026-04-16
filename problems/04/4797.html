@@ -1,0 +1,52 @@
+<article data-problem-id="4797" data-locale="ko">
+<h1 data-kind="title">4797. 화학</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>분자 M에 대한 화학식을 통해 어떤 원소로 이루어져 있는지 알 수 있다. 화학식은 다음과 같은 문법을 따른다.</p>
+<pre>
+M := G | M G
+G := S | S C
+S := A | '(' M ')'
+C := T | N E
+E := D | D E
+T := '2' | ... | '9'
+N := '1' | ... | '9'
+D := '0' | .. | '9'
+A := U | U L | U L L 
+U := 'A' | .. | 'Z'
+L := 'a' | .. | 'z'</pre>
+<p>카운트 C는 바로 앞에 있는 서브 그룹 S에 곱하는 수이다.</p>
+<p>예를 들어, H2O는 두 개의 H(수소)와 한 개의 O(산소) 원소로 이루어져 있다. 또, (Al2C2)3Na4는 3개의 Al(알루미늄), 6개의 C(탄소), 4개의 Na(나트륨)원소로 이루어져 있다.</p>
+<p>화학식이 주어졌을 때, 구성하고 있는 원소를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 한 줄로 이루어져 있고, 올바른 화학식이 주어진다. 각 줄은 100자를 넘지 않는다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 입력으로 주어진 화학식이 어떤 원소로 이루어져 있는지 예제 출력형식처럼 출력한다. 원소는 사전순으로 출력해야 하고, 원소의 앞에 붙는 수가 1인 경우는 생략해야 한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">H2O
+(AlC2)3Na4
+</pre>
+<pre data-kind="sample-output">2H+O
+3Al+6C+4Na
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2012 Rocky Mountain Regional Contest B번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>어색한 표현을 찾은 사람: bupjae</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Chemistry</h1>
+<section data-kind="description"><p>The chemical formula of a molecule M describes its atomic make-up. Chemical formulas obey the following grammar:</p>
+<pre>
+M := G | M G
+G := S | S C
+S := A | '(' M ')'
+C := T | N E
+E := D | D E
+T := '2' | ... | '9'
+N := '1' | ... | '9'
+D := '0' | .. | '9'
+A := U | U L | U L L 
+U := 'A' | .. | 'Z'
+L := 'a' | .. | 'z'</pre>
+<p>The count C represents a multiplier for the subgroup S that precedes it. For example, H2O has two H (hydrogen) and one O (oxygen) atoms, and (AlC2)3Na4 contains 3 Al (aluminum), 6 C (carbon) and 4 Na (sodium) atoms.</p></section>
+<section data-kind="input"><p>The input will contain data for one or more test cases. For each test case, there will be one line of input, containing a valid chemical formula. Each line will have no more than 100 characters.</p></section>
+<section data-kind="output"><p>For each line of input there will be one line of output which is the atomic decomposition of the chemical in the form of a sum as shown in the sample output. The atoms are listed in lexicographical order, and a count of 1 is implied and not explicitly written. There are no blank spaces in the output. All of the counts in the correct output will be representable in 32-bit signed integers.</p></section>
+</section>
+</article>

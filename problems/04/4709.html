@@ -1,0 +1,43 @@
+<article data-problem-id="4709" data-locale="en">
+<h1 data-kind="title">4709. Thunk and Plunk</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>A group of spelunkers are gathered at the top of a deep vertical shaft in a cave. They have enough rope to lower themselves down, but one of them has tossed a small stone down the shaft and heard the “plunk” of a stone landing in water. They don’t want to go down the shaft if the water there is deep, as there is then likely to be no exit from the bottom of the shaft that does not require swimming, and they are not equipped for diving in caves.</p>
+<p>They continue to drop stones down the shaft, listening for the “thunk” or “plunk” sounds of a stone hitting solid ground or water. They quickly establish that there is a mixture of both at the bottom of the shaft. But if the area covered by water is unbroken, they believe it is likely that the water is quite deep, though perhaps surrounded by a solid shelf. On the other hand, if there are “islands” of solid ground poking out of the water, then the water overall is unlikely to be deep and the shaft may be worth exploring.</p>
+<p>Given the locations where they have dropped the stones and the sound they have heard for each, determine if there is definite evidence of solid ground completely surrounded by water.</p>
+<p>Assume that the outer perimeter of the water-covered area is sharply defined (i.e., there is no confusion about what is water and what is land) and is “reasonably” smooth: all points on an island are at least one foot inside the the perimeter of the water, and for any two points A and B on the outer perimeter of the water such that a line segment between them does not touch water between A and B, the ground of the outer shore can extend inward no more than one foot inside the line AB.</p></section>
+<section data-kind="input"><p>The input consists of several test cases. Each case begins with a line containing a single integer N , indicating the number of stones dropped. For each case, 3 ≤ N ≤ 200. A zero value indicates the end of input. Following that line, there will be N lines, each containing</p>
+<p>x y s</p>
+<p>where x and y are floating point numbers in the range −100.0 . . . 100.0 and s is a single character, either ‘T’ for “thunk” or ‘P’ for “plunk”. x and y give the coordinates, measured in feet, of the place where the stone landed. There will be at least two “plunk”s in each test case.</p></section>
+<section data-kind="output"><p>For each test case, print a single line containing either the phrase</p>
+<p>There must be an island.</p>
+<p>if there is at least one “thunk” point that is definitely completely surrounded by water, or</p>
+<p>There might not be an island.</p>
+<p>if no such point exists.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8
+0 0 P
+1.0 7.0 T
+6.0 0 P
+0 6.0 P
+6.0 6.0 P
+2.5 4.0 P
+4.0 4.0 T
+4.0 2.0 P
+8
+1.0 7.0 T
+6.0 0 P
+0 6.0 P
+6.0 6.0 P
+2.5 4.0 P
+5.5 4.0 T
+4.0 2.0 P
+0
+</pre>
+<pre data-kind="sample-output">There must be an island.
+There might not be an island.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Atlantic Regional &gt; 2011 Mid-Atlantic Regional Programming Contest D번</p></section>
+</article>

@@ -1,0 +1,73 @@
+<article data-problem-id="18215" data-locale="en">
+<h1 data-kind="title">18215. Halting Problem</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A unique law is enforced in the Republic of Finite Loop. Under the law, programs that never halt are regarded as viruses. Releasing such a program is a cybercrime. So, you want to make sure that your software products always halt under their normal use.</p>
+<p>It is widely known that there exists no algorithm that can determine whether an arbitrary given program halts or not for a given arbitrary input. Fortunately, your products are based on a simple computation model given below. So, you can write a program that can tell whether a given program based on the model will eventually halt for a given input.</p>
+<p>The computation model for the products has only one variable x and N + 1 states, numbered 1 through N + 1. The variable x can store any integer value. The state N + 1 means that the program has terminated. For each integer i (1 ≤ i ≤ N), the behavior of the program in the state i is described by five integers a<sub>i</sub>, b<sub>i</sub>, c<sub>i</sub>, d<sub>i</sub> and e<sub>i</sub> (c<sub>i</sub> and e<sub>i</sub> are indices of states).</p>
+<p>On start of a program, its state is initialized to 1, and the value of x is initialized by x<sub>0</sub>, the input to the program. When the program is in the state i (1 ≤ i ≤ N), either of the following takes place in one execution step:</p>
+<ul>
+<li>if x is equal to a<sub>i</sub>, the value of x changes to x + b<sub>i</sub> and the program state becomes c<sub>i</sub>;</li>
+<li>otherwise, the value of x changes to x + d<sub>i</sub> and the program state becomes e<sub>i</sub>.</li>
+</ul>
+<p>The program terminates when the program state becomes N + 1.</p>
+<p>Your task is to write a program to determine whether a given program eventually halts or not for a given input, and, if it halts, to compute how many steps are executed. The initialization is not counted as a step.</p></section>
+<section data-kind="input"><p>The input consists of a single test case of the following format.</p>
+<pre>
+N x<sub>0</sub>
+a<sub>1</sub> b<sub>1</sub> c<sub>1</sub> d<sub>1</sub> e<sub>1</sub>
+.
+.
+.
+a<sub>N</sub> b<sub>N</sub> c<sub>N</sub> d<sub>N</sub> e<sub>N</sub></pre>
+<p>The first line contains two integers N (1 ≤ N ≤ 10<sup>5</sup>) and x<sub>0</sub> (−10<sup>13</sup> ≤ x<sub>0</sub> ≤ 10<sup>13</sup>). The number of the states of the program is N + 1. x<sub>0</sub> is the initial value of the variable x. Each of the next N lines contains five integers a<sub>i</sub>, b<sub>i</sub>, c<sub>i</sub>, d<sub>i</sub> and ei that determine the behavior of the program when it is in the state i. a<sub>i</sub>, b<sub>i</sub> and d<sub>i</sub> are integers between −10<sup>13</sup> and 10<sup>13</sup>, inclusive. c<sub>i</sub> and e<sub>i</sub> are integers between 1 and N + 1, inclusive.</p></section>
+<section data-kind="output"><p>If the given program eventually halts with the given input, output a single integer in a line which is the number of steps executed until the program terminates. Since the number may be very large, output the number modulo 10<sup>9</sup> + 7.</p>
+<p>Output −1 if the program will never halt.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 0
+5 1 2 1 1
+10 1 3 2 2
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 1
+0 1 4 2 3
+1 0 1 1 3
+3 -2 2 1 4
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 3
+1 -1 2 2 2
+1 1 1 -1 3
+1 1 4 -2 1
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">13 3
+15 -10 4 4 2
+19 0 4 4 3
+23 -20 4 4 1
+6 1 2 1 5
+6 17 3 -1 6
+3 2 9 4 7
+7 0 9 4 8
+11 -5 9 4 6
+6 1 7 1 10
+6 5 8 -8 11
+1 2 11 1 12
+6 1 14 2 13
+6 -4 11 1 12
+</pre>
+<pre data-kind="sample-output">26
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; ICPC 2019 Asia Yokohama Regional F번</p><p>Camp &gt; Petrozavodsk Programming Camp &gt; Winter 2020 &gt; Day 2: Greetings from Japan F번</p></section>
+</article>

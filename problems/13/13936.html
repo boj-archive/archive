@@ -1,0 +1,48 @@
+<article data-problem-id="13936" data-locale="en">
+<h1 data-kind="title">13936. Iron and Coal</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are many excellent strategy board games, and your favourite among them is called “Steel Age”. It offers many different paths to victory but you prefer the blood-and-fire-strategy: build as many soldiers as possible and club your opposition into submission. To be able to build soldiers you need two resources: iron ore and coal.</p>
+<p>The board consists of different cells numbered from 1 to n which can contain resources. The rules for moving from one cell to another are rather complicated: if you can move from cell A to cell B, it does not always mean that you can also move from B to A. For example, if two cells are connected by a river, then you may be able to move downstream, but not upstream, so long as you didn’t invent a steam engine; however, it still could be possible to reach the upstream cell by using roads and taking a detour over other cells.</p>
+<p>At the beginning of the game you own only one such cell, where all your settlers are located. At every move you are allowed to move an arbitrary number of settlers from a cell to one of its accessible neighbours. By moving your settlers into a cell for the first time, you “claim” it. Every claimed cell will bind one settler, which has to stay in this cell until the end of the game. However, there is no need to leave a settler in your initial cell because it is where your palace is located and thus the cell stays claimed for all time.</p>
+<p>Your goal is to claim at least one cell containing the resource “iron ore” and at least one cell with resource “coal” in order to be able to build soldiers. What is the minimal number of settlers you need to reach this goal?</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with three integers n (2 ≤ n ≤ 10<sup>5</sup> ), the number of cells on the playing field, m (1 ≤ m &lt; n), the number of cells containing iron ore, and k (1 ≤ k &lt; n), the number of cells containing coal.</li>
+<li>One line with m distinct integers o<sub>1</sub>, . . . , o<sub>m</sub> (1 ≤ o<sub>i</sub> ≤ n for all 1 ≤ i ≤ m), where o<sub>1</sub>, . . . , o<sub>m</sub> are the IDs of cells with iron ore.</li>
+<li>One line with k distinct integers c<sub>1</sub>, . . . , c<sub>k</sub> (1 ≤ c<sub>i </sub>≤ n for all 1 ≤ i ≤ k), where c<sub>1</sub>, . . . , c<sub>k</sub> are the IDs of cells with coal.</li>
+<li>n lines describing the topology of the board. The j-th line of this block specifies the accessible neighbours of the j-th cell and consists of the following integers:
+	<ul>
+<li>One integer 0 ≤ a ≤ 10, the number of cells accessible from cell j.</li>
+<li>a distinct integers b<sub>1</sub>, . . . , b<sub>a</sub> (1 ≤ b<sub>i</sub> ≤ n, b<sub>i</sub> ≠ j for all 1 ≤ i ≤ a), the IDs of the cells accessible from cell j.</li>
+</ul>
+</li>
+</ul>
+<p>It is guaranteed, that no cell contains both resources, iron ore and coal. At the beginning of the game you own only the cell with ID 1.</p></section>
+<section data-kind="output"><p>Output the minimum number of settlers needed to claim at least one cell with coal and at least one cell with iron ore. Output “impossible” if it is impossible to own both, coal and iron ore.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 1 1
+2
+3
+1 2
+2 3 1
+1 1
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 1 1
+2
+3
+1 2
+1 1
+2 1 2
+</pre>
+<pre data-kind="sample-output">impossible
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2016 I번</p></section>
+</article>

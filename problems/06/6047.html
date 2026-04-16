@@ -1,0 +1,46 @@
+<article data-problem-id="6047" data-locale="en">
+<h1 data-kind="title">6047. Cow Hopscotch</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The cows have reverted to their childhood and are playing a game similar to human hopscotch. Their hopscotch game features a line of N (3 &lt;= N &lt;= 250,000) squares conveniently labeled 1..N that are chalked onto the grass.</p>
+<p>Like any good game, this version of hopscotch has prizes!  Square i is labeled with some integer monetary value V_i (-2,000,000,000 &lt;= V_i &lt;= 2,000,000,000). The cows play the game to see who can earn the most money.</p>
+<p>The rules are fairly simple:</p>
+<p>A cow starts at square "0" (located just before square 1; it has no monetary value).</p>
+<p>She then executes a potentially empty sequence of jumps toward square N. Each square she lands on can be a maximum of K (2 &lt;= K &lt;= N) squares from its predecessor square (i.e., from square 1, she can jump outbound to squares 2 or 3 if K==2).</p>
+<p>Whenever she wishes, the cow turns around and jumps back towards square 0, stopping when she arrives there. In addition to the restrictions above (including the K limit), two additional restrictions apply:</p>
+<p>She is not allowed to land on any square she touched on her outbound trip (except square 0, of course).</p>
+<p>Except for square 0, the squares she lands on during the return trip must directly precede squares she landed on during the outbound trip (though she might make some larger leaps that skip potential return squares altogether).</p>
+<p>She earns an amount of money equal to the sum of the monetary values of all the squares she jumped on. Find the largest amount of cash a cow can earn.</p>
+<p>By way of example, consider this six-box cow-hopscotch course where K has the value 3:</p>
+<pre>
+Square Num:    0      1      2      3      4      5      6
+             +---+  +---+  +---+  +---+  +---+  +---+  +---+
+             |///|--|   |--|   |--|   |--|   |--|   |--|   |
+             +---+  +---+  +---+  +---+  +---+  +---+  +---+
+     Value:    -      0      1      2     -3      4      5</pre>
+<p>One (optimal) sequence Bessie could jump (shown with respective bracketed monetary values) is: 1[0], 3[2], 6[5], 5[4], 2[1], 0[0] would yield a monetary total of 0+2+5+4+1+0=12.</p>
+<p>If Bessie jumped a sequence beginning with 0, 1, 2, 3, 4, ... then she would be unable to return since she could not legally jump back to an untouched square.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: Two space separated integers: N and K</li>
+<li>Lines 2..N+1: Line i+1 contains a single integer: V_i</li>
+</ul>
+<p> </p></section>
+<section data-kind="output"><ul>
+<li>Line 1: A single line with a single integer that is the maximum amount of money a cow can earn</li>
+</ul>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 3
+0
+1
+2
+-3
+4
+5
+</pre>
+<pre data-kind="sample-output">12
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2009-2010 Season &gt; USACO US Open 2010 Contest &gt; Gold 1번</p></section>
+</article>

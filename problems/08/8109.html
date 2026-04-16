@@ -1,0 +1,46 @@
+<article data-problem-id="8109" data-locale="en">
+<h1 data-kind="title">8109. Word Equalizing</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are given two words x, y and finite series of words (w<sub>1</sub>, w<sub>2</sub>, ..., w<sub>k</sub>). An operation w ⊕w<sub>i</sub> means a connection (concatenation) of word w with another word w<sub>i</sub> (1 ≤ i ≤ k), i.e. is writing a word w<sub>i</sub> just after the word w.</p>
+<p>We want to verify if the words x and y can be equalized with words from the given series. The question is whether it is possible to extend the words x and y with words from the series in order to produce two identical words.</p>
+<p>The words <code>abba</code> and <code>ab</code> can be equalized with the words from the series: <code>baaabad aa badccaa cc</code>. In this purpose to the word <code>abba</code> we should add: <code>aa</code> and <code>badccaa</code>, and to the word <code>ab</code> — firstly <code>baaabad</code>, then <code>cc</code>, and finally <code>aa</code>. In both cases we result in the same word: <code>abbaaabadccaa</code>.</p>
+<p>Write a program that:</p>
+<ul>
+<li>reads from the standard input a length k of a given series of words, then descriptions of two words x and y as well as descriptions of the words from the series: (w<sub>1</sub>, w<sub>2</sub>, ..., w<sub>k</sub>),</li>
+<li>verifies whether the words x and y can be equalized with the words from the given series; if it is possible it finds the minimal number of operations ⊕, which are necessary,</li>
+<li>write this number to the standard output.</li>
+</ul></section>
+<section data-kind="input"><p>In the first line of the standard input there is written a positive integer k, k ≤ 40. This is the length of the series (w<sub>1</sub>, w<sub>2</sub>, ..., w<sub>k</sub>). In the second and the third line there are descriptions of the words x and y. In the following k lines there are descriptions of the succeeding words in the series (w<sub>1</sub>, w<sub>2</sub>, ..., w<sub>k</sub>)) — each description in a separate line. A description of the word consists of a natural number, which is the length of the word, and a word itself written as a series of characters. The number and the word are separated by a single space. Each word consists only of small English letters from <code>a</code> to <code>z</code> and its length is not greater than 2,000. The sum of lengths of all given words is not greater than 5,000.</p></section>
+<section data-kind="output"><p>To the standard output there should be written:</p>
+<ul>
+<li>one nonnegative integer, the minimal number of operations ⊕, which are necessary to equalize given words x and y,</li>
+<li>or the word <code>NIE</code> (which means “no” in Polish), if it is not possible to equalize the words.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+4 abba
+2 ab
+7 baaabad
+2 aa
+7 badccaa
+2 cc
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+1 a
+2 ab
+2 bb
+2 ab
+2 ba
+2 aa
+</pre>
+<pre data-kind="sample-output">NIE
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 1995/1996 &gt; Stage 3 4번</p></section>
+</article>

@@ -1,0 +1,45 @@
+<article data-problem-id="11808" data-locale="ko">
+<h1 data-kind="title">11808. 마리오와 사악한 키노피오</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>마리오는 사악한 쿠파로부터 피치 공주를 구하기 위해 동분서주한다. 그러나 어떤 스테이지를 클리어하더라도, 어떤 작은 버섯 인간(키노피오)이 공주는 다른 성에 있다고 말할 뿐이었다. 마리오는 이 키노피오가 굉장히 사악한 존재이고, 단지 재미를 위해 마리오를 최대한 먼 성으로 보내려는 것이 틀림없다고 의심한다.</p>
+<p>마리오의 세계는 N개의 노드를 가진 트리(N-1개의 간선이 존재하며, 연결 그래프이고, 각 노드는 1부터 N까지의 번호를 가짐)의 형태이다.(어째서?) 각 노드에는 성이 하나씩 존재하며, 각 간선은 하나의 스테이지를 의미한다. 마리오는 트리의 루트 노드에서 여행을 시작하여, 트리 위에서 이동하며(같은 정점이나 간선을 여러 번 지날 수 있다) 만나는 성마다 키노피오의 지시에 따라 피치 공주를 찾아 헤맨다. 스테이지 하나를 진행할 때는 일정한 시간이 소요된다(이 시간은 양쪽 방향에서 동일하다).</p>
+<p>키노피오는 K개의 서로 다른 성을 택하며(루트 노드는 선택하지 않는다), 마리오는 이 성들을 반드시 주어진 순서에 따라 방문해야만 한다. 마리오는 반드시 여행을 루트 노드에서 시작하여, 루트 노드에서 끝내야 한다. 마리오는 항상 성으로 이동할 때마다 최단 경로를 통해서만 움직인다. 키노피오가 K개의 성을 뽑는 경우에 따라 마리오가 여행을 하는 데 걸리는 최장 시간은 얼마인가?</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 테스트 케이스의 개수 T가 주어진다. (1 ≤ T ≤ 100)</p>
+<p>각 테스트 케이스의 첫 번째 줄에는 2개의 정수 N, K가 주어지며, (2 ≤ N ≤ 1,000) (1 ≤ K ≤ 100) (1 ≤ K ≤ N - 1) N은 성의 개수이고 K는 키노피오가 선택할 성의 개수이다.</p>
+<p>다음 N-1개의 줄에 걸쳐서 2~N번 노드의 정보가 순서대로 주어진다. 각 줄마다 2개의 정수 P<sub>i,</sub> C<sub>i</sub>가 주어지며, (1 ≤ P<sub>i</sub> ≤ N ) (0 ≤ C<sub>i</sub> ≤ 100,000) 각각 해당 노드의 부모 노드 번호와, 부모와 자신 사이의 스테이지를 지나는 데 소요되는 시간을 의미한다.</p>
+<p>항상 루트 노드는 1번 노드이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 한 줄에 걸쳐 “Case n:”의 양식과 함께 답을 출력한다. n은 테스트 케이스의 번호를 의미하며, 1부터 시작한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+3 1
+1 5
+1 3
+4 2
+1 5
+1 3
+3 2
+5 3
+1 5
+1 3
+3 2
+3 10
+</pre>
+<pre data-kind="sample-output">Case 1: 10
+Case 2: 20
+Case 3: 46
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>세 번째 테스트 케이스의 경우, 키노피오가 5, 2, 4번 성을 순서대로 뽑으면 가능하다. 4, 2, 5번도 가능하다.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2014 Arab Collegiate Programming Contest J번</p><ul><li>문제를 번역한 사람: kks227</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Mario and Evil Toad</h1>
+<section data-kind="description"><p>Mario is trying to save Princess Peach from the evil Bowser. But at the end of every level, a small mushroom guy called Toad tells him that she is at a different castle. Mario suspects that Toad is actually evil, and keeps sending Mario to the furthest castle possible just for fun.</p>
+<p>Mario’s world can be modeled as a tree with N nodes (a tree of N nodes is a connected graph with N -1 edges, nodes are numbered from 1 to N ), where each node represents a castle, and each edge represents a level. Mario starts his journey at the root of the tree, and travels around the tree (possibly passing the same nodes and edges several times) looking for the Princess in castles, according to the directions of Toad. It takes Mario a certain amount of time to cross a level (and it is the same in both direction).</p>
+<p>Toad picks K distinct castles (the root isn’t one of them), and Mario must visit them in the exact given order (Mario must start and end his tour at the root). Mario always takes the shortest path when going from one node to another. What is the maximum possible duration of Mario’s journey if Toad had picked the worst possible K castles?</p></section>
+<section data-kind="input"><p>Your program will be tested on one or more test cases. The first line of the input will be a single integer T (1 ≤ T ≤ 100) representing the number of test cases. Followed by T test cases. Each test case starts with a line containing 2 integers N and K (2 ≤ N ≤ 1,000) (1 ≤ K ≤ 100) (1 ≤ K ≤ N - 1) representing the total number of castles in the tree and the number of castles Mario has to visit. Followed by N -1 lines, each line describes the nodes 2 to N . Each line will contain 2 integers P<sub>i</sub> and C<sub>i</sub> (1 ≤ Pi ≤ N ) (0 ≤ C<sub>i</sub> ≤ 100,000) representing the parent of the i-th node (i starts from 2 here) and the time it takes to pass the edge connecting the current node to its parent. Node 1 is the root of the tree.</p></section>
+<section data-kind="output"><p>For each test case print a single line containing “Case n:” (without quotes) where n is the test case number (starting from 1) followed by a space, followed by the maximum duration for Mario’s journey.</p></section>
+<section data-kind="hint"><p>For the third test case, one of the possible lists that Toad could have given Mario is following: 5, 2, 4.</p></section>
+</section>
+</article>

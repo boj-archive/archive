@@ -1,0 +1,95 @@
+<article data-problem-id="4978" data-locale="en">
+<h1 data-kind="title">4978. Twirl Around</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Let's think about a bar rotating clockwise as if it were a twirling baton moving on a planar surface surrounded by a polygonal wall (see Figure 1).</p>
+<p><img alt="" src="./assets/4978/a1307b46-d60b-4d1e-b086-51be226785bf.png"/></p>
+<p>Figure 1. A bar rotating in a polygon</p>
+<p>Initially, an end of the bar (called "end A") is at (0,0), and the other end (called "end B") is at (0,L) where L is the length of the bar. Initially, the bar is touching the wall only at the end A.</p>
+<p>The bar turns fixing a touching point as the center. The center changes as a new point touches the wall.</p>
+<p>Your task is to calculate the coordinates of the end A when the bar has fully turned by the given count R.</p>
+<p><img alt="" src="./assets/4978/385b0877-d2d5-4783-8215-0f5fdd621257.png"/></p>
+<p>Figure 2. Examples of turning bars</p>
+<p>In Figure 2, some examples are shown. In cases (D) and (E), the bar is stuck prematurely (cannot rotate clockwise anymore with any point touching the wall as the center) before R rotations. In such cases, you should answer the coordinates of the end A in that (stuck) position.</p>
+<p>You can assume the following:</p>
+<p>When the bar's length L changes by ε (|ε| &lt; 0.00001), the final (x,y) coordinates will not change more than 0.0005.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets. The number of datasets is no more than 100. The end of the input is represented by "0 0 0".</p>
+<p>The format of each dataset is as follows:</p>
+<pre>
+L R N
+X<sub>1</sub> Y<sub>1</sub>
+X<sub>2</sub> Y<sub>2</sub>
+...
+X<sub>N</sub> Y<sub>N</sub></pre>
+<p>L is the length of the bar. The bar rotates 2π× R radians (if it is not stuck prematurely). N is the number of vertices which make the polygon.</p>
+<p>The vertices of the polygon are arranged in a counter-clockwise order. You may assume that the polygon is simple, that is, its border never crosses or touches itself.</p>
+<p>N, X<sub>i</sub> and Y<sub>i</sub> are integer numbers; R and L are decimal fractions. Ranges of those values are as follows:</p>
+<ul>
+<li>1.0 ≤ L ≤ 500.0,</li>
+<li>1.0 ≤ R ≤ 10.0,</li>
+<li>3 ≤ N ≤ 100,</li>
+<li>-1000 ≤ X<sub>i</sub> ≤ 1000,</li>
+<li>-1000 ≤ Y<sub>i</sub> ≤ 1000,</li>
+<li>X<sub>1</sub> ≤ -1,  Y<sub>1</sub> = 0,</li>
+<li>X<sub>2</sub> ≥ 1,  Y<sub>2</sub> = 0.</li>
+</ul></section>
+<section data-kind="output"><p>For each dataset, print one line containing x- and y-coordinates of the final position of the end A, separated by a space. The value may contain an error less than or equal to 0.001. You may print any number of digits after the decimal point.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4.0 2.0 8
+-1 0
+5 0
+5 -2
+7 -2
+7 0
+18 0
+18 6
+-1 6
+4.0 2.0 4
+-1 0
+10 0
+10 12
+-1 12
+4.0 1.0 7
+-1 0
+2 0
+-1 -3
+-1 -8
+6 -8
+6 6
+-1 6
+4.0 2.0 6
+-1 0
+10 0
+10 3
+7 3
+7 5
+-1 5
+5.0 2.0 6
+-1 0
+2 0
+2 -4
+6 -4
+6 6
+-1 6
+6.0 1.0 8
+-1 0
+8 0
+7 2
+9 2
+8 4
+11 4
+11 12
+-1 12
+0 0 0
+</pre>
+<pre data-kind="sample-output">16.0 0.0
+9.999999999999998 7.4641016151377535
+0.585786437626906 -5.414213562373095
+8.0 0.0
+6.0 0.0
+9.52786404500042 4.0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2007 Japan Domestic Contest E번</p></section>
+</article>

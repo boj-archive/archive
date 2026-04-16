@@ -1,0 +1,71 @@
+<article data-problem-id="20880" data-locale="en">
+<h1 data-kind="title">20880. Bilda ord</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Fatimeh studerar sitt hemspråk som använder det arabiska alfabetet. Just nu sitter hon med en övning där hon ska svara på hur många sätt hon kan bilda ett ord med de givna bokstäverna i uppgiften.</p>
+<p>Om det hade varit på svenska kunde övningen ha se ut så här:</p>
+<p>r M e a</p>
+<p>Eftersom fyra bokstäver är givna vet Fatimeh att hon måste testa $4*3*2*1 = 24$ permutationer. Men eftersom bokstaven M är "stor" så vet vi att den måste placeras i ordets början. Med det villkoret kan bara $6$ ord bildas, exempelvis $Mera$, men inte $raMe$. I det arabiska alfabetet har man inte stora och små bokstäver på samma sätt, men man har andra regler om var i ordet bokstaven kan förekomma, även i relation till andra bokstäver. </p>
+<p>I denna uppgift antar vi att det finns två typer av restriktioner: Antingen måste en bokstav komma precis före någon annan bokstav, eller så kan en bokstav bara stå på vissa positioner. Exempel på dessa regler och den notation vi använder finns i följande tabell:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Regel</strong></th>
+<th><strong>Notation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bokstav $B$ måste stå på på plats $1$ eller plats $4$</td>
+<td><code>B@01,04</code></td>
+</tr>
+<tr>
+<td>Bokstav $D$ måste direkt föregå $C$ eller $B$</td>
+<td><code>D:CB</code></td>
+</tr>
+</tbody>
+</table>
+<p>Skriv ett program som beräknar på hur många sätt som $N$ olika bokstäver (för enkelhets skull kallade A, B, C,... etc.) kan placeras ut, givet ett antal regler av dessa två typer. </p></section>
+<section data-kind="input"><p>På första raden står två heltal, antalet bokstäver $N$ och antalet regler $K$. Därefter följer $K$ rader vardera beskrivande en regel enligt notationen ovan. En viss bokstav kan inte stå först i mer än en regel av vardera typen. Observera att alla platsnummer skrivs med två siffror.</p></section>
+<section data-kind="output"><p>Programmet ska skriva ut ett heltal: antalet sätt bokstäverna kan placeras ut. Svaret kommer alltid att understiga 10 miljoner.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2\le N\le 15$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 2
+B@01,04
+D:CB
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 2
+B@02
+A:BC
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 2
+B@02
+A:C
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">8 4
+E@02,08,05
+A:CEF
+A@05,02,03
+C:ABCDH
+</pre>
+<pre data-kind="sample-output">918
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2017 &gt; Qualification 4번</p><ul><li>문제를 만든 사람: Arash Rouhani</li></ul></section>
+</article>

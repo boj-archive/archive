@@ -1,0 +1,88 @@
+<article data-problem-id="2404" data-locale="ko">
+<h1 data-kind="title">2404. 단위 분수로 분할</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>분수 중에서 분자가 1이고 분모가 양수인 것을 단위분수라고 한다. 분수 p/q를 유한개의 단위분수의 합으로 나타내었을 때 p/q를 단위분수로 분할했다고 말한다. 예를 들면 2/3는 1/2 + 1/6으로 분할 할 수 있다. 분할에서 더하기의 순서만 바뀐 것은 고려하지 않는다. 예를 들면 1/6 + 1/2와 1/2 + 1/6은 같은 분할로 본다.</p>
+<p>네 개의 양의정수 p, q, a, n이 주어졌을 때 다음 두 조건을 만족하는 p/q의 분할의 개수를 구하여라.</p>
+<ol>
+<li>n개 이하의 단위분수의 합으로 나타내야 한다.</li>
+<li>분할을 이루는 단위분수의 분모의 크기의 곱은 a보다 작거나 같아야 한다.</li>
+</ol>
+<p>예를 들어 만약 (p, q, a, n)이 (2, 3, 120, 3)일 때 답은 4가 되어야 한다.</p>
+<p>2/3 = 1/3 + 1/3 = 1/2 + 1/6 = 1/4 + 1/4 + 1/6 = 1/3 + 1/6 + 1/6</p></section>
+<section data-kind="input"><p>첫째 줄에 양의 정수 p, q, a, n이 입력된다. (1 ≤ p, q ≤ 800, 1 ≤ a ≤ 12000, 1 ≤ n ≤ 7)</p></section>
+<section data-kind="output"><p>첫째 줄에 문제의 조건을 만족하는 분할의 개수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3 120 3
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 3 300 3
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 3 299 3
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">2 3 12 3
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">2 3 12000 7
+</pre>
+<pre data-kind="sample-output">42
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">54 795 12000 7
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="7">
+<pre data-kind="sample-input">2 3 300 1
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="8">
+<pre data-kind="sample-input">2 1 200 5
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+<div data-kind="sample" data-index="9">
+<pre data-kind="sample-input">2 4 54 2
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2004 Japan Domestic Contest C번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Unit Fraction Partition</h1>
+<section data-kind="description"><p>A fraction whose numerator is 1 and whose denominator is a positive integer is called a unit fraction. A representation of a positive rational number p/q as the sum of finitely many unit fractions is called a partition of p/q into unit fractions. For example, 1/2 + 1/6 is a partition of 2/3 into unit fractions. The difference in the order of addition is disregarded. For example, we do not distinguish 1/6 + 1/2 from 1/2 + 1/6.</p>
+<p>For given four positive integers p, q, a, and n, count the number of partitions of p/q into unit fractions satisfying the following two conditions.</p>
+<ul>
+<li>The partition is the sum of at most n many unit fractions.</li>
+<li>The product of the denominators of the unit fractions in the partition is less than or equal to a.</li>
+</ul>
+<p>For example, if (p,q,a,n) = (2,3,120,3), you should report 4 since</p>
+<p><img alt="" src="./assets/2404/a49492ef-0d22-4ac1-81e4-bbbc0517f9c4.gif"/></p>
+<p>enumerates all of the valid partitions.</p></section>
+<section data-kind="input"><p>The input is a sequence of at most 200 data sets followed by a terminator.</p>
+<p>A data set is a line containing four positive integers p, q, a, and n satisfying p,q &lt;= 800, a &lt;= 12000 and n &lt;= 7. The integers are separated by a space.</p>
+<p>The terminator is composed of just one line which contains four zeros separated by a space. It is not a part of the input data but a mark for the end of the input.</p></section>
+<section data-kind="output"><p>The output should be composed of lines each of which contains a single integer. No other characters should appear in the output.</p>
+<p>The output integer corresponding to a data set p, q, a, n should be the number of all partitions of p/q into at most n many unit fractions such that the product of the denominators of the unit fractions is less than or equal to a.</p></section>
+</section>
+</article>

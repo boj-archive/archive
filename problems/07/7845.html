@@ -1,0 +1,57 @@
+<article data-problem-id="7845" data-locale="en">
+<h1 data-kind="title">7845. ACM Computer Factory</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>As you know, all the computers used for ACM contests must be identical, so the participants compete on equal terms. That is why all these computers are historically produced at the same factory.</p>
+<p>Every ACM computer consists of $P$ parts. When all these parts are present, the computer is ready and can be shipped to one of the numerous ACM contests.</p>
+<p>Computer manufacturing is fully automated by using $N$ various machines. Each machine removes some parts from a half-finished computer and adds some new parts (removing of parts is sometimes necessary as the parts cannot be added to a computer in arbitrary order). Each machine is described by its performance (measured in computers per hour), input and output specification.</p>
+<p>Input specification describes which parts must be present in a half-finished computer for the machine to be able to operate on it. The specification is a set of $P$ numbers 0, 1 or 2 (one number for each part), where 0 means that corresponding part must not be present, 1 -- the part is required, 2 -- presence of the part doesn't matter.</p>
+<p>Output specification describes the result of the operation, and is a set of $P$ numbers 0 or 1, where 0 means that the part is absent, 1 -- the part is present.</p>
+<p>The machines are connected by very fast production lines so that delivery time is negligibly small compared to production time.</p>
+<p>After many years of operation the overall performance of the ACM Computer Factory became insufficient for satisfying the growing contest needs. That is why ACM directorate decided to upgrade the factory.</p>
+<p>As different machines were installed in different time periods, they were often not optimally connected to the existing factory machines. It was noted that the easiest way to upgrade the factory is to rearrange production lines. ACM directorate decided to entrust you with solving this problem.</p></section>
+<section data-kind="input"><p>Input file contains integers $P, N$, then $N$ descriptions of the machines. The description of $i$th machine is represented as by $2P + 1$ integers $Q_i, S_{i,1}, S_{i,2}, \dots , S_{i,P}, D_{i,1}, D_{i,2}, \dots , D_{i,P}$, where $Q_i$ specifies performance, $S_{i, j}$ -- input specification for part $j$, $D_{i, k}$ -- output specification for part $k$. </p></section>
+<section data-kind="output"><p>Output the maximum possible overall performance, then $M$ -- number of connections that must be made, then $M$ descriptions of the connections. Each connection between machines $A$ and $B$ must be described by three positive numbers $A$ $B$ $W$, where $W$ is the number of computers delivered from $A$ to $B$ per hour.</p>
+<p>If several solutions exist, output any of them.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 \le P \le 10, 1 \le N \le 50, 1 \le Q_i \le 10000$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4
+15  0 0 0  0 1 0
+10  0 0 0  0 1 1
+30  0 1 2  1 1 1
+3   0 2 1  1 1 1
+</pre>
+<pre data-kind="sample-output">25 2
+1 3 15
+2 3 10
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 5
+5   0 0 0  0 1 0
+100 0 1 0  1 0 1
+3   0 1 0  1 1 0
+1   1 0 1  1 1 0
+300 1 1 2  1 1 1
+</pre>
+<pre data-kind="sample-output">4 5
+1 3 3
+3 5 3
+1 2 1
+2 4 1
+4 5 1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 2
+100  0 0  1 0
+200  0 1  1 1
+</pre>
+<pre data-kind="sample-output">0 0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Far Eastern Russia Regional Contest &gt; NEERC Far-Eastern Subregional 2005 G번</p></section>
+</article>

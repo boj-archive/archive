@@ -1,0 +1,44 @@
+<article data-problem-id="1702" data-locale="ko">
+<h1 data-kind="title">1702. 고속도로</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>서울 내의 고속도로 도로망의 이용 요금이 빠르게 증가하고 있다. 때문에 최적의 경로를 찾는 것이 실제 문제로 제기되고 있다. 고속도로 도로망은 두 도시간의 양방향 도로들로 구성되어 있다. 각각의 도로에 대해 도로 이용요금과 도로를 지나가는데 걸리는 시간이 알려져 있다.</p>
+<p>경로는 여행하는데 이용하는 도로들을 나열한 것을 의미한다. 경로상의 총 이동시간은 경로상의 도로들을 지나가는데 걸리는 시간의 합을 의미한다. 또한 경로상의 총 요금은 이동하는 도로들의 이용요금의 총합을 말한다. 그리고 경로상의 총 이용시간이 적을수록, 이용요금이 적을수록 더 좋은 경로가 된다. 즉, 어떤 경로가 다른 경로보다 좋다는 말은 이 경로가 다른 경로보다 빠르고 이용요금이 적다는 것을 의미한다. 우리는 어떠한 경로가 다른 어떤 경로보다도 좋은 경로일 때 이를 최적의 경로라 부른다. 하지만 항상 이러한 최적의 경로가 존재하는 것은 아니다.</p>
+<p>예를 들어, 아래의 그림과 같은 고속도로 도로망이 있다고 하자. 각각의 도로는 요금과 이동하는데 걸리는 시간을 나타내는 한 쌍의 숫자로 구성되어진다,</p>
+<p><img alt="" src="./assets/1702/46bdadf9-1394-441f-9c13-f2876bc0f38e.PNG"/></p>
+<p>그리고 도시 1에서 도시 4로 가는데는 총 4가지 경로가 존재한다. 4가지 경로에 대해 총 이동시간과 요금을 계산하여 보면 1-2-4(요금 4, 시간 5), 1-3-4(요금 4, 시간 5), 1-2-3-4(요금 6, 시간 4), 1-3-2-4(요금 4, 시간 10)이 된다.</p>
+<p>그리고 여기서 경로 1-3-4와 1-2-4가 경로 1-3-2-4보다 좋은 것을 알 수 있다. 이 도로망에서는 효율적인 요금-시간 쌍이 두 가지 존재한다. 요금 4, 시간 5(경로 1-2-4, 1-3-4), 요금 6, 시간 4(경로 1-2-3-4). 만약 요금을 많이 내더라도 빠른 길을 원한다면 경로 1-2-3-4를 선택하면 되고 반대로 시간은 조금 더 걸리더라도 요금을 적게 내고 싶으면 경로 1-3-4 또는 1-2-4를 선택하면 된다.</p>
+<p>문제는 고속도로 도로망에 대한 정보가 주어지면 시작 도시에서 끝 도시까지 연결하는 효율적인 경로를 계산하는 것이다. 우리는 단지 서로 다른 효율적인 비용-시간 쌍의 개수만 출력하면 된다.</p>
+<p>문제는 지역들이 노드로 구성된 그래프가 주어졌을 때 원샘이 원하는 지역 간의 거리를 신속히 알려주는 것이다.</p></section>
+<section data-kind="input"><p>첫째 줄에 도시의 개수 n(1≤n≤100), 도로의 개수 m(1≤m≤300), 시작 도시 s, 도착 도시 e가 주어진다. (1≤s,e≤n, s≠e) 그 다음부터 m개의 줄에 도로에 대한 정보가 주어지는데 한 줄에 한 도로의 양 끝점 p, r(1≤p,r≤n, p≠r)과 요금 c(0≤c≤100), 그리고 시간 t(0≤t≤100)이 주어진다. 두 개 도시 사이에는 한 개 이상의 도로가 존재할 수 있다.</p></section>
+<section data-kind="output"><p>첫 줄에 서로 다른 효율적인 비용-시간 쌍의 개수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 5 1 4
+2 1 2 1
+3 4 3 1
+2 3 1 2
+3 1 1 4
+2 4 2 4
+</pre>
+<pre data-kind="sample-output">2</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2002 4번</p><ul><li>문제를 번역한 사람: author6</li><li>문제의 오타를 찾은 사람: koosaga, palilo, wjdeh515</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Bicriterial routing</h1>
+<section data-kind="description"><p>The network of pay highways in Byteland is growing up very rapidly. It has become so dense, that the choice of the best route is a real problem. The network of highways consists of bidirectional roads connecting cities. Each such road is characterized by the traveling time and the toll to be paid.</p>
+<p>The route is composed of consecutive roads to be traveled. The total time needed to travel the route is equal to the sum of traveling times of the roads constituting the route. The total fee for the route is equal to the sum of tolls for the roads of which the route consists. The faster one can travel the route and the lower the fee, the better the route. Strictly speaking, one route is better than the other if one can travel it faster and does not have to pay more, or vice versa: one can pay less and can travel it not slower than the other one. We will call a route connecting two cities minimal if there is no better route connecting these cities. Unfortunately, not always exists one minimal route – there can be several incomparable routes or there can be no route at all.</p>
+<p>The picture below presents an example network of highways. Each road is accompanied by a pair of numbers: the toll and the traveling time.</p>
+<p><img alt="" src="./assets/1702/4191c85f-443b-470e-b30b-7f2326945e21.png"/></p>
+<p>Let us consider four different routes from city 1 to city 4, together with their fees and traveling times: 1 2 4 (fee 4, time 5), 1 3 4 (fee 4, time 5), 1 2 3 4 (fee 6, time 4) and 1 3 2 4 (fee 4, time 10).</p>
+<p>Routes 1 3 4 and 1 2 4 are better than 1 3 2 4. There are two minimal pairs fee time: fee 4, time 5 (roots 1 2 4 and 1 3 4) and fee 6, time 4 (root 1 2 3 4). When choosing the route we have to decide whether we prefer to travel faster but we must pay more (route 1 2 3 4), or we would rather travel slower but cheaper (route 1 3 4 or 1 2 4).</p>
+<p>Your task is to write a program, which:</p>
+<ul>
+<li>Reads the description of the highway network and starting and ending cities of the route form the text file bic.in.</li>
+<li>Computes the number of different minimal routes connecting the starting and ending city, however all the routes characterized by the same fee and traveling time count as just one route; we are interested just in the number of different minimal pairs fee time.</li>
+<li>Writes the result to the output file bic.out.</li>
+</ul></section>
+<section data-kind="input"><p>There are four integers, separated by single spaces, in the first line of the text file bic.in: number of cities n (they are numbered from 1 to n), 1 ≤ n ≤ 100, number of roads m, 0 ≤ m ≤ 300, starting city s and ending city e of the route, 1 ≤ s, e ≤ n, s ≠ e. The consecutive m lines describe the roads, one road per line. Each of these lines contains four integers separated by single spaces: two ends of a road p and r, 1 ≤ p, r ≤ n, p ≠ r, the toll c, 0 ≤ c ≤ 100, and the traveling time t, 0 ≤ t ≤ 100. Two cities can be connected by more than one road.</p></section>
+<section data-kind="output"><p>Your program should write one integer, number of different minimal pairs fee time for routes from s to e, in the first and only line of the text file bic.out.</p></section>
+</section>
+</article>

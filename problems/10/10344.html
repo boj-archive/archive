@@ -1,0 +1,55 @@
+<article data-problem-id="10344" data-locale="en">
+<h1 data-kind="title">10344. The Leprechaun Hunt</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In Irish mythology, a Leprechaun is a small sprite who stores all his treasure in a hidden pot of gold at the end of the rainbow. If someone is able to catch the Leprechaun, he must give that person his pot of gold. In this problem, we explore the difficulty of capturing a Leprechaun.</p>
+<p>We model a search with <em>V</em> villagers trying to catch a single Leprechaun as a game on a simple undirected graph having <em>N ≥ 1+V</em> nodes. To begin the game, the villagers position themselves at a subset of <em>V</em> distinct nodes. After that, the Leprechaun chooses a remaining node as a starting position. In each round of the game that follows, one villager moves from his or her current node to an adjacent node that is unoccupied by another villager. If that node has the Leprechaun, the villagers win the pot of gold. Otherwise, the Leprechaun now has the option of either staying at his current node, or moving to an adjacent, unoccupied node. Given a specific graph, and a fixed number of villagers, we are interested in the minimum number of turns the villagers need to capture the most clever of Leprechauns.</p>
+<p>As examples, consider the two figures below. For the graph in Figure 1, a single villager can never capture a Leprechaun, as the Leprechaun can easily stay away from the villager. However, two villagers can capture the Leprechaun after at most 2 turns. For example, the villagers might begin at nodes <code>A</code> and <code>D</code>, in which case a clever Leprechaun will start at node <code>F</code>. But after the villager at <code>A</code> moves to <code>G</code> the villagers can capture the Leprechaun on their second turn, no matter whether the Leprechaun moves to <code>E</code> or remains at <code>F</code>.</p>
+<p>For the graph in Figure 2, a single villager is unable to catch a clever Leprechaun. To see why this is the case, we describe a possible strategy of the Leprechaun, which is to always stay within the square made by BCDE, and opposite of the villager if the villager is in that square. If the villager were ever to go to A, the Leprechaun can remain still. In contrast, two villagers are able to capture the Leprechaun on their first move by picking initial positions such as B and E.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="cycle graph" src="./assets/10344/9bbea57a-a1b0-4ad7-bb7b-f6d81d42b0ab.png"/></td>
+<td><img alt="house graph" src="./assets/10344/e213e822-40f4-46e2-a682-161bf9ab5832.png"/></td>
+</tr>
+<tr>
+<td>Figure 1</td>
+<td>Figure 2</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="input"><p>Each tests begins with a line containing three integers: <em>V N E</em>. The value of <em>V</em> denotes the number of villagers such that 1 ≤ <em>V</em> ≤ 7. The number of nodes <em>N</em> in the graph will satisfy 1 + <em>V</em> ≤ <em>N</em> ≤ 15. The value 1 ≤ <em>E</em> ≤ 45 designates the number of edges in the graph. Following the initial line of parameters will be one or more lines describing the edges of the graph, with up to 15 edges per line. Nodes of the graph are implicitly denoted with the first <em>N</em> uppercase letters (<code>A</code>, <code>B</code>, <code>C</code>, ...), and edges are explicitly denoted as two-character strings; for example the string <code>AC</code> denotes an edge connecting nodes <code>A</code> and <code>C</code> to each other. The <em>E</em> edges will be distinct, each edge connects two distinct nodes, and any node will have at most 6 incident edges. A line with the single value <code>0</code> designates the end of the input.</p></section>
+<section data-kind="output"><p>For each test case, output a line, prefaced with the case number as shown in the example output below, followed by the minimum number of moves that the villagers need to guarantee capture of the Leprechaun, or the word <code>NEVER</code> if the villagers are unable to capture the Leprechaun.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 7 7
+AB BC CD DE EF FG GA
+2 7 7
+AB BC CD DE EF FG GA
+1 5 6
+AB AC BC BD DE EC
+2 5 6
+AB AC BC BD DE EC
+2 10 15
+AB BC CD DE EA AF BG CH DI EJ FH HJ JG GI IF
+3 10 15
+AB BC CD DE EA AF BG CH DI EJ FH HJ JG GI IF
+3 14 10
+AB BC CD EF FG GH IJ JK LM MN
+4 14 10
+AB BC CD EF FG GH IJ JK LM MN
+0
+</pre>
+<pre data-kind="sample-output">CASE 1: NEVER
+CASE 2: 2
+CASE 3: NEVER
+CASE 4: 1
+CASE 5: NEVER
+CASE 6: 1
+CASE 7: NEVER
+CASE 8: 2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2014 Mid-Central Regional Programming Contest D번</p></section>
+</article>

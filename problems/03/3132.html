@@ -1,0 +1,85 @@
+<article data-problem-id="3132" data-locale="ko">
+<h1 data-kind="title">3132. 구조조정</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>직원이 N명인 소프트웨어 회사가 있다. 사장을 제외한 모든 직원은 상사를 가지고 있다. 사장의 직속 부하는 적어도 한 명이다. 또, 상사 구조가 사이클을 이루는 경우는 없다. 즉, 이 회사의 상사 구조는 트리와 같은 모양이다.</p>
+<p>직원 E의 워크그룹이란 E와 그가 상사인 모든 직원으로 이루어져 있다. 이때, E를 그 워크그룹의 상사라고 한다.</p>
+<p>각 직원의 지능 지수(IQ)는 자연수로 나타낼 수 있다.</p>
+<p>이 회사의 사장은 효율성을 증가시키기 위해서 상사 구조를 변화시키려고 한다. 새로운 구조는 아래와 같은 세 가지 조건을 만족해야 한다.</p>
+<ol>
+<li>워크그룹의 멤버의 수는 3명을 넘으면 안 된다.</li>
+<li>각 워크그룹의 상사보다 높은 지능 지수를 가진 멤버의 수는 한 명을 넘을 수 없다.</li>
+<li>각 직원과 새 상사는 이전 구조에서 같은 워크그룹에 속해있는 사람이어야 한다.</li>
+</ol>
+<p><img alt="" src="./assets/3132/48b8ea19-b0dd-43a4-89e8-cb4b8a30fdff"/></p>
+<p>위의 그림은 이 회사의 초기 구조이다. 트리의 각 노드에는 직원 번호와 그 직원의 IQ가 적혀져 있다. 이 구조에는 멤버의 수가 4인 워크그룹이 두 개나 존재하기 때문에, 문제의 조건을 만족시키지 않는다. 또, 직원 1과 8의 워크그룹은 조건 2를 위반한다.</p>
+<p><img alt="" src="./assets/3132/5ae01e14-188c-46be-8306-4449b1d677a5"/></p>
+<p>따라서 위의 그림과 같이 구조를 바꿀 수 있다. 위의 구조는 세 가지 조건을 모두 만족시키는 구조의 예이다.</p>
+<p>회사의 현재 구조가 주어졌을 때, 문제의 조건을 만족시키는 새로운 구조를 만드는 프로그램을 작성하시오.</p>
+<p>항상 답이 존재하는 경우만 입력으로 주어진다. 하지만, 새로운 구조의 수가 여러 가지일 수도 있다.</p></section>
+<section data-kind="input"><p>첫째 줄에 직원의 수 N이 주어진다. (2 ≤ N ≤ 1,000)</p>
+<p>둘째 줄에는 각 직원의 지능지수가 직원 번호가 증가하는 순서대로 주어진다. 직원 번호는 1번부터 N번까지이며, IQ는 50보다 크거나 같고, 200보다 작거나 같은 자연수이다.</p>
+<p>다음 N-1개의 줄에는 두 자연수 M과 E가 주어진다. (1 ≤ M ≤ N, 1 ≤ E ≤ N) 이 뜻은 원래 구조에서 M이 E의 상사라는 의미이다. </p></section>
+<section data-kind="output"><p>출력은 총 N-1줄이다.</p>
+<p>각 줄에는 M과 E를 출력하며, 새 구조에서 M이 E의 상사라는 의미이다. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+140 120 160 130
+1 2
+1 3
+1 4
+</pre>
+<pre data-kind="sample-output">1 2
+1 3
+2 4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">9
+120 170 170 150 160 160 140 150 150
+3 1
+3 7
+3 8
+1 9
+1 4
+8 2
+8 5
+8 6
+</pre>
+<pre data-kind="sample-output">8 5
+8 7
+5 2
+5 6
+7 3
+7 1
+1 9
+9 4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2008 &gt; National Competition #2 - Seniors 2번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">TVRTKA</h1>
+<section data-kind="description"><p>A software company has N employees. Each employee, with the exception of the head of the company, has a manager. The head of the company is manager to at least one employee. There are no cycles in the management structure (an employee cannot be, directly or indirectly, superior to himself). In other words, there is a tree-like hierarchy in the company. </p>
+<p>A workgroup consists of an employee E and all employees he manages. We say that E is the manager of that workgroup. </p>
+<p>Each employee's intelligence quotient (IQ) is represented by an integer. </p>
+<p>The company’s management has decided to reorganize the hierarchy in order to improve efficiency. </p>
+<p>The new hierarchy must meet the following requirements: </p>
+<ol>
+<li>Each workgroup in the new hierarchy should have no more than 3 members. </li>
+<li>In each workgroup in the new hierarchy, no more than one member may have a higher IQ than the manager of the workgroup. </li>
+<li>Every employee and his (her) new manager must have belonged to the same workgroup in the old hierarchy. </li>
+</ol>
+<p><img alt="" src="./assets/3132/48b8ea19-b0dd-43a4-89e8-cb4b8a30fdff"/></p>
+<p>The initial hierarchy in the company. Each node in the tree shows the index of the employee and his (her) IQ. This hierarchy does not meet the above requirements since there are two workgroups with four members (requirement 1 is not met) and, furthermore, workgroups with managers 1 and 8 do not meet requirement 2. </p>
+<p><img alt="" src="./assets/3132/5ae01e14-188c-46be-8306-4449b1d677a5"/></p>
+<p>One possible hierarchy after reorganizing. All three requirements are met. </p>
+<p>Write a program that, given the description of the initial hierarchy, reorganizes the company so that the new hierarchy meets all of the above requirements. </p>
+<p>The input data will be such that a solution will always exist, although it will not necessarily be unique. </p></section>
+<section data-kind="input"><p>The first line of input contains an integer N (2 ≤ N ≤ 1 000), the number of employees in the company. </p>
+<p>The second line of input contains N integers separated by single spaces. Each number represents the intelligence quotient of one employee. Employees are numbered 1 to N in the order in which their IQs are given. All IQs are between 50 and 200, inclusive. </p>
+<p>Each of the following N−1 lines contains two integers M and E (1 ≤ M ≤ N, 1 ≤ E ≤ N), meaning that employee M is the manager of employee E in the initial hierarchy.</p></section>
+<section data-kind="output"><p>Output should consist of exactly N-1 lines. </p>
+<p>Each line of output should contain two integers M and E separated by a space, meaning that the employee M is the manager of employee E in the new hierarchy. The new hierarchy should satisfy all the requirements from the task description. </p></section>
+</section>
+</article>

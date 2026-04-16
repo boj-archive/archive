@@ -1,0 +1,77 @@
+<article data-problem-id="13625" data-locale="en">
+<h1 data-kind="title">13625. Boss</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Everyone knows Iks, the last trend in social network, which made so much success that competitors like Facebook and Google+ are strugling to keep their own social networks in business. As several “.com” companies, Iks started in a small garage, but today employs hundreds of thousands.</p>
+<p>Iks has also a non-standard management system. For example, there are no committees or boards, which means less time spent on internal meetings. However, as usual in other companies, there is a chain (or rather several chains) of command, as a person may manage other employees, and may be managed by other employees. The figure below shows the chain of command for some employees, along with their ages.</p>
+<p><img alt="" src="./assets/13625/84ee48cd-18f7-4ef0-9bb7-16d357d8c964.png"/></p>
+<p>A person P<sub>1</sub> may manage another person P<sub>2</sub> directly (when P<sub>1</sub> is the immediate superior of P<sub>1</sub>) or indirectly (when P<sub>1</sub> manages direclty a person P<sub>3</sub> who manages P<sub>2</sub> directly or indirectly). For example, in the figure above, Alice manages David directly and Claire indirectly. A person does not manage himself/herself, either directly or indirectly.</p>
+<p>One folklore that developed in Wall Street is that Iks is so successfull because in its chain of command a manager is always younger than the managed employee. As we can see in figure above, that is not true. But this folklore prompted Iks to develop a tool to study its own management system, and to understand whether age plays a role in its success. You have been hired to work on that tool.</p>
+<p>Given the description of the chain of command at Iks and the ages of its employees, write a program that answers a series of instructions. Instructions are of two types: management change and query. An instruction of management change swaps the positions of two employees A and B. As an example, figure (b) above shows the resulting chain of command when David and George change their respective positions in the chain of command. A query instruction names one employee A and asks the age of the youngest manager of A; that is, the youngest person in the chain of command at Iks that manages A, either directly or indirectly. For example, in figure (a) above the youngest manager of Clara is 18 years old; in figure (b), the youngest manager of Clara is 21 years old.</p></section>
+<section data-kind="input"><p>Each test case is described using several lines. The first line of a test case contains three integers N, M and I, representing respectively the number of employees, the number of direct manage relations and the number of instructions. Employees are identified by numbers from 1 to N. The second line contains N integers K<sub>i</sub>, where K<sub>i</sub> indicates the age of the employee number i.</p>
+<p>Each of the following M lines contains two integers X and Y, indicating that X manages Y directly. Then it follows I lines, each describing an instruction. An instruction of type management change is described by a line containing the identifier T followed by two integers A and B, indicating the two employers that must swap places in the chain of command. An instruction of type query is described by a line containing the identifier P followed by one integer E, representing the number of an employer. The last instruction is of type query.</p>
+<p>Restrictions</p>
+<ul>
+<li>1 ≤ N ≤ 500</li>
+<li>0 ≤ M ≤ 60 × 10<sup>3</sup></li>
+<li>1 ≤ I ≤ 500</li>
+<li>1 ≤ K<sub>i</sub> ≤ 100, for 1 ≤ i ≤ N</li>
+<li>1 ≤ X, Y ≤ N, X ≠ Y</li>
+<li>1 ≤ A, B ≤ N</li>
+<li>1 ≤ E ≤ N</li>
+</ul></section>
+<section data-kind="output"><p>For each instruction of type query your program must print a single line containing a single integer, the age of the employee who is the youngest person that manages the employer named in the query (directly or indirectly), if that person exists. If the employee does not have a manager, print an * (asterisc).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 8 9
+21 33 33 18 42 22 26
+1 2
+1 3
+2 5
+3 5
+3 6
+4 6
+4 7
+6 7
+P 7
+T 4 2
+P 7
+P 5
+T 1 4
+P 7
+T 4 7
+P 2
+P 6
+</pre>
+<pre data-kind="sample-output">18
+21
+18
+18
+*
+26
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6 5 6
+10 20 30 40 50 60
+1 5
+1 4
+3 6
+2 5
+4 5
+P 1
+P 5
+P 6
+T 1 6
+P 1
+P 4
+</pre>
+<pre data-kind="sample-output">*
+10
+30
+30
+60
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Sub-Regional Brasil do ACM ICPC &gt; A Primeira Fase da Maratona de Programação 2013 C번</p></section>
+</article>

@@ -1,0 +1,55 @@
+<article data-problem-id="30929" data-locale="en">
+<h1 data-kind="title">30929. Rank Promotion</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s" data-extra="추가 시간 없음"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Quiz Solver is a popular online computer game. Each time a player opens the mobile application of the game, a new quiz is displayed. The player submits an answer to the quiz, and then it is judged either as correct or incorrect, which is accumulated in the database. When the player shows high accuracy for a number of quizzes, the <em>rank</em> of the player in the game is promoted.</p>
+<p>Player ranks are non-negative integers, and each player starts the game at the rank $0$. The player will be promoted to the next rank when the player achieves a high ratio of correct answers during a sufficiently long sequence of quizzes. More precisely, the rank promotion system is defined by two parameters: an integer $c$, and a rational number $p/q$. After finishing the $e$-th quiz, the player’s rank is immediately incremented by one if there exists an integer $s$ satisfying the following conditions.</p>
+<ul>
+<li>$1 ≤ s ≤ e - c + 1$.</li>
+<li>The player was already at the current rank before starting the $s$-th quiz.</li>
+<li>The ratio of correct answers of the quizzes from the $s$-th through the $e$-th is higher than or equal to $p/q$.</li>
+</ul>
+<p>Otherwise, the rank stays the same.</p>
+<p>One day, the administrator of Quiz Solver realized that the rank data of the players were lost due to a database failure. Luckily, the log of quiz solving records was completely secured without any damages. Your task is to recompute the rank of each player from the solving records for the player.</p></section>
+<section data-kind="input"><p>The input consists of a single test case in the following format.</p>
+<blockquote>
+<p>$n$ $c$ $p$ $q$</p>
+<p>$S_1$ $\cdots$ $S_n$</p>
+</blockquote>
+<p>The first line consists of four integers satisfying the following constraints: $1 ≤ n ≤ 5 \times 10^5$, $1 ≤ c ≤ 200$, and $1 ≤ p ≤ q ≤ 5 \times 10^5$. The first integer $n$ is the number of quizzes answered by a single player. The meanings of the parameters $c$, $p$, and $q$ are described in the problem statement.</p>
+<p>$S_1$ $\cdots$ $S_n$ is a string describing the quiz solving records of the player. Each $S_i$ is either <code>Y</code> meaning that the player’s answer for the $i$-th quiz was correct, or <code>N</code> meaning incorrect.</p></section>
+<section data-kind="output"><p>Output the final rank of the player after finishing the $n$-th quiz in one line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">12 4 4 7
+YYYNYYNNNYYN
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10 1 1 1
+YNYNYNYNYN
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">17 5 250000 500000
+YYYYYYYYYYYYYYYYY
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">8 3 2 3
+YNNYYYYN
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In Sample Input 1, the player is promoted to the rank $1$ after finishing the fourth quiz, because the ratio of the correct answers 3$/4$ is higher than $p/q = 4/7$. Note that, the promotion didn’t happen at the third quiz because only three quizzes had been answered, which is less than $c = 4$. Then, after the eleventh quiz, the player is promoted to the rank $2$.</p>
+<p><img alt="" src="./assets/30929/7afff112-4dce-43d6-b621-fe64314fd1da"/></p>
+<p>Figure B.1. The timings of rank promotions of Sample Input 1</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; ICPC 2023 Asia Yokohama Regional B번</p></section>
+</article>

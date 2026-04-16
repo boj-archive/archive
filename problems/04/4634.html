@@ -1,0 +1,54 @@
+<article data-problem-id="4634" data-locale="en">
+<h1 data-kind="title">4634. Ink Blots</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/4634/3cfba8fc-8270-407c-99ca-c40752ab23a2.gif"/></td>
+<td><img alt="" src="./assets/4634/43b77aaf-6776-4261-b88a-e22319a7f0d1.gif"/></td>
+<td><img alt="" src="./assets/4634/16f9f686-8562-4fb5-ac12-1baa995f31d2.gif"/></td>
+</tr>
+<tr>
+<td>Figure 1: 1 White Region</td>
+<td>Figure 2: 3 White Regions</td>
+<td>Figure 3: 4 White Regions</td>
+</tr>
+</tbody>
+</table>
+<p>Drops of dark ink can fall on a white piece of paper creating a number of round ink blots. Three examples are shown above. The blots can create multiple distinct white regions. In the first figure, there is just one white region. In the second figure there is the outer white region plus a small white region bounded by the left four blots and an even smaller white region bounded by the right three blots. In the third figure, there are four white regions, one on the very outside, one inside the outer ring of blots and outside the four blots in the middle, and two tiny ones each formed between three of the four inner blots.</p>
+<p>Two points are in the same white region if a path can be drawn between them that only passes through white points. Your problem is to count the number of white regions given the centers and radii of the blots.</p>
+<p><strong>Math Formulas:</strong> If circles</p>
+<blockquote><em>C</em><sub>1</sub> with center <em>(x</em><sub>1</sub><em>, y</em><sub>1</sub><em>)</em> and radius <em>r</em><sub>1</sub>, and<br/>
+<em>C</em><sub>2</sub> with center <em>(x</em><sub>2</sub><em>, y</em><sub>2</sub><em>)</em> and radius <em>r</em><sub>2</sub></blockquote>
+<p>intersect in exactly two distinct points, let</p>
+<blockquote><em>d</em> equal the distance between the centers of <em>C</em><sub>1</sub><em><em> </em></em>and<em><em> C</em><sub>2</sub></em>,<br/>
+<em>A</em> = atan2<em>(y</em><sub>2</sub><em>-y</em><sub>1</sub><em>, x</em><sub>2</sub><em>-x</em><sub>1</sub><em>)</em>, and<br/>
+<em>B</em> = acos<em>((</em><em><em><em>r</em><sub>1</sub><sup>2</sup> + </em></em><em><em><em><em>d</em><sup>2</sup></em></em></em><em><em><em> - r</em><sub>2</sub><sup>2</sup></em></em><em>)/(2*</em><em><em>r</em><sub>1</sub>*d</em><em>))</em>;</blockquote>
+<p>then the intersection points on <em>C</em><sub>1</sub> are at angles <em>A</em>+<em>B</em> and <em>A</em>-<em>B</em> radians counterclockwise from the ray extending to the right from the center of <em>C</em><sub>1</sub>. The function atan2 is the inverse tangent function with two arguments, and acos is the inverse cosine function, both available in the math libraries of C, C++, and Java.</p></section>
+<section data-kind="input"><p>There are from one to 15 data sets, followed by a final line containing only 0. A data set starts with a line containing a single positive integer <em>n</em>, which is no more than 100. It is the number of blots in the dataset. Then 3<em>n</em> positive integers follow, with a single blank or a newline separating them.  Each group of three give the data for the circular boundary of one blot: x and y coordinate of the center of the blot and its radius, in that order. Each of these numbers will be no larger than 1,000,000. All blots lie entirely on a piece of paper, and no blot touches any edge of the paper. No two circles in a dataset will be identical. Given any two distinct circles, they will either intersect at exactly two distinct points or not intersect at all. If two circles in the input intersect, then they overlap by at least one unit. More precisely, if they have radii <em>r</em><sub>1</sub> and <em>r</em><sub>2</sub>, where <em>r</em><sub>1</sub> ≤ <em>r</em><sub>2</sub>, and if <em>d</em> is the distance between their centers, then</p>
+<blockquote><em>r</em><sub>2</sub><em> - r</em><sub>1</sub> + 1 ≤ <em>d</em> ≤ <em>r</em><sub>1</sub><em> + r</em><sub>2</sub><em> - </em>1.</blockquote>
+<p>Three or more circles will never intersect at the same point. If <em>C</em> is a circle in the input that intersects at least one other input circle, and <em>p</em> and <em>q</em> are any of the intersection points of <em>C</em> with any of the other input circles, with <em>p</em> distinct from <em>q</em>, then <em>p</em> and <em>q</em> will be separated on <em>C</em> by at least 0.001 radians of arc. The restrictions on radii and angles ensure that standard double-precision arithmetic is sufficient for the calculations suggested above.</p>
+<p>The sample input below corresponds to the figures above, though the scale is different in each figure.</p></section>
+<section data-kind="output"><p>The output contains one line for each data set.  The line contains only the number of white regions for the dataset, which is never more than 200.</p>
+<p><strong><em>Warning</em></strong>: Brute force raster methods of solving this problem will take up too much memory and be too slow.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+45 45 40 65 55 35 45 45 10 20 95 10
+5
+30 30 20 30 60 20 60 30 20 60 60 20 90 45 15
+16
+200 120 65 300 100 55 400 120 65 480 200 65
+500 300 55 480 400 65 400 480 65 300 500 55
+200 480 65 120 400 65 100 300 55 120 200 65
+300 245 60 300 355 60 385 300 51 215 300 51
+0
+</pre>
+<pre data-kind="sample-output">1
+3
+4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2004 Mid-Central Regional Programming Contest F번</p></section>
+</article>

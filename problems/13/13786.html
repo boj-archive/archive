@@ -1,0 +1,34 @@
+<article data-problem-id="13786" data-locale="en">
+<h1 data-kind="title">13786. Rtetris</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>It is a little knownfact that the rules of the modern Tetris game have been eased to accommodate the limitations and attitudes of soft modern people. Back in the day, the game, then known as rtetris (the rt being pronounced as in ancient Klingon) was tougher. Play was public, and players who did not do well were subject to ritual humiliation, and occasionally (if things got out of hand) internet deprivation by the so- called ‘denial of rtetris’ attack (DOR for short). Rewards for winners, on the other hand were great. As always in sports, the intense pressure led to a culture of cheating. Cheating took two main forms: the ubiquitous steroid abuse in which players took steroid inhibiting drugs to prevent their overworked fingers developing muscle that would slow keyboard action; and the use of “helper” algorithms to generate game play strategies.</p>
+<p>There is to be a revival of Rtetris and to assist top players (by which we mean cheats) you (a programmer with a lust for glory, and minimal ethics) have been asked to recreate one of the ancient “helper” algorithms.</p>
+<p>The game of Rtetris works as follows. Like ordinary Tetris, there is a pit, into which pieces are dropped. The pit has integer width and height. Pieces are made of four unit blocks. There are seven distinct piece types.</p>
+<p><img alt="" src="./assets/13786/c8e7b46d-1623-4551-bb44-9792217dae0b.png"/></p>
+<p>The game proceeds as a series of plays. On each play, a piece is positioned above the pit. The player can rotate it in multiples of 90 degrees; and move it left or right. When satisfied, they drop the piece into the pit. It moves down as far as possible, with the constraint that it cannot overlap the bottom of the pit or any other piece already in the pit. If the piece cannot fall to a level completely inside the pit, the game ends. Next, the piece can be thought of as disassembling into its four constituent unit blocks. The game then checks for full rows of blocks. Full rows are removed and the blocks above them drop down a level to fill the vacated spaces. To this point the game is just like modern Tetris. Next however, there is a new test. No vertical column of blocks is permitted to have gaps in it after a move has completed. If there is a column with a gap the game ends.</p>
+<p>RTetris also differs from modern Tetris, in that there are a fixed number of pieces available for play (the hand), generated randomly before the start of play, and the whole hand for a game is visible to the player. It is therefore possible to win a game, by placing the whole set of pieces under the conditionsspecified above. There are also games where the player loses immediately. If for example the first piece is <img alt="" src="./assets/13786/ff0c1e33-d228-49cc-aede-78a36ec84cb0.png"/>then there is no way of dropping it into the pit without violating the “columns may not have gaps” rule.</p>
+<p>Visibility of all pieces leads to the game having deeper play strategies than modern Tetris. Your “helper” program must analyse game hands to find winning play strategies. Championship games were often played with very large hands.</p>
+<p>Note: See ‘Input’ below for the actual pit size in use. Knowing this may be helpful in algorithm development.</p>
+<p>Here is an initial game state – playing with a 6 by 15 cell pit and a 14 piece hand. Note that the first piece has been moved over the pit, and is shown in outline in the hand. Pieces are played from the hand in the order dealt .</p>
+<p><img alt="" src="./assets/13786/44acf593-a948-47b7-b5df-0134dbd659c0.png"/></p>
+<p>A little later, three pieces have been played and the fourth is in play (left below). Dropping the fourth piece will remove the bottom row, but leaves the game with a losing position (right below).</p>
+<p><img alt="" src="./assets/13786/62ead50c-b3ab-4471-874a-35ea9367722b.png"/>=&gt;<img alt="" src="./assets/13786/683bd2de-6bfc-4843-9fa4-ee8328a7dd4b.png"/></p>
+<p>Further into the game, playing a different strategy, a new situation arises. Dropping the horizontal piece looks as though it might leave gaps, but the fact that it completes a row makes it legitimate.</p>
+<p><img alt="" src="./assets/13786/fe71d06b-119a-422c-aa31-77d023a03392.png"/>=&gt;<img alt="" src="./assets/13786/32bd4cd2-4de4-4005-95f0-1e8820704b0d.png"/></p>
+<p>Here is another situation where a drop leads to a valid position, and a possible game win.</p>
+<p><img alt="" src="./assets/13786/0da0e19e-0fc8-4bc8-9248-a8b00c268411.png"/></p></section>
+<section data-kind="input"><p>A series of games. Each game starts with a line having three integers separated by spaces: N being hand size (1 &lt;= N &lt;= 200), W and H being pit width and height respectively. Your team has bribed a referee, and you know that W will always be 6, and H will always be 7. Next is a line with the pieces of the hand. Each piece is identified by a digit from 1 to 7, as shown below. Digits are separated by spaces. End of input is signalled by a line with three zeroes.</p>
+<p><img alt="" src="./assets/13786/bd7b8771-5156-4fd1-8483-b1a37f4f0b64.png"/></p></section>
+<section data-kind="output"><p>One line per game with either “Game cannot be won”, or “Gamecan be won with N lines removed”, where N is the largest possible number of lines removed for a winning solution. Ie: you are required to find the number of lines removed in a best winning solution, where best means ‘most lines removed’.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">14 6 7
+2 4 5 3 1 1 3 5 2 5 7 2 6 6
+0 0 0
+</pre>
+<pre data-kind="sample-output">Game can be won with 9 lines removed
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; New Zealand Programming Contest &gt; NZPC 2016 P번</p></section>
+</article>

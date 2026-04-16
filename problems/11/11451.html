@@ -1,0 +1,68 @@
+<article data-problem-id="11451" data-locale="ko">
+<h1 data-kind="title">11451. 팩맨</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>청호는 팩맨 게임을 하던 도중, 갑자기 팩맨이 분열하여 2마리가 되는 것을 보았다. 이 2마리의 팩맨은 서로 다른 위치에 있지만, 청호의 조이스틱 하나의 조작에 똑같이 반응하였다. 팩맨을 북쪽으로 가도록 조작하면 2마리의 팩맨이 모두 북쪽으로 이동하고, 동쪽으로 가도록 조작하면 역시 둘 다 동쪽으로 이동하였다. 그러나 팩맨은 자신의 앞에 벽이 있으면 이동하지 않는다.</p>
+<p>팩맨이 두 마리이면 좋은 점이 있었다. 단 한 번의 움직임으로 2개의 점을 먹을 수 있는 것이다. 그러나, 청호는 두 마리를 동시 조작하려다 보니 머리가 아프기 시작했다. 또한 두 마리가 각각 유령에게 잡아먹히지 않게 하는 것도 만만치 않았다. 만약 팩맨이 유령과 마주치면 청호는 라이프를 하나 잃게 된다. 청호는 라이프가 5개뿐이고, 두 번째 팩맨은 죽으면 다시 되살아나지 못하기 때문에 두 팩맨을 최대한 빨리 한 장소로 합치기로 결심했다. 과연 이것이 가능할까?</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 테스트 케이스의 개수 T가 주어진다. 각각의 테스트 케이스에는</p>
+<ul>
+<li>첫 번째 줄에 M, N (2 ≤ M, N ≤ 50)이 주어진다. M은 미로의 행 개수, N은 미로의 열 개수를 나타낸다.</li>
+<li>다음 M개의 줄에 각각 N개의 문자로 미로가 주어진다. 문자는 {P, X, G, .} 중 하나이며 각각
+	<ul>
+<li>P는 팩맨을 의미한다.</li>
+<li>X는 벽을 의미한다.</li>
+<li>G는 유령을 의미한다.</li>
+<li>.은 빈칸을 의미한다.</li>
+</ul>
+</li>
+</ul>
+<p>각 미로에는 정확히 2마리의 팩맨이 존재한다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서 정답을 한 줄에 출력한다. 만약 가능할 경우, 팩맨을 조작해야 하는 최소 횟수를 출력한 후, 그 다음에 조작해야 하는 방향을 순서대로 {N, E, S, W}를 사용하여 출력한다. 각각 북쪽, 동쪽, 남쪽, 서쪽을 의미한다. 정답이 여러 개일 경우 아무거나 출력한다. 만약 팩맨을 합치는 것이 불가능하다면 IMPOSSIBLE을 출력한다.</p>
+<p>문제를 단순화하기 위해, 유령은 제자리에 가만히 있는다고 가정한다. 또한 팩맨이 화면 끝에서 밖으로 이동하면, 반대편에서 나타난다고 가정한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+2 5
+.P...
+XG.P.
+8 8
+X...X.X.
+X.......
+.XXP...X
+..X..X..
+.PXXXX..
+.......X
+........
+XXXXXXX.
+2 2
+P.
+GP
+</pre>
+<pre data-kind="sample-output">7 WSEESEE
+10 EEESSWWWSS
+IMPOSSIBLE
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2015 Preliminaries G번</p><ul><li>문제를 만든 사람: Rudy van Vliet</li><li>문제를 번역한 사람: kks227</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Pac-Man</h1>
+<section data-kind="description"><p>While playing some old-school Pac-Man game, you suddenly discover that Pac-Man has magically doubled itself. There are two Pac-Man characters in the maze, at different positions, and both respond to your single joystick. When you move the joystick north, they both go north, when you move it east, they both go east, et cetera. However, the characters cannot move into (or through) a wall. If there is a wall to the north of a Pac-Man character, and you move the joystick north, then this particular character does not move.</p>
+<p>On the one hand, it is beneficial to have two PacMan characters: they can eat two pac-dots in one move. On the other hand, you get terribly confused from looking at two characters all the time. And it is much harder to stay away from the ghosts (the enemies in the game) with two characters than with one. If any character bumps into a ghost (or the other way round), you lose a life. Because you have only five lives, and the second character did not get you an additional life, you decide it would be best if you could move the two Pac-Man characters onto the same position. But is that possible?</p></section>
+<section data-kind="input"><p>The input starts with a line containing an integer T, the number of test cases. Then for each test case:</p>
+<ul>
+<li>A line containing two space-separated integers M and N satisfying 2 ≤ M, N ≤ 50: the dimensions of the maze.</li>
+<li>M lines describing the maze, each containing N characters from {P, X, G, .}, where
+	<ul>
+<li>P indicates a Pac-Man character,</li>
+<li>X indicates a wall,</li>
+<li>G indicates a ghost,</li>
+<li>. indicates an empty position.</li>
+</ul>
+</li>
+</ul>
+<p>There are exactly two occurrences of P in the maze</p></section>
+<section data-kind="output"><p>For each test case, output a single line containing a positive integer D, a space and a sequence of D characters from {N, E, S, W} (North, East, South, West), indicating a shortest sequence of joystick moves that brings the two Pac-Man characters at the same position, without bumping into a ghost with either of the characters. If there are multiple solutions, output one. If there is no such sequence of moves at all, then output the string IMPOSSIBLE.</p>
+<p>For simplicitly, we assume that the ghosts in the maze do not move. We further assume that a Pac-Man character can step in one move from one edge of the maze to the corresponding position at the opposite edge of the maze.</p></section>
+</section>
+</article>

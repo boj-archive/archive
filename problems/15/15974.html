@@ -1,0 +1,118 @@
+<article data-problem-id="15974" data-locale="ko">
+<h1 data-kind="title">15974. 공룡 발자국</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span></header>
+<section data-kind="description"><p>고대 공룡들이 남쪽에서 북쪽 방향으로 걸어간 발자국들이 발견되었다. 아래 그림은 발견된 공룡 발자국들의 다양한 예이다.</p>
+<p><img alt="" src="./assets/15974/46df0cd9-c454-4508-a0a5-1a59c76664c2"/></p>
+<p>발자국을 분석한 결과 모든 발자국은 하나의 발뒤꿈치와 <em>k</em>개의 발가락 (<em>k</em> ≥ 2)을 가지며, 두 발가락 사이마다 골이 존재한다. 이를 바탕으로 위 그림의 발자국을 단순화시켜보면 아래와 같이 2<em>k</em>각형으로 표현이 된다.</p>
+<p><img alt="" src="./assets/15974/f027dc8b-fafd-4c6b-a8ae-1d9f94a435d7"/></p>
+<p>발자국의 다각형에서 발뒤꿈치를 시작으로 반시계 방향으로 돌면 항상 첫 번째 발가락에서 좌회전, 첫 번째 골에서 우회전, 두 번째 발가락에서 좌회전, 두 번째 골에서 우회전, ……, <em>k</em>-1번째 골에서 우회전, <em>k</em>번째 발가락에서 좌회전해서 발뒤꿈치로 돌아오게 된다. 또한 발뒤꿈치와 발가락을 선분으로 잇는 경우 다음 조건을 항상 만족한다.</p>
+<ol>
+<li>해당 선분은 발자국의 다각형을 벗어나지 않는다.</li>
+<li>해당 선분은 골을 지나지 않는다.</li>
+</ol>
+<p>다음 그림은 발자국이 될 수 없는 다각형들의 예이다.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/15974/a745361e-2e50-42f6-a9f0-09657ce9aa2d"/></td>
+<td><img alt="" src="./assets/15974/59e71680-8801-4985-9804-0bc61d3fd9f5"/></td>
+</tr>
+</tbody>
+
+<tr>
+<th>조건 1 위배</th>
+<th>조건 2 위배</th>
+</tr>
+
+</table>
+<p>발자국이 발견된 일부 지역에서는 불행히도 정확한 발자국이 남아있지 않고 발자국 다각형의 꼭짓점이 될 수 있는 점들만 남아있다. 심지어 여기에는 발자국과 관련 없는 점들도 같이 남아있을 수 있다. 각 점의 위치는 좌표 (<em>x</em>, <em>y</em>)로 표현되며, <em>x</em>값은 서쪽에서 동쪽으로 증가하고 <em>y</em>값은 남쪽에서 북쪽으로 증가한다. 다행히도 점들 중 가장 남쪽에 있는 점은 유일하며 발뒤꿈치가 된다. 다음 그림의 예에서 보면 (20, 5) 점(붉은 점)이 가장 남쪽에 위치하므로 발뒤꿈치이다.</p>
+<p><img alt="" src="./assets/15974/4859b4d5-4ff3-4084-9698-7955d775e0d6"/></p>
+<p>주어진 점들로 만들 수 있는 가장 많은 발가락을 가진 발자국을 찾고 싶다. 아래는 위 그림에서 찾은 가장 많은 발가락을 가진 발자국의 한 예이다.</p>
+<p><img alt="" src="./assets/15974/d6f8a00b-eeb0-4925-8d61-12f10112922a"/></p>
+<p>점들의 좌표를 입력으로 받아서, 가장 많은 발가락을 가진 발자국을 하나 찾은 뒤 찾은 다각형의 꼭짓점의 개수와 각 꼭짓점의 좌표를 출력하는 프로그램을 작성하라.</p></section>
+<section data-kind="input"><p>표준 입력으로 다음 정보가 주어진다. 첫 번째 줄에는 점의 수를 나타내는 정수 <em>N</em>이 주어진다. 다음 <em>N</em>개의 각 줄에는 한 점의 <em>x</em>좌표와 <em>y</em>좌표를 나타내는 두 정수가 주어진다. 입력으로 주어진 점들은 모두 서로 다르다는 것이 보장되고, <em>y</em>좌표가 가장 작은 점이 유일하다는 것도 보장된다.</p></section>
+<section data-kind="output"><p>표준 출력으로, 첫 번째 줄에는 가장 많은 발가락을 가진 발자국 다각형의 꼭짓점의 개수 <em>T</em>를 출력한다. 다음 <em>T</em>개의 각 줄에는 발뒤꿈치부터 시작하여 반시계 방향으로 돌면서 각 꼭짓점의 <em>x</em>좌표와 <em>y</em>좌표를 출력한다. 그러한 발자국이 여러 개가 있다면 그 중 하나의 발자국만 출력한다. 발자국이 존재할 수 없는 경우 0을 출력한다.</p></section>
+<section data-kind="constraint"><p>모든 서브태스크에서 -10<sup>8</sup> ≤ x, y ≤ 10<sup>8</sup> 이다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+3 0
+5 10
+4 9
+3 10
+2 9
+1 10
+</pre>
+<pre data-kind="sample-output">6
+3 0
+5 10
+4 9
+3 10
+2 9
+1 10
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6
+1 20
+2 18
+4 17
+3 10
+5 5
+0 0
+</pre>
+<pre data-kind="sample-output">6
+0 0
+5 5
+3 10
+4 17
+2 18
+1 20
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">13
+20 12
+27 20
+10 18
+16 24
+8 10
+24 25
+20 5
+18 20
+16 19
+30 10
+11 6
+31 21
+16 13
+</pre>
+<pre data-kind="sample-output">8
+20 5
+31 21
+27 20
+24 25
+18 20
+16 24
+16 13
+10 18
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>서브태스크 1 (14점)</h3>
+<p>4 ≤ <em>N</em> ≤ 3,000, <em>T</em> = <em>N</em>이다.</p>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>서브태스크 2 (12점)</h3>
+<p>4 ≤ <em>N</em> ≤ 10이다.</p>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>서브태스크 3 (29점)</h3>
+<p>4 ≤ <em>N</em> ≤ 300이다.</p>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>서브태스크 4 (45점)</h3>
+<p>4 ≤ <em>N</em> ≤ 3,000이다.</p>
+</section>
+<section data-kind="source"><p>Olympiad &gt; 한국정보올림피아드 &gt; KOI 2018 &gt; 중등부 4번</p><ul><li>문제의 오타를 찾은 사람: jh05013</li><li>스페셜 저지를 만든 사람: jung2381187</li></ul></section>
+</article>

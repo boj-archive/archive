@@ -1,0 +1,49 @@
+<article data-problem-id="33501" data-locale="en">
+<h1 data-kind="title">33501. Median Heap</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer John has a binary tree with $N$ nodes where the nodes are numbered from $1$ to $N$ ($1 \leq N &lt; 2\cdot 10^5$ and $N$ is odd). For $i&gt;1$, the parent of node $i$ is $\lfloor i/2\rfloor$. Each node has an initial integer value $a_i$, and a cost $c_i$ to change the initial value to any other integer value ($0\le a_i,c_i\le 10^9$).</p>
+<p>He has been tasked by the Federal Bovine Intermediary (FBI) with finding an approximate median value within this tree, and has devised a clever algorithm to do so.</p>
+<p>He starts at the last node $N$ and works his way backward. At every step of the algorithm, if a node would not be the median of it and its two children, he swaps the values of the current node and the child value that would be the median. At the end of this algorithm, the value at node $1$ (the root) is the median approximation.</p>
+<p>The FBI has also given Farmer John a list of $Q$ $(1 \leq Q \leq 2\cdot 10^5)$ independent queries each specified by a target value $m$ ($0\le m\le 10^9$). For each query, FJ will first change some of the node's initial values, and then execute the median approximation algorithm. For each query, determine the minimum possible total cost for FJ to make the output of the algorithm equal to $m$.</p></section>
+<section data-kind="input"><p>The first line of input contains $N$.</p>
+<p>The next $N$ lines each contain two integers $a_i$ and $c_i$.</p>
+<p>The next line contains $Q$.</p>
+<p>The next $Q$ lines each contain a target value $m$.</p></section>
+<section data-kind="output"><p>Output $Q$ lines, the minimum possible total cost for each target value $m$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+10 10000
+30 1000
+20 100
+50 10
+40 1
+11
+55
+50
+45
+40
+35
+30
+25
+20
+15
+10
+5
+</pre>
+<pre data-kind="sample-output">111
+101
+101
+100
+100
+100
+100
+0
+11
+11
+111
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2024-2025 Season &gt; USACO 2025 January Contest &gt; Gold 1번</p></section>
+</article>

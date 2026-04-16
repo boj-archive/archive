@@ -1,0 +1,45 @@
+<article data-problem-id="4572" data-locale="en">
+<h1 data-kind="title">4572. Laser Tag</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A Laser Tag environment is set up with a number of upright, rectangular, double-sided mirrors, all reaching high over head.  These mirrors can reflect your laser beam, allowing you multiple ways to shoot your opponents.  Unfortunately, they can also reflect your laser beam in such a way that it hits you by mistake.  Your job is to calculate the angles that result in shooting yourself (so that you can avoid them).</p>
+<p>The mirrors are not perfectly reflective, so we only need to worry about shots with at most 7 reflections.  Below are several possible setups.  In the figures the views are looking down from above.  The mirrors are shown as black segments.  All the paths that lead back to the firing point are shown in gray.  Take the point of firing as the center of a Cartesian coordinate system, with postive x to the right and positive y up the page.  The coordinates of the origin and the ends of the mirrors are shown.  For simplicity assume the mirrors have negligible thickness.  Each path is labeled with the initial firing angle, measured in degrees counterclockwise from the postive x axis and rounded to the nearest degree, 0 through 359.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/4572/8572b6de-141b-4c4d-8bb8-0c390910a2b9.png"/></td>
+<td><img alt="" src="./assets/4572/c809e9f9-4856-496e-8540-365421501c34.png"/></td>
+</tr>
+<tr>
+<td colspan="2">Figures</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="input"><p>The input contains one or more data sets.  Each data starts with a line containing the number of mirrors, <em>n</em>, 1 <span style="color:rgb(0, 0, 0)">≤</span> <em>n</em> <span style="color:rgb(0, 0, 0)">≤</span> 7.  The next n lines each contain the (<em>x</em>, <em>y</em>) coordinates of the ends of one mirror, so there is a sequence of 4 numbers for each mirror, <em>x</em><sub>1</sub> <em>y</em><sub>1</sub> <em>x</em><sub>2</sub> <em>y</em><sub>2</sub>.  All coordinates are integers with magnitude less than 1000.  No mirrors intersect or touch.  No mirror passes through the origin. </p>
+<p>After the last dataset is a line containing only 0.</p></section>
+<section data-kind="output"><p>For each data set output a single line.  If there are one or more paths back to the origin with no more than 7 reflections, collect the starting angles rounded to the nearest degree.  All rounded angles, <em>a</em>, should be normalized so 0 ≤ <em>a</em> ≤ 359.  Eliminate any duplicates and print the integers out in increasing order on one line, using a single blank as separator.  If there is no such path back, output "no danger".  No path will hit the exact edge of a mirror.  No line of output will have more than 79 characters. Please note that although the output is rounded to the nearest angle, your internal computations should be based on double-precision floating-point computations.</p>
+<p>The first two example data sets correspond to the Figures, and the third merely omits the bottom mirror from the second data set.</p>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+2 1 -1 4
+-2 4 -2 -1
+4 
+3 10 13 10
+-13 17 -7 23
+33 17 27 23
+10 -10 20 -10
+3
+3 10 13 10
+-13 17 -7 23
+33 17 27 23
+0
+</pre>
+<pre data-kind="sample-output">45 67 90 135 157 180
+29 61 63 117
+no danger
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2011 Mid-Central Regional Programming Contest B번</p></section>
+</article>

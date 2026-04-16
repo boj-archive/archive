@@ -1,0 +1,54 @@
+<article data-problem-id="6623" data-locale="en">
+<h1 data-kind="title">6623. Arbitrage?</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>If you are going to travel to the World Finals, you cannot rely on Czech Crowns. You would have to exchange your money for various foreign currencies. This problem deals with multiple currencies and their exchange rates. Your task is to verify that some set of exchange rates is safe, namely detect a possibility of so-called arbitrage.</p>
+<p>An arbitrage<sup>∗</sup> is a risk-free combination of buy and sell operations that gains profit from imbalance in market prices. The prices may apply to various things, typically stock exchange but also currencies.</p>
+<p><sup>∗</sup>Be careful and do not confuse “arbitrage” with “arbitration”, which is something completely different; although the Czech language uses the same word for both.</p></section>
+<section data-kind="input"><p>The input consists of several test cases. Each case begins with a line containing one positive integer number C, 1 ≤ C ≤ 200, the number of currencies.</p>
+<p>The second line of each test case contains C currency codes separated by a space. Each code is composed of 3 uppercase letters and all codes in one test case are different.</p>
+<p>The third line contains one integer number R, 0 ≤ R ≤ C · (C − 1), the number of exchange rates available. Each of the following R lines contains one exchange rate in the following format: first currency code, space, second currency code, space, integer number A<sub>i</sub>, colon (“:”), and integer number B<sub>i</sub>. The meaning is as follows: If you pay A<sub>i</sub> units of the first currency, you will get B<sub>i</sub> units of the second currency. You may assume that 1 ≤ A<sub>i</sub>, B<sub>i</sub> ≤ 100 and that the two currencies are different.</p></section>
+<section data-kind="output"><p>For each test case, print one line of output. If there exists any possible sequence of currency exchange operations that would result in a profit, the line should contain the word “Arbitrage”. Otherwise, simply print “Ok”.</p>
+<p>The word profit in this case means that you start with any amount of any currency and after performing any number of exchanges you will have strictly higher amount of the same currency</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+CZK EUR
+2
+CZK EUR 25:1
+EUR CZK 1:25
+2
+GBP USD
+2
+USD GBP 8:5
+GBP USD 5:9
+3
+BON DEM CZK
+3
+DEM BON 1:6
+BON CZK 1:5
+DEM CZK 1:20
+3
+CZK EUR GBP
+3
+CZK EUR 24:1
+EUR GBP 5:4
+GBP CZK 1:30
+3
+CZK USD GBP
+4
+CZK USD 28:1
+CZK GBP 31:1
+GBP CZK 1:31
+USD GBP 1:1
+0
+</pre>
+<pre data-kind="sample-output">Ok
+Arbitrage
+Ok
+Ok
+Arbitrage
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2010 A번</p></section>
+</article>

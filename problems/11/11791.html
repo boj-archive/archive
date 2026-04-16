@@ -1,0 +1,111 @@
+<article data-problem-id="11791" data-locale="en">
+<h1 data-kind="title">11791. Automatic Scholarship Calculation</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A university gives scholarship to students based on their current CGPA. This waiver allocation follows some rules. At the beginning of a semester allotted scholarships for certain CGPA range is put on the notice board in tabular form. Two such tables are shown below: </p>
+<p><img alt="" src="./assets/11791/acf3b34c-23bf-45e2-9caa-10c69a5cc0e0.png"/></p>
+<p>In the table on the left it is said that students who have CGPA within 3.60 and 3.69 (inclusive) will get 10% of their tuition fee as scholarship. Similarly, those with CGPA range is within 3.90-3.99 will get 40% of their tuition fee as scholarship. Using the two tables above we will try to explain to you the rules and restrictions of allocating waiver:</p>
+<ol>
+<li>A fixed Scholarship is given to all the students within a CGPA Range.</li>
+<li>The range of each CGPA slab must be equal (Except the topmost one, which can be smaller). The slabs must go all the way up to 4.00.</li>
+<li>The scholarship percentage for the lowest slab is a positive integer. With the increase of CGPA range the amount of scholarship percentage must also increase by a fixed positive integer value. In the table on the left this fixed value is 10% and in the table on the right this fixed value is 30%.</li>
+<li>Scholarship percentage for each slab is always a positive integer with a maximum value of 100%.</li>
+<li>The scholarship amount that can give 1 student 1 % scholarship is called a unit. So to give 2 students 50% scholarship, 50*2 = 100 units is needed.</li>
+<li>All the scholarships given should use up a given amount, P units.</li>
+<li>A CGPA range for scholarship cannot start below 2.50. So 2.50-2.55 is a valid CGPA range but 2.45-2.55 is not valid.</li>
+<li>There must be at least 2 slabs for scholarship. But of course a slab can contain zero students.</li>
+</ol>
+<p>Given the number of students, total available scholarship units and their current CGPA, your job is to find out the number of different possible scholarship allocations that uses up all the scholarship units. Two scholarship allocations are different if their CGPA range is different or scholarship allocation in any slab is different. </p></section>
+<section data-kind="input"><p>Input file contains at most 100 sets of inputs. The description of each set is given below:</p>
+<p>Each set starts with two integers N (N&lt;=10000) which indicates the total number of students and P which indicates the scholarship units that needs to be used up. Each of the next N lines contains the CGPA of one student.</p>
+<p>Input is terminated by a line containing two zeroes. </p></section>
+<section data-kind="output"><p>For each test case produce one line of output which contains an integer D. This D denotes the total number of different scholarship allocations that uses up all P units. Input will be such that there will always be at least one possible allocation. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 410
+3.29
+3.96
+2.61
+2.82
+3.93
+3.68
+3.70
+2.91
+3.28
+3.68
+0 0
+</pre>
+<pre data-kind="sample-output">79554
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>//a = 10 d = 10 lowest = 2.88 nslab = 8 wslab = 14</p>
+<p>One possible solution to the sample input above is</p>
+<table>
+<thead>
+<tr>
+<th>CGPARange</th>
+<th># of students</th>
+<th>Waiver %</th>
+<th>Total Units needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.93-4.00</td>
+<td>2</td>
+<td>80</td>
+<td>160</td>
+</tr>
+<tr>
+<td>3.78-3.92</td>
+<td>0</td>
+<td>70</td>
+<td> </td>
+</tr>
+<tr>
+<td>3.63-3.77</td>
+<td>3</td>
+<td>60</td>
+<td>180</td>
+</tr>
+<tr>
+<td>3.48-3.62</td>
+<td>0</td>
+<td>50</td>
+<td> </td>
+</tr>
+<tr>
+<td>3.33-3.47</td>
+<td>0</td>
+<td>40</td>
+<td> </td>
+</tr>
+<tr>
+<td>3.18-3.32</td>
+<td>2</td>
+<td>30</td>
+<td>60</td>
+</tr>
+<tr>
+<td>3.03-3.17</td>
+<td>0</td>
+<td>20</td>
+<td> </td>
+</tr>
+<tr>
+<td>2.88-3.02</td>
+<td>1</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>Total Units</td>
+<td>410</td>
+</tr>
+</tbody>
+</table>
+<p>There is another 79553 different allocation which uses up all 410 units exactly. </p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; 2015 ACM-ICPC Asia Phuket Regional Programming Contest H번</p></section>
+</article>

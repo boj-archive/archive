@@ -1,0 +1,43 @@
+<article data-problem-id="32910" data-locale="en">
+<h1 data-kind="title">32910. Modular Taxi</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Longlandia is a very long country. All of its $n$ cities are located along a line segment. If we enumerate them from the beginning to the end of the segment, the $i$-th city has $a_i$ inhabitants.</p>
+<p>You need to get from city $s$ to city $f$. For this purpose, an infinite number of taxis called Kaban-2, Kaban-3, Kaban-4, Kaban-5, ... operate in Longlandia. A taxi named Kaban-$m$ can take you from city $i$ to city $j$ if the numbers of inhabitants in all cities from $i$ to $j$ inclusive are congruent modulo $m$. Formally, for any integer $k$ such that $\min\{i, j\} \le k \le \max\{i, j\}$, the relation $a_k \equiv a_i \pmod m$ must hold.</p>
+<p>Find the smallest number $Q$ of taxi calls required to get from city $s$ to city $f$, and output $Q$ lines describing the route. If it is impossible to reach the destination by taxi, output "<code>Impossible</code>".</p></section>
+<section data-kind="input"><p>The first line contains an integer $n$: the number of cities in Longlandia ($2 \le n \le 2 \cdot 10^5$).</p>
+<p>The second line contains $n$ integers $a_1, a_2, \ldots, a_n$: the population of each city ($1 \le a_i \le 10^9$).</p>
+<p>The third line contains two integers $s$ and $f$: the starting and finishing city numbers ($1 \le s, f \le n$; $s \ne f$).</p></section>
+<section data-kind="output"><p>Let $Q$ be the smallest number of taxi calls required to get from city $s$ to city $f$. Output $Q$ lines of the form "<code>Kaban-$m_i$ $s_i$ $f_i$</code>", indicating that the $i$-th trip will be made by taxi Kaban-$m_i$ and will take you from city $s_i$ to city $f_i$ ($1 \le s_i, f_i \le n$; $2 \le m_i \le 10^9$). The following equalities must hold: $s_1 = s$; $f_Q = f$; $s_{i + 1} = f_i$. And, of course, taxi Kaban-$m_i$ must be able to take you from city $s_i$ to city $f_i$.</p>
+<p>If it is impossible to reach from $s$ to $f$ with any number of taxi calls, output the word "<code>Impossible</code>".</p>
+<p>Letter case does not matter, so you can output, for example, "<code>kaBAN</code>" and "<code>IMPossiBle</code>".</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+1 2 3 4 5 6
+5 3
+</pre>
+<pre data-kind="sample-output">Impossible
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8
+1 16 20 20 20 23 7 8
+1 7
+</pre>
+<pre data-kind="sample-output">Kaban-5 1 2
+Kaban-4 2 5
+Kaban-3 5 6
+Kaban-8 6 7
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">11
+55 55 55 55 55 55 55 55 55 55 55
+7 2
+</pre>
+<pre data-kind="sample-output">kaBAn-239239239 7 2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; ICPC 2024-2025 Northwestern Russia Qualification I번</p></section>
+</article>

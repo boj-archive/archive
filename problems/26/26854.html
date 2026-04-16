@@ -1,0 +1,48 @@
+<article data-problem-id="26854" data-locale="en">
+<h1 data-kind="title">26854. Concerto de Pandemic</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are N cities numbered from 1 to N. There is a bi-directional road connecting city i to city i + 1 for 1 ≤ i &lt; N and city N to city 1. Each road takes 1 day to travel.</p>
+<p>Due to a pandemic situation, there are M cities that impose a quarantine order for any visitors to mitigate the pandemic spread in those cities. Specifically, whenever someone visits city C<sub>i</sub>, they will be quarantined for a duration of exactly T<sub>i</sub> days in a government-provided facility in that city. The order applies to any visitor including those who don’t intend to stay in that city, e.g., only transiting.</p>
+<p>Nawan is a rising young musician who already has K die-hard fans. The i<sup>th</sup> fan lives in city D<sub>i</sub>, and surprisingly enough, none of the fans live in a city that imposes a quarantine order for visitors. Nawan has just released an album and now he wants to hold concerts for his die-hard fans. Despite rejections from his team, Nawan insists that the concert must be held live and in person; he believes that he wouldn’t be able to convey his “musical feeling” to his fans through a virtual concert.</p>
+<p>After considering the budget and their resource, Nawan and his team agree to hold at most P concerts. Moreover, These concerts can only be held in cities that are not imposing any quarantine order for visitors. Nawan has contacted all of his fans and each of them agrees to attend only 1 concert. The only remaining issue is in choosing the cities where Nawan should have a concert.</p>
+<p>Each of the fans will attend a concert in which the venue requires the minimum travel time from their city. Each concert venue has no maximum capacity. Nawan wishes to hold the concerts in at most P cities such that the longest travel time among all of his fans is as minimum as possible. Since Nawan needs to practice and prepare for the concerts, he asked you to choose the cities in which he should have a concert such that the longest required travel time by any fan is as minimum as possible; you only need to output the minimum longest travel time.</p>
+<p>For example, let N = 10, M = 4, C<sub>1..4</sub> = {1, 4, 6, 7}, T<sub>1..4</sub> = {2, 4, 2, 5}, K = 3, D<sub>1..3</sub> = {2, 5, 8}, and P = 2. In this example, the concert venues should be in city 5 and city 10 with a longest travel time of only 4 days.</p>
+<ul>
+<li>The 1<sup>st</sup> fan at city 2 will go to the concert at city 10, i.e. 2 → 1( quarantined for 2 days) → 10, for a total travel time of 4 days.</li>
+<li>The 2<sup>nd</sup> fan at city 5 will go to the concert at city 5 where no travel is needed.</li>
+<li>The 3<sup>rd</sup> fan at city 8 will go to the concert at city 10. i.e. 8 → 9 → 10, for a total travel time of 2 days.</li>
+</ul></section>
+<section data-kind="input"><p>Input begins with a line containing four integers N M K P (1 ≤ M &lt; N ≤ 200 000; 1 ≤ K, P ≤ N − M) representing the number of cities, the number of cities that impose a quarantine order, the number of Nawan’s die-hard fans, and the maximum number of concerts to be held, respectively. The next M lines each contains two integers C<sub>i</sub> T<sub>i</sub> (1 ≤ C<sub>i</sub> ≤ N; 1 ≤ T<sub>i</sub> ≤ 200 000) representing the city that has a quarantine order and its quarantine duration, respectively. It is guaranteed that all C<sub>i</sub> are unique. The last line contains K integers D<sub>i</sub> (1 ≤ D<sub>i</sub> ≤ N) representing the city in which the i<sup>th</sup> fan lives in. It is guaranteed that no fan lives in a city that imposes a quarantine order for visitors, and all fans live in a different city.</p></section>
+<section data-kind="output"><p>Output contains an integer in a line representing the minimum longest travel time needed by any fan to reach a concert venue.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 4 3 2
+1 2
+4 4
+6 2
+7 5
+2 5 8
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8 1 3 5
+1 5
+4 2 7
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 2 2 1
+1 14
+2 14
+3 5
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Jakarta &gt; The 2021 ICPC Asia Jakarta Regional Contest E번</p></section>
+</article>

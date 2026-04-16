@@ -1,0 +1,103 @@
+<article data-problem-id="35351" data-locale="ja">
+<h1 data-kind="title">35351. 修学旅行 (School Trip)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOIG 高校には 1 から 3<sup>N</sup> までの番号がつけられた 3<sup>N</sup> 人の生徒がいる．</p>
+<p>JOIG 高校の修学旅行の行き先として，アラスカに行く案 A とボリビアに行く案 B があり，どちらにするかを以下のように決定することにした．</p>
+<ul>
+<li>長さ 3<sup>N</sup> の文字列 S を生徒 i (1 ≦ i ≦ 3<sup>N</sup>) が案 A を希望するなら i 文字目は <code>A</code> に，案 B を希望するなら i 文字目は <code>B</code> にすることで定める．</li>
+<li>次の操作を N 回行う．
+<ul>
+<li>（操作）：現在の S の長さを X として，長さ X ÷ 3 の文字列 S' を， S' の j (1≦ j ≦ X ÷ 3) 文字目を S の 3j - 2, 3j - 1, 3j 文字目のうち多く登場する方とすることで定める．S を S' に置き換える．</li>
+</ul>
+</li>
+<li>操作を N 回行った後の S は <code>A</code> あるいは <code>B</code> のいずれかであり，<code>A</code> ならば案 A として，<code>B</code> ならば案 B として決定する．</li>
+</ul>
+<p>最初，各生徒がどちらの案を希望するかは長さ 3<sup>N</sup> の文字列 T として与えられる．T の i 文字目は，生徒 i が案 A を希望するなら <code>A</code>，案 B を希望するなら <code>B</code> である．この後，Q 回のイベントが起こる．k (1 ≦ k ≦ Q) 回目のイベントでは，生徒 p<sub>k</sub> の希望する案を変更する．すなわち，k 回目のイベントの直前での生徒 p<sub>k</sub> の希望する案が <code>A</code> なら生徒 p<sub>k</sub> の希望する案を <code>B</code> に，そうでないなら <code>A</code> に変更する．</p>
+<p>k=1,2,...,Q について，k 回目のイベントが終わった時点での各生徒の希望をもとに修学旅行の行き先を決定した場合にどちらの案が選ばれるかを求めるプログラムを作成せよ．ただし，希望案の変更は一時的なものではなく，その後のイベントに影響することに注意せよ．</p></section>
+<section data-kind="input"><p>入力は以下の形式で与えられる．</p>
+<blockquote>
+<p>N Q</p>
+<p>T</p>
+<p>p<sub>1</sub></p>
+<p>p<sub>2</sub></p>
+<p>︙</p>
+<p>p<sub>Q</sub></p>
+</blockquote></section>
+<section data-kind="output"><p>Q 行にわたって出力せよ．k (1 ≦ k ≦ Q) 行目には，k 回目のイベントが終わった時点での各生徒の希望をもとに修学旅行の行き先を決定した場合に案 A が選ばれる場合は <code>A</code> を，案 B が選ばれる場合は <code>B</code> を出力せよ．</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≦ N ≦ 12．</li>
+<li>1 ≦ Q ≦ 200 000．</li>
+<li>T は長さ 3<sup>N</sup> の文字列である．</li>
+<li>T の各文字は <code>A</code> または <code>B</code> のいずれかである．</li>
+<li>1 ≦ p<sub>k</sub> ≦ 3<sup>N</sup> (1 ≦ k ≦ Q)．</li>
+<li>N, Q, p<sub>k</sub> は整数である．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3
+ABABBAABB
+3
+8
+4
+</pre>
+<pre data-kind="sample-output">B
+B
+A
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 5
+AAAAAAAAA
+1
+2
+7
+8
+5
+</pre>
+<pre data-kind="sample-output">A
+A
+A
+B
+B
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">1 4
+AAB
+3
+1
+2
+3
+</pre>
+<pre data-kind="sample-output">A
+A
+B
+B
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3 6
+AABABABBABAABABBBBBBAABABAA
+4
+1
+9
+3
+8
+9
+</pre>
+<pre data-kind="sample-output">B
+B
+B
+B
+B
+A
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics for Girls &gt; JOIG 2024/2025 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

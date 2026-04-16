@@ -1,0 +1,35 @@
+<article data-problem-id="7172" data-locale="en">
+<h1 data-kind="title">7172. Hulkade kahendpuu</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Hulkade kahendpuu erineb tavalisest kahendotsingu puust selle poolest, et puu igas tipus võib olla mitu elementi. Samas kehtib kahendotsingu puu põhitingimuse üldistus: mistahes tipu vasaku alampuu kõik elemendid peavad olema väiksemad ja parema alampuu kõik elemendid suuremad kõigist tipu enda elementidest.</p>
+<p>Seega saab hulkade kahendpuus elementi otsida samamoodi kui tavalises kahendotsingu puus. Muuhulgas saab igas tipus otsustada, kas otsitav element peab olema selles tipus või kas tuleks otsingut jätkata vasakus või paremas alampuus. Kui loeme selle otsustamise üheks operatsiooniks, on mistahes elementi sisaldava tipu leidmiseks vaja täpselt nii palju operatsioone, kui palju on tasemeid puu juurest selle elemendi asukohani.</p>
+<p>Tippude mäluhalduse iseärastuste tõttu on puu ühes tipus olla võivate elementide maksimaalne arv erinevatel tasemetel erinev. Täpsemalt, kui juurtipu taseme number on $1$, siis on tasemel number $i$ ühes tipus olevate elementide maksimaalne arv $m_i$ määratud seostega</p>
+<p>$$m_i = \begin{cases}M &amp; \text{kui } i = 1, \\ \max{(1, m_{i-1} - D_{((i-1) \bmod K) + 1)})} &amp; \text{kui } i &gt; 1,\end{cases}$$</p>
+<p>kus $M$, $K$ ja $D_j$ on antud täisarvud ning $(i-1) \bmod K$ on arvu $i-1$ arvuga $K$ jagamisel tekkiv jääk. Näiteks kui $M = 4$, $K = 2$ ja $D_1 = 1$, $D_2 = 2$, siis võib puu juurtipus olla maksimaalselt $m_1 = M = 4$, tema vahetutes alluvates kummaski maksimaalselt $m_2 = m_1 - D_1 = 4 - 1 = 3$, nende vahetutes alluvates igaühes $m_3 = m_2 - D_2 = 3 - 2 = 1$ ja kõigis järgmistes kihtides igas tipus maksimaaslet $m_i = \max{(1, \ldots)} = 1$ element.</p>
+<p>Lisaks on teada, et puu kasutamisel otsitakse erinevaid elemente sellest erinevate tõenäosustega ja seega ei tarvitse balansseeritud puu anda parimat keskmist päringule vastamise aega. Näiteks kui ülekaalukalt kõige sagedamini otsitakse minimaalset elementi, on kasulik panna see puu juurtippu ja siis peab kogu vasak alampuu jääma tuhjaks.</p>
+<p>Ülesanne on leida keskmine ühe elemendi otsimiseks vajalik operatsioonide arv antud elementide hulga ja pärigute tõenäosuste jaoks optimaalse kujuga hulkade kahendpuus.</p></section>
+<section data-kind="input"><p>Tekstifaili esimesel real on kolm täisarvu: hulga elementide arv $N$ ($1 \le N \le 100$) ning $M$ ($1 \le M \le N$) ja $K$ ($1 \le K \le N$). Järgmisel K real on igaühel üks täisarv: real $j + 1$ on $D_j$ väärtus ($0 \le D_j \le M$). Faili viimasel real on $N$ reaalarvu $P_i$ ($0 \le P_i \le 1$; $\sum_{i=1}^{N}{P_i} = 1$): elementide otsimise tõenäosused. Tõenäosused on järjestatud elementide väärtuste järgi (esimene tõenäosus vastab vähimale elemendile). Pange tähele, et elementide väärtused ei ole lahenduse jaoks olulised; võib eeldada, et nad on kõik erinevad.</p></section>
+<section data-kind="output"><p>Tekstifaili ainsale reale väljasta uks reaalarv, ühele otsingule kuluv keskmine operatsioonide arv optimaalse kujuga puus. Väljastatud vastus võib täpsest erineda ülimalt $10^{-6}$ võrra.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 2 1
+2
+0.2 0.2 0.3 0.3
+</pre>
+<pre data-kind="sample-output">1.5000000
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">13 4 2
+1
+0
+0.06 0.06 0.06 0.06 0.06 0.06 0.115 0.115 0.115 0.115 0.06 0.06 0.06
+</pre>
+<pre data-kind="sample-output">1.7200000
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Teises näites on optimaalne puu kuju järgmine:</p>
+<p><img alt="" src="./assets/7172/850fe032-e43e-4936-a8a3-f3bab0eae16f"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2015-16 &gt; Open Competition 5번</p></section>
+</article>

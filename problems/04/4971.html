@@ -1,0 +1,72 @@
+<article data-problem-id="4971" data-locale="en">
+<h1 data-kind="title">4971. Twirling Robot</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Let's play a game using a robot on a rectangular board covered with a square mesh (Figure D-1). The robot is initially set at the start square in the northwest corner facing the east direction. The goal of this game is to lead the robot to the goal square in the southeast corner.</p>
+<p><img alt="" src="./assets/4971/811e1405-f002-4b63-a60b-8993f3c87044.png"/></p>
+<p>Figure D-1: Example of a board</p>
+<p>The robot can execute the following five types of commands.</p>
+<ul>
+<li>"Straight": Keep the current direction of the robot, and move forward to the next square.</li>
+<li>"Right": Turn right with 90 degrees from the current direction, and move forward to the next square.</li>
+<li>"Back": Turn to the reverse direction, and move forward to the next square.</li>
+<li>"Left": Turn left with 90 degrees from the current direction, and move forward to the next square.</li>
+<li>"Halt": Stop at the current square to finish the game.</li>
+</ul>
+<p>Each square has one of these commands assigned as shown in Figure D-2. The robot executes the command assigned to the square where it resides, unless the player gives another command to be executed instead. Each time the player gives an explicit command, the player has to pay the cost that depends on the command type.</p>
+<p><img alt="" src="./assets/4971/3dfa384a-0586-4839-8e0c-49c10ac71a82.png"/></p>
+<p>Figure D-2: Example of commands assigned to squares</p>
+<p><br/>
+The robot can visit the same square several times during a game. The player loses the game when the robot goes out of the board or it executes a "Halt" command before arriving at the goal square.</p>
+<p>Your task is to write a program that calculates the minimum cost to lead the robot from the start square to the goal one.</p></section>
+<section data-kind="input"><p>The input is a sequence of datasets. The end of the input is indicated by a line containing two zeros separated by a space. Each dataset is formatted as follows.</p>
+<pre>
+w h
+s(1,1) ... s(1,w)
+s(2,1) ... s(2,w)
+...
+s(h,1) ... s(h,w)
+c<sub>0</sub> c<sub>1</sub> c<sub>2</sub> c<sub>3</sub></pre>
+<p>The integers h and w are the numbers of rows and columns of the board, respectively. You may assume 2 ≤ h ≤ 30 and 2 ≤ w ≤ 30. Each of the following h lines consists of w numbers delimited by a space. The number s(i, j) represents the command assigned to the square in the i-th row and the j-th column as follows.</p>
+<ul>
+<li>0: "Straight"</li>
+<li>1: "Right"</li>
+<li>2: "Back"</li>
+<li>3: "Left"</li>
+<li>4: "Halt"</li>
+</ul>
+<p>You can assume that a "Halt" command is assigned to the goal square. Note that "Halt" commands may be assigned to other squares, too.</p>
+<p>The last line of a dataset contains four integers c<sub>0</sub>, c<sub>1</sub>, c<sub>2</sub>, and c<sub>3</sub>, delimited by a space, indicating the costs that the player has to pay when the player gives "Straight", "Right", "Back", and "Left" commands respectively. The player cannot give "Halt" commands. You can assume that all the values of c<sub>0</sub>, c<sub>1</sub>, c<sub>2</sub>, and c<sub>3</sub> are between 1 and 9, inclusive.</p></section>
+<section data-kind="output"><p>For each dataset, print a line only having a decimal integer indicating the minimum cost required to lead the robot to the goal. No other characters should be on the output line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 3
+0 0 0 0 0 0 0 1
+2 3 0 1 4 0 0 1
+3 3 0 0 0 0 0 4
+9 9 1 9
+4 4
+3 3 4 0
+1 2 4 4
+1 1 1 0
+0 2 4 4
+8 7 2 1
+2 8
+2 2
+4 1
+0 4
+1 3
+1 0
+2 1
+0 3
+1 4
+1 9 3 1
+0 0
+</pre>
+<pre data-kind="sample-output">1
+11
+6
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2008 Japan Domestic Contest D번</p></section>
+</article>

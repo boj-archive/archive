@@ -1,0 +1,80 @@
+<article data-problem-id="28052" data-locale="en">
+<h1 data-kind="title">28052. Maze in Bolt</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Usain has an online store specializing in selling 3D puzzles made by 3D printers. One of the best-selling puzzles these days is the Maze in Bolt. This puzzle is composed of two parts: a screw-shaped piece with an embossed labyrinth engraved on it, and a nut. The inner part of the nut may contain tips. These tips make the nut slide only through the corridors of the labyrinth.</p>
+<p>Initially, the two parts of the puzzle are separated. The challenge is to slide the nut all the way through the maze until it reaches the head of the bolt. The nut can be moved clockwise, counterclockwise, down (towards the head of the bolt), and up (away from the head). Each of these movements is only possible when every tip in the inner part of the nut is not prevented from sliding to the new position due to some wall of the maze. Besides the mentioned movements, another one is allowed: when the bolt and the nut are separated, the nut can be flipped. The illustration below shows both parts of the puzzle as well as all the allowed moves.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/28052/8fedc4c3-bf64-43e7-897c-6517d7653726"/> </td>
+<td><img alt="" src="./assets/28052/d5c9318e-10ce-458c-97b4-68056850ee50"/></td>
+<td><img alt="" src="./assets/28052/9433a154-a93d-41ac-b97a-e2b4b410b079"/></td>
+</tr>
+<tr>
+<td>(a) Screw-shaped piece</td>
+<td>(b) Nut piece</td>
+<td>(c) Movements of the nut</td>
+</tr>
+</tbody>
+</table>
+<p>A customer placed an order for a large quantity of the Maze in Bolt. Each puzzle is designed by Usain himself in a random and unique way but, due to the size of the order and the tight deadline, he believes he will not be able to check whether the created puzzles have a solution or not. Usain asked for your help in devising an algorithm that quickly checks any given pair of nut and bolt. For doing so, the inner part of the nut will be modeled as a binary circular string. Regarding the bolt, each row of the maze will be modeled the same way.</p></section>
+<section data-kind="input"><p>The first line contains two integers $R$ ($1 ≤ R ≤ 1000$) and $C$ ($3 ≤ C ≤ 100$), indicating respectively the number of rows and columns of the maze. The second line contains a circular string $S$ of length $C$, representing the inner part of the nut. Each character of $S$ is “<code>1</code>” if the nut has a tip in the corresponding position, while an empty space is indicated by character “<code>0</code>”. Each of the next $R$ lines contains a circular string describing a row of the maze. In this case, each character of the string is “<code>1</code>” if the maze has a wall in the corresponding position, while an empty space is indicated by character “<code>0</code>”. Rows are given from top (the tip of the bolt) to bottom (the head).</p></section>
+<section data-kind="output"><p>Output a single line with the uppercase letter “<code>Y</code>” if the puzzle has a solution, and the uppercase letter “<code>N</code>” otherwise.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 13
+0110010000000
+1100101110100
+1001101000100
+1100101110100
+1000100010000
+1010111011001
+0000001010000
+1001101111101
+0001001100100
+</pre>
+<pre data-kind="sample-output">Y
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 3
+100
+101
+</pre>
+<pre data-kind="sample-output">Y
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 3
+100
+101
+010
+</pre>
+<pre data-kind="sample-output">N
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4 6
+001000
+011111
+010001
+010100
+110111
+</pre>
+<pre data-kind="sample-output">Y
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">1 6
+001011
+001011
+</pre>
+<pre data-kind="sample-output">Y
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The picture below explains the first sample. Images on the left represent 3D views of different stages of the game. In the middle, the images are flattened 2D versions of the corresponding 3D views. Finally, images on the right represent the stages of the game according to the described model (although for the sake of clarity, each character “<code>1</code>” has been replaced by a given symbol, and each character “<code>0</code>” is shown as an empty space).</p>
+<p>It can be seen in the top three images that the nut (having three pins) and the bolt start separated. The second group of three images shows the situation of the game after the nut has been moved four rows down (towards the head of the bolt). Then the nut is rotated one position, moved down two more rows, rotated four positions in the opposite direction, and finally moved down three rows, which solves the puzzle. Note that in this case the nut has not been flipped, nor moved up (away from the head of the bolt).</p>
+<p><img alt="" src="./assets/28052/da083cc1-35d1-425c-869d-86f748d02d5f"/></p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Latin America Regional Contests &gt; Latin America Regional Contests 2022 M번</p></section>
+</article>

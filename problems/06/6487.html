@@ -1,0 +1,41 @@
+<article data-problem-id="6487" data-locale="ko">
+<h1 data-kind="title">6487. 두 직선의 교차 여부</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>두 개의 직선을 나타내는 4개의 점이 입력으로 주어질 때, 두 직선이 만나는지를 확인하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력의 첫 번째 줄에는 테스트 케이스의 개수 N이 주어진다. (N &lt;= 10)</p>
+<p>다음 N개의 줄에는 각각 8개의 정수 x1, y1, x2, y2, x3, y3, x4, y4가 주어진다. 이는 두 직선 (x1, y1)-(x2, y2)와 (x3, y3)-(x4, y4)를 나타낸다.</p>
+<p>(x1, y1)과 (x2, y2)는 서로 다른 점이며, (x3, y3)와 (x4, y4)는 서로 다른 점임이 보장된다.</p>
+<p>모든 x와 y는 [-1000, 1000] 범위 내의 정수이다.</p></section>
+<section data-kind="output"><p>각각의 테스트 케이스에 대해, 다음과 같이 출력한다.</p>
+<ul>
+<li>두 직선이 정확히 한 점에서 만난다면, POINT x y의 꼴로 출력한다. 이는 두 직선이 (x,y)에서 교차함을 의미한다. x와 y는 정확히 소숫점 아래 둘째 자리까지 출력한다.</li>
+<li>두 직선이 만나지 않는다면, NONE을 출력한다.</li>
+<li>두 직선이 무한히 많은 점에서 만난다면,  LINE을 출력한다.</li>
+</ul>
+<p>원문에 있는 INTERSECTING LINES OUTPUT/END OF OUTPUT 등은 출력하지 않는다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+0 0 4 4 0 4 4 0
+5 0 7 6 1 0 2 3
+5 0 7 6 3 -6 4 -3
+2 0 2 27 1 5 18 5
+0 3 4 0 1 2 2 5
+</pre>
+<pre data-kind="sample-output">POINT 2.00 2.00
+NONE
+LINE
+POINT 2.00 5.00
+POINT 1.07 2.20
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Atlantic Regional &gt; 1996 Mid-Atlantic Regional Programming Contest 2번</p><ul><li>문제를 번역한 사람: dotorya</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Intersecting Lines</h1>
+<section data-kind="description"><p>We all know that a pair of distinct points on a plane defines a line and that a pair of lines on a plane will intersect in one of three ways: 1) no intersection because they are parallel, 2) intersect in a line because they are on top of one another (i.e. they are the same line), 3) intersect in a point.  In this problem you will use your algebraic knowledge to create a program that determines how and where two lines intersect.</p>
+<p>Problem Statement: Your program will repeatedly read in four points that define two lines in the x-y plane and determine how and where the lines intersect.  All numbers required by this problem will be reasonable, say between -1000 and 1000. </p></section>
+<section data-kind="input"><p>The first line contains an integer N between 1 and 10 describing how many pairs of lines  are represented.  The next N lines will each contain eight integers.  These integers represent the coordinates of four points on the plane in the order x<sub>1</sub> y<sub>1</sub> x<sub>2</sub> y<sub>2</sub> x<sub>3</sub> y<sub>3</sub> x<sub>4</sub> y<sub>4</sub>.  Thus each of these input lines represents two lines on the plane: the line through (x<sub>1</sub>,y<sub>1</sub>) and (x<sub>2</sub>,y<sub>2</sub>) and the line through (x<sub>3</sub>,y<sub>3</sub>) and (x<sub>4</sub>,y<sub>4</sub>).  The point (x<sub>1</sub>,y<sub>1</sub>) is always distinct from (x<sub>2</sub>,y<sub>2</sub>).  Likewise with (x<sub>3</sub>,y<sub>3</sub>) and (x<sub>4</sub>,y<sub>4</sub>).</p></section>
+<section data-kind="output"><p>There should be N+2 lines of output.  The first line of output should read INTERSECTING LINES OUTPUT.  There will then be one line of output for each pair of planar lines represented by a line of input, describing how the lines intersect: none, line, or point.  If the intersection is a point then your program should output the x and y coordinates of the point, correct to two decimal places.  The final line of output should read "END OF OUTPUT".</p></section>
+</section>
+</article>

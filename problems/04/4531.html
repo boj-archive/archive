@@ -1,0 +1,74 @@
+<article data-problem-id="4531" data-locale="ko">
+<h1 data-kind="title">4531. Verdis Quo</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>로마인들은 알파벳의 일곱 문자를 통해서 수를 표현했다. 다음은 문자와 그에 대응하는 값을 보여주는 표이다.</p>
+<ul>
+<li>I = 1</li>
+<li>V = 5</li>
+<li>X = 10</li>
+<li>L = 50</li>
+<li>C = 100</li>
+<li>D = 500</li>
+<li>M = 1000</li>
+</ul>
+<p>이 7개의 숫자와 다음 규칙들을 통해서, 로마인들은 원하는 모든 수를 적을 수 있었다.</p>
+<ul>
+<li>만약에 주어지는 숫자들이 감소순으로 좌에서 우로 적혀있다면, 덧셈법칙을 쓸 수 있다. 예를 들어, 로마숫자 MMCLVII는 1000 + 1000 + 100 + 50 + 5 + 1 + 1 = 2157이다.</li>
+<li>이는 로마숫자를 지나치게 길게 하는 단점이 있어 뺄셈법칙 역시 존재한다. 만약에 왼쪽에 오른쪽에 있는 문자보다 작은 숫자가 적혀있다면, 왼쪽에 있는 수를 빼야한다. 예를 들어, 로마숫자 MCMXIV는 1000 − 100 + 1000 + 10 − 1 + 5 = 1914이다.</li>
+<li>I, X, C를 네번 이상 연달아 쓸 수 없다. IIII는 IV와 같은 더 짧은 꼴로 바꿔야 한다.</li>
+<li>V, L, D를 두번 이상 연달아 쓸 수 없다.</li>
+<li>M에 대해서는 제한이 없다.</li>
+<li>뺄셈 법칙은 한개의 왼쪽 숫자에 대해서만 작동한다, 즉, IV는 4이지만, IIV는 3이 아니며 로마 숫자도 아니다.</li>
+<li>뺄셈 법칙에 붙을 수 있는 왼쪽 숫자는 I, X, C 뿐이다.</li>
+<li>뺄셈 법칙에서 I는 V / X 옆에만, X는 L / C 옆에만, C는 D / M 옆에만 올 수 있다.</li>
+</ul>
+<p>이 규칙을 만족하는 로마숫자들이 주어질 때 이를 십진수 정수로 바꾸시오.</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 N이 주어진다. N은 변경할 로마 숫자의 수이다.</p>
+<p>이후 N개의 줄에 로마숫자가 하나씩 주어진다. 로마숫자는 위에 적혀있는 규칙을 따르며 10000 이하의 자연수이다.</p></section>
+<section data-kind="output"><p>주어지는 로마숫자를 10진수 정수로 바꾸어서 한 줄씩 출력하라.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+IX
+MMDCII
+DXII
+</pre>
+<pre data-kind="sample-output">9
+2602
+512
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Daft Punk - Veridis Quo</p>
+<p></p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2007 South Central USA  Regional Programming Contest 2번</p><ul><li>문제를 번역한 사람: koosaga</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Verdis Quo</h1>
+<section data-kind="description"><p>The Romans used letters from their Latin alphabet to represent each of the seven numerals in their number system. The list below shows which letters they used and what numeric value each of those letters represents:</p>
+<ul>
+<li>I = 1</li>
+<li>V = 5</li>
+<li>X = 10</li>
+<li>L = 50</li>
+<li>C = 100</li>
+<li>D = 500</li>
+<li>M = 1000</li>
+</ul>
+<p>Using these seven numerals, any desired number can be formed by following the two basic additive and subtractive rules. To form a number using the additive rule the Roman numerals are simply written from left to right in descending order, and the value of each roman numeral is added together. For example, the number MMCLVII has the value 1000 + 1000 + 100 + 50 + 5 + 1 + 1 = 2157. Using the addition rule alone could lead to very long strings of letters, so the subtraction rule was invented as a result. Using this rule, a smaller Roman numeral to the left of a larger one is subtracted from the total. In other words, the number MCMXIV is interpreted as 1000 − 100 + 1000 + 10 − 1 + 5 = 1914.</p>
+<p>Over time the Roman number writing system became more standardized and several additional rules were developed. The additional rules used today are:</p>
+<ol>
+<li>The I, X, or C Roman numerals may only be repeated up to three times in succession. In other words, the number 4 must be represented as IV and not as IIII.</li>
+<li>The V, L, or D numerals may never be repeated in succession, and the M numeral may be repeated as many times as necessary.</li>
+<li>Only one smaller numeral can be placed to the left of another. For example, the number 18 is represented as XVIII but not as XIIX.</li>
+<li>Only the I, X, or C can be used as subtractive numerals.</li>
+<li>A subtractive I can only be used to the left of a V or X. Likewise a X can only appear to the left of a L or C, and a C can only be used to the left of a D or M. For example, 49 must be written as XLIX and not as IL.</li>
+</ol>
+<p>Your goal is to write a program which converts Roman numbers to base 10 integers.</p></section>
+<section data-kind="input"><p>The input to this problem will consist of the following:</p>
+<ul>
+<li>A line with a single integer "N" (1 ≤ N ≤ 1000), where N indicates how many Roman numbers are to be converted.</li>
+<li>A series of N lines of input with each line containing one Roman number. Each Roman number will be in the range of 1 to 10,000 (inclusive) and will obey all of the rules laid out in the problem's introduction.</li>
+</ul></section>
+<section data-kind="output"><p>For each of the N Roman numbers, print the equivalent base 10 integer, one per line.</p></section>
+</section>
+</article>

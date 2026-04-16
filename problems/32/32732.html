@@ -1,0 +1,170 @@
+<article data-problem-id="32732" data-locale="en">
+<h1 data-kind="title">32732. Sõnasort</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mitte alati pole andmed mugavalt töödeldaval kujul. Mis juhtub, kui ongi vaja tegeleda inimkeeles kirjutatud või kõneldud väärtustega? Vaatame seda eesti keeles kirjutatud arvude sorteerimise näitel.</p>
+<p>Arvude teisendamiseks on vaja tunda pisut ortograafiat. Järgnevad põhilised reeglid:</p>
+<ul>
+<li>Sõnad '-teist', '-kümmend' ja '-sada' kirjutatakse eelneva arvsõnaga kokku, kõik teised arvsõnad kirjutatakse lahku (refereeritud eesti keele käsiraamatust).</li>
+<li>Arvud kirjutatakse valdavalt järkude kaupa kahanevalt ($\ldots$, $100$, $10$, $1$). Kui mõnele järgule vastaval kohal on vaid $0$, siis seda järku ei kirjutata.</li>
+<li>Järgud grupeeritakse $1\,000$ astmete kaupa ($\ldots$, $1\,000\,000$, $1\,000$, $1$), vastava grupi järgu nimi ('miljon', 'tuhat') kirjutatakse vaid üks kord.</li>
+</ul>
+<p>Järgneb tabel, millest piisab eestikeelsete arvude lugemiseks etteantud vahemikus:</p>
+<table>
+<tbody>
+<tr>
+<th>Arv</th>
+<th>Sõnadena</th>
+<th>Arv</th>
+<th>Sõnadena</th>
+</tr>
+<tr>
+<td>$0$</td>
+<td>null</td>
+<td>$90$</td>
+<td>üheksakümmend</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>üks</td>
+<td>$100$</td>
+<td>sada, ükssada</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>kaks</td>
+<td>$200$</td>
+<td>kakssada</td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>kolm</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>$4$</td>
+<td>neli</td>
+<td>$900$</td>
+<td>üheksasada</td>
+</tr>
+<tr>
+<td>$5$</td>
+<td>viis</td>
+<td>$1\,000$</td>
+<td>tuhat, üks tuhat</td>
+</tr>
+<tr>
+<td>$6$</td>
+<td>kuus</td>
+<td>$2\,000$</td>
+<td>kaks tuhat</td>
+</tr>
+<tr>
+<td>$7$</td>
+<td>seitse</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>$8$</td>
+<td>kaheksa</td>
+<td>$100\,000$</td>
+<td>sada tuhat, ükssada tuhat</td>
+</tr>
+<tr>
+<td>$9$</td>
+<td>üheksa</td>
+<td>$10^6 = 1\,000\,000$</td>
+<td>miljon, üks miljon</td>
+</tr>
+<tr>
+<td>$10$</td>
+<td>kümme</td>
+<td>$2\,000\,000$</td>
+<td>kaks miljonit</td>
+</tr>
+<tr>
+<td>$11$</td>
+<td>üksteist</td>
+<td>$3\,000\,000$</td>
+<td>kolm miljonit</td>
+</tr>
+<tr>
+<td>$12$</td>
+<td>kaksteist</td>
+<td>$10^9 = 1\,000\,000\,000$</td>
+<td>miljard, üks miljard</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>$2\,000\,000\,000$</td>
+<td>kaks miljardit</td>
+</tr>
+<tr>
+<td>$19$</td>
+<td>üheksateist</td>
+<td>$3\,000\,000\,000$</td>
+<td>kolm miljardit</td>
+</tr>
+<tr>
+<td>$20$</td>
+<td>kakskümmend</td>
+<td>$-2\,510$</td>
+<td>miinus kaks tuhat viissada kümme</td>
+</tr>
+<tr>
+<td>$21$</td>
+<td>kakskümmend üks</td>
+<td>$-100$</td>
+<td>miinus sada, miinus ükssada</td>
+</tr>
+<tr>
+<td>$22$</td>
+<td>kakskümmend kaks</td>
+<td>$1\,111$</td>
+<td>tuhat ükssada üksteist, üks tuhat ükssada üksteist</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>$2\,204$</td>
+<td>kaks tuhat kakssada neli</td>
+</tr>
+<tr>
+<td>$30$</td>
+<td>kolmkümmend</td>
+<td>$2\,345\,000\,412$</td>
+<td>kaks miljardit kolmsada nelikümmend viis miljonit nelisada kaksteist</td>
+</tr>
+<tr>
+<td>$31$</td>
+<td>kolmkümmend üks</td>
+<td> </td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p>Märgime, et mõnel juhul on võimalikud paralleelvormid, need on tabelis komaga eraldatud (kasutuses on teisigi paralleelvorme, kuid ülesande lihtsustamiseks jääme eeltoodu juurde).</p></section>
+<section data-kind="input"><p>Sisendi esimesel real on sorteeritavate väärtuste arv $N$ ($2 \le N \le 10^4$).</p>
+<p>Järgmisel $N$ real on igaühel üks täisarv, mis on kirjutatud täielikult sõnadena eeltoodud reegleid silmas pidades. {\bfseries Iga täht '<code>ü</code>' on sisendis asendatud tähega '<code>u</code>'.} Igale reale vastav arvväärtus $A_i$ jääb $32$-bitise märgiga täisarvu piiridesse ($-2^{31} \le A_i &lt; 2^{31}$).</p></section>
+<section data-kind="output"><p>Väljastada sõnadena kirjutatud arvud sorteeritud mittekahanevas järjekorras eraldi ridadele. Iga väljastatud rida peab vastama <strong>täpselt</strong> vastavale reale sisendis. Võrdsete arvväärtustega read võivad olla omavahel suvaliselt järjestatud.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+kaks tuhat kakssada neli
+viisteist
+miinus kaks tuhat viissada kumme
+tuhat ukssada uksteist
+kolm
+</pre>
+<pre data-kind="sample-output">miinus kaks tuhat viissada kumme
+kolm
+viisteist
+tuhat ukssada uksteist
+kaks tuhat kakssada neli
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2023-24 &gt; Final Round 5번</p></section>
+</article>

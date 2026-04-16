@@ -1,0 +1,134 @@
+<article data-problem-id="24452" data-locale="ja">
+<h1 data-kind="title">24452. 交易計画 (Trade Plan)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOI 合衆国には 1 から N までの番号が付けられた N 個の都市と，1 から M までの番号が付けられた M 本の道路がある．道路 i (1 ≦ i ≦ M) は，都市 U<sub>i</sub> と都市 V<sub>i</sub> を双方向に結んでいる．</p>
+<p>JOI 合衆国は 1 から K までの番号が付けられた K 個の州からなる．都市 j (1 ≦ j ≦ N) は州 S<sub>j</sub> に属している．また，どの州も少なくとも 1 つの都市を含む．</p>
+<p>JOI 合衆国の産業大臣である K 理事長は，これから Q 回の交易を行いたいと考えている．k 番目の交易 (1 ≦ k ≦ Q) は，都市 A<sub>k</sub> から都市 B<sub>k</sub> にいくつかの道路や都市を通って特産品を輸送するというものである．ただし，この交易に協力してくれるのは州 S<sub>A<sub>k</sub></sub> と 州 S<sub>B<sub>k</sub></sub> のみ (S<sub>A<sub>k</sub></sub> = S<sub>B<sub>k</sub></sub> の場合は州 S<sub>A<sub>k</sub></sub> のみ) であり，これらの州に属していない都市を通ると特産品は盗まれてしまう．</p>
+<p>K 理事長は特産品が盗まれないように交易を行うような輸送経路があるのかを調べたい．都市と道路の配置，州と交易の情報が与えられたとき，各交易について特産品を無事届けることが可能かを判定するプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は以下の形式で標準入力から与えられる．</p>
+<pre>
+N M K
+U<sub>1</sub> V<sub>1</sub>
+U<sub>2</sub> V<sub>2</sub>
+:
+U<sub>M</sub> V<sub>M</sub>
+S<sub>1</sub> S<sub>2</sub> … S<sub>N</sub>
+Q
+A<sub>1</sub> B<sub>1</sub>
+A<sub>2</sub> B<sub>2</sub>
+:
+A<sub>Q</sub> B<sub>Q</sub></pre></section>
+<section data-kind="output"><p>標準出力に Q 行で出力せよ．k 行目 (1 ≦ k ≦ Q) には，k 番目の交易において特産品を届けることが可能であれば <code>1</code> を，不可能であれば <code>0</code> を出力せよ．</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≦ N ≦ 400 000．</li>
+<li>1 ≦ M ≦ 400 000．</li>
+<li>1 ≦ K ≦ N．</li>
+<li>1 ≦ U<sub>i</sub> ＜ V<sub>i</sub> ≦ N (1 ≦ i ≦ M)．</li>
+<li>(U<sub>i</sub>, V<sub>i</sub>) ≠ (U<sub>j</sub>, V<sub>j</sub>) (1 ≦ i ＜ j ≦ M)．</li>
+<li>1 ≦ S<sub>j</sub> ≦ K (1 ≦ j ≦ N)．</li>
+<li>すべての l (1 ≦ l ≦ K) について，S<sub>j</sub> = l となる j (1 ≦ j ≦ N) が存在する．</li>
+<li>1 ≦ Q ≦ 400 000．</li>
+<li>1 ≦ A<sub>k</sub> ≦ N (1 ≦ k ≦ Q)．</li>
+<li>1 ≦ B<sub>k</sub> ≦ N (1 ≦ k ≦ Q)．</li>
+<li>A<sub>k</sub> ≠ B<sub>k</sub> (1 ≦ k ≦ Q)．</li>
+<li>入力される値はすべて整数である．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 3 2
+1 2
+2 3
+3 4
+1 2 1 2
+3
+1 2
+1 3
+1 4
+</pre>
+<pre data-kind="sample-output">1
+0
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 2 1
+1 3
+2 4
+1 1 1 1
+4
+1 2
+1 3
+2 3
+2 4
+</pre>
+<pre data-kind="sample-output">0
+1
+0
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 5 3
+1 2
+3 4
+5 6
+1 4
+3 5
+1 1 2 2 3 3
+4
+1 4
+1 5
+3 6
+4 3
+</pre>
+<pre data-kind="sample-output">1
+0
+1
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">8 11 3
+4 8
+1 8
+4 6
+3 5
+2 4
+7 8
+6 7
+3 4
+1 4
+2 3
+3 8
+2 3 1 1 2 1 2 1
+10
+8 2
+8 1
+2 7
+5 3
+5 7
+4 8
+1 8
+6 8
+6 5
+1 8
+</pre>
+<pre data-kind="sample-output">1
+1
+0
+1
+0
+1
+1
+1
+1
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2021/2022 예선 2 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

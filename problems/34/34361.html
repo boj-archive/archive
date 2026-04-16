@@ -1,0 +1,95 @@
+<article data-problem-id="34361" data-locale="en">
+<h1 data-kind="title">34361. Laser Strike</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="two-steps"></span></header>
+<section data-kind="description"><p>Ann and her friend Kathrin have recently discovered a new board game that has become their favourite: Laser Strike. In this game, the two players work together to remove $N$ pieces from the board. The game runs in two phases. The catch is that Kathrin will not have complete information about the game. In order to win the game, Ann and Kathrin have to work together, while communicating as little as possible.</p>
+<p>There are $N$ unique pieces on the board, numbered from $0$ to $N-1$. Both players can see these pieces. There are also $N-1$ connections between pairs of pieces, such that it is possible to reach any piece from any other piece by following these connections. In other words, these connections form a tree. <strong>Only Ann can see these connections; Kathrin does not know them.</strong></p>
+<p>In the first phase of the game, Ann decides on an order $\ell_0, \ell_1, \ldots, \ell_{N-2}$ in which pieces should be removed, until there is only one left. This order will be kept secret from Kathrin. If she can replicate it, they will win the game. The removal of pieces must satisfy the following rule: every time a piece is removed, it must be connected with exactly one remaining piece. In other words, the removed piece must be a leaf of the tree formed by the remaining pieces and itself. (After the $N-1$ pieces have been removed, the last piece is removed automatically and the players win.) Ann must choose an order that corresponds to the above rule.</p>
+<p>Ann will also write down a message to Kathrin, in the form of a binary string. Ann can choose how long this message is -- but the shorter it is, the more points they get.</p>
+<p>After that, the second phase of the game starts. The goal of the game is for Kathrin to remove $N-1$ pieces from the board in the order $\ell_0, \ell_1, \ldots, \ell_{N-2}$. She will make $N-1$ moves. Before move $i$, Ann tells Kathrin a pair of integers $a$, $b$ with the following properties:</p>
+<ul>
+<li>$a &lt; b$;</li>
+<li>there is still a pair of directly connected pieces with numbers $a$ and $b$; and</li>
+<li>either $a$ or $b$ is the correct piece $\ell_i$ that should be removed in this move.</li>
+</ul>
+<p>Note that for Ann the connection $(a,b)$ is uniquely determined by the leaf $\ell_i$ in the current tree.</p>
+<p>Kathrin then removes either $a$ or $b$ from the board. If this was the correct piece -- that is, $\ell_i$ -- they keep playing. Otherwise they lose the game.</p>
+<p>Your task is to implement both Ann's and Kathrin's strategies so that they win the game.</p>
+<p>Your program will be scored depending on the length of the message that Ann writes in the first phase of the game.</p></section>
+<section data-kind="constraint"><ul>
+<li>$N = 1\,000$.</li>
+<li>$0 \le a &lt; b \le N-1$ for all connections.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 7
+0 1
+1 2
+2 3
+0 4
+0 6
+1 5
+
+
+
+
+
+
+
+</pre>
+<pre data-kind="sample-output">
+
+
+
+
+
+
+
+0110
+5
+3
+2
+6
+4
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 7
+0110
+1 5
+
+2 3
+
+1 2
+
+0 6
+
+0 4
+
+0 1
+
+</pre>
+<pre data-kind="sample-output">
+
+
+
+5
+
+3
+
+2
+
+6
+
+4
+
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2025 &gt; Day 2 D번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,34 @@
+<article data-problem-id="15136" data-locale="en">
+<h1 data-kind="title">15136. Fygon 2.0</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The new version of beloved programming language Fygon has been released! The brand new Fygon 2.0 still has only two statements. The first statement is <code>lag</code>. It substitutes almost any other statement. Second statement is a <code>for</code> loop:</p>
+<pre>
+for &lt;variable&gt; in range (&lt;from&gt;, &lt;to&gt;):
+    &lt;body&gt;</pre>
+<ul>
+<li>The for <code>loop</code> makes <code>&lt;variable&gt;</code> iterate from <code>&lt;from&gt;</code> to <code>&lt;to&gt;</code>, <strong>both inclusive</strong>.</li>
+<li>If <code>&lt;from&gt;</code> is greater than <code>&lt;to&gt;</code>, <code>&lt;body&gt;</code> is not executed at all.</li>
+<li><code>&lt;variable&gt;</code> is a lowercase letter from <code>a</code> to <code>z</code>, except for <code>n</code>, which is a variable that is defined prior to the given code snippet.</li>
+<li><code>&lt;from&gt;</code> and <code>&lt;to&gt;</code> can be equal to any variable defined in outer loop. In addition to that, <code>&lt;from&gt;</code> can be <code>1</code> and <code>&lt;to&gt;</code> can be <code>n</code>.</li>
+<li>The <code>&lt;body&gt;</code> of the loop is indented by four spaces and contains at least one statement.</li>
+</ul>
+<p>If you are familiar with Fygon 1.0, you can notice that, in the spirit of the best programming practices, Fygon 2.0 is not backwards compatible, since the <code>range</code> function now requires two parameters.</p>
+<p>The performance of the new version is significantly improved, so you can write more nested <code>for</code> loops. That is why we are no longer interested in the exact number of operations, but in the <em>asymptotic complexity</em> of the program instead. For simplicity, all <code>for</code> loops are nested in a single chain and there is exactly one <code>lag</code> statement that is inside all <code>for</code> loops. All loop variables are different and are not equal to <code>n</code>.</p>
+<p>Let’s define <em>f</em>(<em>n</em>) as the number of <code>lag</code> operations exectuted by a given Fygon program as the function of <code>n</code>. For non-negative integer <code>k</code> and positive rational number <em>C</em> we say that <em>C</em> · <em>n<sup>k</sup></em> is the <em>asymptotic complexity</em> of the program if</p>
+<p>\[\lim_{n \to \infty}{\frac{f(n)}{C \cdot n^k}} = 1\]</p>
+<p>Given a Fygon 2.0 program, find its asymptotic complexity.</p></section>
+<section data-kind="input"><p>The first line of the input contains single integer <em>m</em> — the number of lines in Fygon 2.0 program. Next <em>m</em> lines contain the program itself. The program has at least 1 and at most 20 <code>for</code> statements. Each <code>for</code> statement contains either single nested <code>for</code> statement or <code>lag</code> statement.</p></section>
+<section data-kind="output"><p>Output numbers <em>k</em> and <em>C</em>. <em>C</em> should be output in the form of irreducible fraction <em>p</em>/<em>q</em>, where <em>p</em> and <em>q</em> are coprime.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+for i in range(1, n):
+    for j in range(1, i):
+        for k in range(j, n):
+            lag</pre>
+<pre data-kind="sample-output">3 1/3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2017 F번</p></section>
+</article>

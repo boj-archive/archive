@@ -1,0 +1,36 @@
+<article data-problem-id="9214" data-locale="ko">
+<h1 data-kind="title">9214. 첫 번째 항</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>다음 순열에서 이어지는 항은 무엇일까?</p>
+<p>1, 11, 21, 1211, 111221, ...</p>
+<p>규칙은 이러하다. 어떤 항이 있을 때 다음 항을 만드는 방법은 현재 항을 같은 숫자들로 구분되도록 쪼갠 후, 각 숫자가 반복되는 횟수를 앞에 붙이는 것이다. 예를 들어 21은 "한 개의 2, 한 개의 1"이므로 다음 항은 1211이 된다. 이와 같은 규칙에 따라서 111221 뒤에는 312211이 오게 된다(세 개의 1, 두 개의 2, 한 개의 1).</p>
+<p>다음 항뿐 아니라 이전 항도 알아낼 수 있다. 2221은 그 자체로 "두 개의 2, 두 개의 1"이 있었다는 뜻이므로 이전 항은 2211이다. 또한 2211의 이전 항도 221임을 알 수 있다. 그런데 221의 이전 항은 존재하지 않는다. 왜냐면 이 값을 정보로 나타낼 수 있는 수가 없기 때문이다. 또한 2212도 이전 항이 없는데, "두 개의 2, 한 개의 2"인 수는 222인데 이 수의 다음 항은 2212가 아니라 32여야 하기 때문이다.</p>
+<p>어떤 항이 주어졌을 때, 위 규칙을 따르면서 이 항이 존재하는 수열의 첫 번째 항을 찾아내는 프로그램을 작성하시오. 첫 번째 항은 절대 이전 항이 존재하지 않는다. 예를 들어 문제가 2221이면 답은 221이고, 문제가 312211이면 답은 1이다. 22처럼 이전 항이 자신과 동일할 경우는 예외로 그 자신이 첫 번째 항이 될 수 있다.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 줄에 걸쳐 최대 100글자의 정수 n이 주어지며, 입력의 끝은 0으로 주어진다.</p></section>
+<section data-kind="output"><p>각 n마다 첫 번째 항을 줄마다 양식에 맞춰서 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2221
+312211
+22
+0
+</pre>
+<pre data-kind="sample-output">Test 1: 221
+Test 2: 1
+Test 3: 22
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; Australian Programming Contest &gt; AuPC 2013 B번</p><ul><li>문제를 번역한 사람: kks227</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Primordial Values</h1>
+<section data-kind="description"><p>What's the next number in the following sequence?</p>
+<p>1, 11, 21, 1211, 111221, ...</p>
+<p>Most people assume that the sequence has something to do with numeric values and struggle to find a pattern . In fact, the rule for generating the next value in the series is that each value is a description of the previous value. For example, 21 can be described as "one 2, one 1", leading to the next value of 1211. By this rule, the answer to the problem above is 312211 ("three 1, two 2, one 1").</p>
+<p>The process can also be reversed to determine previous values in the sequence. For example, the value that comes before 2221 (two 2, two 1) would be 2211, and the value before that would be 221. However, not every value has a previous value. For example, 221 has no previous value because it isn't a valid description, and 2212 has no previous value because the value it describes (222) would have a next value of 32, not 2212.</p>
+<p>The "primordial value" of some value is defined as the value that would generate a sequence containing the given value but that itself has no previous value. For example, if the starting value is 2221 the primordial value is 221, and if the starting value is 312211 the primordial value is 1. As a special case, the value 22 (for which the previous value would also be 22) is considered primordial.</p>
+<p>Your task is to write a program that determines primordial values for given starting values.</p></section>
+<section data-kind="input"><p>Input will consist of specifications for a series of tests. Information for each test is a single line containing a string of digits of length 1 &lt;= n &lt; 100 that specifies the last value in a sequence defined as above. A line containing the value 0 terminates the input.</p></section>
+<section data-kind="output"><p>Output should consist of one line for each test comprising the test number (formatted as shown) followed by a single space and the primordial value of the input value.</p></section>
+</section>
+</article>

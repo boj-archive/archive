@@ -1,0 +1,116 @@
+<article data-problem-id="3909" data-locale="ko">
+<h1 data-kind="title">3909. 맨하탄 배선</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	n * m 칸으로 이루어진 직사각형 영역이 있다. 이 중, 두 칸은 "2"로 표시되어 있고, 다른 두 칸은 "3"으로 표시되어 있다. 어떤 칸에는 장애물이 있다. 이때, 두 "2"와 두 "3"을 교차하지 않는 선분으로 이으려고 한다. 선은 장애물이 아닌 칸의 중심을 가로 또는 세로로 연결할 수 있다.</p>
+<p>
+	한 칸에는 최대 1개의 선만 있을 수 있고, 선이 서로 교차할수는 없다. 이때, 두 선의 길이의 합이 최소가 되는 것을 찾으려고 한다. 선의 길이는 선이 통과하는 칸의 경계의 개수이다. 즉, 경계를 공유하는 두 칸을 이은 선의 길이는 1이다.</p>
+<p>
+	아래 그림 (a)는 영역의 예시이고, (b)는 위의 조건을 만족하게 선을 그린 것이고, 길이는 18이다.</p>
+<p>
+<img alt="" src="./assets/3909/f8fd3807-c563-445a-b84a-b23177c91a0e.png"/></p></section>
+<section data-kind="input"><p>
+	입력은 여러 개의 데이터 세트로 이루어져 있다. 첫째 줄에는 데이터 세트의 개수 T가 주어진다. 다음 줄부터는 각각의 데이터 세트의 정보가 주어지며, 다음과 같이 구성되어져 있다.</p>
+<p>
+	첫째 줄에는 행의 개수 n과 열의 개수 m이 주어진다. (2 ≤ n ≤ 9, 2 ≤ m ≤ 9) 다음 줄부터 n개의 줄에는 1행의 정보부터 n행의 정보가 한 줄에 하나식 주어지며, m개의 숫자가 공백으로 구분되어 있다. 숫자의 의미는 다음과 같다.</p>
+<p>
+	0: 빈 칸</p>
+<p>
+	1: 장애물</p>
+<p>
+	2: "2"로 표시된 곳</p>
+<p>
+	3: "3"으로 표시된 곳</p></section>
+<section data-kind="output"><p>
+	각각의 데이터 세트에 대해서, 문제의 조건을 만족하는 두 선의 길이의 최솟값을 출력한다. 만약, 조건을 만족하는 선을 그릴 수 없다면 "0"을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+5 5
+0 0 0 0 0
+0 0 0 3 0
+2 0 2 0 0
+1 0 1 1 1
+0 0 0 0 3
+2 3
+2 2 0
+0 3 3
+6 5
+2 0 0 0 0
+0 3 0 0 0
+0 0 0 0 0
+1 1 1 0 0
+0 0 0 0 0
+0 0 2 3 0
+5 9
+0 0 0 0 0 0 0 0 0
+0 0 0 0 3 0 0 0 0
+0 2 0 0 0 0 0 2 0
+0 0 0 0 3 0 0 0 0
+0 0 0 0 0 0 0 0 0
+9 9
+3 0 0 0 0 0 0 0 2
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+2 0 0 0 0 0 0 0 3
+9 9
+0 0 0 1 0 0 0 0 0
+0 2 0 1 0 0 0 0 3
+0 0 0 1 0 0 0 0 2
+0 0 0 1 0 0 0 0 3
+0 0 0 1 1 1 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+9 9
+0 0 0 0 0 0 0 0 0
+0 3 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 2 3 2
+</pre>
+<pre data-kind="sample-output">18
+2
+17
+12
+0
+52
+43
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2006 in Yokohama E번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Manhattan Wiring</h1>
+<section data-kind="description"><p>There is a rectangular area containing n x m cells. Two cells are marked with "2", and another two with "3". Some cells are occupied by obstacles. You should connect the two "2"s and also the two "3"s with non-intersecting lines. Lines can run only vertically or horizontally connecting centers of cells without obstacles.</p>
+<p>Lines cannot run on a cell with an obstacle. Only one line can run on a cell at most once. Hence, a line cannot intersect with the other line, nor with itself. Under these constraints, the total length of the two lines should be minimized. The length of a line is defined as the number of cell borders it passes. In particular, a line connecting cells sharing their border has length 1.</p>
+<p>Fig. 6(a) shows an example setting. Fig. 6(b) shows two lines satisfying the constraints above with minimum total length 18.</p>
+<p><img alt="" src="./assets/3909/f8fd3807-c563-445a-b84a-b23177c91a0e.png"/></p>
+<p>Figure 6: An example setting and its solution</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, each in the following format.</p>
+<pre>
+n m
+row<sub>1</sub>
+...
+row<sub>n</sub></pre>
+<p>n is the number of rows which satisfies 2 ≤ n ≤ 9. m is the number of columns which satisfies 2 ≤ m ≤ 9. Each rowi is a sequence of m digits separated by a space. The digits mean the following.</p>
+<p>0: Empty<br/>
+1: Occupied by an obstacle<br/>
+2: Marked with "2"<br/>
+3: Marked with "3"</p>
+<p>The end of the input is indicated with a line containing two zeros separated by a space</p>
+<p> </p></section>
+<section data-kind="output"><p>For each dataset, one line containing the minimum total length of the two lines should be output. If there is no pair of lines satisfying the requirement, answer "0" instead. No other characters should be contained in the output</p>
+<p> </p></section>
+</section>
+</article>

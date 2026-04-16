@@ -1,0 +1,116 @@
+<article data-problem-id="21549" data-locale="en">
+<h1 data-kind="title">21549. Московские числа</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Скорее всего, вы знакомы с римскими числами. А также наверняка слышали фразу, что Москва --- это третий Рим. Поэтому мы решили по аналогии с римскими числами придумать их продвинутую версию --- <em>московские числа</em>.</p>
+<p>Цифрами московского числа являются заглавные английские буквы от A до Z. Числом является строка из нескольких цифр. Каждой цифре сопоставим значение:</p>
+<table>
+<tbody>
+<tr>
+<td>A</td>
+<td>$1$</td>
+<td>H</td>
+<td>$5 \cdot 10 ^ {3}$</td>
+<td>O</td>
+<td>$10 ^ {7}$</td>
+<td>V</td>
+<td>$5 \cdot 10 ^ {10}$</td>
+</tr>
+<tr>
+<td>B</td>
+<td>$5$</td>
+<td>I</td>
+<td>$10 ^ {4}$</td>
+<td>P</td>
+<td>$5 \cdot 10 ^ {7}$</td>
+<td>W</td>
+<td>$10 ^ {11}$</td>
+</tr>
+<tr>
+<td>C</td>
+<td>$10$</td>
+<td>J</td>
+<td>$5 \cdot 10 ^ {4}$</td>
+<td>Q</td>
+<td>$10 ^ {8}$</td>
+<td>X</td>
+<td>$5 \cdot 10 ^ {11}$</td>
+</tr>
+<tr>
+<td>D</td>
+<td>$50$</td>
+<td>K</td>
+<td>$10 ^ {5}$</td>
+<td>R</td>
+<td>$5 \cdot 10 ^ {8}$</td>
+<td>Y</td>
+<td>$10 ^ {12}$</td>
+</tr>
+<tr>
+<td>E</td>
+<td>$100$</td>
+<td>L</td>
+<td>$5 \cdot 10 ^ {5}$</td>
+<td>S</td>
+<td>$10 ^ {9}$</td>
+<td>Z</td>
+<td>$5 \cdot 10 ^ {12}$</td>
+</tr>
+<tr>
+<td>F</td>
+<td>$500$</td>
+<td>M</td>
+<td>$10 ^ {6}$</td>
+<td>T</td>
+<td>$5 \cdot 10 ^ {9}$</td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td>G</td>
+<td>$10 ^ {3}$</td>
+<td>N</td>
+<td>$5 \cdot 10 ^ {6}$</td>
+<td>U</td>
+<td>$10 ^ {10}$</td>
+<td> </td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p>Значение числа равно сумме вкладов цифр, из которых оно состоит. Вклад цифры бывает как положительным, так и отрицательным. Если правее цифры в числе нет строго большей цифры, то вклад этой цифры равен её значению. Иначе вклад равен её значению, взятому со знаком минус. </p>
+<p>Например, </p>
+<ul>
+<li>&lt;&lt;<code>BBA</code>&gt;&gt; имеет значение $5+5+1=11$; </li>
+<li>&lt;&lt;<code>BBBC</code>&gt;&gt; имеет значение $-5+(-5)+(-5)+10=-5$;</li>
+<li>&lt;&lt;<code>ABC</code>&gt;&gt; имеет значение $-1+(-5)+10=4$;</li>
+<li>&lt;&lt;<code>BAC</code>&gt;&gt; имеет значение $-5+(-1)+10=4$;</li>
+<li>&lt;&lt;<code>ACA</code>&gt;&gt; имеет значение $-1+10+1=10$.</li>
+</ul>
+<p>Вам даны несколько заготовок чисел. Каждая заготовка представляет собой строку из заглавных английских букв и знаков вопроса. Для каждой заготовки необходимо определить, какое максимальное число может получиться, если каждый знак вопроса заменить на цифру московского числа.</p></section>
+<section data-kind="input"><p>В первой строке дано одно целое число $t$ --- количество заготовок ($1 \le t \le 50\,000$).</p>
+<p>В следующих $t$ строках даны строки $s_i$, состоящие из заглавных английских букв и символов &lt;&lt;<code>?</code>&gt;&gt; --- заготовки для чисел. Сумма длин строк $s_i$ не превышает $300\,000$.</p></section>
+<section data-kind="output"><p>Для каждой заготовки выведите две строки. В первой из них выведите в десятичной системе счисления максимальное значение числа, которое может получиться из этой заготовки. А во второй строке --- саму заготовку, у которой знаки вопроса заменены на буквы английского алфавита таким образом, чтобы достигалось максимальное значение.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+BBBC
+????
+A?B?C?D
+YYYYY?
+</pre>
+<pre data-kind="sample-output">-5
+BBBC
+20000000000000
+ZZZZ
+15000000000034
+AZBZCZD
+6000000000000
+YYYYYY
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russian Olympiad in Informatics 2021 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

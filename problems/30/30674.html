@@ -1,0 +1,50 @@
+<article data-problem-id="30674" data-locale="en">
+<h1 data-kind="title">30674. Third grader's task</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>While looking at the kitchen fridge, little boy Tyler noticed magnets with symbols, that can be aligned into a string $s$.</p>
+<p>Tyler likes strings, and especially those that are lexicographically less than string $t$. After playing with magnets on the fridge he is wondering, how many distinct strings can be composed out of letters of string $s$ by rearranging them, so that the the resulting string is lexicographically less than string $t$. Tyler is studying only in the third grade, so he can not answer this question. Help him to calculate the number of permutations of letters of string $s$, that are lexicographically less than string $t$.</p>
+<p>We call string $x$ lexicographically less than string $y$ if one of the followings conditions is fulfilled:</p>
+<ul>
+<li>There exists such position of symbol $m$ that is presented in both strings, so that before $m$-th symbol the strings are equal, and the $m$-th symbol of string $s$ is less than $m$-th symbol of string $y$.</li>
+<li>String $x$ is the prefix of string $y$.</li>
+</ul>
+<p>Because the answer can be too large, print it modulo $998\,244\,353$.</p></section>
+<section data-kind="input"><p>The first line contains two integers $n$ and $m$ ($1 \le n, m \le 200\,000$) --- lengths of strings $s$ and $t$.</p>
+<p>The second line contains $n$ integers $s_1, s_2, s_3 \ldots s_n$ ($1 \le s_i \le 200\,000$) --- symbols of string $s$.</p>
+<p>The third line contains $m$ integers $t_1, t_2, t_3 \ldots t_m$ ($1 \le t_i \le 200\,000$) --- symbols of string $t$.</p></section>
+<section data-kind="output"><p>Print the single integer --- the number of strings that are lexicographically less than $t$, that can be composed by rearranging letters of string $s$ modulo $998\,244\,353$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4
+1 2 2
+2 1 2 1
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 4
+1 2 3 4
+4 3 2 1
+</pre>
+<pre data-kind="sample-output">23
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4 3
+1 1 1 2
+1 1 2
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first sample, we should count strings [1 2 2] and [2 1 2]. String [2 2 1] is lexicographically grater than string [2 1 2 1], so we do not count it.</p>
+<p>In the second sample we should count all strings except [4 3 2 1], so the answer is $4! - 1 = 23$.</p>
+<p>In the third sample we should count only string [1 1 1 2].</p></section>
+<section data-kind="source"><p>Olympiad &gt; Moscow Open Olympiad in Informatics &gt; Moscow Open Olympiad in Informatics 2021-22 &gt; Day 2 C번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

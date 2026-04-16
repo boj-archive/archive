@@ -1,0 +1,66 @@
+<article data-problem-id="27052" data-locale="en">
+<h1 data-kind="title">27052. Bale Figures</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Cows like to build shapes out of hay bales. Each new shape is constructed from N (1 ≤ N ≤ 25,000) 1 x 1 x 1 cubic bales.</p>
+<p>Bale 1 lies on the floor. After placing it, each successive bale from 2 through N is attached to the shape by placing the new bale in the proper relative position to one of the bales already placed. For instance, imagine the following figure:</p>
+<ul>
+<li>Bale 1 - on the floor</li>
+<li>Bale 2 - RIGHT Bale 1 (to Bale 1's right)</li>
+<li>Bale 3 - FRONT Bale 2 (in front of Bale 2)</li>
+<li>Bale 4 - FRONT Bale 3</li>
+</ul>
+<p>This results in an (inverted) L-shape:</p>
+<pre>
+                     +--+--+                      
+                1-&gt; /  /  /| &lt;-2                      
+                   +--+--+ +
+                   | /  /|/                         
+                   ++--+ +                       
+                   /  /|/ &lt;-3                     
+                  +--+ +                          
+                  |  |/ &lt;-4                       
+                  +--+                            </pre>
+<p>Adding another bale:</p>
+<ul>
+<li>Bale 5 - OVER Bale 1</li>
+</ul>
+<p>adds height to the shape:</p>
+<pre>
+                     +--+                            
+                    /  /|                           
+                   +--+ +--+                      
+               5-&gt; |  |/  /| &lt;-2                      
+                   +--+--+ +
+               1-&gt; | /  /|/                         
+                   ++--+ +                       
+                   /  /|/ &lt;-3                     
+                  +--+ +                          
+                  |  |/ &lt;-4                       
+                  +--+                            </pre>
+<p>But adding another directive:</p>
+<ul>
+<li>Bale 6 - BACK Bale 4</li>
+</ul>
+<p>results in an invalid shape, since bales 3 and 6 would overlap.</p>
+<p>Given N bales and placements described as above, output the exposed surface area of the solid figure if the shape is valid. A face is considered exposed if it is not touched by any face of any other bale and does not touch the floor (i.e., is not the bottom of a cube on the floor). Output -1 if the shape is invalid. No bale will be placed farther than 25 bale-widths from the first bale. No bale will be placed below the floor level.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: A single integer, N</li>
+<li>Lines 2..N: These lines describe the placement of bales 2..N in the form "j X". Line 2 describes bale 2; line 3 describes bale 3; and so on. The letter "X" is one of: "L" (left), "R" (right), "F" (front), "B" (back), "O" (over), or "U" (under). The bales can be glued and require no underlying support if extended over an empty space.</li>
+</ul></section>
+<section data-kind="output"><ul>
+<li>Line 1: The exposed surface area of the resulting solid. If the solid is invalid, output "-1".</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+1 R
+2 F
+3 F
+1 O
+</pre>
+<pre data-kind="sample-output">18
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2002-2003 Season &gt; USACO US Open 2003 Contest &gt; Orange 1번</p></section>
+</article>

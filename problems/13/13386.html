@@ -1,0 +1,42 @@
+<article data-problem-id="13386" data-locale="en">
+<h1 data-kind="title">13386. Tree Count</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A tree T = (V, E), where V = {v<sub>1</sub>, v<sub>2</sub>,..., v<sub>n</sub>} is a set of vertices and E = {e<sub>1</sub>, e<sub>2</sub>,..., e<sub>n-1</sub>} is a set of edges, is a connected graph with no cycle. A labeled tree T = (V, E) is a tree, where each of its vertices has an associated unique number. More precisely, there is a one-to-one function mT : V → {..., -2, -1, 0, 1, 2,...}.</p>
+<p>Let d<sub>T</sub>(u,v) = m<sub>T</sub>(u) - m<sub>T</sub>(v), where u, v ∈ V. Two labeled trees T<sub>1</sub> = (V<sub>1</sub>, E<sub>1</sub>) and T<sub>2</sub> = (V<sub>2</sub>, E<sub>2</sub>) are similar if and only if</p>
+<ol>
+<li>|V<sub>1|</sub> = |V<sub>2</sub>|, and</li>
+<li>There is a bijection such that (u,v) ∈ E<sub>1</sub> if and only if (f(u),f(v)) ∈ E<sub>2</sub>. In other words, the trees are isomorphic.</li>
+<li>Moreover, d<sub>T1</sub>(u,v)=d<sub>T2</sub>(f(u),f(v))for every(u,v) ∈ E<sub>1</sub>.</li>
+</ol>
+<p><img alt="" src="./assets/13386/e24a8d34-45a4-493a-a2fa-6f6a20688be9.png"/><br/>
+Figure 1: Trees T<sub>1</sub> and T<sub>2</sub> are similar.</p>
+<p>In Figure 1, trees T<sub>1 </sub>and T<sub>2</sub> are similar according to the definition. The bijection is as drawn in the figure. Furthermore, it can be verified, for instance, that (v<sub>1</sub>,v<sub>2</sub>)= 1 - 9 = -8 = 9 - 17 = (v<sub>4</sub>, v<sub>5</sub>) and (v<sub>2</sub>, v<sub>4</sub>) = 9 - 6 = 3 = 17 - 14 = (v<sub>5</sub>, v<sub>1</sub>). Also, (v<sub>2</sub>, v<sub>3</sub>) = 9 - 7 = 2 = 17 - 15 = (v<sub>5</sub>, v<sub>3</sub>).</p>
+<p>Given d labeled trees, your job is to count similar trees.</p></section>
+<section data-kind="input"><p>The first line of the input file contains the number of labeled trees d ≤ 100. 2 ≤ n ≤ 70,000. The following lines describe each tree and its labels. Each tree uses two lines to describe. The first line gives all edges of the tree. Tree nodes are numbered 1, 2, 3, ..., n. The second line gives the n labels of the tree in the order of vertices v<sub>1</sub>, v<sub>2</sub>, v<sub>3</sub>, v<sub>4</sub>,..., v<sub>n</sub>. -100,000&lt; m(v<sub>i</sub>)&lt; 100,000</p></section>
+<section data-kind="output"><p>There is only one line in the output file. This line contains the numbers of similar trees in the increasing order. Note that the sum of all numbers in this line is d.</p>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+1 2 2 3
+6 18 9
+1 2 2 3 2 4 3 5 3 6
+1 9 7 6 15 30
+3 2 3 6 1 5 4 5 3 5
+14 23 15 9 17 38
+2 1 1 3
+15 3 6
+3 2 3 6 1 5 4 5 3 5 5 7
+14 23 15 9 17 38 11
+2 3 3 1
+7 4 16
+1 2 2 3 2 4 3 5 3 6
+1 9 7 10 15 13
+</pre>
+<pre data-kind="sample-output">1 1 2 3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Explanation of Sample Output: The first two 1s indicate that there are 2 trees that are not similar to any other trees. The next number (2) indicates that there are two trees that are similar to each other. Finally, the number 3 indicates that there are three trees that are similar to each other. Notice that the counts of similar trees are listed in increasing order and they sum to 7, which is the total of number given trees.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; Asia Thailand National Programming Contest &gt; 2015 ACM-ICPC Thailand National Programming Contest  J번</p></section>
+</article>

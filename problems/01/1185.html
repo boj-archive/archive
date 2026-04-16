@@ -1,0 +1,42 @@
+<article data-problem-id="1185" data-locale="ko">
+<h1 data-kind="title">1185. 유럽여행</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>민식이는 여름에 유럽여행을 떠날 계획이다. 방문할 나라는 총 N개의 나라이고 편리하게 1번부터 N번까지 번호를 붙였다. 또한 이 나라들 사이에 이동 가능한 길은 M개가 있는데 민식이는 귀찮기 때문에 N개의 나라가 서로 연결된 것을 유지시키면서 최대한 많은 길을 지도에서 제거하고자 한다. 즉, N-1개의 길만을 남겨야할 것이다.</p>
+<p>각 길을 통과하기 위한 비용이 각기 다르고 한 나라를 도착하면 내야할 비용 역시 나라마다 다르게 정해져있다. 민식이는 모든 도시를 최소 한번 이상 방문하면서 최소 비용이 드는 방법을 찾고 있다. 물론 길과 나라는 여러 번 방문할 수 있고, 첫 시작 나라는 민식이가 정할 수 있고, 마지막 나라는 시작 나라이어야 한다. 이러한 민식이의 유럽 계획을 도와주자. </p></section>
+<section data-kind="input"><p>첫 줄에는 방문할 나라의 수 N(5 ≤ N ≤ 10,000)과 이 나라들 사이를 연결하는 길의 수 P(N-1 ≤ P ≤ 100,000)가 주어진다. 두 번째 줄에는 N+1번째 줄까지 i+1번째 줄에는 i번째 나라를 방문할 때 드는 비용 C<sub>i</sub> (1 ≤ C<sub>i</sub> ≤ 1,000)가 입력된다. 다음 P개의 줄에는 P개의 길에 대한 정보를 의미하는 세 정수 S<sub>j</sub>, E<sub>j</sub>, L<sub>j</sub>가 입력되는데 이는 S<sub>j</sub>번째 나라와 E<sub>j</sub>번째 나라 사이를 연결짓는 길을 통과하기 위해서는 L<sub>j</sub> 비용이 든다는 의미이다. (S<sub>j</sub> ≠ E<sub>j</sub>, 0 ≤ L<sub>j</sub> ≤ 1,000)</p></section>
+<section data-kind="output"><p>첫 줄에 민식이가 유럽여행을 마치기 위한 최소비용을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 7
+10
+10
+20
+6
+30
+1 2 5
+2 3 5
+2 4 12
+3 4 17
+2 5 15
+3 5 6
+4 5 12
+</pre>
+<pre data-kind="sample-output">176</pre>
+</div>
+</section>
+<section data-kind="hint"><p>민식이가 먼저 4번 나라에 도착한 다음 4-5-4-2-3-2-1-2-4 순서대로 나라를 방문하면 총 176 비용이 드는 것을 알 수 있다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2008-2009 Season &gt; USACO November 2008 Contest &gt; Gold 2번</p><ul><li>문제를 번역한 사람: author6</li><li>빠진 조건을 찾은 사람: qjrmsktso2</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Cheering up the Cows</h1>
+<section data-kind="description"><p>Farmer John has grown so lazy that he no longer wants to continue maintaining the cow paths that currently provide a way to visit each of his N (5 &lt;= N &lt;= 10,000) pastures (conveniently numbered 1..N). Each and every pasture is home to one cow. FJ plans to remove as many of the P (N-1 &lt;= P &lt;= 100,000) paths as possible while keeping the pastures connected. You must determine which N-1 paths to keep.</p>
+<p>Bidirectional path j connects pastures S_j and E_j (1 &lt;= S_j &lt;= N; 1 &lt;= E_j &lt;= N; S_j != E_j) and requires L_j (0 &lt;= L_j &lt;= 1,000) time to traverse. No pair of pastures is directly connected by more than one path.</p>
+<p>The cows are sad that their transportation system is being reduced. You must visit each cow at least once every day to cheer her up. Every time you visit pasture i (even if you're just traveling through), you must talk to the cow for time C_i (1 &lt;= C_i &lt;= 1,000).</p>
+<p>You will spend each night in the same pasture (which you will choose) until the cows have recovered from their sadness. You will end up talking to the cow in the sleeping pasture at least in the morning when you wake up and in the evening after you have returned to sleep.</p>
+<p>Assuming that Farmer John follows your suggestions of which paths to keep and you pick the optimal pasture to sleep in, determine the minimal amount of time it will take you to visit each cow at least once in a day.</p>
+<p>For your first 10 submissions, you will be provided with the results of running your program on a part of the actual test data.</p></section>
+<section data-kind="input"><p>* Line 1: Two space-separated integers: N and P</p>
+<p>* Lines 2..N+1: Line i+1 contains a single integer: C_i</p>
+<p>* Lines N+2..N+P+1: Line N+j+1 contains three space-separated integers: S_j, E_j, and L_j</p></section>
+<section data-kind="output"><p>* Line 1: A single integer, the total time it takes to visit all the cows (including the two visits to the cow in your sleeping-pasture)</p></section>
+</section>
+</article>

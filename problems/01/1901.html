@@ -1,0 +1,123 @@
+<article data-problem-id="1901" data-locale="ko">
+<h1 data-kind="title">1901. 논리식</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>논리식은 컴퓨터 프로그램에 자주 사용된다. 논리식은 다음으로 구성된다.</p>
+<ul>
+<li>true 또는 false의 값을 가지는 변수</li>
+<li>단항 및 이항 논리 연산자</li>
+<li>연산의 순서에 영향을 줄 수 있는 괄호</li>
+</ul>
+<p>단항 연산자는 하나의 변수에 대해 동작하고, 이항 연산자는 두 개의 변수에 대해 동작한다. 자주 쓰이는 단항 연산자로 NOT이 있고, 자주 쓰이는 이항 연산자로 AND, OR, XOR, NAND, NOR 등이 있다.</p>
+<p>논리 연산자는 '진리표'로써 정의할 수 있다. 이 진리표는 단항 연산자의 경우 1차원, 이항 연산자의 경우 2차원이다. 예를 들어, 다음 그림을 보자.</p>
+<p><img alt="" src="./assets/1901/94e97340-4c6e-4cdb-a01d-e0ed22fd4834"/></p>
+<p>위쪽 여백과 왼쪽 여백 모두 첫 번째 피연산자가 false이고, 두 번째 피연산자가 true임에 주목하자.</p>
+<p>논리식의 예시는 다음과 같다.</p>
+<ol>
+<li>(x AND (NOT(y NAND z)))</li>
+<li>(x OR ((NOT y) XOR z))</li>
+</ol>
+<p>이 문제에서 논리식의 정확한 구조는 다음 문법으로 정의된다.</p>
+<pre>
+&lt;expression&gt; = &lt;variable&gt; | ( &lt;expression&gt; &lt;operator&gt; &lt;expression&gt; ) | ( &lt;operator&gt; &lt;expression&gt;)
+&lt;variable&gt; = &lt;lowercase_letter&gt;
+&lt;operator&gt; = &lt;uppercase_letter&gt; | &lt;operator&gt; &lt;uppercase_letter&gt;</pre>
+<p>(여기서 수직 막대 '|'는 'or'라고 발음하며, 문법을 정의할 때 사용하는 글자이다. 실제 식에서는 나타나지 않는다.) &lt;lowercase_letter&gt;와 &lt;uppercase_letter&gt;는 알파벳 대소문자이다.</p>
+<p>어떤 경우에서는 모든 변수의<em> </em>값이 정해지지 않아도 논리식을 계산할 수 있다. 위의 첫 번째 예시에서, y는 false이고, x와 z의 값은 모른다고 해 보자. 그러면 나머지 변수의 값이 무엇이든 해당 논리식은 항상 false로 계산됨을 알 수 있다. 반면, 같은 예시에서, x = true, y = true이고, z의 값은 모른다고 해보자. 그러면 z의 값을 알지 않고서는 논리식의 값을 결정할 수 없다.</p></section>
+<section data-kind="input"><p>입력은 하나 이상의 테스트 케이스로 이루어져 있다. 각 테스트 케이스마다 첫 줄에 100 이하의 음이 아닌 정수가 2개 주어지며, 각각 그 케이스에서 사용할 단항 연산자와 이항 연산자의 종류이다.</p>
+<p>그 다음에는 아래 두 문단에서 설명하는 형식으로 각 <strong>연산자의 이름</strong>과 진리표 형태의 <strong>연산자 정의</strong>가 여러 줄에 걸쳐 주어진다. 모든 연산자의 이름은 20글자를 넘지 않으며, 서로 다르다.</p>
+<p>우선 단항 연산자를 각각 2줄씩에 걸쳐 정의한다. 첫째 줄에는 연산자의 이름이 주어지고, 둘째 줄에는 두 개의 참/거짓 값이 주어지며, 이것이 그 연산자의 진리표가 된다. 피연산자의 순서는 위 그림에 주어진 것과 같이 false, true이다.</p>
+<p>단항 연산자 다음에는 이항 연산자를 각각 3줄씩에 걸쳐 정의한다. 첫째 줄에는 연산자의 이름이 주어지고, 다음 두 줄에는 두 개씩의 참/거짓 값이 주어지며, 이것이 그 연산자의 진리표가 된다. 왼쪽 피연산자는 위 그림의 왼쪽 여백에, 오른쪽 피연산자는 위쪽 여백에 해당한다.</p>
+<p>연산자를 모두 정의한 다음에는 위의 문법을 만족하는 유효한 논리식을 한 줄에 입력받는다. 변수와 연산자는 하나 이상의 띄어쓰기로 구분되어 있으며, 괄호로 묶인 식과 연산자 사이에는 띄어쓰기가 있을 수도 없을 수도 있다. 논리식에는 같은 변수가 두 번 이상 등장하지 않음이 보장된다. 논리식의 길이는 1 이상 500 이하이다.</p>
+<p>논리식 다음에는 0개 이상의 변수의 값이 각각 한 줄로 주어진다. 각 줄은 아래 둘 중 하나의 형태이다.</p>
+<pre>
+&lt;variable&gt; true
+&lt;variable&gt; false
+</pre>
+<p>같은 변수는 두 번 이상 주어지지 않는다.</p>
+<p>각 테스트 케이스의 끝에는 별표(*) 하나가 주어지며, 입력의 끝에는 음의 정수 두 개가 한 줄로 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 한 줄씩 케이스 번호를 표시하고, 그 뒤에 <strong>true</strong>, <strong>false</strong>, <strong>unknown</strong> 중 주어진 논리식에 알맞은 것을 문제에서 설명한 대로 출력한다.</p>
+<p>출력 포맷은 예제 출력을 통해 확인할 수 있다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 2
+NOT
+true false
+AND
+false false
+false true
+TWEEK
+true false
+true false
+(x AND (NOT(y TWEEK z)))
+x true
+y true
+*
+1 1
+MOCK
+true true
+NAND
+true true
+true false
+(x NAND (MOCK (y NAND z)))
+x false
+y false
+*
+0 2
+XOR
+false true
+true false
+FAKE
+true true
+false false
+((p XOR q) FAKE r)
+p true
+q false
+*
+-1 -1
+</pre>
+<pre data-kind="sample-output">Case 1: unknown
+Case 2: true
+Case 3: false
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; Alberta Collegiate Programming Contest &gt; ACPC 2012 E번</p><ul><li>문제를 번역한 사람: dlaud5379, jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Evaluating Logic Expressions</h1>
+<section data-kind="description"><p><img alt="" src="./assets/1901/33846349-64b3-4bcd-8552-d5a3ea586641.gif"/>Logic expressions occur frequently in computer programs. The elements of logic expressions are:</p>
+<ul>
+<li>variables, which may have the values true or false</li>
+<li>unary and binary logic operators</li>
+<li>parentheses which may affect the order in which the operations are carried out</li>
+</ul>
+<p>Unary operators operate on one variable, whereas binary operators operate on two variables. A common unary logic operator is NOT; some common binary logic operators are AND, OR, XOR, NAND and NOR.</p>
+<p>A logic operator can be defined by a 'truth table' (one-dimensional for unary operators, two-dimensional for binary operators). For examples, see the diagram.</p>
+<p><img alt="" src="./assets/1901/efdc24d4-4c05-4b36-aabe-bfc09f7a97aa.jpg"/></p>
+<p>Note that false comes before true in the header across the top (for unary or the right operand of binary operators), as well as on the left margin (for the left operand of binary operators).</p>
+<p>Two examples of logic expressions are:</p>
+<ol>
+<li>(x AND (NOT(y NAND z)))</li>
+<li>(x OR ((NOT y) XOR z))</li>
+</ol>
+<p>For the purposes of this problem, the precise structure of a logic expression is defined by the grammar:</p>
+<pre>
+&lt;expression&gt; = &lt;variable&gt; | ( &lt;expression&gt; &lt;operator&gt; &lt;expression&gt; ) | ( &lt;operator&gt; &lt;expression&gt;)
+&lt;variable&gt; = &lt;lowercase_letter&gt;
+&lt;operator&gt; = &lt;uppercase_letter&gt; | &lt;operator&gt; &lt;uppercase_letter&gt;</pre>
+<p>(Here the vertical bar '|' is pronounced 'or' and is used to define the grammar; it does not actually show up in the expression.) &lt;lowercase_letter&gt; and &lt;uppercase_letter&gt; have their usual meanings.</p>
+<p>In some cases, it is possible to evaluate a logic expression even when not all of the variables have been assigned values. Consider Example (1) above, and suppose that y = false, but the values of x and z are not known. It can be seen that the given expression evaluates to false regardless of the values of the unassigned variables. On the other hand, suppose that, in the same Example (1), x = true, y = true, and z is unknown. it is not possible to determine the value of the expression without knowing the value of z.</p></section>
+<section data-kind="input"><p>The input will contain data for one or more test cases. For each test case, the first line of input will contain two non-negative integers (not exceeding 100), the number of unary operators and the number of binary operators to be considered for that case. The first line will be followed by several lines that will name each operator and define it in the form of a truth table, as described in the next two paragraphs. The names of the operators do not exceed 20 characters and are unique for each operator.</p>
+<p>First, each unary operator will be defined in two lines of input: the first of these two lines will contain the name of the operator; the second line will contain two true / false entries that define the table for the unary operator, without the implied column headers across the top.</p>
+<p>After the unary operators have been defined, each binary operator will be defined in three lines of input: the first of these three lines will contain the name of the operator; the second and third lines will each contain two true / false entries. These two lines define the table for the binary operator, without the implied column headers across the top and row headers on the left margin.</p>
+<p>The operator tables will be followed by a line containing a valid logic expression satisfying the above grammar. Variables will be separated from adjacent logic operators by one or more blank spaces. Parentheses may or may not be separated from adjacent elements of the expression by blank spaces. You may assume that no variable will occur more than once in an expression. The expression will consist of at least 1 but not more than 500 characters.</p>
+<p>The expression will be followed by zero or more lines that comprise a table of values. Each of these lines will have one of the two forms:</p>
+<pre>
+&lt;variable&gt; true
+&lt;variable&gt; false</pre>
+<p>No variable will appear more than once in the table.</p>
+<p>The end of each test case will be marked by a line containing a single asterisk. End of input will be marked by a line containing two negative integers.</p></section>
+<section data-kind="output"><p>For each test case there will be one line of output. The case number will be printed in the format of the sample output.</p>
+<p>It will be followed by one of the words: true, false, or unknown; whichever is appropriate for the given expression, as explained above.</p>
+<p>The output format is illustrated in the sample output.</p></section>
+</section>
+</article>

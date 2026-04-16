@@ -1,0 +1,61 @@
+<article data-problem-id="20079" data-locale="en">
+<h1 data-kind="title">20079. The Big Prize</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span><span data-kind="tag" data-tag="two-steps"></span></header>
+<section data-kind="description"><p>The Big Prize is a famous TV game show. You are the lucky contestant who has advanced to the final round. You are standing in front of a row of $n$ boxes, labeled $0$ through $n-1$ from left to right. Each box contains a prize that cannot be seen until the box is opened. There are $v \geq 2$ different <em>types</em> of prizes. The types are numbered from $1$ to $v$ in <em>decreasing</em> order of value.</p>
+<p>The prize of type $1$ is the most expensive one: a diamond. There is exactly one diamond in the boxes. The prize of type $v$ is the cheapest one: a lollipop. To make the game more exciting, the number of cheaper prizes is much larger than the number of more expensive ones. More specifically, for all $t$ such that $2 \leq t \leq v$ we know the following: if there are $k$ prizes of type $t-1$, there are <em>strictly more</em> than $k^2$ prizes of type $t$.</p>
+<p>Your goal is to win the diamond. At the end of the game you will have to open a box and you will receive the prize it contains. Before having to choose the box to open you get to ask Rambod, the host of the game show, some questions. For each question, you choose some box $i$. As his answer, Rambod will give you an array $a$ containing two integers. Their meaning is as follows:</p>
+<ul>
+<li>Among the boxes to the left of box $i$ there are exactly $a[0]$ boxes that contain a more expensive prize than the one in box $i$.</li>
+<li>Among the boxes to the right of box $i$ there are exactly $a[1]$ boxes that contain a more expensive prize than the one in box $i$.</li>
+</ul>
+<p>For instance, suppose that $n=8$. For your question, you choose the box $i=2$. As his response, Rambod tells you that $a=[1,2]$. The meaning of this response is:</p>
+<ul>
+<li>Exactly one of the boxes $0$ and $1$ contains a prize more expensive than the one in box $2$.</li>
+<li>Exactly two of the boxes $3, 4, \ldots, 7$ contain a prize more expensive than the one in box $2$.</li>
+</ul>
+<p>Your task is to find the box containing the diamond by asking a small number of questions.</p></section>
+<section data-kind="constraint"><ul>
+<li>$3 \leq n \leq 200\,000$.</li>
+<li>The type of the prize in each box is between $1$ and $v$, inclusive.</li>
+<li>There is exactly one prize of type $1$.</li>
+<li>For all $2 \leq t \leq v$, if there are $k$ prizes of type $t-1$, there are <em>strictly</em> more than $k^2$ prizes of type $t$.</li>
+</ul></section>
+<section data-kind="scoring"><p>In subtask 2 you can obtain a partial score. Let $q$ be the maximum number of calls to the procedure <code>ask</code> among all test cases in this subtask. Then, your score for this subtask is calculated according to the following table:</p>
+<table>
+<thead>
+<tr>
+<th>Questions</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$10\,000 &lt; q$</td>
+<td>$0$ ('Wrong Answer')</td>
+</tr>
+<tr>
+<td>$6000 &lt; q \leq 10\,000$</td>
+<td>$70$</td>
+</tr>
+<tr>
+<td>$5000 &lt; q \leq 6000$</td>
+<td>$80 - (q-5000)/100$</td>
+</tr>
+<tr>
+<td>$q \leq 5000$</td>
+<td>$80$</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="attachment"><ul>
+<li>prize.h</li>
+<li>prize.cpp</li>
+<li>grader.cpp</li>
+<li>01.in</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2017 &gt; Day 2 4번</p><ul><li>문제를 만든 사람: Hamed Valizadeh</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

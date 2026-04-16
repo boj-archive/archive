@@ -1,0 +1,53 @@
+<article data-problem-id="3186" data-locale="ko">
+<h1 data-kind="title">3186. 소변기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>우리는 새로운 소변기 모델을 개발했다. 이 소변기에는 감지 센서가 있고 "플러시" 기능이 있다. 우리는 아직 이 소변기의 소프트웨어는 가지고 있지 않기 때문에 언제 플러시를 할 것인지 계산하는 프로그램이 필요하다. 규칙은 다음과 같다.</p>
+<ul>
+<li>어떤 사람이 K초 이상의 시간 동안 계속 소변기 앞에 서 있으면, 센서는 이 소변기를 "사용중"이라고 기록한다.</li>
+<li>소변기가 "사용중"이라고 기록된 시점으로부터 L초 동안 소변기 앞에 서있는 사람이 없다면, 센서는 이 소변기를 "완료"라고 기록한다. 이때 플러시 기능이 활성화된다.</li>
+</ul>
+<div>문제에서 주어진 시간 외에는 소변기 앞에 사람이 서있지 않다.</div></section>
+<section data-kind="input"><p>입력의 첫 번째 줄은 세 정수 K, L, N (1 ≤ K, L ≤ 1000, 1 ≤ N ≤ 10,000)이 있다.</p>
+<p>두 번째 줄은 0과 1로 이루어진 길이 N의 수열이 주어진다. 이것은 주어진 시간에 센서가 기록하는 데이터를 나타낸다. 0은 그 시간에 소변기 앞에 서있는 사람이 없다는 의미이고, 1은 누군가 소변기 앞에 서있다는 뜻이다.</p></section>
+<section data-kind="output"><p>소변기가 플러시를 할 때마다 시작 시간을 기준으로의 시간을 출력한다. 시간은 오름차순으로 정렬되어 있어야 하며, 각 줄에 하나씩 출력한다.</p>
+<p>만일 소변기가 플러시를 하지 않으면, 'NIKAD'를 따옴표 없이 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 1 3
+101
+</pre>
+<pre data-kind="sample-output">2
+4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 1000 3
+111
+</pre>
+<pre data-kind="sample-output">1003
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 2 18
+011101001101110001
+</pre>
+<pre data-kind="sample-output">8
+16
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2005 &gt; Regional Competition - Seniors 2번</p><ul><li>문제를 번역한 사람: topology</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">pisoar</h1>
+<section data-kind="description"><p>We have a new model of a modern urinal equipped with an optical sensor and a "flush" function. We don't have software for it, so we have to write a program that will calculate all the moments when it is time for flushing. The rules are:</p>
+<ul>
+<li>sensors mark that urinal is being used if someone is standing in front of the urinal for K or more consecutive seconds,</li>
+<li>sensors mark that urinal use has completed when nobody is standing in front of the urinal for L consecutive seconds, starting from a point where the sensors marked that the urinal is being used (according to the first rule); in that moment, flushing is activated.</li>
+</ul>
+<p>Before and after given time interval, we consider that nobody is standing in front of the urinal.</p></section>
+<section data-kind="input"><p>First line of input contains three integers, K, L and N, 1 ≤ K, L ≤ 1000, 1 ≤ N ≤ 10,000.</p>
+<p>Second line contains a sequence of N digits - zeros and ones. They are representing data received by sensors for a given time interval. Each digit tells us state of sensor in one second. Zero means that nobody was in front of the urinal during that second, and one means that somebody was in front of the urinal.</p></section>
+<section data-kind="output"><p>For each flushing, write the corresponding activation time in seconds counting from the beginning of the interval. These numbers must be sorted in ascending order, and written in consecutive lines.</p>
+<p>If the toilet is never flushed, then just output the word 'NIKAD'.</p></section>
+</section>
+</article>

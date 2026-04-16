@@ -1,0 +1,39 @@
+<article data-problem-id="21184" data-locale="en">
+<h1 data-kind="title">21184. New Maths</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>"Drat!" cursed Charles.  "This stupid carry bar is not working in my Engine!  I just tried to calculate the square of a number, but it's wrong; all of the carries are lost."</p>
+<p>"Hmm," mused Ada, "arithmetic without carries!  I wonder if I can figure out what your original input was, based on the result I see on the Engine."</p>
+<p><em>Carryless addition</em>, denoted by $\oplus$, is the same as normal addition, except any carries are ignored (in base $10$). Thus, $37 \oplus 48$ is $75$, not $85$.</p>
+<p><em>Carryless multiplication</em>, denoted by $\otimes$, is performed using the schoolboy algorithm for multiplication, column by column, but the intermediate additions are calculated using <em>carryless addition</em>. More formally, Let $a_m a_{m-1} \ldots a_1 a_0$ be the digits of $a$, where $a_0$ is its least significant digit. Similarly define $b_n b_{n-1} \ldots b_1 b_0$ be the digits of $b$. The digits of $c = a \otimes b$ are given by the following equation: \[ c_k = \left( a_0 b_k \oplus a_1 b_{k-1} \oplus \cdots \oplus a_{k-1} b_1 \oplus a_k b_0 \right) \bmod{10}, \] where any $a_i$ or $b_j$ is considered zero if $i &gt; m$ or $j &gt; n$. For example, $9 \otimes 1\,234$ is $9\,876$, $90 \otimes 1\,234$ is $98\,760$, and $99 \otimes 1\,234$ is $97\,536$.</p>
+<p>Given $N$, find the smallest positive integer $a$ such that $a \otimes a = N$.</p></section>
+<section data-kind="input"><p>The input consists of a single line with a positive integer $N$, with at most $25$ digits and no leading zeros.</p></section>
+<section data-kind="output"><p>Print, on a single line, the least positive number $a$ such that $a \otimes a = N$. If there is no such $a$, print '<code>-1</code>' instead.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">149
+</pre>
+<pre data-kind="sample-output">17
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">123476544
+</pre>
+<pre data-kind="sample-output">11112
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">15
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; North Central North America Regional &gt; NCNA 2019 C번</p><ul><li>문제를 만든 사람: Tomas Rokicki</li></ul></section>
+</article>

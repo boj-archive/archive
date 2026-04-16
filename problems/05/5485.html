@@ -1,0 +1,44 @@
+<article data-problem-id="5485" data-locale="ko">
+<h1 data-kind="title">5485. 평균값 수열</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>길이 n+1의 비감소 수열 s<sub>1</sub>,...,s<sub>n+1</sub> (s<sub>i</sub> ≤ s<sub>i+1</sub> for 1 ≤ i ≤ n) 을 생각해보자.</p>
+<p>이러한 수열의 "평균값 수열"을 다음과 같이 정의한다 : 1 ≤ i ≤ n에서 m<sub>i</sub> = (s<sub>i</sub> + s<sub>i+1</sub>)/2.</p>
+<p>예를 들어, S = {1,2,2,4} 일 때 M = {3/2,2,3}이다. 이렇듯 평균값 수열은 정수가 아닌 수가 나올 수도 있지만, 이 문제에서는 평균값 수열의 원소가 정수인 경우만 고려하기로 한다.</p>
+<p>길이 n의 감소하지 않는 평균값 수열 m<sub>1</sub>,...,m<sub>n</sub>이 주어질때, 해당 수열을 평균값 수열로 가지는 수열 s<sub>1</sub>,...,s<sub>n+1</sub>의 개수를 세어라.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 평균값 수열의 길이 n이 주어진다. (2 ≤ n ≤ 5,000,000)</p>
+<p>이후 n개의 줄에 평균값 수열 m<sub>i</sub>가 순서대로 주어진다. (0 ≤ m<sub>i</sub> ≤ 1,000,000,000)</p></section>
+<section data-kind="output"><p>주어진 수열을 평균값 수열로 가지는 수열의 개수를 출력하라.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+2
+5
+9
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>다음과 같은 4가지 경우만이 존재한다 : {2,2,8,10} / {1,3,7,11} / {0,4,6,12} / {-1,5,5,13}</p></section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2005 &gt; Day 1 2번</p><ul><li>문제를 번역한 사람: koosaga</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Mean Sequence</h1>
+<section data-kind="description"><p>Consider a nondecreasing sequence of integers s<sub>1</sub>,...,s<sub>n+1</sub> (s<sub>i</sub> ≤ s<sub>i+1</sub> for 1 ≤ i ≤ n). The sequence m<sub>1</sub>,...,m<sub>n</sub> defined by m<sub>i</sub> = 1/2(s<sub>i</sub> + s<sub>i+1</sub>), for 1 ≤ i ≤ n, is called the mean sequence of sequence s<sub>1</sub>,...,s<sub>n+1</sub>. For example, the mean sequence of sequence 1, 2, 2, 4 is the sequence 1.5, 2, 3. Note that elements of the mean sequence can be fractions. However, this task deals with mean sequences whose elements are integers only.</p>
+<p>Given a nondecreasing sequence of n integers m<sub>1</sub>,...,m<sub>n</sub>, compute the number of nondecreasing sequences of n + 1 integers s<sub>1</sub>,...,s<sub>n+1</sub> that have the given sequence m<sub>1</sub>,...,m<sub>n</sub> as mean sequence.</p>
+<p>Write a program that:</p>
+<ul>
+<li>reads from the standard input a nondecreasing sequence of integers,</li>
+<li>calculates the number of nondecreasing sequences, for which the given sequence is mean sequence,</li>
+<li>writes the answer to the standard output.</li>
+</ul></section>
+<section data-kind="input"><p>The first line of the standard input contains one integer n (2 ≤ n ≤ 5 000 000 ). The remaining n lines contain the sequence m<sub>1</sub>,...,m<sub>n</sub>. Line i + 1 contains a single integer m<sub>i</sub> (0 ≤ m<sub>i</sub> ≤ 1 000 000 000 ). You can assume that in 50% of the test cases n ≤ 1 000 and 0 ≤ m<sub>i</sub> ≤ 20 000 .</p></section>
+<section data-kind="output"><p>Your program should write to the standard output exactly one integer — the number of nondecreasing integer sequences, that have the input sequence as the mean sequence.</p></section>
+<section data-kind="hint"><p>Indeed, there are four nondecreasing integer sequences for which 2, 5, 9 is the mean sequence. These sequences are:</p>
+<ul>
+<li>2, 2, 8, 10, </li>
+<li>1, 3, 7, 11, </li>
+<li>0, 4, 6, 12, </li>
+<li>−1, 5, 5, 13.</li>
+</ul></section>
+</section>
+</article>

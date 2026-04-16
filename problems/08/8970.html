@@ -1,0 +1,75 @@
+<article data-problem-id="8970" data-locale="en">
+<h1 data-kind="title">8970. Fair Share</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>You are given N processors and M jobs to be processed. Two processors are specified to each job. To process the job, the job should be allocated to and executed on one of the two processors for one unit of time. If K jobs are allocated to a processor, then it takes K units of time for the processor to complete the jobs. To complete all the jobs as early as possible, you should allocate the M jobs to the N processors as fair as possible. Precisely speaking, you should minimize the maximum number of jobs allocated to each processor over all processors. The quantity, minimum number of jobs, is called fair share.</p>
+<p>For example, you are given 5 processors and 6 jobs. Each job can be allocated to one of the two processors as shown in the table below. Job 1 can be allocated to processors 1 or 2, and job 2 can be allocated to processors 2 or 3, etc. If you allocate job 1 to processor 1, job 2 to processor 2, job 3 to processor 3, job 4 to processor 4, job 5 to processor 5, and job 6 to processor 1, then you have at most two jobs allocated to each processor. Since there are more jobs than processors in this example, some processors necessarily have at least two jobs, and thus the fair share is two.</p>
+<table>
+<tbody>
+<tr>
+<td>Jobs</td>
+<td>Processors to which a job can be allocated</td>
+</tr>
+<tr>
+<td>job 1</td>
+<td>1, 2 </td>
+</tr>
+<tr>
+<td>job 2</td>
+<td>2, 3</td>
+</tr>
+<tr>
+<td>job 3</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td>job 4</td>
+<td>4, 5</td>
+</tr>
+<tr>
+<td>job 5</td>
+<td>5, 1</td>
+</tr>
+<tr>
+<td>job 6</td>
+<td>1, 3</td>
+</tr>
+</tbody>
+</table>
+<p>Given N processors, M jobs, and the sets of two processors to which the jobs can be allocated, you are to write a program that finds the fair share. Processors are numbered from 1 to N and jobs are numbered from 1 to M . It is assumed that the sets of two processors to which the jobs can be allocated are distinct over all jobs. That is, if a job J<sub>1</sub> can be allocated to processors P<sub>1 </sub>or P<sub>2</sub>, and a job J<sub>2</sub> which is different from J<sub>1 </sub>can be allocated to processors P<sub>3 </sub>or P<sub>4</sub>, then {P<sub>1</sub>, P<sub>2</sub>} ≠ {P<sub>3</sub>, P<sub>4</sub>}.</p>
+<p> </p>
+<p> </p></section>
+<section data-kind="input"><p>The input consists of T test cases. The number of test cases T is given in the first line of the input file. Each test case begins with a line containing an integer N , 1 ≤ N ≤ 1,000 , that represents the number of processors in the test case. It is followed by a line containing an integer M , 1 ≤ M ≤ 10,000 , that represents the number of jobs. In the following M lines, K -th line contains two distinct integers representing processors to which job K can be allocated, 1 ≤ K ≤ M . The integers given in a line are separated by a space. After that, the remaining test cases are listed in the same manner as the above.</p></section>
+<section data-kind="output"><p>Print exactly one line for each test case. The line should contain the fair share for that test case.</p>
+<p>The following shows sample input and output for three test cases.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+5
+6
+1 2
+2 3
+3 4
+4 5
+5 1
+1 3
+3
+2
+3 2
+1 2
+6
+6
+1 2
+3 4
+4 6
+6 5
+5 3
+6 3
+</pre>
+<pre data-kind="sample-output">2
+1
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Seoul 2004 G번</p></section>
+</article>

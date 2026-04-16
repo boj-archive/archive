@@ -1,0 +1,33 @@
+<article data-problem-id="5060" data-locale="ko">
+<h1 data-kind="title">5060. 무글 맵스</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>선영이는 정말 환상적인 지도 앱을 만들고 있다. 지도 앱의 이름은 Moogle Maps이며, Maple mPhone에 탑재될 예정이다. 이 앱은 "Main Street 13"과 같은 도로명 주소의 위치를 가리킬 수 있는 기능이 있다. 하지만, mPhone의 저장 용량은 제한되어 있다. 따라서, 선영이는 데이터의 양을 줄어야 한다.</p>
+<p>조금 생각해보니 모든 번지의 위치를 정확하게 저장할 필요는 없다고 생각했다. 그 대신, 일부 번지의 주소만 정확하게 탑재한 다음, 나머지는 선형 보간법 (linearly interpolated)을 이용해서 사용하려고 한다. 이때, 정확한 집의 위치와 선형 보간법을 사용해 계산한 집의 위치 사이의 오차의 평균값을 최소가 되도록 저장하는 번지의 위치를 선택하려고 한다.</p>
+<p>길은 일직선으로 나타낼 수 있고, 첫 번째 집과 마지막 집의 위치는 항상 저장한다.</p>
+<p>번지가 i인 집의 위치 x<sub>i</sub>와 j인 집의 위치 x<sub>j</sub>를 저장했고, 그 사이의 집은 저장하지 않았을 때, 번지가 k (i &lt; k &lt; j)인 집의 위치를 선형 보간법으로 계산하면 x<sub>i</sub> + (x<sub>j</sub>-x<sub>i</sub>) * (k-i)/(j-i)가 된다.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 t가 주어진다. (1 ≤ t ≤ 50)</p>
+<p>각 테스트 케이스는 두 줄로 이루어져 있다. 첫째 줄에는 집의 수 h와 저장할 수 있는 집 위치의 수 c가 주어진다. (2 ≤ h ≤ 200, 2 ≤ c ≤ h) 둘째 줄에는 각각의 집의 위치가 주어진다. 위치는 구간 [0, 1000000]에 포함된다. </p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, h개의 집 중 오차의 평균이 최소가 되도록 c개의 집의 위치를 저장했을 때, 그 오차의 평균을 출력한다. 출력은 소수점 넷째자리까지 하며, 오차는 ±0.001까지 허용한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+4 3
+0 9 20 40
+10 4
+0 10 19 30 40 90 140 190 202 210
+</pre>
+<pre data-kind="sample-output">0.2500
+0.3000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Nordic Collegiate Programming Contest &gt; NCPC 2007 I번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Moogle</h1>
+<section data-kind="description"><p>You got the original idea of making map software, called Moogle Maps, for the new cool Maple mPhone. It will even be capable of indicating the location of a house address like ”Main Street 13”. However, since the mPhone has limited storage capacity, you need to reduce the data amount. You don’t want to store the exact location of every single house number. Instead only a subset of the house numbers will be stored exactly, and the others will be linearly interpolated. So you want to select house numbers that will minimise the average interpolation error, given how many house locations you have capacity to store. We view the street as a straight line, and you will always store the ﬁrst and the last house location.</p>
+<p>Given that you’ve stored the locations x<sub>i</sub> and x<sub>j</sub> for the houses with numbers i and j respectively, but no other house in between, the interpolated value for a house with number k with i &lt; k &lt; j is x<sub>i</sub> + (x<sub>j</sub>-x<sub>i</sub>) * (k-i)/(j-i).</p></section>
+<section data-kind="input"><p>The first line of input gives a single integer, 1 ≤ t ≤ 50, the number of test cases.</p>
+<p>For each test case, there are two lines. The first contains 2 ≤ h ≤ 200 and 2 ≤ c ≤ h, where h is the number of houses in the street and c is the number of house locations that can be stored. The second contains h integers in increasing order giving the location of the h houses. Each location is in the interval [0, 1000000].</p></section>
+<section data-kind="output"><p>For each test case, output the average interpolation error over all the h houses for the optimal selection of c house locations to store. The output should be given with four decimal places, but we will accept inaccuracies of up to ±0.001.</p></section>
+</section>
+</article>

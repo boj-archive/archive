@@ -1,0 +1,48 @@
+<article data-problem-id="4817" data-locale="ko">
+<h1 data-kind="title">4817. 괄호</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	두 식 (((x)+(y))(t))와 (x+y)t는 같은 식이다.  어떤 식이 주어졌을 때, 최대한 괄호를 제거하는 프로그램을 작성하시오.</p>
+<p>
+	식에는 덧셈 또는 곱셈으로만 이루어져 있고, 변수는 모두 알파벳 소문자 1글자이다. 식은 다음과 같은 문법으로 정의할 수 있다.</p>
+<pre>
+E : P | P '+' E
+P : F | F P
+F : V | '(' E ')'
+V : 'a' | 'b' | .. | 'z'</pre>
+<p>
+	덧셈과 곱셈은 결합 법칙을 사용해도 된다. x+(y+z) = (x+y)+z = x+y+z, x(yz) = (xy)z = xyz. 하지만, 교환 법칙과 분배 법칙은 사용하면 안 된다. 괄호의 우선 순위가 가장 높으며, 그 다음은 곱셈, 덧셈 순이다.</p></section>
+<section data-kind="input"><p>
+	입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 문제 설명의 문법을 만족하는 식이며, 한 줄로 이루어져 있다. 식의 길이는 최대 1000이다.</p></section>
+<section data-kind="output"><p>
+	각 테스트 케이스에 대해서, 입력으로 주어진 식에서 최대한 괄호를 제거한 뒤 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">x
+(x+(y+z))
+(x+(yz))
+(x+y(x+t))
+x+y+xt
+</pre>
+<pre data-kind="sample-output">x
+x+y+z
+x+yz
+x+y(x+t)
+x+y+xt
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2010 Rocky Mountain Regional Contest A번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Parenthesis</h1>
+<section data-kind="description"><p>To a computer, there is no difference between the expression (((x)+(y))(t)) and (x+y)t; but, to a human, the latter is easier to read. When writing automatically generated expressions that a human may have to read, it is useful to minimize the number of parentheses in an expression. We assume expressions consist of only two operations: addition (+) and multiplication (juxtaposition), and these operations act on single lower-case letter variables only. Speciﬁcally, here is the grammar for an expression E:</p>
+<pre>
+E : P | P '+' E
+P : F | F P
+F : V | '(' E ')'
+V : 'a' | 'b' | .. | 'z'</pre>
+<p>The addition (+, as in x+y) and multiplication (juxtaposition, as in xy) operators are associative: x+(y+z)=(x+y)+z=x+y+z and x(yz)=(xy)z=xyz. Commutativity and distributivity of these operations should not be assumed. Parentheses have the highest precedence, followed by multiplication and then addition.</p></section>
+<section data-kind="input"><p>The input consists of a number of cases. Each case is given by one line that satisfies the grammar above. Each expression is at most 1000 characters long.</p></section>
+<section data-kind="output"><p>For each case, print on one line the same expression with all unnecessary parentheses removed.</p></section>
+</section>
+</article>

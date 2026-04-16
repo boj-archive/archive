@@ -1,0 +1,61 @@
+<article data-problem-id="34582" data-locale="en">
+<h1 data-kind="title">34582. Segregacija</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Pero ima matricu s dva retka i $N$ stupaca. U svakom polju matrice nalazi se ili crvena ili plava kuglica. Peri je cilj presložiti kuglice u matrici na način da se sve plave kuglice nalaze „gore-lijevo“, a sve crvene „dolje-desno“. Preciznije, nakon preslagivanja ne smije postojati crvena kuglica koja se nalazi iznad ili lijevo od neke plave kuglice.</p>
+<p>Da bi Pero postigao svoj cilj, neki broj puta će zamijeniti neke dvije susjedne kuglice. Pri tome, kuglice se smatraju susjednima ako njihova pripadna polja u matrici dijele stranicu. Peru zanima <strong>minimalan</strong> broj potrebnih zamjena da dođe do željenog rasporeda.</p>
+<p>Dodatno, Pero će $Q$ puta zamijeniti neke dvije susjedne kuglice u matrici te ga nakon svake promjene zanima odgovor za trenutno stanje matrice. Pomozite Peri te ispišite odgovor za početnu matricu te nakon svake promjene.</p></section>
+<section data-kind="input"><p>U prvom su retku brojevi $N$ i $Q$, broj stupaca u matrici i broj promjena koje je Pero napravio.</p>
+<p>U sljedeća dva retka nalazi se opis Perine matrice. Svaki redak sastoji se od $N$ znakova <code>C</code> ili <code>P</code> koji predstavljaju crvenu ili plavu kuglicu.</p>
+<p>Svaki od sljedećih $Q$ redaka sadrži tri prirodna broja $t$, $x$, $y$ ($1 ≤ t ≤ 2$, $1 ≤ x ≤ 2$, $1 ≤ y ≤ N$), koji predstavljaju provedene zamjene redom. Ako je $t = 1$, zamjenjuju se susjedna polja $(x, y)$ i $(x, y + 1)$, a ako je $t = 2$ zamjenjuju se susjedna polja $(x, y)$ i $(x + 1, y)$. Garantirano je da se oba ta polja nalaze unutar matrice.</p></section>
+<section data-kind="output"><p>Ispišite $Q + 1$ redaka. Redom za $i = 0, 1, \dots , Q$ ispišite minimalan broj potrebnih zamjena do željenog rasporeda nakon $i$ promjena.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 2
+CPCPC
+PCCPC
+1 1 4
+1 1 2
+</pre>
+<pre data-kind="sample-output">3
+4
+5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 0
+CPPCC
+PPCCP
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10 7
+CCPPPCCPCP
+PPPCCCPCCC
+1 2 7
+2 1 4
+2 1 8
+1 1 9
+2 1 1
+1 2 7
+1 1 4
+</pre>
+<pre data-kind="sample-output">8
+9
+10
+10
+9
+8
+7
+8
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Pojašnjenje prvog probnog primjera:</p>
+<p>Jedan primjer optimalnog niza zamjena prije promjena je sljedeći: <code>(1,1)&lt;-&gt;(2,1),(1,3)&lt;-&gt;(1,4),(1,4)&lt;-&gt;(2,4)</code>.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2024 &gt; Final Exam #2 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,62 @@
+<article data-problem-id="9619" data-locale="ko">
+<h1 data-kind="title">9619. 박스</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>너비가 w<sub>1</sub>, w<sub>2</sub>, ..., w<sub>n</sub>인 박스 n개와 너비가 W인 큰 박스가 주어졌을 때, 박스를 큰 박스에 넣는 방법의 수를 구하는 프로그램을 작성하시오.</p>
+<p>조건은 다음과 같다.</p>
+<ol>
+<li>큰 박스안에 박스의 너비의 합은 W보다 크면 안 된다.</li>
+<li>박스는 큰 박스의 가장 왼쪽부터 하나씩 넣으며, 박스 사이에는 빈 공간이 있으면 안 된다. 큰 박스의 오른쪽에 빈 공간이 생길 수 있는데, 이 경우에 이 공간에 들어갈 수 있으면서 아직 큰 박스에 넣지 않은 박스가 존재하면 안 된다.</li>
+<li>한 방법에서 어떤 박스가 i번째에 있는데, 다른 방법에서 그 박스가 다른 위치에 있다면, 두 방법은 다른 방법이라고 한다.</li>
+<li>두 박스가 같은 너비를 가지고 있다면, 구분할 수 없다.</li>
+</ol></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T (≤ 100)가 주어진다.</p>
+<p>각 테스트 케이스의 첫째 줄에는 n (1 ≤ n ≤ 100)과 W (1 ≤ W ≤ 1000)가 주어진다. 둘째 줄에는 w<sub>1</sub>, w<sub>2</sub>, ..., w<sub>n</sub>이 주어진다. (1 ≤ w<sub>i</sub> ≤ W)</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 테스트 케이스 번호를 출력하고, 방법의 수를 10007로 나눈 나머지를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3 5
+1 2 3
+5 10
+1 2 2 4 5
+</pre>
+<pre data-kind="sample-output">Case 1: 6
+Case 2: 30
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>첫 번째 테스트 케이스의 경우에 가능한 방법은 다음과 같다.</p>
+<ul>
+<li>1 2</li>
+<li>1 3</li>
+<li>2 1</li>
+<li>2 3</li>
+<li>3 1</li>
+<li>3 2</li>
+</ul>
+<p>1, 2, 또는 3과 같이 박스를 하나만 넣는 경우는 불가능하다. (2번 조건)</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; 2013 ACM-ICPC Asia Phuket Regional Programming Contest F번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Boxes</h1>
+<section data-kind="description"><p>Given n boxes with widths of w<sub>1</sub>, w<sub>2</sub>, ..., w<sub>n</sub> and another big box with width W, find how many ways the boxes can be put in the big box. The constrains are: </p>
+<ol>
+<li>Of course the summation of widths of the placed boxes should not be greater than W. </li>
+<li>The boxes should be placed one by one starting from left without leaving any empty spaces between them. So, the end of the big box may contain empty spaces. But if there is any unplaced box which can be fit in this space, the ordering should be considered invalid (See the explanation for sample case 1). </li>
+<li>Two orderings are considered different if in one ordering, one box is in i<sup>th</sup> position, but in another ordering, it isn’t. </li>
+<li>If two boxes have same widths, they should be considered same. </li>
+</ol></section>
+<section data-kind="input"><p>Input starts with an integer T (≤ 100), denoting the number of test cases. </p>
+<p>Each case starts two integers n (1 ≤ n ≤ 100) and W (1 ≤ W ≤ 1000). The next line contains n space separated integers, denoting w<sub>1</sub> w<sub>2</sub> ... w<sub>n</sub> (1 ≤ w<sub>i</sub> ≤ W). </p></section>
+<section data-kind="output"><p>For each case, print the case number first and the result modulo 10007. </p></section>
+<section data-kind="hint"><p>For the first case, the orderings are </p>
+<ul>
+<li>1 2 </li>
+<li>1 3 </li>
+<li>2 1 </li>
+<li>2 3 </li>
+<li>3 1 </li>
+<li>3 2 </li>
+</ul>
+<p>Only 1 or 2 or 3 is not solutions since we can still place another box. </p></section>
+</section>
+</article>

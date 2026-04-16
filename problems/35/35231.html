@@ -1,0 +1,39 @@
+<article data-problem-id="35231" data-locale="en">
+<h1 data-kind="title">35231. Expansion Plan 2</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are dealing with side quests in the video game Expansion Plan 2.</p>
+<p>There is an infinite grid of <strong>bonus levels</strong>, with coordinates $(x, y)$ (specifically, the cell immediately above $(0, 0)$ is $(0, 1)$, and the cell immediately on the right of $(0, 0)$ is $(1, 0)$). Initially, only the bonus level at $(0, 0)$ is <strong>unlocked</strong>.</p>
+<p>Given a string $a_1a_2 \dots a_l$ of length $l$ consisting of characters "<code>4</code>" and "<code>8</code>", you play $l$ times in a row; at the $i$-th play you obtain a <strong>score</strong> equal to $s_i ∈ \{$"<code>4</code>", "<code>8</code>"$\}$. For each $i$ from $1$ to $l$:</p>
+<ul>
+<li>if $s_i = $"<code>4</code>": for each bonus level, if it is orthogonally adjacent (i.e., it shares a side) to a level which was already <strong>unlocked</strong> before the $i$-th play, it becomes unlocked; otherwise, its state remains the same;</li>
+<li>if $s_i = $"<code>8</code>": for each bonus level, if it is orthogonally or diagonally adjacent (i.e, it shares a side or a corner) to a level which was already <strong>unlocked</strong> before the $i$-th play, it becomes unlocked; otherwise, its state remains the same.</li>
+</ul>
+<p>You are given a string $s$ of length $n$ consisting of characters "<code>4</code>" and "<code>8</code>".</p>
+<p>You have to answer $q$ queries. In each query, you start with an infinite grid where only the bonus level $(0, 0)$ is unlocked, and you are given four integers $l$, $r$, $x$, $y$. You have to determine whether the bonus level $(x, y)$ is unlocked after getting the scores in the substring $[l, r]$ of $s$.</p></section>
+<section data-kind="input"><p>The first line contains two integers $n$, $q$ ($1 ≤ n, q ≤ 2 \cdot 10^5$) — the length of the string and the number of queries, respectively.</p>
+<p>The second line contains a string $s$ of length $n$ consisting of characters "<code>4</code>" and "<code>8</code>".</p>
+<p>Each of the next $q$ lines contains four integers $l$, $r$, $x$, $y$ ($1 ≤ l ≤ r ≤ n$, $−10^9 ≤ x, y ≤ 10^9$), representing a query on the substring $[l, r]$ and the bonus level $(x, y)$.</p></section>
+<section data-kind="output"><p>For each query, output <code>YES</code> if the bonus level $(x, y)$ is unlocked after getting the scores in the substring $[l, r]$ of $s$, and <code>NO</code> otherwise.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 6
+4884884888
+8 10 3 3
+4 7 5 1
+4 7 3 -3
+1 7 -7 -5
+1 10 0 0
+1 1 1 1
+</pre>
+<pre data-kind="sample-output">YES
+NO
+YES
+NO
+YES
+NO
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2025 E번</p></section>
+</article>

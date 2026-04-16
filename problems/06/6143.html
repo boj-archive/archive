@@ -1,0 +1,66 @@
+<article data-problem-id="6143" data-locale="ko">
+<h1 data-kind="title">6143. 문자열 생성 2</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>N개의 문자로 이루어진 문자열 S가 입력된다.</p>
+<p>이 문자열의 각 문자들로 새로운 문자열 T를 만들려고한다.</p>
+<p>문자열 S로 문자열 T를 만드는 규칙은 다음과 같다.</p>
+<ul>
+<li>문자열 S의 가장 앞의 문자 하나를 문자열 T의 마지막에 추가한다.</li>
+<li>문자열 S의 가장 뒤의 문자 하나를 문자열 T의 마지막에 추가한다.</li>
+</ul>
+<p>위 규칙으로 만들어진 문자열 T들 중 사전순으로 가장 빠른 문자열을 출력하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 문자열 S의 길이 N이 주어진다. (N &lt;= 30,000)</p>
+<p>이후 N개의 줄에 S를 이루는 문자들이 주어진다.</p></section>
+<section data-kind="output"><p>만들어진 사전순으로 가장 빠른 문자열을 출력한다. 80글자마다 새줄 문자를 출력해야 한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+A
+C
+D
+B
+C
+B
+</pre>
+<pre data-kind="sample-output">ABCBCD
+</pre>
+</div>
+</section>
+<section data-kind="hint"><ol>
+<li>S="ACDBCB", T=""</li>
+<li>S="CDBCB", T="A"</li>
+<li>S="CDBC", T="AB"</li>
+<li>S="CDB", T="ABC"</li>
+<li>S="CD", T="ABCB"</li>
+<li>S="D", T="ABCBC"</li>
+<li>S="", T="ABCBCD"</li>
+</ol></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2007-2008 Season &gt; USACO December 2007 Contest &gt; Gold 3번</p><ul><li>문제를 번역한 사람: koosaga</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Best Cow Line, Gold</h1>
+<section data-kind="description"><p>FJ is about to take his N (1 &lt;= N &lt;= 30,000) cows to the annual "Farmer of the Year" competition. In this contest every farmer arranges his cows in a line and herds them past the judges.</p>
+<p>The contest organizers adopted a new registration scheme this year: simply register the initial letter of every cow in the order they will appear (e.g., If FJ takes Bessie, Sylvia, and Dora in that order, he just registers BSD). After the registration phase ends, every group is judged in increasing lexicographic order (i.e., alphabetical order) according to the string of the initials of the cows' names.</p>
+<p>FJ is very busy this year and has to hurry back to his farm, so he wants to be judged as early as possible. He decides to rearrange his cows, who have already lined up, before registering them.</p>
+<p>FJ marks a location for a new line of the competing cows. He then proceeds to marshal the cows from the old line to the new one by repeatedly sending either the first or last cow in the (remainder of the) original line to the end of the new line. When he's finished, FJ takes his cows for registration in this new order.</p>
+<p>Given the initial order of his cows, determine the least lexicographic string of initials he can make this way.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: A single integer: N</li>
+<li>Lines 2..N+1: Line i+1 contains a single initial ('A'..'Z') of the cow in the ith position in the original line</li>
+</ul>
+<p> </p></section>
+<section data-kind="output"><ul>
+<li>The least lexicographic string he can make. Every line (except perhaps the last one) contains the initials of 80 cows ('A'..'Z') in the new line.</li>
+</ul>
+<p> </p></section>
+<section data-kind="hint"><pre>
+  Step   Original     New
+   #1     ACDBCB
+   #2      CDBCB     A
+   #3      CDBC      AB
+   #4      CDB       ABC
+   #5      CD        ABCB
+   #6       D        ABCBC
+   #7                ABCBCD</pre>
+<p> </p></section>
+</section>
+</article>

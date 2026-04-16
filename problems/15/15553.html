@@ -1,0 +1,145 @@
+<article data-problem-id="15553" data-locale="ko">
+<h1 data-kind="title">15553. 난로</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>구사과의 방에는 난로가 하나 있다. 구사과는 절약 정신이 투철하기 때문에, 방에 혼자 있을 때는 난로를 되도록 켜지 않는다. 구사과는 방에 친구가 왔을 때는 항상 난로를 켠다.</p>
+<p>오늘은 N명의 친구들이 구사과의 집에 방문하는 날이다. 구사과는 친구들을 쉽게 구분하기 위해 1부터 N까지 번호를 매겼다. i번째 친구는 구사과의 방에 시간 T<sub>i</sub>에 도착하고, 시간 T<sub>i</sub>+1에 나간다. 구사과의 방은 좁기 때문에, 한 번에 한 명만 방문할 수 있다. 즉, 방안에는 항상 구사과를 포함해 2명 이하의 사람만 있게 된다.</p>
+<p>구사과는 난로를 아무 때나 켤 수 있고, 끌 수 있다. 난로를 켜려면 성냥을 이용해야 한다. 오늘 구사과는 총 K개의 성냥을 가지고 있다. 따라서, 최대 K번 난로를 켤 수 있다. 가장 처음에 난로는 꺼져있다.</p>
+<p>구사과는 난로가 켜져 있는 시간을 최소로 하려고 한다. 구사과의 친구들이 도착하는 시간과 가지고 있는 성냥의 개수가 주어졌을 때, 난로가 켜져 있는 시간의 최솟값을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 구사과의 집을 방문하는 친구의 수 N (1 ≤ N ≤ 100,000), 구사과가 가지고 있는 성냥의 개수 K (1 ≤ K ≤ N)이 주어진다.</p>
+<p>둘째 줄부터 N개의 줄에는 구사과의 집을 방문하는 친구의 도착 시간 T<sub>i</sub>가 i가 증가하는 순서대로 주어진다. (1 ≤ T<sub>i</sub> ≤ 1,000,000,000) 동시에 두 명이 방문하는 경우는 없기 때문에, 모든 1 ≤ i ≤ N-1에 대해서 T<sub>i</sub> &lt; T<sub>i+1</sub> 를 만족한다.</p></section>
+<section data-kind="output"><p>첫째 줄에 난로가 켜져 있는 시간의 최솟값을 출력한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ N ≤ 100 000.</li>
+<li>1 ≤ K ≤ N.</li>
+<li>1 ≤ T<sub>i</sub> ≤ 1 000 000 000 (1 ≤ i ≤ N).</li>
+<li>T<sub>i</sub> &lt; T<sub>i+1</sub> (1 ≤ i ≤ N − 1).</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2
+1
+3
+6
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 1
+1
+2
+6
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 3
+1
+3
+6
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">10 5
+1
+2
+5
+6
+8
+11
+13
+15
+16
+20
+</pre>
+<pre data-kind="sample-output">12
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>첫 번째 예제의 경우에는 3명의 친구가 방문한다. 아래와 같이 난로를 켜고 끄면 난로가 켜져 있는 시간이 최소가 된다. 이때, 난로가 켜져 있는 시간은 (4 − 1) + (7 − 6) = 4 이다.</p>
+<ul>
+<li>첫 번째 친구가 도착하는 시간 1이 되었을 때, 난로를 켠다.</li>
+<li>두 번째 친구가 나가는 시간 4가 되었을 때, 난로를 끈다.</li>
+<li>세 번째 친구가 도착하는 시간 6이 되었을 때, 난로를 켠다.</li>
+<li>세 번째 친구가 나가는 시간 7가 되었을 때, 난로를 끈다.</li>
+</ul>
+<p>두 번째 예제의 경우에는 난로를 오직 한 번만 켤 수 있다. 따라서, 첫 번째 친구가 도착하는 시간 1에 난로를 켜고, 세 번째 친구가 나가는 시간 7에 난로를 꺼야 한다. 한 친구가 나가는 시간과 다른 친구가 도착하는 시간이 같을 수도 있다.</p>
+<p>예제 3의 경우에는 친구가 도착할 때마다 난로를 켜고, 나갈 때 마다 난로를 끌 수 있다.</p></section>
+<section data-kind="subtask" data-index="1">
+<h3>서브태스크 1 (20점)</h3>
+<ul>
+<li>N ≤ 20.</li>
+<li>1 ≤ T<sub>i</sub> ≤ 20 (1 ≤ i ≤ N).</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>서브태스크 2 (30점)</h3>
+<ul>
+<li>N ≤ 5000.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>서브태스크 3 (50점)</h3>
+<ul>
+<li>There are no additional constraints.</li>
+</ul>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2017/2018 1번</p><ul><li>문제의 오타를 찾은 사람: sean9892</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Stove</h1>
+<section data-kind="description"><p>There is a stove in JOI-kun’s room. Since JOI-kun gets used to the cold temperature, he does not need to turn on the stove when he is alone in his room. But, when there is a guest, he needs to turn on the stove.</p>
+<p>One day, N guests will visit JOI-kun. The i-th guest (1 ≤ i ≤ N) will arrive at time T<sub>i</sub>, and leave at time T<sub>i</sub> + 1. At most one guest visits JOI-kun at any time.</p>
+<p>JOI-kun can turn on the stove or turn off the stove at any time. JOI-kun uses a match when he turns on the stove. JOI-kun has K matches only. Hence he can turn on the stove at most K times. In the beginning of the day, the stove is turned off.</p>
+<p>When the stove is turned on, it needs fuel. Therefore, JOI-kun controls when he turns on or turns off the stove, and he wants to minimize the total operating time of the stove.</p>
+<p>Given the data of the guests visiting JOI-kun and the number of matches JOI-kun has, write a program which calculates the minimum of the total operating time of the stove.</p></section>
+<section data-kind="input"><p>Read the following data from the standard input.</p>
+<ul>
+<li>The first line of input contains two space separated integers N, K. This means N guests will visit JOI-kun, and JOI-kun has K matches.</li>
+<li>The i-th line (1 ≤ i ≤ N) of the following N lines contains an integer T<sub>i</sub>. This means the i-th guest (1 ≤ i ≤ N) will arrive at time T<sub>i</sub>, and leave at time T<sub>i</sub> + 1.</li>
+</ul></section>
+<section data-kind="output"><p>Write one line to the standard output. The output should contain the minimum of the total operating time of the stove.</p></section>
+<section data-kind="hint"><p>In this sample input 1, three guests will visit JOI-kun. If he turns on and turns off the stove in the following way, then the stove is turned on when a guest is visiting, he turns on the stove twice, and the total operating time of the stove is (4 − 1) + (7 − 6) = 4.</p>
+<ul>
+<li>He turns on the stove at time 1 when the first guest comes.</li>
+<li>He turns off the stove at time 4 when the second guest leaves.</li>
+<li>He turns on the stove at time 6 when the third guest comes.</li>
+<li>He turns off the stove at time 7 when the third guest leaves.</li>
+</ul>
+<p>Since the total operating time of the stove cannot be less than 4, output 4.</p>
+<p>In this sample input 2, JOI-kun can turn on the stove only once. Therefore, he turns on the stove at time 1 when the first guest comes, and he turns off the stove at time 7 when the third guest leaves.</p>
+<p>Note that the time when a guest leaves can be the same as the time when the next guest comes.</p>
+<p>In this sample input 3, JOI-kun turns on the stove when each guest comes, and he turns off the stove when each guest leaves.</p></section>
+</section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">ストーブ</h1>
+<section data-kind="description"><p>JOI 君の部屋にはストーブがある．JOI 君自身は寒さに強いのでひとりで部屋にいるときはストーブをつ ける必要はないが，来客があるときはストーブをつける必要がある．</p>
+<p>この日，JOI 君のもとには N 人の来客がある．i 番目 (1 ≦ i ≦ N) の来客は時刻 T<sub>i</sub> に到着し，時刻 Ti + 1 に退出する．同時に複数人の来客があることはない．</p>
+<p>JOI 君は任意の時刻にストーブをつけたり消したりできる．ただし，ストーブをつける度にマッチを 1 本消費する．JOI 君はマッチを K 本しか持っていないので，K 回までしかストーブをつけることができな い．一日のはじめにストーブは消えている．</p>
+<p>ストーブをつけているとその分だけ燃料を消費するので，ストーブをつけたり消したりする時刻をうま く定めて，ストーブがついている時間の合計を最小化したい．</p>
+<p>JOI 君の部屋への来客の情報と，JOI 君の持っているマッチの本数が与えられたとき，ストーブがついて いる時間の合計の最小値を求めよ．</p></section>
+<section data-kind="input"><p>標準入力から以下の入力を読み込め．</p>
+<ul>
+<li>1 行目には，2 つの整数 N, K が空白を区切りとして書かれている．これは，JOI 君の部屋に N 人の 来客があり，JOI 君は K 本のマッチを持っていることを表す．</li>
+<li>続く N 行のうちの i 行目 (1 ≦ i ≦ N) には，整数 T<sub>i</sub> が書かれている．これは，i 番目の来客が時刻 T<sub>i</sub> に到着し，時刻 T<sub>i</sub> + 1 に退出することを表す．</li>
+</ul></section>
+<section data-kind="output"><p>標準出力に，ストーブがついている時間の合計の最小値を 1 行で出力せよ．</p></section>
+<section data-kind="hint"><p>この入力例1では，JOI 君の部屋への来客が 3 人ある．以下のようにストーブをつけたり消したりすると， 来客がある間はストーブがついており，ストーブをつける回数は 2 回であり，ストーブがついている時間 の合計は (4 − 1) + (7 − 6) = 4 である．</p>
+<ul>
+<li>1 番目の来客が到着する時刻 1 にストーブをつける．</li>
+<li>2 番目の来客が退出する時刻 4 にストーブを消す．</li>
+<li>3 番目の来客が到着する時刻 6 にストーブをつける．</li>
+<li>3 番目の来客が退出する時刻 7 にストーブを消す．</li>
+</ul>
+<p>ストーブをつけている時間の合計を 4 未満にすることはできないので，答えとして 4 を出力する．</p>
+<p>この入力例2では，JOI 君は 1 回しかストーブをつけることができないので，1 番目の来客が到着する時刻 1 にストーブをつけ，3 番目の来客が退出する時刻 7 にストーブを消せばよい．</p>
+<p>来客が退出する時刻と，その次の来客が到着する時刻が一致する場合があることに注意せよ．</p>
+<p>この入力例3では，JOI 君は来客が到着する度にストーブをつけ，来客が退出する度にストーブを消せば よい．</p></section>
+</section>
+</article>

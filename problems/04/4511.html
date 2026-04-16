@@ -1,0 +1,44 @@
+<article data-problem-id="4511" data-locale="en">
+<h1 data-kind="title">4511. Lightbulb Testing</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Light bulbs all claim a lifetime in hours, but that's assuming the bulb is on continuously. Most people turn their light bulbs on and off. How does this affect their lifetime? The Pumpkin King wants to review various lightbulb manufacturers for the glowing red eyes on this year's newest toy, "The Exorcist Barbie", so he's ordered Dr. Finklestein to build a rig to test this.</p>
+<p>Given a simple pattern, it'll turn the bulb on and off, and a light sensor will tell when the bulb burns out. The pattern has a very simple syntax. It consists of a list of elements, separated by spaces. Each element is either an element, or a repeating list. A repeating list consists of a list of elements, surrounded by parentheses, and follows by an asterisk, ‘*‘, and then an integer <code>k</code> (<code>1 &lt;= k &lt;= 1000000</code>).</p>
+<p>This integer <code>k</code> indicates how many times the list should be repeated. The Mad Doctor's machine always starts by turning the bulb on, and then goes through the pattern, for every integer, it waits that number of (time units), and then switches the bulb. If the bulb is on, it's turned off, and if it's off, it gets turned on. If the machine reaches the end of the pattern, it will start again from the beginning.</p>
+<p>For example, with this pattern:</p>
+<pre>
+1 3 5</pre>
+<p>The machine will start by turning the bulb on.</p>
+<ul>
+<li>It will wait 1 (time unit) and turn the bulb off.</li>
+<li>It will then wait 3 (units) and turn the bulb on.</li>
+<li>It will then wait 5 (units) and turn the bulb off.</li>
+<li>It will then wait 1 (unit) and turn the bulb on.</li>
+<li>It will then wait 3 (unit3) and turn the bulb off.</li>
+<li>It will continue like this until the bulb burns out.</li>
+</ul>
+<p> </p>
+<p>Here's an example of a pattern with a repeating section:</p>
+<pre>
+1 (3 5)*2 7</pre>
+<p>The machine will start by turning the bulb on, and will change the bulbs state after 1, then 3, then 5, then 3, then 5, then 7, then 1..... note that repeating sections can be nested inside of repeating sections.</p>
+<p>The Doctor is not good with programming, though, so he's asked you to help. He can easily measure how long it takes for the bulb to burn out - but, how long should it have taken? Assume that turning the bulb on and off does <strong>NOT</strong> affect it's life. Given a life n in hours, and a pattern of turning the bulb on and off, how many hours elapse before the bulb gets n hours of “on” time?</p></section>
+<section data-kind="input"><p>There will be multiple data sets in the input. Each data set will consist of two lines. The first line will be an integer <code>n</code> (<code>1 &lt;= n &lt;= 1000000000</code>) which is the life of the bulb in hours. On the next line will be a pattern, as specified above. There will be spaces separating elements of a list, but nowhere else. Input ends with a zero in the leftmost position.</p></section>
+<section data-kind="output"><p>A single integer, indicating the number of hours until the bulb has been lit for <code>n</code> hours</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">100
+20 30 40
+1000
+1 3 5
+1000
+1 (3 (5)*3 2)*2 7
+0
+</pre>
+<pre data-kind="sample-output">190
+1999
+2279
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2011 South Central USA  Regional Programming Contest 7번</p></section>
+</article>

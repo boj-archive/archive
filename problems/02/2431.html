@@ -1,0 +1,56 @@
+<article data-problem-id="2431" data-locale="ko">
+<h1 data-kind="title">2431. 신호 장애</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>스톡홀롬 지하철은 여러 개의 노선으로 이루어져 있다. 이 문제는 노선이 하나 있고, 자주 발생하는 문제인 신호 장애에 대해서 다룬다.</p>
+<p>지하철 노선은 양 끝점을 연결하는 평행한 두 레일로 생각할 수 있다. 위쪽 레일에서 열차는 오른쪽에서 왼쪽으로 이동하며, 아래쪽 레일에서는 왼쪽에서 오른쪽으로 이동한다. 열차가 끝 점에 도착했을 때는, 반대편 레일로 이동한 다음, 방향을 바꿔서 다시 진행한다. 이렇게 방향을 바꾸고 반대편 레일로 이동하는데 걸리는 시간은 없다.</p>
+<p>평소에 교통 흐름은 연속적이고, 열차는 항상 일정한 속도로 이동한다. (1분에 1칸) 열차는 균등하게 분포되어 있다. 따라서, 레일의 한 점을 지나가는 열차는 주기적이다. 열차가 역에 정차하고, 승객을 태우는데 걸리는 시간은 무시한다.</p>
+<p>신호 장애가 발생했을 때, 열차는 레일 위에 랜덤하게 분포된다. 이 경우에 지하철 관제 센터에서는 열차를 재빠르게 균등하게 분포해야 한다. 각 열차의 현재 위치가 주어졌을 때, 얼마나 빠르게 균등하게 분포할 수 있는 지 구하는 프로그램을 작성하시오. 관제 센터에서는 열차를 잠시 멈추게 할 수도 있고, 방향을 반대로 바꿀 수도 있다. 방향을 바꾸는 경우에 열차는 반대편 라인으로 이동하게 된다.</p>
+<p><img alt="" src="./assets/2431/58a21d32-f469-4015-8bc6-6d098de6ded1"/></p>
+<p>위의 그림은 길이가 100인 레일을 나타낸다. 위쪽 그림에 열차는 5(오른쪽), 35(왼쪽), 46(왼쪽), 75(왼쪽), 85(오른쪽)에 있다. 열차를 균등하게 배치하는 한 가지 방법은 46에 있는 열차를 한 칸 움직이게 하고, 방향을 반대로 바꾸는 것이다. 하지만, 이 방법은 가장 빠른 방법은 아니다.</p></section>
+<section data-kind="input"><p>첫째 줄에 레일의 길이 m, 열차의 수 n이 주어진다. 다음 n개 줄에는 열차의 현재 위치가 주어진다. 열차의 위치 x<sub>i</sub>와 함께 방향이 주어지며, L인 경우는 왼쪽, R인 경우는 오른쪽으로 열차가 향하는 것이다.</p></section>
+<section data-kind="output"><p>열차를 균등하게 배치하는데 필요한 가장 빠른 시간을 출력한다. 소수점 오차는 10<sup>-6</sup>까지 허용한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>100 ≤ m ≤ 100,000,000</li>
+<li>1 ≤ n ≤ 100,000</li>
+<li>0 ≤ x<sub>i</sub> ≤ m</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">100 5
+5 R
+35 L
+46 L
+75 L
+85 R
+</pre>
+<pre data-kind="sample-output">0.5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">100 8
+9 L
+15 R
+41 L
+33 L
+81 R
+33 R
+100 L
+97 R
+</pre>
+<pre data-kind="sample-output">15.500000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2009 3번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: namnamseo</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Subway Signalling Error</h1>
+<section data-kind="description"><p>The subway in Stockholm consists of several subway lines. In this problem we will consider one line in particular, and the problems that quite often happens on it when there’s been a “signalling error”.</p>
+<p>A subway line can be seen as two parallel rails connected at the endpoints. In the upper rail the trains are going from right to left and in the lower rail the trains are going from left to right. When a train reaches an endpoint of a rail, it switches to the opposite rail and changes direction. This switch is instantaneous and takes no time.</p>
+<p>During normal trafﬁc, the trafﬁc ﬂow is continuous and the trains are moving at a constant speed (1 length unit per time unit). The trains are evenly distributed; that is, at any given position on a rail, the trains will appear periodically. We will assume that the time it takes for a train to stop and pick up passengers is negligible.</p>
+<p>Now, because of signalling errors, the trains have been randomly distributed along the line. Your job as the trafﬁc manager is to, as fast as possible, ensure that the trains will be evenly distributed along the line again. Write a program that, given the current train positions, calculates how fast this can be achieved. You are allowed to order the trains to temporarily stop, and/or change direction anywhere along the line. If a train changes direction, it will move from one rail to the other.</p>
+<p><img alt="" src="./assets/2431/58a21d32-f469-4015-8bc6-6d098de6ded1"/></p>
+<p>Figure 1: Both rails have the length 100. In the upper example the trains are positioned at 5 (direction right), 35 (left), 46 (left), 75 (left) and 85 (right). One way to make the trains evenly distributed is for the train at position 46 to travel one unit to the left and then change direction. This takes one time unit. However, this is not the optimal solution; see Example below.</p></section>
+<section data-kind="input"><p>The ﬁrst line in the input contains two integers separated by a single space, the length m of the subway rails, and the number n of trains on the line. Then follows n lines each describing the current position of a train. This will be given as an integer x<sub>i</sub> and a direction (L for left, R for right), separated by a single space.</p></section>
+<section data-kind="output"><p>Your program should output a single line to standard output, containing the shortest time it takes to make the trains evenly distributed. Your program should have an absolute precision error of at most 10<sup>-6</sup>.</p></section>
+</section>
+</article>

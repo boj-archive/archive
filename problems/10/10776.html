@@ -1,0 +1,55 @@
+<article data-problem-id="10776" data-locale="ko">
+<h1 data-kind="title">10776. 제국</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>사회에 불만이 많은 지용이는 미적분학 교과서를 적당히 찢어서, 한 사람이 충분히 탈 만한 두께 K의 뗏목을 만들었다.</p>
+<p>지용이는 이제 A 항구에서 출발해서 무인도 B에 자신의 제국을 건설하기 위해 멀고 먼 여행을 떠날 계획이다. (1 ≤ A, B ≤ N, A ≠ B)</p>
+<p>바다에는 N개의 섬이 있고 M개의 바닷길이 있으며, 바닷길 외의 길로는 갈 수가 없으며 지용이는 A에서 B로 가는 동안 섬들을 거쳐가면서 항해할 계획이다.</p>
+<p>각 바닷길은 지나가는 데 걸리는 시간 t<sub>i</sub>, 뗏목을 깎아내리는 정도 h<sub>i</sub> (cm) 를 가지고 있으며, 만약에 도착하기 전에 뗏목이 0cm 이하의 두께를 가지게 된다면 - 달리 말해서 경로 상의 h<sub>i</sub>의 합이 K 이상이 된다면, 수영을 못하는 지용이의 목숨을 보장하지 못할수도 있다(!)</p>
+<p>지용이는 가장 빠른 시간 내에 A에서 B 지점까지 안전하게 가기를 원한다. 지용이를 도와 그러한 길의 길이를 출력해주자.</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 정수 K, N, M (1 ≤ K ≤ 200; 2 ≤ N ≤ 2000; 1 ≤ M ≤ 10000)이 주어진다.</p>
+<p>이 후 M개의 줄에 각 바닷길의 정보가 A, B, t<sub>i</sub>, h<sub>i</sub> (1 ≤ A, B ≤ N; 1 ≤ t<sub>i</sub> ≤ 10<sup>5</sup>; 0 ≤ h<sub>i</sub> ≤ 200) 형태로 주어진다. 이는 A와 B를 잇는 바닷길이 존재하며, 이 바닷길은 t<sub>i</sub>의 시간이 걸리며 h<sub>i</sub> 만큼 뗏목을 깎아내린다는 것을 의미한다. A ≠ B임이 보장된다.</p>
+<p>마지막 줄에는 시작점과 도착점인 A, B가 주어진다. (1 ≤ A, B ≤ N; A ≠ B)</p></section>
+<section data-kind="output"><p>지용이가 안전하게 A에서 B에서 항해할 수 있다면 그 때 걸리는 시간을, 그럴 수 없다면 -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 4 7
+1 2 4 4
+1 3 7 2
+3 1 8 1
+3 2 2 2
+4 2 1 6
+3 4 1 1
+1 4 6 12
+1 4
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 3 3
+1 2 5 1
+3 2 8 2
+1 3 1 3
+1 3
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2015 &gt; CCC 2015 Senior Division 4번</p><ul><li>문제를 번역한 사람: koosaga</li><li>데이터를 추가한 사람: palilo</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Convex Hull</h1>
+<section data-kind="description"><p>You are travelling on a ship in an archipelago. The ship has a convex hull which is K centimetres thick. The archipelago has N islands, numbered from 1 to N. There are M sea routes amongst them, where the ith route runs directly between two different islands a<sub>i</sub> and b<sub>i</sub> (1 ≤ a<sub>i</sub>, b<sub>i</sub> ≤ N), takes t<sub>i</sub> minutes to travel along in either direction, and has rocks that wear down the ship’s hull by h<sub>i</sub> centimetres. There may be multiple routes running between a pair of islands.</p>
+<p>You would like to travel from island A to a different island B (1 ≤ A, B ≤ N) along a sequence of sea routes, such that your ship’s hull remains intact – in other words, such that the sum of the routes’ hi values is strictly less than K.</p>
+<p>Additionally, you are in a hurry, so you would like to minimize the amount of time necessary to reach island B from island A. It may not be possible to reach island B from island A, however, either due to insufficient sea routes or the having the ship’s hull wear out.</p></section>
+<section data-kind="input"><p>The first line of input contains three integers K, N and M (1 ≤ K ≤ 200, 2 ≤ N ≤ 2000, 1 ≤ M ≤ 10000), each separated by one space.</p>
+<p>The next M lines each contain 4 integers a<sub>i</sub> b<sub>i</sub> t<sub>i</sub> and h<sub>i</sub> (1 ≤ a<sub>i</sub>, b<sub>i</sub> ≤ N, 1 ≤ t<sub>i</sub> ≤ 10<sup>5</sup>, 0 ≤ h<sub>i</sub> ≤ 200), each separated by one space. The ith line in this set of M lines describes the ith sea route (which runs from island a<sub>i</sub> to island b<sub>i</sub>, takes t<sub>i</sub> minutes and wears down the ship’s hull by h<sub>i</sub> centimetres). Notice that a<sub>i</sub> ≠ b<sub>i</sub> (that is, the ends of a sea route are distinct islands).</p>
+<p>The last line of input contains two integers A and B (1 ≤ A, B ≤ N; A ≠ B), the islands between which we want to travel.</p>
+<p>For 20% of marks for this question, K = 1 and N ≤ 200. For another 20% of the marks for this problem, K = 1 and N ≤ 2000.</p></section>
+<section data-kind="output"><p>Output a single integer: the integer representing the minimal time required to travel from A to B without wearing out the ship’s hull, or −1 to indicate that there is no way to travel from A to B without wearing out the ship’s hull.</p></section>
+<section data-kind="hint"><p>Explanation of Output for Sample Input 1</p>
+<p>The path of length 1 from 1 to 4 would wear out the hull of the ship. The three paths of length 2 ([1, 2, 4] and [1, 3, 4] two different ways) take at least 8 minutes. The path [1, 2, 3, 4] takes 7 minutes and only wears down the hull by 7 centimetres, whereas the path [1, 3, 2, 4] takes 13 minutes and wears down the hull by 5 centimetres.</p>
+<p>Explanation of Output for Sample Input 2</p>
+<p>The direct path [1, 3] wears down the hull to 0, as does the path [1, 2, 3].</p></section>
+</section>
+</article>

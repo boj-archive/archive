@@ -1,0 +1,40 @@
+<article data-problem-id="24410" data-locale="en">
+<h1 data-kind="title">24410. Stacking Up</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Stacy has recently started work at Stacks“R”Us, a leading manufacturer of stack-related products such as children’s blocks, pancake spatulas, and dining hall tray dispensers. As a brand new employee, she has been tasked with testing the latest product in Stacks“R”Us’s line of automated electronic stack machines, the <em>Stackulator 3000</em>.</p>
+<p>The Stackulator 3000 holds a single stack of positive integers in its memory, and supports three instructions, <code>1</code>, <code>d</code>, and <code>+</code>. The first two instructions are fairly standard:</p>
+<ul>
+<li><code>1</code>: push the number 1 onto the top of the stack.</li>
+<li><code>d</code>: duplicate the number on top of the stack, that is, take the number currently on top of the stack and push another copy of it on top. It is an error to execute the <code>d</code> instruction on an empty stack.</li>
+</ul>
+<p>Unfortunately, due partly to miscommunication between the designer and the hardware team, and partly to confusion about the difference between a stack <em>pointer</em> and a stack <em>entry</em>, the <code>+</code> instruction ended up being a little wonky:</p>
+<ul>
+<li><code>+</code>: pop the top two numbers from the stack, <em>decrement all remaining stack entries by one</em>, then add the two popped elements and push the result onto the stack. It is an error to execute the <code>+</code> instruction on a stack containing fewer than two integers.</li>
+</ul>
+<p>For example, executing the program <code>1d+11+</code> produces the sequence of stack states illustrated in Figure J.1, ultimately resulting in a stack containing two entries, $1$ on the bottom and $2$ on the top.</p>
+<p><img alt="" src="./assets/24410/27766318-4431-42b1-9eb7-7ddc73c8734a"/></p>
+<p>Figure J.1: Execution of <code>1d+11+</code></p>
+<p>If a stack entry of $1$ is decremented during an addition operation, it is simply removed from the stack, since the stack can only hold positive integers.</p>
+<p>Since she is still an apprentice stack tester, Stacy was assigned to work with Stan, a more experienced tester. Stan proposes that they split the work evenly: Stan will come up with stacks, and it will then be Stacy’s job to create Stackulator 3000 programs which should generate the given stacks. They can then run Stacy’s programs to ensure the Stackulator 3000 gives the expected results.</p>
+<p>Stacy could do this, but she is now too busy looking for a different job. That’s where you come in: please help Stacy by creating Stackulator 3000 programs that can generate the stacks given by Stan.</p></section>
+<section data-kind="input"><p>The first line of input consists of an integer $1 ≤ n ≤ 1\,000$. The following line contains $n$ spaceseparated positive integers, indicating the desired contents of the stack from bottom to top. Each integer $x$ will be in the range $1 ≤ x ≤ 10^6$.</p></section>
+<section data-kind="output"><p>Output a single line containing a valid Stackulator 3000 program, which, when executed beginning with an empty stack, results in a stack holding the desired contents. Your program must consist of only the characters <code>1</code>, <code>d</code>, and <code>+</code> and be no more than $100\,000$ characters in length. If there is more than one valid program which results in the desired stack, you may output any of them.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 1 1
+</pre>
+<pre data-kind="sample-output">1dd
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+1 2 3
+</pre>
+<pre data-kind="sample-output">11+1+1+1+1+11+1+1+11+1+
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; North America Qualification Contest &gt; ICPC North America Qualifier 2021 J번</p><ul><li>문제를 만든 사람: Brent Yorgey</li></ul></section>
+</article>

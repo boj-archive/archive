@@ -1,0 +1,112 @@
+<article data-problem-id="3193" data-locale="ko">
+<h1 data-kind="title">3193. 공</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>NxN개의 정사각형 구역으로 이루어진 정사각형 모양의 게임판이 세워져 있다. 각각의 구역은 비어있거나 벽으로 이루어져 있고, 빈 구역 중 하나에는 공이 놓여있다. 이 공은 중력의 영향을 받기 때문에 항상 벽이나 게임판의 바닥 위에 있게 된다.</p>
+<p>우리는 게임판을 시계 방향 또는 시계 반대 방향으로 90도 회전시킬 수 있다. 이때 벽과 공도 게임판과 같이 회전하게 된다. 회전이 끝난 후에 공은 중력의 영향을 받아 벽이나 게임판의 바닥을 만날 때까지 떨어진다.</p>
+<p>다음은 게임판을 시계 방향으로 회전시킨 후 시계 반대 방향으로 다시 회전시키는 예시이다.</p>
+<p><img alt="" src="./assets/3193/c925d422-979b-4e20-b511-0f754f54e8bf"/></p>
+<p>게임판을 주어진 대로 회전시킨 이후의 상태를 출력하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 게임판의 크기 N(1 ≤ N ≤ 1000)과 회전을 한 횟수 K(1 ≤ K ≤ 500,000)가 주어진다.</p>
+<p>다음 N개의 줄에는 게임판의 초기 상태가 주어진다. 여기서 '.'은 빈 사각형, 'X'는 벽, 'L'은 공의 초기 위치를 의미한다.</p>
+<p>이후 K개의 줄에는 각 단계에서의 회전 방향을 나타내는 'L' 또는 'D'가 주어진다. 'L'은 시계 반대 방향을 의미하고, 'D'는 시계 방향을 의미한다.</p></section>
+<section data-kind="output"><p>주어진 K번의 회전을 순서대로 마친 후의 게임판의 상태를 N개의 줄에 걸쳐 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 2
+....XX
+X.....
+......
+..L...
+.XXX..
+......
+L
+D
+</pre>
+<pre data-kind="sample-output">....XX
+X.....
+......
+......
+.XXX..
+L.....
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10 7
+..........
+XXXXXXXXX.
+..X.....X.
+..X.....X.
+........X.
+........X.
+...X....X.
+...X....X.
+.XXXXXXXX.
+L.........
+L
+L
+L
+L
+D
+D
+L
+</pre>
+<pre data-kind="sample-output">........X.
+.X......X.
+.X....XXX.
+.XXX....X.
+.X......X.
+.X......X.
+.X......X.
+.X...L..X.
+.XXXXXXXX.
+..........
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10 8
+...XXX..XX
+....XX...X
+L....X..XX
+X..X..X...
+.......X..
+..X.....X.
+.X........
+X...X.....
+...X......
+.....X....
+D
+L
+D
+L
+D
+D
+D
+L
+</pre>
+<pre data-kind="sample-output">....X.....
+......X...
+.....X...X
+........X.
+.X.....X..
+..X.......
+...X..X..X
+XX..X.....
+X...XX....
+XXL.XXX...
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2005 &gt; National Competition #2 - Juniors 1번</p><ul><li>문제를 번역한 사람: luke0201</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">lopta</h1>
+<section data-kind="description"><p>Game board consists of NxN small squares arranged in N rows and N columns. A square can be empty or occupied by a wall. There is a ball in one empty square on the board. Ball is under the influence of gravity, so it must always lie on a wall or on the floor of the game board. </p>
+<p>We can rotate the game board 90 degrees clockwise or counterclockwise. Walls and the ball are rotating together with the whole board. After the rotation, the ball drops down (influenced by gravity) on the first wall under it (or on the floor of the board). </p>
+<p>Example of a board first rotated clockwise and then counterclockwise: </p>
+<p><img alt="" src="./assets/3193/c925d422-979b-4e20-b511-0f754f54e8bf"/></p>
+<p>Write a program that will determine the layout of the board after a sequence of given rotations. </p></section>
+<section data-kind="input"><p>First line of input contains integers N and K, 1 ≤ N ≤ 1000, 1 ≤ K ≤ 500,000. </p>
+<p>Following N lines contain the initial description of the board: '.' (dot) denotes empty square, 'X' denotes wall, and 'L' the initial position of the ball. </p>
+<p>In each of the following K lines there is one character, either 'L' or 'D', representing the direction of rotation in the corresponding step. 'L' means counterclockwise and 'D' means clockwise rotation. </p></section>
+<section data-kind="output"><p>N lines of output should contain the layout of the board after all K given rotations. </p></section>
+</section>
+</article>

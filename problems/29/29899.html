@@ -1,0 +1,110 @@
+<article data-problem-id="29899" data-locale="en">
+<h1 data-kind="title">29899. Linesweeper</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Juku arvutiekraan on lõpmata lai, aga vaid 2 cm kõrge. On mõistetav, et sellise ekraaniga on paljusid arvutimänge väga ebamugav mängida. Kõiketeadev jõuluvana toob Jukule tema arvutiga sobivaid mänge. Üks selline on <em>Linesweeper</em>.</p>
+<p>Linesweeperi mängulaud koosneb kahe rea ja lõpmatu arvu veergudega tabelist; tabeli veerud on nummerdatud täisarvudega. Alumise rea ruutudes võivad olla miinid; miinide asukohad ei ole teada. Ülemise rea igas ruudus on kirjas täisarv, mis näitab, mitu miini selle ruudu naaberruutudes asub. Kaks ruutu on <em>naaberruudud</em>, kui neil on ühine nurk või serv. Mängija ülesandeks on leida, millistes ruutudes on miinid.</p>
+<p>Lohaka programmeerimise tulemusena on sellel mängul mõned omapärased vead:</p>
+<ul>
+<li>Esimene mäng on alati selline, kus ülemisel real on ainult nullid.</li>
+<li>Igas mängus erineb ülemine rida eelmise ülemisest reast täpselt ühe ruudu võrra.</li>
+<li>On võimalik, et mängijale näidatakse sellist ülemist rida, millele vastavat alumist rida tegelikult üldse olemas olla ei saa.</li>
+</ul>
+<p>Juku on selles mängus üsna osav --- ta suudab enamasti miinide asukohad ise selgeks teha, aga vahel vajab veidi abi vihjete näol. Juku küsib alati vihjet kujul "kas ruudul $i$ on miin?". Märgime, et sellele küsimusele on neli erinevat võimalikku vastust:</p>
+<ul>
+<li>sellisele ülemisele reale vastavat alumist rida ei saa olla (tähis <code>!</code>);</li>
+<li>saab näidata, et selles ruudus kindlasti on miin (tähis <code>x</code>);</li>
+<li>saab näidata, et selles ruudus miini kindlasti ei ole (tähis <code>o</code>);</li>
+<li>on võimalik, et selles ruudus on miin ja võimalik, et ei ole (tähis <code>?</code>).</li>
+</ul>
+<p>Jukule vihjete andmine on aga tüütu ja seda tööd võiks teha programm.</p>
+<p>Formaalselt antakse meile $Q$ päringut, mis võivad olla kahest tüübist:</p>
+<ol>
+<li>Antud $i$ ja $c$. Juku alustab uut mängu, mis erineb eelmisest ainult selle poolest, et ülemise rea $i$-ndas ruudus on nüüd arv $c$.</li>
+<li>Antud $i$. Juku küsib, kas alumise rea $i$-ndas ruudus on miin.</li>
+</ol>
+<p>Kirjutada programm, mis nendele päringutele vastab.</p></section>
+<section data-kind="input"><p>Sisendi esimesel real on täisarv $Q$ ($1 \le Q \le 2 \cdot 10^5$).</p>
+<p>Järgneb $Q$ rida, millest igaüks kirjeldab ühte päringut. Rida on kas kujul <code>1 i c</code> ($1 \le i \le 10^5$, $0 \le c \le 3$) või <code>2 i</code> ($1 \le i \le 10^5$), kirjeldades vastavalt esimest või teist tüüpi päringut.</p></section>
+<section data-kind="output"><p>Iga sisendis antud teist tüüpi päringule tuleb vastata eraldi reale ühega sümbolitest <code>x</code>, <code>o</code>, <code>!</code>, <code>?</code>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">12
+1 1 1
+1 2 2
+1 3 2
+1 4 2
+1 5 1
+1 6 1
+2 1
+2 2
+2 3
+2 4
+2 5
+2 6
+</pre>
+<pre data-kind="sample-output">o
+x
+x
+o
+x
+o
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">14
+1 1 1
+1 5 1
+1 2 2
+1 4 2
+1 3 3
+2 2
+2 3
+2 4
+1 2 1
+1 4 1
+1 3 2
+2 2
+2 3
+2 4
+</pre>
+<pre data-kind="sample-output">x
+x
+x
+x
+o
+x
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">8
+2 44
+1 3 1
+2 1
+2 77
+1 4 1
+1 2 1
+2 3
+2 91191
+</pre>
+<pre data-kind="sample-output">o
+!
+!
+x
+o
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Esimeses näites jääb Juku esimest korda hätta järgmise mängu korral:</p>
+<p><img alt="" src="./assets/29899/1bc294d7-a08b-4672-9a23-c98fee8cfbb0"/></p>
+<p>Saab näidata, et alumisel real toodu on ainus võimalik miinide paigutus.</p>
+<p>Kolmandas näites jääb Juku hätta juba esimesel mängul, kus ülemine rida koosneb ainult nullidest. On selge, et sel juhul ei saa ühelgi ruudul olla miini --- seega ei ole miini ka ruudul 44.</p>
+<p>Hätta jääb ta samas näites ka järgmisel mängul. Siin erineb mängulaud eelmisest ainult selle võrra, et ruudul numbriga 3 on nüüd kirjas arv 1:</p>
+<p><img alt="" src="./assets/29899/430246b0-e2d7-49e3-8772-25788f94b68a"/></p>
+<p>Sellele ülemisele reale vastavat miinide paigutust ehk alumist rida olla ei saa. Tõepoolest, kui ühes ruudu 3 naaberruutudest oleks miin, siis oleks ka ruudus 2 või 4 nullist erinev arv. Juku küsib selle mängu kohta vihjet kaks korda: vastavalt ülalolevale on mõlema vastus <code>!</code>.</p>
+<p>Kaks mängu hiljem jääb ta uuesti hätta. Nüüd on mängulaud selline:</p>
+<p><img alt="" src="./assets/29899/e6ef3dfa-f35e-4819-bbee-1d7d4a5d84d1"/></p>
+<p>Jälle saab näidata, et alumisel real toodud paigutus on ainus võimalik. Seega on ruudul 3 kindlasti miin ja ruudul 91191 kindlasti miini pole.</p>
+<p>Kuna teises näites on mõned esimest tüüpi päringud pärast mõnesid teist tüüpi päringuid, siis see test ei saa esineda esimeses testigrupis.</p>
+<p>Kuna kolmandas näites on mõne päringu vastus <code>!</code>, siis see test ei saa esineda esimeses ega teises testigrupis.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2020-21 &gt; Preliminary Round 5번</p></section>
+</article>

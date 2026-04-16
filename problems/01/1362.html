@@ -1,0 +1,56 @@
+<article data-problem-id="1362" data-locale="ko">
+<h1 data-kind="title">1362. 펫</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>당신은 게임으로 펫을 기르고 있습니다. 이 펫은 웃는 표정, 슬픈 표정을 가지고 있으며, 만약 죽는다면 '드러눕습니다.'</p>
+<p>펫에게는 적정 체중이 있습니다. 펫의 실제 체중이 적정 체중의 <sup>1</sup>/<sub>2</sub>배를 초과하면서 적정 체중의 2배 미만이라면 펫은 행복합니다. 펫의 실제 체중이 0 이하일 경우 펫은 사망하게 되며, 그 외의 경우 펫은 슬픕니다.</p>
+<p>당신은 콘솔을 통해 펫에게 아래의 두 가지 작용을 할 수 있습니다.</p>
+<ol>
+<li>'E'와 숫자를 입력해 펫을 운동시킬 수 있습니다. 입력된 숫자(n)만큼의 시간(분; minute)이 지나면 펫의 실제 체중이 n 감소합니다.</li>
+<li>'F'와 숫자를 입력해 펫에게 먹이를 줄 수 있습니다. 입력된 숫자(n)만큼 펫에게 먹이를 주면 펫의 실제 체중이 n 증가합니다.</li>
+</ol>
+<p>각 작용에 입력할 수 있는 숫자는 1 이상, 999 이하의 정수입니다. 매 작용이 끝날 때마다 펫은 자신의 상태를 표시하며, 펫이 중간에 죽는다면 이후의 작용은 무시됩니다.</p></section>
+<section data-kind="input"><p>입력은 번호를 가진 시나리오들로 구성됩니다. 시나리오는 1번부터 시작되며 1씩 증가합니다.</p>
+<p>적정 체중(o)와 실제 체중(w)가 한 줄에 입력됨으로써 시나리오가 시작됩니다(10 ≤ o, w ≤ 1000). 그 다음 줄부터 펫에 가할 작용이 한 줄에 하나씩 주어지며, "# 0"을 마지막 줄로 하여 시나리오가 종료됩니다. "# 0"은 처리하지 않습니다.</p>
+<p>펫에게 가할 각 작용은 'E' 또는 'F'로 시작하며, 공백을 두고 숫자 n (1 ≤ n ≤ 999)이 주어집니다.</p>
+<p>모든 시나리오가 끝나면 "0 0"이 입력되며, "0 0"은 처리하지 않습니다.</p></section>
+<section data-kind="output"><p>각 시나리오에 대하여, 시나리오 번호와 모든 작용이 완료된 후 펫의 상태를 공백으로 구분하여 한 줄씩 출력합니다.</p>
+<ul>
+<li>행복한 경우, ":-)"을 출력합니다.</li>
+<li>슬픈 경우 ":-("을 출력합니다.</li>
+<li>사망한 경우 "RIP"를 출력합니다.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">100 100
+F 10
+F 10
+E 20
+# 0
+50 30
+F 5
+E 20
+# 0
+0 0
+</pre>
+<pre data-kind="sample-output">1 :-)
+2 :-(
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; New Zealand Programming Contest &gt; NZPC 2006 D번</p><ul><li>문제를 번역한 사람: hidonggi</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Jo’s Pet</h1>
+<section data-kind="description"><p>My young cousin, Jo, has a virtual pet toy. It is a funny looking ‘animal’ that has either a smiley face if it is happy or a sad face if it is sad. If it should die, it ‘lies down’.</p>
+<p>The pet has an optimum weight. If its actual weight is more than half but less than twice its optimum weight then the pet is happy. If its weight drops to 0 or less, it dies. Other than that, the pet is sad.</p>
+<p>Jo can interact with the pet in two ways: give it food or make it exercise. To make the pet exercise, Jo has to enter a number to say how many minutes of exercise are to be done then press the ‘E’ button on the game console. To feed the pet, Jo again enters a number, this time the amount of food units given, and presses the ‘F’ button. The console can only accept a number between 1 and 999.</p>
+<p>Both activities cause the pet to change weight. For every minute of exercise done, the pet loses one unit of body weight. For every unit of food eaten, the pet puts on one unit of body weight. After each activity, the pet’s state is displayed. Once the pet is dead it ignores all future attempts to feed or exercise it. This problem gets you to mimic Jo’s pet game.</p></section>
+<section data-kind="input"><p>Input consists of a number of scenarios. Each starts with a line containing two numbers, o and w. o is the optimum weight of the pet, w is its actual weight at the start of the scenario (10 ≤ o, w ≤ 1000). Input ends with a line containing ‘0 0’—this line should not be processed.</p>
+<p>Subsequent lines of each scenario contain actions by Jo. Each action starts with the letter of the button pressed, ‘E’ or ‘F’, followed by a space then a number, n (1 ≤ n ≤ 999). The last action line will be ‘# 0’. This line terminates the scenario and should not be processed.</p></section>
+<section data-kind="output"><p>Output will be the scenario number followed by a space, then the state of the pet (see below) once all actions are completed.</p>
+<ul>
+<li>For a happy pet, display ‘:-)’.</li>
+<li>For a sad pet, display ‘:-(’.</li>
+<li>For a dead pet, display ‘RIP’.</li>
+</ul></section>
+</section>
+</article>

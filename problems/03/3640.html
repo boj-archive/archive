@@ -1,0 +1,61 @@
+<article data-problem-id="3640" data-locale="ko">
+<h1 data-kind="title">3640. 제독</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>미힐 더 라위터르는 네델란드의 역사에서 가장 유명한 제독이다. 그는 17세기에 벌어진 영국-네델란드 전쟁에서 전공을 세웠다.</p>
+<p>라위터르가 살던 시절에 그래프 이론이 연구되기 시작했고, 제독은 이론을 해전 계획에 자주 이용했다. 바다 위의 중간 지점은 정점으로 나타낼 수 있고, 각 중간 지점에서 이동할 수 있는 뱃길은 방향성이 있는 간선으로 나타나 있다. 두 중간 지점 W<sub>1</sub>와 W<sub>2</sub>사이에 뱃길 W<sub>1</sub> → W<sub>2</sub>는 최대 한 개 있을 수 있다. 각 간선의 가중치는 그 뱃길을 안전하게 이동하기 위해 발사해야 하는 포탄의 수이다. </p>
+<p>라위터르의 가장 유명한 전술은 "De Ruyter Manoeuvre"이다. 이 전술은 한 중간 지점에서 두 전함이 서로 다른 방향으로 출발을 한다. 그 다음 적함과 전투를 하면서 이동한 다음 목적지에서 다시 만나는 전술이다. 이 전술에서 두 전함은 항상 겹치지 않는 뱃길을 택해야 하며, 출발과 목적지를 제외하고 같은 중간 지점이나 같은 뱃길을 지나면 안 된다.</p>
+<p>라위터르는 돈을 낭비하는 것을 좋아하지 않는다. 따라서, 포탄을 가장 적게 발사하는 뱃길을 택하려고 한다.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 입력의 끝은 EOF로 확인할 수 있다.</p>
+<p>테스트 케이스의 첫째 줄에는 중간 지점의 수 v와 뱃길의 수 e가 주어진다. (3 ≤ v ≤ 1000, 3 ≤ e ≤ 10000) 다음 e개 줄에는 뱃길의 정보 a<sub>i</sub>, b<sub>i</sub>, c<sub>i</sub>가 주어진다. (1 ≤ a<sub>i</sub>, b<sub>i</sub> ≤ v, a<sub>i</sub> ≠ b<sub>i</sub>, 1 ≤ c<sub>i</sub> ≤ 100) a<sub>i</sub>는 뱃길의 시작 지점, b<sub>i</sub>는 도착 지점, c<sub>i</sub>는 그 뱃길로 이동할 때 발사해야 하는 포탄의 수이다.</p>
+<p>전술의 시작 지점은 1이고, 목적지는 v이다. 항상 1과 v사이에 겹치지 않는 경로가 적어도 두 개 있다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 두 전함이 전술을 따르면서 발사해야 하는 포탄의 최소 개수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 11
+1 2 23
+1 3 12
+1 4 99
+2 5 17
+2 6 73
+3 5 3
+3 6 21
+4 6 8
+5 2 33
+5 4 5
+6 5 20
+3 3
+1 3 1
+1 2 5
+2 3 5
+</pre>
+<pre data-kind="sample-output">86
+11
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/3640/387d1018-6157-4197-80d6-883468dcbb5c.png"/></p>
+<p>두 함선(빨강, 파랑)은 1에서 시작해서 6에서 만난다. 빨간 함선은 1 → 3 → 6 (총 33개 포탄)으로 이동하고, 파란 함선은 1 → 2 → 5 → 4 → 6 (총 53개 포탄)으로 이동한다. 두 경로에서 출발과 도착을 제외하면 중복되는 정점과 간선이 없다.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2012 A번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: dhsrhkdgus</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Admiral</h1>
+<section data-kind="description"><p>Michiel Adriaenszoon de Ruyter is the most famous admiral in Dutch history and is well known for his role in the Anglo-Dutch Wars of the 17th century. De Ruyter personally commanded a ﬂagship and issued commands to allied warships during naval battles.</p>
+<p>In De Ruyter’s time, graph theory had just been invented and the admiral used it to his great advantage in planning his naval battles. Waypoints at sea are represented by vertices, and possible passages from one waypoint to another are represented as directed edges. Given any two waypoints W1 and W2, there is at most one passage W1 → W2. Each directed edge is marked with the number of cannonballs that need to be ﬁred in order to safely move a ship along that edge, sinking the enemy ships encountered along the way.</p>
+<p>One of De Ruyter’s most successful tactics was the De Ruyter Manoeuvre. Here, two warships start at the same waypoint, and split up and ﬁght their way through the enemy ﬂeet, joining up again at a destination waypoint. The manoeuvre prescribes that the two warships take disjunct routes, meaning that they must not visit the same waypoint (other than the start and end-points), or use the same passage during the battle.</p>
+<p>Being Dutch, Admiral De Ruyter did not like to waste money; in 17th century naval warfare, this meant ﬁring as few expensive cannonballs as possible.</p></section>
+<section data-kind="input"><p>For each test case, the input consists of:</p>
+<ul>
+<li>A line containing two integers v (3 ≤ v ≤ 1000) and e (3 ≤ e ≤ 10000), the number of waypoints and passages, respectively.</li>
+<li>Then, e lines follow: for each passage, a line containing three integers:
+	<ol>
+<li>a<sub>i</sub> (1 ≤ a<sub>i</sub> ≤ v), the starting-point of a passage, which is represented by a waypoint;</li>
+<li>b<sub>i</sub> (1 ≤ b<sub>i</sub> ≤ v) and (a<sub>i</sub> ≠ b<sub>i</sub>), the end-point of a passage, which is represented by a waypoint. All passages are directed passages;</li>
+<li>c<sub>i</sub> (1 ≤ c<sub>i</sub> ≤ 100), the number of cannonballs that are ﬁred when travelling along this passage.</li>
+</ol>
+</li>
+</ul>
+<p>The starting waypoint is 1 and the destination waypoint is v. There are always at least two disjunct routes from waypoint 1 to waypoint v.</p></section>
+<section data-kind="output"><p>For each test case, the output consists of a single positive integer: the smallest possible sum of cannonballs ﬁred by both ships when reaching the destination waypoint.</p></section>
+<section data-kind="hint"><p><img alt="" src="./assets/3640/387d1018-6157-4197-80d6-883468dcbb5c.png"/></p>
+<p>Figure 1: A particular instance of De Ruyter’s tactic, visualised as a graph. Two ships (‘red’ and ‘blue’) move from a shared starting point (1) to a shared endpoint (6). The red ship’s route is 1 → 3 → 6 (ﬁring 33 canonballs along the way); the blue ship’s route is 1 → 2 → 5 → 4 → 6 (ﬁring 53 canonballs along the way). In total, 86 canonballs are ﬁred during the manoeuvre. Except for the start- and end-point, no vertices or edges are visited by both ships.</p></section>
+</section>
+</article>

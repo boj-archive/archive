@@ -1,0 +1,79 @@
+<article data-problem-id="20241" data-locale="en">
+<h1 data-kind="title">20241. Joint Password Storage</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Johnny is the developer of Joint Password Storage (JPS). Storing passwords in plaintext is a bad idea. JPS splits each password into several parts and stores them separately.</p>
+<p>A password is a string consisting of digits and English letters. Bitwise XOR of all parts should be equal to the password. To attract less attention, Johnny decided that each part should look like something ordinary, like an arithmetic equality. What could be more ordinary than things like "$2+2=4$"? </p>
+<p>Formally, a valid split of a password is a set of correct arithmetic equalities of the same length as the password, for which bitwise XOR of ASCII codes of characters on each position is equal to the ASCII code of the corresponding password character. A correct arithmetic equality is a string described by the following grammar, with both expressions evaluating to the same value. Operator precedence is standard: expressions in brackets of any type take precedence over all other operations, multiplication takes precedence over addition and subtraction, and operators with the same level of precedence are evaluated from left to right.</p>
+<ul>
+<li>$\langle equality \rangle$ <code>::=</code> $\langle expression \rangle$ '<code>=</code>' $\langle expression \rangle$</li>
+<li>$\langle expression \rangle$ <code>::=</code> $\langle term \rangle$ | $\langle expression \rangle$ '<code>+</code>' $\langle term \rangle$ | $\langle expression \rangle$ '<code>-</code>' $\langle term \rangle$ </li>
+<li>$\langle term \rangle$ <code>::=</code> $\langle multiplier \rangle$ | $\langle term \rangle$ '<code>*</code>' $\langle multiplier \rangle$</li>
+<li>$\langle multiplier \rangle$ <code>::=</code> $\langle number \rangle$ | '<code>(</code>' $\langle expression\rangle$ '<code>)</code>' |  '<code>[</code>' $\langle expression\rangle$ '<code>]</code>' | '<code>{</code>' $\langle expression \rangle$ '<code>}</code>'</li>
+<li>$\langle number \rangle$ <code>::=</code> '<code>0</code>' $\ \vert\ $ ( '<code>1</code>' | ... | '<code>9</code>' ) $($ '<code>0</code>' | ... | '<code>9</code>' $)^*$</li>
+</ul>
+<p>For your convenience, ASCII codes of all related characters are provided below:</p>
+<table>
+<tbody>
+<tr>
+<td><code>(</code></td>
+<td><code>)</code></td>
+<td><code>*</code></td>
+<td><code>+</code></td>
+<td><code>-</code></td>
+<td><code>0-9</code></td>
+<td><code>=</code></td>
+<td><code>A-Z</code></td>
+<td><code>[</code></td>
+<td><code>]</code></td>
+<td><code>a-z</code></td>
+<td><code>{</code></td>
+<td><code>}</code></td>
+</tr>
+<tr>
+<td>40</td>
+<td>41</td>
+<td>42</td>
+<td>43</td>
+<td>45</td>
+<td>48-57</td>
+<td>61</td>
+<td>65-90</td>
+<td>91</td>
+<td>93</td>
+<td>97-122</td>
+<td>123</td>
+<td>125</td>
+</tr>
+</tbody>
+</table>
+<p>Your task is to write a splitting module which converts a password into bitwise XOR of several correct arithmetic equalities. </p></section>
+<section data-kind="input"><p>The first line contains a single integer $P$ ($1 \le P \le 50$) --- the number of passwords to split. Each of the next $P$ lines contains a single string --- password $s$ ($10 \le |s| \le 50$). Passwords can contain digits and both lowercase and uppercase English letters. </p></section>
+<section data-kind="output"><p>For each password, if there is no valid split, output a line with a single word "<code>NO</code>".</p>
+<p>Otherwise, the first line should contain a single word "<code>YES</code>". The next line should contain one integer $k$ ($1 \le k \le 1000$) --- the number of equalities in your split. Each of the next $k$ lines should contain one equality. It can be proven that if a solution exists, there is a solution where $k$ doesn't exceed 1000.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1915090454
+CanIAlwaysSplitIt
+2020NorthwesternRussiaRegionalContestTaskJ
+</pre>
+<pre data-kind="sample-output">YES
+3
+9+91*9=828
+1+19+0=4*5
+999=1008-9
+NO
+YES
+7
+420+[1*2*3*4*5*6]=140+[1*10*1*[20-5-5]*10]
+10-1-{1}-{1}-{1}-{1}={1}+{1}+{1}+{{1}+{1}}
+739=1+{3}*{2}*{9}*{9}-3+{2}*7*11*1+{100}+1
+602211592866240={54321*67890}*9*{8*7*6*54}
+51-188*1*0*600198090+5=[0]*(1039-25-4)+8*7
+0*990-5127*11590*740*0*[3]*90=8*0*4885*2*8
+3*0-0*818*39=0*(6+10*(64))*200*(93+6+8+19)
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; ICPC 2020-2021 North-Western Russia Regional Contest J번</p></section>
+</article>

@@ -1,0 +1,34 @@
+<article data-problem-id="7350" data-locale="ko">
+<h1 data-kind="title">7350. 정사각형 부수기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>아래 왼쪽 그림은 성냥개비 2×(3×4) = (24)개로 완전 3×3 그리드를 만든 것이다. 모든 성냥개비의 길이는 1이다. 그리드에는 다양한 크기의 정사각형이 있다. 정사각형의 크기는 변의 길이와 같다. 왼쪽 그림에 크기가 1인 정사각형은 9개, 2인 정사각형은 4개, 3인 정사각형은 1개가 있다.</p>
+<p>완전 그리드에 있는 성냥개비에 아래 왼쪽 그림에 나와있는 것처럼 왼쪽부터 오른쪽, 위부터 아래 순서로 번호를 매길 수 있다. 완전 그리드에서 성냥개비 일부를 제거하면, 정사각형의 일부를 파괴할 수 있고, 완전하지 않은 그리드를 만들 수 있다. 오른쪽 그림은 완전하지 않은 3×3 그리드이며, 12, 17, 23번 성냥개비를 제거했을 때이다. 이 결과로 크기가 1인 정사각형 5개, 2인 정사각형 3개, 3인 정사각형 1개가 제거되고, 크기가 1인 정사각형이 3개, 2인 정사각형이 1개 남는다.</p>
+<p><img alt="" src="./assets/7350/59d5a3e0-b860-4bee-9bd3-8d8363ab4d64.png"/></p>
+<p>2n(n+1)개를 넘지 않는 성냥개비로 만든 완전 또는 완전하지 않은 n×n 그리드가 주어진다. (n ≤ 5) 이때, n×n 그리드의 모든 정사각형을 파괴하기 위해 제거해야 하는 성냥개비 개수의 최솟값을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 T개의 테스트 케이스로 이루어져 있다. 첫째 줄에는 테스트 케이스의 개수 T가 주어진다. 각 테스트 케이스는 두 줄로 이루어져 있다.</p>
+<p>첫째 줄에는 5를 넘지 않는 자연수 n이 주어진다. n은 그리드의 크기이다. 둘째 줄에는 음이 아닌 정수 k가 주어진다. k는 n×n 그리드에서 제거된 성냥개비의 개수이다. k의 다음에는 제거한 성냥개비의 번호가 주어진다. k가 0인 경우에는 입력으로 완전한 그리드가 주어진 것이고, 아닌 경우에는 완전하지 않는 그리드가 주어진 것이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 입력으로 주어진 그리드에서 모든 정사각형을 파괴하기 위해 제거해야 하는 성냥개비 개수의 최솟값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+2
+0
+3
+3 12 17 23
+</pre>
+<pre data-kind="sample-output">3
+3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Taejon 2001 H번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: muckworm</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Square Destroyer</h1>
+<section data-kind="description"><p>The left figure below shows a complete 3×3 grid made with 2×(3×4) (= 24) matchsticks. The lengths of all matchsticks are one. You can find many squares of different sizes in the grid. The size of a square is the length of its side. In the grid shown in the left figure, there are 9 squares of size one, 4 squares of size two, and 1 square of size three.</p>
+<p>Each matchstick of the complete grid is identified with a unique number which is assigned from left to right and from top to bottom as shown in the left figure. If you take some matchsticks out from the complete grid, then some squares in the grid will be destroyed, which results in an incomplete 3×3 grid. The right figure illustrates an incomplete 3×3 grid after removing three matchsticks numbered with 12, 17 and 23. This removal destroys 5 squares of size one, 3 squares of size two, and 1 square of size three. Consequently, the incomplete grid does not have squares of size three, but still has 4 squares of size one and 1 square of size two</p>
+<p><img alt="" src="./assets/7350/59d5a3e0-b860-4bee-9bd3-8d8363ab4d64.png"/></p>
+<p>As input, you are given a (complete or incomplete) n × n grid made with no more than 2n(n +1) matchsticks for a natural number n ≤ 5 . Your task is to compute the minimum number of matchsticks taken out to destroy all the squares existing in the input n × n grid.</p></section>
+<section data-kind="input"><p>The input consists of T test cases. The number of test cases (T ) is given in the first line of the input file. Each test case consists of two lines: The first line contains a natural number n , not greater than 5, which implies you are given a (complete or incomplete) n × n grid as input, and the second line begins with a nonnegative integer k , the number of matchsticks that are missing from the complete n × n grid, followed by k numbers specifying the matchsticks. Note that if k is equal to zero, then the input grid is a complete n × n grid; otherwise, the input grid is an incomplete n × n grid such that the specified k matchsticks are missing from the complete n × n grid.</p></section>
+<section data-kind="output"><p>Print exactly one line for each test case. The line should contain the minimum number of matchsticks that have to be taken out to destroy all the squares in the input grid.</p></section>
+</section>
+</article>

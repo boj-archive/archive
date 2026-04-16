@@ -1,0 +1,78 @@
+<article data-problem-id="11800" data-locale="ko">
+<h1 data-kind="title">11800. Tawla</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이와 창영이는 재미있는 주사위 게임을 하고 있다.</p>
+<p>게임에서 사용되는 주사위는 2개를 사용하며 1 부터 6 까지 존재하는 정육면체이다.</p>
+<p>주사위의 각 면에는 다음과 같은 고유 별칭이 부여된다.</p>
+<ul>
+<li>1 : "Yakk"</li>
+<li>2 : "Doh"</li>
+<li>3 : "Seh"</li>
+<li>4 : "Ghar"</li>
+<li>5 : "Bang"</li>
+<li>6 : "Sheesh"</li>
+</ul>
+<p>상근이와 창영이가 주사위를 한 개씩 던졌을 때 나온 수 중 큰 수부터 별칭을 부르면 된다</p>
+<p>예를 들어 1 과 2 가 나오면 "Doh Yakk" , 3 과 5 가 나오면 " Bang Seh" , 6 과 4 가 나오면 "Sheesh Ghar "</p>
+<p>단 두 수가 같은 수가 나오는 경우에는 다음과 같은 별칭을 부여한다</p>
+<ul>
+<li>1 - 1 : "Habb Yakk"    </li>
+<li>2 - 2 : "Dobara" </li>
+<li>3 - 3 : "Dousa"</li>
+<li>4 - 4 : "Dorgy"</li>
+<li>5 - 5 : "Dabash"</li>
+<li>6 - 6 : "Dosh"</li>
+</ul>
+<p>어째서인지 주사위 수가 6-5 ( 5-6 ) 이 나오는 경우에는 "Sheesh Bang" 은 어감이 좋지 않아서 "Sheesh Bang" 대신에 "Sheesh Beesh" 로 부르기로 하였다.</p>
+<p>두 수가 주어질 때 상근이와 창영이가 외쳐야 할 문장을 출력하시오.</p></section>
+<section data-kind="input"><p>첫 줄에는 전체 테스트 개수인 T 가 주어진다. (1 ≤ T ≤ 100)</p>
+<p>그 다음줄부터는 각 테스트에 주어지는 두 수 a , b 가 주어진다. (1 ≤ a, b ≤ 6)</p></section>
+<section data-kind="output"><p>각 테스트마다 상근이와 창영이가 외쳐야 할 문장을 "Case n:" ( "" 제외 ) 을 포함하여 출력하시오.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 2
+2 3
+3 4
+</pre>
+<pre data-kind="sample-output">Case 1: Doh Yakk
+Case 2: Seh Doh
+Case 3: Ghar Seh
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2014 Arab Collegiate Programming Contest B번</p><ul><li>문제를 번역한 사람: john6014</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Let’s Play Tawla</h1>
+<section data-kind="description"><p>Tawla is the Arabic name of the game Backgammon. In Tawla, 2 players alternate playing two 6-face dice. Each die (singular of dice) face represents a number from 1 to 6 through black dots carved on that face.</p>
+<p>Tawla professionals give the numbers 1 to 6 special naming, believed to be adapted from another language. This special naming is as follows:</p>
+<ul>
+<li>1: “Yakk”</li>
+<li>2: “Doh”</li>
+<li>3: “Seh”</li>
+<li>4: “Ghar”</li>
+<li>5: “Bang”</li>
+<li>6: “Sheesh”</li>
+</ul>
+<p>Tawla professionals have this habit of saying the dice number after they throw the dice, in order to have some sort of game commentary. The higher number is said first.</p>
+<p>Some examples:</p>
+<ul>
+<li>A dice throw of 1 and 2 is: “Doh Yakk”</li>
+<li>A dice throw of 3 and 5 is: “Bang Seh”</li>
+<li>A dice throw of 6 and 4 is: “Sheesh Ghar”</li>
+</ul>
+<p>If you know more about Tawla, you would know that a double (2 dice producing the same number) does not follow this rule. For some unknown reason, it doesn’t rhyme to say: “Yakk Yakk” or “Doh Doh”. The following are their special names:</p>
+<ul>
+<li>A 1-1 dice pair is said: “Habb Yakk”</li>
+<li>A 2-2 dice pair is said: “Dobara”</li>
+<li>A 3-3 dice pair is said: “Dousa”</li>
+<li>A 4-4 dice pair is said: “Dorgy”</li>
+<li>A 5-5 dice pair is said: “Dabash”</li>
+<li>A 6-6 dice pair is said: “Dosh”</li>
+</ul>
+<p>One exception to all the above rules is the pair: 5-6 (or 6-5), this one is called “Sheesh Beesh” and not “Sheesh Bang”! As you may have expected, this is for some unknown reason too.</p>
+<p>Write a program that translates dice numbers to Tawla words.</p></section>
+<section data-kind="input"><p>Your program will be tested on one or more test cases. The first line of the input will be a single integer T (1 ≤ T ≤ 100) representing the number of test cases. Followed by T test cases. Each test case will consist of a single line, containing 2 integers separated by a single space a and b (1 ≤ a, b ≤ 6) representing the number of black dots carved on the top face of each die.</p></section>
+<section data-kind="output"><p>For each test case print a single line containing “Case n:” (without quotes) where n is the test case number (starting from 1) followed by a space then the Tawla words describing the given dice numbers.</p></section>
+</section>
+</article>

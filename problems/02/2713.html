@@ -1,0 +1,50 @@
+<article data-problem-id="2713" data-locale="ko">
+<h1 data-kind="title">2713. 규현이의 사랑을 담은 문자메시지</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>규현이는 승환이에게 사랑을 담은 문자 메시지를 자주 보낸다. 이것을 남에게 보이기 싫었던 규현이는 승환이와 비밀 규칙을 만들었다.</p>
+<p>규현이는 비밀 메시지를 만들기 위한 행렬의 행의 수 R과 열의 수 C를 정했다. 그 다음 다음과 같은 규칙으로 비밀 메시지를 만든다.</p>
+<ol>
+<li>모든 글자는 알파벳 대문자와 공백으로 이루어져 있다.</li>
+<li>글자는 다음과 같이 숫자로 바뀐다. 공백 = 0, A = 1, B = 2, ..., Y = 25, Z = 26</li>
+</ol>
+<p>먼저 규현이는 문자를 위 규칙을 이용해 글자를 숫자로 바꾼 다음에 이것은 5자리 이진수로 바꾼다. 그 다음 아래 그림과 같이 소용돌이 패턴으로 행렬에 채운다. 행렬의 모든 칸을 채우지 못할 때는, 0으로 계속 채운다. 예를 들어 규현이가 보내려는 메시지가 "ACM"이고, R=4, C=4로 정했다면, 다음과 같이 행렬을 채우면 된다.</p>
+<p><img alt="" src="./assets/2713/c77df1ca-9274-4e85-834f-235ac64799de.png"/></p>
+<p>A = 00001, C = 00011, M = 01101, 모자라는 칸은 0으로 채운다.</p>
+<p>그 다음 행렬을 행 우선으로 읽은 뒤 (Row Major Order)에 승환이에게 보낸다.</p>
+<p>위의 예시를 메시지로 보낸다면 0000110100101100이 된다.</p>
+<p>R, C, 규현이가 보내려고 하는 메시지가 주어졌을 때, 이를 승환이에게 보내는 비밀 메시지로 변환하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T가 주어진다. (1 ≤ T ≤ 1,000) 각 테스트 케이스는 한 줄로 이루어져 있고, R, 공백, C, 공백, 규현이가 보내려고 하는 메시지로 이루어져 있다. (1 ≤ R,C ≤ 21) 메시지는 [A-Z]와 공백으로만 이루어져 있고, 이 길이는 항상 (R*C)/5보다 작거나 같다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해 규현이가 문자로 보낼 비밀 메시지를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+4 4 ACM
+5 2 HI
+2 6 HI
+5 5 HI HO
+</pre>
+<pre data-kind="sample-output">0000110100101100
+0110000010
+010000001001
+0100001000011010110000010
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2007 Greater New York Programming Contest C번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Encoding</h1>
+<section data-kind="description"><p>Chip and Dale have devised an encryption method to hide their (written) text messages. They first agree secretly on two numbers that will be used as the number of rows (R) and columns (C) in a matrix. The sender encodes an intermediate format using the following rules: </p>
+<ol>
+<li>The text is formed with uppercase letters [A-Z] and &lt;space&gt;.</li>
+<li>Each text character will be represented by decimal values as follows: </li>
+</ol>
+<p>&lt;space&gt; = 0, A = 1, B = 2, C = 3, ..., Y = 25, Z = 26</p>
+<p>The sender enters the 5 digit binary representation of the characters’ values in a spiral pattern along the matrix as shown below. The matrix is padded out with zeroes (0) to fill the matrix completely. For example, if the text to encode is: "ACM" and R=4 and C=4, the matrix would be filled in as follows: </p>
+<p><img alt="" src="./assets/2713/c77df1ca-9274-4e85-834f-235ac64799de.png"/></p>
+<p>A = 00001, C = 00011, M = 01101 (one extra 0) </p>
+<p>The bits in the matrix are then concatenated together in row major order and sent to the receiver. The example above would be encoded as: 0000110100101100</p></section>
+<section data-kind="input"><p>The first line of input contains a single integer N, (1 ≤ N ≤ 1000) which is the number of datasets that follow. </p>
+<p>Each dataset consists of a single line of input containing R (1&lt;=R&lt;=20), a space, C (1&lt;=C&lt;=20), a space, and a text string consisting of uppercase letters [A-Z] and &lt;space&gt;. The length of the text string is guaranteed to be &lt;= (R*C)/5. </p></section>
+<section data-kind="output"><p>For each dataset, you should generate one line of output with the following values: The dataset number as a decimal integer (start counting at one), a space, and a string of binary digits (R*C) long describing the encoded text. The binary string represents the values used to fill in the matrix in rowmajor order. You may have to fill out the matrix with zeroes (0) to complete the matrix.</p></section>
+</section>
+</article>

@@ -1,0 +1,83 @@
+<article data-problem-id="5424" data-locale="ko">
+<h1 data-kind="title">5424. 천하제일 게임 대회</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>"천하제일 게임 대회"는 세계에서 가장 유명한 게임 대회이다.</p>
+<p>플레이어들은 다른 모든 플레이어와 한 번씩 1:1로 게임을 진행해야 한다. 승자는 1점을 받고, 패자는 점수를 받지 못한다. 동점인 경우 양측 플레이어 모두 0.5점을 받는다. 모든 경기가 끝난 후, 가장 많은 점수를 받은 플레이어가 대회의 우승자가 된다. 만약 가장 많은 점수를 받은 플레이어가 여러명이 있다면,  우승자를 구할 때까지 타이 브레이크 경기를 진행한다.</p>
+<p>도현은 임의의 순서로 게임이 진행되었다는 사실을 알고, 지금까지의 대회 결과를 토대로 누가 대회에서 우승 하는지 예측하려 한다. 우리 모두 도현이를 도와 대회의 결과를 예측해보자.</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 테스트 케이스의 수(T≤100)가 들어온다.</p>
+<p>그 다음 줄부터 각 케이스에 대해 들어오는 정보 :  </p>
+<ul>
+<li>플레이어의 수 n (2 ≤ n ≤ 30)</li>
+<li>그 다음 n개의 줄 만큼 중간 결과를 나타낸다. i행 j열의 값은 i번째 플레이어가 j번째 플레이어와 경기를 한 결과이다 :
+	<ul>
+<li>이긴 경우 : '1'</li>
+<li>진 경우 : '0'</li>
+<li>비긴 경우 : 'd'</li>
+<li>아직 경기를 하지 않은 경우 : '.'</li>
+<li>i=j 인 경우(플레이어는 자기 자신과 경기를 하지 않는다.) : 'x'</li>
+</ul>
+</li>
+</ul>
+<p>중간 결과는 모순이 되지 않는다. 즉, i행 j열에 있는 값이 숫자('0' 또는 '1')이면 j행 i열에 있는 값도 다른 숫자이다. 다른 모든 케이스에서도, i행 j열에 있는 값은 j행 i열의 값과 같다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대하여 : </p>
+<ul>
+<li>한 줄마다 경기에 이길 수 있는 모든 승자들의 index를 오름차순으로 공백으로 구분하여 출력한다.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+5
+x.11d
+.x1d1
+00x.0
+0d.x.
+d01.x
+7
+x00111.
+1x01d.d
+11x1.00
+000x000
+0d.1xd1
+0.11dxd
+.d110dx
+7
+x00011.
+1x00d.d
+11x0.0.
+111x111
+0d.0xd.
+0.10dx.
+.d.0..x
+</pre>
+<pre data-kind="sample-output">1 2
+1 2 3 5 6 7
+4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2012 C번</p><ul><li>문제를 번역한 사람: dhdh6190</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Chess Competition</h1>
+<section data-kind="description"><p>In a chess competition, every player plays one game against every other player. The winner receives one point, the loser none. In case of a draw, both players receive half a point. When all games have been played, whoever scored the most points wins the competition. If multiple competitors are tied for the highest score, they will play a series of tie-break games to determine the winner.</p>
+<p>For this problem we consider a competition where the games are played in arbitrary order. Based on the outcome of the games that have been played so far (which could be all, or none, or anything in between) the organizers want to determine which players can still win the competition.</p></section>
+<section data-kind="input"><p>On the first line one positive number: the number of test cases, at most 100. After that per test case:</p>
+<ul>
+<li>one line with an integer n (2 ≤ n ≤ 30): the number of players.</li>
+<li>n lines with n characters each, describing the intermediate results. The j-th character on the i-th line gives the result of the i-th player against the j-th player:
+	<ul>
+<li>’1’ for a win,</li>
+<li>’0’ for a loss,</li>
+<li>’d’ for a draw,</li>
+<li>’.’ if this game has not been played yet,</li>
+<li>’x’ when i = j (since competitors do not play against themselves).</li>
+</ul>
+</li>
+</ul>
+<p>The intermediate results are guaranteed to be internally consistent. More formally, if the j-th character on the i-th line is a digit (’0’ or ’1’) then the i-th character on the j-th line will be the other digit. In all other cases, the j-th character on the i-th line equals the i-th character on the j-th line.</p></section>
+<section data-kind="output"><p>Per test case:</p>
+<ul>
+<li>one line with the 1-based indices of all the players that can possibly win the competition, in increasing order, separated by spaces.</li>
+</ul></section>
+</section>
+</article>

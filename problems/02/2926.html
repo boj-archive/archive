@@ -1,0 +1,74 @@
+<article data-problem-id="2926" data-locale="ko">
+<h1 data-kind="title">2926. 비례대표</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>오늘은 국회의원을 뽑는 날이다.</p>
+<p>총 V명이 투표를 했으며, 각 사람은 정당 N개 중 하나에 표를 던졌다. 이 중 M명이 국회에 진출하게 된다.</p>
+<p>D'Hondt 방법을 이용해 의석 배정을 하며, 한계치는 5%이다. 각 정당은 1번부터 N번까지 번호가 매겨져 있고, 받은 표의 개수는 V<sub>1</sub>, V<sub>2</sub>, ..., V<sub>N</sub>이다. 의석 배정은 다음과 같이 이루어진다.</p>
+<ol>
+<li>총득표수(V)의 5%보다 표를 적게 받은 정당은 정당 목록에서 지운다.</li>
+<li>처음에 모든 정당에 할당된 의석은 0이다.</li>
+<li>각각의 정당 P에 대해서, 몫 Q<sub>P</sub> = V<sub>P</sub>/(S<sub>P</sub>+1)을 구한다. V<sub>P</sub>는 정당 P가 받은 표의 개수이고, S<sub>P</sub>는 그때 까지 정당 P에 할당된 의석의 수이다.</li>
+<li>가장 큰 Q<sub>P</sub>를 갖는 정당이 의석 하나를 갖게 된다. 그런 경우가 여러개라면 번호가 가장 작은 정당이 의석을 하나 갖게 된다.</li>
+<li>모든 의석이 할당될 때 까지 3번과 4번을 반복한다.</li>
+</ol>
+<p>현재 개표가 진행중이며, 일부만 개표된 상황이다. 각 정당의 득표수는 모두 알려져 있다. </p>
+<p>일부만 개표된 결과가 주어졌을 때, 각 정당이 받을 수 있는 최대 의석 수와 최소 의석 수를 구하는 프로그램을 작성하시오. </p></section>
+<section data-kind="input"><p>첫째 줄에 V, N, M이 주어진다. (1 ≤ V ≤ 10,000,000, 1 ≤ N ≤ 100, 1 ≤ M ≤ 200)</p>
+<p>둘째 줄에 각 정당이 받은 표의 수가 주어진다. 합은 V를 넘지 않는다. </p></section>
+<section data-kind="output"><p>첫째 줄에 각 정당의 가능한 최대 의석 수, 둘째 줄에 최소 의석 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">20 4 5
+4 3 6 1
+</pre>
+<pre data-kind="sample-output">3 3 3 2
+1 0 1 0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">100 3 5
+30 20 10
+</pre>
+<pre data-kind="sample-output">4 3 3
+1 1 0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>첫 번째 예제에서 개표된 표의 수는 14, 미개표된 표의 수는 6이다. 예를 들어, 개표된 결과가 첫 번째 정당이 2표, 두 번째 정당이 0표, 세 번째 정당이 1표, 네 번째 정당이 3표인 결과를 생각해보자. 각 정당이 받은 표의 수는 6, 3, 7, 4이다. 모든 정당이 총득표수의 5%를 넘었다. 의석은 다음과 같이 배정된다.</p>
+<ol>
+<li>첫 번째 몫을 구해보면 6/1, 3/1, 7/1, 4/1이다. 정당 3(7/1)이 의석을 하나 가져간다.</li>
+<li>몫은 6/1, 3/1, 7/2, 4/1이다. 정당 1(6/1)이 의석을 하나 가져간다.</li>
+<li>몫은 6/2, 3/1, 7/2, 4/1이다. 정당 4(4/1)가 의석을 하나 가져간다.</li>
+<li>몫은 6/2, 3/1, 7/2, 4/2이다. 정당 3(7/2)이 의석을 하나 가져간다.</li>
+<li>몫은 6/2, 3/1, 7/3, 4/2이다. 정당 1과 2의 몫이 6/2, 3/1로 같다. 정당 번호가 작은 1이 마지막 의석을 가져간다.</li>
+</ol>
+<p>각 정당의 의석수는 2, 0, 2, 1이 된다. 정당 2가 의석을 하나도 못 받는 경우가 존재한다. 따라서, 둘째 줄의 두 번째 숫자는 0이다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2009 &gt; Croatian Olympiad in Informatics 2009 1번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">IZBORI</h1>
+<section data-kind="description"><p>It is election time. V voters attend the election, each casting their vote for one of N political parties. M officials will be elected into the parliament. </p>
+<p>The conversion from votes to parliament seats is done using the D'Hondt method with a 5% threshold. More precisely, suppose that the parties are numbered 1 through N and that they receive V1, V2, ..., VN votes. Parliament seats are allocated as follows: </p>
+<ol>
+<li>All parties that receive strictly less than 5% of V votes are erased from the list of parties. </li>
+<li>The parliament is initially empty i.e. every party has zero seats allocated. </li>
+<li>For each party P, the quotient QP=VP/(SP+1) is calculated, where VP is the total number of votes received by party P, and SP is the number of seats already allocated to party P. </li>
+<li>The party with the largest quotient QP is allocated one seat. If multiple parties have the same largest quotient, the lower numbered party wins the seat. </li>
+<li>Repeat steps 3 and 4 until the parliament is full. </li>
+</ol>
+<p>The votes are being counted and only part of the V votes has been tallied. It is known how many votes each party has received so far. </p>
+<p>Write a program that calculates for each party, among all possible outcomes of the election after all V votes are counted, the largest and smallest number of seats the party wins. </p></section>
+<section data-kind="input"><p>The first line contains the integers V, N and M (1 ≤ V ≤ 10,000,000, 1 ≤ N ≤ 100, 1 ≤ M ≤ 200), the numbers of votes, parties and seats in the parliament. </p>
+<p>The second line contains N integers – how many votes (of those that have been counted) each party got. The sum of these numbers will be at most V. </p></section>
+<section data-kind="output"><p>On the first line output N integers separated by spaces – the largest number of seats each party can win. </p>
+<p>On the second line output N integers separated by spaces – the smallest number of seats each party can win. </p></section>
+<section data-kind="hint"><p>In the first example, 14 votes have been tallied and 6 are yet to be counted. To illustrate one possible outcome, suppose that the first party receives 2 of those 6 votes, the second none, the third 1 vote and the fourth 3 votes. The parties' totals are 6, 3, 7 and 4 votes. All parties exceeded the 5% threshold. Seats are allocated as follows: </p>
+<ol>
+<li>The quotients are initially 6/1, 3/1, 7/1 and 4/1; the largest is 7/1 so party 3 wins a seat. </li>
+<li>The quotients are 6/1, 3/1, 7/2 and 4/1; the largest is 6/1 so party 1 wins a seat. </li>
+<li>The quotients are 6/2, 3/1, 7/2 and 4/1; the largest is 4/1 so party 4 wins a seat. </li>
+<li>The quotients are 6/2, 3/1, 7/2 and 4/2; the largest is 7/2 so party 3 wins a seat. </li>
+<li>The quotients are 6/2, 3/1, 7/3 and 4/2; parties 1 and 2 are tied with quotients 6/2 and 3/1, but party 1 is lower numbered so it wins the last seat. </li>
+</ol>
+<p>In this outcome, the numbers of seats won by the parties are 2, 0, 2 and 1. Since it is possible for the second party not to win any seats, the second number on the second line of output is zero. </p></section>
+</section>
+</article>

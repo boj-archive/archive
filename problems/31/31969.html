@@ -1,0 +1,110 @@
+<article data-problem-id="31969" data-locale="en">
+<h1 data-kind="title">31969. Portal</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You think it would be funny to prank your best friend by placing them on cell $(0, 0)$ of an infinite grid of coloured cells. The friend then moves around the grid indefinitely, one step at a time, always moving to one of the four adjacent cells.</p>
+<p>$N$ of the cells on the grid contain a portal. Once your friend steps on a portal, they instantly teleport to a random portal (which might be the one they just stepped on, or might be a different one). If there is a portal at the cell $(0, 0)$, your friend is also teleported at the start when they get placed on the grid.</p>
+<p>As part of the prank, you want to trick your friend into not noticing that there are portals at all. The only thing your friend sees is the colour of the cell they are currently at, so you should make sure that from your friend's perspective the colours of the tiles never change. In particular, if your friend thinks they have entered a cell more than once (for example by moving left and then immediately right), they should see the same color as the first time they think they entered the cell.</p>
+<p>Note: when your friend steps on a portal, they will see both the colour of the cell they step on, and the one they are teleported to. You will therefore need to colour all portal cells the same colour to avoid teleportations being immediately obvious.</p>
+<p>A simple solution would be to colour all cells the same colour. But colours are nice! So you would like to use as many colours as you can.</p>
+<p>Let's consider an example where the portals are placed at cells $(1, 1)$, $(1, 3)$ and $(3, 2)$, and your friend makes the following sequence of moves: up, right, down, left.</p>
+<table>
+<tbody>
+<tr>
+<td>After $0$ steps</td>
+<td>After $1$ step</td>
+<td>After $2$ steps</td>
+</tr>
+<tr>
+<td><img alt="" src="./assets/31969/873c19bf-dec9-49ef-bb59-b541fbcc7804"/></td>
+<td><img alt="" src="./assets/31969/4f60efc3-7209-45f2-848c-21aae65ecb7a"/></td>
+<td><img alt="" src="./assets/31969/df3c9aae-9bdc-4f6c-b365-2d44c04d04eb"/></td>
+</tr>
+<tr>
+<td>Initial position. First time your friend sees colour of cell $(0, 0)$</td>
+<td>Go up to cell $(0, 1)$</td>
+<td>Go right to cell $(1, 1)$ and teleport to any of the three portals</td>
+</tr>
+<tr>
+<td>After $3$ steps</td>
+<td>After 4 steps</td>
+<td> </td>
+</tr>
+<tr>
+<td><img alt="" src="./assets/31969/c379cabc-e3ab-4af0-a3f5-0a135c9cab60"/></td>
+<td><img alt="" src="./assets/31969/269a3dfa-ce17-4c32-8e68-8147fb006de7"/></td>
+<td>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/31969/5cdcd2ec-f50d-409f-a212-fcb0a7272d0a"/></td>
+<td>Where your friend thinks they are</td>
+</tr>
+<tr>
+<td><img alt="" src="./assets/31969/6c5844df-f27b-4fd1-9e9c-f6e1577df488"/></td>
+<td>Where your friend might be</td>
+</tr>
+<tr>
+<td><img alt="" src="./assets/31969/121c6be3-e630-4e70-9390-e6d1eca9eff4"/></td>
+<td>Cell contains portal</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td>Go down</td>
+<td>Go left. Your friend thinks they're back to the start, but they might be at any of the coloured positions.</td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p>After the sequence of moves the friend thinks that they're back at the starting cell $(0, 0)$, but in reality they might also end up in $(0, 2)$ or $(2, 1)$. They already saw the colour of cell $(0, 0)$ at the beginning, so if they see a different colour now, they will realise there must be portals. We don't want that to happen, so we must choose the same colour for these $3$ cells.</p>
+<p>There is no sequence of moves where your friend would think that they end up on cell $(0, 0)$ when they actually end up on $(1, 0)$, so these cells can be safely coloured with different colours.</p>
+<p>Below you can see a colouring with $4$ colours for the example above. It is not possible to use more than $4$ colours for this example.</p>
+<p><img alt="" src="./assets/31969/cc69a616-93e2-4e63-87bc-e5cb90f3ec50"/></p>
+<p>Let's consider a different example with portals at cells $(0, 0)$, $(0, 1)$, $(1, 0)$, $(0,-1)$ and $(-1, 0)$. Say your friend tries to reach cell $(1, 3)$ by going right once and then up $3$ times. One possibility is that they end up at cell $(0, 0)$ if they got teleported there at the start and after each step. If your friend now backtracks to what they think is cell $(0, 0)$ by going down $3$ times and left once, and doesn't get teleported away from their current cell while doing so, they will end up at $(-1,-3)$. Your friend will think that they are at cell $(0, 0)$ for the second time, and will expect to see the same colour. So you need to colour $(-1,-3)$ and $(0, 0)$ with the same colour.</p>
+<p>Note that there was nothing special about our initial choice of cell $(1, 3)$. You can similarly show that other cells have to share a colour with $(0, 0)$.</p>
+<p>Calculate the maximum number of colours you can use while making sure that your friend won't notice the existence of portals.</p></section>
+<section data-kind="input"><p>The first line contains the integer $N$ – the number of portals.</p>
+<p>The next $N$ lines contain two integers each. The $i$-th of these lines contains $x_i$ and $y_i$, indicating that there is a portal at cell $(x_i , y_i )$.</p></section>
+<section data-kind="output"><p>Print a single integer – the maximum number of colours that can be used without your friend noticing the portals, or $-1$ if you can use an infinite number of colours.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 ≤ N ≤ 10^5$</li>
+<li>$-10^6 ≤ x_i , y_i ≤ 10^6$ (for all $1 ≤ i ≤ N$)</li>
+<li>No two portals share the same coordinates.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 1
+1 3
+3 2
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+0 0
+1 0
+-1 0
+0 1
+0 -1
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">1
+1 -1
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2024 B번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

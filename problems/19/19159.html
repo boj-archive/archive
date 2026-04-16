@@ -1,0 +1,43 @@
+<article data-problem-id="19159" data-locale="en">
+<h1 data-kind="title">19159. Songwriter</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Andi is a mathematician, a computer scientist, and a songwriter. After spending so much time writing songs, he finally writes a catchy melody that he thought as his best creation. However, the singer who will sing the song/melody has a unique vocal range, thus, an adjustment may be needed.</p>
+<p>A melody is defined as a sequence of N notes which are represented by integers. Let A be the original melody written by Andi. Andi needs to adjust A into a new melody B such that for every i where 1 ≤ i &lt; N:</p>
+<ul>
+<li>If A<sub>i</sub> &lt; A<sub>i+1</sub>, then B<sub>i</sub> &lt; B<sub>i+1</sub>.</li>
+<li>If A<sub>i</sub> = A<sub>i+1</sub>, then B<sub>i</sub> = B<sub>i+1</sub>.</li>
+<li>If A<sub>i</sub> &gt; A<sub>i+1</sub>, then B<sub>i</sub> &gt; B<sub>i+1</sub>.</li>
+<li>|B<sub>i</sub> − B<sub>i+1</sub>| ≤ K, i.e. the difference between two successive notes is no larger than K.</li>
+</ul>
+<p>Moreover, the singer also requires that all notes are within her vocal range, i.e. L ≤ B<sub>i</sub> ≤ R for all 1 ≤ i ≤ N.</p>
+<p>Help Andi to determine whether such B exists, and find the lexicographically smallest B if it exists. A melody X is lexicographically smaller than melody Y if and only if there exists j (1 ≤ j ≤ N) such that X<sub>i</sub> = Y<sub>i</sub> for all i &lt; j and X<sub>j</sub> &lt; Y<sub>j</sub>.</p>
+<p>For example, consider a melody A = {1, 3, 5, 6, 7, 8, 9, 10, 3, 7, 8, 9, 10, 11, 12, 12} as shown in the following figure. The diagonal arrow up in the figure implies that A<sub>i</sub> &lt; A<sub>i+1</sub>, the straight right arrow implies that A<sub>i</sub> = A<sub>i+1</sub>, and the diagonal arrow down implies that A<sub>i</sub> &gt; A<sub>i+1</sub>.</p>
+<p><img alt="" src="./assets/19159/25aa079c-9c5c-4f7d-ad0b-12947c33af60"/></p>
+<p>Supposed we want to make a new melody with L = 1, R = 8, and K = 6. The new melody B = {1, 2, 3, 4, 5, 6, 7, 8, 2, 3, 4, 5, 6, 7, 8, 8} as shown in the figure satisfies all the requirements, and it is the lexicographically smallest possible.</p></section>
+<section data-kind="input"><p>Input begins with a line containing four integers: N L R K (1 ≤ N ≤ 100 000; 1 ≤ L ≤ R ≤ 10<sup>9</sup>; 1 ≤ K ≤ 10<sup>9</sup>) representing the number of notes in the melody, the vocal range (L and R), and the maximum difference between two successive notes in the new melody, respectively. The next line contains N integers: A<sub>i</sub> (1 ≤ A<sub>i</sub> ≤ 10<sup>9</sup>) representing the original melody.</p></section>
+<section data-kind="output"><p>Output in a line N integers (each separated by a single space) representing the lexicographically smallest melody satisfying all the requirements, or output -1 if there is no melody satisfying all the requirements. Note that it might be possible that the lexicographically smallest melody which satisfies all the requirements to be the same as the original melody.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">16 1 8 6
+1 3 5 6 7 8 9 10 3 7 8 9 10 11 12 12
+</pre>
+<pre data-kind="sample-output">1 2 3 4 5 6 7 8 2 3 4 5 6 7 8 8
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">16 1 8 6
+1 3 5 6 7 8 9 10 3 7 8 9 10 11 12 13
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">16 1 10 10
+1 3 5 6 7 8 9 10 3 7 8 9 1 11 12 13
+</pre>
+<pre data-kind="sample-output">1 2 3 4 5 6 7 8 1 2 3 4 1 2 3 4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Jakarta &gt; The 2019 ICPC Asia Jakarta Regional Contest E번</p></section>
+</article>

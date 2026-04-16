@@ -1,0 +1,110 @@
+<article data-problem-id="25362" data-locale="en">
+<h1 data-kind="title">25362. Heroes of Might</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Recently, Hellen played her favorite game "Heroes of Might". She had a hero with only one Rust dragon, which was attacked by another hero with a lot of peasants. Another hero had $n$ groups of peasants, $i$-th of them had $a_i$ peasants in it. Unfortunately, Hellen lost that battle, but now she is wondering how big the health of the Rust dragon should be to win against such a big army of peasants?</p>
+<p>Let's discuss how the battle goes. Initially, the Rust dragon has $h_d$ health points, and each peasant has $h_p$ health points. So $i$-th group of peasants has a total of $H = h_p \cdot a_i$ health points at the start of the battle. The battle consists of several rounds. In each round, two things happen:</p>
+<ul>
+<li>First, <strong>the dragon chooses one group of peasants and attacks it</strong>. The health of that group is decreased by the dragon's damage rating $d$. If the group has zero or less health points, it is destroyed and is removed from the game.</li>
+<li>Second, <strong>each one of the peasant groups attacks the dragon</strong>. A group with the total current health $H$ has $\lceil\frac{H}{h_p}\rceil$ peasants still alive and each of them decreases the dragon's health by one.</li>
+</ul>
+<p>If the dragon's health becomes zero or less at any point, it dies and Hellen loses. If all peasant groups are destroyed, Hellen wins the battle.</p>
+<p>You need to determine the smallest possible $h_d$, which could make Hellen win if she chooses targets on each turn optimally.</p></section>
+<section data-kind="input"><p>The first line of the input contains an integer $t$ ($1 \le t \le 1000$) --- the number of test cases you need to solve.</p>
+<p>Each of the test cases is described by two lines. The first line contains three numbers $n$ ($1 \le n \le 1000$), $d$ ($1 \le d \le 10^9$), and $h_p$ ($1 \le h_p \le 10^9$) --- the number of peasant groups, the dragon's damage rating, and the health of each peasant. The second line contains $n$ numbers $a_i$ ($1 \le a_i \le 10^9; h_p \cdot \sum{a_i} \le 10^9$) --- the number of peasants in each group.</p>
+<p>The sum of $n$ over all test cases does not exceed $1000$.</p></section>
+<section data-kind="output"><p>For each test case, output one number --- the smallest amount of health $h_d$ that the dragon should have for Hellen to win the battle. If the dragon is never attacked by a peasant, it should still have positive health, so output 1 in this case.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+1 15 10
+4
+1 10 1
+10
+2 15 10
+4 5
+2 11 15
+10 17
+</pre>
+<pre data-kind="sample-output">5
+1
+26
+504
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the third test case, the optimal Hellen's strategy leads to the following battle. At the start, the dragon has $h_d=26$ health points, and two groups of peasants have $H_1=4\cdot10$ and $H_2=5\cdot10$ health points. We'll denote them as $H_1=40(4)$ and $H_2=50(5)$, placing the value of $\lceil\frac{H}{h_p}\rceil$ in the brackets. </p>
+<table>
+<tbody>
+<tr>
+<td>$h_d=26$, $H_1=40(4)$, $H_2=50(5)$</td>
+<td>Round 1</td>
+<td><strong>The dragon attacks the first group</strong>, dealing $15$ damage, leaving $H_1=25(3)$. </td>
+</tr>
+<tr>
+<td>$h_d=26$, $H_1=25(3)$, $H_2=50(5)$</td>
+<td> </td>
+<td>Peasants attack the dragon, dealing $3+5$ damage, leaving $h_d=18$. </td>
+</tr>
+<tr>
+<td>$h_d=18$, $H_1=25(3)$, $H_2=50(5)$</td>
+<td>Round 2</td>
+<td><strong>The dragon attacks the first group</strong>, dealing $15$ damage, leaving $H_1=10(1)$. </td>
+</tr>
+<tr>
+<td>$h_d=18$, $H_1=10(1)$, $H_2=50(5)$</td>
+<td>&amp; Peasants attack the dragon, dealing $1+5$ damage, leaving $h_d=12$. </td>
+</tr>
+<tr>
+<td>$h_d=12$, $H_1=10(1)$, $H_2=50(5)$</td>
+<td>Round 3</td>
+<td><strong>The dragon attacks the second group</strong>, dealing $15$ damage, leaving $H_2=35(4)$. </td>
+</tr>
+<tr>
+<td>$h_d=12$, $H_1=10(1)$, $H_2=35(4)$</td>
+<td> </td>
+<td>Peasants attack the dragon, dealing $1+4$ damage, leaving $h_d=7$. </td>
+</tr>
+<tr>
+<td>$h_d=7$, $H_1=10(1)$, $H_2=35(4)$</td>
+<td>Round 4</td>
+<td><strong>The dragon attacks the second group</strong>, dealing $15$ damage, leaving $H_2=20(2)$. </td>
+</tr>
+<tr>
+<td>$h_d=7$, $H_1=10(1)$, $H_2=20(2)$</td>
+<td> </td>
+<td>Peasants attack the dragon, dealing $1+2$ damage, leaving $h_d=4$. </td>
+</tr>
+<tr>
+<td>$h_d=4$, $H_1=10(1)$, $H_2=20(2)$</td>
+<td>Round 5</td>
+<td><strong>The dragon attacks the second group</strong>, dealing $15$ damage, leaving $H_2=5(1)$ </td>
+</tr>
+<tr>
+<td>$h_d=4$, $H_1=10(1)$, $H_2=5(1)$</td>
+<td> </td>
+<td>Peasants attack the dragon, dealing $1+1$ damage, leaving $h_d=2$. </td>
+</tr>
+<tr>
+<td>$h_d=2$, $H_1=10(1)$, $H_2=5(1)$</td>
+<td>Round 6</td>
+<td><strong>The dragon attacks the second group</strong>,  destroying it, so it is removed from the game. </td>
+</tr>
+<tr>
+<td>$h_d=2$, $H_1=10(1)$</td>
+<td> </td>
+<td>Peasants attack the dragon, dealing $1$ damage, leaving $h_d=1$. </td>
+</tr>
+<tr>
+<td>$h_d=1$, $H_1=10(1)$</td>
+<td>Round 7</td>
+<td><strong>The dragon attacks the first group</strong>, destroying it, so it is removed from the game. </td>
+</tr>
+<tr>
+<td>$h_d=1$</td>
+<td>Game over</td>
+<td>The dragon is still alive, Hellen wins.</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; Northern Eurasia Finals 2021 H번</p></section>
+</article>

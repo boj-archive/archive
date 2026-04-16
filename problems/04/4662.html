@@ -1,0 +1,161 @@
+<article data-problem-id="4662" data-locale="en">
+<h1 data-kind="title">4662. Edge Detection</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>IONU Satellite Imaging, Inc. records and stores very large images using run length encoding. You are to write a program that reads a compressed image, finds the edges in the image, as described below, and outputs another compressed image of the detected edges.</p>
+<p>A simple edge detection algorithm sets an output pixel's value to be the maximum absolute value of the differences between it and all its surrounding pixels in the input image. Consider the input image below:</p>
+<table>
+<tbody>
+<tr>
+<td>15</td>
+<td>15</td>
+<td>15</td>
+<td>15</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+</tr>
+<tr>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+</tr>
+<tr>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>25</td>
+<td>25</td>
+</tr>
+<tr>
+<td>175</td>
+<td>175</td>
+<td>25</td>
+<td>25</td>
+<td>25</td>
+<td>25</td>
+<td>25</td>
+</tr>
+<tr>
+<td>175</td>
+<td>175</td>
+<td>25</td>
+<td>25</td>
+<td>25</td>
+<td>25</td>
+<td>25</td>
+</tr>
+</tbody>
+</table>
+<p>Input image</p>
+<table>
+<tbody>
+<tr>
+<td>85</td>
+<td>85</td>
+<td>85</td>
+<td>85</td>
+<td>85</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>85</td>
+<td>85</td>
+<td>85</td>
+<td>85</td>
+<td>85</td>
+<td>75</td>
+<td>75</td>
+</tr>
+<tr>
+<td>75</td>
+<td>75</td>
+<td>75</td>
+<td>75</td>
+<td>75</td>
+<td>75</td>
+<td>75</td>
+</tr>
+<tr>
+<td>75</td>
+<td>150</td>
+<td>150</td>
+<td>75</td>
+<td>75</td>
+<td>75</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>150</td>
+<td>150</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Output image</p>
+<p>The upper left pixel in the output image is the maximum of the values |15-15|, |15-100|, and |15-100|, which is 85. The pixel in the 4th row, 2nd column is computed as the maximum of |175-100|, |175-100|, |175-100|, |175-175|, |175-25|, |175-175|, |175-175|, and |175-25|, which is 150.</p>
+<p>Images contain 2 to 1,000,000,000 (10<sup>9</sup>) pixels. All images are encoded using run length encoding (RLE). This is a sequence of pairs, containing pixel value (0-255) and run length (1-10<sup>9</sup>). Input images have at most 1,000 of these pairs. Successive pairs have different pixel values. All lines in an image contain the same number of pixels.</p></section>
+<section data-kind="input"><p>Input consists of information for one or more images. Each image starts with the width, in pixels, of each image line. This is followed by the RLE pairs, one pair per line. A line with 0 0 indicates the end of the data for that image. An image width of 0 indicates there are no more images to process. The first image in the example input encodes the 5x7 input image above.</p></section>
+<section data-kind="output"><p>Output is a series of edge-detected images, in the same format as the input images, except that there may be more than 1,000 RLE pairs.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+15 4
+100 15
+25 2
+175 2
+25 5
+175 2
+25 5
+0 0
+10
+35 500000000
+200 500000000
+0 0
+3
+255 1
+10 1
+255 2
+10 1
+255 2
+10 1
+255 1
+0 0
+0
+</pre>
+<pre data-kind="sample-output">7
+85 5
+0 2
+85 5
+75 10
+150 2
+75 3
+0 2
+150 2
+0 4
+0 0
+10
+0 499999990
+165 20
+0 499999990
+0 0
+3
+245 9
+0 0
+0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>A brute force solution that attempts to compute an output value for every individual pixel will likely fail due to space or time constraints.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2000 Mid-Central Regional Programming Contest E번</p></section>
+</article>

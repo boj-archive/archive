@@ -1,0 +1,52 @@
+<article data-problem-id="31593" data-locale="en">
+<h1 data-kind="title">31593. Antiparticle Antiphysics</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><em>In an alternate universe, where the laws of physics are out of whack...</em></p>
+<p>A new research facility has just been built. It is called the Large Antihadron Collider (LAC), the largest antiparticle collider of its kind, and antiphysicists are eager to use it to study something called “regular matter”, which is similar to antimatter except with reversed charge, parity, and time.</p>
+<p>In one of their LAC experiments, the antiphysicists successfully confined two kinds of particles, <em>antiprotons</em> and <em>protons</em>, in a container, where particles are lined up from left to right. We can represent the container’s <em>state</em> as a $1$-indexed string. The length of the string equals the number of particles in the container, and the $i$-th character of the string is <code>A</code> if the $i$-th particle from the left is an antiproton, or <code>P</code> if it is a proton.</p>
+<p>Using the LAC’s bizarro-energy beams, they can modify the state using any of four different types of operations:</p>
+<ul>
+<li>Operation 1: Choose a particular proton, and then insert two antiprotons, one to its left and the other to its right. This has the effect of replacing the corresponding character <code>P</code> in the state string with <code>APA</code>.</li>
+<li>Operation 2: Choose a particular antiproton, and then insert two protons, one to its left and the other to its right. This has the effect of replacing the corresponding character <code>A</code> in the state string with <code>PAP</code>.</li>
+<li>Operation 3: Choose a contiguous subsequence of $a$ antiprotons, and then remove them.</li>
+<li>Operation 4: Choose a contiguous subsequence of $p$ protons, and then remove them.</li>
+</ul>
+<p>Note that the integers $a$ in Operation 3 and $p$ in Operation 4 are given in the input and are fixed.</p>
+<p>These operations can be performed an arbitrary number of times in an arbitrary order, but only one operation can be performed at a time.</p>
+<p>The <em>initial state</em> is represented by the string $S$. They would like to transform it into the <em>goal state</em> represented by the string $E$ using a sequence of operations. Determine whether it is possible to do so. If it is possible, find one sequence of operations that transforms the initial state into the goal state.</p></section>
+<section data-kind="input"><p>The first line of input contains one integer $t$ ($1 ≤ t ≤ 10$) representing the number of test cases. After that, $t$ test cases follow. Each of them consists of a single line containing two integers $a$ and $p$ ($5 ≤ a, p ≤ 20$) and two strings $S$ and $E$ ($1 ≤ |S|, |E| ≤ 50$, $S \ne E$). The strings $S$ and $E$ consist only of characters $A$ and $P$.</p></section>
+<section data-kind="output"><p>For each test case, output the following.</p>
+<p>If the transformation is impossible, output <code>-1</code> in a single line.</p>
+<p>Otherwise, on the first line, output an integer $k$ representing the number of operations to transform the initial state into the goal state. On each of the next $k$ lines, output one of the following, without the quotes, to describe one operation:</p>
+<ol>
+<li>“<code>+P</code> $i$” to apply Operation 1 on the $i$-th particle from the left ($i ≥ 1$). This particle must be a proton.</li>
+<li>“<code>+A</code> $i$” to apply Operation 2 on the $i$-th particle from the left ($i ≥ 1$). This particle must be an antiproton.</li>
+<li>“<code>-A</code> $i$” to apply Operation 3 on the $a$ consecutive particles whose leftmost particle is the $i$-th particle from the left ($i ≥ 1$). These particles must be antiprotons.</li>
+<li>“<code>-P</code> $i$” to apply Operation 4 on the $p$ consecutive particles whose leftmost particle is the $i$-th particle from the left ($i ≥ 1$). These particles must be protons.</li>
+</ol>
+<p>These operations are performed in the order of the output lines and must transform the initial state into the goal state.</p>
+<p>The number of operations $k$ must satisfy $1 ≤ k ≤ 35\, 000$. It can be shown that there’s always a sequence of operations satisfying this bound for $k$ if the initial state can be transformed into the goal state at all. Any valid sequence satisfying this bound for $k$ will be accepted. In particular, you do not need to minimize the value of $k$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+13 10 PP PAAAAPAAAA
+10 13 AAAAAAA PPPPPPP
+7 8 PPAAAAAAAAP PPAP
+8 9 PAPPPPPPPPP PPAP
+</pre>
+<pre data-kind="sample-output">4
++P 2
++P 3
++P 4
++P 5
+-1
+1
+-A 3
+2
++A 2
+-P 5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Asia Pacific Championship &gt; The 2024 ICPC Asia Pacific Championship A번</p></section>
+</article>

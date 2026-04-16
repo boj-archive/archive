@@ -1,0 +1,119 @@
+<article data-problem-id="2341" data-locale="ko">
+<h1 data-kind="title">2341. 팩스 문제</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 팩스 이미지를 압축하는 계획을 만들려고 한다. 스캐너를 통해서 이미지를 입력받으면, 1과 256사이의 정수로 이루어진 수열로 변환된다. 예를 들어, 아래와 같은 수열로 이미지를 변환할 수 있다.</p>
+<p>1, 1, 1, 1, 1, 46, 1, 1, 1,1, 1, 1, 2, 1, 2, 1, 1, 25, 26, 25, 25, 255, 256, 256, 256, 255,...</p>
+<p>이미지를 반드시 정확하게 변환할 필요는 없다. 따라서, 상근이는 수열의 각 정수를 레벨 4개(1, 86, 172, 256)으로 나타내려고 한다. 그리고, 이 레벨은 다음과 같이 2-bit 코드로 나타낼 수 있다.</p>
+<table>
+<tbody>
+<tr>
+<th>Level</th>
+<td>1</td>
+<td>86</td>
+<td>172</td>
+<td>256</td>
+</tr>
+<tr>
+<th>Code</th>
+<td>00</td>
+<td>01</td>
+<td>10</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<p>그림 안에는 같은 색으로 이루어진 영역(예를 들면 공백)이 있다. 이 영역을 변환하면 유사한 정수가 연속해서 나타난다. 이를 처리하기 위해서 다음과 같은 압축 방법을 사용하려고 한다.</p>
+<ol>
+<li>수열의 첫 번째 수는 위의 표에 나온 2bit 코드로 변환한다.</li>
+<li>그 다음에 나오는 다른 모든 수에 대해서는
+	<ul>
+<li>만약 수열의 바로 앞에 있는 수가 같은 수라면 0으로 변환한다.</li>
+<li>앞에 있는 수와 다른 수라면 1을 앞에 붙인 뒤 위 표의 2bit 코드로 변환한다.</li>
+</ul>
+</li>
+</ol>
+<p>상근이는 작은 양의 에러를 크게 신경쓰지 않기 때문에, 작은 양의 에러는 무시한다. 예를 들어, 입력된 수열이 2, 2, 2, 2, 2, 46, 2, 2 라고 했을 때, 이를 1, 1, 1, 1, 1, 86, 1, 1로 나타낸 다음 변환하면 0000001011000가 되고 전체 에러는 1+1+1+1+1+40+1+1=47 이 된다. 하지만 1, 1, 1, 1, 1, 1, 1, 1 로 나타낸 후 변환하면 전체 에러는 1+1+1+1+1+45+1+1=52가 되어 커지지만 코드가 000000000가 되어 더 짧아진다.</p>
+<p>상근이는 변환 비용을 최소로 하는 방법을 찾으려고 한다. 변환 비용은 전체 에러 + W × (변환 코드의 길이)로 계산할 수 있다.</p>
+<ol>
+<li>W는 에러와 코드의 길이 중 어느 것을 중요시 하느냐에 따라 입력으로 주어진다.</li>
+<li>이때 전체 에러는 입력 수열 x<sub>1</sub>, x<sub>2</sub>, , x<sub>N</sub> , 변환 수열 y<sub>1</sub>, y<sub>2</sub>, , y<sub>N</sub>에 대해서 다음과 같다. Σ|x<sub>i</sub>-y<sub>i</sub>|</li>
+</ol>
+<p>수열이 2, 2, 2, 2, 2, 46, 2, 2 이고, W가 100인 경우에 y<sub>1</sub>,..., y<sub>8</sub> = 1, 1, 1, 1, 1, 86, 1, 1 로 변환하면 코드는 0000001011000이 되고, 변환 비용은 47 + 100 × 13 = 1347이다. 하지만 y<sub>1</sub>,..., y<sub>8</sub> = 1, 1, 1, 1, 1, 1, 1, 1로 변환하면 코드는 000000000이고 변환 비용은 52 + 100 × 9 = 952이다.</p></section>
+<section data-kind="input"><p>첫째 줄에 수열의 길이 N(1 ≤ N ≤ 50), 가중치 W(0 ≤ W ≤ 100)가 주어진다. 다음 N개의 줄에는 수열을 이루는 정수가 차례로 주어진다.</p></section>
+<section data-kind="output"><p>첫줄에는 최소 변환 비용을 출력한다. 그리고 두 번째 줄에는 변환코드를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 100
+2
+2
+2
+2
+2
+46
+2
+2
+</pre>
+<pre data-kind="sample-output">952
+000000000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (Singapore) &gt; NOI 2001 6번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Fax</h1>
+<section data-kind="description"><p>You are asked to design a compression scheme for transmitting fax images of documents. After an image is scanned in using a scanner, you obtain a sequence of numbers where each number x takes a value from 1 to 256. For example, an image may be converted into a sequence of the form </p>
+<p>1, 1, 1, 1, 1, 46, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 25, 26, 25, 25, 255, 256, 256, 256, 255, …</p>
+<p>Since it is not necessary to transmit the exact image, you decide to discretize each number to 4 levels, namely 1, 86, 172 and 256, so that you can code each level using only 2 bits as follows</p>
+<table>
+<tbody>
+<tr>
+<th>Level</th>
+<td>1</td>
+<td>86</td>
+<td>172</td>
+<td>256</td>
+</tr>
+<tr>
+<th>Code</th>
+<td>00</td>
+<td>01</td>
+<td>10</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<p>Then you realize that large areas of the same value (e.g. white) often occur in documents resulting in long sequences of very similar numbers. You decide to adopt a compression scheme as follows:</p>
+<ol>
+<li>For the first number in the sequence, you will use the 2 bits as described previously.</li>
+<li>For all other numbers:
+	<ul>
+<li>if the previous number is the same as the current number, you will transmit the bit 0.</li>
+<li>otherwise, you will transmit the bit 1 followed by the 2-bit code of the number. That is,
+		<ul>
+<li>1 followed by 00 for number 1,</li>
+<li>1 followed by 01 for number 86,</li>
+<li>1 followed by 10 for number 172,</li>
+<li>1 followed by 11 for number 256.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<p>Finally, since you are not worried about a small amount of error, you realize that you can improve your scheme by ignoring isolated changes. For example, if the input sequence is 2, 2, 2, 2, 2, 46, 2, 2 and you transmit the sequence 1, 1, 1, 1, 1, 86, 1, 1, the total error will be 1 + 1 + 1 + 1 + 1 + 40 + 1 + 1 = 47 and the string that needs to be transmitted is 0000001011000. If, instead you choose to transmit the sequence 1, 1, 1, 1, 1, 1, 1, 1, the total error will be 1 + 1 + 1 + 1 + 1 + 45 + 1 + 1 = 52, but the string that needs to be transmitted would be 000000000 which is shorter. </p>
+<p>You decide to measure the overall cost of a transmission by the following weighted sum </p>
+<p>cost = total error + W × (total number of bits transmitted)</p>
+<p>where</p>
+<ol>
+<li>the weight W can be adjusted to give more emphasis to either the total error or the total number of bits transmitted</li>
+<li>for an input sequence x<sub>1</sub>, x<sub>2</sub>, …, x<sub>N</sub> and a transmitted sequence y<sub>1</sub>, y<sub>2</sub>, …, y<sub>N</sub>, both of length N, the total error is Summation (i from 1 to N) |x<sub>i</sub> - y<sub>i</sub>| = |x<sub>1</sub> - y<sub>1</sub>| + … + |x<sub>N</sub> - y<sub>N</sub>|.</li>
+</ol>
+<p>For the input sequence 2, 2, 2, 2, 2, 46, 2, 2 with W = 100,</p>
+<ul>
+<li>we can transmit the sequence y<sub>1</sub>, …, y<sub>8</sub> = 1, 1, 1, 1, 1, 86, 1, 1 by transmitting the string 0000001011000 with a cost of 47 + 100 × 13 = 1347;</li>
+<li>or we can transmit the sequence y<sub>1</sub>, …, y<sub>8</sub> = 1, 1, 1, 1, 1, 1, 1, 1 by transmitting the string 000000000 with a cost of 52 + 100 × 9 = 952.</li>
+</ul>
+<p>In this case, the second option has lower cost. </p></section>
+<section data-kind="input"><p>The input consists of several lines. The first line contains two integers N (1 ≤ N ≤ 50) and W (1 ≤ W ≤ 100) in this order. Integer N denotes the length of the input sequence and integer W is the weight. Each of the subsequent N lines contains an integer x (1 ≤ x ≤ 256) of the sequence.</p></section>
+<section data-kind="output"><p>The output contains a single integer which is the smallest possible cost required to transmit the input sequence with the given value of W.</p></section>
+</section>
+</article>

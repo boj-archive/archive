@@ -1,0 +1,74 @@
+<article data-problem-id="3409" data-locale="ko">
+<h1 data-kind="title">3409. 문자 방정식</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>알파벳 소문자로 이루어진 단어 T와 패턴 P가 있다. 이때, T에 문자를 적절히 삭제해서 P가 되는지 확인해보려고 한다.</p>
+<p>예를 들어, 단어 programming에서 적절히 문자를 삭제한다면, pong, program, roaming을 얻을 수 있다. 하지만, 순서는 유지되어야 하므로 map은 만들 수 없다.</p>
+<p>T는 문자 방정식로 인코딩 되어있다. 이 방정식은 알파벳 대문자로 되어있는 변수를 사용한다.</p>
+<p>모든 방정식은 다음과 같은 형태를 갖는다.</p>
+<ul>
+<li>A = 알파벳 소문자로 이루어져 있는 단어 또는</li>
+<li>A = B + C (B와 C는 모두 변수, +는 문자열 연결을 의미한다.)</li>
+</ul>
+<p>또한, 어떤 변수가 왼쪽에 있는 경우는 단 한번만 나오며, A에 대한 방정식을 풀 때, 우변에 다시 A가 나오는 경우가 없다.</p>
+<p>따라서, 이 방정식은 항상 유일한 해를 가진다. 예를 들어, 다음과 같은 방정식을 살펴보자.</p>
+<ul>
+<li>START = FIRST + SECND</li>
+<li>FIRST = D + E</li>
+<li>SECND = F + E</li>
+<li>D = good</li>
+<li>E = times</li>
+<li>F = bad</li>
+</ul>
+<p>위의 방정식을 풀면, START = goodtimesbadtimes 가 된다.</p>
+<p>패턴 P와 문자 방정식, 그리고 어떤 변수가 T인지 주어졌을 때, T에서 문자를 적절히 삭제하면 P가 되는지 알아보는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수가 주어진다. 각 테스트 케이스는 다음과 같이 구성되어 있다.</p>
+<p>첫째 줄에 정수 K (1 &lt;= K &lt;= 500) 가 주어진다. 이 값은 방정식의 개수이다. 다음 K개의 줄에는 방정식이 주어진다. 방정식은 위에서 설명한 2가지 형태 중 하나이고, 공백으로 구분되어져 있는 단어, +, =로만 이루어져 있다. 모든 단어와 변수의 이름은 최대 5글자이다. 다음 줄에는 어떤 변수가 T인지 주어진다. 그리고 마지막 줄에는 패턴 P가 주어진다. </p>
+<p>P의 길이는 최대 2,000이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, T의 문자를 적절히 삭제해서 P를 만들 수 있으면 YES를, 아니면 NO를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+6
+START = FIRST + SECND
+FIRST = D + E
+SECND = F + E
+D = good
+E = times
+F = bad
+START
+debate
+</pre>
+<pre data-kind="sample-output">YES
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2012 E번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>데이터를 추가한 사람: doju</li><li>잘못된 번역을 찾은 사람: xesmaster</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Word equations</h1>
+<section data-kind="description"><p>You are given a text T and a pattern P. You want to check if you can erase some of the letters of T so that the remaining symbols produce exactly P. For example, the word programming can be partially erased to obtain pong or program or roaming (but not map, as the letters must remain in the same order). Both words consist of small letters of the English alphabet only</p>
+<p>There is just one catch: the text T is encoded by a system of equations. The equations use special symbols (every symbol is denoted by a word in capital letters), each of them encoding some word over the alphabet {a, ..., z}. Each equation is of one of the following forms:</p>
+<p>A = a word over {a, ..., z}<br/>
+or<br/>
+A = B + C</p>
+<p>where A, B, C can be any special symbols, and the + sign denotes the concatenation of words. The system is:</p>
+<ul>
+<li>unambiguous – for a ﬁxed symbol A, there is exactly one equation with A on the left-hand side, and</li>
+<li>acyclic – if you start from any symbol A and make substitutions according to the equations (right-hand side for left-hand side), you can never obtain an expression containing A again.</li>
+</ul>
+<p>Such a system always has a unique solution. For example, in the system:</p>
+<ul>
+<li>START = FIRST + SECND</li>
+<li>FIRST = D + E</li>
+<li>SECND = F + E</li>
+<li>D = good</li>
+<li>E = times</li>
+<li>F = bad</li>
+</ul>
+<p>the symbol START encodes the word goodtimesbadtimes</p>
+<p>Given a single word P as the pattern, a system of equations, and one particular starting symbol S of this system, determine whether the pattern P is present in the word encoded by S.</p></section>
+<section data-kind="input"><p>The ﬁrst line of the input contains the number of test cases T. The descriptions of the test cases follow:</p>
+<p>Each test case starts with a line containing a single integer k (1 ≤ k ≤ 500)—the number of equations. The next k lines contain equations. Each of them has one of the two forms given in the problem statement, with spaces separating words, plus signs, and equation signs. Each word (including symbol names) is at least one and at most ﬁve characters long.</p>
+<p>The next line contains a single special symbol (a word in capital letters), while the ﬁnal line contains a non-empty word of at most 2 000 lowercase letters. These are the starting symbol and the pattern to ﬁnd, respectively.</p></section>
+<section data-kind="output"><p>Print the answers to the test cases in the order in which they appear in the input. For each test case print the answer in a separate line: YES if the pattern appears in the given encoded word, and NO otherwise.</p></section>
+</section>
+</article>

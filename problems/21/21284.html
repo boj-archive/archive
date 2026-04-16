@@ -1,0 +1,55 @@
+<article data-problem-id="21284" data-locale="en">
+<h1 data-kind="title">21284. Rätblocket</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Rätblocket är ett mobilspel som snabbt har blivit otroligt populärt. Spelet går ut på att man genom att vinkla mobilen åt olika håll ska få ett rätblock att rulla från cell $A$ till cell $B$ på en bana. Rätblocket har storlek $1$x$1$x$2$ och banan är ett tvådimensionellt bräde med celler av storlek $1$x$1$. Vissa celler är fria, vilket betyder att rätblocket kan röra sig fritt på dem, medan vissa celler är blockerade. Det är inte möjligt att röra sig utanför banan.</p>
+<p>Beroende på om rätblocket står upp eller ligger ner så ockuperar det $1$ eller $2$ celler. I början av spelet så står blocket upp i cellen markerad med ett $A$ och målet är att flytta det så att det står i cellen markerat med ett $B$ (det räcker alltså inte med att halva blocket ligger på cell $B$). En förflyttning av blocket kan göras i $4$ olika riktningar - upp, ner, höger eller vänster - och en förflyttning gör att blocket rullar över i den givna riktningen (givet att det inte är en blockerad cell i vägen eller banan tar slut). För att tydligare visa hur en förflyttning går till så är här början på en lösning till exempelfall $1$:</p>
+<p><img alt="" src="./assets/21284/8b1b13b9-07f7-4b23-a1cc-b67f49b3b6dc"/>  <img alt="" src="./assets/21284/00cefe80-ce3f-45b9-8abf-2bfe4b9e1307"/>  <img alt="" src="./assets/21284/a97fbc80-667f-45a2-b7d4-64ece9de646d"/>  <img alt="" src="./assets/21284/bee3b78c-6316-4c3a-8175-8420018156bc"/>  <img alt="" src="./assets/21284/4becd06a-45eb-4d4f-9636-029b7a9b61ac"/></p>
+<p>Figur 4. Halva lösningen till det första exempelfallet. Rätblocket flyttas först ett steg till höger, sedan två steg nedåt och till sist ett steg åt vänster.</p>
+<p>På mer avancerade banor så förekommer även så kallade <em>modulo-celler</em>. Dessa är celler som kan befinna sig i två olika tillstånd, $0$ eller $1$. I tillstånd $0$ så beter sig en modulo-cell precis som en fri cell som rätblocket kan röra sig på. I tillstånd $1$ så är dock modulo-celler upphöjda och beter sig som blockerade celler. Det kan även finnas växel-celler (markerade med ett $c$) utplacerade på banan. När rätblocket ställs på en växel-cell så ändras tillstånden på alla modulo-celler ($0$ blir till $1$ och vice versa).</p>
+<p><img alt="" src="./assets/21284/5b82f37b-915d-4388-bcbc-f6f5da9f8159"/>  <img alt="" src="./assets/21284/517a78a5-8224-46ef-83e0-ef482c804c52"/></p>
+<p>Figur 5. Det tredje exempelfallet, före och efter att växeln har aktiverats.</p>
+<p>Banorna är designade så att det alltid finns en giltig lösning. Din uppgift är att beräkna det minsta antal förflyttningar som behövs för att lösa en bana.</p></section>
+<section data-kind="input"><p>Du kommer först att få två heltal $N$ och $M$. Detta betyder att banan har $N$ rader och $M$ kolumner. De följande $N$ raderna har $M$ tecken var och beskriver hur banan ser ut. Följande tecken kan förekomma:</p>
+<ul>
+<li>$A$ eller $B$: beskriver banans start- respektive slut-positioner.</li>
+<li>. (en punkt): beskriver en fri cell.</li>
+<li>#: beskriver en blockerad cell.</li>
+<li>$0$ eller $1$: beskriver en modulo-cell med givet start-tillstånd.</li>
+<li>c: beskriver en växel-cell</li>
+</ul>
+<p>Det är garanterat att varje bana innehåller precis ett $A$ och ett $B$.</p></section>
+<section data-kind="output"><p>Skriv ut en rad med ett heltal, det minsta antal förflyttningar som behövs för att flytta rätblocket från cell $A$ till cell $B$.</p></section>
+<section data-kind="constraint"><p>För testfall värda $40$ poäng så har en bana upp till $7$ rader och $7$ kolumner, men inga modulo-celler.</p>
+<p>För de resterande $60$ poängen så behöver din lösning även kunna hantera modulo-celler.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+A..
+...
+..B
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 5
+A#...
+.....
+...#B
+</pre>
+<pre data-kind="sample-output">14
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 7
+A..#...
+.B.1...
+..c#...
+</pre>
+<pre data-kind="sample-output">27
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2016 &gt; Qualification 5번</p><ul><li>문제를 만든 사람: Erik Odenman</li></ul></section>
+</article>

@@ -1,0 +1,45 @@
+<article data-problem-id="3319" data-locale="ko">
+<h1 data-kind="title">3319. 전령들</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>옛날 옛날에, 아름다운 몰다비아의 지역에 1부터 N까지 고유한 번호가 붙여진 N개의 중세 도시가 있었다. 번호 1이 붙여진 도시는 수도이다. 도시들은 N-1개의 양방향 도로로 연결되어 있으며, 각 도로는 킬로미터 단위의 길이를 가지고 있다.</p>
+<p>도시를 두 번 거치지 않고 도시의 쌍을 순회하는 방법은 유일하다. (즉 도로의 그래프가 트리 형태이다)</p>
+<p>도시가 공격당했을 때, 최대한 빠른 시간 내에 이 사실을 수도에 보고해야 한다. 각 도시에 살고 있는 전령들이 이 메시지를 전달한다. 각각의 전령에는 여정을 시작하기 위해 필요한 시간과 일정 속력(킬로미터 당 분 단위)이 있다.</p>
+<p>도시에서 출발한 메시지는 수도까지 유일한 가장 짧은 경로를 통해서 전달된다. 처음에는 공격당한 도시의 전령이 메시지를 전달한다. 그 전령이 순회하는 다른 도시에서 전령은 두 가지 선택을 할 수 있다. 수도 방향의 다음 도시로 이동하거나, 그 도시의 전령에게 메시지를 남길 수 있다. 새로운 전령은 위와 같은 방식을 따른다. 종합해보면, 메시지는 수도까지 전달되는 동안 여러 전령을 거칠 수 있다.</p>
+<p>이때, 각 도시에서 수도까지 메시지를 전하는데 걸리는 최소 시간을 구하여라.</p></section>
+<section data-kind="input"><p>첫째 줄엔, 몰다비아의 도시의 개수 N이 주어진다.</p>
+<p>다음 줄부터 N-1개의 줄에 공백으로 구분된 세 개의 정수 U, V, D가 주어진다. 이는 도시 U와 도시 V 사이에 D 킬로미터의 도로가 있음을 의미한다.</p>
+<p>그 아래에, 한 줄에 하나씩 N-1개의 정수 쌍이 주어진다. i번째 쌍인 S<sub>i</sub>, V<sub>i</sub>는 (i+1)번째 도시의 전령을 표현하는 수이다. S<sub>i</sub>는 여정을 준비하는데 걸리는 시간, V<sub>i</sub>는 1km를 가는데 걸리는 시간(분)이다. 수도에는 전령이 없다.</p></section>
+<section data-kind="output"><p>표준 출력에는 N-1개의 정수로 이루어진 하나의 줄을 출력해야 한다. i번째 수는 (i+1)번째 도시에서 수도로 메시지를 보내는데 필요한 최소 시간(분)을 나타낸다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+1 2 20
+2 3 12
+2 4 1
+4 5 3
+26 9
+1 10
+500 2
+2 30
+</pre>
+<pre data-kind="sample-output">206 321 542 328
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2009 &gt; Day 1 2번</p><ul><li>문제를 번역한 사람: thinksong1</li><li>문제를 다시 작성한 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">harbingers</h1>
+<section data-kind="description"><p>Once upon a time, there were N medieval towns in the beautiful Moldavian territory, uniquely numbered from 1 through N. The town numbered with 1 was the capital city. The towns were connected by N-1 bidirectional roads, each road having a length expressed in kilometers. There was a unique way to travel between any pair of towns without going through a town twice (i.e. the graph of roads was a tree).</p>
+<p>When a town was attacked, the situation had to be reported as soon as possible to the capital. The message was carried by harbingers, one of which resided in each town. Each harbinger was characterized by the amount of time required to start the journey and by his constant speed (expressed in minutes per kilometer) after departure.</p>
+<p>The message from a town was always carried on the unique shortest path to the capital. Initially, the harbinger from the attacked town carried the message. In each town that he traversed, a harbinger had two options: either go to the next town towards the capital, or leave the message to the harbinger from this town. The new harbinger applied the same algorithm as above. Overall, a message could be carried by any number of harbingers before arriving in the capital.</p>
+<p>Your task is to find, for each town, the minimum time required to send a message from that town to the capital. </p></section>
+<section data-kind="input"><p>The first line of the standard input contains one integer N, the number of towns in Moldavia. Each of the following N-1 lines contains three integers u v d, separated by one space, describing a road of length d kilometers between towns numbered with u and v. Subsequently, N-1 pairs of integers follow, one per line. The ith pair, S<sub>i</sub> V<sub>i</sub>, describes the characteristics of the harbinger in the (i+1)th town: S<sub>i</sub> is the number of minutes to prepare for the journey, and V<sub>i</sub> is the number of minutes needed to travel one kilometer. There is no harbinger in the capital. </p>
+<ul>
+<li>3 ≤ N ≤ 100 000</li>
+<li>0 ≤ S<sub>i</sub> ≤ 10<sup>9</sup></li>
+<li>1 ≤ V<sub>i</sub> ≤ 10<sup>9</sup></li>
+<li>The length of each road will not exceed 10 000</li>
+</ul></section>
+<section data-kind="output"><p>The standard output should consist of exactly one line containing N-1 integers. The ith number represents the minimum time, in minutes, required to send a message from the (i+1)th town to the capital. </p></section>
+</section>
+</article>

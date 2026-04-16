@@ -1,0 +1,63 @@
+<article data-problem-id="5529" data-locale="ko">
+<h1 data-kind="title">5529. 저택</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 매우 큰 저택에 갇혔다. 이 저택은 정사각형 모양의 방이 격자 모양으로 배치되어 있고, N행 M열 형태이다. 왼쪽으로부터 x(1 ≤ x ≤ M)번째, 아래쪽으로부터 y(1 ≤ y ≤ N)번째 방을 (x,y)라고 한다.</p>
+<p>모든 인접한 방의 사이에는 문이 있다. 문은 열려있을 수도 있고, 닫혀있을 수도 있다. 다른 방으로 이동하는데 걸리는 시간(문을 통과하는데 걸리는 시간)은 1분이다. 상근이는 항상 열려있는 문으로만 이동할 수 있고, 개폐 상태를 바꿀 수는 없다.</p>
+<p>어떤 방의 중앙에는 스위치가 있다. 이 스위치를 1분동안 누르고 있으면, 집에 있는 모든 문의 개폐 상태가 바뀌게 된다. 즉, 열려있던 문은 닫히게 되고, 닫혀있던 문은 열리게 된다.</p>
+<p>저택의 크기와 스위치가 있는 방의 정보가 주어진다. 상근이는 지금 (1,1)방의 중앙에 있고, (M,N)방의 중앙으로 이동하려고 한다. 이때, 이동할 수 있는 가장 빠른 시간을 구하는 프로그램을 작성하시오. </p>
+<p>가장 처음에 위아래로 인접한 방의 문만 열려있고, 나머지 문은 모두 닫혀있다.</p></section>
+<section data-kind="input"><p>첫째 줄에 집의 크기 M, N과 스위치가 있는 방의 수 K가 주어진다. 둘째 줄부터 K개 줄에는 스위치가 있는 방의 위치 (x<sub>i</sub>, y<sub>i</sub>)가 주어진다. (2 ≤ M,N ≤ 100,000, 1 ≤ K ≤ 200,000)</p></section>
+<section data-kind="output"><p>첫째 줄에 가장 빠른 시간을 출력한다. 만약, (M,N)에 도착할 수 없는 경우에는 -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2 1
+1 2
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 2 1
+2 1
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">8 9 15
+3 1
+3 2
+3 7
+3 8
+1 1
+4 5
+4 3
+5 6
+5 8
+6 3
+6 2
+7 5
+8 9
+8 6
+8 5
+</pre>
+<pre data-kind="sample-output">25
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2012/2013 3번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">現代的な屋敷 (Modern Mansion)</h1>
+<section data-kind="description"><p>あなたは，ある大きな屋敷に迷い込んでしまった．この屋敷は正方形の部屋が東西南北に格子状に，東西方向に M 列，南北方向に N 行の合計 M  N 個並んだ構造をしている．西から x 列目 (1 ≤ x ≤ M)，南から y 行目 (1 ≤ y ≤ N) にある部屋を (x, y) で表す．</p>
+<p>東西南北に隣り合う 2 部屋の間は，壁の中央にある扉により結ばれている．それぞれの扉は，閉じていて通行不可能な状態か，開いていて通行可能な状態のいずれかにある．扉が開いているとき，それらの部屋の中央間を移動するのに 1 分間かかる．また，いくつかの部屋の中央にはスイッチがあり，スイッチを1 分間押し続けると，屋敷内のすべての扉の開閉の状態が切り替わる．</p>
+<p>今，東西に隣り合う 2 部屋を結ぶすべての扉は閉じていて，南北に隣り合う 2 部屋を結ぶすべての扉は開いている．あなたは今部屋 (1, 1) の中央にいて，部屋 (M, N) の中央まで最短時間で移動したい．</p>
+<p>屋敷の大きさ M, N および，スイッチのある K 個の部屋の位置 (X<sub>1</sub>, Y<sub>1</sub>),(X<sub>2</sub>, Y<sub>2</sub>), ... , (X<sub>K</sub>, Y<sub>K</sub>) が与えられる．東西に隣り合う 2 部屋を結ぶすべての扉は閉じていて，南北に隣り合う 2 部屋を結ぶすべての扉は開いている状態から始めて，部屋 (1, 1) の中央から部屋 (M, N) の中央まで移動するのに最短で何分かかるかを求めるプログラムを作成せよ．ただし，部屋 (M, N) に辿り着くことができないときはそれを指摘せよ．</p></section>
+<section data-kind="input"><p>標準入力から以下のデータを読み込め．</p>
+<ul>
+<li>1 行目には，整数 M, N, K が空白を区切りとして書かれている．M は屋敷の東西方向の部屋の個数，N は屋敷の南北方向の部屋の個数，K はスイッチのある部屋の個数を表す．</li>
+<li>続く K 行のうちの i 行目 (1 ≤ i ≤ K) には，整数 X<sub>i</sub>, Y<sub>i</sub> が空白を区切りとして書かれている．これは，部屋 (X<sub>i</sub>, Y<sub>i</sub>) の中央にスイッチがあることを表す．K 個の組 (X<sub>1</sub>, Y<sub>1</sub>), (X<sub>2</sub>, Y<sub>2</sub>), ... , (X<sub>K</sub>, Y<sub>K</sub>) は互いに異なる．</li>
+</ul></section>
+<section data-kind="output"><p>標準出力に，移動に最短で何分かかるかを表す整数を 1 行で出力せよ．ただし，部屋 (M, N) に辿り着くことができないときは代わりに整数 1 を出力せよ．</p></section>
+</section>
+</article>

@@ -1,0 +1,84 @@
+<article data-problem-id="14141" data-locale="pl">
+<h1 data-kind="title">14141. Majstor</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Majstor Rajko mora uraditi N poslova. Poslovi nisu meñusobno nezavisni, već za svaki posao postoji lista poslova koji moraju biti završeni prije nego što se taj posao krene izvršavati. Takoñer, za svaki posao poznato je vrijeme potrebno da ga Rajko odradi, te broj kuna koje će Rajko dobiti za uspješno odrañen posao.</p>
+<p>Rajko je lijen, pa je odlučio odraditi samo neke poslove, i to sa ciljem da bi ostvario najveću moguću satnicu. Nakon toga će dati otkaz i pobjeći na godišnji sa zarañenim novcem.</p>
+<p>Rajko satnicu računa tako da podijeli ukupan honorar od odrañenih poslova sa ukupnim brojem potrošenih sati, te odbaci ostatak pri djeljenju.</p>
+<p>U donjoj tablici nalaze se poslovi iz prvog primjera: </p>
+<table>
+<tbody>
+<tr>
+<td>Redni broj posla</td>
+<td>Honorar (kn) </td>
+<td>Trajanje posla (h) </td>
+<td>Preduvjeti </td>
+</tr>
+<tr>
+<td>1</td>
+<td>500</td>
+<td>2</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2</td>
+<td>200</td>
+<td>1</td>
+<td>-</td>
+</tr>
+<tr>
+<td>3</td>
+<td>275</td>
+<td>1</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>600</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Ako Rajko odradi sve poslove, satnica će mu iznosit (500+200+275+600) / (2+1+1+2) = 262 kn/h. Ako pak odluči odraditi samo poslove 2 i 4, ukupna satnica iznosit će (200+600) / (1+2) = 266 kn/h.</p>
+<p>Rajko ne može ostvariti veću satnicu od toga poštivajući sve preduvjete. Kada bi odradio samo poslove 2, 3 i 4. ukupna satnica iznosila bi 268 kn/h, ali posao broj 3 nije moguće odraditi dok posao broj 1 nije odrañen.</p>
+<p>Napišite program koji će odrediti najveću moguću ostvarivu satnicu. </p>
+<p> </p></section>
+<section data-kind="input"><p>U prvom retku nalazi se prirodni broj N (1 ≤ N ≤ 100), broj poslova.</p>
+<p>U svakom od sljedećih N redaka nalazi se opis jednog posla. Opis i-tog posla započinje brojevima H<sub>i</sub> , T<sub>i</sub> i P<sub>i</sub> (1 ≤ H<sub>i </sub>≤ 1000, 1 ≤ T<sub>i</sub> ≤ 10, 0 ≤ P<sub>i </sub>&lt; N), vrijednost honorara za odrañen posao u kunama, vrijeme potrebno da se posao odradi u satima, te broj poslova koji moraju biti odrañeni prije i-tog posla. Slijedi P<sub>i</sub> prirodnih brojeva koji predstavljaju oznake poslova koji moraju biti odrañeni prije i-tog posla.</p>
+<p>Preduvjeti će biti takvi da će uvijek postojati način da se odrade svi poslovi. </p></section>
+<section data-kind="output"><p>U prvi i jedini redak potrebno je ispisati najveću ostvarivu satnicu, u kunama. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+500 2 0
+200 1 0
+275 1 2 1 2
+600 2 1 2
+</pre>
+<pre data-kind="sample-output">266
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+1 1 0
+1 10 0
+1000 1 0
+1000 10 0
+</pre>
+<pre data-kind="sample-output">1000
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+101 5 4 5 4 3 2
+100 5 3 5 4 3
+100 5 2 5 4
+100 5 1 5
+99 5 0
+</pre>
+<pre data-kind="sample-output">20
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; The Croatian Programming Contest &gt; CPC 2009 E번</p></section>
+</article>

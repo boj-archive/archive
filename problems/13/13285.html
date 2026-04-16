@@ -1,0 +1,176 @@
+<article data-problem-id="13285" data-locale="en">
+<h1 data-kind="title">13285. Deciphering Characters</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Image data which are left by a mysterious syndicate were discovered. You are requested to analyze the data. The syndicate members used characters invented independently. A binary image corresponds to one character written in black ink on white paper.</p>
+<p>Although you found many variant images that represent the same character, you discovered that you can judge whether or not two images represent the same character with the surrounding relation of connected components. We present some definitions as follows. Here, we assume that white pixels fill outside of the given image.</p>
+<ul>
+<li>White connected component : A set of white pixels connected to each other horizontally or vertically (see below).</li>
+<li>Black connected component : A set of black pixels connected to each other horizontally, vertically, or diagonally (see below).</li>
+<li>Connected component : A white or a black connected component.</li>
+<li>Background component : The connected component including pixels outside of the image. Any white pixels on the periphery of the image are thus included in the background component.</li>
+</ul>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/13285/55cbb415-bad5-489a-84d4-89ab72c8350c.png"/></td>
+<td><img alt="" src="./assets/13285/2c72dbd0-0dd8-428b-acf2-1db103b3b245.png"/></td>
+<td><img alt="" src="./assets/13285/b10a5639-068f-4b9a-8d1b-f5e8934b9246.png"/></td>
+<td><img alt="" src="./assets/13285/b45cbf50-bf1d-4de9-ba81-1cc36c024258.png"/></td>
+</tr>
+<tr>
+<td>connected</td>
+<td>disconnected</td>
+<td>connected</td>
+<td>connected</td>
+</tr>
+<tr>
+<td colspan="2">Connectedness of white pixels</td>
+<td colspan="2">Connectedness of black pixels</td>
+</tr>
+</tbody>
+</table>
+<p>Let C<sub>1</sub> be a connected component in an image and C<sub>2</sub> be another connected component in the same image with the opposite color. Let's think of a modified image in which colors of all pixels not included in C<sub>1</sub> nor C<sub>2</sub> are changed to that of C<sub>2</sub>. If neither C<sub>1</sub> nor C<sub>2</sub> is the background component, the color of the background component is changed to that of C<sub>2</sub>. We say that C<sub>1</sub> surrounds C<sub>2</sub> in the original image when pixels in C<sub>2</sub> are not included in the background component in the modified image. (see below)</p>
+<p><img alt="" src="./assets/13285/6000ca0b-6ecc-49ed-b7ad-6bd3075fc4f8.png"/></p>
+<p>Two images represent the same character if both of the following conditions are satisfied.</p>
+<ul>
+<li>The two images have the same number of connected components.</li>
+<li>Let S and S' be the sets of connected components of the two images. A bijective function f : S → S' satisfying the following conditions exists.
+	<ul>
+<li>For each connected component C that belongs to S, f (C) has the same color as C.</li>
+<li>For each of C<sub>1</sub> and C<sub>2</sub> belonging to S, f (C<sub>1</sub>) surrounds f (C<sub>2</sub>) if and only if C<sub>1</sub> surrounds C<sub>2</sub>.</li>
+</ul>
+</li>
+</ul>
+<p>Let's see an example. Connected components in the images of the figure below has the following surrounding relations.</p>
+<ul>
+<li>C<sub>1</sub> surrounds C<sub>2</sub>.</li>
+<li>C<sub>2</sub> surrounds C<sub>3</sub>.</li>
+<li>C<sub>2</sub> surrounds C<sub>4</sub>.</li>
+<li>C'<sub>1</sub> surrounds C'<sub>2</sub>.</li>
+<li>C'<sub>2</sub> surrounds C'<sub>3</sub>.</li>
+<li>C'<sub>2</sub> surrounds C'<sub>4</sub>.</li>
+</ul>
+<p>A bijective function defined as f (C<sub>i</sub>) = C'<sub>i</sub> for each connected component satisfies the conditions stated above. Therefore, we can conclude that the two images represent the same character.</p>
+<p><img alt="" src="./assets/13285/1e9a9fb2-bc62-48c3-99d3-d2fdffe6d8dd.png"/><img alt="" src="./assets/13285/30ebc9da-5472-4417-92e1-a9f27ff61197.png"/></p>
+<p>Make a program judging whether given two images represent the same character.</p>
+<p> </p></section>
+<section data-kind="input"><p>The input consists of at most 200 datasets. The end of the input is represented by a line containing two zeros. Each dataset is formatted as follows.</p>
+<pre>
+image 1
+image 2</pre>
+<p>Each image has the following format.</p>
+<pre>
+h w
+p(1,1) ... p(1,w)
+...
+p(h,1) ... p(h,w)</pre>
+<p>h and w are the height and the width of the image in numbers of pixels. You may assume that 1 ≤ h ≤ 100 and 1 ≤ w ≤ 100. Each of the following h lines consists of w characters. p(y,x) is a character representing the color of the pixel in the y-th row from the top and the x-th column from the left. Characters are either a period (".") meaning white or a sharp sign ("#") meaning black.</p></section>
+<section data-kind="output"><p>For each dataset, output "yes" if the two images represent the same character, or output "no", otherwise, in a line. The output should not contain extra characters.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 6
+.#..#.
+#.##.#
+.#..#.
+8 7
+.#####.
+#.....#
+#..#..#
+#.#.#.#
+#..#..#
+#..#..#
+.#####.
+...#...
+3 3
+#..
+...
+#..
+3 3
+#..
+.#.
+#..
+3 3
+...
+...
+...
+3 3
+...
+.#.
+...
+3 3
+.#.
+#.#
+.#.
+3 3
+.#.
+###
+.#.
+7 7
+.#####.
+#.....#
+#..#..#
+#.#.#.#
+#..#..#
+#.....#
+.#####.
+7 7
+.#####.
+#.....#
+#..#..#
+#.#.#.#
+#..#..#
+#..#..#
+.#####.
+7 7
+.#####.
+#.....#
+#..#..#
+#.#.#.#
+#..#..#
+#.....#
+.#####.
+7 11
+.#####.....
+#.....#....
+#..#..#..#.
+#.#.#.#.#.#
+#..#..#..#.
+#.....#....
+.#####.....
+7 3
+.#.
+#.#
+.#.
+#.#
+.#.
+#.#
+.#.
+7 7
+.#####.
+#..#..#
+#..#..#
+#.#.#.#
+#..#..#
+#..#..#
+.#####.
+3 1
+#
+#
+.
+1 2
+#.
+0 0
+</pre>
+<pre data-kind="sample-output">yes
+no
+no
+no
+no
+no
+yes
+yes
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2016 Japan Domestic Contest F번</p></section>
+</article>

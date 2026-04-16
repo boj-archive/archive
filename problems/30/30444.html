@@ -1,0 +1,64 @@
+<article data-problem-id="30444" data-locale="en">
+<h1 data-kind="title">30444. Grid Partition</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2.5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Consider a grid of size $n \times n$ which has $n^2$ cells. Each cell in the grid is labeled with an integer less than or equal to $n$. Cells with the same label belong to a same group.</p>
+<p>If two cells that share a side in the grid belong to the same group, they are said to be <em>connected</em>. If cell $A$ is connected to cell $B$, and cell $B$ and cell $C$ are connected, then cell $A$ is said to be connected to cell $C$ as well.</p>
+<p>Given a grid of size $n \times n$, we want to partition the cells in the grid into $n$ groups by assigning labels to cells. The conditions that must be observed during partition are as follows.</p>
+<ol>
+<li>Each group must contain $n$ cells.</li>
+<li>Cells belonging to the same group must be connected.</li>
+</ol>
+<p>For example, when $n = 3$, the partition shown in Figure B-1(A) does not meet the conditions because cells in the group $1$ (cells labeled $1$) are not connected. Cells in the group $2$ are not connected either. On the other hand, the other partitions (i.e., except (A)) shown in Figure B-1 satisfy the above conditions.</p>
+<p><img alt="" src="./assets/30444/8bced65d-a6c9-40c3-889f-ee8c83ca11fe"/></p>
+<p>Figure B-1. Examples of grid partition</p>
+<p>If you rotate the grid shown in Figure B-1(C) $90$ degrees clockwise, it will be equal to Figure B-1(E) and if you flip it upside down, it will be Figure B-1(F). In short, the partition shown in Figure B-1(C) becomes the same partition as the partition shown in Figure B-1(F) through rotation and flipping, so these are considered the <em>same partition</em>. In this way, all partitions that obtained by applying consecutive rotations or flips to a partition are considered the same partition.</p>
+<p>Comparing the partition shown in Figure B-1(D) with the partition shown in Figure B-1(F), only the assigned group numbers are different, however the partition itself can be seen as the same. Hence, the partition shown in Figure B-1(D) and that in shown B-1(F) are considered the same partition. In this way, grids with different labeling numbers but the same partitioning structure are all the same partition.</p>
+<p>To be more precise, partition (C), partition (D), partition (E), and partition (F) shown in Figure B-1 are all the same.</p>
+<p>Given an $n × n$ grid with numbers pre-assigned to some cells, we want to assign a number to each unnumbered cell such that the resulting grid is partitioned so that it satisfies the conditions described above. Partitions can differ depending on how they assign numbers to unnumbered cells.</p>
+<p>For example, suppose we are given as input the $4 \times 4$ grid shown in Figure B-2. Cells numbered $0$ indicate that they are not assigned any number.</p>
+<p><img alt="" src="./assets/30444/07ce44d5-b26b-410a-b364-59a33b036d54"/></p>
+<p>Figure B-2. An example of a $4 \times 4$ input grid</p>
+<p>Figure B-3 shows three different results for partitioning the grid while maintaining the pre-assigned cell numbers in the input grid shown in Figure B-2.</p>
+<p><img alt="" src="./assets/30444/9135166a-d86d-4239-9c6f-d87de8764d12"/></p>
+<p>Figure B-3. Different partitions obtained from the input shown in Fig. B-2</p>
+<p>Given an integer $n$ representing the size of the grid, a positive integer $k$, and information on numbers pre- assigned to some cells in the $n \times n$ grid, you are to write a program which computes the total number of different partitions and finds $k$ different partitions while maintaining the pre-assigned cell numbers. If there are no pre-assigned cells in the input grid, your program computes the number of all different partitions that exist in the input grid and finds any $k$ different partitions among all the partitions.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input starts with a line containing two integers, $n$ ($4 ≤ n ≤6$) and $k$ ($1 ≤ k ≤ 20$), where $n$ indicates the size of a grid and $k$ the number of different partitions to print out.</p>
+<p>The $i$-th line of the following $n$ lines contains $n$ integers with no blank each of which is between $0$ and $n$ and represents the pre-assigned number for the corresponding cell on the $i$-th row of the grid. The integer $0$ means that the corresponding cell is not assigned any number.</p>
+<p>Note that given an input grid with pre-assigned numbers, following properties hold:</p>
+<ol>
+<li>Cells pre-assigned by the same number are <em>connected</em>. In other words, cells in the same group are connected. And cells of number $0$, which are actually not pre-assigned any number, are also connected.</li>
+<li>The number of groups of cells determined by the pre-assigned numbers is $4$ at most.</li>
+</ol>
+<p>See that the above properties hold for the input shown in Figure B-2.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. The first line contains the total number of all different partitions maintaining the pre-assigned cell numbers. In the following lines, the $k$ different partitions will be printed.</p>
+<p>In the first line of the $i$-th ($1 ≤ i ≤ k$) partition, print ‘<code>Partition #i</code>’ as shown in the following samples. In following $n$ lines, print numbers assigned to cells in the grid. Note that the numbers assigned to cells are integers between $1$ and $n$.</p>
+<p>Since there may be many different partitions, you may print out any $k$ different partitions in any order. You can assume that $k$ possible partitions always exist for any input.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 3
+3001
+3201
+0201
+0000
+</pre>
+<pre data-kind="sample-output">11
+Partition #1
+3211
+3221
+3241
+3444
+Partition #2
+3241
+3241
+3241
+3241
+Partition #3
+3211
+3241
+3241
+3244
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Seoul Nationalwide Internet Competition 2023 B번</p></section>
+</article>

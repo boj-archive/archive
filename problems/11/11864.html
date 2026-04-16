@@ -1,0 +1,30 @@
+<article data-problem-id="11864" data-locale="en">
+<h1 data-kind="title">11864. Game</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>John and George play the following game: John chooses one integer x in the set A<sub>n</sub> = {1, 2, 3, … , n}. George has to guess the value of x. Players play by consecutive moves = 1, 2, … . In the k-th move of the game, George chooses a subset B<sub>k</sub> of A<sub>n</sub> and John says YES, if x belongs to B<sub>k</sub> or NO, otherwise. In case of answer NO, George pays John a euros; in case of answer YES, George pays John b euros. We want to know the minimum amount of euros that George has to pay in order to find x, regardless of John's choice.</p>
+<p>Write a program game that calculates the wanted minimum amount.</p></section>
+<section data-kind="input"><p>On the first line of the standard input are given three integers n, a, and b, separated by a space. </p></section>
+<section data-kind="output"><p>On the standard output, print out one integer, that is equal to the wanted minimum amount of euros. </p></section>
+<section data-kind="constraint"><ul>
+<li>1 &lt; n &lt; 10<sup>18</sup></li>
+<li>0 &lt; a, b &lt; 1 000</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 1 2
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>George can find x for 4 euros, in the following way:</p>
+<p>George selects set B<sub>1</sub> = {1, 2}.</p>
+<ul>
+<li>If John’s answer is YES, George pays 2 euros and then selects set B<sub>2</sub> = {1}. If the next answer is YES, George pays another 2 euros and the game ends (the chosen integer was 1), otherwise he pays another 1 euro and the game ends (the chosen integer was 2).</li>
+<li>If John’s answer is NO, George pays 1 euro and selects the set B<sub>2</sub> = {3}. If the next answer is YES, George pays another 2 euros and the game ends (the chosen integer was 3), otherwise he pays another 1 euro and selects the set B<sub>3</sub> = {4}. If the last answer is YES, George pays another 2 euros and the game ends (the chosen integer was 4), otherwise George pays another 1 euro and the game ends (the chosen integer was 5). </li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2015 &gt; Group A (Seniors) 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

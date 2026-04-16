@@ -1,0 +1,278 @@
+<article data-problem-id="30388" data-locale="en">
+<h1 data-kind="title">30388. Quadratic Integer Program</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In this problem, you need to solve a well-known NP problem - the quadratic integer programming problem.</p>
+<p>Quadratic integer programming problems have variables: you need to give a length $n$ sequence of integers $(x[1], x[2], \ldots, x[n])$ that satisfies all the conditions below.</p>
+<p>Quadratic integer programming problems have constraints: the sequence of integers you give needs to satisfy the following two types of constraints:</p>
+<ol>
+<li>Given a positive integer $k$ $(3 \le k \le 5)$ and $n$ intervals $[l[i], r[i]]$ $(1 \le i \le n)$, where $1 \le l[i] \le r[i] \le k$ , the sequence you give needs to satisfy $l[i] \le x[i] \le r[i]$ for all $1 \le i \le n$.</li>
+<li>Given $m$ triples $(p[j], q[j], b[j])$, the sequence you give needs to satisfy $|x[p[j]] - x[q[j]]| \le b[j]$ for all $1 \le j \le m$.</li>
+</ol>
+<p>The quadratic integer programming problem has an objective function: you are given given $k-2$ weight parameters $v[2], v[3], \ldots , v[k-1]$. Let $c[i]$ be the number of elements in the sequence whose value is $i$, and $G$ be the number of pairs $1 \le i, j \le n$ such that $|p[i] - p[j]| \le 1$ (note that when $i \neq j$, $(i, j)$ and $(j, i)$ are not the same). The weight of a sequence $x[1], x[2], \ldots, x[n]$ is:</p>
+<p>$$\displaystyle W(x[1], x[2], \ldots, x[n]) = 10^{6}G + \sum_{i = 2}^{k - 1} c[i] v[i]$$</p>
+<p>Your sequence needs to maximize its weight while satisfying the above two constraints.</p>
+<p>Quadratic integer programming problems do not necessarily require multiple queries, but we will give $q$ queries, each query giving different weight parameters $v[2], v[3], \ldots, v[k-1]$. For each query, you need find a sequence of maximum weight that satisfies the constraints. To reduce the output, you only need to output the weight of this sequence. The data guarantees that at least one sequence that satisfies the above conditions exists.</p></section>
+<section data-kind="input"><p>There are multiple sets of test data for this question. The first line contains a non-negative integer $C$ and a positive integer $T$, which represent the test case number and the number of data sets, respectively. $C = 0$ indicates that this set of data is a sample.</p>
+<p>For each test case:</p>
+<ul>
+<li>The first row contains four integers $k, n, m, q$, describing the sequence range, sequence length, the number of constraints between variables, and the number of queries.</li>
+<li>The next $n$ lines each contain two integers $l[i]$, $r[i]$, describing the value range corresponding to each element in the sequence.</li>
+<li>The next $m$ lines contain three integers $p[j]$, $q[j]$, $b[j]$ each, describing the constraints between a pair of variable.</li>
+<li>Each of the next $q$ lines contains $k - 2$ non-negative integers $v[2], v[3], \ldots , v[k-1]$ describing a set of query weight parameters.</li>
+</ul></section>
+<section data-kind="output"><p>For each set of queries for each set of data, output a row of integers representing the maximum weight of the sequence.</p></section>
+<section data-kind="constraint"><p>Assume \sum q is the sum of q of all test data in a single test point. For all test points,</p>
+<ul>
+<li>$1 \leq T \leq 600$,</li>
+<li>In the $i$ ($1 \leq i \leq T$) th test data, $1 \leq n \leq max(T/i, 2 log_{2} T)$,</li>
+<li>$3 \leq k \leq 5$, $0 \leq m \leq 3n$, $1 \leq q, \sum q \leq 3 × 10^5$,</li>
+<li>$1 \leq l[i] \leq r[i] \leq k$,</li>
+<li>$1 \leq p[j], q[j] \leq n$, $0 \leq b[j] &lt; k$,</li>
+<li>$0 \le v[2], \ldots , v[k - 1] \le 10^{12}$.</li>
+</ul>
+<table>
+<tbody>
+<tr>
+<th>Case</th>
+<th>$T \leq$</th>
+<th>$k=$</th>
+<th>$\sum q \leq$</th>
+<th>Special Property</th>
+</tr>
+<tr>
+<td>1</td>
+<td>$10$</td>
+<td rowspan="2">$3$</td>
+<td>$200$</td>
+<td rowspan="10">None</td>
+</tr>
+<tr>
+<td>2</td>
+<td>$600$</td>
+<td>$3 \times 10^5$</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$10$</td>
+<td rowspan="2">$4$</td>
+<td>$200$</td>
+</tr>
+<tr>
+<td>4</td>
+<td>$600$</td>
+<td>$3 \times 10^5$</td>
+</tr>
+<tr>
+<td>5</td>
+<td>$10$</td>
+<td rowspan="18">$5$</td>
+<td>$300$</td>
+</tr>
+<tr>
+<td>6</td>
+<td>$15$</td>
+<td>$500$</td>
+</tr>
+<tr>
+<td>7</td>
+<td>$25$</td>
+<td>$750$</td>
+</tr>
+<tr>
+<td>8</td>
+<td>$50$</td>
+<td>$1000$</td>
+</tr>
+<tr>
+<td>9</td>
+<td>$80$</td>
+<td>$1500$</td>
+</tr>
+<tr>
+<td>10</td>
+<td>$120$</td>
+<td>$2000$</td>
+</tr>
+<tr>
+<td>11</td>
+<td>$200$</td>
+<td>$8000$</td>
+<td rowspan="3">A</td>
+</tr>
+<tr>
+<td>12</td>
+<td>$400$</td>
+<td>$3 \times 10^4$</td>
+</tr>
+<tr>
+<td>13</td>
+<td>$600$</td>
+<td>$2 \times 10^5$</td>
+</tr>
+<tr>
+<td>14</td>
+<td>$200$</td>
+<td>$8000$</td>
+<td rowspan="3">B</td>
+</tr>
+<tr>
+<td>15</td>
+<td>$400$</td>
+<td>$3 \times 10^4$</td>
+</tr>
+<tr>
+<td>16</td>
+<td>$600$</td>
+<td>$2 \times 10^5$</td>
+</tr>
+<tr>
+<td>17</td>
+<td>$120$</td>
+<td>$10^5$</td>
+<td rowspan="3">C</td>
+</tr>
+<tr>
+<td>18</td>
+<td>$150$</td>
+<td>$2 \times 10^5$</td>
+</tr>
+<tr>
+<td>19</td>
+<td>$180$</td>
+<td>$3 \times 10^5$</td>
+</tr>
+<tr>
+<td>20</td>
+<td>$300$</td>
+<td>$5 \times 10^4$</td>
+<td rowspan="3">None</td>
+</tr>
+<tr>
+<td>21</td>
+<td>$450$</td>
+<td>$10^5$</td>
+</tr>
+<tr>
+<td>22</td>
+<td>$600$</td>
+<td>$3 \times 10^5$</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Special property A: $m = 0$.</li>
+<li>Special property B: $m \leq 10$, the sum of m of all test data in a single test point does not exceed $200$.</li>
+<li>Special property C: The data is randomly generated. Specifically, when generating each set of test data in the test point, the parameters k, n, m, q and k non-negative integers p[0], $p[1], p[2], \ldots , p[k-1]$ are given to ensure that $p[k-1] \neq 0$, then the following rules are used to generate this data:</li>
+<li>For $1 \leq i \leq n$, independent uniform random generation of $x, y \in [1, k]$, then $l[i] = min(x, y), r[i] = max(x, y)$;</li>
+<li>Keep generating triples as follows until there are m triples:
+	<ul>
+<li>Independently and uniformly randomly generate $u, v \in [1, n]$;</li>
+<li>Randomly generate w with p as weight (for $0 \leq i \leq k-1$, $w = i$ with probability $\frac{p[i]}{p[0]+p[1]+...+p[k-1]}$ );</li>
+<li>If there is no sequence $(x[1], x[2], \ldots , x[n])$ after adding $(u, v, w)$ to the original triple set, the current triple is discarded, otherwise the current triple is added.</li>
+</ul>
+</li>
+<li>$v[2], \ldots , v[k-1]$ of each set of queries are independently and uniformly generated randomly within $[0, 10^{12}]$.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">0 5
+3 5 2 2
+1 1
+1 2
+2 3
+1 3
+3 3
+1 4 0
+2 3 1
+0
+1000000
+3 1 0 1
+1 1
+0
+3 1 0 1
+1 1
+0
+3 1 0 1
+1 1
+0
+3 1 0 1
+1 1
+0
+</pre>
+<pre data-kind="sample-output">21000000
+23000000
+1000000
+1000000
+1000000
+1000000
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">0 4
+4 4 3 2
+4 4
+1 4
+2 3
+2 3
+1 2 1
+1 1 0
+3 4 0
+0 0
+100000000 0
+4 1 0 1
+1 1
+0 0
+4 1 0 1
+1 1
+0 0
+4 1 0 1
+1 1
+0 0
+</pre>
+<pre data-kind="sample-output">16000000
+212000000
+1000000
+1000000
+1000000
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">0 5
+5 5 4 3
+1 5
+1 3
+3 5
+3 4
+2 3
+1 2 1
+1 3 1
+1 4 1
+1 5 1
+2000000 2000000 2000000
+20000000 2000000 2000000
+20000000 2000000 20000000
+5 1 0 1
+1 1
+0 0 0
+5 1 0 1
+1 1
+0 0 0
+5 1 0 1
+1 1
+0 0 0
+5 1 0 1
+1 1
+0 0 0
+</pre>
+<pre data-kind="sample-output">35000000
+89000000
+99000000
+1000000
+1000000
+1000000
+1000000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2022 6번</p></section>
+</article>

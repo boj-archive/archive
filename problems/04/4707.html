@@ -1,0 +1,58 @@
+<article data-problem-id="4707" data-locale="en">
+<h1 data-kind="title">4707. Raggedy, Raggedy</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>Consider the problem of laying out text in lines of a fixed maximum width L (a.k.a., “line filling”).</p>
+<p>If you do a poor job, the ends of the lines are unnecessarily ragged - like this paragraph. Now, by convention, we allow the last line of a paragraph to be arbitrarily ragged. We don’t mind if that final line contains just a few characters, but we expect the earlier lines to be of approximately uniform length, filling up the column in which we are setting the text.</p>
+<p>The straightforward approach of filling each line with as many words as will fit and then moving to the next line does not always yield the most aesthetically pleasing results. For example, the sequence</p>
+<p>See if we care.</p>
+<p>could be laid out in L=6 like this:</p>
+<p>See if<br/>
+we<br/>
+care.</p>
+<p>That layout is, arguably, not as visually pleasing as</p>
+<p>See<br/>
+if we<br/>
+care.</p>
+<p>Define a “word” as any sequence of non-whitespace characters bounded by a line start or end or by a blank. The legal “whitespace characters” in this problem are blanks and the line terminator characters.</p>
+<p>Given a sequence of N words of width w<sub>1</sub>, w<sub>2</sub>, . . . , w<sub>N</sub> , and a maximum line width L, with the guarantee that for all i, w<sub>i </sub>≥ L, define w(i, j) as the width of the line containing words i through j, inclusive, plus one blank space between each pair of words.</p>
+<p>Then we can define the raggedness of a line containing words i though j as </p>
+<p>r(i, j) = (L − w(i, j))<sup>2</sup></p>
+<p>Write a program to read paragraphs of text and to lay them out in a way that no line contains more than L characters, for a specified L, and so that you minimize the total raggedness added up over all lines except the last one. (The final line of a paragraph can be arbitrarily shorter then the lines above it.) Line terminator characters are not counted as part of the line width.</p></section>
+<section data-kind="input"><p>Input will consist of one or more datasets.</p>
+<p>Each dataset begins with a line containing one integer, L, denoting the maximum line width (not counting line terminator characters). You are guaranteed that 0 &lt; L ≤ 80. A value of zero indicates the end of input.</p>
+<p>The remainder of the dataset consists of up to 250 lines containing a paragraph of text, terminated by an empty line. Paragraphs may contain from 1 to 500 words, where a word is any consecutive sequence of non-whitespace characters.</p>
+<p>No line of text will contain a word of length greater than L.</p></section>
+<section data-kind="output"><p>Print each paragraph laid out optimally as described above. After each paragraph print a line containing “===” (three equal signs).</p>
+<p>If there is more than one way to fill a paragraph with the optimal raggedness, any such layout may be printed.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+See if we
+care.
+
+25
+Raggedy, raggedy are we.
+Just as raggedy as raggedy can be.
+We don’t get nothin’ for our labor.
+So raggedy, raggedy are we.
+- P Seeger
+
+0
+</pre>
+<pre data-kind="sample-output">See
+if we
+care.
+===
+Raggedy, raggedy are
+we. Just as raggedy
+as raggedy can be. We
+don’t get nothin’ for
+our labor. So raggedy,
+raggedy are we. - P
+Seeger
+===
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Atlantic Regional &gt; 2011 Mid-Atlantic Regional Programming Contest B번</p></section>
+</article>

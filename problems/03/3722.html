@@ -1,0 +1,49 @@
+<article data-problem-id="3722" data-locale="en">
+<h1 data-kind="title">3722. Term Generator</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A formula has the syntax shown in figure 1(a). If a formula has the particular syntax given in figure 1(b) we say that the formula is in Normal Form (NF).</p>
+<pre>
+&lt;formula&gt;::= &lt;variable&gt; | (+&lt;formulae&gt;) | (*&lt;formulae&gt;)
+&lt;variable&gt;::= a lower case letter from the English alphabet
+&lt;formulae&gt;::= &lt;formula&gt; | &lt;formula&gt;&lt;formulae&gt;</pre>
+<p>Figure 1. Formular syntax, Figure 1(a) The general syntax of a formula</p>
+<pre>
+&lt;NF_formula&gt;::= &lt;term&gt; | (+&lt;terms&gt;)
+&lt;term&gt;::= &lt;variable&gt; | (*&lt;variables&gt;)
+&lt;terms&gt;::= &lt;term&gt;&lt;term&gt; | &lt;term&gt;&lt;terms&gt;
+&lt;variables&gt;::= &lt;variable&gt;&lt;variable&gt; | &lt;variable&gt;&lt;variables&gt;</pre>
+<p>Figure 1. Formular syntax, Figure 1(b) The syntax of a NF formula</p>
+<p>A formula is converted to NF according to the rewriting rules given below, where F represents a formula, S stands for a non empty sequence of formulae, and s and s' denote possibly empty sequences of formulae. Applying a rewriting rule q→r on a formula F means to substitute by r a part of F that matches the pattern q, as shown in figure 2. The conversion terminates when no rewriting rule can be applied. The conversion terminates for any formula, and the result is unique regardless which rules are applied on which parts of the formula and in which order.</p>
+<ol>
+<li>(+F)→F</li>
+<li>(*F)→F</li>
+<li>(+s(+S)s')→(+sSs')</li>
+<li>(*s(*S)s')→(*sSs')</li>
+<li>(*s(+FS)s')→(+(*sFs')(*s(+S)s'))</li>
+</ol>
+<pre>
+(+(*(+(*ab)(+a))b)) -1-&gt;
+(+(*(+(*ab)a)b)) -5-&gt;
+(+(+(*(*ab)b)(*(+a) b))) -1-&gt;
+(+(+(*(*ab)b)(*ab))) -4-&gt;
+(+(+(*abb)(*ab))) -1-&gt;
+(+(*abb)(*ab))</pre>
+<p>Figure 2. Converting a formula to NF</p>
+<p>Let NF(F) be the normal form of the formula F. The problem is to write a term generator that for a given formula F and a number k outputs the next k terms from NF(F) in the order in which they appear in NF(F). If the terms are exhausted, the generator continues from the first term of NF(F). For example, consider F=(+(*(+(*ab)(+a))b)), and NF(F)=(+(*abb)(*ab)) as in figure 2. Generating the first term from NF(F) yields (*abb). Generating two more terms produces (*ab), (*abb). Notice that if NF(F) contains similar terms, as in the last example in figure 3, these terms are considered distinct.</p>
+<p> </p></section>
+<section data-kind="input"><p>Write a term generator that reads sets of data from the standard input. The content of a data set is F k<sub>1</sub>...k<sub>n</sub> 0, n&gt;0, where F is a formula, and k<sub>1</sub>...k<sub>n</sub> are long integers different than 0. For each k<sub>i</sub>, i=1,n, the program generates the next |k<sub>i</sub>| terms from NF(F) and, if k<sub>i</sub>&gt;0, prints these terms on the standard output.</p>
+<p>Each printed term starts from the beginning of a line and there are no white spaces between the characters of the term. The generated terms are not printed if k<sub>i</sub>&gt;0. White spaces are used freely in the input. Each formula F in the input has at most 150 characters and each term of NF(F) is at most 80 characters long, not counting white spaces. The input data terminate with an end of file, and are correct.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">(+(*(+(*ab)(+a))b))
+-3 1 1 0
+(+xyy) -2 1 0
+</pre>
+<pre data-kind="sample-output">(*ab)
+(*abb)
+y
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southeastern European Regional Contest &gt; SEERC 2011 I번</p><ul><li>문제를 다시 작성한 사람: bupjae</li></ul></section>
+</article>

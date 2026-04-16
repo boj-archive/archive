@@ -1,0 +1,65 @@
+<article data-problem-id="4586" data-locale="en">
+<h1 data-kind="title">4586. Image Compression</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Strategies for compressing two-dimensional images are often based on finding regions with high similarity. In this problem, we explore a particular approach based on a hierarchical decomposition of the image. For simplicity, we consider only bitmapped images such as the following:</p>
+<p><img alt="" src="./assets/4586/8d7f89f4-4502-47ba-ab5a-f4d6a98d7625.png"/></p>
+<p>The image is encoded as a tree, with the root representing the entire image region. If a region is monochromatic, then the node for that region is a leaf storing the color of the region. Otherwise, the region is divided into four parts about its center, and the approach is applied recursively to each quadrant. For a non-leaf node, its four children represent the four quadrants ordered as upper-right, upper-left, lower-left, lower-right respectively. As an example, here is the tree encoding of the above image.</p>
+<p><img alt="" src="./assets/4586/6a6d0f12-e020-42be-873e-02866634fd65.png"/></p>
+<p>The original image is not monochromatic, so we considered the four quadrants. The top-right quadrant is monochromatic white, so the first child of the root node is a leaf with value 0. The top-left quadrant is not monochromatic, so it is further divided into four subquadrants, each of which is trivially monochromatic. This results in the subtree with leaf values 0, 0, 1, 0. The final two quadrants are monochromatic with respective values 0 and 1.</p>
+<p>As a larger example, here is an 8x8 image and the tree encoding of it.</p>
+<p><img alt="" src="./assets/4586/2b348d15-356f-4772-a1f2-91f8247f7960.png"/></p>
+<p><img alt="" src="./assets/4586/c3940073-47ab-4158-a06c-4dc3a3874059.png"/></p>
+<p>Thus far we have described a lossless compression scheme, but the approach can be used for lossy compression with the following adjustment. Instead of continuing the decomposition until reaching a monochromatic region, a threshold such as 75% is used, and a leaf is created whenever a region has at least that percentage of either color. As an example, here is the encoding of the above 8x8 image if using 75% as the threshold.</p>
+<p><img alt="" src="./assets/4586/6838ff3f-048b-4bc0-bc8f-3092bd8fd0d0.png"/></p>
+<p>Notice that 75% of the top-left quadrant of the full image is black, and therefore the second child of the root is 1, and that more than 75% of the bottom-left quadrant of the full image is white, and therefore the third child of the root is 0. However, neither white nor black reaches 75% in the top-right quadrant, so the recursive decomposition continues, but all four of those subquadrants achieve the 75% threshold and become leaves. If we were to uncompress the image based on this new lossy encoding, we get back the following result.</p>
+<p><img alt="" src="./assets/4586/b42cb97f-b62a-4e9f-a99b-b5314943bf80.png"/></p>
+<p>Your goal is to determine the image that results from this lossy compression scheme, given an original bitmap image and a specific threshold percentage.</p></section>
+<section data-kind="input"><p>The input will consist of a series of data sets, followed by a line containing only 0. Each data set begins with a line containing values W and T, where W is the width of the bitmap and T is the threshold percentage. Images will always be square with 1 ≤ W ≤ 64 being a power of two. Threshold T will be an integer with 51 ≤ T ≤ 100. Following the specification of W and T are W additional lines, each of which is a string of width W containing only characters 0 and 1, representing a row of the image bitmap, from top to bottom.</p></section>
+<section data-kind="output"><p>For each data set, you should print an initial line of the form "Image 1:" numbering the images starting with 1. Following that should be W lines, with each line representing a row of the resulting bitmap as a string of characters 0 and 1, from top to bottom.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 80
+0000
+1000
+0011
+0011
+8 75
+11111000
+11110000
+11000011
+11000011
+11000100
+00000100
+00010011
+00010011
+4 75
+1101
+1111
+0111
+0011
+0
+</pre>
+<pre data-kind="sample-output">Image 1:
+0000
+1000
+0011
+0011
+Image 2:
+11110000
+11110000
+11110011
+11110011
+00000100
+00000100
+00000011
+00000011
+Image 3:
+1111
+1111
+1111
+1111
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2010 Mid-Central Regional Programming Contest H번</p></section>
+</article>

@@ -1,0 +1,57 @@
+<article data-problem-id="20263" data-locale="en">
+<h1 data-kind="title">20263. Optimization for UltraNet</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The UltraNet company provides network connectivity for all cities in a country. For a pair of cities, they are either directly connected or indirectly connected. A city i and another city j are directly connected if a cable with a symmetrical bandwidth of b<sub>i,j</sub> = b<sub>j,i</sub> is wired between them. For two cities that are not directly connected, at least one path between the two cities exists. In the current UltraNet, more than one path is possibly available for a city pair.</p>
+<p>The current UltraNet is perfectly working, while the maintenance fee of each cable is costly. Energy conservation is another concern. The energy consumption of a cable is proportional to its bandwidth. Therefore, the company has an optimization plan to reorganize the network with the policies in the following order:</p>
+<ol>
+<li>The number of cables should be minimized without sacrificing the connectivity of the whole UltraNet. In other words, exactly one path between every city pair should be satisfied.</li>
+<li>If there is more than one way to minimize the number of cables, the bottleneck of the whole network should be maximized. The bottleneck of a network is determined by the city pair with the narrowest bandwidth, and the bandwidth of a city pair (i, j), b'<sub>i,j</sub>, is determined by the cable with the narrowest bandwidth on the only path from i to j.</li>
+<li>If there is still more than one way to meet the above two points, the total energy consumption of the network should be minimized. In other words, the sum of bandwidths of the remaining cables should be minimized.</li>
+</ol>
+<p>Your task is to help UltraNet optimize the network and then output the sum of the bandwidths among all city pairs in the optimized network. For optimizing the following example, the three cables in dotted will be discarded. In the resulting network, the bottleneck is 3, the sum of bandwidths of the remaining four cables is 6 + 3 + 8 + 4 = 21, and the sum of the bandwidths among all city pairs is \(\sum_{i=1}{^n-1}\sum_{j=i+1}^{n}\)b'<sub>i,j</sub> = 6 + 4 + 6 + 3 + 4 + 8 + 3 + 4 + 3 + 3 = 44.</p>
+<p><img alt="" src="./assets/20263/bcced1b8-3126-4248-8ae3-79ec8bf47c30"/></p></section>
+<section data-kind="input"><p>Each test case begins with two integers n and m, denoting numbers of cities and cables, respectively. Then, m lines will follow for specifying the m cables. Each of the m lines contains three positive integers, i, j, and b<sub>i,j</sub>, denoting that a cable with a bandwidth of b<sub>i,j</sub> directly connects the city pair (i, j), where the cities are numbered from 1 to n, and i &lt; j since b<sub>i,j</sub> = b<sub>j,i</sub>. No more than one cable will be available between every city pair in the current network. In addition, the bandwidths of all cables are distinct; no two cables have the same bandwidth rating.</p></section>
+<section data-kind="output"><p>The output is a single integer that is the sum of the bandwidths of all city pairs in the optimized network.</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≤ n ≤ 10000</li>
+<li>1 ≤ m ≤ 500000</li>
+<li>1 ≤ i &lt; j ≤ n</li>
+<li>0 &lt; b<sub>i,j</sub> &lt; 10<sup>7</sup></li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+1 2 5
+1 3 6
+2 3 8
+</pre>
+<pre data-kind="sample-output">20
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 7
+1 2 6
+1 3 10
+1 4 12
+2 4 8
+2 5 3
+3 4 4
+4 5 2
+</pre>
+<pre data-kind="sample-output">44
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 5
+2 5 1
+1 2 2
+2 3 4
+1 3 5
+2 4 6
+</pre>
+<pre data-kind="sample-output">24
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Taiwan &gt; 2020 ICPC Asia Taipei-Hsinchu Regional H번</p></section>
+</article>

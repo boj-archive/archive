@@ -1,0 +1,60 @@
+<article data-problem-id="18341" data-locale="en">
+<h1 data-kind="title">18341. The Assembly Code</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Jamshid is working with a special computing machine. The machine only supports operations on 32-bit unsigned integers and its memory is an array M of length 2<sup>32</sup> (for 0 ⩽ i &lt; 2<sup>32</sup>, M<sub>i</sub> is a 32-bit unsigned integer).</p>
+<p>The assembly code for the machine supports the following addressing modes:</p>
+<ul>
+<li>Immediate addressing: <code>#⟨number⟩</code> This type of addressing is used to refer constant values. So, <code>#3</code> means the constant value 3.</li>
+<li>Direct addressing: <code>$⟨index⟩</code> This mode is used to directly address a memory cell. For example, <code>$7</code> refers to cell M<sub>7</sub>.</li>
+<li>Indirect addressing: <code>@⟨index⟩</code> This addressing mode is used for supporting pointers. It first looks up the value of the memory cell specified by <code>⟨index⟩</code>, and then refers to the cell specified by that value. For example, if M<sub>5</sub> = 9, then <code>@5</code> refers to M<sub>9</sub>.</li>
+</ul>
+<p>All the memory cells are initialized with 0 when a program starts running.</p>
+<p>An assembly code for the machine is a sequence of commands. Each command consists of an operation followed by a number of addresses. The current assembly language for the machine supports a limited number of operations:</p>
+<ul>
+<li><code>MOVE ⟨dest⟩ ⟨source⟩</code>: It copies the value of <code>⟨source⟩</code> to the memory cell referred by <code>⟨dest⟩</code>. For example, <code>MOVE $9 #13</code> sets M<sub>9</sub> to 13, and <code>MOVE @4 $6</code> sets M<sub>M<sub>4</sub></sub> to the value of M<sub>6</sub>.</li>
+<li><code>INPUT ⟨address⟩</code>: It reads a number from the input and stores it in the memory cell referred by <code>⟨address⟩</code>. For example, <code>INPUT $2</code> stores the input value in M<sub>2</sub>, and <code>INPUT @1</code> stores the input value in M<sub>M<sub>1</sub></sub>.</li>
+<li><code>OUTPUT ⟨address⟩</code>: It prints the value of <code>⟨address⟩</code> to the output.</li>
+<li><code>ADD ⟨dest⟩ ⟨arg1⟩ ⟨arg2⟩</code>: It puts the sum of the values referred by <code>⟨arg1⟩</code> and <code>⟨arg2⟩</code> to the memory cell specified by <code>⟨dest⟩</code>. In case of arithmetic overflow, the remainder of the result modulo 2<sup>32</sup> is stored in the destination. For example, <code>ADD @10 #4294967290 #10</code> sets M<sub>M<sub>10</sub></sub> to 4, and <code>ADD $20 @8 $9</code> sets M<sub>20</sub> to M<sub>M<sub>8</sub></sub> + M<sub>9</sub>.</li>
+<li><code>MULT ⟨dest⟩ ⟨arg1⟩ ⟨arg2⟩</code>: It performs the multiplication similar to the <code>ADD</code> operation. It has the same behavior in case of arithmetic overflow.</li>
+<li><code>AND ⟨dest⟩ ⟨arg1⟩ ⟨arg2⟩</code>: It puts the bit-wise AND of the values referred by <code>⟨arg1⟩</code> and <code>⟨arg2⟩</code> to the memory cell specified by <code>⟨dest⟩</code>. For example, <code>AND $15 $33 #7</code> puts the remainder of M<sub>33</sub> modulo 8 in M<sub>15</sub>.</li>
+<li><code>OR ⟨dest⟩ ⟨arg1⟩ ⟨arg2⟩</code>: It applies the bit-wise OR similar to the AND operation. For example, <code>OR $121 $121 #1</code> increments M<sub>121</sub> if it is even.</li>
+<li><code>XOR ⟨dest⟩ ⟨arg1⟩ ⟨arg2⟩</code>: It applies the bit-wise XOR similar to the AND operation. For example, <code>XOR @11 #52 #37</code> sets M<sub>M<sub>11</sub></sub> to 17.</li>
+</ul>
+<p>Except the <code>OUTPUT</code> operation, the first address given to all the operations must be direct or indirect addresses. Using the above operations, Jamshid wrote an assembly code for the machine. The code reads some numbers from the input and writes a single integer to the output (there is exactly one <code>OUTPUT</code> command in the program). Jamshid has executed the program with k different sets of inputs and saved the results. Later, he ran a formatting script on his code, but due to a bug in the script, some parts of the assembly program became corrupt. More specifically, the 5 arithmetic/bit-wise operations (<code>ADD</code>, <code>MULT</code>, <code>AND</code>, <code>OR</code>, and <code>XOR</code>) were replaced by 5 distinct ASCII characters <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>. The problem is that it’s not clear which operation is represented by each ASCII character. Given the corrupted program together with the k input sets and their results, your job is to help Jamshid find the correspondence of the 5 assembly operations to the 5 ASCII characters.</p></section>
+<section data-kind="input"><p>The input starts with the corrupted assembly program. Each line of the program contains a single command as specified before. The program contains at most 100 commands. It is guaranteed that the last command is the only output operation of the program. The next line contains the single integer k (1 ⩽ k ⩽ 100). Each of the next k lines is a space-separated sequence of integers specifying an execution log of the program. It is the sequence of input numbers given to the program appended by the program output. All numbers in the input are non-negative integers less than 2<sup>32</sup>.</p></section>
+<section data-kind="output"><p>You should print a single integer in the first line of output denoting the different number of ways to assign the 5 assembly operations to the 5 ASCII characters. The result may be any number between 1 and 120. If the result is unique, you have to print the correspondence in the second line. It should be printed as a space-separated permutation of the operators <code>ADD</code>, <code>MULT</code>, <code>AND</code>, <code>OR</code>, and <code>XOR</code>, in the order which they are respectively replaced by the ASCII characters <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">INPUT $2
+A $5 $2 #3
+INPUT $1
+MOVE $3 #20
+INPUT @3
+B $4 #1 $5
+E $7 $1 $3
+B $8 #20 #9
+D $8 $4 $8
+E $10 $7 $8
+OUTPUT $10
+3
+3 8 9 29
+1 0 0 21
+4 2 3 30
+</pre>
+<pre data-kind="sample-output">1
+XOR ADD MULT AND OR
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">INPUT $0
+OUTPUT $0
+2
+0 0
+1 1
+</pre>
+<pre data-kind="sample-output">120
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; Iran &gt; Tehran Site 2019 L번</p></section>
+</article>

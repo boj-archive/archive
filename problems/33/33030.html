@@ -1,0 +1,59 @@
+<article data-problem-id="33030" data-locale="en">
+<h1 data-kind="title">33030. DAG Serialization</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Consider a simple single-bit boolean register that supports two operations:</p>
+<ul>
+<li><strong>set</strong> --- sets the register to <strong>true</strong> if it was <strong>false</strong>, and returns <strong>true</strong>; otherwise, it returns <strong>false</strong>;</li>
+<li><strong>unset</strong> --- sets the register to <strong>false</strong> if it was <strong>true</strong>, and returns <strong>true</strong>; otherwise, it returns <strong>false</strong>.</li>
+</ul>
+<p>The initial state of the register is <strong>false</strong>. Suppose there were $n$ operations $op_i$ (for $1 \le i \le n$) where <strong>at most two operations returned true</strong>. Also, we are given the partial order of operations as a directed acyclic graph (DAG): an edge $i \rightarrow j$ means that $op_i$ happened before $op_j$. You are asked whether it is possible to put these operations in some linear sequential order that satisfies the given partial order and such that if operations are applied to the register in that order, their results are the same as given.</p></section>
+<section data-kind="input"><p>In the first line, you are given an integer $n$ --- the number of operations ($1 \le n \le 10^5$). In the following $n$ lines, you are given operations in the format "<em>type</em> <em>result</em>", where <em>type</em> is either "<code>set</code>" or "<code>unset</code>" and <em>result</em> is either "<code>true</code>" or "<code>false</code>". It is guaranteed that at most two operations have "<code>true</code>" results. </p>
+<p>In the next line, you are given an integer $m$ --- the number of arcs of the DAG ($0 \le m \le 10^5$). In the following $m$ lines, you are given arcs --- pairs of integers $a$ and $b$ ($1 \leq a, b \leq n$; $a \neq b$). Each arc indicates that operation $op_a$ happened before operation $op_b$.</p></section>
+<section data-kind="output"><p>Print any linear order of operations that satisfies the DAG constraints and ensures the results of the operations match the ones given in the input. If a correct operation order does not exist, print $-1$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+set true
+unset true
+set false
+unset false
+unset false
+2
+1 4
+5 2
+</pre>
+<pre data-kind="sample-output">5 1 3 2 4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+unset true
+unset false
+set true
+0
+</pre>
+<pre data-kind="sample-output">2 3 1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2
+unset false
+set true
+1
+2 1
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">2
+unset false
+set false
+0
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; Northern Eurasia Finals 2024 D번</p></section>
+</article>

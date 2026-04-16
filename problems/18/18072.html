@@ -1,0 +1,51 @@
+<article data-problem-id="18072" data-locale="en">
+<h1 data-kind="title">18072. Foreach</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Do you like really good programming languages? Let’s, for example, discuss PHP.</p>
+<p>PHP, like many other languages, supports arrays. For purposes of this problem, we only consider an array with consecutive integer indexes starting from 0. It would be denoted as [a<sub>0</sub>, a<sub>1</sub>, . . . , a<sub>n−1</sub>].</p>
+<p>PHP, like many other languages, supports variables. All of them must start with <code>$</code> symbol. We will have two in this problem: array <code>$a</code>, and its element <code>$x</code>.</p>
+<p>Also, as many other languages, PHP supports loops over all elements of array. We consider only two of four possible forms of <code>foreach</code> loop:</p>
+<ul>
+<li>non-reference form: <code>foreach ($a as  $x) // code</code></li>
+<li>reference form: <code>foreach ($a as &amp;$x) // code</code></li>
+</ul>
+<p>Formally, non-reference form goes through elements of the array one by one, and sets the value of <code>$x</code> to the value of the corresponding element and then executes specified code. Reference form goes though elements of the array one by one and makes <code>$x</code> a reference to the corresponding element and then executes code. So, in the first case, if one changes the value of <code>$x</code>, the value of the array element wouldn’t be changed, while in the second one it would.</p>
+<p>PHP supports a lot of other control-flow constructions. Two of them we are interested in are <code>if</code> and <code>break</code>. As in other languages, <code>break</code> stops the loop immediately, and <code>if</code> allows to execute code only if some condition holds.</p>
+<p>Unfortunately, unlike many other languages, PHP doesn’t have variable scopes. So, even after a reference form foreach loop, variable <code>$x</code> still would be a reference to an element of the array it was set to last time. So, changing its value after the loop would still change the element of the array. On the other side, making <code>$x</code> a reference to another element doesn’t change the value of the previous element. Let’s consider an example.</p>
+<p>One has an array [1, 2, 3] and executes the following code</p>
+<p><code>foreach ($a as &amp;$x) if ($x == 2) break;<br/>
+foreach ($a as  $x) if ($x == 2) break;</code></p>
+<p>After the first loop <code>$x</code> is a reference to the middle element of the array. On the first step of the second loop, the array becomes [1, 1, 3], because the value of <code>$x</code> is changed to 1, and it is the reference to the middle element. On the second step, the value of <code>$x</code> would be changed to a new value of the next element of the array, which turned out to be 1 again. It’s still not equal to 2, so on the next step, the value of <code>$x</code> changes to 3, and the resulting state of the array is [1, 3, 3].</p>
+<p>As you see, code can change arrays even having no explicit sets of variables.</p>
+<p>Can you create a program that changes one array to another using only lines of the form shown in the example above?</p></section>
+<section data-kind="input"><p>The first line of the input contains one integer n — the length of the array <code>$a</code> (1 ≤ n ≤ 50). The second line contains n integers s<sub>i</sub> — the initial state of the array (1 ≤ s<sub>i</sub> ≤ 100). The third line contains n integers t<sub>i</sub> — the target state of the array (1 ≤ t<sub>i</sub> ≤ 100).</p></section>
+<section data-kind="output"><p>If it is not possible to change the state of array <code>$a</code> from s to t, output a single line containing a single integer −1.</p>
+<p>Otherwise, the first line of the output must contain an integer k — the number of lines in the program (0 ≤ k ≤ 10 000). You don’t have to minimize this value.</p>
+<p>Each of the following k lines should be either in the form</p>
+<p><code>foreach ($a as &amp;$x) if ($x == &lt;some integer value&gt;) break;</code></p>
+<p>or</p>
+<p><code>foreach ($a as  $x) if ($x == &lt;some integer value&gt;) break;</code></p>
+<p>All integers should be positive and should not exceed 100. No other variables or language constructions are allowed. You should follow the format as close as possible, including whitespaces (e. g. there should be two spaces between as and <code>$x</code> in the non-reference form). If you fail to follow these requirements, you will get “Wrong answer” outcome.</p>
+<p>Your code will be executed by formal rules described in the statement. It must convert array <code>$a</code> from the initial state to the target state</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 2 3
+1 3 3
+</pre>
+<pre data-kind="sample-output">2
+foreach ($a as &amp;$x) if ($x == 2) break;
+foreach ($a as  $x) if ($x == 2) break;
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+1 2
+1 3
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; ICPC 2019-2020 North-Western Russia Regional Contest F번</p></section>
+</article>

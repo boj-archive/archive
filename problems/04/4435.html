@@ -1,0 +1,74 @@
+<article data-problem-id="4435" data-locale="ko">
+<h1 data-kind="title">4435. 중간계 전쟁</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>중간계에 전쟁이 일어나려고 한다. 간달프는 사우론에 대항하기 위한 군대를 소집했고, 여러 종족이 이 군대에 가담했다. 전쟁을 시작하기 전에 간달프는 각 종족에 점수를 매겼다.</p>
+<p>간달프의 군대의 각 종족의 점수는 다음과 같다.</p>
+<ul>
+<li>호빗 - 1</li>
+<li>인간 - 2</li>
+<li>엘프 - 3</li>
+<li>드워프 - 3</li>
+<li>독수리 - 4</li>
+<li>마법사 - 10</li>
+</ul>
+<p>사우론의 군대의 점수는 다음과 같다.</p>
+<ul>
+<li>오크 - 1</li>
+<li>인간 - 2</li>
+<li>워그(늑대) - 2</li>
+<li>고블린 - 2</li>
+<li>우럭하이 - 3</li>
+<li>트롤 - 5</li>
+<li>마법사 - 10</li>
+</ul>
+<p>중간계는 매우 신비한 곳이어서 각 전투의 승리는 날씨, 장소, 용맹에 영향을 받지 않는다. 전투에 참여한 각 종족의 점수를 합한 뒤, 큰 쪽이 이긴다.</p>
+<p>전투에 참여한 종족의 수가 주어졌을 때, 어느 쪽이 이기는지 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 전투의 개수 T가 주어진다. 각 전투는 두 줄로 이루어져 있다. 첫째 줄에 간달프 군대에 참여한 종족의 수가 주어진다. 이 값은 공백으로 구분되어 있으며, 호빗, 인간, 엘프, 드워프, 독수리, 마법사 순서이다. 둘째 줄에는 사우론 군대에 참여한 종족의 수가 주어진다. 이 값 역시 공백으로 구분되어 있으며, 오크, 인간, 워그, 고블린, 우럭하이, 트롤, 마법사 순서이다. 모든 값은 음이 아닌 정수이고, 각 군대의 점수의 합은 32비트 정수 제한을 넘지 않는다.</p></section>
+<section data-kind="output"><p>각 전투에 대해서, "Battle"과 전투 번호를 출력한다. 그 다음에 간달프의 군대가 이긴다면 "Good triumphs over Evil"를, 사우론의 군대가 이긴다면 "Evil eradicates all trace of Good", 점수의 합이 같아 이기는 쪽이 없다면 "No victor on this battle field"를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 1 1 1 1 1
+1 1 1 1 1 1 1
+0 0 0 0 0 10
+0 1 1 1 1 0 0
+1 0 0 0 0 0
+1 0 0 0 0 0 0
+</pre>
+<pre data-kind="sample-output">Battle 1: Evil eradicates all trace of Good
+Battle 2: Good triumphs over Evil
+Battle 3: No victor on this battle field
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Pacific Northwest Regional &gt; 2012 Pacific Northwest Region Programming Contest A번</p><p>School &gt; PLU High School Programming Contest &gt; PLU 2013 &gt; Advanced 4번</p><p>School &gt; PLU High School Programming Contest &gt; PLU 2013 &gt; Novice 8번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: cprayer, kdk8361</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Good Versus Evil</h1>
+<section data-kind="description"><p>Middle Earth is about to go to war. The forces of good will have many battles with the forces of evil. Di erent races will certainly be involved. Each race has a certain 'worth' when battling against others. On the side of good we have the following races, with their associated worth:</p>
+<ul>
+<li>Hobbits - 1</li>
+<li>Men - 2</li>
+<li>Elves - 3</li>
+<li>Dwarves - 3</li>
+<li>Eagles - 4</li>
+<li>Wizards - 10</li>
+</ul>
+<p>On the side of evil we have:</p>
+<ul>
+<li>Orcs - 1</li>
+<li>Men - 2</li>
+<li>Wargs - 2</li>
+<li>Goblins - 2</li>
+<li>Uruk Hai - 3</li>
+<li>Trolls - 5</li>
+<li>Wizards - 10</li>
+</ul>
+<p>Although weather, location, supplies and valor play a part in any battle, if you add up the worth of the side of good and compare it with the worth of the side of evil, the side with the larger worth will tend to win.</p>
+<p>Thus, given the count of each of the races on the side of good, followed by the count of each of the races on the side of evil, determine which side wins.</p></section>
+<section data-kind="input"><p>The first line of input will contain an integer greater than 0 signifying the number of battles to process. Information for each battle will consist of two lines of data as follows.</p>
+<p>First, there will be a line containing the count of each race on the side of good. Each entry will be separated by a single space. The values will be ordered as follows: Hobbits, Men, Elves, Dwarves, Eagles, Wizards.</p>
+<p>The next line will contain the count of each race on the side of evil in the following order: Orcs, Men, Wargs, Goblins, Uruk Hai, Trolls, Wizards.</p>
+<p>All values are non-negative integers. The resulting sum of the worth for each side will not exceed the limit of a 32-bit integer.</p></section>
+<section data-kind="output"><p>For each battle, print "Battle" followed by a single space, followed by the battle number starting at 1, followed by a ":", followed by a single space. Then print "Good triumphs over Evil" if good wins. Print "Evil eradicates all trace of Good" if evil wins. If there is a tie, then print "No victor on this battle field".</p></section>
+</section>
+</article>

@@ -1,0 +1,75 @@
+<article data-problem-id="23199" data-locale="en">
+<h1 data-kind="title">23199. QC QC</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s" data-extra="추가 시간 없음"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="interactive"></span></header>
+<section data-kind="description"><p>Innovative Computable Quality Control (ICQC) has developed a ground-breaking new machine for performing, well, quality control. Thanks to its novel Deep Intelligence technology, an ICQC quality control (QC) machine can automatically, with 100% accuracy, detect manufacturing errors in any machine in existence, whether it is a coffee machine, an intergalactic space ship, or a quantum computer.</p>
+<p>ICQC is now setting up its factory for producing these QC machines. Like any other manufacturing process, some fraction of the produced machines will suffer from malfunctions and these need to be found and discarded. Fortunately, ICQC has just the product for detecting malfunctioning machines!</p>
+<p>Obviously, ICQC should not simply use a QC machine on itself, since a malfunctioning machine might incorrectly classify itself as working correctly. Instead, ICQC will take each batch of n machines produced during a day and have them test each other overnight. In particular, during every hour of the night, each of the n QC machines can run a check on one of the other QC machines, and simultaneously be checked by one other QC machine.</p>
+<p>If the machine running the check is correct, it will correctly report whether the tested machine is correct or malfunctioning, but if the machine running the check is malfunctioning, it may report either result. If a machine A is used to test a machine B multiple times it will return the same result every time, even if machine A is malfunctioning. The exact testing schedule does not have to be fixed in advance, so the choice of which machines should check which other machines during the second hour of the night may be based on the result of the tests from the first hour, and so on.</p>
+<p>ICQC are 100% confident that strictly more than a half of the n QC machines in each batch are working correctly, but the night is only 12 hours long, so there is only time to do a small number of test rounds. Can you help ICQC determine which QC machines are malfunctioning?</p>
+<p>For example, consider Sample Interaction 1 below. After the fourth hour, every machine has tested every other machine. For machine 1, only one other machine claimed that it was malfunctioning, and if it was truly malfunctioning then at least 3 of the other machines would claim this. For machine 4, only one other machine claims that it is working, which implies that machine 2 must be malfunctioning since more than half of the machines are supposed to be working. Note that even though machine 4 is malfunctioning, it still happened to produce the correct responses in these specific test rounds.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+5
+
+11011
+
+00110
+
+01011
+
+10100
+
+</pre>
+<pre data-kind="sample-output">
+
+
+test 5 4 2 1 3
+
+test 4 5 1 3 2
+
+test 2 3 4 5 1
+
+test 3 1 5 2 4
+
+answer 10101
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+4
+
+1111
+
+7
+
+0001100
+
+----11-
+
+</pre>
+<pre data-kind="sample-output">
+
+
+test 2 3 4 1
+
+answer 1111
+
+test 2 3 4 5 6 7 1
+
+test 0 0 0 0 2 4 0
+
+answer 0101110
+</pre>
+</div>
+</section>
+<section data-kind="attachment"><ul>
+<li>1.in</li>
+<li>2.in</li>
+<li>testing_tool.py</li>
+</ul></section>
+<section data-kind="source"><p>ICPC &gt; World Finals &gt; ICPC World Finals 2020 H번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

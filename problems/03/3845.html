@@ -1,0 +1,50 @@
+<article data-problem-id="3845" data-locale="ko">
+<h1 data-kind="title">3845. 잔디깎기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>국제대학축구대회(ICSC)은 손질이 잘 된 직사각형 경기장으로 유명하다. ICSC 경기장의 잔디밭은 언제나 100미터 길이에 폭이 75미터이다. 잔디깎기는 매주 특별한 잔디깎er에 의해 이뤄지는데, 항상 같은 전략을 사용한다:</p>
+<p>필드의 가로와 세로에 평행하게 여러 개의 길를 만들어 길를 따라 이동하며 잔디를 깎는다.</p>
+<p><img alt="" src="./assets/3845/59f59658-003f-46e0-b2a5-2d56e0b59c2e.png"/></p>
+<p>ICSC는 새로운 잔디깎er, 수진이를 고용하였다. 수진이는 매우 혼돈을 좋아하여, 필드를 순서대로 덮어나가는 것보다 랜덤으로 길을 정해 시작하는 것을 좋아한다. 그러나 그녀는 제대로 일을 하지 않아 ICSC로부터 해고되는 것이 두려워져 당신에게 도움을 요청하였다.</p>
+<p>당신은 그녀를 도와 필드의 잔디가 완벽히 깎였는지를 확인하는 프로그램을 만들어라. 잔디가 완벽히 깎인 상태란 모든 부분의 필드가 가로로도 세로로도 최소 한 번 이상 깎인 상태를 의미한다.</p></section>
+<section data-kind="input"><p>각각의 테스트 케이스는 3 라인을 포함하고 있다.</p>
+<p>첫째 줄에 두 정수 nx (0 &lt; nx &lt; 1 000) 와 ny (0 &lt; ny &lt; 1 000), 그리고 잔디 깎는 기계의 폭 w (0 &lt; w ≤ 50)가 주어진다.</p>
+<p>둘째 줄에는 가로에 평행하게 깎는 길들의 실수 좌표 xi (0 ≤ xi ≤ 75)가 nx개 주어진다.</p>
+<p>셋째 줄에는 세로에 평행하게 깎는 길들의 실수 좌표 yi (0 ≤ yi ≤ 100)가 ny개 주어진다.</p>
+<p>테스트 케이스의 마지막에는 0 0 0.0이 주어진다.</p>
+<p>실수 w, xi, yi는 10진법 소숫점 7째 자리까지 주어지며, 잔디를 깎을 때, 깎이는 범위에 가장자리도 포함된다.</p></section>
+<section data-kind="output"><p>수진이가 잔디를 완벽히 깎았다면 YES, 아니라면 NO를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 11 10.0
+0.0 10.0 20.0 30.0 40.0 50.0 60.0 70.0
+0.0 10.0 20.0 30.0 40.0 50.0 60.0 70.0 80.0 90.0 100.0
+8 10 10.0
+0.0 10.0 20.0 30.0 40.0 50.0 60.0 70.0
+0.0 10.0 30.0 40.0 50.0 60.0 70.0 80.0 90.0 100.0
+4 5 20.0
+70.0 10.0 30.0 50.0
+30.0 10.0 90.0 50.0 70.0
+4 5 20.0
+60.0 10.0 30.0 50.0
+30.0 10.0 90.0 50.0 70.0
+0 0 0.0
+</pre>
+<pre data-kind="sample-output">YES
+NO
+YES
+NO
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2010 A번</p><ul><li>문제를 번역한 사람: sujin</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Lawn mower</h1>
+<section data-kind="description"><p>The International Collegiate Soccer Competition (ICSC) is famous for its well-kept rectangular stadiums. The grass playing fields in ICSC stadiums are always 100 meters long, and 75 meters wide. The grass is mowed every week with special lawn mowers, always using the same strategy: first, they make a series of passes along the length of the field, and then they do the same along the width of the field. All passes are straight lines, parallel to the sides of the field.</p>
+<p><img alt="" src="./assets/3845/59f59658-003f-46e0-b2a5-2d56e0b59c2e.png"/></p>
+<p>The ICSC has hired a new lawn-mower, Guido. Guido is very chaotic, and instead of covering the field incrementally, he likes to choose random starting positions for each of his passes. But he is afraid of not doing a good job and being fired by the ICSC, so he has asked you to help him. Write a program to make sure that the grass in the field is perfectly cut: all parts of the field have to be mowed at least once when the mower goes from end to end, and again when the mower goes from side to side.</p></section>
+<section data-kind="input"><p>Each test case contains 3 lines. The first line contains two integers, n<sub>x</sub> (0 &lt; n<sub>x</sub> &lt; 1 000) and n<sub>y</sub> (0 &lt; n<sub>y</sub> &lt; 1 000), and a real number w (0 &lt; w ≤ 50), which represents the width of the cut of that particular lawn mower. The next line describes the end-to-end passes (along the length of the field), and contains n<sub>x</sub> real numbers x<sub>i</sub> (0 ≤ x<sub>i</sub> ≤ 75) describing the starting positions of the mower's center in Guido's end-to-end passes. The last line describes the side-to-side passes, with n<sub>y</sub> real numbers y<sub>i</sub> (0 ≤ y<sub>i</sub> ≤ 100).</p>
+<p>The end of the test cases is signalled with a line that contains the numbers 0 0 0.0. You should generate no output for this line, as it is not a test case.</p>
+<p>Real numbers for w, x<sub>i</sub> and y<sub>i</sub> can have up to 7 digits after the decimal point, and any cut will also include its boundaries. For example, if a 2.0-meter wide cut is performed along the 10.0-meter mark, then a strip of grass from 9.0 to 11.0 (including both) will be considered "cut".</p></section>
+<section data-kind="output"><p>Print YES if Guido has done a good job, or NO if some part of the field has not been mowed at least once when the mower was travelling along the length of the field, and again when it was travelling along the width.</p></section>
+</section>
+</article>

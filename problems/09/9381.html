@@ -1,0 +1,102 @@
+<article data-problem-id="9381" data-locale="en">
+<h1 data-kind="title">9381. deltree</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You have just run out of disk space and decided to delete some of your directories. Rationally, you will first have an exploration of what you have in your file system. And more rationally, you will do this exploration through a command line interface. The interface used in this problem is called “MSDOS--”, since it is something like MSDOS with fewer features. The commands of MSDOS-- are as follows:</p>
+<ul>
+<li>cd &lt;directory&gt;<br/>
+	Assuming &lt;directory&gt; to be the name of a relative descendant of current directory, this command changes the current directory to &lt;directory&gt;. For example, when the current directory is “\A\B\” and one of its descendants is “C\D”, the execution of “cd C\D” will change the current directory to “\A\B\C\D\”.</li>
+<li>cd \<br/>
+	This command changes the current directory to “\” (the root of the file system). For example, when the current directory is “\A\B\”, the execution of “cd \” will change the current directory to “\”.</li>
+<li>cd ..<br/>
+	Assuming the current directory to be anything except “\”, this command changes the current directory to its parent directory. For example, when the current directory is “\A\B\”, the execution of “cd ..” will change the current directory to “\A\”.</li>
+<li>cd \&lt;directory&gt;<br/>
+	This command is equivalent to the execution of the following two commands:<br/>
+	cd \<br/>
+	cd &lt;directory&gt;</li>
+<li>dir<br/>
+	This command lists the name of files and directories directly in the current directory, each on a separate line. These file/directory names are made up of (lowercase and uppercase) letters, digits, and dots (“.”). Directory names precede the file names in the list, and each one, comes alone in a single line. On the contrary, each file name is accompanied by its size separated by a space. A sample output of “dir” is as follows:<br/>
+	HW1<br/>
+	HW1.old<br/>
+	Syllab.pdf 10000<br/>
+	notes.txt 3241</li>
+<li>deltree &lt;directory&gt;<br/>
+	Assuming &lt;directory&gt; to be the name of a relative descendant of current directory, this command tries to delete &lt;directory&gt; and all its descendant files and subdirectories (and thus, freeing that much of space). For example, when the current directory is “\A\B\” and one of its descendants is “C\D”, the execution of “deltree C\D” will try to delete directory “\A\B\C\D\” and all of its descendant files and directories.</li>
+<li>deltree \&lt;directory&gt;<br/>
+	This command is equivalent to the execution of the following two commands:<br/>
+	cd \<br/>
+	deltree &lt;directory&gt;</li>
+<li>exit<br/>
+	This command terminates the command line interface. </li>
+</ul>
+<p>A “scenario” is an exploration (a consistent series of “cd” and “dir” commands and their results, starting from root) followed by exactly one “deltree” command. Given a scenario, you are to find the maximum space guaranteed to be freed by executing its “deltree” command. </p></section>
+<section data-kind="input"><p>Input contains multiple independent scenarios. There is an empty line after each scenario. The input ends with an “exit” command. There is a “&gt;” sign before each command in the input (with no spaces in between). The length of each file name does not exceed 50. You may assume that the input is correct.</p></section>
+<section data-kind="output"><p>Write the result of the i<sup>th</sup> scenario as a single integer on the i<sup>th</sup> line of output.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">&gt;cd A
+&gt;dir
+B
+C
+d 12
+e 62
+&gt;cd B
+&gt;cd ..
+&gt;cd ..
+&gt;deltree A
+
+&gt;dir
+G
+s 2
+&gt;cd G
+&gt;dir
+&gt;cd \
+&gt;deltree G
+
+&gt;dir
+A
+B
+x 3
+&gt;cd A
+&gt;dir
+AA
+AB
+ax 10
+ay 12
+&gt;cd AA
+&gt;dir
+d 32
+a 28
+&gt;cd ..
+&gt;cd AB
+&gt;dir
+F
+x 100
+&gt;cd F
+&gt;dir
+G
+&gt;cd \
+&gt;deltree A
+
+&gt;cd D1\D2
+&gt;dir
+D3
+a 32
+&gt;cd D3
+&gt;dir
+b 31
+&gt;cd \D1\D3
+&gt;dir
+d 7
+&gt;deltree \D1
+
+&gt;exit
+</pre>
+<pre data-kind="sample-output">74
+0
+182
+70
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; Iran &gt; Tehran Site 2008 E번</p></section>
+</article>

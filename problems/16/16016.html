@@ -1,0 +1,53 @@
+<article data-problem-id="16016" data-locale="en">
+<h1 data-kind="title">16016. Zalmoxis</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><blockquote>
+<p>Tanaka has gotten interested in Dacian mythology (the Dacians were a people that lived in the area of Romania before the Romans). In this mythology, Zalmoxis, was supreme god, and Pleistoros was god of war. In Tanaka’s new interpretation of this mythology, Zalmoxis has a new powerful attack, the ZalPunch, and loves ZalSequences.</p>
+</blockquote>
+<p>The ZalPunch is an attack that can be applied to non-negative integer sequences. It consists of taking a strictly positive integer x from the sequence and replacing it with two occurrences of x – 1. For example:</p>
+<ul>
+<li>[1] → [0, 0]</li>
+<li>[1, 23, 3] → [1, 22, 22, 3]</li>
+<li>But it is not true that [1, 3] → [2, 1, 2], since the order of the sequence matters</li>
+</ul>
+<p>ZalSequences – the sequences that Zalmoxis loves – are one of the following:</p>
+<ul>
+<li>The sequence [30].</li>
+<li>A sequence that can be obtained by applying a ZalPunch to another ZalSequence.</li>
+</ul>
+<p>For example, [30], [29, 29] and [29, 28, 27, 27] are ZalSequences, but [28, 29, 28] is not.</p>
+<p>To begin with, Zalmoxis creates a ZalSequence of length N + K. However, one of his enemies destroys K of the values in this sequence, leaving N remaining values. Call this sequence S. Given N, K, and S, insert K values into S to create any ZalSequence of length N + K. It is guaranteed that this is possible in all test cases.</p></section>
+<section data-kind="input"><p>The first line of the input will contain the positive integers N and K.</p>
+<p>The next line of the input will contain N non-negative integers, the values of S.</p></section>
+<section data-kind="output"><p>The first and only line of the output should contain a sequence of N + K non-negative integers that is both a ZalSequence, and contains S as a subsequence (that is, the elements of S appear on possibly non-consecutive positions in the output).</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ N ≤ 1.000.000</li>
+<li>1 ≤ K ≤ 1.000.000</li>
+<li>1 ≤ N + K ≤ 1.000.000</li>
+<li>The sequence in the input is a subsequence of a ZalSequence of length N + K.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 1
+29 27 25 25 28
+</pre>
+<pre data-kind="sample-output">29 27 25 25 26 28
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 5
+29
+</pre>
+<pre data-kind="sample-output">29 28 27 26 25 25
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first example, [29, 27, 25, 25, 26, 28] can be obtained from [30] by the following ZalPunches:</p>
+<p>[30] → [29, 29] →[29, 28, 28] →[29, 27, 27, 28] →[29, 27, 26, 26, 28] → [29, 27, 25, 25, 26, 28]</p>
+<p>In the second example, [29, 28, 27, 26, 25, 25] can be obtained from [30] by the following ZalPunches:</p>
+<p>[30] → [29, 29] →[29, 28, 28] →[29, 28, 27, 27] →[29, 28, 27, 26, 26] →[29, 28, 27, 26, 25, 25]</p></section>
+<section data-kind="source"><p>Olympiad &gt; Balkan Olympiad in Informatics &gt; BOI 2018 6번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

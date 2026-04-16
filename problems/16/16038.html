@@ -1,0 +1,35 @@
+<article data-problem-id="16038" data-locale="en">
+<h1 data-kind="title">16038. Expression Mining</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Consider an arithmetic expression built by combining single-digit positive integers with addition symbols <code>+</code>, multiplication symbols <code>*</code>, and parentheses <code>(</code> <code>)</code>, defined by the following grammar rules with the start symbol <code>E</code>.</p>
+<pre>
+  E ::= T | E '+' T
+  T ::= F | T '*' F
+  F ::= '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '(' E ')'
+</pre>
+<p>When such an arithmetic expression is viewed as a string, its substring, that is, a contiguous sequence of characters within the string, may again form an arithmetic expression. Given an integer <i>n</i> and a string <i>s</i> representing an arithmetic expression, let us count the number of its substrings that can be read as arithmetic expressions with values computed equal to <i>n</i>.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, each in the following format.</p>
+<pre>
+<i>n</i>
+<i>s</i></pre>
+<p>A dataset consists of two lines. In the first line, the target value <i>n</i> is given. <i>n</i> is an integer satisfying 1 ≤ <i>n</i> ≤ 10<sup>9</sup>. The string <i>s</i> given in the second line is an arithmetic expression conforming to the grammar defined above. The length of <i>s</i> does not exceed 2×10<sup>6</sup>. The nesting depth of the parentheses in the string is at most 1000.</p>
+<p>The end of the input is indicated by a line containing a single zero. The sum of the lengths of <i>s</i> in all the datasets does not exceed 5×10<sup>6</sup>.</p></section>
+<section data-kind="output"><p>For each dataset, output in one line the number of substrings of <i>s</i> that conform to the above grammar and have the value <i>n</i>. The same sequence of characters appearing at different positions should be counted separately.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+(1+2)*3+3
+2
+1*1*1+1*1*1
+587
+1*(2*3*4)+5+((6+7*8))*(9)
+0
+</pre>
+<pre data-kind="sample-output">4
+9
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2018 Japan Domestic Contest G번</p></section>
+</article>

@@ -1,0 +1,143 @@
+<article data-problem-id="7877" data-locale="en">
+<h1 data-kind="title">7877. Hypervisor MacrOS</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Bob is the leader of a team developing a hypervisor system MacrOS. The project is huge and comprises lots of packages. Since some of them may depend on others, the installation process of the whole system is rather complicated. MacrOS is in alpha stage now, so there are many customers testing the new product. The installation process is overwhelming for many of them, and unfortunately the technical support is Bob’s responsibility as well.</p>
+<p>Bob had been given a list of dependencies by his team of programmers before the alpha tests started. Each dependency reads “package B depends on A”, i.e., one has to install package A before B. This is denoted <code>A B</code> in short. Of course, if package C depends on B, and B in turn depends on A, then C depends on A as well, i.e., the dependencies are transitive. For example, the initial list of dependencies can be as follows:</p>
+<table>
+<tbody>
+<tr>
+<td>
+<pre>
+1 6
+6 3
+3 4
+2 5</pre>
+</td>
+<td><img alt="" src="./assets/7877/f16e557d-d0a8-4c37-9f32-ce7e60f61593"/></td>
+</tr>
+</tbody>
+</table>
+<p>As the product develops, the programmers sometimes call Bob to inform of new dependencies. Further, being in charge of technical support, Bob often receives phone calls from customers with questions which packages should be installed first. To no surprise, after several calls from programmers and customers, Bob realized how difficult it is to keep track of dependencies and answer queries on-line at the same time, and. For automatizing this process, he wrote a program which generated two log files. The first one contains the history of all phone calls. An entry <code>1 A B</code> denotes a new dependency introduced by the programmers, and <code>0 A B</code> denotes a query from a customer meaning “should I install A before B?”. The second log is a history of all answers given to customers. An example is given in Table 1.</p>
+<p>After a long period of testing, MacrOS is finally ready to enter beta stage. But Bob wants to be sure that there were no mistakes during the alpha testing. He wants to check if the answers given in the second log file are correct, and you are to help him. However, Bob does not give you the second log file. Moreover, he modified the first log in a tricky way: after each line corresponding to customer phone call that should have been answered with <code>NO</code>, he started/stopped reversing all lines corresponding to programmers calls; see the example below. Taking into account the Bob’s modification of the first log file, you should give all the answers to the customers’ questions.</p>
+<table>
+<tbody>
+<tr>
+<td>
+<table>
+<thead>
+<tr>
+<th>First log file</th>
+<th>Second log file (answers)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<pre>
+<em>1</em> 1 3
+<em>0</em> 1 3
+<em>1</em> 1 4
+<em>0</em> 5 2
+<em>1</em> 3 2
+<em>1</em> 6 5
+<em>0</em> 1 5
+<em>1</em> 4 5
+<em>0</em> 5 3
+<em>1</em> 1 2</pre>
+</td>
+<td>
+<pre>
+
+YES
+
+NO
+
+
+YES
+
+NO
+
+</pre>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+<td>
+<table>
+<thead>
+<tr>
+<th>Modified first log file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<pre>
+<em>1</em> 1 3
+<em>0</em> 1 3
+<em>1</em> 1 4
+<em>0</em> 5 2 - start reversing
+<em>1</em> <strong>2</strong> <strong>3</strong>
+<em>1</em> <strong>5</strong> <strong>6</strong>
+<em>0</em> 1 5
+<em>1</em> <strong>5</strong> <strong>4</strong>
+<em>0</em> 5 3 - stop reversing
+<em>1</em> 1 2</pre>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+
+<tr>
+<th>Table 1. The first answer is <code>YES</code> because package <code>1</code> should be installed before <code>3</code>.</th>
+<th>Table 2. Reversed numbers of packages are written in bold.</th>
+</tr>
+
+</table></section>
+<section data-kind="input"><p>The input contains several test cases. The first line of the input contains a positive integer Z ≤ 15, denoting the number of test cases. Then Z test cases follow.</p>
+<p>Two integers n and m (1 ≤ n ≤ 10<sup>5</sup>, 0 ≤ m ≤ 10<sup>5</sup>) separated by a single space are given in the first line of an input instance. These denote the number of MacrOS’ packages and the number of dependencies before alpha tests took place, respectively. The following m lines describe the initial list of dependencies. Each contains two numbers A and B (1 ≤ A, B ≤ n) separated by a single space, denoting that package B depends on A. Some dependencies may appear multiple times, but there will be no pair of mutually dependent packages. The next part of the input contains the Bob’s modified version of the first log file, with the format described above. The total number of all phone calls is at most 105 . The input instance ends with a line containing three zeros, <code>0 0 0</code>.</p></section>
+<section data-kind="output"><p>Your program should print the content of the second log file. This means that for each input line <code>0 A B</code>, you should print <code>YES</code> if package A should be installed first and <code>NO</code> if B should be installed first. You can assume that all the queries have a unique answer, i.e., at the moment of such query there was already a dependency between packages A and B.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+6 4
+1 6
+6 3
+3 4
+2 5
+1 1 3
+0 1 3
+1 1 4
+0 5 2
+1 2 3
+1 5 6
+0 1 5
+1 5 4
+0 5 3
+1 1 2
+0 0 0
+6 3
+1 2
+5 3
+4 6
+1 2 5
+0 1 5
+1 4 1
+0 3 4
+0 0 0
+</pre>
+<pre data-kind="sample-output">YES
+NO
+YES
+NO
+YES
+NO
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2009 H번</p></section>
+</article>

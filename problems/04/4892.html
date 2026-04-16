@@ -1,0 +1,52 @@
+<article data-problem-id="4892" data-locale="ko">
+<h1 data-kind="title">4892. 숫자 맞추기 게임</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>숫자 맞추기 게임은 초등학교 학생들 사이에서 유행하는 게임이다. 선생님은 학생들의 연산 실력과 논리적인 사고력을 기르기위해 학생들에게 이 게임을 권유하고 있다.</p>
+<p>이 게임을 시작할 때는 친구가 숫자 하나를 머리속에 생각해야 한다. 이 숫자를 n<sub>0</sub>이라고 하자. 그러고 나서 다음과 같이 게임을 진행한다.</p>
+<ol>
+<li>친구에게 n<sub>1</sub> = 3*n<sub>0</sub> 계산을 하라고 한 뒤, n<sub>1</sub>이 짝수인지 홀수인지를 말해달라고 한다.</li>
+<li>n<sub>1</sub>이 짝수라면, n<sub>2</sub> = n<sub>1</sub>/2를, 홀수라면 n<sub>2</sub> = (n<sub>1</sub>+1)/2를 계산해달라고 한다.</li>
+<li>n<sub>3</sub> = 3*n<sub>2</sub>의 계산을 부탁한다.</li>
+<li>친구에게 n<sub>4</sub> = n<sub>3</sub>/9를 계산한 뒤, 그 값을 말해달라고 한다. (n<sub>4</sub>는 나눗셈의 몫이다)</li>
+<li>자 이제, n<sub>1</sub>이 짝수였다면, n<sub>0</sub> = 2*n<sub>4</sub>로, 홀수였다면, n<sub>0</sub> = 2*n<sub>4</sub>+1로 처음 친구가 생각한 숫자를 맞출 수 있다.</li>
+</ol>
+<p>예를 들어,  친구가 생각한 수가 n<sub>0</sub>=37이었다면, n<sub>1</sub> = 111이 되고 홀수이다. 그 다음 n<sub>2</sub> = 56, n<sub>3</sub> = 168, n<sub>4</sub> = 18이 된다. 친구는 n<sub>4</sub>를 알려주게 된다. </p>
+<p>그럼 2*n<sub>4</sub>+1 = 37이기 때문에, 친구가 제일 처음 생각한 숫자를 맞출 수 있다.</p>
+<p>n<sub>0</sub>이 주어졌을 때, n<sub>1</sub>이 홀수인지 짝수인지와 n<sub>4</sub>를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 한 줄로 이루어져 있고, n<sub>0</sub>으로 이루어져 있다. (0 &lt; n<sub>0</sub> &lt; 1,000,000) 입력의 마지막 줄에는 0이 하나 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 케이스 번호를 출력하고 n<sub>1</sub>이 짝수라면 'even', 홀수라면 'odd'를 출력하고, n<sub>4</sub>를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">37
+38
+0
+</pre>
+<pre data-kind="sample-output">1. odd 18
+2. even 19
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2009 Arab Collegiate Programming Contest D번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: csehydrogen, sky1357</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Probability One</h1>
+<section data-kind="description"><p>Number guessing is a popular game between elementary-school kids. Teachers encourage pupils to play the game as it enhances their arithmetic skills, logical thinking, and following-up simple procedures. We think that, most probably, you too will master in few minutes. Here’s one example of how you too can play this game: Ask a friend to think of a number, let’s call it n<sub>0</sub>. Then:</p>
+<ol>
+<li>Ask your friend to compute n<sub>1</sub> = 3 * n<sub>0</sub> and to tell you if n<sub>1</sub> is even or odd</li>
+<li>If n<sub>1</sub> is even, ask your friend to compute n<sub>2</sub> = n<sub>1</sub>/2. If, otherwise, n<sub>1</sub> was odd then let your friend compute n<sub>2</sub> = (n<sub>1</sub> + 1)/2.</li>
+<li>Now ask your friend to calculate n<sub>3</sub> = 3 * n<sub>2</sub>.</li>
+<li>Ask your friend to tell tell you the result of n<sub>4</sub> = n<sub>3</sub>/9. (n<sub>4</sub> is the quotient of the division operation. In computer lingo, ’/’ is the integer-division operator.)</li>
+<li>Now you can simply reveal the original number by calculating n<sub>0</sub> = 2 * n<sub>4</sub> if n<sub>1</sub> was even, or n<sub>0</sub> = 2 * n<sub>4</sub> + 1 otherwise.</li>
+</ol>
+<p>Here’s an example that you can follow: If n<sub>0</sub> = 37, then n<sub>1</sub> = 111 which is odd. Now we can calculate n<sub>2</sub> = 56, n<sub>3</sub> = 168, and n<sub>4</sub> = 18, which is what your friend will tell you. Doing the calculation 2 × n<sub>4</sub> + 1 = 37 reveals n<sub>0</sub>.</p></section>
+<section data-kind="input"><p>Your program will be tested on one or more test cases. Each test case is made of a single positive number (0 &lt; n<sub>0</sub> &lt; 1, 000, 000).</p>
+<p>The last line of the input ﬁle has a single zero (which is not part of the test cases.)</p></section>
+<section data-kind="output"><p>For each test case, print the following line:</p>
+<pre>
+k. B Q</pre>
+<p>Where k is the test case number (starting at one,) B is either ’even’ or ’odd’ (without the quotes) depending on your friend’s answer in step 1. Q is your friend’s answer to step 4.</p></section>
+<section data-kind="hint"><p>For each test case, print the following line:</p>
+<pre>
+k. B Q</pre>
+<p>Where k is the test case number (starting at one,) B is either ’even’ or ’odd’ (without the quotes) depending on your friend’s answer in step 1. Q is your friend’s answer to step 4.</p></section>
+</section>
+</article>

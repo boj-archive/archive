@@ -1,0 +1,41 @@
+<article data-problem-id="18701" data-locale="en">
+<h1 data-kind="title">18701. Winter is Here</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Winter is here and the great wall was destroyed. The night king and his army of dead control the North now, they attacked every place there except the Castle of Winterfell, because it is protected from the the army of the dead and the white walkers by some old magic.</p>
+<p>The North can be represented as a directed rooted tree with N nodes (each node gets a unique ID from 1 to N), the nodes are connected using directed edges, each edge represents a road (the roads can be traversed in just 1 way) with exactly 1 white walker protecting each road, the root of the tree will be node 1, and from the root it will always be possible to follow some roads to reach any other node. Winterfell is placed in some node with ID v (not necessarily the root). Jon Snow and the rest of the surviving people who are in Winterfell heard that the night king is in some node with ID in the range from L to R inclusive, and since Jon knows that there is no hope for them to win the war against the white walkers unless they kill the night king, he decided to do some suicide mission and try to do that.</p>
+<p>Daenerys, Tyrion and Sir Davos tried to convince him not to do that, but we all know Jon. When they lost hope to convince him, Tyrion put the following plan for him (given the values of v, L and R):</p>
+<ul>
+<li>Jon and Sir Jorah Mormont will do this mission.</li>
+<li>Each one of them should choose a node with an ID in the range from L to R, that can be reached from v, and go to check that chosen node. Note that they can’t choose the same node, but it’s okay if any of them chooses v itself.</li>
+<li>For safety reasons, their paths from v to the chosen nodes, shouldn’t have any common road.</li>
+<li>To increase the profit of the mission, each one of them should kill the white walker that protects a road they pass by.</li>
+</ul>
+<p>Now given some possible scenarios for v, L and R, can you find an optimal pair of nodes that they should choose to increase the total number of white walkers that they will kill.</p></section>
+<section data-kind="input"><p>Your program will be tested on one or more test cases. The first line of the input will be a single integer T (1 ≤ T ≤ 100) representing the number of test cases. Followed by T test cases.</p>
+<p>Each test case starts with a line containing 2 integers separated by a space, N (1 ≤ N ≤ 20, 000) representing the number of nodes and q (1 ≤ q ≤ 10<sup>5</sup>) representing the number of scenarios.</p>
+<p>Followed by a line which contains N − 1 space separated integers p<sub>1</sub>, p<sub>2</sub>, . . . , p<sub>N−1</sub>, which means there’s a road from node pi to node i + 1.</p>
+<p>Followed by q lines, each line contains 3 space separated integers v, L and R (1 ≤ v, L, R ≤ N) representing a scenario (L ≤ R).</p></section>
+<section data-kind="output"><p>For each test case print q lines, each of them contains the answer of the corresponding scenario by printing the the maximum total number of white walkers that can be killed by choosing an optimal pair of nodes that satisfies the plan or print ‘-1’ if you can’t find a pair of different nodes that satisfies the plan.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+6 4
+1 2 2 3 4
+2 5 6
+1 2 6
+2 1 3
+2 1 2
+</pre>
+<pre data-kind="sample-output">4
+-1
+1
+-1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first scenario, one will go to node 5 and the other will go to node 6, each of them will kill 2 white walkers, so the total is 4.</p>
+<p>In the second scenario, to reach any node in that range, they must go through the road from node 1 to node 2, which isn’t allowed according to the plan.</p>
+<p>In the third scenario, one of them will choose to stay at node 2, and the other one will go to node 3.</p>
+<p>In the fourth scenario, they can’t go to node 1 from node 2 (the road is in the other direction), and they can’t both choose node 2.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2017 Arab Collegiate Programming Contest I번</p></section>
+</article>

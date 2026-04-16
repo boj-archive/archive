@@ -1,0 +1,82 @@
+<article data-problem-id="12009" data-locale="ko">
+<h1 data-kind="title">12009. 중국 잡동사니 가게의 소 장식품 (Platinum)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>농부 John은 자기 집을 좀 더 꾸밀 필요가 있다고 생각했습니다. 중국 물품 가게에 갔다가 그는 섬세한 유리 소 장식품을 발견했고, 벽난로 선반에 놓으면 딱 적당할 것 같아서 그만 구매하기로 했습니다.</p>
+<p>소 장식품의 모양은 아래에 나와있는 것처럼 (3 &lt;= N, M &lt;= 500) 인 N x M 형태의 문자 배열로 적혀있고, 소문자 영어가 (각각이 다른 색인) 장식품의 각 부분을 나타냅니다. '.' 기호는 아무것도 없는 빈 공간입니다.</p>
+<pre>
+...............
+...............
+x..x...........
+xxxx...........
+xxxxaaaaaaa...
+.xx.aaaaaaaaa..
+....aaaaaaa.aa.
+....ll...ll....
+....vv...vv....
+...............
+</pre>
+<p>안타깝게도 농부 John이 이 장식품을 구매하기 바로 직전에 이놈의 황소가 가게를 가로질러 날아가더니, 농부 John이 사기로 했던 장식물 말고도 선반에 있던 다른 여러 장식물까지 박살내버렸네요! 농부 John의 조각상은 3조각으로 나뉘었는데, 결국 바닥에 떨어져있는 (4 &lt;= K &lt;= 100)인 모두 K개의 조각들 사이에 섞여서 사라져버렸네요. 각 조각은 위의 소 조각상처럼 문자 배열로 적혀있습니다.</p>
+<p>농부 John이 (바닥에 떨어진 K조각 중) 다시 이어붙여 소로 만들 수 있는 3조각의 조합을 얼마나 만들 수 있는지 파악하도록 도와주세요.</p>
+<p>바닥에 떨어진 조각은 가로로 혹은 세로로 뒤집어져 있거나, 90도씩 회전되어 있을 수 있습니다. 그래서 K개의 주어진 조각의 배열에서, 원래 모양대로 만들 수 있는 3개의 조각의 조합을 찾기 위해, 조각을 이동하거나, 뒤집거나, 90도씩 회전할 수 있습니다. 그렇게 조각들을 놓았을 때, 놓여진 3조각이 각각의 원래 조각과 색상까지 완전히 동일하게 일치해야 합니다.</p></section>
+<section data-kind="input"><p>입력의 첫 번째 줄은 단일 정수 K가 주어집니다. 다음 줄부터는 K + 1개의 조각을 설명합니다. 첫 번째 조각은 원래 소 장식품의 모양이 기술되고, 다음 줄 부터는 K개의 조각들의 모양을 설명합니다.</p>
+<p>각각의 조각 설명은 두 정수 R, C (1 &lt;= R, C &lt;= 100) 이 적혀있는 줄로 시작합니다. 뒤따라 나오는 R개의 줄에는 각 칸의 색을 표현하는 한 줄에 C개씩의 소문자 알파벳이 나옵니다. 각 조각은 수직 / 수평으로 이어져있고 적어도 하나의 비어있는 칸이 있습니다.</p></section>
+<section data-kind="output"><p>원래 조각을 만들 수 있는 조각 i, j, k (i &lt; j &lt; k)의 조합의 개수를 출력하세요.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+5 5
+aaaaa
+..a..
+bbabb
+..a..
+aaaaa
+3 5
+..abb
+..a..
+aaaaa
+5 2
+a.
+a.
+aa
+a.
+a.
+1 2
+bb
+1 5
+bbabb
+2 5
+aaaaa
+..a..
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>세 해결방법은 조각 (0, 1, 2), (0, 2, 4), (1, 3, 4) 를 사용합니다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2015-2016 Season &gt; USACO US Open 2016 Contest &gt; Platinum 2번</p><ul><li>문제를 번역한 사람: sftblw</li><li>문제의 오타를 찾은 사람: ntopia</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Bull in a China Shop (Platinum)</h1>
+<section data-kind="description"><p>Farmer John has decided his home needs more decoration. Visiting the local china shop, he finds a delicate glass cow figurine that he decides to purchase, knowing that it will fit perfectly on the mantel above his fireplace.</p>
+<p>The shape of the cow figurine is described by an \(N \times M\) grid of characters like the one below (\(3 \leq N, M \leq 500\)), where lowercase letter characters are each part of the figurine (indicating different colors) and '.' characters are not.</p>
+<pre>
+...............
+...............
+x..x...........
+xxxx...........
+xxxxaaaaaaa...
+.xx.aaaaaaaaa..
+....aaaaaaa.aa.
+....ll...ll....
+....vv...vv....
+...............
+</pre>
+<p>Unfortunately, right before FJ can make his purchase, a bull runs through the shop and breaks not only FJ's figurine, but many of the other glass objects on the shelves as well! FJ's figurine breaks into 3 pieces, which quickly become lost among \(K\) total pieces lying on the ground (\(4 \leq K \leq 100\)). Each of the \(K\) pieces is described by a grid of characters, just like the original figurine.</p>
+<p>Please help FJ determine how many sets of 3 pieces (out of the \(K\) on the floor) could be glued back together to mend his broken figurine.</p>
+<p>The pieces on the ground might have been flipped vertically or horizontally, or rotated by some multiple of 90 degrees. Therefore, given the original grid as well as \(K\) grids describing pieces, you want to find sets of 3 pieces that can be joined together to form the original picture, allowing the pieces to be translated, flipped, or rotated multiples of 90 degrees. When then superimposed, the 3 pieces should exactly form the original picture, with each colored square in the original picture represented in exactly one of the pieces.</p></section>
+<section data-kind="input"><p>The first line contains a single integer \(K\). Following that will be \(K + 1\) piece descriptions. The first description will describe the original glass cow, the following \(K\) descriptions will be of the broken pieces.</p>
+<p>Each description begins with a line containing two integers \(R\) and \(C\) (\(1 \le R, C \le 100\)). The following \(R\) lines contain \(C\) lowercase alphabet characters describing the color of each cell. Each piece will be horizontally/vertically connected and have at least one non-empty cell.</p></section>
+<section data-kind="output"><p>Output the number of triples \(i, j, k\) (\(i &lt; j &lt; k\)) such that pieces \(i\), \(j\), and \(k\) can be arranged to form the original glass cow.</p></section>
+<section data-kind="hint"><p>The three solutions use pieces \((0, 1, 2)\), \((0, 2, 4)\), \((1, 3, 4)\).</p>
+<p>Note that this problem has a time limit of 6 seconds per test case (and twice that for Java and Python submissions).</p></section>
+</section>
+</article>

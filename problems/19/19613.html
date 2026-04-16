@@ -1,0 +1,37 @@
+<article data-problem-id="19613" data-locale="en">
+<h1 data-kind="title">19613. Mountains and Valleys</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="7" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are planning a long hiking trip through some interesting, but well-known terrain. There are N interesting sites you would like to visit and M trails connecting pairs of sites. Each trail has a difficulty level indicated as a positive integer.</p>
+<p>The trail system is a bit special, however. There are exactly N−1 trails with difficulty level 1 (these are completely flat trails), and the rest of the trails all have a difficulty level of at least ⌈N/3⌉ (these are very mountainous trails). (The ceiling of x, denoted as ⌈x⌉, is the smallest integer greater than or equal to x.)</p>
+<p>Additionally, it is possible to travel between any two sites using only the trails with difficulty level 1.</p>
+<p>You would like to visit every site, starting your walk from any site of your choice and finishing at some other site, such that you visit each site at least once and the total sum of difficulty levels is minimum among all walks. Note that walking a trail k times with difficulty level d contributes a value of k · d to the sum of difficulty levels.</p></section>
+<section data-kind="input"><p>The first line of input contains two space-separated integers N (4 ≤ N ≤ 500 000) and M (N − 1 ≤ M ≤ 2 000 000).</p>
+<p>The next M lines contain three space-separated integers x<sub>i</sub>, y<sub>i</sub>, and w<sub>i</sub> describing the trail between sites x<sub>i</sub> and y<sub>i</sub> with difficulty level w<sub>i</sub> (1 ≤ i ≤ M; 0 ≤ x<sub>i</sub> , y<sub>i</sub> ≤ N − 1; x<sub>i</sub> ≠ y<sub>i</sub>). Note that there is at most one trail between every pair of sites, and that w<sub>i</sub> = 1 or ⌈N/3⌉ ≤ w<sub>i</sub> ≤ N.</p></section>
+<section data-kind="output"><p>Output one integer, which is the minimum sum of difficulty levels taken for all trails walked to visit each site at least once.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">9 10
+0 1 1
+0 2 1
+0 3 1
+1 4 1
+2 5 1
+2 6 1
+3 7 1
+3 8 1
+2 4 5
+6 7 3
+</pre>
+<pre data-kind="sample-output">11
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>This is the set of flat trails:</p>
+<p><img alt="" src="./assets/19613/ed470cb1-6560-4416-989c-0dbc971d50ca"/></p>
+<p>This is the entire set of trails with all the difficulty levels.</p>
+<p><img alt="" src="./assets/19613/f55618c4-fe82-4d5a-99ce-78bab33e26ea"/></p>
+<p>This is the entire set of trails, with trails with difficulty level 1 being omitted.</p>
+<p><img alt="" src="./assets/19613/5a2b17c6-f690-47b5-8949-93b82bca9140"/></p>
+<p>An optimal walk for this set of trails is 4 → 1 → 0 → 2 → 5 → 2 → 6 → 7 → 3 → 8 with a total cost of 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1 + 1 = 11. There is no way to make a walk that visits all the sites at least once with a lower total difficulty level cost.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2020 &gt; CCO 2020 3번</p></section>
+</article>

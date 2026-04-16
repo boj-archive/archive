@@ -1,0 +1,86 @@
+<article data-problem-id="6351" data-locale="en">
+<h1 data-kind="title">6351. FORCAL</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>FORCAL is the programming language well known to programmers who are interested in compiler construction and especially to students attending Dr. C. Ompiler class. The FORCAL syntax is defined as follows: </p>
+<ul>
+<li>The only data type is integer. </li>
+<li>All identifiers are implicitly declared and are not longer than 32 characters. Identifiers are composed of letters, digits and underscores. At least one character of the identifier is not a digit. </li>
+<li>Literals are strings of at most 8 digits. </li>
+<li>Comments begin with -- and end at the end of the line in which they start. </li>
+<li>Statement types are 
+	<ul>
+<li>Assignment: 
+		<ul>
+<li>identifier := expression </li>
+<li>where expressions are constructed from identifiers, literals, operators +, -, and parentheses as follows: </li>
+</ul>
+<ol>
+<li>all identifiers and literals are expressions, </li>
+<li>if a, b are expressions then a + b, a - b, +a, -a, (a) are expressions. </li>
+</ol>
+</li>
+<li>Input/Output: 
+		<ul>
+<li><strong>read</strong>(List of identifiers); </li>
+<li><strong>write</strong>(List of expressions) </li>
+<li>(Items in the list are separated by comma) </li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>begin</strong>, <strong>end</strong>, <strong>read</strong>, and <strong>write</strong> are reserved words. </li>
+<li>Each statement is terminated by a semicolon. </li>
+<li>FORCAL is not case-sensitive, for example <strong>BegIN</strong> is the same keyword as <strong>beGin</strong>. </li>
+<li>FORCAL tokens are defined to be: the identifiers or the literals or the symbols <code>+</code> <code>-</code> <code>(</code> <code>)</code> <code>:=</code> <code>;</code> <code>,</code> or the reserved words. </li>
+</ul>
+<p>NOTES: </p>
+<ul>
+<li>the assign operator is to be considered one FORCAL token, </li>
+<li>spaces, tabs, end-of-lines are allowed between the tokens, </li>
+<li>no part of any comment is a token, </li>
+<li>successive tokens that are either identifiers, literals or reserved words must be separated by a space or tab or end-of-line, </li>
+<li>no token is allowed to contain a space or a tab or end-of-line. </li>
+</ul>
+<p>Help the students of Dr. C. Ompiler to write a program which reads lines of text an recognizes the FORCAL tokens in them. </p></section>
+<section data-kind="input"><p>The input consists of several blocks of lines. Each block contains lines of text and is terminated by one empty line.</p></section>
+<section data-kind="output"><p>The output consists of blocks corresponding to the blocks in the input. In the lines of each block there are successively stored the FORCAL tokens recognized by the program (just one token on each line). Each token must be written on the output line in exactly the same form as it appears in the input text. If the program encounters a string that is neither a FORCAL token, nor comment, nor space, tab, end-of-line, it is to write the string TOKEN ERROR on a new line and continues by processing the next block in the input. The program writes one empty line after each block of the output. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">A1:= A + (-B);
+
+A123_A123 )
+01.2 A B
+C
+
+:= A  beGIn
+
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+</pre>
+<pre data-kind="sample-output">A1
+:=
+A
++
+(
+-
+B
+)
+;
+
+A123_A123
+)
+01
+TOKEN ERROR
+
+
+:=
+A
+beGIn
+
+TOKEN ERROR
+
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 1996 B번</p></section>
+</article>

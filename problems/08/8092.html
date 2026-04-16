@@ -1,0 +1,48 @@
+<article data-problem-id="8092" data-locale="en">
+<h1 data-kind="title">8092. Recursive Ant</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Consider a chessboard of size 2<sup>n</sup> × 2<sup>n</sup>. Some of its squares are marked and called forbidden squares. An ant is going to visit all squares of the chessboard except the forbidden ones. Each of the squares has to be visited exactly once. The tour begins in the start square, which is the top-left square of the board and has to finish in one of the periphery squares (the ant want to leave the board in the end). We assume that the start square is not forbidden. In a single step the ant can move to one of at most four neighbouring squares (i.e. she can move up, down, left or right).</p>
+<p>The walk of our ant is recursive in a sense: to round the square of size 2<sup>k</sup> × 2<sup>k</sup> the ant splits it into four parts (quarters) of size 2<sup>k-1</sup> × 2<sup>k-1</sup> and then rounds each of them. It means if the ant enters one of the quarters she cannot leave it before visiting all the squares in this quarter that are not forbidden.</p>
+<p>In the figure you can see two routes of a recursive tour of the ant on the board of size 2<sup>3</sup> × 2<sup>3</sup>. Both routes begin in the start square (0, 0). First of them is finished in the top periphery and the second in the left periphery of the board.</p>
+<p><img alt="" src="./assets/8092/fdf2c2e7-e85e-4197-bc35-c3ede35d68cb.gif"/></p>
+<p>Write a program that:</p>
+<ul>
+<li>reads positive integers n and m from the standard input; n describes the size of the board 2<sup>n</sup> × 2<sup>n</sup>, m is the number of forbidden squares; then reads coordinates of all forbidden squares,</li>
+<li>for each of the four peripheries of the board finds a square at which a recursive tour described before can be finished or states that such a square does not exist;</li>
+<li>writes the result to the standard output.</li>
+</ul>
+<p>Note: each of the four squares in the corners of the board belongs to two peripheries.</p></section>
+<section data-kind="input"><p>In the first line of the standard input there is one positive integer n, n ≤ 30. In the second line there is the number of forbidden squares m, m ≤ 50.</p>
+<p>In each of the following m lines there is a pair of non-negative integers i, j separated by a single space; i and j are coordinates of a forbidden square (i is the number of line and j is the number of column). The lines and columns of the board are numbered from 0 to 2<sup>n</sup> - 1. The top-left square has coordinates (0, 0).</p></section>
+<section data-kind="output"><p>In each of four consecutive lines of the standard output there should be written two non-negative integers separated by a single space. These integers should be coordinates (the number of line and column) of the end square of an appropriate tour. If such a square does not exists the word <code>NIE</code> (which means “no” in Polish) should be written. In the first line there should be the square of the tour ending on the top periphery, in the second — on the right periphery, in the third — on the bottom periphery and in the fourth line — on the left periphery.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+17
+2 0
+1 0
+3 0
+6 0
+7 0
+6 1
+7 1
+6 2
+7 2
+6 3
+7 3
+0 2
+0 3
+0 6
+0 7
+1 6
+1 7
+</pre>
+<pre data-kind="sample-output">0 4
+NIE
+NIE
+4 0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 1996/1997 &gt; Stage 2 5번</p></section>
+</article>

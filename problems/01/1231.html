@@ -1,0 +1,60 @@
+<article data-problem-id="1231" data-locale="ko">
+<h1 data-kind="title">1231. 주식왕 동호</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>동호는 주식으로 떼돈을 벌려고 한다.  동호가 주식왕이라 불리는 이유는 미래의 주식 값의 변화까지도 정확히 예측하기 때문이다. 현재 동호는 C개의 주식을 눈여겨보고 있고 이 주식들을 일정한 기간동안 적당히 사고팔면서 돈을 부풀릴 계획이다.</p>
+<table>
+<tbody>
+<tr>
+<td> </td>
+<td>Day 1</td>
+<td>Day 2</td>
+<td>Day 3</td>
+</tr>
+<tr>
+<td>주식 1</td>
+<td>10</td>
+<td>15</td>
+<td>15</td>
+</tr>
+<tr>
+<td>주식 2</td>
+<td>13</td>
+<td>11</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p>위와 같이 각 주식에 대해 날짜에 따른 주식 비용이다. 처음 동호가 가지고 있는 자본이 10이라 할 때 3일동안 동호가 최대로 돈을 벌 수 있는 방법은 첫째 날 주식 1을 매입한다. 둘째 날 주식 1을 매각하고 주식 2를 매입한다. 셋째 날 주식 2를 매각하면 초기 자본을 포함하여 총 24의 돈을 갖게 된다.</p>
+<p>문제는 주식 종류와 기간, 초기 자금 등이 주어졌을 때 동호가 최종적으로 가질 수 있는 돈의 최댓값을 구하는 것이다.</p></section>
+<section data-kind="input"><p>첫 줄에는 주식의 개수 C(1 ≤ C ≤ 50)과 주식 매입 및 매각을 할 기간 D(2 ≤ D ≤ 10), 초기 자금 M(1 ≤ M ≤ 200,000)이 공백으로 구분되어 주어진다. 두 번째 줄부터 C+1번째 줄까지 각 줄에는 각각 주식이 날짜에 따라 변하는 값이 입력된다. 주식 가격은 1 이상 1,000 이하이다.</p></section>
+<section data-kind="output"><p>첫 줄에 동호가 최종적으로 가질 수 있는 돈의 최댓값을 출력한다. 출력값이 500,000을 넘지 않는 데이터만 주어진다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3 10
+10 15 15
+13 11 20
+</pre>
+<pre data-kind="sample-output">24
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2008-2009 Season &gt; USACO February 2009 Contest &gt; Gold 2번</p><ul><li>문제를 번역한 사람: author6</li><li>문제의 오타를 찾은 사람: jjwdi0</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Stock Market</h1>
+<section data-kind="description"><p>Despite their innate prudence, the cows took a beating in the home mortgage market and now are trying their hand at stocks. Happily, Bessie is prescient and knows not only today's S (2 &lt;= S &lt;= 50) stock prices but also the future stock prices for a total of D days (2 &lt;= D &lt;= 10).</p>
+<p>Given the matrix of current and future stock prices on various days (1 &lt;= PR_sd &lt;= 1,000) and an initial M (1 &lt;= M &lt;= 200,000) units of money, determine an optimal buying and selling strategy in order to maximize the gain realized by selling stock on the final day. Shares must be purchased in integer multiples, and you need not spend all the money (or any money). It is guaranteed that you will not be able to earn a profit of more than 500,000 units of money.</p>
+<p>Consider the example below of a bull (i.e., improving) market, the kind Bessie likes most. In this case, S=2 stocks and D=3 days. The cows have 10 units of money to invest.</p>
+<pre>
+                   Today's price
+                   |   Tomorrow's price
+                   |   |  Two days hence
+             Stock |   |  | 
+              1    10 15 15
+              2    13 11 20
+</pre>
+<p>If money is to be made, the cows must purchase stock 1 on day 1. Selling stock 1 on day 2 and quickly buying stock 2 yields 4 money in the bank and one share of 2. Selling stock 2 on the final day brings in 20 money for a total of 24 money when the 20 is added to the bank.</p></section>
+<section data-kind="input"><p>* Line 1: Three space-separated integers: S, D, and M</p>
+<p>* Lines 2..S+1: Line s+1 contains the D prices for stock s on days 1..D: PR_sd</p></section>
+<section data-kind="output"><p>* Line 1: The maximum amount of money possible to have after selling on day D.</p></section>
+</section>
+</article>

@@ -1,0 +1,69 @@
+<article data-problem-id="8890" data-locale="en">
+<h1 data-kind="title">8890. Critical 3-Path</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The PERT (Project Evaluation and Review Technique) chart, a graphical tool used in the field of project management, is designed to analyze and represent the set of tasks involved in completing a given project. Edges in PERT chart represent tasks to be performed, and edge weights represent the length of time required to perform the task. For vertices u, v, w of a PERT chart, if edge (u,v) enters vertex v and edge (v,w) leaves v, then task (u,v) must be performed prior to task (v,w). A path through a PERT chart represents a sequence of tasks that must be performed in a particular order. Note that there is no cycle in the PERT chart. A critical path is a longest path in PERT chart, corresponding to the longest time to perform an ordered sequence of tasks. The weight of a critical path is a lower bound on the total time to perform all the tasks in a project. </p>
+<p>A 3-path of six distinct vertices s<sub>1</sub>, s<sub>2</sub>, s<sub>3</sub>, t<sub>1</sub>, t<sub>2</sub>, t<sub>3</sub> in a PERT chart is defined as follows: </p>
+<ol>
+<li>A 3-path consists of three paths P<sub>i</sub> from vertex s<sub>i</sub> to vertex t<sub>i</sub> for i =1, 2, 3.</li>
+<li>The paths P<sub>1</sub>, P<sub>2</sub>, P<sub>3</sub> are vertex-disjoint, i.e., no two of the paths have vertices in common.</li>
+</ol>
+<p>The length of a 3-path is the sum of the length of the 3 paths P<sub>1</sub>, P<sub>2</sub>, P<sub>3</sub>. A critical 3-path of six distinct vertices in a PERT chart is a 3-path of maximum length over all 3-paths.</p>
+<p>For example, a critical 3-path {P<sub>1</sub>, P<sub>2</sub>, P<sub>3</sub>} of a graph in Figure 1, where P<sub>1</sub> is a path from vertex 3 to vertex 15, P<sub>2</sub> is a path from vertex 4 to vertex 16, and P<sub>3</sub> is path from vertex 5 to vertex 17, is as follows:</p>
+<ul>
+<li>P<sub>1</sub> : 3 → 6 → 11 → 15</li>
+<li>P<sub>2</sub> : 4 → 7 → 9 → 12 → 16</li>
+<li>P<sub>3</sub> : 5 → 8 → 13 → 17 </li>
+</ul>
+<p>The length of the critical 3-path is 128.</p>
+<p><img alt="" src="./assets/8890/f7f6fae6-546b-4f1a-ae89-c005cea3c995.png"/></p>
+<p>Figure 1. A sample PERT chart</p>
+<p>Given a graph corresponding to a PERT chart and six distinct vertices, write a program to find the length of critical 3-path of the graph corresponding to the six vertices. </p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case starts with a line containing two integers, n and m (6 ≤ n ≤ 100, n-1 ≤ m ≤ n(n-1)/2), where n is the number of vertices and m is the number of edges. Every input node is numbered from 1 to n. Next line contains six integers s<sub>1</sub>, s<sub>2</sub>, s<sub>3</sub>, t<sub>1</sub>, t<sub>2</sub>, t<sub>3</sub>, where all six integers are distinct. In the following m lines, the weight of the directed edges are given; each line contains three integers, u, v, and W (1 ≤ W ≤ 100,000), where W is the weight of an edge from vertex u to v. You may assume that u &lt; v.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case. The line should contain the length of critical 3-path {P<sub>1</sub>, P<sub>2</sub>, P<sub>3</sub>}, where P<sub>i</sub> is a path from s<sub>i</sub> to t<sub>i</sub> (1 ≤ i ≤ 3). If there does not exist a critical 3-path, print 0.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+18 27
+3 4 5 15 16 17
+1 3 2
+1 4 4
+2 4 2
+2 5 3
+3 6 3
+3 9 10
+4 7 3
+4 10 2
+5 8 4
+6 11 4
+6 9 9
+7 9 4
+7 10 7
+8 13 6
+8 14 2
+9 11 3
+9 12 1
+9 13 3
+10 13 10
+11 15 1
+12 15 3
+12 16 2
+13 16 15
+13 17 100
+14 17 4
+15 18 5
+16 18 4
+6 5
+1 2 3 4 5 6
+1 2 1
+2 3 1
+3 4 1
+4 5 1
+5 6 1
+</pre>
+<pre data-kind="sample-output">128
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2012 C번</p><ul><li>데이터를 만든 사람: myungwoo</li></ul></section>
+</article>

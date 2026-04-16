@@ -1,0 +1,96 @@
+<article data-problem-id="16743" data-locale="en">
+<h1 data-kind="title">16743. Eulerian Flight Tour</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You have an airline route map of a certain region. All the airports in the region and all the <em>non-stop routes</em> between them are on the map. Here, a non-stop route is a flight route that provides non-stop flights in both ways.</p>
+<p>Named after the great mathematician Leonhard Euler, an <em>Eulerian tour</em> is an itinerary visiting all the airports in the region taking a single flight of every non-stop route available in the region. To be precise, it is a list of airports, satisfying all of the following.</p>
+<ul>
+<li>The list begins and ends with the same airport.</li>
+<li>There are non-stop routes between pairs of airports adjacent in the list.</li>
+<li>All the airports in the region appear <em>at least once</em> in the list. Note that it is allowed to have some airports appearing multiple times.</li>
+<li>For all the airport pairs with non-stop routes in between, there should be <em>one and only one adjacent appearance</em> of two airports of the pair in the list in either order.</li>
+</ul>
+<p>It may not always be possible to find an Eulerian tour only with the non-stop routes listed in the map. Adding more routes, however, may enable Eulerian tours. Your task is to find a set of additional routes that enables Eulerian tours.</p></section>
+<section data-kind="input"><p>The input consists of a single test case.</p>
+<pre>
+n m
+a<sub>1</sub> b<sub>1</sub>
+.
+.
+.
+a<sub>m</sub> b<sub>m</sub></pre>
+<p>n (3 ≤ n ≤ 100) is the number of airports. The airports are numbered from 1 to n. m (0 ≤ m ≤ n(n−1)/2) is the number of pairs of airports that have non-stop routes. Among the m lines following it, integers a<sub>i</sub> and b<sub>i</sub> on the i-th line of them (1 ≤ i ≤ m) are airport numbers between which a non-stop route is operated. You can assume 1 ≤ a<sub>i</sub> &lt; b<sub>i</sub> ≤ n, and for any i ≠ j, either a<sub>i</sub> ≠ a<sub>j</sub> or b<sub>i</sub> ≠ b<sub>j</sub> holds.</p></section>
+<section data-kind="output"><p>Output a set of additional non-stop routes that enables Eulerian tours. If two or more different sets will do, any one of them is acceptable. The output should be in the following format.</p>
+<pre>
+k
+c<sub>1</sub> d<sub>1</sub>
+.
+.
+.
+c<sub>k</sub> d<sub>k</sub></pre>
+<p>k is the number of non-stop routes to add, possibly zero. Each of the following k lines should have a pair of integers, separated by a space. Integers c<sub>i</sub> and d<sub>i</sub> in the i-th line (c<sub>i</sub> &lt; d<sub>i</sub>) are airport numbers specifying that a non-stop route is to be added between them. These pairs, (c<sub>i</sub>, d<sub>i</sub>) for 1 ≤ i ≤ k, should be distinct and should not appear in the input.</p>
+<p>If adding new non-stop routes can never enable Eulerian tours, output -1 in a line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 2
+1 2
+3 4
+</pre>
+<pre data-kind="sample-output">2
+1 4
+2 3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6 9
+1 4
+1 5
+1 6
+2 4
+2 5
+2 6
+3 4
+3 5
+3 6
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 7
+1 2
+1 3
+1 4
+2 3
+4 5
+4 6
+5 6
+</pre>
+<pre data-kind="sample-output">3
+1 5
+2 4
+2 5
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4 3
+2 3
+2 4
+3 4
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">5 5
+1 3
+1 4
+2 4
+2 5
+3 5
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Yokohama Regional Contest 2018 E번</p><p>Camp &gt; Petrozavodsk Programming Camp &gt; Winter 2019 &gt; Day 3: Japanese Contest E번</p><ul><li>데이터를 추가한 사람: deuslovelt</li></ul></section>
+</article>

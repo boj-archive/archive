@@ -1,0 +1,71 @@
+<article data-problem-id="28593" data-locale="en">
+<h1 data-kind="title">28593. Inflation</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>People in southern Sweden are known to eat falafel a lot. The price of falafel is highly volatile, and the best way to analyze the state of the economy is to go to the same falafel place every day and add up all the prices on their menu.</p>
+<p>A falafel place has $N$ different dishes on their menu. The $i$th dish has price $p_i$.</p>
+<p>Every day, one of the following events happen:</p>
+<ul>
+<li><code>INFLATION x</code>: The integer $x$ is added to all prices.</li>
+<li><code>SET x y</code>: Every dish with price $x$ gets its price set to $y$.</li>
+</ul>
+<p>Your task is to process $Q$ days, and after each day print the sum of all prices $p_i$.</p></section>
+<section data-kind="input"><p>The first line contains one integer $N$, the number of dishes.</p>
+<p>The second line contains $N$ integers $p_1, p_2, \ldots, p_N$.</p>
+<p>The third line contains one integer $Q$, the number of days.</p>
+<p>The following $Q$ lines each contain a string $s$ followed by either one or two integers.</p>
+<p>If $s$ is <code>INFLATION</code>, then one integer $x$ follows. This means that $x$ is added to all prices on this day.</p>
+<p>If $s$ is <code>SET</code>, then two integers $x$ and $y$ follow. This means that all dishes with price $x$ get their price set to $y$ on this day.</p></section>
+<section data-kind="output"><p>Print $Q$ lines, the sum of all prices $p_i$ after each day.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 \leq N \leq 3 \cdot 10^5$.</li>
+<li>$1 \leq p_i \leq 10^6$ (for each $i$ such that $1 \leq i \leq N$).</li>
+<li>$1 \leq Q \leq 10^5$.</li>
+<li>$1 \leq x,y \leq 10^6$ for all days.</li>
+</ul>
+<p><strong>Note</strong>: The answer may not fit in a $32$-bit integer, so be aware of overflows if you are using C++.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+2 1 1 2 5
+6
+INFLATION 1
+SET 3 2
+SET 5 2
+INFLATION 4
+SET 6 1
+SET 10 1
+</pre>
+<pre data-kind="sample-output">16
+14
+14
+34
+14
+5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+1 4 1
+5
+SET 1 1
+SET 3 4
+INFLATION 2
+SET 3 1
+SET 6 4
+</pre>
+<pre data-kind="sample-output">6
+6
+12
+8
+6
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>This figure corresponds to the first two days of sample $1$. Note that the sum of prices after the first day is $16$, so the first integer in the output is $16$.</p>
+<p><img alt="" src="./assets/28593/ac440c91-6aeb-46e2-a6a9-3b86aa44e46d"/></p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2023 &gt; Day 1 A번</p><ul><li>문제를 만든 사람: Isaac Chan</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,79 @@
+<article data-problem-id="32485" data-locale="en">
+<h1 data-kind="title">32485. Interference</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Physics can be so much fun! Yesterday, your teacher explained how interference works: If you have two waves, their heights add up over the whole waves' length! So if both waves have a peak, the resulting peak will be even higher. Likewise, if both waves have a wave trough below the water surface, the resulting wave has a trough that will be even further below. Technically, a wave's height is called amplitude and the distance between two wave peaks is called wavelength.</p>
+<p>Today, your physics teacher describes the setup of an experiment she is about to perform. She will create stationary waves in a one-dimensional container of water. Due to her superior control over physical elements, all waves will have a precisely controlled amplitude and will only be created in an interval of given length. % travel in one direction for a given length. The wavelength of each wave is always $4$ and the first positive peak will always be at the first index of the interval. We only measure the wave's amplitude at integer points. For example, a wave with amplitude $2$ and length $9$ can be described as <code>2 0 -2 0 2 0 -2 0 2</code>. If there is no wave at a point, the amplitude is $0$. Your task is to predict how high the resulting wave will be at given points in the container taking into account all the waves that were created up to that point.</p>
+<p><img alt="" src="./assets/32485/cb9fc9e6-cec4-4e47-a125-2292a33f9954"/></p>
+<p>Figure I.1: Interference of three waves in Sample Input 2. The black dots represent the resulting wave's height.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with two integers $n$ and $w$ ($1 \le n \le 4\,000$, $1 \le w \le 10^{9}$), the number of lines and the width of the container.</li>
+<li>$n$ lines, each containing either a wave description or a prediction task:
+	<ul>
+<li>"<code>!</code> $p$ $\ell$ $a$", a wave description with starting position $p$, length $\ell$ $(1 \le p, \ell \le w)$, and amplitude $a$ $(1 \le a \le 10^9)$. It is guaranteed that $p+\ell - 1 \le w$.</li>
+<li>"<code>?</code> $p$", a prediction task for the resulting wave at position $p$ ($1 \le p \le w$).</li>
+</ul>
+</li>
+</ul>
+<p>See Figure I.1 for a partial visualization of Sample 2.</p></section>
+<section data-kind="output"><p>For each prediction task, output a line with a single integer, the height of the wave resulting from all former described waves at the requested position.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 10
+! 2 7 1
+? 9
+? 7
+? 6
+</pre>
+<pre data-kind="sample-output">0
+0
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7 10
+! 2 6 1
+! 3 8 2
+! 5 2 3
+? 6
+! 5 5 4
+? 8
+? 9
+</pre>
+<pre data-kind="sample-output">1
+0
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 12
+! 1 7 1
+! 7 3 2
+? 6
+? 7
+? 8
+? 10
+</pre>
+<pre data-kind="sample-output">0
+1
+0
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">6 11
+! 1 6 1
+? 6
+! 5 7 4
+? 6
+! 6 3 2
+? 6
+</pre>
+<pre data-kind="sample-output">0
+0
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; German Collegiate Programming Contest &gt; GCPC 2024 I번</p></section>
+</article>

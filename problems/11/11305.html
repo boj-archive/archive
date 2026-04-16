@@ -1,0 +1,71 @@
+<article data-problem-id="11305" data-locale="en">
+<h1 data-kind="title">11305. Depacting</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The Pact system enables programmers to encode arbitrary data structures built of records, arrays, strings and integers. An encoded structure takes the form of a string of printable characters. It can be written to a file, or transmitted over a network. Pact is designed to be hardware, operating system and programming language independent. Encoding software has been built. Your task is to build and test a decoder.</p>
+<p>Records in Pact are sets of named components. Two records in Pact have the same type if they have components of the same types with the same names. A record must have at least one component. Arrays are one dimensional, indexed from 0, and all elements of an array must be of the same type. Arrays must have at least one element. Two arrays are of the same type if their elements are of the same type. Note: two arrays with the same element type, but different lengths, are considered to be of the same type.</p>
+<p>In Pact, data is basically encoded as follows (see sample data for examples):</p>
+<ul>
+<li>Integers are encoded as digit strings optionally preceded by minus signs. Integers may have up to 100 digits.<br/>
+<code>12</code> is encoded as <code>12</code><br/>
+<code>123456543254321</code> is encoded as <code>123456543254321</code><br/>
+<code>-23</code> is encoded as <code>-23</code></li>
+<li>Strings may consist only of printable characters (letters, digits, punctuation). They are encoded by enclosure in double quotes. Double quote characters within the string are escaped with a backslash character. Backslash characters within the string are also escaped with a backslash.<br/>
+<code>Hello</code> is encoded as <code>"Hello"</code><br/>
+<code>Say "Hello"</code> is encoded as <code>"Say \"Hello\""</code><br/>
+<code>"\"Hello\""</code> is encoded as <code>"\"\\\"Hello\\\"\""</code></li>
+<li>Arrays are one dimensional and are indexed from zero. They are encoded as comma separated encodings of their elements (in sequence, from element 0 to element length–1), all enclosed by semicolons.<br/>
+<code>[5,7,4,3]</code> is encoded as <code>;5,7,4,3;</code><br/>
+<code>[red,green,blue]</code> is encoded as <code>;"red","green","blue";</code><br/>
+<code>[[1,2,3],[4,5,6],[7,8]]</code> is encoded as <code>;;1,2,3;,;4,5,6;,;7,8;;</code></li>
+<li>Records are tuples with named fields. Field names are alphanumeric; must start with a letter and are case sensitive. Records are encoded as comma separated sequences of fields, enclosed in semicolons. Each field is encoded as the field name followed by a colon followed by the encoding its value. No two fields in a record have the same name. Encodings of records may have the fields in arbitrary order.<br/>
+<code>(x:5,y:7,n5:Fred)</code> is encoded as <code>;x:5,y:7,n5:"Fred";</code></li>
+</ul>
+<p>This basic encoding is modified by a compression feature in Pact that works as follows.</p>
+<ul>
+<li>When two or more successive array elements have the same value the value is entered once followed by an asterisk and an integer giving the number of repetitions.<br/>
+<code>[5,5,5,7,6,6]</code> is encoded as <code>;5*3,7,6*2;</code><br/>
+<code>[(x:5,y:6),(x:5,y:6)]</code> is encoded as <code>;;x:5,y:6;*2;</code></li>
+<li>In an array of records, element field entries are omitted for fields whose values are the same as the corresponding values in the predecessor array element. Note that this only applies to top level record elements of an array. It does not allow selective omission of values in nested records. Note also that this never results in a record encoding with no fields.<br/>
+<code>[(x:5,y:6),(x:5,y:7)]</code> is encoded as <code>;;x:7,y:6;,;y:7;;</code><br/>
+<code>[(x:5,y:6),(x:5,y:6)]</code> is encoded as <code>;;x:5,y:6;*2;</code><br/>
+<code>[(a:5,b:(x:6,y:7)),(a:5,b:(x:6,y:8))</code> is encoded as <code>;;a:5,b:;x:6,y:7;;,;b:;x:6,y:8;;;</code></li>
+</ul></section>
+<section data-kind="input"><p>Input consists of a sequence of problems. Each problem starts with a line with a positive integer N. This is followed by a line with a Pact encoded string of length no greater than 1,000 characters. There are then N lines, each with a test. Tests are data accesses – a ‘v’ character followed by zero or more indices or field selectors. For example:</p>
+<pre>
+v v[0].x v.x.name v.x.arr[5].str</pre>
+<p>Index values are always integer literals i: 0&lt;=i&lt;=100. Test data accesses always reach strings or integers – they never refer to entire arrays or records. You may assume that test data accesses always correctly match the structure encoded. You may also assume that the total number of string and integer values in a data structure is no greater than 1000. End of input is signalled by an N value of zero.</p></section>
+<section data-kind="output"><p>For each problem, output a line with the text “Problem n” where n is the problem number 1, 2, … This should be followed by N lines giving the string or integer accessed by the test.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+&quot;Say \&quot;Hello\&quot;&quot;
+v
+3
+;&quot;red&quot;,&quot;green&quot;,&quot;blue&quot;;
+v[0]
+v[1]
+v[2]
+4
+;;x:5,y:6;*2;
+v[0].x
+v[0].y
+v[1].x
+v[1].y
+0
+</pre>
+<pre data-kind="sample-output">Problem 1
+Say &quot;Hello&quot;
+Problem 2
+red
+green
+blue
+Problem 3
+5
+6
+5
+6
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; New Zealand Programming Contest &gt; NZPC 2015 O번</p></section>
+</article>

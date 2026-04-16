@@ -1,0 +1,29 @@
+<article data-problem-id="29937" data-locale="en">
+<h1 data-kind="title">29937. Broken Address Bus</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The memory in Juku's computer has $N$ cells, addressed by numbers $0 \ldots N-1$. To read the value from a cell, you first have to put the cell's address on the <em>address bus</em>. The address bus consists of $16$ parallel wires---one for each bit of the address. E.g., to read the value at the address $19$, you first write $19$ out in binary---$19 = 2^4 + 2^1 + 2^0 = (10011)_2$---and then put voltage on wires $4$, $1$, and $0$. To read from the address $0$, you don't put voltage on any of the wires.</p>
+<p>However, some wires are broken---when you put voltage on any of them, the memory chip will not register it. E.g, if the wire $0$ is broken, you cannot read from the address $7 = 2^2 + 2^1 + 2^0$ because it requires voltage on the wire $0$. On the other hand, you still can read from $6 = 2^2 + 2^1$.</p>
+<p>Given the contents of the memory and the set of all intact wires, compute the sum of all the values you can read.</p></section>
+<section data-kind="input"><p>The first line of input contains $N$ ($1 \le N \le 2^{16}$), the number of values in memory, and $Q$ ($1 \le Q \le 10^5$), the number of queries. The next $N$ lines contain the values in memory cells, from $0$ to $N-1$, one per line. Each value is a non-negative integer not larger than $10^9$. The last $Q$ lines contain the queries. Each query gives the address $X_i$ ($0 \le X_i &lt; 2^{16}$) that you get when you put voltage on all the wires that are not broken.</p></section>
+<section data-kind="output"><p>The output must contain $Q$ lines, each with the answer to the corresponding query: the sum of the values that can be read from the memory if the set of working address bus wires is as given in the query parameter $X_i$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+10
+7
+1
+0
+15
+2
+</pre>
+<pre data-kind="sample-output">10
+18
+11
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the query '0', all wires are broken, and only the value $10$ at address $0$ is readable.</p>
+<p>In the query '15', the first $4$ wires are working and all values are readable.</p>
+<p>In the last query, only the values $10$ and $1$ are readable.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2018-19 &gt; Open Competition 4번</p></section>
+</article>

@@ -1,0 +1,67 @@
+<article data-problem-id="26851" data-locale="en">
+<h1 data-kind="title">26851. Bicycle Tour</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are N junctions in Jakarta (numbered from 1 to N) that are connected by M bidirectional roads such that from any junction you can reach any other junctions by going through one or more roads. The i<sup>th</sup> junction has a height of H<sub>i</sub>.</p>
+<p>Ahmad loves to cycle, especially on flat roads. He argues that you need more power to cycle if the road is uphill or downhill. Specifically, to cycle on a road connecting junction i and junction j, you will require a power of |H<sub>i</sub> − H<sub>j</sub>|. The required power to cycle a set of roads is equal to the highest required power to cycle each of those roads. For example, let there be 3 roads where each requires a power of 10, 12, and 7 to cycle, then the required power to cycle through all those roads is max(10, 12, 7) = 12.</p>
+<p>A cycling route from junction i is defined as a tour that starts at junction i, going to one or more other junctions while not using the same road more than once, and ends at the same junction i.</p>
+<p>Ahmad would like to find a cycling route from each junction that has a minimum required power, and that is your task in this problem. For each junction, you need to output the required power of a cycling route from that junction that has the minimum required power. There might be a case where a cycling route from a junction is not possible; in such a case, the output should be −1 for the respective junction.</p>
+<p>For example, let N = 8, H<sub>1..8</sub> = {5, 2, 7, 0, 10, 6, 6, 6}, M = 11, and the roads be shown in the following figure. The label on each node indicates the junction number while the number on each edge indicates the required power to cycle through that road. Notice that the required power to cycle through each road can be obtained from the given H<sub>1..8</sub>.</p>
+<p><img alt="" src="./assets/26851/fed02fdc-097e-421f-9c0e-5f648e0e6748"/></p>
+<p>The following are the cycling routes with the minimum required power from each junction:</p>
+<ul>
+<li>Junction 1: 1 → 2 → 7 → 6 → 1, with a required power of 4.</li>
+<li>Junction 2: 2 → 1 → 6 → 7 → 2, with a required power of 4.</li>
+<li>Junction 3: 3 → 2 → 1 → 3, with a required power of 5.</li>
+<li>There is no possible cycling route from junction 4.</li>
+<li>Junction 5: 5 → 3 → 1 → 2 → 5, with a required power of 8.</li>
+<li>Junction 6: 6 → 7 → 8 → 6, with a required power of 0.</li>
+<li>Junction 7: 7 → 8 → 6 → 7, with a required power of 0.</li>
+<li>Junction 8: 8 → 6 → 7 → 8, with a required power of 0.</li>
+</ul></section>
+<section data-kind="input"><p>Input begins with a line containing two integers N M (2 ≤ N ≤ 100 000; N − 1 ≤ M ≤ 200 000) representing the number of junctions and the number of bidirectional roads, respectively. The second line contains N integers H<sub>i</sub> (0 ≤ H<sub>i</sub> ≤ 10<sup>9</sup>) representing the height of the i th junction. The next M lines, each contains two integers u<sub>i</sub> v<sub>i</sub> (1 ≤ u<sub>i</sub> &lt; v<sub>i</sub> ≤ N) representing a bidirectional road connecting junction u<sub>i</sub> and v<sub>i</sub>. It is guaranteed that from any junction you can reach any other junctions by going through one or more roads. It is also guaranteed that for any pairs of junctions (u, v), there is at most one bidirectional road connecting junction u and junction v.</p></section>
+<section data-kind="output"><p>Output contains N integers in a line each separated by a single space. The i<sup>th</sup> integer represents the required power of a cycling route from junction i with the minimum required power. If there is no possible cycling route from junction i, then the i<sup>th</sup> integer is -1.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 11
+5 2 7 0 10 6 6 6
+1 2
+1 3
+2 3
+2 4
+2 5
+2 7
+3 5
+1 6
+6 7
+6 8
+7 8
+</pre>
+<pre data-kind="sample-output">4 4 5 -1 8 0 0 0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 5
+10 20 30 40
+1 2
+1 3
+1 4
+2 3
+3 4
+</pre>
+<pre data-kind="sample-output">20 20 20 30
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 4
+72 35 22 49 108
+1 2
+2 3
+3 4
+4 5
+</pre>
+<pre data-kind="sample-output">-1 -1 -1 -1 -1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Jakarta &gt; The 2021 ICPC Asia Jakarta Regional Contest B번</p></section>
+</article>

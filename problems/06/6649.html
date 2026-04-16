@@ -1,0 +1,38 @@
+<article data-problem-id="6649" data-locale="en">
+<h1 data-kind="title">6649. Tree Insertions</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>All modern banks employ information systems to process their data. The amount of data is enormous. Imagine all the transactions, payments, e-banking, web services, etc. Therefore, advanced data structures must be used to store the data and allow to access them very quickly.</p>
+<p>A Binary Search Tree (BST) is one example of such a data structure It holds a collection of values with some comparison operation that provides linear ordering on these values.</p>
+<p>BST consists of nodes, each of them contains one value and has at most two subnodes: left and right (BST is a binary tree). The left subtree always contains only values strictly less than the node value, the right subtree only values greater than or equal to the node value.</p>
+<p>As a consequence, values may easily be looked up by traversing the tree recursively. We begin with the root node and compare its value with the value we are searching for. Depending on the result, we descend either into the left or into the right subtree, but we never need to walk through both.</p>
+<p>If we want to insert values to an existing tree, the procedure is also simple. The first value (when the tree is empty) is always put as the root. If the tree already exists, we start with the root node and traverse the tree recursively, as in the case of searching. When the traversal leads us to a missing subnode, we create a new leaf node at that position and assign it the new value.</p>
+<p>The figures below show the tree after subsequently adding the following sequence of numbers: 3, 4, 3, 5, 4, 1, and 2.</p>
+<p><img alt="" src="./assets/6649/5c02a702-bc50-4743-b48b-896eaf4963a3.png"/></p>
+<p>You may notice that different permutations of the same numbers will often result in the same BST. For example, the tree from the fifth figure above may be constructed by three different input sequences:</p>
+<ul>
+<li>3, 4, 3, 5, 4</li>
+<li>3, 4, 5, 4, 3</li>
+<li>3, 4, 5, 3, 4</li>
+</ul>
+<p>Interesting, isn’t it? Your task is to compute how many different permutations are there that will result into the same BST.</p></section>
+<section data-kind="input"><p>The input will consist of several trees, each of them specified on two lines. The first line contains a single integer N (1 ≤ N ≤ 100), the number of values in the tree. The second line contains N values separated by a space. These values, if inserted in the given order, form a BST to be examined. All values will be between 0 and 1 000.</p>
+<p>The last tree is followed by a line containing a single zero.</p></section>
+<section data-kind="output"><p>For each tree, output the total number of different permutations that would generate the same Binary Search Tree. As you may notice in the Sample Output, this number may exceed 2<sup>32</sup>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+3 4 3 5 4
+7
+3 4 3 5 4 1 2
+31
+16 8 24 4 12 20 28 2 6 10 14 18 22 26 30 1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31
+0
+</pre>
+<pre data-kind="sample-output">3
+45
+74836825861835980800000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2008 I번</p></section>
+</article>

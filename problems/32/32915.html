@@ -1,0 +1,47 @@
+<article data-problem-id="32915" data-locale="en">
+<h1 data-kind="title">32915. Definitely Not Chess</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="15" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Your task is to checkmate the black king using the white king, a camel, and a wazir.</p>
+<p>The camel (represented by an inverted knight symbol) is a chess piece that moves in an elongated knight's move: three squares in one direction (one more than a knight) and one square in the other. The wazir (represented by an inverted rook symbol) always moves to an adjacent square along a rank or file, in other words, makes rook moves of length 1. The king moves as in regular chess: to any adjacent square along a rank, file, or diagonal.</p>
+<p>Below are the possible moves of all pieces from the <code>e4</code> square. Squares reachable in one move are marked by a cross.</p>
+<p><img alt="" src="./assets/32915/c7df34a9-070d-4686-98ee-cb6bdf110854"/></p>
+<p>The rule of declaring a draw after $50$ moves does not apply.</p></section>
+<section data-kind="input"><p>The first line contains an integer $t$: the number of test cases ($1 \leq t \leq 2 \cdot 10^6$). Then $t$ test cases follow.</p>
+<p>Each test case is given on a separate line in the following format: squares of the white king, black king, white camel, and white wazir in algebraic notation, followed by a letter "<code>w</code>" or "<code>b</code>" indicating whether it is White's or Black's turn, respectively. Algebraic notation for chessboard squares consists of two characters: a file number encoded by a letter from "<code>a</code>" to "<code>h</code>", and a rank number encoded by a digit from "<code>1</code>" to "<code>8</code>". Ranks are numbered from bottom to top, and files from left to right, as shown in the pictures.</p>
+<p>In each test case:</p>
+<ul>
+<li>All pieces are on distinct squares.</li>
+<li>The player that is not to move is not in check.</li>
+<li>The game is not over, meaning there cannot be a stalemate or a checkmate on the board.</li>
+</ul></section>
+<section data-kind="output"><p>For each test case, print the evaluation of the position on a separate line. The evaluation of the position should be either the number <code>0</code> if the position is drawn, or the character "<code>\#</code>" immediately followed by the minimum number of moves required to guarantee a checkmate.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+f3 f1 f4 g2 w
+f3 f1 e1 g2 b
+a1 c3 e5 h8 b
+</pre>
+<pre data-kind="sample-output">#1
+0
+#66
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The positions in the example look as follows:</p>
+<p><img alt="" src="./assets/32915/47642519-b841-41d2-8b9d-4519fdfc771e"/></p>
+<p>This problem assumes the following standard chess rules and concepts:</p>
+<ul>
+<li>Players alternate moves: one for black and the other for white pieces.</li>
+<li>During their turn, a player must choose one of their pieces and make a move with it.</li>
+<li>It is forbidden to move pieces to squares occupied by pieces of the same color.</li>
+<li>Moving to a square occupied by a piece of the opposite color is called <em>capturing</em>. The captured piece is removed from the game.</li>
+<li><em>Check</em> is a state when one of the pieces can move to the square occupied by the king of the opposing color.</li>
+<li>A player is forbidden from making a move that puts their king in check at the end of the turn.</li>
+<li>A state where the player with the turn has no valid moves and their king is <strong>not</strong> in check is called <em>stalemate</em> and results in a draw.</li>
+<li>A state where the player with the turn is in check and has no valid moves is called <em>checkmate</em> and is declared a victory for their opponent. In this problem, only White can achieve a victory.</li>
+<li>When counting the number of moves until checkmate, only the moves of the checkmating side are considered.</li>
+<li>Positions from which the game could proceed indefinitely with optimal play are considered drawn in this problem.</li>
+</ul></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; ICPC 2024-2025 Northwestern Russia Qualification N번</p></section>
+</article>

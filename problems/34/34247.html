@@ -1,0 +1,31 @@
+<article data-problem-id="34247" data-locale="en">
+<h1 data-kind="title">34247. Migrations</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span><span data-kind="tag" data-tag="two-steps"></span></header>
+<section data-kind="description"><p>The Natural History Museum is investigating the migration patterns of dinosaurs in Bolivia. Paleontologists have discovered dinosaur footprints at $N$ different sites, numbered from $0$ to $N - 1$ in order of decreasing age: site $0$ contains the oldest footprints, while site $N - 1$ holds the youngest.</p>
+<p>The dinosaurs migrated to each site (except site $0$) from a specific, older site. For every site $i$ such that $1 \leq i \leq N - 1$, there exists exactly one older site $P[i]$ (with $P[i] &lt; i$) such that some dinosaurs migrated directly from site $P[i]$ to site $i$. A single older site may have been the source of migrations to multiple younger sites.</p>
+<p>The paleontologists model each migration as an <strong>undirected connection</strong> between sites $i$ and $P[i]$. Note that for any two distinct sites $x$ and $y$, it is possible to travel from $x$ to $y$ by traversing a sequence of connections. The <strong>distance</strong> between sites $x$ and $y$ is defined as the minimum number of connections required to travel from $x$ to $y$.</p>
+<p>For example, the following image displays a case with $N = 5$ sites, where $P[1] = 0$, $P[2] = 1$, $P[3] = 2$, and $P[4] = 2$. One can travel from site $3$ to site $4$ through $2$ connections, so the distance between them is $2$.</p>
+<p><img alt="" src="./assets/34247/eece0a24-1599-4426-8da4-23f5c970df1e"/></p>
+<p>The Museum aims to identify a pair of sites with the maximum possible distance.</p>
+<p>Note that the pair is not necessarily unique: for instance, in the example above, both pairs $(0, 3)$ and $(0, 4)$ have a distance of $3$, which is the maximum. In such cases, any of the pairs attaining the maximum distance is considered valid.</p>
+<p>Initially, the values of $P[i]$ are <strong>not</strong> known. The Museum sends a research team to visit the sites $1, 2, \ldots, N-1$, in order. Upon reaching each site $i$ ($1 \leq i \leq N-1$), the team performs both of the following actions:</p>
+<ul>
+<li>Determines the value of $P[i]$, that is, the source of migration to site $i$.</li>
+<li>Decides whether to send <strong>one</strong> message to the Museum or not to send any message from this site, based on the previously gathered information.</li>
+</ul>
+<p>Messages are transmitted via an expensive satellite communication system, so each message must be an integer between $1$ and $20\,000$, inclusive. Additionally, the team is allowed to send <strong>at most $50$ messages</strong> in total.</p>
+<p>Your task is to implement a strategy, through which:</p>
+<ul>
+<li>The research team selects the sites from which messages are sent, along with the value of each message.</li>
+<li>The Museum can determine a pair of sites with the maximum distance, based solely on the messages received from each site, knowing from which sites these messages were sent.</li>
+</ul>
+<p>Sending large numbers through the satellite is costly. Your score will depend on both the highest integer sent and the total number of messages transmitted.</p></section>
+<section data-kind="constraint"><ul>
+<li>$N = 10\,000$</li>
+<li>$0 \leq P[i] &lt; i$ for each $i$ such that $1 \leq i \leq N-1$.</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2025 &gt; Day 2 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

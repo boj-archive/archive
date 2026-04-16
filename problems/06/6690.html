@@ -1,0 +1,44 @@
+<article data-problem-id="6690" data-locale="en">
+<h1 data-kind="title">6690. Formatting Text</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Writing e-mails is fun, but, unfortunately, they often do not look very nice, mainly because not all lines have the same lengths. Summit representatives want to sent nicely formatted e-mails and your task is to write an e-mail formatting program for them.</p>
+<p>The easiest way to perform this task would be to insert more spaces between the words in lines which are too short. But this is not the best way. Consider the following example: </p>
+<pre>
+****************************
+This is the example you are
+actually considering.</pre>
+<p>Let us assume that we want to get lines as long as the row of stars. Then, by simply inserting spaces, we would get</p>
+<pre>
+****************************
+This is the example you  are
+actually        considering.</pre>
+<p>But this looks rather odd because of the large gap in the second line. By moving the word "are" from the first to the second line, we get a better result: </p>
+<pre>
+****************************
+This  is  the  example   you
+are  actually   considering.</pre>
+<p>Of course, this has to be formalized. To do this, we assign a badness to each gap between words. The badness assigned to a gap of n spaces is (n-1)2. The goal of the program is to minimize the sum of all badnesses. For example, the badness of the first example is 1 + 72 = 50, whereas the badness of the second one is only 1 + 1 + 1 + 4 + 1 + 4 = 12.</p>
+<p>In the output, every line should start and end with a word. I.e., there cannot be a gap at the beginning or at the end of a line. The only exception to this are the lines that contain a single word only. You can output such lines provided that the word is put at the beginning of the line. A badness of 500 is assigned to such a line if it is shorter than it should be. Of course, in this case, the length of the line is simply the length of the single word.</p></section>
+<section data-kind="input"><p>The input file contains a text consisting of several paragraphs. Each paragraph is preceded by a line containing a single integer N, the desired width of the paragraph, 1 &lt;= N &lt;= 80. Paragraphs consist of zero or more lines which contain one or more words each. Words consist of characters with ASCII codes between 33 and 126, inclusive, and are separated by spaces (possibly more than one). No word will be longer than the desired width of the paragraph. The total length of all words of one paragraph will not be more than 10000 characters. No line will be longer than 100 characters.</p>
+<p>Each paragraph is terminated by exactly one blank line. There is no limit on the number of paragraphs in the input file. The input file will be terminated by a paragraph description starting with N = 0. This paragraph should not be processed.</p></section>
+<section data-kind="output"><p>For each paragraph, find the formatting with the lowest possible badness and output the sentence "Minimal badness is B." where B is the badness of the best possible formatting.</p>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">28
+This   is   the   example   you   are
+actually considering.
+
+25
+Writing e-mails is fun, and with this program,
+they even look nice.
+
+0
+</pre>
+<pre data-kind="sample-output">Minimal badness is 12.
+Minimal badness is 14.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2002 F번</p></section>
+</article>

@@ -1,0 +1,91 @@
+<article data-problem-id="29907" data-locale="en">
+<h1 data-kind="title">29907. Veenus</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Veenusel on hierarhiline haldusjaotus: planeet on jagatud regioonideks, iga regioon võib olla jagatud alamregioonideks, iga alamregiooon omakorda alam-alamregioonideks j.n.e. Kokku on planeedil $N$ haldusüksust, mis on nummerdatud $1 \ldots N$, kusjuures haldusüksus number $1$ on terve planeet. Seega moodustab Veenuse haldusjaotus puu, mille juurtipu tähis on $1$.</p>
+<p>Veenusel on ka palju vulkaane ja selle elanikud on pidevas mures võimalike pursete pärast. Sellepärast on igas haldusüksuses spetsiaalne vulkaanilise aktiivsuse tagajärgedega võitlemise keskus. Keskus aktiveerub, kui üksuses kuulutatakse välja kõrge ohutase. Huvitaval kombel on võimalik, et mingis haldusüksuses on ohutase kõrge, kuigi kõigis selle alamüksustes on ohutase madal.</p>
+<p>Kui korraga on aktiivsed mitu vulkaanilise aktiivsuse tagajärgedega võitlemise keskust, tuleb nende tegevust koordineerida. Selleks määratakse olukorda juhtima kõige väiksem haldusüksus, mis sisaldab kõiki kõrge ohutasemega haldusüksusi. Iga haldusüksus loetakse kõigist oma alam\-üksustest rangelt suuremaks, isegi kui tal on ainult üks alamüksus.</p>
+<p>Vulkaaniline aktiivsus on väga muutuv, sellepärast on vaja programmi, mis saab teateid selle kohta, kui mõnes haldusüksuses on ohutase muutunud madalast kõrgeks või kõrgest madalaks, ja leiab iga sellise teate järel, milline haldusüksus nüüd olukorda juhtima peaks.</p></section>
+<section data-kind="input"><p>Sisendi esimesel real on Veenuse haldusüksuste arv $N$ ($1 \le N \le 10^5$).</p>
+<p>Järgmisel $N$ real on igaühel ühe haldusüksuse kirjeldus. Real number $1 + i$ on kõigepealt haldusüksuse $i$ alamüksuste arv $K_i$ ($0 \le K_i \le N - 1$) ja selle järel $K_i$ täisarvu $A_{i,j}$ ($1 \le A_{i,j} \le N$), mis näitavad, et haldusüksused $A_{i,1}, A_{i,2}, \ldots, A_{i,K_i}$ on üksuse $i$ alamüksused.</p>
+<p>Järgmisel real on teadete arv $Q$ ($1 \le Q \le 10^5$).</p>
+<p>Selle järel järgmisel $Q$ real on igaühel ühe teate kirjeldus: täisarvud $T_i$ ja $V_i$ ($1 \le T_i \le 2$, $1 \le V_i \le N$), kust $T_i = 1$ tähendab, et haldusüksuses $V_i$ muutus ohutase madalast kõrgeks, ja $T_i = 2$, et üksuse $V_i$ ohutase muutus kõrgest madalaks.</p>
+<p>Võib eeldada, et alguses on kõigi haldusüksuste ohutase madal ja et sisendandmed on kooskõlalised (kui mingi üksuse kohta tuleb ohutaseme kõrgeks muutumise teade, siis enne oli selle üksuse ohutase madal, ja vastupidi).</p></section>
+<section data-kind="output"><p>Väljastada täpselt $Q$ rida, igale reale üks täisarv. Väjundi reale $i$ väljastada sisendi real $N + 2 + i$ kirjeldatud teate järel olukorda juhtiva haldusüksuse number. Kui kõigis haldusüksustes on ohutase madal, väljastada arv $0$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+2 2 3
+2 4 5
+2 6 7
+0
+0
+0
+0
+10
+1 1
+2 1
+1 4
+1 5
+1 6
+1 7
+2 5
+2 4
+2 7
+1 3
+</pre>
+<pre data-kind="sample-output">1
+0
+4
+2
+1
+1
+1
+3
+6
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+1 2
+1 4
+0
+1 3
+4
+1 4
+1 3
+1 1
+2 1
+</pre>
+<pre data-kind="sample-output">4
+4
+1
+4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+4 2 3 4 5
+0
+0
+0
+0
+6
+1 2
+1 3
+2 2
+1 5
+1 2
+2 5
+</pre>
+<pre data-kind="sample-output">2
+1
+3
+1
+1
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2020-21 &gt; First Selection Competition 3번</p></section>
+</article>

@@ -1,0 +1,63 @@
+<article data-problem-id="14076" data-locale="ko">
+<h1 data-kind="title">14076. 선인장 선물</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1.5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>오늘은 승현이의 생일이다.</p>
+<p>석환이는 생일 선물로 승현이에게 선인장 그래프를 선물했다.</p>
+<p>선인장 그래프는 N개의 정점과 M개의 간선으로 이루어진 그래프로, 모든 간선이 많아야 하나의 단순 사이클에 속한다는 성질을 가지고 있다. 시작점과 끝점을 제외하고, 경로 상에 속한 모든 정점이 서로 다른 경로를 단순 사이클이라 부른다. 정점의 집합이 같은 단순 사이클은 하나의 단순 사이클로 생각한다.<strong> 일반적으로 선인장 그래프는 연결 그래프로 정의되지만, 이 문제에서는 그렇지 않아도 된다.</strong></p>
+<p>승현이는 생일 선물로 선인장 그래프를 받은 것이 너무 기쁜 나머지, 현관문을 잠그지 않고 잠들어 버렸다. 이 소식을 들은 도둑 재현이는 승현이의 집에 쳐들어가서 선인장 그래프를 훔쳤다. </p>
+<p><span>재현이가 </span><span>승현이의 생일 선물을 훔쳐온 이유는 무엇일까? 바로 여러분들에게 문제를 내기 위해서이다. 여러분들은 입력으로 재현이가 훔쳐온 선인장 그래프를 받아서, 해당 그래프의 길이 i (1 ≤ i ≤ N) 의 단순 경로의 개수를 모두 세야 한다. 경로 상에 속한 모든 정점이 서로 다른 경로를 단순 경로라 정의하며, 단순 경로의 길이는, 단순 경로에 속한 정점의 개수로 정의된다. </span></p>
+<p>승현이는 재현이를 경찰에 신고했고, 재현이는 감옥에 가게 되었다. 불쌍한 재현이를 생각해서라도, 빨리 이 문제를 풀어주자.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 선인장의 정점의 수 N, 간선의 수 M이 주어진다.  (1 ≤ N ≤ 4000, 0 ≤ M ≤ 100 000)</p>
+<p>이후 M개의 줄에 서로 다른 P개의 간선이 주어진다.  (1 ≤ x &lt; y ≤ N)</p></section>
+<section data-kind="output"><p>N개의 줄에 길이 i의 단순 경로의 수를 1000000007로 나눈 나머지를 출력하라.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2
+1 2
+2 3
+</pre>
+<pre data-kind="sample-output">3 4 2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 3
+1 3
+2 3
+1 2
+</pre>
+<pre data-kind="sample-output">3 6 6
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>1번 예제에서, </p>
+<p>길이 1의 단순 경로 : {1}, {2}, {3}</p>
+<p>길이 2의 단순 경로 : {1, 2}, {2, 3}, {2, 1}, {3, 2}</p>
+<p>길이 3의 단순 경로 : {1, 2, 3}, {3, 2, 1}</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; The Croatian Programming Contest &gt; CPC 2015 D번</p><ul><li>문제를 번역한 사람: koosaga</li></ul></section>
+<section data-kind="translation" lang="cr" hidden>
+<h1 data-kind="title">Lutrija</h1>
+<section data-kind="description"><p>Mirko je postao ovisan o najnovijoj igri na sreću zvanoj Pogodi niz. Igra se odvija u dvama koracima:</p>
+<ol>
+<li>Mirko odlazi u najbližu poslovnicu lutrije i uplaćuje listić na kojem navodi jedan niz brojeva.</li>
+<li>Na kraju dana lutrija iz bubnja punog nizova izvlači jedan, dobitni, niz.</li>
+</ol>
+<p>Naravno, Mirko je osvojio milijunsku nagradu ako je izvučen baš onaj niz koji je on napisao na uplaćeni listić toga dana. Mirkov kum Slavko radi u lutriji te mu je odlučio pomoći tako što će mu reći kakvi se nizovi nalaze u bubnju. Naime, niz se nalazi u bubnju ako i samo ako ima sljedeća svojstva:</p>
+<ul>
+<li>niz se sastoji samo od prirodnih brojeva iz intervala [1, N]</li>
+<li>svi brojevi u nizu međusobno su različiti</li>
+<li>svaka dva uzastopna broja u nizu nalaze se na popisu dopuštenih parova brojeva</li>
+</ul>
+<p>Popis dopuštenih parova brojeva je neki skup neuređenih parova brojeva iz intervala [1, N].</p>
+<p>Trijumvirat nizova definiramo kao skup triju različitih nizova takvih da:</p>
+<ul>
+<li>prvi broj u svim nizovima je isti (označimo ga s a)</li>
+<li>posljednji broj u svim nizovima je isti (označimo ga s b)</li>
+<li>ne postoji drugi broj osim a i b koji se nalazi u više od jednom od tih nizova</li>
+</ul>
+<p>Slavko je Mirku nabavio popis dopuštenih parova brojeva i Mirko se ugodno iznenadio kad je vidio da je popis takav da je u bubnju nemoguće pronaći nizove koji čine trijumvirat!</p>
+<p>Mirko će sutra uplatiti listiće sa svim nizovima koji se nalaze u bubnju kako bi sigurno osvojio nagradu. No prije toga želi znati isplati li mu se to uopće. Cijena uplate listića ovisi o duljini niza brojeva na njemu pa Mirka za svaki L iz intervala [1, N] zanima koliko postoji različitih nizova duljine L u bubnju. On je to već uspio izračunati pa mu je za provjeru točnosti dovoljan samo ostatak koji svaki od tih brojeva daje pri dijeljenju s 1 000 000 007. Pomozite mu! </p></section>
+<section data-kind="input"><p>Prvi red sadrži prirodni broj N (1 ≤ N ≤ 4000) i broj P (0 ≤ P ≤ 100 000) - duljinu popisa dopuštenih parova. U sljedećih P redaka nalaze se po dva različita broja x i y (1 ≤ x &lt; y ≤ N). Svaki par brojeva će se na popisu pojaviti najviše jednom. </p></section>
+<section data-kind="output"><p>Izlaz se sastoji od jednog reda s N brojeva. L-ti broj predstavlja broj različitih nizova duljine L modulo 1 000 000 007. </p></section>
+<section data-kind="hint"><p>Nizovi duljine jedan su: {1}, {2} i {3}. Nizovi duljine dva su: {1, 2}, {2, 3}, {2, 1}, {3, 2}, a nizovi duljine tri su: {1, 2, 3} i {3, 2, 1}. </p></section>
+</section>
+</article>

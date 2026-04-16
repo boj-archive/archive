@@ -1,0 +1,70 @@
+<article data-problem-id="17543" data-locale="en">
+<h1 data-kind="title">17543. Bracket Sequence</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/17543/dd83fdbf-d705-4dfc-8359-bded2ec370a5"/>Two great friends, Eddie John and Kris Cross, are attending the Brackets Are Perfection Conference. They wholeheartedly agree with the main message of the conference and they are delighted with all the new things they learn about brackets.</p>
+<p>One of these things is a bracket sequence. If you want to do a computation with + and ×, you usually write it like so:</p>
+<p>(2 × (2 + 1 + 0 + 1) × 1) + 3 + 2.</p>
+<p>The brackets are only used to group multiplications and additions together. This means that you can remove all the operators, as long as you remember that addition is used for numbers outside any parentheses! A bracket sequence can then be shortened to</p>
+<p>( 2 ( 2 1 0 1 ) 1 ) 3 2.</p>
+<p>That is much better, because it saves on writing all those operators. Reading bracket sequences is easy, too. Suppose you have the following bracket sequence</p>
+<p>5 2 ( 3 1 ( 2 2 ) ( 3 3 ) 1 ).</p>
+<p>You start with addition, so this is the same as the following:</p>
+<p>5 + 2 + ( 3 1 ( 2 2 ) ( 3 3 ) 1 ).</p>
+<p>You know the parentheses group a multiplication, so this is equal to</p>
+<p>5 + 2 + (3 × 1 × ( 2 2 ) × ( 3 3 ) × 1).</p>
+<p>Then there is another level of parentheses: that groups an operation within a multiplication, so the operation must be addition.</p>
+<p>5 + 2 + (3 × 1 × (2 + 2) × (3 + 3) × 1) = 5 + 2 + (3 × 1 × 4 × 6 × 1) = 5 + 2 + 72 = 79.</p>
+<p>Since bracket sequences are so much easier than normal expressions with operators, it should be easy to evaluate some big ones. We will even allow you to write a program to do it for you.</p>
+<p>Note that ( ) is not a valid bracket sequence, nor a subsequence of any valid bracket sequence.</p></section>
+<section data-kind="input"><ul>
+<li>One line containing a single integer 1 ≤ n ≤ 3 · 10<sup>5</sup>.</li>
+<li>One line consisting of n tokens, each being either (, ), or an integer 0 ≤ x &lt; 10<sup>9</sup> + 7. It is guaranteed that the tokens form a bracket sequence.</li>
+</ul></section>
+<section data-kind="output"><p>Output the value of the given bracket sequence. Since this may be very large, you should print it modulo 10<sup>9</sup> + 7.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+2 3
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8
+( 2 ( 2 1 ) ) 3
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+( 12 3 )
+</pre>
+<pre data-kind="sample-output">36
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">6
+( 2 ) ( 3 )
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">6
+( ( 2 3 ) )
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">11
+1 ( 0 ( 583920 ( 2839 82 ) ) )
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2019 Preliminaries B번</p><ul><li>문제를 만든 사람: Timon Knigge</li></ul></section>
+</article>

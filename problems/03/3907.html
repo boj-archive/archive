@@ -1,0 +1,103 @@
+<article data-problem-id="3907" data-locale="ko">
+<h1 data-kind="title">3907. 정육면체 8퍼즐</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>8개 주사위가 3*3 보드에 놓여져 있는 게임이 있다. (한 칸은 비어져 있다)</p>
+<p>주사위의 각 면은 세가지 색상으로 색칠되어 있다. 만약 주사위의 인접한 칸이 비어있다면, 주사위를 그 칸으로 굴릴 수 있다.</p>
+<p>이 퍼즐의 규칙은 다음과 같다.</p>
+<p>1. 모든 주사위의 색상은 다음과 같이 색칠되어져 있다. 마주보는 면은 같은 색상이다.</p>
+<p><img alt="" src="./assets/3907/de6bbae1-ef04-4d87-a2bf-581c2831aa37.png"/></p>
+<p>2. 3*3 보드 중 한 칸은 비어져있으며, 나머지 칸은 주사위가 채워져 있다. 보드의 초기 상태는 아래 그림과 같다. 보드의 각 칸은 x, y좌표로 표시할 수 있고, 비어있는 칸은 다를 수도 있다.</p>
+<p><img alt="" src="./assets/3907/54dc604d-6de2-4dbc-83c2-6f2dab690c7f.png"/></p>
+<p>3. 주사위는 인접한 칸 중 비어있는 칸으로 굴릴 수 있다. 이렇게 굴리게 된다면, 원래 주사위가 있던 칸은 비어있게 된다.</p>
+<p><img alt="" src="./assets/3907/f2855c9b-783d-446f-939b-38593e0bafeb.png"/></p>
+<p>4. 퍼즐을 푸는 경우는 주사위의 윗 면이 문제에 주어진 색상대로 되는 것이다.</p>
+<p>제일 처음에 퍼즐의 비어있는 칸과, 퍼즐의 목표 색상이 주어졌을 때, 퍼즐을 푸는데 필요한 굴림의 최소 회수를 출력하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 테스트 케이스가 여러 개 주어진다. 각 테스트 케이스의 첫째 줄에는 퍼즐 초기 상태의 빈 칸의 좌표가 주어진다. 다음 3개 줄에는 퍼즐의 목표 색상이 주어진다. 이 색상은 B, W, R, E 중 하나이고, B는 Blue, W는 White, R은 Red, E는 빈 칸이다. E는 반드시 1개만 주어진다.</p>
+<p>테스트 케이스의 끝은 빈 칸의 좌표가 0 0인 경우이다.</p>
+<p>테스트 케이스는 16개보다 작다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서 퍼즐을 푸는데 필요한 굴림의 최솟값을 출력한다. 만약, 이 값이 30을 넘거나 퍼즐을 풀 수 없다면 -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 2
+W W W
+E W W
+W W W
+2 1
+R B W
+R W W
+E W W
+3 3
+W B W
+B R E
+R B R
+3 3
+B W R
+B W R
+B E R
+2 1
+B B B
+B R B
+B R E
+1 1
+R R R
+W W W
+R R E
+2 1
+R R R
+B W B
+R R E
+3 2
+R R R
+W E W
+R R R
+0 0
+</pre>
+<pre data-kind="sample-output">0
+3
+13
+23
+29
+30
+-1
+-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2006 in Yokohama C번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Cubic Eight-Puzzle</h1>
+<section data-kind="description"><p>Let's play a puzzle using eight cubes placed on a 3 x 3 board leaving one empty square.</p>
+<p>Faces of cubes are painted with three colors. As a puzzle step, you can roll one of the cubes to the adjacent empty square. Your goal is to make the specified color pattern visible from above by a number of such steps.</p>
+<p>The rules of this puzzle are as follows.</p>
+<p>1. Coloring of Cubes: All the cubes are colored in the same way as shown in Figure 3. The opposite faces have the same color.</p>
+<p><img alt="" src="./assets/3907/de6bbae1-ef04-4d87-a2bf-581c2831aa37.png"/></p>
+<p>Figure 3: Coloring of a cube</p>
+<p>2. Initial Board State: Eight cubes are placed on the 3 x 3 board leaving one empty square. All the cubes have the same orientation as shown in Figure 4. As shown in the figure, squares on the board are given x and y coordinates, (1, 1), (1, 2), ..., and (3, 3). The position of the initially empty square may vary.</p>
+<p> </p>
+<p><img alt="" src="./assets/3907/54dc604d-6de2-4dbc-83c2-6f2dab690c7f.png"/></p>
+<p>Figure 4: Initial board state</p>
+<p>3. Rolling Cubes: At each step, we can choose one of the cubes adjacent to the empty square and roll it into the empty square, leaving the original position empty. Figure 5 shows an example.</p>
+<p><img alt="" src="./assets/3907/f2855c9b-783d-446f-939b-38593e0bafeb.png"/></p>
+<p>4. Goal: The goal of this puzzle is to arrange the cubes so that their top faces form the specified color pattern by a number of cube rolling steps described above.</p>
+<p>Your task is to write a program that finds the minimum number of steps required to make the specified color pattern from the given initial state</p>
+<p> </p>
+<p> </p></section>
+<section data-kind="input"><p>The input is a sequence of datasets. The end of the input is indicated by a line containing two zeros separated by a space. The number of datasets is less than 16. Each dataset is formatted as follows.</p>
+<pre>
+x   y
+F<sub>11</sub> F<sub>21</sub> F<sub>31</sub>
+F<sub>12</sub> F<sub>22</sub> F<sub>32</sub>
+F<sub>13</sub> F<sub>23</sub> F<sub>33</sub>
+</pre>
+<p>The first line contains two integers x and y separated by a space, indicating the position (x, y) of the initially empty square. The values of x and y are 1, 2, or 3.</p>
+<p>The following three lines specify the color pattern to make. Each line contains three characters F<sub>1j</sub>, F<sub>2j</sub>, and F<sub>3j</sub>, separated by a space. Character F<sub>ij</sub> indicates the top color of the cube, if any, at position (i, j) as follows:</p>
+<p>B: Blue,<br/>
+W: White,<br/>
+R: Red,<br/>
+E: the square is Empty.</p>
+<p>There is exactly one `E' character in each dataset</p>
+<p> </p></section>
+<section data-kind="output"><p>For each dataset, output the minimum number of steps to achieve the goal, when the goal can be reached within 30 steps. Otherwise, output "-1" for the dataset.</p>
+<p> </p></section>
+</section>
+</article>

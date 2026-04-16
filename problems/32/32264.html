@@ -1,0 +1,34 @@
+<article data-problem-id="32264" data-locale="en">
+<h1 data-kind="title">32264. Tree</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>Consider a <strong>tree</strong> consisting of $N$ <strong>vertices</strong>, numbered from $0$ to $N - 1$. Vertex $0$ is called the <strong>root</strong>. Every vertex, except for the root, has a single <strong>parent</strong>. For every $i$, such that $1 ≤ i &lt; N$, the parent of vertex $i$ is vertex $P[i]$, where $P[i] &lt; i$. We also assume $P[0] = -1$.</p>
+<p>For any vertex $i$ ($0 ≤ i &lt; N$), the <strong>subtree</strong> of $i$ is the set of the following vertices:</p>
+<ul>
+<li>$i$,</li>
+<li>and any vertex whose parent is $i$,</li>
+<li>and any vertex whose parent's parent is $i$,</li>
+<li>and any vertex whose parent's parent's parent is $i$, and etc.</li>
+</ul>
+<p>The picture below shows an example tree consisting of $N = 6$ vertices. Each arrow connects a vertex to its parent, except for the root, which has no parent. The subtree of vertex $2$ contains vertices $2$, $3$, $4$ and $5$. The subtree of vertex $0$ contains all $6$ vertices of the tree and the subtree of vertex $4$ contains only vertex $4$.</p>
+<p><img alt="" src="./assets/32264/b0e686bd-544c-45a5-9a50-c7d1cabdccf1"/></p>
+<p>Each vertex is assigned a nonnegative integer <strong>weight</strong>. We denote the weight of vertex $i$ ($0 ≤ i &lt; N$) by $W[i]$.</p>
+<p>Your task is to write a program that will answer $Q$ queries, each specified by a pair of positive integers $(L,R)$. The answer to the query should be computed as follows.</p>
+<p>Consider assigning an integer, called a <strong>coefficient</strong>, to each vertex of the tree. Such an assignment is described by a sequence $C[0],\dots ,C[N - 1]$, where $C[i]$ ($0 ≤ i &lt; N$) is the coefficient assigned to vertex $i$. Let us call this sequence a <strong>coefficient sequence</strong>. Note that the elements of the coefficient sequence can be negative, $0$, or positive.</p>
+<p>For a query $(L,R)$, a coefficient sequence is called <strong>valid</strong> if, for every vertex $i$ ($0 ≤ i &lt; N$), the following condition holds: the sum of the coefficients of the vertices in the subtree of vertex $i$ is not less than $L$ and not greater than $R$.</p>
+<p>For a given coefficient sequence $C[0],\dots ,C[N - 1]$, the <strong>cost</strong> of a vertex $i$ is $|C[i]| \cdot W[i]$, where $|C[i]|$ denotes the absolute value of $C[i]$. Finally, the <strong>total cost</strong> is the sum of the costs of all vertices. Your task is to compute, for each query, the <strong>minimum total cost</strong> that can be attained by some valid coefficient sequence.</p>
+<p>It can be shown that for any query, at least one valid coefficient sequence exists.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 ≤ N ≤ 200\, 000$</li>
+<li>$1 ≤ Q ≤ 100\, 000$</li>
+<li>$P[0] = -1$</li>
+<li>$0 ≤ P[i] &lt; i$ for each $i$ such that $1 ≤ i &lt; N$</li>
+<li>$0 ≤ W[i] ≤ 1\, 000\, 000$ for each $i$ such that $0 ≤ i &lt; N$</li>
+<li>$1 ≤ L ≤ R ≤ 1\, 000\, 000$ in each query</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2024 &gt; Day 1 3번</p><ul><li>문제를 만든 사람: Pikatan Arya Bramajati</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,69 @@
+<article data-problem-id="17338" data-locale="en">
+<h1 data-kind="title">17338. Candy Rain</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There is a beautiful fairy tale: Once upon a time in a far away land by the edge of the world, there existed a "Candy Kingdom". This nation is filled with skyscrapers; meanwhile, the little trails, flowers, and grass are all made out of candy. What's more magical is that the sky is filled with rainbow colored candy clouds floating about. Very often, heavy candy rain will pour onto the ground. The red colors are strawberry candy, the yellow colors are lemon, the green colors are mint, the black colors are chocolate, and so on. The children of Candy Kingdom will frequently hold open pouches of all sizes to catch the candy pieces that fall from the sky, bringing them home for their friends to enjoy.</p>
+<p>Having a very big sweet tooth, little Z longs to be able to visit this fairy tale kingdom. As the old saying goes, what you think about in the day, you will dream about during the night. So one night, little Z dreamed that he has arrived in Candy Kingdom. He discovered that at any given moment, all of the clouds in the sky will have different colors. These different colored clouds continuously drop candies of corresponding colors. What's even more interesting is that all of the clouds are in constant back and forth motion. There's no harm in imagining that there are borders to the sky, which is why the clouds just happen to be moving back and forth between the two borders of the sky. During each unit of time, a cloud moves one unit of distance either to the left or to the right. <b>When a cloud hits the left border of the sky, it will change its direction and start moving to the right; when a cloud completely moves past the right border of the sky, it will change its direction and start moving to the left.</b></p>
+<p>We may as well think of the sky as a Cartesian coordinate plane, where clouds are represented by line segments (which may degenerate to points):</p>
+<p><img alt="" src="./assets/17338/02373ef4-91ff-4275-896a-68de4f15d567"/><br/>
+ </p>
+<p>In the figure above, we set the left border of the sky to be 0 and the right border to be len. The figure contains a total of 5 clouds. The cloud labeled 1 is just changing its direction to move rightwards. The cloud labeled 2 is just changing its direction to move leftwards. The vertical coordinates of the clouds may be ignored, for the clouds will never affect each other during their movement process.</p>
+<p>Little Z noticed that new clouds will continuously form in the sky (during some time, at some starting position, moving in some direction), and some clouds after moving for a certain time will disappear from the sky. While clouds are in motion, candy will continuously fall from them. Little Z decided to bring many bags to catch the falling candy. Bags have unlimited capacities, but the size of their openings are limited. For example at time T, little Z carries a bag which has an opening spanning the horizontal range [L, R]. If [L, R] contains a position x where candy falls, then the bag will be able to catch the candy. In extreme cases, the range of the bag's opening can be a point such as [0, 0] or [1, 1], but the bag will still be able to catch candy at the corresponding positions. It is generally known that the amount of candy one can catch is rather larger, so little Z would like to know for each time (the moment he pulls out a bag) <b>how many different colors of candy can his bag catch</b>? The falling times of the candy are negligible.</p></section>
+<section data-kind="input"><p>The first line contains two positive integers n and len, representing the total number of events and the sky's "boundary", respectively.</p>
+<p>For the following n lines, each line describes one event. <b>All events happen in the input order.</b> The first number of each line k (k = 1, 2, or 3) specifies the type of event that happens. There are three types of events: <code>Insert</code>, <code>Query</code>, and <code>Delete</code>. Their formats are as follows:</p>
+<table>
+<tbody>
+<tr>
+<th>Event Type</th>
+<th>Input Format</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td><code>Insert</code><br/>
+			(A new cloud appears in the sky)</td>
+<td><code>1 T<sub>i</sub> C<sub>i</sub> L<sub>i</sub> R<sub>i</sub> D<sub>i</sub></code></td>
+<td>At time T<sub>i</sub>, a new cloud of color C<sub>i</sub> spanning the range [L<sub>i</sub>, R<sub>i</sub>] will appear in the sky. The initial direction of the cloud may be leftwards (D<sub>i</sub> = −1) or rightwards (D<sub>i</sub> = 1). These parameters will satisfy 0 ≤ L<sub>i</sub> ≤ R<sub>i</sub> ≤ len, and D<sub>i</sub> ∈ {−1, 1}.<br/>
+<b>The data guarantees that at any given moment, the sky will not contain two clouds that are the same color.</b></td>
+</tr>
+<tr>
+<td><code>Query</code><br/>
+			(Determine how many different colors of candy a bag can catch)</td>
+<td><code>2 T<sub>i</sub> L<sub>i</sub> R<sub>i</sub></code></td>
+<td>At time T<sub>i</sub>, little Z uses a bag with an opening that spans the range [L<sub>i</sub>, R<sub>i</sub>] to catch candy. He would like to know how many different colors of them he can catch. The parameters will satisfy 0 ≤ L<sub>i</sub> ≤ R<sub>i</sub> ≤ len.</td>
+</tr>
+<tr>
+<td><code>Delete</code><br/>
+			(A cloud disappears from the sky)</td>
+<td><code>3 T<sub>i</sub> C<sub>i</sub></code></td>
+<td>At time T<sub>i</sub>, the cloud colored C<sub>i</sub> will disappear from the sky. The data guarantees that the sky will contain a cloud with color C<sub>i</sub> at that time.</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="constraint"><p>n ≤ 200000, len ≤ 1000</p>
+<p>All of the data will satisfy 0 ≤ T<sub>i</sub> ≤ 2000000000 and 1 ≤ C<sub>i</sub> ≤ 1000000.</p>
+<p>The data guarantees that { T<sub>i</sub> } forms a non-decreasing sequence T<sub>1</sub> ≤ T<sub>2</sub> ≤ … ≤ T<sub>n−1</sub> ≤ T<sub>n</sub>.</p>
+<p>For all of the <code>Insert</code> events, let P<sub>i</sub> = R<sub>i</sub> − L<sub>i</sub>, representing the length of each cloud. Then, P<sub>i</sub> ≤ len. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 10
+1 0 10 1 3 -1
+2 1 0 0
+2 11 0 10
+2 11 0 9
+1 11 13 4 7 1
+2 13 9 9
+2 13 10 10
+3 100 13
+3 1999999999 10
+1 2000000000 10 0 1 1
+</pre>
+<pre data-kind="sample-output">1
+1
+0
+2
+1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>For each <code>Query</code> event, output one line containing one integer – the number of different colors of candy that can be caught by the corresponding bag.</p></section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2008 5번</p></section>
+</article>

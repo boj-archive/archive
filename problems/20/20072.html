@@ -1,0 +1,60 @@
+<article data-problem-id="20072" data-locale="en">
+<h1 data-kind="title">20072. Nowruz 6</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span></header>
+<section data-kind="description"><p>It is few days to Nowruz (Persian new year), and grandpa has invited his family to his garden. There are $k$ kids among the guests. To make the gathering more fun for the kids, grandpa is going to run a game of hide-and-seek.</p>
+<p>The garden can be represented by an $m \times n$ grid of unit cells. Some (possibly zero) cells are blocked by rocks, and the remaining cells are called <em>free</em>. Two cells are called <em>neighbors</em> if they share an edge. That is, each cell has up to 4 neighbors: two in the horizontal direction, and two in the vertical direction. Grandpa wants to turn his garden into a maze. For this purpose, he can block some free cells by planting bushes in them. The cells where he plants the bushes are no longer free.</p>
+<p>A maze must have the following property. For each pair $a$ and $b$ of free cells in the maze there must be exactly one <em>simple path</em> between them. A simple path between cells $a$ and $b$ is a sequence of free cells in which the first cell is $a$, the last cell is $b$, all cells are distinct, and each two consecutive cells are neighbors.</p>
+<p>A kid can hide in a cell if and only if that cell is free and has <em>exactly</em> one free neighbor. No two kids can hide in the same cell.</p>
+<p>You are given the map of the garden as input. Your task is to help grandpa create a maze in which many kids can hide.</p>
+<p>This is an output-only task with partial scoring. You are given $10$ input files, each describing grandpa's garden. For each input file you should submit an output file with a map of a maze. For each output file you will get points based on the number of kids that can hide in your maze.</p>
+<p>You are not supposed to submit any source code for this task.</p></section>
+<section data-kind="input"><p>Each input file describes one grid representing a garden and gives the number of kids $k$ invited by grandpa. The format is as follows:</p>
+<ul>
+<li>line $1$: $\;\; m \;\; n \;\; k$</li>
+<li>line $1+i$ (for $1 \leq i \leq m$): row $i$ of the grid, which is a string of length $n$, consisting of the following characters (without any whitespace):
+	<ul>
+<li>'<code>.</code>': a free cell,</li>
+<li>'<code>#</code>': a rock.</li>
+</ul>
+</li>
+</ul></section>
+<section data-kind="output"><ul>
+<li>line $i$ (for $1 \leq i \leq m$): row $i$ of the maze (the garden, after bushes are planted). It is a string of length $n$, consisting of the following characters (without any whitespace):
+	<ul>
+<li>'<code>.</code>': a free cell,</li>
+<li>'<code>#</code>': a rock,</li>
+<li>'<code>X</code>': a bush. (Note that the letter X must be in uppercase.)</li>
+</ul>
+</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 5 5
+....#
+.#..#
+...#.
+....#
+</pre>
+<pre data-kind="sample-output">.X.X#
+.#..#
+...#X
+XX..#
+</pre>
+</div>
+</section>
+<section data-kind="scoring"><p>An output file is considered to be <em>valid</em> if all the following conditions are met:</p>
+<ul>
+<li>The output map must match the input map with the only exception that arbitrarily many '<code>.</code>' characters in the input map can be changed to '<code>X</code>' characters (cells blocked by bushes).</li>
+<li>The output map must have the property of a maze, as defined in the problem statement.</li>
+</ul>
+<p>If your output for a test case is not valid, your score for that test case will be $0$. Otherwise, the score will be $\min(10, 10 \cdot l/k)$ points. Here, $l$ is the number of kids that can hide in your output maze, and $k$ is the number provided in the input. You will score $10$ points for a test case if and only if your output is a maze in which $k$ or more kids can hide. For each test case there exists a solution that scores $10$ points.</p></section>
+<section data-kind="attachment"><ul>
+<li>nowruz.zip</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2017 &gt; Day 1 1-6번</p><ul><li>문제를 만든 사람: Michal Forisek, Monika Steinova</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>10점 이상을 획득해야 <span></span>를 받는다.</li>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

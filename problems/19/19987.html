@@ -1,0 +1,50 @@
+<article data-problem-id="19987" data-locale="en">
+<h1 data-kind="title">19987. Олег и двоичные последовательности</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Олег очень любит двоичные последовательности --- последовательности из нулей и единиц. Совсем недавно он написал в тетради очередную двоичную последовательность из $n$ элементов. Для выписанной последовательности Олег посчитал <em>Z-функцию</em>.</p>
+<p>Z-функцией последовательности $s_1, \ldots, s_n$ называется массив $z[1..n]$, в котором:</p>
+<ul>
+<li>$z[1] = 0$;</li>
+<li>Если $i &gt; 1$, то $z[i]$ равно длине наибольшего общего префикса последовательности $s$ и суффикса последовательности $s$, начинающегося с $i$-й позиции. Иначе говоря, $z[i]$ равно максимальному $k$, такому что $s_1 = s_i$, $s_2 = s_{i+1}$, \dots, $s_{k} = s_{i+k-1}$.</li>
+</ul>
+<p>Например, для последовательности $s = \langle 0, 0, 1, 1, 0, 0, 1 \rangle$ Z-функция следующая: $z = \langle 0, 1, 0, 0, 3, 1, 0\rangle$.</p>
+<p>Записав в тетради последовательность и ее Z-функцию, Олег лег спать. Пока он спал, его младший брат Егор прокрался в комнату и закрасил фломастером последовательность и некоторые значения Z-функции. Проснувшись, Олег заинтересовался, сколько различных двоичных последовательностей он мог вечером написать в тетради, чтобы незакрашенные значения Z-функции были правильными. </p>
+<p>Найдите число искомых последовательностей и выведите его по модулю $10^9 + 7$. Заметьте, что Олег мог и ошибиться при вычислении Z-функции, в этом случае ни одна последовательность не подходит и ответ равен 0.</p></section>
+<section data-kind="input"><p>В первой строке входного файла находится целое число $n$ --- длина исходной двоичной последовательности ($1 \le n \le 1000$). Во второй строке входного файла находятся $n$ целых чисел $z[1], \ldots, z[n]$, где $z[i]$ --- значение Z-функции в позиции $i$, или $-1$, если значение в $i$-й позиции было закрашено ($-1 \le z[i] \le n$).</p></section>
+<section data-kind="output"><p>В выходной файл выведите единственное число --- остаток от деления числа подходящих двоичных последовательностей на число $10^9 + 7$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+0 0 1
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+0 0 1 0
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3
+0 3 -1
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3
+-1 -1 -1
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>В первом примере подходят последовательности $\langle 0, 1, 0 \rangle$ и $\langle 1, 0, 1 \rangle$.</p>
+<p>Во втором примере не существует ни одной двоичной последовательности длины 4 с заданной Z-функцией.</p>
+<p>В третьем примере $z[2] = 3$, что противоречит определению Z-функции, поэтому ответ 0.</p>
+<p>В четвертом примере подходит любая двоичная последовательность длины 3.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia Team High School Programming Contest &gt; Russia Team High School Programming Contest 2013 A번</p></section>
+</article>

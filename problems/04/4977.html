@@ -1,0 +1,88 @@
+<article data-problem-id="4977" data-locale="en">
+<h1 data-kind="title">4977. Cliff Climbing</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>At 17:00, special agent Jack starts to escape from the enemy camp. There is a cliff in between the camp and the nearest safety zone. Jack has to climb the almost vertical cliff by stepping his feet on the blocks that cover the cliff. The cliff has slippery blocks where Jack has to spend time to take each step. He also has to bypass some blocks that are too loose to support his weight. Your mission is to write a program that calculates the minimum time to complete climbing.</p>
+<p>Figure D-1 shows an example of cliff data that you will receive. The cliff is covered with square blocks. Jack starts cliff climbing from the ground under the cliff, by stepping his left or right foot on one of the blocks marked with 'S' at the bottom row. The numbers on the blocks are the "slippery levels". It takes t time units for him to safely put his foot on a block marked with t, where 1 ≤ t ≤ 9. He cannot put his feet on blocks marked with 'X'. He completes the climbing when he puts either of his feet on one of the blocks marked with 'T' at the top row.</p>
+<p><img alt="" src="./assets/4977/cb8a8c22-e091-4eed-8f22-096a9efa6337.png"/></p>
+<p>Figure D-1: Example of Cliff Data</p>
+<p>Jack's movement must meet the following constraints. After putting his left (or right) foot on a block, he can only move his right (or left, respectively) foot. His left foot position (lx, ly) and his right foot position (rx, ry) should satisfy lx &lt; rx and | lx - rx | + | ly - ry | ≤ 3. This implies that, given a position of his left foot in Figure D-2 (a), he has to place his right foot on one of the nine blocks marked with blue color. Similarly, given a position of his right foot in Figure D-2 (b), he has to place his left foot on one of the nine blocks marked with blue color.</p>
+<p><img alt="" src="./assets/4977/540eec97-8fde-4f36-a926-e63c88adad39.png"/></p>
+<p>Figure D-2: Possible Placements of Feet</p></section>
+<section data-kind="input"><p>The input is a sequence of datasets. The end of the input is indicated by a line containing two zeros separated by a space. Each dataset is formatted as follows:</p>
+<pre>
+w h
+s(1,1) ... s(1,w)
+s(2,1) ... s(2,w)
+...
+s(h,1) ... s(h,w)</pre>
+<p>The integers w and h are the width and the height of the matrix data of the cliff. You may assume 2 ≤ w ≤ 30 and 5 ≤ h ≤ 60. Each of the following h lines consists of w characters delimited by a space. The character s(y, x) represents the state of the block at position (x, y) as follows:</p>
+<ul>
+<li>'S': Jack can start cliff climbing from this block.</li>
+<li>'T': Jack finishes climbing when he reaches this block.</li>
+<li>'X': Jack cannot put his feet on this block.</li>
+<li>'1' - '9' (= t): Jack has to spend t time units to put either of his feet on this block.</li>
+</ul>
+<p>You can assume that it takes no time to put a foot on a block marked with 'S' or 'T'.</p></section>
+<section data-kind="output"><p>For each dataset, print a line only having a decimal integer indicating the minimum time required for the cliff climbing, when Jack can complete it. Otherwise, print a line only having "-1" for the dataset. Each line should not have any characters other than these numbers.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 6
+4 4 X X T T
+4 7 8 2 X 7
+3 X X X 1 8
+1 2 X X X 6
+1 1 2 4 4 7
+S S 2 3 X X
+2 10
+T 1
+1 X
+1 X
+1 X
+1 1
+1 X
+1 X
+1 1
+1 X
+S S
+2 10
+T X
+1 X
+1 X
+1 X
+1 1
+1 X
+1 X
+1 1
+1 X
+S S
+10 10
+T T T T T T T T T T
+X 2 X X X X X 3 4 X
+9 8 9 X X X 2 9 X 9
+7 7 X 7 3 X X 8 9 X
+8 9 9 9 6 3 X 5 X 5
+8 9 9 9 6 X X 5 X 5
+8 6 5 4 6 8 X 5 X 5
+8 9 3 9 6 8 X 5 X 5
+8 3 9 9 6 X X X 5 X
+S S S S S S S S S S
+10 7
+2 3 2 3 2 3 2 3 T T
+1 2 3 2 3 2 3 2 3 2
+3 2 3 2 3 2 3 2 3 4
+3 2 3 2 3 2 3 2 3 5
+3 2 3 1 3 2 3 2 3 5
+2 2 3 2 4 2 3 2 3 5
+S S 2 3 2 1 2 3 2 3
+0 0
+</pre>
+<pre data-kind="sample-output">12
+5
+-1
+22
+12
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2007 Japan Domestic Contest D번</p></section>
+</article>

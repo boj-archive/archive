@@ -1,0 +1,55 @@
+<article data-problem-id="25203" data-locale="en">
+<h1 data-kind="title">25203. Squirrel</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4.7" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are in the upper-left corner in a M × N network of trees, at coordinates (1,1). A squirrel jumps from tree to tree. Being a computer science squirrel, it jumps such that it creates fractal patterns of... trees, of course! The S fractals look like the ones in the pictures:</p>
+<p><img alt="" src="./assets/25203/e1ea1f45-2e80-4ebc-83d9-1b4f4cf09cef"/></p>
+<p><img alt="" src="./assets/25203/95fee189-4f63-42db-af6f-1593f0ab11d4"/></p>
+<p>The squirrel follows the following rules:</p>
+<ul>
+<li>The squirrel starts at a given tree</li>
+<li>It then jumps to the north P trees, where P is a given power of two</li>
+<li>It then jumps on two diagonals of length P/2</li>
+<li>It then jumps forming four fractals of size P/2</li>
+<li>It continues on until it creates fractals of size 1</li>
+<li>The pictures show the first four fractals of sizes 1, 2, 4 and 8</li>
+</ul>
+<p>The squirrel keeps jumping until it finishes one fractal shape, then it starts again with the next fractal. In how many of the trees can you see the squirrel?</p></section>
+<section data-kind="input"><p>The first line has three integers, M, N, and F. The following F lines describe F fractals. Each line has three integers, the coordinates of the starting tree, followed by the fractal size.</p></section>
+<section data-kind="output"><p>Print one integer, the number of positions where you can see the squirrel.</p></section>
+<section data-kind="constraint"><ul>
+<li>You can see the squirrel if there is no tree directly between you and the squirrel's tree.</li>
+<li>The squirrel stops jumping in the current fractal when it finishes all jumps, then starts the next fractal</li>
+<li>The squirrel will never jump at (1,1), where you are.</li>
+<li>The squirrel will never jump outside the network of trees.</li>
+<li>If the squirrel jumps multiple times on the same tree and the tree is visible, then it will be counted multiple times towards the end result.</li>
+<li>2 ≤ M, N ≤ 50,000</li>
+<li>1 ≤ F ≤ 1000</li>
+<li>1 ≤ fractal size ≤ 1024, fractal size is a power of two</li>
+<li>The total number of jumps is at most 300 million</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">14 20 3
+11 10 4
+7 6 2
+8 7 2
+</pre>
+<pre data-kind="sample-output">35
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/25203/634e7414-3de1-40d7-ad63-b9876ca206ec"/></p>
+<p>The example corresponds to:</p>
+<ul>
+<li>The tree grid has 14 rows and 20 columns</li>
+<li>The squirrel jumps three fractals, black, red and green</li>
+<li>The triangles mark the starting points of the fractals</li>
+<li>The circles mark the trees that are visible from coordinates (1, 1)</li>
+<li>The thicker circles mark the trees that are visible, where the squirrel jumps multiple times</li>
+<li>The total number of jumps in visible trees is 35</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; Romanian Master of Informatics &gt; Romanian Master of Informatics 2018 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

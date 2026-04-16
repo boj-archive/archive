@@ -1,0 +1,79 @@
+<article data-problem-id="10380" data-locale="en">
+<h1 data-kind="title">10380. Instruction</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Ingrid is a head of a big railway station and, among other duties, is responsible for routing trains to the right platforms. The station has one entrance, and there are many switches that direct trains to other switches and platforms.</p>
+<p>Each switch has one inbound track and two outbound tracks, platforms have one inbound track, and station entrance has one outbound track. Each outbound track is connected to one inbound track and vice versa. Every switch and platform is reachable from station entrance.</p>
+<p>Platforms have a rail dead ends and you may assume that trains disappear from the platform immediately after arriving to it.</p>
+<p><img alt="" src="./assets/10380/3abe1aaa-c869-4cc7-bca1-c6150883eb88.png"/></p>
+<p>Each morning Ingrid looks at the timetable and writes switch toggling instruction: when and which switch to toggle. She would like to automate this process to save a lot of time.</p></section>
+<section data-kind="input"><p>The first line of the input file contains a single integer n — the total number of switches and platforms on the station (3 ≤ n ≤ 51).</p>
+<p>The i-th of the following n lines describes a switch or a platform with an index i. Description starts with a character ‘p’ for a platform or ‘s’ for a switch. Next number q<sub>i</sub> indicates the number of the switch the inbound track is connected to or 0 if it is connected to station entrance (0 ≤ q<sub>i</sub> &lt; i). Description of the platform also contains a unique lowercase English letter — the platform identifier.</p>
+<p>Trains spend exactly one minute to move between two connected switches or a switch and a platform. In the morning, each switch is toggled in a way that a train would pass to the one of the two outbound tracks connected to the switch/platform with the lower number.</p>
+<p>Next line of the input file contains a single integer m (1 ≤ m ≤ 1000) — the number of trains in timetable.</p>
+<p>Each of the following m lines contains integer a<sub>i</sub> (0 ≤ a<sub>i</sub> ≤ 10 000; a<sub>i</sub> &gt; a<sub>i−1</sub>) — the time in minutes when a train arrives to the station entrance, and the letter p<sub>i</sub> — identifier of the destination platform for this train.</p></section>
+<section data-kind="output"><p>In the first line output integer c — the number of commands in the switch toggling instruction. For each command, output two integers s<sub>i</sub> and t<sub>i</sub> (1 ≤ s<sub>i</sub> ≤ n; 0 ≤ t<sub>i</sub> ≤ 10<sup>9</sup>) — the number of the switch and the time to toggle it. Assume that the switch is toggled between minutes t<sub>i</sub> − 1 and t<sub>i</sub>.</p>
+<p>Output commands in order of non-decreasing time. The number of commands should not exceed 100 000.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+s 0
+s 1
+s 1
+p 2 a
+p 2 b
+p 3 c
+p 3 d
+5
+0 a
+1 c
+3 b
+4 a
+5 d
+</pre>
+<pre data-kind="sample-output">6
+1 2
+1 4
+2 4
+2 6
+1 6
+3 7
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+s 0
+p 1 y
+s 1
+p 3 z
+p 3 x
+3
+7 y
+8 y
+15 y
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3
+s 0
+p 1 y
+p 1 z
+3
+7 y
+8 y
+10 y
+</pre>
+<pre data-kind="sample-output">5
+1 1
+1 2
+1 2
+1 3
+1 200
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Below is the time trace for the first example.</p>
+<p><img alt="" src="./assets/10380/dae2e828-36cc-4a5b-aba2-ce10113798c1.png"/></p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2014 I번</p></section>
+</article>

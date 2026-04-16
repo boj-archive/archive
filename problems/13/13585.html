@@ -1,0 +1,72 @@
+<article data-problem-id="13585" data-locale="en">
+<h1 data-kind="title">13585. Fundindo árvores</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Em Computação árvores são objetos estranhos: a raiz está no topo e as folhas estão embaixo! Uma árvore é uma estrutura de dados composta de <strong>N</strong> vértices conectados por <strong>N</strong>-1 arestas de forma que é possível chegar de um vértice a qualquer outro vértice seguindo as arestas. Em uma árvore enraizada, cada aresta conecta um vértice pai a um vértice filho. Um único vértice não tem pai, e é chamado de raiz. Assim, partir da raiz é possivel chegar a qualquer outro vértice da árvore seguindo as arestas na direção de pai para filho.</p>
+<p>Em uma árvore ternária cada vértice pode ter até três vértices filhos, chamados esquerdo, central e direito. Uma árvore ternária canhota é uma árvore ternária enraizada em que nenhum vértice tem filho direito. Uma árvore ternária destra é uma árvore ternária enraizada em que nenhum vértice tem filho esquerdo. A raiz de uma árvore ternária é sempre um vértice central. A figura abaixo mostra exemplos de uma árvore canhota e de uma árvore destra.</p>
+<p><img alt="" src="./assets/13585/903fea4a-26c5-4511-ae98-ae18f41a171e.png"/></p>
+<p>A superposição S de uma árvore canhota C com uma árvore destra D é uma árvore ternária enraizada em que a raiz é ou a raiz de C ou a raiz de D ou ambas as raízes, de C e de D, superpostas, e que contém a estrutura de ambas as árvores superpostas. A figura abaixo mostra algumas árvores formadas pela superposição da árvore canhota e da árvore destra da figura acima.</p>
+<p><img alt="" src="./assets/13585/ab15a470-428d-4687-af4f-a72531c339e0.png"/></p>
+<p>Note que na Figura (a) a raiz é o vértice x (da árvore destra) e os pares de vértices (a, y) e (c, u) são superpostos. Na Figura (b) a raiz é o vértice a (da árvore canhota) e os pares de vértices (d, x), (e, y) e (f, u) são superpostos. Na Figura (c) a raiz também é o vértice a (da árvore canhota) e o par de vértices (f, x) é superposto.</p>
+<p>Dadas uma árvore canhota e uma árvore destra, sua tarefa é determinar o número mínimo de vértices necessários para construir uma árvore ternária que é uma superposição das árvores dadas.</p></section>
+<section data-kind="input"><p>A primeira linha de um caso de teste contém um inteiro N indicando o número de vértices da árvore canhota. Vértices nesta árvore são identificados por números de 1 a N, e a raiz é o vértice de número 1. Cada uma das N linhas seguintes contém três inteiros I, L e K, indicando respectivamente o identificador de um vértice I, o identificador do filho esquerdo L de I e o identificador do filho central K de I. A linha seguinte contém um inteiro M indicando o número de vértices da árvore destra. Vértices nesta árvore são identificados por números de 1 a M, e a raiz é o vértice de número 1. Cada uma das M linhas seguintes contém três inteiros P, Q e R, indicando respectivamente o identificador de um vértice P, o identificador do filho central Q de P e o identificador do filho direito R de P. O valor zero indica um vértice não existente (usado quando um vértice não tem um ou ambos os seus filhos).</p>
+<p>Restrições</p>
+<ul>
+<li>1 ≤ N ≤ 10<sup>4</sup></li>
+<li>0 ≤ I,L,K ≤ N</li>
+<li>1 ≤ M ≤ 10<sup>4</sup></li>
+<li>0 ≤ P,Q,R ≤ N</li>
+</ul></section>
+<section data-kind="output"><p>Imprima o número mínimo de vértices de uma árvore que é a superposição das duas árvores dadas na entrada.</p>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+1 2 3
+2 0 0
+3 4 0
+4 0 5
+5 0 6
+6 7 0
+7 0 0
+7
+1 2 3
+2 4 0
+3 5 0
+4 0 6
+5 0 0
+6 0 7
+7 0 0
+</pre>
+<pre data-kind="sample-output">11
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+1 2 3
+2 4 5
+3 0 0
+4 0 0
+5 0 0
+3
+1 2 3
+2 0 0
+3 0 0
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3
+3 0 2
+2 0 0
+1 0 3
+2
+2 0 0
+1 2 0
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Sub-Regional Brasil do ACM ICPC &gt; A Primeira Fase da Maratona de Programação 2016 F번</p></section>
+</article>

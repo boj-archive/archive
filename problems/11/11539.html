@@ -1,0 +1,41 @@
+<article data-problem-id="11539" data-locale="en">
+<h1 data-kind="title">11539. Word Clouds Revisited</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>When we last visited with Tagg Johnson, he was developing software to create images known as word clouds. Although we will not consider all the details, a word cloud provides a visual representation of textual data in which the size of the bounding box for each word depends on the relative frequency of that word in the original text.</p>
+<p>Tagg was surprised to stumble upon an oddity involving his algorithm for laying out words in rows. A maximum width is specified for the size of a word cloud, and Tagg’s desire is to place the entries into the cloud in a way that minimizes the overall height. Entries must be placed in a predetermined order, with each subsequent entry either placed horizontally to the right of the previous entry, or else to the far left of a new row. The height of each row is equal to the maximum height of all entries placed in that row, and the overall height of the cloud is equal to the sum of the row heights.</p>
+<p>Because his goal is to minimize the height, Tagg’s original algorithm would place each entry in the same row as the previous entry, unless it did not physically fit because of the given limit on the width of the cloud. As an example, Figure I.1 shows the layout Tagg’s original algorithm produces for a particular cloud with a maximum width of 260 units.</p>
+<p><img alt="" src="./assets/11539/95791450-d746-4159-bd82-143c0d4a482e.png"/></p>
+<p>Figure I.1: Tagg’s original placement of entries for his word cloud</p>
+<p>The first, second, and third entries are placed in the first row (totaling width 238). Then the fourth and fifth entries are placed in a row together (totaling width 193). The sixth entry is by itself on a final row. The overall height of this cloud is 48 + 43 + 23 = 114 units (as the first row has height 48, the second row has height 43, and the third row has height 23).</p>
+<p>However, Tagg later realized that an even better cloud was possible for this same data set, as shown in Figure I.2. By placing the first and second entries in the first row, the third and fourth entries in the second row, and the fifth and sixth entries in a third row, the overall height of the cloud is only 23+48+28 = 99 units (while still respecting the overall limit of 260 on the width of the cloud).</p>
+<p><img alt="" src="./assets/11539/06a08bfa-e496-4db4-811b-4938f7a044ea.png"/></p>
+<p>Figure I.2: An optimal placement of the entries from Figure I.1</p>
+<p>So now Tagg wants to redesign his software so that, given a list of words and a specific maximum width, it builds a word cloud with the minimum height.</p></section>
+<section data-kind="input"><p>The first line contains two integers, N and C, where 2 ≤ N ≤ 5000 is the number of entries to be placed, and 150 ≤ C ≤ 1000 is the maximum width for the cloud. Following that are N additional lines, each specifying the bounding box for one entry, in the order in which those entries must be laid out in the cloud. The line describing an entry contains two integers w and h, specifying the respective width and height of the entry, such that 10 ≤ w ≤ 150 and 10 ≤ h ≤ 150.</p></section>
+<section data-kind="output"><p>Output the minimum height that is required for the word cloud under the restrictions given above.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 260
+65 23
+38 11
+135 48
+97 43
+95 28
+130 23
+</pre>
+<pre data-kind="sample-output">99
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 309
+150 100
+10 10
+150 100
+</pre>
+<pre data-kind="sample-output">200
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2015 Mid-Central Regional Programming Contest I번</p></section>
+</article>

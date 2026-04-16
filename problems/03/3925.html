@@ -1,0 +1,68 @@
+<article data-problem-id="3925" data-locale="ko">
+<h1 data-kind="title">3925. 암호화의 취약점 찾기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>여기 암호화해서 전송하고싶은 데이터가 32bit unsigned int 8개 형태로 주어져있다.</p>
+<p>N1 N2 N3 ... N8</p>
+<p>우선 이 데이터가 올바른 데이터인지 확인해주는 checksum을 구해서 9번째 데이터로 추가해줬다. (checksum은 데이터의 무결성을 확인하는데 자주 사용되는 방식이다.)</p>
+<p>N9 = sigma(Ni) mod 2^32</p>
+<p>그다음 특정 32bit 키값 K를 이용해서 이 9개의 숫자를 암호화하려고 한다. 암호화는 XOR 연산을 통해 이루어진다고 보자. (XOR은 데이터의 암호화를 위해 자주 사용되는 연산자다.)</p>
+<p>M1 = N1 ^K, M2 = N2 ^ K ... M9 = N9 ^ K</p>
+<p>이렇게 해서 만들어진 M1 ~ M9 9개의 데이터를 전송하면 K값을 알고있는 사람은 원래 데이터 N1 ~ N8을 알아낼 수 있다. 그리고 K값을 모르는 사람은 원래 데이터 N1 ~ N8을 알아낼 수.....있다!</p>
+<p>놀랍게도 위의 방식에는 취약점이 존재한다. 취약점을 발견해서 9개의 정수 M1 ~ M9 가 16진수 형태로 주어졌을 때, 키값 K를 구하는 프로그램을 작성해보자.</p></section>
+<section data-kind="input"><p>입력의 첫째 줄에는 테스트데이터의 개수 T가 주어진다. T는 1000을 넘지 않는다.</p>
+<p>그 다음 각 테스트데이터마다 9개의 정수 M1 ~ M9 가 16진수 형태로 주어진다. 16진수는 '0' ~ '9' 그리고 소문자로만 이루어져 있고, 불필요한 0은 들어오지 않는다. 9개의 숫자가 한 줄에 모두 입력되지 않을 수도 있다.</p></section>
+<section data-kind="output"><p>각 테스트데이터마다 한줄에 하나씩 키값 K를 소문자 16진수 형태로 출력한다. 불필요한 0은 출력하지 않는다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8
+1 1 1 1 1 1 1 1 8
+3 2 3 2 3 2 3 2 6
+3 4 4 7 7 b a 2 2e
+e1 13 ce 28 ca 6 ab 46 a6d
+b08 49e2 6128 f27 8cf2 bc50 7380 7fe1 723b
+4eba eb4 a352 fd14 6ac1 eed1 dd06 bb83 392bc
+ef593c08 847e522f 74c02b9c 26f3a4e1 e2720a01 6fe66007
+7a4e96ad 6ee5cef6 3853cd88
+60202fb8 757d6d66 9c3a9525 fbcd7983 82b9571c ddc54bab 853e52da
+22047c88 e5524401
+</pre>
+<pre data-kind="sample-output">0
+2
+6
+1c6
+4924afc7
+ffff95c5
+546991d
+901c4a16
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>원문으로 볼 시 스포일러 주의</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2004 in Ehime C번</p><ul><li>문제를 번역한 사람: pichulia</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Leaky Cryptography</h1>
+<section data-kind="description"><p>The ACM ICPC judges are very careful about not leaking their problems, and all communications are encrypted. However, one does sometimes make mistakes, like using too weak an encryption scheme. Here is an example of that.</p>
+<p>The encryption chosen was very simple: encrypt each chunk of the input by flipping some bits according to a shared key. To provide reasonable security, the size of both chunk and key is 32 bits.</p>
+<p>That is, suppose the input was a sequence of \(m\) 32-bit integers.</p>
+<p>\[N_1 N_2 N_3 \dots N_m\]</p>
+<p>After encoding with the key \(K\) it becomes the following sequence of \(m\) 32-bit integers.</p>
+<p>\[(N_1 \wedge  K) (N_2 \wedge  K) (N_3 \wedge  K) \dots (N_m \wedge  K)\]</p>
+<p>where \((a \wedge b)\) is the bitwise exclusive or of a and b.</p>
+<p>Exclusive or is the logical operator which is 1 when only one of its operands is 1, and 0 otherwise. Here is its definition for 1-bit integers.</p>
+<p>\[0 \oplus  0 = 0 ~~~ 0 \oplus   1 = 1   \\ 1 \oplus   0 = 1 ~~~ 1 \oplus   1 = 0\]</p>
+<p>As you can see, it is identical to addition modulo 2. For two 32-bit integers \(a\) and \(b\), their bitwise exclusive or \(a \wedge b\) is defined as follows, using their binary representations, composed of 0’s and 1’s.</p>
+<p>\[a \wedge b = a_{31} \dots a_1a_0 \wedge b_{31} \dots b_1b_0 = c_{31} \dots c_1c_0\]</p>
+<p>where</p>
+<p>\[c_i = a_i \oplus b_i (i=0,1,\dots31)\]</p>
+<p>For instance, using binary notation, 11010110 ∧ 01010101 = 10100011, or using hexadecimal, d6 ∧ 55 = a3.</p>
+<p>Since this kind of encryption is notoriously weak to statistical attacks, the message has to be compressed in advance, so that it has no statistical regularity. We suppose that \(N_1 N_2 \dots N_m\) is already in compressed form.</p>
+<p>However, the trouble is that the compression algorithm itself introduces some form of regularity: after every 8 integers of compressed data, it inserts a checksum, the sum of these integers. That is, in the above input, \(N_9 = \sum_{i=1}^{8}{N_i} = N_1 + \cdots + N_8\) , where additions are modulo 2<sup>32</sup>.</p>
+<p>Luckily, you could intercept a communication between the judges. Maybe it contains a problem for the finals!</p>
+<p>As you are very clever, you have certainly seen that you can easily find the lowest bit of the key, denoted by \(K_0\). On the one hand, if \(K_0\) = 1, then after encoding, the lowest bit of \(\sum_{i=1}^{8}{ N_i \wedge K}\) is unchanged, as \(K_0\) is added an even number of times, but the lowest bit of \(N_9 \wedge K\) is changed, so they shall differ. On the other hand, if \(K_0\) = 0, then after encoding, the lowest bit of \(\sum_{i=1}^{8}{N_i \wedge K} \) shall still be identical to the lowest bit of \(N_9 \wedge K\), as they do not change. For instance, if the lowest bits after encoding are 1 1 1 1 1 1 1 1 1 then \(K_0\) must be 1, but if they are 1 1 1 1 1 1 1 0 1 then \(K_0\) must be 0.</p>
+<p>So far, so good. Can you do better?</p>
+<p>You should find the key used for encoding.</p></section>
+<section data-kind="input"><p>The input starts with a line containing only a positive integer S, indicating the number of datasets in the input. S is no more than 1000.</p>
+<p>It is followed by S datasets. Each dataset is composed of nine 32-bit integers corresponding to the first nine chunks of a communication. They are written in hexadecimal notation, using digits ‘0’ to ‘9’ and lowercase letters ‘a’ to ‘f’, and with no leading zeros. They are separated by a space or a newline. Each dataset is ended by a newline.</p></section>
+<section data-kind="output"><p>For each dataset you should output the key used for encoding. Each key shall appear alone on its line, and be written in hexadecimal notation, using digits ‘0’ to ‘9’ and lowercase letters ‘a’ to ‘f’, and with no leading zeros.</p></section>
+</section>
+</article>

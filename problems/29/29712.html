@@ -1,0 +1,60 @@
+<article data-problem-id="29712" data-locale="en">
+<h1 data-kind="title">29712. Planning Locations of Bus Stops</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="8" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The road network of the city of ICPC forms a grid with east-west and north-south straight streets equidistantly aligned. The streets in the city have serial numbers. For the north-south streets, the street on which the city hall stands is called NS#0, those streets that run east of NS#0 are numbered NS#1, NS#2, and so on, in order from the west, and those streets that run west of NS#0 are numbered NS#−1, NS#−2, and so on, in order from the east. Likewise, for the east-west streets, the street on which the city hall stands is called EW#0, those streets that run north of EW#0 are numbered EW#1, EW#2, and so on, in order from the south, and those streets that run south of EW#0 are numbered EW#−1, EW#−2, and so on, in order from the north. The crossing of NS#<i>x</i> and EW#<i>y</i> is called the crossing (<i>x, y</i>). Moving from the crossing (<i>a, b</i>) to the crossing (<i>c, d</i>) takes time proportional to the Manhattan distance between them, |<i>a</i>−<i>c</i>|+|<i>b</i>−<i>d</i>|.</p>
+<p>Every tenth street is a broad street. For <i>x</i> being a multiple of ten, NS#<i>x</i> is a broad street. Likewise, for <i>y</i> being a multiple of ten, EW#<i>y</i> is a broad street. The city of ICPC has a number of landmarks, all of which are located on the crossings of two broad streets.</p>
+<p>The city authorities plan to start a number of public bus services. All the services will directly connect pairs of two landmarks. They plan to place a single bus stop at a nearby crossing for each landmark. The bus stop should be on a crossing but not necessarily on a broad street. In other words, <b>for a bus stop on the crossing (<i>x, y</i>), <i>x</i> and <i>y</i> are integers but not necessarily multiples of ten.</b> The Manhattan distance between the bus stop and the corresponding landmark should be less than or equal to a certain upper bound defined for each of the landmarks. This upper bound distance is <b>a multiple of ten</b>. Two or more bus stops for different landmarks can be on the same crossing.</p>
+<p>Find the bus stop locations that minimizes the total of the Manhattan distances between pairs of bus stops the bus services connect.</p>
+<p><img alt="" src="./assets/29712/822f92c1-6d91-40ee-8db4-37bfc87728c5"/></p>
+<p>Figure H-1: First dataset of Sample Input and its optimal solution</p>
+<p>Figure H-1 depicts the first dataset of Sample Input and its optimal solution. The X marks in the figure indicate crossings with landmarks, and the dots indicate crossings where bus stops can be placed. Placing bus stops at crossings with circles is optimal.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, each in the following format.</p>
+<blockquote>
+<p><i>n</i> <i>m</i></p>
+<p><i>x</i><sub>1</sub> <i>y</i><sub>1</sub> <i>r</i><sub>1</sub></p>
+<p> ⋮</p>
+<p><i>x<sub>n</sub></i> <i>y<sub>n</sub></i> <i>r<sub>n</sub></i></p>
+<p><i>u</i><sub>1</sub> <i>v</i><sub>1</sub></p>
+<p> ⋮</p>
+<p><i>u<sub>m</sub></i> <i>v<sub>m</sub></i></p>
+</blockquote>
+<p>Here, <i>n</i> is the number of landmarks, satisfying 2 ≤ <i>n</i> ≤ 100, and <i>m</i> is the number of bus services, satisfying 1 ≤ <i>m</i> ≤ <i>n</i>(<i>n</i>−1)/2. The <i>i-</i>th line of the following <i>n</i> lines gives the location of the <i>i-</i>th landmark (<i>x<sub>i</sub>, y<sub>i</sub></i>) and the upper bound of the Manhattan distance <i>r<sub>i</sub></i> from the landmark to the corresponding bus stop. Both of <i>x<sub>i</sub></i> and <i>y<sub>i</sub></i> are <b>multiples of ten</b> between −10<sup>9</sup> and 10<sup>9</sup>, inclusive. <i>r<sub>i</sub></i> is a <b>multiple of ten</b> between 0 and 10<sup>9</sup>, inclusive. The final <i>m</i> lines list bus service plans. The <i>j-</i>th line has two integers <i>u<sub>j</sub></i> and <i>v<sub>j</sub></i> (1 ≤ <i>u<sub>j</sub></i> &lt; <i>v<sub>j</sub></i> ≤ <i>n</i>), which are the landmark numbers between which a bus service is planned. The same pair of landmarks appears at most once.</p>
+<p>The end of the input is indicated by a line consisting of two zeros. The number of datasets in the input is at most 50.</p></section>
+<section data-kind="output"><p>For each dataset, output in a line the minimum total of the Manhattan distances between pairs of bus stops the bus services connect.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2
+0 0 20
+20 20 10
+0 40 10
+1 2
+1 3
+4 6
+0 0 10
+0 10 10
+10 0 10
+10 10 10
+1 2
+1 3
+1 4
+2 3
+2 4
+3 4
+4 3
+0 0 50
+-40 0 10
+40 0 10
+0 -40 10
+1 2
+1 3
+1 4
+0 0
+</pre>
+<pre data-kind="sample-output">20
+0
+90
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2023 Japan Domestic Contest H번</p></section>
+</article>

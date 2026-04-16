@@ -1,0 +1,158 @@
+<article data-problem-id="4555" data-locale="en">
+<h1 data-kind="title">4555. MisLED</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Rocky rolled over in his bed and looked at his LED alarm clock. He saw what was displayed and went back to sleep. Later, he woke up again and once again glanced at the alarm clock. Although he did not know if all the LED segments were working, he was able to determine with certainty the time. Could you?</p>
+<p>Rocky's LED clock uses four 7-segment displays to show the time.</p>
+<p>Each 7-segment display has seven bars on it, and displays different numbers by turning on different bars:</p>
+<pre>
+ _       _  _       _   _   _   _   _
+| |   |  _| _| |_| |_  |_    | |_| |_|
+|_|   | |_  _|   |  _| |_|   | |_|  _|
+</pre>
+<p>Using a bit to represent each segment, we can describe a display with seven bits. For example, if the segments are numbered as such:</p>
+<p><img alt="" src="./assets/4555/0caa1810-f943-4fbf-a6d1-5ee452b81bc5"/></p>
+<p>Then the display:</p>
+<pre>
+|_
+| 
+</pre>
+<p>can be represented with bits:</p>
+<p>0000111</p>
+<p>And the numbers therefore could be represented by:</p>
+<table>
+<tbody>
+<tr>
+<td><b>Number</b></td>
+<td><b>Bit 1</b></td>
+<td><b>Bit 2</b></td>
+<td><b>Bit 3</b></td>
+<td><b>Bit 4</b></td>
+<td><b>Bit 5</b></td>
+<td><b>Bit 6</b></td>
+<td><b>Bit 7</b></td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>If a segment on the display is "burnt out", however, it will not display even though it should. For example, if the number three were to be displayed, but the segment corresponding with bit 7 were burnt out, the display would instead be:</p>
+<pre>
+ _ 
+  |
+ _|
+</pre></section>
+<section data-kind="input"><p>The first line contains a single integer <i>n</i> indicating the number of data sets.</p>
+<p>Each data set is a single line containing eight 7-bit strings representing the LED displays observed. The first four strings will represent the first time displayed and the next four strings will represent the second time displayed. All of the strings will be separated by a single space. Note: It is not given in the input which segments are burnt out.</p></section>
+<section data-kind="output"><p>For each data set, there will be exactly one line of output. This line will simply be the second time observed in the LED display, in the format HH:MM. The segments that are burnt out will be consistent between the first and second time displayed. There will only be one possible solution for each data set.</p>
+<p>All times (for input and output) will be represented in standard (non-military) format, with no leading zeros (nine o'clock is 9:00, not 09:00).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+0110000 1101101 1111110 1111111 0000000 1111011 1111110 1111111
+0000000 0000000 1000001 1111111 0100000 0000001 0000000 0110000
+</pre>
+<pre data-kind="sample-output">9:08
+12:11
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2004 South Central USA Regional Programming Contest 1번</p></section>
+</article>

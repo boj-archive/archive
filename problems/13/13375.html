@@ -1,0 +1,40 @@
+<article data-problem-id="13375" data-locale="en">
+<h1 data-kind="title">13375. Organization</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Elb Co., Ltd. has N employees divided into k nonempty teams. Obsessed with team dynamics and numerical metrics, it turns everything into numbers:</p>
+<ul>
+<li>Every employee a has undergone two tests, resulting in two numerical values x<sub>a</sub> and y<sub>a</sub> .</li>
+<li>The difference between employees a and b is given by<br/>
+	D(a, b) = | x<sub>a</sub> - x<sub>b</sub> | + | y<sub>a</sub> - y<sub>b</sub> |.</li>
+<li>The company’s strength index (SI) is measured as<br/>
+	SI = min { D(a, b) : a and b are in different teams }</li>
+</ul>
+<p>Next year, the company will continue to work with k teams but will arrange their employees to maximize the strength index. In this task, you will calculate the largestpossible strength index SI from k nonempty teams.</p></section>
+<section data-kind="input"><p>The first line of input contains an integer, T, representing the number of test cases. (1 ≤ T ≤ 10)</p>
+<p>Following that are T test cases. The first line of a test case contains two numbers: N and k (2 ≤ k ≤ 10, k ≤ N ≤ 1000).</p>
+<p>Then, for the next N lines, each line represents an employee and contains this employee’s test results x and y, separated by a single space (0 ≤ x, y ≤ 100 000). </p></section>
+<section data-kind="output"><p>For each test case, print the largest-possible strength index SI, followed by a new line character.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3 2
+0 0
+2 2
+3 2
+6 2
+0 1
+0 0
+1 0
+2 2
+2 3
+3 2
+</pre>
+<pre data-kind="sample-output">4
+3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>From example 1, we are given 3 people, and k = 2. Note that, there are 3 ways of arranging, since each team must have at least 1 person. All cases are listed below. Case 1: {(0,0)} {(2,2),(3,2)}, SI1 = min{ D ((0,0), (2,2)), D ((0,0), (3,2))} = min{ 4, 5 } = 4 Case 2: {(0,0),(2,2)} {(3,2)}, SI2 = min{ D ((0,0), (3,2)), D ((2,2), (3,2))} = min{ 5, 1 } = 1 Case 3: {(0,0),(3,2)} {(2,2)}, SI3 = min{ D ((0,0), (2,2)), D ((3,2), (2,2))} = min{ 5, 1 } = 1 Hence, the largest SI is SI<sub>1</sub> = 4.</p>
+<p>For example 2, we are given 6 people (0,1), (0,0), (1,0), (2,2), (2,3), (3,2), and k = 2. If you try to generate all cases, there will be 31 total possible assignments. If you calculate all the SI values, you will see that, the best team assignment is {(0,1), (0,0), (1,0)} and {(2,2), (2,3),(3,2)}. For this team assignment, its SI is 3. This is attained by D((0,1), (2,2)) pair or the D((1,0), (2,2)) pair. </p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; Thailand Central Group-A Programming Contest &gt; Thailand Central Group-A Programming Contest 2016 K번</p></section>
+</article>

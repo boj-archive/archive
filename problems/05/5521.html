@@ -1,0 +1,67 @@
+<article data-problem-id="5521" data-locale="en">
+<h1 data-kind="title">5521. The Circle</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You have a circle, divided into sectors. You are given three positive numbers: n (n&lt;=6), m (m&lt;=20) and k (k&lt;=20). n is the number of sectors. Choose integers to place in each sector. All integers have to be greater or equal to k. When the circle is filled you can use the integer in a single sector or add the integers in two or more adjacent sectors to make a new number. Using these new numbers you can create an unbroken sequence of all integers between m and i (m,m+1,m+2 ... i).</p>
+<p>Your task is to choose integers for the sectors such that the largest number (i) in the sequence is as high as possible. Figure 1 below shows how to generate all numbers from 2 to 21 (for n=5, m=2, k=1). The ^-sign below the sectors shows which sectors to add together to make numbers in the sequence.</p></section>
+<section data-kind="input"><p>The standard input contains three integers (n, m and k).</p></section>
+<section data-kind="output"><p>The standard output must contain:</p>
+<ul>
+<li>The highest number (i) that can be generated with the list of numbers.</li>
+<li>All arrangements of numbers in a circle that produce a sequence from m to i. (One per line.) Each arrangement is a list of numbers starting with the smallest number (which is not necessarily unique).</li>
+</ul>
+<p>(2 10 3 1 5) is NOT a valid solution, since it does not start with the smallest number. (1 3 10 2 5) and (1 5 2 10 3) must both be included in the output. Note that (1 1 2 3), (1 3 2 1), (1 2 3 1) and (1 1 3 2) should all be output.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+2
+1
+</pre>
+<pre data-kind="sample-output">21
+1 3 10 2 5
+1 5 2 10 3
+2 4 9 3 5
+2 5 3 9 4
+</pre>
+</div>
+</section>
+<section data-kind="hint"><pre>
+FIGURE 1 (all circles have been cut open as indicated by arrow):
+
+   |----------|      |----------|     |----------|     |----------|  
+.-&gt;|1|3|10|2|5|-.    |1|3|10|2|5|     |1|3|10|2|5|     |1|3|10|2|5|  
+|  |----------| |    |----------|     |----------|     |----------|  
+|          ^    |       ^              ^ ^                       ^
+"---------------"       
+        
+   |----------|      |----------|     |----------|     |----------|  
+.-&gt;|1|3|10|2|5|-.    |1|3|10|2|5|     |1|3|10|2|5|     |1|3|10|2|5|  
+|  |----------| |    |----------|     |----------|     |----------|  
+|   ^        ^  |            ^ ^       ^      ^ ^       ^ ^      ^ 
+"---------------"       
+
+   |----------|      |----------|     |----------|     |----------|  
+.-&gt;|1|3|10|2|5|-.    |1|3|10|2|5|     |1|3|10|2|5|     |1|3|10|2|5|  
+|  |----------| |    |----------|     |----------|     |----------|  
+|        ^      |     ^ ^    ^ ^            ^           ^ ^    ^ ^
+"---------------"       
+
+   |----------|      |----------|     |----------|     |----------|  
+.-&gt;|1|3|10|2|5|-.    |1|3|10|2|5|     |1|3|10|2|5|     |1|3|10|2|5|  
+|  |----------| |    |----------|     |----------|     |----------|  
+|        ^ ^    |       ^  ^           ^ ^  ^             ^  ^ ^
+"---------------"       
+
+   |----------|      |----------|     |----------|     |----------|  
+.-&gt;|1|3|10|2|5|-.    |1|3|10|2|5|     |1|3|10|2|5|     |1|3|10|2|5|  
+|  |----------| |    |----------|     |----------|     |----------|  
+|   ^ ^ ^  ^    |          ^ ^ ^       ^    ^ ^ ^       ^ ^  ^   ^
+"---------------"       
+
+   |----------|      |----------|   
+.-&gt;|1|3|10|2|5|-.    |1|3|10|2|5|   
+|  |----------| |    |----------|   
+|     ^ ^  ^ ^  |     ^ ^ ^  ^ ^    
+"---------------"       
+</pre></section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 1994 &gt; Day 2 6번</p></section>
+</article>

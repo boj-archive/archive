@@ -1,0 +1,79 @@
+<article data-problem-id="27122" data-locale="en">
+<h1 data-kind="title">27122. Cow Tours</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>Farmer John has a number of pastures on his farm. Cow paths connect a pasture with certain other pastures. But, at the present time, you can find at least two pastures that cannot be connected by a sequence of cow paths.</p>
+<p>Farmer John would like create cow paths between one extra pair of pastures so that more pastures are connected by a sequence of cow paths.</p>
+<p>In a set of connected pastures, the 'diameter' is defined to be the largest distance of all the shortest walks between any pair of pastures. Consider the five pastures below with the cow paths marked by a line:</p>
+<pre>
+        15,15   20,15
+          D       E
+          *-------*
+          |     _/|
+          |   _/  |
+          | _/    |
+          |/      |
+ *--------*-------*
+ A        B       C
+ 10,10   15,10   20,10
+</pre>
+<p>The 'diameter' of this set of farm pastures is approximately 12.07106, since the longest of the set of shortest paths between pairs of pastures is the path from A to E (which includes the point set {A,B,E}). No other pair of pastures is farther apart when connected by an optimal sequence of cow paths.</p>
+<p>Suppose another set of pastures on the same plane is connected by cow paths as follows:</p>
+<pre>
+      *F 30,15
+     / 
+   _/  
+ _/    
+/      
+*------ 
+G      H
+25,10   30,10
+</pre>
+<p>In the scenario of just two pastures on his farm, Farmer John would add a cow path between a point in each of these two pastures (namely point sets {A,B,C,D,E} and {F,G,H}) so that the joined set of pastures {A,B,C,D,E,F,G,H} has the smallest possible diameter.</p>
+<p>Note that cow paths do not intersect or connect by crossing each other; they only connect at listed points.</p>
+<p>The input contains the pastures, their locations, and a symmetric "adjacency" matrix that tells whether pastures are connected by cow paths. Pastures are not considered to be connected to themselves. Here's one annotated adjacency list for the pasture {A,B,C,D,E,F,G,H} as shown above:</p>
+<pre>
+  A B C D E F G H
+A 0 1 0 0 0 0 0 0
+B 1 0 1 1 1 0 0 0
+C 0 1 0 0 1 0 0 0
+D 0 1 0 0 1 0 0 0
+E 0 1 1 1 0 0 0 0
+F 0 0 0 0 0 0 1 0
+G 0 0 0 0 0 1 0 1
+H 0 0 0 0 0 0 1 0</pre>
+<p>Other adjacency lists might permute the rows and columns by using some other order than alphabetical to show the point connections. The input data contains no names for the points.</p>
+<p>The input will contain a least two pastures that are not connected by any sequence of cow paths.</p>
+<p>Find a way to connect exactly two pastures in the input with a cow path so that the new combined pasture has the smallest possible diameter of any possible pair of connected pastures. Output that smallest possible diameter.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: integer, N (1 ≤ N ≤ 150) the number of pastures</li>
+<li>Lines 2..N+1: two integers, X, Y, (0 ≤ X ≤ 100000, 0 ≤ Y ≤ 100000), that denote that X,Y grid location of the pastures; all input pastures are unique</li>
+<li>Lines N+2..2*N+1: N lines, each containing N space-separated integers (each integer 0 1) that represent the adjacency matrix as described above.</li>
+</ul></section>
+<section data-kind="output"><p>The output consists of a single line with the diameter of the newly joined pastures. Print the answer to exactly six decimal places. Do not perform any special rounding on your output.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8
+10 10
+15 10
+20 10
+15 15
+20 15
+30 15
+25 10
+30 10
+0 1 0 0 0 0 0 0
+1 0 1 1 1 0 0 0
+0 1 0 0 1 0 0 0
+0 1 0 0 1 0 0 0
+0 1 1 1 0 0 0 0
+0 0 0 0 0 0 1 0
+0 0 0 0 0 1 0 1
+0 0 0 0 0 0 1 0
+</pre>
+<pre data-kind="sample-output">22.071068
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The precise answer is closer to 22.071067811865475244 and might print as 22.071067 with your compiler/output libraries.</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 1998-1999 Season &gt; USACO National Championship 1999 &gt; Contest 5번</p></section>
+</article>

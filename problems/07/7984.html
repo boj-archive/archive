@@ -1,0 +1,35 @@
+<article data-problem-id="7984" data-locale="ko">
+<h1 data-kind="title">7984. 두더지 잡기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>요즘 이상한 뉴스가 너무 많아서 그런지, 재현이의 성격은 점점 반사회적이고 폭력적으로 변했다. 얼마 전, 재현 이는 결국 학교의 3D 프린터를 사용해서 모형 권총을 프린트하고, 혼자 이상한 게임을 하기 시작했다.</p>
+<p>재현이는 많은 두더지굴이 있는 잔디밭에서 게임을 시작했다. 잔디밭에는 n개의 두더지굴이 있으며, 두더지굴은 1번부터 n번까지 순서대로 번호가 부여되어 있다. 원형으로 늘어져 있으니, 1번 굴과 2번 굴, 2번 굴과 3번 굴, ..., n번 굴과 1번 굴은 인접해 있다.</p>
+<p>현재 각각의 굴에는 a<sub>i</sub> 마리의 두더지가 있고, 재현이는 모형 권총으로 이들을 쫓아낼 계획이다. 재현이가 모형 권총을 쏴서 i번 굴에 있는 두더지에게 겁을 주면, 그 굴에 있는 두더지들이 겁을 먹고 도망가게 된다. (모형이라 죽지는 않는다.) 뿐만 아니라, 그 굴과 인접한 양 옆 두개의 굴에 있는 두더지들도 겁을 먹어서, 인접한 굴로 이동하게 된다. 당연히, 인접한 굴이라 하면 i번 굴은 아니다.</p>
+<p>예를 들어, 10번 굴에 겁을 줬다면, 10번 굴에 있는 두더지는 모두 굴을 탈출하고, 9번 굴에 있는 두더지는 8번 굴로 도망가고, 11번 굴에 있는 두더지는 12번 굴로 도망간다.</p>
+<p>재현이는 3D 프린터로 k개의 총알을 만들었고, 최대한 많은 두더지를 쫓아내고 싶다. 총을 k번 이하로 사용했을 때, 최대 몇 마리의 두더지가 굴을 탈출하는가?</p></section>
+<section data-kind="input"><p>첫 번째 줄에 두더지굴의 수 n, 총의 최대 사용 가능 수 k가 주어진다. (5 ≤ n ≤ 2000, 1 ≤ k ≤ n)</p>
+<p>이후 n개의 정수 a<sub>1</sub>, a<sub>2</sub>, ..., a<sub>n</sub>가 주어진다. (0 ≤ a<sub>i</sub> ≤ 10<sup>6</sup>) i번째 굴에 a<sub>i</sub>마리의 두더지가 산다는 것을 의미한다.</p></section>
+<section data-kind="output"><p>총을 k번 이하로 사용했을 때, 탈출시킬 수 있는 두더지 수의 최댓값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 2
+6 1 5 3 4
+</pre>
+<pre data-kind="sample-output">13
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>초기 두더지 굴의 상태는 [6, 1, 5, 3, 4] 이다.</p>
+<p>첫 번째로, 재현이는 1번째 굴에 총을 쏴서, 6마리의 두더지를 탈출시킨다. 두더지 굴의 상태는 [0, 0, 6, 7, 0]이 된다.</p>
+<p>이제, 재현이는 4번째 굴에 총을 쏴서, 7마리의 두더지를 탈출시킨다. 총 13마리가 탈출한다.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; Poland Collegiate Programming Contest &gt; AMPPZ 2012 K번</p><p>School &gt; 경기과학고등학교 &gt; 나는코더다 송년대회 &gt; 나는코더다 2016 송년대회 H번</p><ul><li>문제를 번역한 사람: koosaga</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Rabbits</h1>
+<section data-kind="description"><p>Byteasar has decided to grow lettuce in his garden. As you can imagine, Bytean rabbits simply love lettuce. So, not surprisingly, they instantly arrived in Byteasar’s garden.</p>
+<p>In the garden there are n beds of lettuce numbered 1 through n. Every two subsequent beds are adjacent, that is, for each i = 1, 2, ..., n − 1 the beds number i and i + 1 are adjacent and, moreover, the bed number n is adjacent to the bed number 1. Right now there are ai rabbits staying at the bed number i and eating away Byteasar’s lettuce.</p>
+<p>Byteasar wants to chase out of the garden as many rabbits as possible. For this he is going to use his good old gun. The gun has k bullets inside. Rabbits are extremely timid, so whenever Byteasar shoots towards the bed number i, all the rabbits from that bed leave Byteasar’s garden for good. What is more, the rabbits from both adjacent beds are so frightened that they all move to the adjacent bed (obviously, we mean the adjacent bed different from the one towards which was the shot).</p>
+<p>Help Byteasar to find the maximum number of rabbits that he can chase out of his garden with at most k shots.</p></section>
+<section data-kind="input"><p>The first line of input contains two integers n and k (5 ≤ n ≤ 2000, 1 ≤ k ≤ n): the number of beds of lettuce in the garden and the number of bullets Byteasar has in his gun. The second line holds n integers a<sub>1</sub>, a<sub>2</sub>, ..., a<sub>n</sub> (0 ≤ a<sub>i</sub> ≤ 1 000 000): the number of rabbits staying at the subsequent beds.</p></section>
+<section data-kind="output"><p>Your program should output one integer: the maximum number of rabbits that can be chased out of Byteasar’s garden using at most k shots.</p></section>
+<section data-kind="hint"><p>Explanation of the example: First, Byteasar chases out the 6 rabbits from the bed number 1 (as a result, the rabbits from the bed number 5 move to the bed number 4, whereas the rabbits from the bed number 2 move to the bed number 3). Next, Byteasar chases out the 7 rabbits from the bed number 4.</p></section>
+</section>
+</article>

@@ -1,0 +1,41 @@
+<article data-problem-id="2280" data-locale="ko">
+<h1 data-kind="title">2280. 정사각형과 점</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>[0, 1]×[0, 1]의 정사각형과 그 안(정사각형의 테두리 및 꼭짓점 포함)에 N개의 점들 P[1], P[2], …, P[N]이 있다. 이 점들과 정사각형의 네 꼭짓점을 연결하여 임의의 두 점이 직접 혹은 간접적으로 연결되어 있게 하려 한다. 이와 같이 만든 그래프의 간선의 길이를 합한 것을 Len(P) 라고 정의하자.</p>
+<p>N개의 점들의 위치를 임의로 바꾸면 Len(P)의 값도 이에 따라 변하게 된다. Len(P)가 최소가 되도록 하는 점들의 집합을 P'라고 하자. 즉, Len을 점들의 집합 P에 대한 함수로 생각했을 때, Len의 최솟값이 Len(P')가 되는 것이다.</p>
+<p>N개의 점들을 잘 배치하여 Len이 최소가 되도록 할 때, 각각의 점들을 이동시킨 거리가 최소가 되도록 하는 프로그램을 작성하시오.</p>
+<p>즉, Len(P")=Len(P')를 만족하는 P"들 중에서, |P[1]-P"[1]| + |P[2]-P"[2]| + … + |P[N]-P"[N]|이 최소가 될 때, 그 최솟값을 구하는 것이다.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스의 첫째 줄에 N(1 ≤ N ≤ 100)이 주어진다. 다음 N개의 줄에는 각 점의 x, y 좌표가 주어진다. 입력의 마지막 줄에는 0이 하나 주어진다. 좌표는 소숫점 여덟 자리까지 주어질 수 있다. </p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 답을 출력한다. 절대/상대 오차는 10<sup>-3</sup>까지 허용한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+0.2 0.5
+2
+0 0.5
+0.5 0.5
+0
+</pre>
+<pre data-kind="sample-output">0.300
+0.500
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/2280/1e47721e-e752-4564-a19e-43da5bcbe005.PNG"/></p>
+<p> </p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia East Continent &gt; China &gt; Beijing &gt; Beijing Regional Contest 2004 E번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Square</h1>
+<section data-kind="description"><p>Given a square at [0, 1] * [0, 1] that has N points ( P<sub>1</sub>, P<sub>2</sub>, ..., P<sub>N</sub> ) in the square (you may assume that different points can be at the same position), we can connect the N points and the four corners of the square with some line segments so that through these segments any two of the N+4 points can reach each other (directly or indirectly). The graph length is defined as the total length of the line segments. When N points' positions are fixed, there must exist a way of connecting them, such that it will make the shortest graph length. We can use LEN (P<sub>1</sub>, P<sub>2</sub>, ..., P<sub>N</sub>) to record the graph length using this way of connecting. </p>
+<p>In this situation, LEN (P<sub>1</sub>, P<sub>2</sub>, ..., P<sub>N</sub>) is a function of P<sub>1</sub>, P<sub>2</sub>, ..., P<sub>N</sub>. When P<sub>1</sub>, P<sub>2</sub>, ..., P<sub>N</sub> change their positions, LEN (P<sub>1</sub>, P<sub>2</sub>, ..., P<sub>N</sub>) also changes. It's easy to prove that there exist some P<sub>1</sub>', P<sub>2</sub>', ..., P<sub>N</sub>' in the square such that LEN (P<sub>1</sub>', P<sub>2</sub>', ..., P<sub>N</sub>') is at its minimum. </p>
+<p>Given the initial positions of N points, your task is to find out N points P<sub>1</sub>", P<sub>2</sub>", ..., P<sub>N</sub>" in the square such that |P<sub>1</sub>P<sub>1</sub>"| + |P<sub>2</sub>P<sub>2</sub>"| + ... + |P<sub>N</sub>P<sub>N</sub>"| is minimum and LEN (P<sub>1</sub>", P<sub>2</sub>", ..., P<sub>N</sub>") = LEN (P<sub>1</sub>', P<sub>2</sub>', ..., P<sub>N</sub>') . You are requested to output the value of |P<sub>1</sub>P<sub>1</sub>"| + |P<sub>2</sub>P<sub>2</sub>"| + ... + |P<sub>N</sub>P<sub>N</sub>"|, where |P<sub>i</sub>P<sub>i</sub>"| is the distance between P<sub>i</sub> and P<sub>i</sub>". </p>
+<p><img alt="" src="./assets/2280/1e47721e-e752-4564-a19e-43da5bcbe005.PNG"/></p>
+<p>For example, Figure-1 gives the initial position of P<sub>1</sub> and the way of connecting to obtain LEN (P<sub>1</sub>). In Figure-2, it gives the position of P<sub>1</sub>", which is at the center of the square, and the way of connecting to obtain LEN (P<sub>1</sub>"). It can be proved that LEN (P<sub>1</sub>") = LEN (P<sub>1</sub>’); your job is to output the distance between P<sub>1</sub> and P<sub>1</sub>".</p></section>
+<section data-kind="input"><p>The input consists of several test cases. For each test case, the first line consists of one integer N (1 &lt;= N &lt;= 100), the number of points, and N lines follow to give the coordinates for every point in the following format: </p>
+<p>x y </p>
+<p>Here, x and y are float numbers within the value [0, 1]. </p>
+<p>A test case of N = 0 indicates the end of input, and should not be processed. </p></section>
+<section data-kind="output"><p>For each test case, output the value of |P<sub>1</sub>P<sub>1</sub>"| + |P<sub>2</sub>P<sub>2</sub>"| + ... + |P<sub>N</sub>P<sub>N</sub>"|. The value should be rounded to three digits after the decimal point.</p>
+<p> </p></section>
+</section>
+</article>

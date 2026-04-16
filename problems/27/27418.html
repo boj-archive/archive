@@ -1,0 +1,90 @@
+<article data-problem-id="27418" data-locale="en">
+<h1 data-kind="title">27418. Secure the Top Secret</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are responsible for the security of ICPC (the Institute for Computer Program Critiques). The institute is in a one-storied building. Its rectangular floor is partitioned into square sections of the same size in a grid form. Two sections are said to be adjacent if they share an edge. Some of the sections in the building are blocked. All the sides of a blocked section are walled up and no entry is possible. All the other sections have no walls in between, and adjacent sections normally intercommunicate. However, roll-down shutters are equipped between some of the adjacent sections, so that closing such a shutter makes direct moves between the two sections impossible.</p>
+<p>The top-secret research is being conducted in one of the outermost sections of the building. The section is called the top-secret section. The building has only one entrance at one of its outermost sections, which should be the only entry to the building. However, you have noticed that a window of one of the outermost sections is so fragile that it may allow trespassers to enter the building.</p>
+<p>You must secure the top secret from trespassers. To do so, you may have to close some of the shutters so that breaking two or more closed shutters is required to make a route from the section with the fragile window to the top-secret section. In addition, there should exist at least one route from the entrance section to the top-secret section with no shutters closed on it.</p>
+<p>You are to write a program that finds the minimum number of shutters to close to secure the top secret.</p></section>
+<section data-kind="input"><p>The input consists of a single test case of the following format.</p>
+<blockquote>
+<p>$n$ $m$</p>
+<p>$s_1$</p>
+<p>$\vdots$</p>
+<p>$s_n$</p>
+<p>$k$</p>
+<p>$r_1$ $c_1$ $d_1$</p>
+<p>$\vdots$</p>
+<p>$r_k$ $c_k$ $d_k$</p>
+</blockquote>
+<p>$n$ and $m$ are integers between $2$ and $100$, inclusive, representing that the building floor has $n$ rows and $m$ columns of sections. The section in the $j$-th column of the $i$-th row is identified as section $(i, j)$. The $i$-th line of the following $n$ lines has a string $s_i$ of length $m$ describing the sections in the $i$-th row. Each character of $s_i$ is one of <code>.</code>, <code>#</code>, <code>S</code>, <code>T</code>, and <code>U</code>. If the $j$-th character of $s_i$ is <code>#</code>, section $(i, j)$ is blocked and is impassable; otherwise, the section is passable. The $j$-th character of $s_i$ being <code>S</code> means that section $(i, j)$ is the entrance section, <code>T</code> means the top-secret section, and <code>U</code> means the entry point of the trespassers, that is, the section with a fragile window. Each of <code>S</code>, <code>T</code>, and <code>U</code> occurs exactly once in the input as an outermost section. The top-secret section is reachable from the entrance through passable sections with no shutters closed.</p>
+<p>$k$ is the number of the shutters in the building. The $i$-th line in the following $k$ lines describes a shutter by two integers $r_i$ and $c_i$, and a character $d_i$. $d_i$ is either <code>r</code> or <code>b</code>. If $d_i$ is <code>r</code>, $1 ≤ r_i ≤ n$ and $1 ≤ c_i &lt; m$ hold, and a shutter is equipped between sections $(r_i , c_i)$ and $(r_i , c_i + 1)$. If $d_i$ is <code>b</code>, $1 ≤ r_i &lt; n$ and $1 ≤ c_i ≤ m$ hold, and a shutter is equipped between sections $(r_i , c_i)$ and $(r_i + 1, c_i)$. The same combination of $r_i$, $c_i$, and $d_i$ appears only once. Each shutter is equipped only between two unblocked adjacent sections.</p></section>
+<section data-kind="output"><p>Output a single integer in a line which is the minimum number of shutters to close to secure the top secret. If that is not possible, output $-1$. If trespassing to the top-secret section is not possible with all shutters open, output $0$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+S..
+#..
+U.T
+7
+1 2 b
+1 3 b
+2 2 b
+2 2 r
+2 3 b
+3 1 r
+3 2 r
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 2
+ST
+.U
+4
+1 1 r
+1 1 b
+1 2 b
+2 1 r
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7 10
+U.........
+..........
+###.......
+..........
+.......###
+..........
+S........T
+18
+4 4 r
+5 4 r
+6 7 r
+7 7 r
+3 4 b
+3 5 b
+3 6 b
+3 7 b
+3 8 b
+3 9 b
+3 10 b
+5 1 b
+5 2 b
+5 3 b
+5 4 b
+5 5 b
+5 6 b
+5 7 b
+</pre>
+<pre data-kind="sample-output">14
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Sample Input 1 is depicted in the following figure. The dotted lines represent where the shutters are equipped.</p>
+<p><img alt="" src="./assets/27418/24be4c79-6e82-42df-85ac-d4f715614f4d"/></p>
+<p>Figure C.1. Sample Input 1</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; ICPC 2022 Asia Yokohama Regional C번</p><p>Camp &gt; Petrozavodsk Programming Camp &gt; Summer 2023 &gt; Day 1: Starting Contest C번</p></section>
+</article>

@@ -1,0 +1,81 @@
+<article data-problem-id="7904" data-locale="ko">
+<h1 data-kind="title">7904. 허프만 트리</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>데이터를 압축하는 방법 중에서 상대적으로 간단한 방법은 허프만 트리를 이용하는 것이다. 허프만 트리를 이용하면 한 파일이 포함하고 있는 데이터를 압축하고 압축 해제하는 작업을 손쉽게 할 수 있다. 많은 응용프로그램은 바이너리 허프만 트리를 사용한다. (각 노드는 리프이거나 두 서브 노드를 갖는 경우) 이 문제에서는 임의의 서브 트리의 개수를 갖는 허프만 트리를 사용한다. (N-ary tree)</p>
+<p>파일의 내용에 총 Z개의 서로 다른 글자가 있는 경우에 리프 노드의 개수는 Z개이다. 루트에서 리프로 향하는 경로 상에 쓰여 있는 숫자가 그 글자를 어떻게 인코딩할 것인지를 나타낸다. 노드에 쓰여 있는 숫자는 0부터 N-1까지이다.</p>
+<p>자주 사용하는 글자를 루트와 가까운 곳에 놓고, 잘 사용하지 않는 글자를 먼 곳에 놓으면, 압축 효율을 늘릴 수 있다. 즉, 한 파일을 압축하는데 있어서 최소 개수의 N-ary 심볼을 사용한 트리를 허프만 트리라고 한다.</p>
+<p>이 문제에서, 사용할 허프만 트리는 각 노드가 내부 노드이거나, 글자를 인코딩하는 리프 노드이다. 아무 글자도 인코딩하지 않는 dangling leave는 존재하지 않는다.</p>
+<p>아래 그림은 N=3인 경우의 허프만 트리 예시이다. 'a'와 'e'는 심볼 1개로 인코딩 되며, 덜 사용하지 글자인 's'와 'p'는 심볼 2개, 드물게 사용하는 글자인 'x','q','y'는 세 개로 인코딩한다.</p>
+<p><img alt="" src="./assets/7904/902b01ab-8ce6-4149-a22b-63c749860259.png"/></p>
+<p>디코딩을 해야 원래 파일로 복원할 수 있기 때문에, 한 데이터를 인코딩하는데 사용한 트리를 기억하는 것이 중요하다. 트리를 저장하는 방법에는 여러 가지가 있다. 이 문제에서는 모든 Z개의 문자가 사전순으로 하나씩 쓰여 있는 파일을 인코딩한 결과를 저장하는 방식으로 트리를 저장할 것이다.</p>
+<p>N과 위에서 저장한 트리가 주어졌을 때, 각각의 글자가 어떤 심볼로 인코딩 되는지 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T가 주어진다. 각 테스트 케이스는 아래와 같이 세 줄로 이루어져 있다.</p>
+<ul>
+<li>파일에 들어있는 서로 다른 글자의 개수 2 ≤ Z ≤ 20</li>
+<li>허프만 트리의 arity를 나타내는 2 ≤ N ≤ 10 (N진 트리로 생각하면 됩니다. N = 2인 경우엔 binary, 3인 경우엔 ternary)</li>
+<li>모든 글자가 사전 순으로 한 번씩 나타난 파일을 인코딩 한 결과. 길이는 200을 넘지 않으며, 항상 [0, (N-1)]에 들어있는 숫자로만 이루어져 있다.</li>
+</ul>
+<p>Z=5, N=2인 경우에 010011101100은 여러 가지 정답이 나올 수 있다. 하지만, 이 문제에서는 답이 유일한 경우만 입력으로 주어진다.</p></section>
+<section data-kind="output"><p>각각의 테스트 케이스에 대해서, Z줄을 출력해야 한다. 각 줄은 original-&gt;encoding 형식이고, original은 글자, encoding은 허프만 트리에 의해서 인코딩된 결과이다. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+3
+2
+10011
+4
+2
+000111010
+19
+10
+01234678950515253545556575859
+</pre>
+<pre data-kind="sample-output">0-&gt;10
+1-&gt;0
+2-&gt;11
+0-&gt;00
+1-&gt;011
+2-&gt;1
+3-&gt;010
+0-&gt;0
+1-&gt;1
+2-&gt;2
+3-&gt;3
+4-&gt;4
+5-&gt;6
+6-&gt;7
+7-&gt;8
+8-&gt;9
+9-&gt;50
+10-&gt;51
+11-&gt;52
+12-&gt;53
+13-&gt;54
+14-&gt;55
+15-&gt;56
+16-&gt;57
+17-&gt;58
+18-&gt;59
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2002 G번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Huffman Trees</h1>
+<section data-kind="description"><p>A relatively simple method for compressing data works by creating a so-called Huffman tree for a ﬁle and using it to compress and decompress the data it contains. For most applications, binary Huffman trees are used (i.e., each node is either a leaf or has exactly two sub-nodes). One can, however, construct Huffman trees with an arbitrary number of sub-trees (i.e, ternary or, in general, N-ary trees).</p>
+<p>A Huffman tree for a ﬁle containing Z different characters has Z leaves. The path from the root to a leaf that represents a certain character determines its encoding; each step towards the leaf determines an encoding character (which can be 0, 1, ..., (N 1)). By placing often-occurring characters closer to the root, and less often occurring characters further away from the root, the desirable compression is achieved. Strictly speaking, such a tree is a Huffman tree only if the resulting encoding takes the minimal number ofN-ary symbols to encode the complete ﬁle.</p>
+<p>For this problem, we only consider trees where each node is either an internal node, or a leaf encoding a character; there are no dangling leavesthat do not encode for a character.</p>
+<p>The ﬁgure below shows a sample ternary Huffman tree; the characters ’a’ and ’e’ are encoded using one ternary symbol; the less frequently occurring characters ’s’ and ’p’ are encoded using two ternary symbols; and the very rare symbols ’x’, ’q’ and ’y’ are encoded using three ternary symbols each.</p>
+<p><img alt="" src="./assets/7904/902b01ab-8ce6-4149-a22b-63c749860259.png"/></p>
+<p>Of course, if we want to decompress a list of N-ary symbols later on, it is important to know which tree was used to compress the data. This can be done in several ways. In this problem we use the following method: the stream of data will be preceded by a header consisting of the encoded versions of the Z characters occurring in the original ﬁle, in lexicographical order.</p>
+<p>Given the number of source symbols Z, a value N denoting the ’arity’ of the Huffman tree, and a header, give the mapping from source symbols to encoded symbols.</p></section>
+<section data-kind="input"><p>The input starts with a single integer T on a separate line, denoting the number of test cases that follow. Next, for each of the T test cases, three lines follow:</p>
+<ul>
+<li>The number of different characters in the ﬁle (2 ≤ Z ≤ 20);</li>
+<li>The number N, denoting the ’arity’ of the Huffman tree (2 ≤ N ≤ 10);</li>
+<li>A string representing the header of the received message; each character will be a digit in the range [0, N-1]. This string will contain less than 200 characters.</li>
+</ul>
+<p>Note: Although rare, it is possible for a header to have multiple interpretations (e.g., the header ’010011101100’ with Z = 5 and N = 2). It is guaranteed that all cases in the test input have a unique solution.</p></section>
+<section data-kind="output"><p>For each of the T test-cases, print Z lines giving the encoded version of each of the Z characters in the testcase in ascending order. Use the format original-&gt;encoding, where original is a decimal value in the range [0, (Z - 1)], and encoding is the string of encoding digits for this symbol (each digit is ≥ 0 and &lt; N).</p></section>
+</section>
+</article>

@@ -1,0 +1,87 @@
+<article data-problem-id="25438" data-locale="ko">
+<h1 data-kind="title">25438. 메기 농장</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>부 뎅클렉은 메기 양어장을 가지고 있다. 양어장은 $N \times N$ 격자칸 모양이다. 격자의 칸들은 같은 크기의 정사각형이다. 격자의 열들은 서쪽에서 동쪽으로 $0$부터 $N - 1$까지 번호가 붙어 있고, 행들은 남쪽에서 북쪽으로 $0$부터 $N - 1$까지 번호가 붙어있다. 열 $c$, 행 $r$에 ($0 \le c \le N - 1$, $0 \le r \le N - 1$) 있는 칸을 칸 $(c, r)$로 부른다.</p>
+<p>양어장에는 $M$ 마리의 메기가 있다. 메기들은 $0$부터 $M - 1$까지 번호가 붙어 있고, 모두 <strong>다른</strong> 칸에 있다. 각각의 $i$에 대해 ($0 \le i \le M - 1$) 메기 $i$는 칸 $(X[i], Y[i])$에 있고, 그 무게는 $W[i]$그램이다.</p>
+<p>부 뎅클렉은 메기를 잡기 위해 낚시터를 지으려고 한다. 열 $c$에 있는 길이 $k$인 낚시터는 ($0 \le c \le N - 1$, $1 \le k \le N$), 열 $c$의 행 $0$부터 행$k - 1$까지를 덮는 직사각형이다. 즉, 낚시터는 칸들 $(c, 0), (c, 1), \ldots, (c, k - 1)$를 덮는다. 각 열에 대해서 부 뎅클렉은 특정한 길이의 낚시터를 짓거나, 낚시터를 전혀 짓지 않는 것 중 선택을 할 수 있다.</p>
+<p>메기 $i$를 ($0 \le i \le M - 1$) 잡기 위해서는 메기 $i$의 위치의 서쪽이나 동쪽에 인접한 칸을 낚시터가 덮어야 하며, 메기 $i$의 위치는 낚시터가 덮지 않아야 한다. 다시 말하면,</p>
+<ul>
+<li>칸들 $(X[i] - 1, Y[i])$와 $(X[i] + 1, Y[i])$ 중 <strong>적어도 하나</strong>가 낚시터에 덮이고,</li>
+<li>칸 $(X[i], Y[i])$는 낚시터에 덮이지 않아야 한다.</li>
+</ul>
+<p>예를 들어, $N = 5$인 양어장에 $M = 4$마리의 메기가 있다고 하자.</p>
+<ul>
+<li>메기 $0$의 위치는 칸 $(0, 2)$이고 그 무게는 $5$그램이다.</li>
+<li>메기 $1$의 위치는 칸 $(1, 1)$이고 그 무게는 $2$그램이다.</li>
+<li>메기 $2$의 위치는 칸 $(4, 4)$이고 그 무게는 $1$그램이다.</li>
+<li>메기 $3$의 위치는 칸 $(3, 3)$이고 그 무게는 $3$그램이다.</li>
+</ul>
+<p>부 뎅클렉이 낚시터를 지을 수 있는 방법 중 하나는 아래와 같다.</p>
+<table>
+<thead>
+<tr>
+<th>낚시터 짓기 전</th>
+<th>낚시터 지은 후</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/25438/06c0ed9e-0566-4183-96ae-d2f82bcd333f"/></td>
+<td><img alt="" src="./assets/25438/8e4c5a02-0724-404e-b3b3-14a8a09cbd36"/></td>
+</tr>
+</tbody>
+</table>
+<p>칸에 표시된 자연수는 그 칸에 있는 메기의 무게이다. 색칠된 칸들이 낚시터에 덮인 곳이다. 이 경우 잡을 수 있는 메기는 메기 $0$(칸 $(0, 2)$에 위치)과 메기 $3$(칸 $(3, 3)$에 위치)이다. 메기 $1$(칸 $(1, 1)$에 위치)는 그 칸이 낚시터에 덮여 있어 잡을 수 없다. 메기 $2$(칸 $(4, 4)$에 위치)는 서쪽이나 동쪽에 인접한 칸이 낚시터로 덮인 것이 없어 잡을 수 없다.</p>
+<p>부 뎅클렉은 잡을 수 있는 메기의 무게의 합이 가장 크도록 낚시터를 짓고 싶다. 잡을 수 있는 메기의 최대 무게 합을 계산하는 프로그램을 작성하라.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 \le N \le 100\,000$</li>
+<li>$1 \le M \le 300\,000$</li>
+<li>$0 \le X[i] \le N - 1$, $0 \le Y[i] \le N - 1$ (for each $i$ such that $0 \le i \le M - 1$)</li>
+<li>$1 \le W[i] \le 10^9$ (for each $i$ such that $0 \le i \le M - 1$)</li>
+<li>No two catfish share the same cell. In other words, $X[i] \neq X[j]$ or $Y[i] \neq Y[j]$ (for each $i$ and $j$ such that $0 \le i \lt j \le M - 1$).</li>
+</ul></section>
+<section data-kind="attachment"><ul>
+<li>fish.zip</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2022 &gt; Day 1 1번</p><ul><li>문제를 만든 사람: Lim Rui Yuan</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Catfish Farm</h1>
+<section data-kind="description"><p>Bu Dengklek owns a catfish farm. The catfish farm is a pond consisting of a $N \times N$ grid of cells. Each cell is a square of the same size. The columns of the grid are numbered from $0$ to $N - 1$ from west to east and the rows are numbered from $0$ to $N - 1$ from south to north. We refer to the cell located at column $c$ and row $r$ of the grid ($0 \le c \le N - 1$, $0 \le r \le N - 1$) as cell $(c, r)$.</p>
+<p>In the pond, there are $M$ catfish, numbered from $0$ to $M - 1$, located at <strong>distinct</strong> cells. For each $i$ such that $0 \le i \le M - 1$, catfish $i$ is located at cell $(X[i], Y[i])$, and weighs $W[i]$ grams.</p>
+<p>Bu Dengklek wants to build some piers to catch the catfish. A pier in column $c$ of length $k$ (for any $0 \le c \le N - 1$ and $1 \le k \le N$) is a rectangle extending from row $0$ to row $k - 1$, covering cells $(c, 0), (c, 1), \ldots, (c, k - 1)$. For each column, Bu Dengklek can choose either to build a pier of some length of her choice or to not build a pier.</p>
+<p>Catfish $i$ (for each $i$ such that $0 \le i \le M - 1$) can be caught if there is a pier directly to the west or east of it, and there is no pier covering its cell; that is, if</p>
+<ul>
+<li><strong>at least one</strong> of the cells $(X[i] - 1, Y[i])$ or $(X[i] + 1, Y[i])$ is covered by a pier, and</li>
+<li>there is no pier covering cell $(X[i], Y[i])$.</li>
+</ul>
+<p>For example, consider a pond of size $N = 5$ with $M = 4$ catfish:</p>
+<ul>
+<li>Catfish $0$ is located at cell $(0, 2)$ and weighs $5$ grams.</li>
+<li>Catfish $1$ is located at cell $(1, 1)$ and weighs $2$ grams.</li>
+<li>Catfish $2$ is located at cell $(4, 4)$ and weighs $1$ gram.</li>
+<li>Catfish $3$ is located at cell $(3, 3)$ and weighs $3$ grams.</li>
+</ul>
+<p>One way Bu Dengklek can build the piers is as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Before the piers are built</th>
+<th>After the piers are built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/25438/06c0ed9e-0566-4183-96ae-d2f82bcd333f"/></td>
+<td><img alt="" src="./assets/25438/8e4c5a02-0724-404e-b3b3-14a8a09cbd36"/></td>
+</tr>
+</tbody>
+</table>
+<p>The number at a cell denotes the weight of the catfish located at the cell. The shaded cells are covered by piers. In this case, catfish $0$ (at cell $(0, 2)$) and catfish $3$ (at cell $(3, 3)$) can be caught. Catfish $1$ (at cell $(1, 1)$) cannot be caught, as there is a pier covering its location, while catfish $2$ (at cell $(4, 4)$) can not be caught as there is no pier directly to the west nor east of it.</p>
+<p>Bu Dengklek would like to build piers so that the total weight of catfish she can catch is as large as possible. Your task is to find the maximum total weight of catfish that Bu Dengklek can catch after building piers.</p></section>
+</section>
+</article>

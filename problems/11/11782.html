@@ -1,0 +1,65 @@
+<article data-problem-id="11782" data-locale="en">
+<h1 data-kind="title">11782. TILING</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>Let us consider the positive integers k, l, and n. A rectangular room has floor dimensions of k∙n × l∙n units (the sign “centered dot” ( ∙ ) means multiplication of integers). The floor is tiled with k∙l∙n rectangular tiles of size 1 × n. No tile has been cut during the tiling. We can consider the floor as a grid with k∙n columns and l∙n rows. </p>
+<p>A mentally disturbed robot has locked himself in the room and threatens to blow it up if you don’t guess the exact way of floor tiling: what is the position of every tile in the covering. Fortunately, the robot is inclined to give you some information, on which basis you can try to reveal the exact tiling. You can ask the robot a set of q questions of the type (x y), where 1 ≤ x ≤ k∙n and 1 ≤ y ≤ l∙n are numbers, respectively of a column and a row (counting starts at 1 from the “top left corner” – a cell in first column and first row).</p>
+<p>You will get back a set of q <em><strong>correct</strong></em> answers <u>exactly what tile</u> is covering each of the queried cells: the coordinates of the top left corner (“the beginning”) of the tile and the way it is laid (its “direction”) – “horizontally” (along a row) or “vertically” (in one column).</p>
+<p>Write а function <code>tiling()</code>, which will be compiled with a jury’s program and will lead a short dialog with the robot to reconstruct the tiling out of the received information.</p>
+<p>You are maybe planning to ask a question for each cell, and voilà! Alas, the number q of questions asked should be as small as possible, otherwise you take the risk to annoy the robot, and although your program has guessed the right tiling, an explosion can occur (that is – a zero for the test: see the grading rules).</p>
+<p>You should submit to the grading system a file <code>tiling.cpp</code>, which contains the function <code>tiling()</code>. Your file may contain any other necessary code and names, but should use as a global neither one of the predefined names below, nor the name <code>main</code>.</p>
+<p>At the beginning of the file there should exist one line with the preprocessor instruction</p>
+<pre>
+#include "tiling.h" </pre>
+<p>The jury’s program declares and implements the following items:</p>
+<pre>
+struct Data
+{int x,y;
+ char d;
+};
+void getArea(int *k, int *l, int *n);
+bool getData(int q, Data *quest);
+void setResult (const char *res);</pre>
+<p>Description of the defined functions for communication with the robot:</p>
+<ol>
+<li>Function <code>getArea</code> will return the room parameters k, l and n (the column count will be k∙n, and the row count will be l∙n).</li>
+<li>You can call <strong>once</strong> the function <code>getData</code> with the prototype above. Parameters have the following meaning:
+	<ul>
+<li>q is the number of questions;</li>
+<li>the input/output array of records <code>quest</code> contains:
+		<ul>
+<li>before the call – the questions themselves (x and y are respectively the column and the row of the queried cell). The value of the member named d doesn’t matter here;</li>
+<li>after the call – the answers of the robot, namely: x and y are respectively the column and the row <u>of the beginning</u> of the tile, covering the respective asked cell, and the member d has for its value one of these two symbols: <code>h</code>, meaning horizontal direction, or <code>v</code>, denoting vertical direction. If the function returns <code>false</code>, that means that either there are incorrect data in the input/output array (say, out of the borders), or the function has already been called. In this case the array will contain zeroes as output values.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Before the exit, <code>tiling()</code> should call the defined function <code>setResult</code>, where the symbol array res describes the tiling. These are k∙l∙n symbols (with no delimiter), each being <code>h</code> or <code>v</code>. Here follows the algorithm for creating <code>res</code>:
+	<ul>
+<li>Start with no symbols in <code>res</code>;</li>
+<li>Consider walking the floor (the grid) by rows from the first to the l∙n-th, and every row by columns from the first to the k∙n-th. If you step on an upper left corner of a tile, you add one symbol to <code>res</code>: <code>h</code> for horizontal direction of the tile, or <code>v</code> for vertical direction. Cells which are not upper left corners (beginnings) are being simply jumped over.</li>
+</ul>
+</li>
+</ol></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ k, l ≤ 57, 2 ≤ n ≤ 10.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2 3
+1 1 1 2 3 4 4 4 5
+6 7 8 2 3 9 9 9 5
+6 7 8 2 3 10 11 12 5
+6 7 8 13 14 10 11 12 15
+16 16 16 13 14 10 11 12 15
+17 17 17 13 14 18 18 18 15
+</pre>
+<pre data-kind="sample-output">hvvhvvvvhvvvvvvhhh
+</pre>
+</div>
+</section>
+<section data-kind="scoring"><p>If a registered tiling description is missing or wrong, the test is given no points. A correct description is granted points according to the proximity of the asked questions’ count q to the theoretically necessary questions’ count. More precisely, if the theoretical minimum is Q questions and the test example is designed for P points, a correct description will be given min(P, P(Q/q)<sup>30</sup>) points.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Balkan Olympiad in Informatics &gt; BOI 2015 6번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

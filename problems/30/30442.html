@@ -1,0 +1,72 @@
+<article data-problem-id="30442" data-locale="en">
+<h1 data-kind="title">30442. Karl Coder</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="interactive"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/30442/d5b202e9-16c4-4ba4-b373-62326d3e213e"/>Karl is an aspiring C programmer, and is excited by the risks and rewards of low-level manual memory management. In the program he currently develops, he stores a string containing $N$ non-zero bytes into a buffer named "<code>buf</code>". By mistake he accidentally made the buffer $2 N$ bytes in size. The last $N$ bytes of the buffer consists of only zero-bytes.</p>
+<p>Now Karl needs to know the value $N$, the size of the string, in a separate part of the program. Traditionally you would recover the length of a string using the <code>strlen</code>-function, which reports the position of the first zero-byte in the provided buffer using a linear scan. However, Karl finds that this is much too slow, and that it defeats the advantage of using C in the first place. Can you help Karl efficiently recover $N$ without crashing his program?</p>
+<p><img alt="" src="./assets/30442/cf38aecf-df11-4df1-9df0-a5ed32904a1e"/></p>
+<p>The contents of the buffer in sample interaction 3 are shown here.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">
+
+65
+
+0
+
+</pre>
+<pre data-kind="sample-output">buf[1]
+
+buf[2]
+
+strlen(buf) = 2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">
+
+50
+
+0
+
+Segmentation fault (core dumped)
+</pre>
+<pre data-kind="sample-output">buf[1]
+
+buf[5]
+
+buf[7]
+
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">
+
+78
+
+67
+
+80
+
+67
+
+Too many reads
+</pre>
+<pre data-kind="sample-output">buf[0]
+
+buf[1]
+
+buf[2]
+
+buf[3]
+
+buf[4]
+
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Nordic Collegiate Programming Contest &gt; NCPC 2023 K번</p><ul><li>문제를 만든 사람: Asger Hautop Drewsen, Oskar Haarklou Veileborg</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,82 @@
+<article data-problem-id="6146" data-locale="ko">
+<h1 data-kind="title">6146. 신아를 만나러</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>키파는 신아를 만나러 아침 일찍(무려 6시에!) 일어났다. 간밤에 거센 비가 내려서 새로 산 장화를 신고 (0, 0)에 있는 집을 나선 키파는 무려 N(1 ≤ N ≤ 10<sup>4</sup>)개의 웅덩이가 있는 것을 보고 놀랐다. 각각의 웅덩이는 (A<sub>i</sub>, B<sub>i</sub>)(|A<sub>i</sub>| ≤ 500, |B<sub>i</sub>| ≤ 500)에 위치해 있으며 키파는 눈이 좋아 이 웅덩이를 모두 볼 수 있다.</p>
+<p>신아가 일찍 일어날 수도 있기 때문에 어서 (X, Y)에 있는 신아의 집에 최대한 빨리 도달해서 그녀가 잘 때 서프라이즈를 해 주고 싶지만, 장화가 새 것이기 때문에 웅덩이를 밟지 않는 것도 중요하다. 만일 키파가 상하좌우로만 이동할 수 있다면 웅덩이를 밟지 않으면서 신아에게 갈 수 있는 최소 거리는 얼마인가? 신아에게 가기 위해 웅덩이를 밟아야만 하는 경우는 없다고 가정한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 X, Y와 N이 공백을 사이에 두고 주어진다.</p>
+<p>i+1 (1 ≤ i ≤ N) 번째 줄에 A<sub>i</sub>와 B<sub>i</sub>가 공백을 사이에 두고 주어진다.</p></section>
+<section data-kind="output"><p>첫째 줄에 키파가 웅덩이를 밟지 않고 신아에게 갈 수 있는 최소 거리를 출력하라.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 2 7
+0 2
+-1 3
+3 1
+1 1
+4 2
+-1 1
+2 2
+</pre>
+<pre data-kind="sample-output">11
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>신아는 (1, 2)에 있다. 키파는 예제 입력에서 주어진 7개의 웅덩이를 모두 볼 수 있다.</p>
+<pre>
+   4 . . . . . . . . 
+   3 . M . . . . . . 
+Y  2 . . M B M . M . 
+   1 . M . M . M . . 
+   0 . . * . . . . . 
+  -1 . . . . . . . . 
+    -2-1 0 1 2 3 4 5 
+           X
+</pre>
+<p>가장 짧은 거리는 아래 그림에서 *로 표시된 길이다.</p>
+<pre>
+   4 ******* . . . . 
+   3 * M . * . . . . 
+Y  2 * . M B M . M . 
+   1 * M . M . M . . 
+   0 ***** . . . . . 
+  -1 . . . . . . . . 
+    -2-1 0 1 2 3 4 5 
+
+           X</pre></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2007-2008 Season &gt; USACO December 2007 Contest &gt; Silver 3번</p><ul><li>문제를 번역한 사람: kipa00</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Mud Puddles</h1>
+<section data-kind="description"><p>Farmer John is leaving his house promptly at 6 AM for his daily milking of Bessie. However, the previous evening saw a heavy rain, and the fields are quite muddy. FJ starts at the point (0, 0) in the coordinate plane and heads toward Bessie who is located at (X, Y) (-500 &lt;= X &lt;= 500; -500 &lt;= Y &lt;= 500). He can see all N (1 &lt;= N &lt;= 10,000) puddles of mud, located at points (A_i, B_i) (-500 &lt;= A_i &lt;= 500; -500 &lt;= B_i &lt;= 500) on the field. Each puddle occupies only the point it is on.</p>
+<p>Having just bought new boots, Farmer John absolutely does not want to dirty them by stepping in a puddle, but he also wants to get to Bessie as quickly as possible. He's already late because he had to count all the puddles. If Farmer John can only travel parallel to the axes and turn at points with integer coordinates, what is the shortest distance he must travel to reach Bessie and keep his boots clean? There will always be a path without mud that Farmer John can take to reach Bessie.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: Three space-separate integers: X, Y, and N.</li>
+<li>Lines 2..N+1: Line i+1 contains two space-separated integers: A_i and B_i</li>
+</ul>
+<p> </p></section>
+<section data-kind="output"><ul>
+<li>Line 1: The minimum distance that Farmer John has to travel to reach Bessie without stepping in mud.</li>
+</ul>
+<p> </p></section>
+<section data-kind="hint"><p>Bessie is at (1, 2). Farmer John sees 7 mud puddles, located at (0, 2); (-1, 3); (3, 1); (1, 1); (4, 2); (-1, 1) and (2, 2). Pictorially:</p>
+<pre>
+   4 . . . . . . . . 
+   3 . M . . . . . . 
+Y  2 . . M B M . M . 
+   1 . M . M . M . . 
+   0 . . * . . . . . 
+  -1 . . . . . . . . 
+    -2-1 0 1 2 3 4 5 
+           X</pre>
+<p>The best path for Farmer John is (0, 0); (-1, 0); (-2, 0); (-2, 1); (-2, 2); (-2, 3); (-2, 4); (-1, 4); (0, 4); (0, 3); (1, 3); and (1, 2), finally reaching Bessie.</p>
+<pre>
+   4 ******* . . . . 
+   3 * M . * . . . . 
+Y  2 * . M B M . M . 
+   1 * M . M . M . . 
+   0 ***** . . . . . 
+  -1 . . . . . . . . 
+    -2-1 0 1 2 3 4 5 
+
+           X</pre></section>
+</section>
+</article>

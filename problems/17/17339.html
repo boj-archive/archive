@@ -1,0 +1,34 @@
+<article data-problem-id="17339" data-locale="en">
+<h1 data-kind="title">17339. Social Network</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In the study of social networks, we commonly use graph theory to explain certain social phenomena.</p>
+<p>Let's look at a problem regarding this. There are n people in a social group. Between people, there are different levels of relationships. We represent this relationship network using an undirected graph with n nodes. If two different people are familiar with each other, then there will exist an undirected edge between their corresponding nodes on the graph. Additionally, the edge will have a positive weight c – the smaller the value of c, the closer the relationship between the two people.</p>
+<p>We can use the shortest path between the corresponding nodes of two people s and t to measure the closeness of their relationship. Note that other nodes on the shortest path provides some level of benefit to the relationship between s and t, and that these nodes have a certain level of importance with respect to s and t's relationship. Through analysis of the shortest paths passing through node v, we can measure v's importance level to the entire social network.</p>
+<p>Observing that there may be multiple shortest paths between nodes A and B, we revise our definition of the importance level as follows:</p>
+<p>Let C<sub>s,t</sub> represent the number of shortest paths between nodes s and t, and C<sub>s,t </sub>(v) represent the number of shortest paths between nodes s and t which passes through v. The <b>importance level</b> of node v to the social network is defined as:</p>
+<p>$I(v) = \sum_{s \neq v, t \neq v}{\frac{C_{s, t}(v)}{C_{s, t}}}$</p>
+<p>To ensure that I(v) and C<sub>s,t </sub>(v) are always defined, we will only deal with social networks that can be represented by connected, undirected graphs. Furthermore, there will always exist a shortest path of finite length between any pair of nodes.</p>
+<p>Given such a weighted, undirected graph representing the social network, please calculate the importance level of each node.</p></section>
+<section data-kind="input"><p>The first line of input contains two integers n and m, representing the number of nodes and the number of undirected edges in the social network. The nodes in the graph are numbered consecutively from 1 to n.</p>
+<p>For the next m lines, each line contains three integers a, b, and c describing an undirected edge connecting nodes a and b with weight c. Note that there will be at most one undirected edge between any pair of nodes, and no loops will occur within the graph (where the two ends of an edge rest on the same node).</p></section>
+<section data-kind="output"><p>Output n lines, each line containing a single real number, accurate to 3 digits after the decimal point. Line i represents the importance of node i to the social network. Your outputted numbers will be considered correct if the absolute differences between them and the correct values do not exceed 0.001.</p></section>
+<section data-kind="constraint"><p>For 50% of the test cases: n ≤ 10, m ≤ 45<br/>
+For 100% of the test cases: n ≤ 100, m ≤ 4500, and the weight c of any edge will be a positive integer satisfying 1 ≤ c ≤ 1000.<br/>
+It is guaranteed that the data will consist of connected, undirected graphs, and that the number of shortest paths between any two nodes will not exceed 10<sup>10</sup>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 4
+1 2 1
+2 3 1
+3 4 1
+4 1 1
+</pre>
+<pre data-kind="sample-output">1.000
+1.000
+1.000
+1.000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2007 1번</p></section>
+</article>

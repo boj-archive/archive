@@ -1,0 +1,50 @@
+<article data-problem-id="2676" data-locale="ko">
+<h1 data-kind="title">2676. 라스칼 삼각형</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>라스칼의 삼각형은 파스칼의 삼각형과 비슷하다.</p>
+<p>라스칼의 삼각형에서 가장 윗 줄은 0번 줄이다. i번째 줄에는 i+1개의 숫자가 들어있고, 차례대로 0번부터 i번이다. R(i,j)는 i번 줄의 j번째 숫자이다.</p>
+<p>R(n,m) = 0 (n&lt;0 or m&lt;0 or m&gt;n)</p>
+<p>각 줄의 첫 번째와 마지막 숫자는 1이다.</p>
+<p>R(n,0) = R(n,n) = 1</p>
+<p>나머지 값을 채우는 방법은 (서쪽값 * 동쪽값 + 1) / 북쪽값 이다.</p>
+<p><img alt="" src="./assets/2676/78c2073a-3804-4565-b512-3512c5cda63f.png"/></p>
+<p>이것을 수식으로 표현해보면 R(n+1,m+1) = (R(n,m) * R(n,m+1) + 1) / R(n-1,m) 이다.</p>
+<p>라스칼의 삼각형에서 R(n,m)을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T(1 &lt;= T &lt;= 1,000)이 주어진다. 각 테스트 케이스는 2개의 숫자 n과 m으로 이루어져 있다. (0 &lt;= m &lt;= n &lt;= 50,000)</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서 한 줄에 하나씩 R(n,m)을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+4 0
+4 2
+45678 12345
+12345 9876
+34567 11398</pre>
+<pre data-kind="sample-output">1
+5
+411495886
+24383845
+264080263</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/2676/7b81bd6d-d6ad-4f7e-84b8-52010b1308e3.jpg"/></p></section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2011 Greater New York Programming Contest B번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: newton08</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">The Rascal Triangle</h1>
+<section data-kind="description"><p>The Rascal Triangle definition is similar to that of the Pascal Triangle. The rows are numbered from the top starting with 0. Each row n contains n + 1 numbers indexed from 0 to n. Using R(n, m) to indicate the index m item in the index n row:</p>
+<pre>
+R(n, m) = 0 for n &lt; 0 OR m &lt; 0 OR m &gt; n</pre>
+<p>The first and last numbers in each row (which are the same in the top row) are 1:</p>
+<pre>
+R(n, 0) = R(n, n) = 1</pre>
+<p>The interior values are determined by (UpLeftEntry*UpRightEntry + 1)/UpEntry (see the parallelogram in the array below):</p>
+<pre>
+R(n + 1, m + 1) = (R(n, m)*R(n, m + 1) + 1)/R(n - 1, m)</pre>
+<p><img alt="" src="./assets/2676/d97f1630-86e0-4ce8-9538-5d5e7b590b32.png"/></p>
+<p>Write a program which computes R(n, m) the m-th element of the n-th row of the Rascal Triangle.</p></section>
+<section data-kind="input"><p>The first line of input contains a single integer P, ( 1 ≤ P ≤ 1000), which is the number of data sets that follow. Each data set is a single line of input consisting of 3 spaces separated decimal integers. The first integer is data set number, N. The second integer is row number n, and the third integer is the index m within the row of the entry for which you are to find R(n, m) the Rascal Triangle entry ( 0 ≤ m ≤ n ≤ 50000)</p>
+<p> </p></section>
+<section data-kind="output"><p>For each data set there is one line of output. It contains the data set number, N, followed by a single space which is then followed by the Rascal Triangle entry R(n, m) accurate to the nearest integer value.</p></section>
+</section>
+</article>

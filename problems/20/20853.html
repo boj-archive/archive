@@ -1,0 +1,78 @@
+<article data-problem-id="20853" data-locale="en">
+<h1 data-kind="title">20853. Efterlyst</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Poliskonstapel Acsel behöver din hjälp med ett brådskande ärende, nämligen att fånga den farliga brottsligen Waxel. Waxel gömmer sig någonstans i en stad som består av $N$ olika platser, numrerade mellan $1$ och $N$, med $M$ dubbelriktade vägar som var och en ansluter två olika platser. Han befann sig länge på en viss plats $X$ (det är okänt vilken), men sedan så flyttade han sig till en annan plats $Y$ (som vi inte heller känner till) genom att färdas längs en sekvens av vägar.</p>
+<p>Polisen har samlat in $K$ stycken vittnesmål från personer som såg Waxel. Därför vet de att Waxel besökte platserna $a_1, a_2, \dots, a_K$ på vägen från $X$ till $Y$ (det är även möjligt att $a_i = X$ eller $a_i = Y$ för något $i$). Däremot vet de inte i vilken ordning platserna besöktes. Waxel kan dessutom ha besökt fler än dessa $K$ platser på vägen från $X$ till $Y$.</p>
+<p>Din uppgift är nu att hjälpa polisen att hitta de platser som möjligtvis kan vara $Y$, under förutsättning att Waxel tog en <strong>kortaste sekvens av vägar</strong> (Detta innebär att summan av längderna av de vägar som Waxel färdades längs är så liten som möjligt.) från $X$ till $Y$. Det är möjligt att det inte finns några sådana platser alls, om vittnesmålen inte stämmer överens med någon kortaste väg.</p></section>
+<section data-kind="input"><p>Den första raden innehåller tre heltal:</p>
+<ul>
+<li>antalet platser i staden, $N$ ($2 \leq N \leq 2\cdot 10^5$),</li>
+<li>antalet vägar i staden, $M$ ($1 \leq M \leq 2 \cdot 10^5$), och</li>
+<li>antalet vittnesmål, $K$ ($1 \leq K \leq N$).</li>
+</ul>
+<p>Den andra raden innehåller de $K$ <em>olika</em> heltalen $a_1, \dots, a_K$ ($1 \leq a_i \leq N$), de platser som Waxel besökte.</p>
+<p>De $M$ följande raderna beskriver de olika vägarna i staden. Den $i$:te raden innehåller de tre heltalen $u_i$, $v_i$ ($1 \leq u_i \not= v_i \le N$) och $w_i$ ($1 \leq w_i \leq 10^9$), vilket innebär att den $i$:te vägen förbinder platserna $u_i$ och $v_i$ och har längd $w_i$ meter. Det är garanterat att det går att ta sig mellan vilka två platser som helst genom att färdas längs en sekvens av vägar och att det mellan varje par av platser finns högst en väg som förbinder platserna.</p></section>
+<section data-kind="output"><p>På den första raden ska du skriva ut antalet noder som kan vara $Y$. Notera att detta tal kan vara $0$.</p>
+<p>På den andra raden ska du skriva ut samtliga noder som kan vara $Y$. Dessa ska skrivas ut separerade av blanksteg i <strong>ökande</strong> ordning.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 6 2
+1 5
+1 2 1
+2 3 1
+3 4 1
+4 5 1
+5 6 1
+6 1 1
+</pre>
+<pre data-kind="sample-output">4
+1 2 4 5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 3 3
+2 3 4
+1 2 3
+1 3 5
+1 4 4
+</pre>
+<pre data-kind="sample-output">0
+
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7 9 2
+5 1
+2 3 3
+2 1 1
+3 1 2
+3 5 2
+1 4 1
+5 4 3
+5 6 5
+5 7 2
+6 7 1
+</pre>
+<pre data-kind="sample-output">5
+1 2 5 6 7
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">5 4 2
+2 4
+2 5 1
+2 1 1
+1 4 1
+4 3 1
+</pre>
+<pre data-kind="sample-output">4
+2 3 4 5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>I exempel $1$ är platserna $1,2,4,5$ möjliga mål för Waxel. För att komma till $2$ hade han kunnat ta vägen $5-6-1-2$.</p>
+<p>I exempel $2$ finns det ingen kortaste väg som passerar de givna noderna. Svaret är alltså $0$.</p>
+<p>I exempel $3$ finns det ganska många möjligheter. För att komma till $2$ hade Waxel t.ex. kunnat ta vägen $6-7-5-3-1-2$.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2019 &gt; Programming Camp A번</p><ul><li>문제를 만든 사람: Nils Gustafsson</li></ul></section>
+</article>

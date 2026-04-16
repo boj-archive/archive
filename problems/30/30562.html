@@ -1,0 +1,58 @@
+<article data-problem-id="30562" data-locale="en">
+<h1 data-kind="title">30562. Enchanted Fortress</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Elisabeth the Efficient, a famous magician, was called by Emmanuel the Empowered, the mighty lord of the East Embarkmentlands, to enhance the magical protection of his enchanted fortress.</p>
+<p>After arriving at the site and studying the structure of the fortress and the existing spells that protect its integrity, Elisabeth found out the following properties of the spell to design:</p>
+<ul>
+<li>it should consist of symbols taken from the string $s$;</li>
+<li>all symbols should be unique;</li>
+<li>the strength of the spell depends only on which symbols are chosen, but not on their order;</li>
+<li>if symbols $s_i$ and $s_j$, $i \le j$, both exist in the spell, then its strength increases by $d_{i,j}$.</li>
+</ul>
+<p>For instance, if $s=$<code>ABC</code> and</p>
+<p>$$\begin{equation*} d = \left(\begin{array}{ccc} 1 &amp; -1 &amp; 2 \\ - &amp; 2 &amp; -3 \\ - &amp; - &amp; 1 \end{array}\right) \end{equation*}$$</p>
+<p>then a spell <code>A</code> has strength 1, <code>ABC</code> has strength 2, and <code>AC</code> has strength 4.</p>
+<p>However, the problem appeared to be too difficult to Elisabeth, because she has only little experience of working with computers. Can you help her to find the strongest spell?</p></section>
+<section data-kind="input"><p>The first line of the input file contains the string $s$, that will not be empty and may contain only big Latin letters or symbols <code>!</code>, <code>?</code>, <code>@</code>, <code>*</code>. All symbols will be pairwise different. Its length $n = |s|$ will thus not exceed 30.</p>
+<p>The following $n$ lines contain the description of the matrix $d$. The $i$-th of these lines ($1 \le i \le n$) contains $n + 1 - i$ integer numbers $d_{i,i}$, $d_{i,i+1}$, $\ldots$, $d_{i,n}$, separated by single whitespace symbols. These numbers do not exceed $10^6$ by the absolute values.</p></section>
+<section data-kind="output"><p>Output the length of the strongest spell in the first line. In the second line, output the spell itself. If there are multiple equally strongest spells, output any of them.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">ABC
+1 -1 2
+2 -3
+1
+</pre>
+<pre data-kind="sample-output">2
+AC
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">@
+-1
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">ABDFHORSU!?
+1 -1 1 1 1 1 1 1 1 1 -1
+-1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+1 1 1 1 1 1 1 1 -1
+1 1 1 1 1 1 1 -1
+1 1 1 1 1 1 -1
+1 1 1 1 1 -1
+1 1 1 1 -1
+1 1 1 -1
+1 1 -1
+1 -1
+-1
+</pre>
+<pre data-kind="sample-output">9
+FUSRODAH!
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; The UK &amp; Ireland Programming Contest &gt; UKIEPC 2023 E번</p></section>
+</article>

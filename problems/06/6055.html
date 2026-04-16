@@ -1,0 +1,51 @@
+<article data-problem-id="6055" data-locale="en">
+<h1 data-kind="title">6055. Cow Typing</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The cows have discovered e-mail and have happily been receiving messages from Farmer John. Responding, though, is quite a challenge since cows (with their hooves) have difficulty using normal computer keyboards. Luckily, Farmer John has created a snazzy cow input system.</p>
+<p>The system consists of four large buttons and a display. The buttons are labeled 'previous', 'next', 'add' and 'print'. Instead of typing letters, the cows select letters and then add these to form words. Most people don't know that cows use only capital letters to send email, but that's the way they do it.</p>
+<p>FJ is a clever guy. He knows that the cows will only use words they know (a list of which is found, one per line, in the file 'dict.txt'). No word is longer than 20 characters; the dictionary has fewer than 25,000 words. The actual dictionary can be downloaded for testing from dict.txt .</p>
+<ul>
+<li>The display contains two lines:</li>
+<li>The word formed so far</li>
+<li>A list of potential next letters for this word -- one letter is highlighted.</li>
+</ul>
+<p>The cows use the 'next' and 'previous' keys to move the highlight to the next letter or previous letter in the list (which is circular so that the first letter in the list is the 'next' letter after the last one and similarly for the 'previous' letter).</p>
+<p>The list of potential next letters reduces the cows' effort, since a word starting with 'B' will never have 'D' as its second letter, thus removing one possibility the cows need to deal with.</p>
+<p>When the word formed so far is empty, the list contains the first letters of all possible words. By way of example, if a small dictionary comprises just four words ('ACE', 'APPLE', 'BANANA', and 'PEAR'), the buttons cycle through 'A', 'B', and 'P' (starting with 'A').</p>
+<p>When a cow presses 'add', the highlighted letter is added to the end of the current word, and the list of potential next letters is instantly updated. In the example from the previous paragraph, if 'A' is added as the first letter of the word formed so far, then the list of potential next letters will become 'C' and 'P', with the 'C' highlighted, since it's the letter earliest in the alphabet.</p>
+<p>The 'print' button adds the word to the email, and the process is started all over again.</p>
+<p>Using the four word sample dictionary, the table below shows the sequence to add the word apple (*A* means A is highlighted):</p>
+<pre>
+Action       WORD          Potential Letters
+[initial]    _________     *A* B P
+ADD          A________     *C* P
+NEXT         A________     C *P*
+ADD          AP_______     *P*
+ADD          APP______     *L*
+ADD          APPL_____     *E*
+ADD          APPLE____     
+PRINT        _________     *A* B P</pre>
+<p>Note that this set of operations takes 7 button presses, only 2 more than with a normal keyboard (one more if you have to type a space)!</p>
+<p>Farmer John doesn't want the cows to get tired and would like to know how many presses are needed to send a simple e-mail containing N (1 &lt;= N &lt;= 20) words.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: A single integer: N</li>
+<li>Lines 2..N+1: Each line contains a single word to be printed.</li>
+</ul></section>
+<section data-kind="output"><ul>
+<li>Line 1: The output consists of a single number on a single line, the number of presses required to enter the message.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+HELLO
+FARMER
+HOW
+ARE
+YOU
+</pre>
+<pre data-kind="sample-output">92
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2009-2010 Season &gt; USACO US Open 2010 Contest &gt; Bronze 4번</p></section>
+</article>

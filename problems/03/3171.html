@@ -1,0 +1,126 @@
+<article data-problem-id="3171" data-locale="ko">
+<h1 data-kind="title">3171. 크레인</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>왼쪽에서 오른쪽으로 늘어선 N개의 열린 박스들이 있다. 각각의 박스에는 정확하게 두개의 공이 있다. 그리고 각각의 공은 흰색 또는 검은색이다.</p>
+<p>첫 번째(가장 왼쪽) 박스 위에 크레인이 있다. 그리고 우리는 다음 커맨드를 통해 크레인을 조작할 수 있다.</p>
+<ul>
+<li>LIJEVO: 크레인을 왼쪽 박스로 옮긴다</li>
+<li>DESNO: 크레인을 오른쪽 박스로 옮긴다</li>
+<li>UZMI BIJELU: 아래의 박스로부터 흰색 공을 꺼낸다</li>
+<li>UZMI CRNU: 아래의 박스로부터 검은색 공을 꺼낸다</li>
+<li>SPUSTI BIJELU: 아래의 박스에 흰색 공을 떨어뜨린다</li>
+<li>SPUSTI CRNU: 아래의 박스에 검은색 공을 떨어뜨린다</li>
+</ul>
+<p>크레인은 공 두개 까지만 들 수 있다. 반면 각각의 박스에 넣을 수 있는 공의 수에는 제한이 없다.</p>
+<p>우리는 다음 조건들이 만족되었을때 공이 "정렬되었다"라고 말한다.</p>
+<ul>
+<li>각각의 박스에는 같은색의 공이 정확히 두개씩 있다</li>
+<li>흰색 공으로 채워진 어떤 두 박스 사이에 검은색 공으로 채워진 박스는 존재하지 않는다</li>
+<li>검은색 공으로 채워진 어떤 두 박스 사이에 흰색 공으로 채워진 박스는 존재하지 않는다</li>
+</ul>
+<p>위의 조건을 만족시키도록하는 커맨드의 최소 절차를 찾는 프로그램을 작성하라.</p>
+<p>당신의 답에 있는 각각의 커맨드는 유효해야한다(크레인은 가장 왼쪽 박스로부터 왼쪽으로 갈 수없다, 크레인은 2개를 넘는 공을 들어서는 안 된다, 등등...).</p></section>
+<section data-kind="input"><p>입력의 첫 번째 줄에는 정수 N이 주어진다, 2 ≤ N ≤ 500.</p>
+<p>두 번째 줄에는 N개의 각 박스에 포함된 내용물을 나타내는 이니셜이 차례대로 주어진다.</p>
+<p>각 박스에는 'B' 또는 'C'인 두개의 문자가 있다. 문자 'B'는 흰색 공을 나타내고 문자 'C'는 검은색 공을 나타낸다.</p></section>
+<section data-kind="output"><p>각 줄에 하나씩, 모든 커맨드를 출력하라.</p>
+<p>테스트 데이터는 유일하진 않더라도, 항상 해법이 존재한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+CC BC BC
+</pre>
+<pre data-kind="sample-output">DESNO
+UZMI BIJELU
+DESNO
+SPUSTI BIJELU
+UZMI CRNU
+LIJEVO
+SPUSTI CRNU
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+BC BB CB BB CC
+</pre>
+<pre data-kind="sample-output">UZMI CRNU
+DESNO
+DESNO
+UZMI CRNU
+DESNO
+SPUSTI CRNU
+UZMI BIJELU
+SPUSTI CRNU
+UZMI BIJELU
+LIJEVO
+SPUSTI BIJELU
+LIJEVO
+LIJEVO
+SPUSTI BIJELU
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7
+BB BC CC CC CC BC BB
+</pre>
+<pre data-kind="sample-output">UZMI BIJELU
+UZMI BIJELU
+DESNO
+DESNO
+DESNO
+DESNO
+SPUSTI BIJELU
+SPUSTI BIJELU
+UZMI CRNU
+UZMI CRNU
+LIJEVO
+LIJEVO
+LIJEVO
+LIJEVO
+SPUSTI CRNU
+SPUSTI CRNU
+DESNO
+UZMI BIJELU
+DESNO
+DESNO
+DESNO
+DESNO
+SPUSTI BIJELU
+UZMI CRNU
+LIJEVO
+LIJEVO
+LIJEVO
+LIJEVO
+SPUSTI CRNU
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2006 &gt; National Competition #2 - Seniors 2번</p><ul><li>문제를 번역한 사람: ckdgus2482</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">kutije</h1>
+<section data-kind="description"><p>There are N open boxes, arranged from left to right. There are exactly two balls in each box, and each ball is either white or black. </p>
+<p>There is a crane above the first (leftmost) box and we can operate the crane with the following commands: </p>
+<ul>
+<li>LIJEVO: move the crane one box to the left </li>
+<li>DESNO: move the crane one box to the right </li>
+<li>UZMI BIJELU: take the white ball from the box below </li>
+<li>UZMI CRNU: take the black ball from the box below </li>
+<li>SPUSTI BIJELU: drop the white ball to the box below </li>
+<li>SPUSTI CRNU: drop the black ball to the box below </li>
+</ul>
+<p>The crane can carry only two balls at the same time, but in each box we can put an unlimited number of balls. </p>
+<p>We say that the balls are "arranged" if all of the following statements are satisfied: </p>
+<ul>
+<li>there are exactly two balls in each box and they have the same color </li>
+<li>there is no box with black balls between any two boxes with white balls </li>
+<li>there is no box with white balls between any two boxes with black balls </li>
+</ul>
+<p>Write a program that will find some smallest sequence of commands that will arrange the balls so that the above rules are satisfied. </p>
+<p>Each command in your solution must be valid (the crane must not go left from the leftmost box, it must not carry more then two balls, etc...). </p></section>
+<section data-kind="input"><p>The first line of input contains an integer N, 2 ≤ N ≤ 500. </p>
+<p>The second line contains a sequence of N letters – the initial contents of the boxes. </p>
+<p>For each box (from left to the right) there are two letters 'B' or 'C'. The letter 'B' represents a white ball and the letter 'C' represents a black ball. </p></section>
+<section data-kind="output"><p>Output all of the commands, each on its own line. </p>
+<p>Note: the test data will be such that a solution, although not necessarily unique, will always exist. </p></section>
+</section>
+</article>

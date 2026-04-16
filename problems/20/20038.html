@@ -1,0 +1,47 @@
+<article data-problem-id="20038" data-locale="en">
+<h1 data-kind="title">20038. Broken Tiles</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>A rectangular tile fell to the ground and broke into two pieces. Fortunately, the tile was broken along a rectilinear curve monotone to the sides of the tile as shown in the left figure below. A rectilinear curve is composed of line segments. A rectilinear curve <em>R</em> is monotone to a straight line or line segment <em>L</em> if every straight line orthogonal to <em>L</em> intersects <em>R</em> at most once.</p>
+<p>Since the tiles must be rectangular, we decided to cut each piece further using a cutter into rectangular tiles along lines through the sides of the piece. We call such a cut a <em>rectangular cut</em> of the pieces. Every rectangular cut partitions the two pieces into rectangles. Among all possible rectangular cuts of the pieces, we want to find a rectangular cut that maximizes the minimum side-length of the resulting rectangles of the pieces.</p>
+<p><img alt="" src="./assets/20038/93a1d768-15d9-4273-b4e7-9b76b73b65a2"/></p>
+<p>For example, the left figure above shows an axis-aligned rectangle of side lengths 17 and 11. It is broken into two pieces along the monotone rectilinear curve connecting points (4,0), (4,4), (11,4), (11,8), (13,8), (13,11) by line segments in order. In a rectangular cut, you are allowed to cut each piece along the horizontal or vertical line or both from a corner vertex at (4,4), (11,4), (11,8) or (13,8) . The right figure shows a rectangular cut. For the left piece, we choose horizontal lines at (4,4) and (11,8). For the right piece, we choose a horizontal line at (13,8) and a vertical line at (11,4). Thus, this rectangular cut partitions the two pieces into 6 rectangles <em>R</em><sub>1</sub>, <em>R</em><sub>2</sub>, … , <em>R</em><sub>6</sub>. Since <em>R</em><sub>1</sub> and <em>R</em><sub>6</sub> have the minimum side-length 3 among the 6 rectangles, this rectangular cut has the minimum side-length 3. Observe that this rectangular cut maximizes the minimum side-length among all possible rectangular cuts on the broken pieces.</p>
+<p>Given an axis-aligned rectangle and a list of <em>n</em> points representing the monotone rectilinear curve breaking the rectangle into two pieces, write a program to output the maximum of the minimum side-lengths among all possible rectangular cuts.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input starts with a line containing two integers, <em>a</em> and <em>b</em> (1 ≤ <em>a</em> ≤ 100,000, 1 ≤ <em>b</em> ≤ 100,000), where <em>a</em> and <em>b</em> are the x-coordinate and the y-coordinate of the topright corner of the axis-aligned rectangle with bottom-left corner at (0,0). There is no input with <em>a</em> = <em>b</em> = 1. The next line contains one integer <em>n</em> (2 ≤ <em>n</em> ≤ 100,000), where <em>n</em> is the number of points of the monotone rectilinear curve breaking the rectangle into two pieces. In the following <em>n</em> lines, the <em>i</em>-th line contains two integers, <em>c</em> and <em>d</em> (0 ≤ <em>c</em> ≤ <em>a</em>, 0 ≤ <em>d</em> ≤ <em>b</em>), where <em>c</em> and <em>d</em> are the x-coordinate and the y-coordinate of the <em>i</em>-th point along the monotone rectilinear curve. You may assume that all the points are distinct.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line. The line should contain the maximum of the minimum side-lengths among all possible rectangular cuts.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4
+2
+1 0
+1 4
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 5
+4
+4 2
+2 2
+2 3
+0 3
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">17 11
+6
+4 0
+4 4
+11 4
+11 8
+13 8
+13 11
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Seoul Nationalwide Internet Competition 2020 C번</p></section>
+</article>

@@ -1,0 +1,44 @@
+<article data-problem-id="7053" data-locale="ko">
+<h1 data-kind="title">7053. 시프트 레지스터</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>레지스터는 계산을 하기 위해서 N비트를 저장한다. 시프트 레지스터는 레지스터의 특수한 형태로, 모든 비트를 한 자리씩 시프트 시킬 수 있다.</p>
+<p>시프트 레지스터의 결과를 이용해 다음과 같이 바이너리 유사난수를 얻을 수 있다. 크기가 N인 시프트 레지스터에 a<sub>1</sub>, a<sub>2</sub>, ..., a<sub>N</sub>이 저장되어 있다. 클럭틱마다 레지스터는 가장 오른쪽 비트 a<sub>N</sub>을 출력한다. 다른 비트는 모두 오른쪽으로 한 칸 이동하게 된다. 첫 번째 비트 a′<sub>1</sub>은 다음과 같은 방법으로 구할 수 있다.</p>
+<p>레지스터의 모든 비트는 아래 그림과 같이 스위치를 통해 XOR 게이트와 연결되어 있다. 각각의 비트 i마다 스위치 s<sub>i</sub>(1 또는 0)가 존재하며, 스위치는 a<sub>i</sub>를 XOR 게이트로 보낼지 말지를 결정하게 된다. k<sub>i</sub> = s<sub>i</sub>·a<sub>i</sub>라고 했을 때, a′<sub>1</sub>은 XOR게이트의 출력값 XOR(k<sub>1</sub>, ..., k<sub>N</sub>)이 된다. (k<sub>1</sub>, ..., k<sub>N</sub>에서 1의 개수가 홀수개이면 XOR(k<sub>1</sub>, ..., k<sub>N</sub>) = 1이고, 아니면 0이다)</p>
+<ul>
+<li>a′<sub>1</sub> = XOR(k<sub>1</sub>, ..., k<sub>N</sub>)</li>
+<li>a′<sub>i</sub> = a<sub>i-1</sub> for 2 ≤ i ≤ N</li>
+<li>output = a<sub>N</sub></li>
+</ul>
+<p><img alt="" src="./assets/7053/f57bef27-c168-4879-aed0-43f088678f1d"/></p>
+<p>위의 예제에서 틱 1에서 a1은 다음과 같이 XOR(1·1, 0·0, 1·1, 1·1, 0·0, 1·0, 1·1) = 0</p>
+<p>시프트 레지스터의 결과 중 처음 2N개가 주어진다. 이때, 스위치 값 si를 결정하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 시프트 레지스터의 크기 N이 주어진다. (1 ≤ N ≤ 750) 둘째 줄에는 시프트 레지스터의 결과중 처음 2N개가 주어지며, 0 또는 1이다.</p></section>
+<section data-kind="output"><p>입력으로 주어진 레지스터 출력 결과를 갖는 스위치 세팅이 존재하는 경우에는 si를 공백으로 구분해서 출력하고, 존재하지 않는 경우에는 -1을 출력한다.</p>
+<p>가능한 스위치 세팅이 여러 가지인 경우에는 아무거나 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+1 0 0 1 1 0 1 0 1 1 0 0 1 1
+</pre>
+<pre data-kind="sample-output">1 0 1 1 0 1 1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2003 &gt; Day 2 5번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Shift Register</h1>
+<section data-kind="description"><p>A register of a computer stores N bits for computation. A shift register is a special kind of register, with bit values that can be easily shifted by one position.</p>
+<p>Using a feedback shift register, binary pseudo-random numbers can be generated in the following way: A shift register of size N is initially filled with the bit values a<sub>1</sub>, a<sub>2</sub>, ... , a<sub>N</sub>. At each clock tick, the register outputs the value of the rightmost bit, a<sub>N</sub>. The other bit values are shifted by one position to the right. The first position is assigned a new value a′<sub>1</sub> as follows:</p>
+<p>Each bit of the register is connected to an XOR gate via a switch (see figure below). For each bit i there is a switch s<sub>i</sub> (which can be 1 or 0) that determines whether the bit value ai is forwarded or not to the XOR gate. Let k<sub>i</sub> = s<sub>i</sub> · a<sub>i</sub>. The new value a′<sub>1</sub> is set to the output value of the XOR gate, XOR(k<sub>1</sub>, ..., k<sub>N</sub>). (Remark: If the number of ones in k<sub>1</sub>, ..., k<sub>N</sub> is odd, the value of XOR(k<sub>1</sub>, ..., k<sub>N</sub>) is 1, else 0). Below are the formal definitions:</p>
+<ul>
+<li>a′1 = XOR(k1, ... , kN)</li>
+<li>a′i = ai−1 for 2 ≤ i ≤ N</li>
+<li>output = aN</li>
+</ul>
+<p><img alt="" src="./assets/7053/f57bef27-c168-4879-aed0-43f088678f1d"/></p>
+<p>In the example above, the value a<sub>1</sub> at tick 1 is calculated as follows: XOR(1 · 1, 0 · 0, 1 · 1, 1 · 1, 0 · 0, 1 · 0, 1 · 1) = 0.</p>
+<p>You are given the first 2N output values of such a feedback shift register. From those values, you shall try to determine the switch values s<sub>i</sub>.</p></section>
+<section data-kind="input"><p>The first line of the input contains the size N of the shift register (1 ≤ N ≤ 750). The second line contains 2N numbers 0 or 1, which are the first 2N output bit values of the shift register.</p></section>
+<section data-kind="output"><p>The output file register.out consists of exactly one line. If there is a switch setting that produces the given register output values, output the switch values s<sub>i</sub> of any such switch setting, starting with s<sub>1</sub>. If there are no such switch settings, output the number -1 only.</p></section>
+</section>
+</article>

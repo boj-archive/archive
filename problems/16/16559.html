@@ -1,0 +1,55 @@
+<article data-problem-id="16559" data-locale="en">
+<h1 data-kind="title">16559. Airspace Regulations</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>At your local programming competition, you won a brand new remote-controlled flying drone! However, certain waypoints (▽) impose legal regulations on the maximum altitude at which it is permitted to fly.</p>
+<p><img alt="" src="./assets/16559/fb9acadc-2af5-48a1-b2f1-c5a7bfd2c039"/></p>
+<p>To be specific, you will fly your drone over a straight-line sidewalk which extends from –∞ to +∞. At position x<sub>i</sub> meters, the regulation forbids flying at any altitude above y<sub>i</sub> meters. As a result, you may be led to think that at each x<sub>i</sub> you can fly up and take a picture of the city from altitude y<sub>i</sub>. In reality, physical constraints may prevent you from doing so.</p>
+<p>You may start your drone at rest from any point on the ground (y=0). While it is in the air, it will always move at a horizontal speed of exactly V m/s. Its vertical acceleration is controllable within the range [a<sub>min</sub>, a<sub>max</sub>] m/s<sup>2</sup>, with zero response time, regardless of current altitude. It must eventually land smoothly, meaning that the vertical velocity must be zero at both takeoff and landing.</p>
+<p>For each specified point x<sub>i</sub>, compute the maximum reachable altitude y’<sub>i</sub> that can be achieved in a flight that meets all of the physical and legal constraints. Note that it is not necessary to reach all of the maxima in one continuous flight. Of course, it must be the case that y’<sub>i</sub> &lt;= y<sub>i</sub>.</p>
+<p>Note that the regulations are point constraints. The drone must be at or below y<sub>i</sub> at x<sub>i</sub> but may have non-zero vertical velocity at x<sub>i</sub>.</p></section>
+<section data-kind="input"><p>The first line of input contains a single decimal integer P, (1 ≤ P ≤ 50), which is the number of data sets that follow. Each data set should be processed identically and independently.</p>
+<p>Each data set consists of multiple lines of input. The first line contains five values: the data set number, K, the number of points, N (1 ≤ N≤ 2000), the horizontal speed V, (0 &lt; V ≤ 10), and the vertical acceleration range, amin and amax, (-5 &lt;= a<sub>min</sub> &lt; 0 &lt; a<sub>max</sub> &lt;= 5).</p>
+<p>The next N lines each specify a point, (x<sub>i</sub>, y<sub>i</sub>), (x<sub>i</sub> &lt; x<sub>i+1</sub> and 0 ≤ y<sub>i</sub> ≤ 1000).</p></section>
+<section data-kind="output"><p>For each data set there are N+1 lines of output. The first line is the data set number K. Each of the remaining lines in the data set contain a single floating point value which is the implied maximum altitude y’<sub>i</sub> (to 3 decimal places) for the corresponding x<sub>i</sub>,.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+1 3 2 -2 2
+20 100
+70 1000
+80 800
+2 3 2 -2 2
+60 700
+70 1000
+90 800
+3 3 2 -1 1
+38 200
+60 500
+70 400
+4 3 1 -1 1
+21 400
+35 500
+40 200
+</pre>
+<pre data-kind="sample-output">1
+100.000
+775.000
+800.000
+2
+700.000
+783.333
+800.000
+3
+200.000
+364.980
+400.000
+4
+400.000
+287.631
+200.000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2018 Greater New York Programming Contest I번</p></section>
+</article>

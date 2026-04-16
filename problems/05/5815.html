@@ -1,0 +1,65 @@
+<article data-problem-id="5815" data-locale="en">
+<h1 data-kind="title">5815. HIPERPROSTOR</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="64" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In the distant future, food is transported between planets via one-way trade routes. Each route directly connects two planets and has a known transit time. </p>
+<p>The traders' guild plans to add some new routes utilizing a recently discovered technology – hyperspace travel. Travelling via hyperspace is also one-directional. Since it is still experimental, hyperspace travel time is not yet known, however it is known not to depend on distances between planets, so each hyperspace route will take an equal amount of time to traverse. </p>
+<p>The picture below shows an example of three interconnected planets with transit times shown. The planets are labelled with positive integers, and the hyperspace travel time is denoted by “x” (the picture corresponds to the second example input): </p>
+<p><img alt="" src="./assets/5815/db3848d4-ef96-441a-a7d4-fca85aab5a45"/></p>
+<p>Transit time is measured in days and is always a positive integer. </p>
+<p>The traders' guild wishes to analyze the consequences of introducing the new routes: for some two planets A and B, they want to know what are all the possible values of the shortest path total transit time from A to B, for all possible values of x. For example, in the situaton above, shortest path travel from planet 2 to planet 1 could take 5 (if x ≥ 5), 4, 3, 2, or 1 day (if x &lt; 5). </p></section>
+<section data-kind="input"><p>The first line of input contains the two integers P and R, the number of planets and the number of routes, respectively (1 ≤ P ≤ 500, 0 ≤ R ≤ 10 000). </p>
+<p>Each of the following R lines contains two integers C and D, the planet labels (1 ≤ C, D ≤ P, C ≠ D), and T, the travel time from C to D. For conventional routes, T is an integer (1 ≤ T ≤ 1 000 000), and for hyperspace routes, T is the character “x”. Multiple lines can exist between the same two planets. </p>
+<p>The following line contains the integer Q, the number of queries (1 ≤ Q ≤ 10). </p>
+<p>Each of the following Q lines contains two integers A and B, the planet labels (A ≠ B) representing a query by the traders' guild: “what are the possible values of shortest path transit time from A to B?”. </p></section>
+<section data-kind="output"><p>The output must contain Q rows, one per query. </p>
+<p>Each row must contain two integers: the number of different values and their sum. If the number of different values is unbounded, output only "inf" in that row. If there is no path from A to B, the number of different values and their sum is 0.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 4
+1 2 x
+2 3 x
+3 4 x
+1 4 8
+3
+2 1
+1 3
+1 4
+</pre>
+<pre data-kind="sample-output">0 0
+inf
+3 17
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 5
+3 2 x
+2 1 x
+2 1 5
+1 3 10
+3 1 20
+6
+1 2
+2 3
+3 1
+2 1
+3 2
+1 3 
+</pre>
+<pre data-kind="sample-output">inf
+5 65
+15 185
+5 15
+inf
+1 10
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Clarification of the first example:</p>
+<ol>
+<li>There is no possible path from 2 to 1. </li>
+<li>For any positive integer x, the shortest path from 1 to 3 takes 2x time, so the solution is "inf". </li>
+<li>The shortest path from 1 to 4 can take 3 (for x = 1), 6 (for x = 2), or 8 (for x &gt;= 3) time. 3+6+8=17 </li>
+</ol>
+<p><img alt="" src="./assets/5815/43224e22-88e8-49f0-a6da-89a37f457e48"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2013 &gt; Croatian Olympiad in Informatics 2013 1번</p></section>
+</article>

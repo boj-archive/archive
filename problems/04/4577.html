@@ -1,0 +1,153 @@
+<article data-problem-id="4577" data-locale="ko">
+<h1 data-kind="title">4577. 소코반</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/4577/d11c3a1b-f145-4fe8-98ce-0596ff13d948.png"/>소코반은 1982년에 일본에서 만들어진 게임으로, 일본어로 창고지기라는 뜻이다. 이 게임은 캐릭터를 이용해 창고 안에 있는 박스를 모두 목표점으로 옮기는 게임이다. 목표점의 수와 박스의 수는 같다. 플레이어는 화살표(위, 아래, 왼쪽, 오른쪽)를 이용해 캐릭터를 아래와 같은 규칙으로 조정할 수 있다.</p>
+<ul>
+<li>캐릭터에게 지시한 방향이 빈 칸(박스나 벽이 아닌 곳)인 경우에는 그 칸으로 이동한다.</li>
+<li>지시한 방향에 박스가 있는 경우에는, 박스를 민다. 이 경우에는 박스가 이동할 칸도 비어있어야 한다.</li>
+<li>지시한 방향이 벽인 경우, 또는 박스가 있는데, 박스가 이동할 칸에 다른 박스나 벽이 있는 경우에는 키를 눌러도 캐릭터는 이동하지 않는다.</li>
+</ul>
+<p>모든 박스를 목표점으로 이동시킨 경우에 게임은 끝난다. 게임이 끝난 후에 입력하는 키는 모두 무시된다.</p>
+<p>준규는 소코반으로 고통받는 친구들을 위해서 소코반의 해를 찾는 프로그램을 작성하려고 한다. 하지만, 소코반의 해를 찾는 문제는 NP-hard와 PSPACE-complete에 속하고, 매우 어려운 문제이다. 따라서, 간단한 소코반 프로그램을 작성해보려고 한다.</p>
+<p>사용자가 입력한 키가 순서대로 주어졌을 때, 게임이 어떻게 진행되는지를 구하는 프로그램을 작성하시오.</p>
+<p>게임의 상태는 아래와 같은 문자로 나타낼 수 있다.</p>
+<table>
+<thead>
+<tr>
+<th>문자</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.</td>
+<td>빈 공간</td>
+</tr>
+<tr>
+<td>#</td>
+<td>벽</td>
+</tr>
+<tr>
+<td>+</td>
+<td>비어 있는 목표점</td>
+</tr>
+<tr>
+<td>b</td>
+<td>박스</td>
+</tr>
+<tr>
+<td>B</td>
+<td>목표점 위에 있는 박스</td>
+</tr>
+<tr>
+<td>w</td>
+<td>캐릭터</td>
+</tr>
+<tr>
+<td>W</td>
+<td>목표점 위에 있는 캐릭터</td>
+</tr>
+</tbody>
+</table>
+<p>첫 번째 입력은 문제의 그림과 같다.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다.</p>
+<p>각 테스트 케이스의 첫째 줄에는 행과 열의 수 R, C가 주어진다. (4 ≤ R ≤ 15, 4 ≤ C ≤ 15) 다음 R개 줄에는 현재 게임의 상태가 주어진다. 모든 줄은 C개의 문자로 이루어져 있다. 마지막 줄에는 플레이어가 입력한 키가 순서대로 주어지며 길이는 최대 50이다. 위, 아래, 왼쪽, 오른쪽은 U, D, L, R로 나타낸다.</p>
+<p>입력의 마지막 줄에는 0 0이 주어진다.</p>
+<p>입력으로 주어지는 모든 데이터는 항상 캐릭터가 한 명이고, 박스의 수와 목표점의 수는 같다. 또, 목표점 위에 올라가 있지 않은 박스는 적어도 한 개 이며, 가장 바깥쪽 칸은 항상 벽이다.</p></section>
+<section data-kind="output"><p>각각의 게임에 대해서, 게임 번호를 출력한 다음에 게임이 끝났으면 complete를, 아니면 incomplete를 출력한다. 그 다음 줄부터 R개 줄에는 게임의 상태를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 9
+#########
+#...#...#
+#..bb.b.#
+#...#w#.#
+#...#b#.#
+#...++++#
+#...#..##
+#########
+ULRURDDDUULLDDD
+6 7
+#######
+#..####
+#.+.+.#
+#.bb#w#
+##....#
+#######
+DLLUDLULUURDRDDLUDRR
+0 0
+</pre>
+<pre data-kind="sample-output">Game 1: incomplete
+#########
+#...#...#
+#..bb...#
+#...#.#.#
+#...#.#.#
+#...+W+B#
+#...#b.##
+#########
+Game 2: complete
+#######
+#..####
+#.B.B.#
+#.w.#.#
+##....#
+#######
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2011 Mid-Central Regional Programming Contest G번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Sokoban</h1>
+<section data-kind="description"><p><img alt="" src="./assets/4577/d11c3a1b-f145-4fe8-98ce-0596ff13d948.png"/>Soko-ban is a Japanese word for a warehouse worker, and the name of a classic computer game created in the 1980s. It is a one-player game with the following premise. A single worker is in an enclosed warehouse with one or more boxes. The goal is to move those boxes to a set of target locations, with the number of target locations equalling the number of boxes. The player indicates a direction of motion for the worker using the arrow keys (up, down, left, right), according to the following rules.</p>
+<ul>
+<li>If the indicated direction of motion for the worker leads to an empty location (i.e., one that does not have a box or wall), the worker advances by one step in that direction.</li>
+<li>If the indicated direction of motion would cause the worker to move into a box, and the location on the other side of the box is empty, then both the worker and the box move one spot in that direction (i.e., the worker pushes the box).</li>
+<li>If the indicated direction of motion for a move would cause the worker to move into a wall, or to move into a box that has another box or a wall on its opposite side, then no motion takes place for that keystroke.</li>
+</ul>
+<p>The goal is to simultaneously have all boxes on the target locations. In that case, the player is successful (and as a formality, all further keystrokes will be ignored).</p>
+<p>The game has been studied by computer scientists (in fact, one graduate student wrote his entire Ph.D. dissertation about the analysis of sokoban). Unfortunately, it turns out that finding a solution is very difficult in general, as it is both NP-hard and PSPACE-complete. Therefore, your goal will be a simpler task: simulating the progress of a game based upon a player's sequence of keystrokes. For the sake of input and output, we describe the state of a game using the following symbols:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.</td>
+<td>empty space</td>
+</tr>
+<tr>
+<td>#</td>
+<td>wall</td>
+</tr>
+<tr>
+<td>+</td>
+<td>empty target location</td>
+</tr>
+<tr>
+<td>b</td>
+<td>box</td>
+</tr>
+<tr>
+<td>B</td>
+<td>box on a target location</td>
+</tr>
+<tr>
+<td>w</td>
+<td>worker</td>
+</tr>
+<tr>
+<td>W</td>
+<td>worker on a target</td>
+</tr>
+</tbody>
+</table>
+<p>For example, the initial configuration diagrammed at the beginning of this problem appears as the first input case below.</p></section>
+<section data-kind="input"><p>Each game begins with a line containing integers R and C, where 4 ≤ R ≤ 15 represents the number of rows, and 4 ≤ C ≤ 15 represents the number of columns. Next will be R lines representing the R rows from top to bottom, with each line having precisely C characters, from left-to-right. Finally, there is a line containing at most 50 characters describing the player's sequence of keystrokes, using the symbols U, D, L, and R respectively for up, down, left, and right. You must read that entire sequence from the input, even though a particular game might end successfully prior to the end of the sequence. The data set ends with the line 0 0.</p>
+<p>We will guarantee that each game has precisely one worker, an equal number of boxes and locations, at least one initially misplaced box, and an outermost boundary consisting entirely of walls.</p></section>
+<section data-kind="output"><p>For each game, you should first output a line identifying the game number, beginning at 1, and either the word complete or incomplete, designating whether or not the player successfully completed that game. Following that should be a representation of the final board configuration.</p></section>
+</section>
+</article>

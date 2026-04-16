@@ -1,0 +1,57 @@
+<article data-problem-id="31201" data-locale="en">
+<h1 data-kind="title">31201. Teleporters</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Anna and Beka are at different points on a coordinate line, planning to meet. Their only means of movement is through the use of teleporters.</p>
+<p>There are $N$ teleporters, with the $i$-th teleporter located at coordinate $c[i]$ and operating at a frequency denoted as $f[i]$. However, not all of them are currently available; only those within the frequency range $[L,R]$ can be used.</p>
+<p>Using a teleporter takes a minute and transports its user to a coordinate that is a reflection of the original coordinate around the teleporters location. In other words, if the original coordinate was $x_1$, then after using teleporter $i$, the resulting coordinate $x_2$ will satisfy the equation $(x_1 + x_2 )/2 = c[i]$.</p>
+<p>Each minute, Anna and Beka must use one of the available teleporters (not necessarily different ones). They will communicate during teleportation and experience discomfort equal to the absolute difference of the frequencies of the teleporters they are using. The overall difficulty of the travel is defined as the maximum discomfort they have experienced.</p>
+<p>You will be asked about $Q$ different scenarios, and for each one, your task is to determine whether Anna and Beka can ever meet using available teleporters, and if so, what the minimum possible travel difficulty is.</p>
+<p>A single scenario is described by four integers:</p>
+<ul>
+<li>$A$: Anna's starting coordinate</li>
+<li>$B$: Beka's starting coordinate</li>
+<li>$L$: The minimum frequency of the available teleporters</li>
+<li>$R$: The maximum frequency of the available teleporters</li>
+</ul>
+<p>For each scenario, print the minimum travel difficulty if they can meet and $-1$ otherwise. Please note that the total travel time is irrelevant for the purposes of this task.</p></section>
+<section data-kind="input"><p>The first line contains two integers: $N$ and $Q$.</p>
+<p>The second line contains $N$ integers: $c[1]$, $c[2]$, $\dots$, $c[N]$.</p>
+<p>The third line contains $N$ integers: $f[1]$, $f[2]$, $\dots$, $f[N]$.</p>
+<p>Each of the following $Q$ lines describes one scenario with four integers: $A$, $B$, $L$ and $R$ ($A \ne B$).</p></section>
+<section data-kind="output"><p>Print $Q$ space-separated integers in a single line: answers to the scenarios $1$, $2$, $\dots$ ,$Q$.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 ≤ N ≤ 50\, 000$</li>
+<li>$1 ≤ Q ≤ 50\, 000$</li>
+<li>$1 ≤ f[i] ≤ 10^9$</li>
+<li>$-10^9 ≤ c[i],A,B ≤ 10^9$</li>
+<li>$1 ≤ L ≤ R ≤ 10^9$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 3
+4 6 8 10
+7 1 9 4
+3 11 1 50
+3 11 1 5
+5 7 1 1
+</pre>
+<pre data-kind="sample-output">2 3 -1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 3
+-2 1 -1
+10 1 3
+-6 6 20 20
+-6 6 0 20
+-6 6 2 20
+</pre>
+<pre data-kind="sample-output">-1 2 7
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; European Junior Olympiad in Informatics &gt; eJOI 2023 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,45 @@
+<article data-problem-id="9279" data-locale="ko">
+<h1 data-kind="title">9279. 얼어붙은 스프링쿨러</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>이번 겨울은 100년 만에 가장 추운 겨울이라고 한다. 해빈시는 겨울을 대비해서 공원이 망가지지 않다로고 조치를 취하려고 한다. 가장 먼저 스프링쿨러에 남아있는 물을 제거해야 한다. </p>
+<p>중앙 노드에서 분배된 물은 모두 파이프를 통해 이웃한 노드로 흘러간다. 모든 노드는 스프링쿨러이거나 물을 분배하는 내부 노드이다. 자세한 설명은 아래에 나와있다.</p>
+<ul>
+<li>우물과 직접 연결된 중앙 노드를 제외한 모든 노드는 모두 물을 공급받는 파이프를 단 하나 가지고 있다.</li>
+<li>모든 내부 노드는 다른 노드로 물을 분배하는 파이프를 하나 이상 가지고 있다. 즉, 스프링클러는 물을 내보내는 파이프를 가지고 있지 않다.</li>
+<li>모든 파이프에는 밸브가 달려있어서 물이 흐르지 않도록 할 수 있다. 이때, 각 밸브를 잠그는 데 필요한 힘은 다르다.</li>
+</ul>
+<p>해빈시의 공무원 신해빈은 스프링쿨러 시스템을 완벽하게 이해하고 있고, 각 밸브를 잠그는데 필요한 힘의 양을 알고 있다.</p>
+<p>게으른 해빈이는 최소한의 힘을 사용해 몇 개의 밸브를 잠궈 모든 스프링쿨러에 물이 공급되지 않도록 하려고 한다.</p>
+<p>과연 힘이 얼마만큼 필요할까?</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져있다.</p>
+<p>각 테스트 케이스는 노드의 개수를 나타내는 N (2 ≤ N ≤ 1 000)과 중앙 노드의 번호를 나타내는 C (1 ≤ C ≤ N)로 시작된다.</p>
+<p>이후 N-1개의 줄에는 각 파이프의 정보를 나타내는 세 정수 u, v (1 ≤ u, v ≤ n) 와 w (1 ≤ w ≤ 1 000)가 주어지는데, 이는 u와 v를 연결하는 파이프가 존재하고, 이 파이프의 밸브를 잠그는 데 w만큼의 힘이 필요하단 뜻이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 모든 스프링쿨러로 더 이상 물이 흘러들어가지 않도록 밸브를 잠그는 데 필요한 최소한의 힘을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 1
+2 1 5
+1 3 4
+7 7
+7 6 10
+7 5 10
+6 4 1
+6 3 1
+5 2 1
+5 1 2
+</pre>
+<pre data-kind="sample-output">9
+5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2013 R번</p><ul><li>문제를 번역한 사람: WeissBlume</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Frozen Rose-Heads</h1>
+<section data-kind="description"><p>The winter is coming and all the experts are warning that it will be the coldest one in the last hundred years. Freddy needs to make sure that his garden does not sustain any damage. One of the most important tasks is to make sure that no water remains in his large watering system.</p>
+<p>All the water comes from a central node and is distributed by pipes to neighboring nodes and so on. Each node is either a sprinkler (rose head) with no outgoing pipe or an internal node with one or more outgoing pipes leading to some other nodes. Every node has exactly one incoming pipe, except for the central node which takes the water directly from a well and has no incoming pipe. Every pipe has a valve that stops all the water going through the pipe. The valves are of diﬀerent quality and age, so some may be harder to close than others.</p>
+<p>Freddy knows his valves well and has assigned a value to each pipe representing the amount of eﬀort needed to close the corresponding valve. He asks you to help him count the minimum eﬀort needed to close some valves so that no water goes to the sprinklers.</p></section>
+<section data-kind="input"><p>The input contains several test cases. Each test case starts with a line with two integers, the number of nodes n (2 ≤ n ≤ 1 000), and the number of the central node c (1 ≤ c ≤ n). Each of the next n − 1 lines represents one pipe and contains three integers, u, v (1 ≤ u, v ≤ n) and w (1 ≤ w ≤ 1 000), where u and v are the nodes connected by a pipe and w is the eﬀort needed to close the valve on that pipe. You may assume that every node is reachable from the central node.</p></section>
+<section data-kind="output"><p>For each test case, output a single line containing the minimum sum of eﬀorts of valves to be closed, such that the central node gets separated from all sprinklers.</p></section>
+</section>
+</article>

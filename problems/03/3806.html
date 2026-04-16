@@ -1,0 +1,56 @@
+<article data-problem-id="3806" data-locale="ko">
+<h1 data-kind="title">3806. S를 T로</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>길이가 같은 두 문자열 S와 T가 주어진다. S를 이루는 문자는 '0', '1', '?' 이고, T는 '0', '1' 이다. S를 T로 바꾸는데 필요한 연산 횟수의 최솟값을 구하는 프로그램을 작성하시오.</p>
+<p>사용할 수 있는 연산은 다음과 같다.</p>
+<ol>
+<li>S의 '0'를 '1'로 바꾸기</li>
+<li>S의 '?'를 '0'이나 '1'로 바꾸기</li>
+<li>S의 두 문자의 위치를 바꾸기</li>
+</ol>
+<p>예를 들어, S = "01??00"이고 T = "001010"인 경우 3번 만에 S를 T로 바꿀 수 있다.</p>
+<ul>
+<li>S = "01??00"</li>
+<li>S[2]를 '1'로 바꾼다. (S = "011?00")</li>
+<li>S[3]를 '0'로 바꾼다. (S = "011000")</li>
+<li>S[1]와 S[4]의 위치를 바꾼다. (S = "001010")</li>
+</ul></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 C (C ≤ 200)가 주어진다. 각 테스트 케이스는 두 줄로 이루어져 있다. 첫째 줄에는 '0', '1', '?'로 이루어진 S, 둘째 줄에는 '0', '1'로 이루어진 T가 주어진다. 두 문자열의 길이는 100을 넘지 않으며, 빈 문자열이 아니다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다, S를 T로 바꾸는데 필요한 연산 횟수의 최솟값을 출력한다. 만약, S를 T로 바꿀 수 없다면, -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+01??00
+001010
+01
+10
+110001
+000000
+</pre>
+<pre data-kind="sample-output">Case 1: 3
+Case 2: 1
+Case 3: -1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2012 B번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Bits Equalizer</h1>
+<section data-kind="description"><p>You are given two non-empty strings S and T of equal lengths. S contains the characters ‘0’, ‘1’ and ‘?’, whereas T contains ‘0’ and ‘1’ only. Your task is to convert S into T in minimum number of moves. In each move, you can</p>
+<ol>
+<li>change a ‘0’ in S to ‘1’</li>
+<li>change a ‘?’ in S to ‘0’ or ‘1’</li>
+<li>swap any two characters in S</li>
+</ol>
+<p>As an example, suppose S = “01??00” and T = “001010”. We can transform S into T in 3 moves:</p>
+<ul>
+<li>Initially S = “01??00”</li>
+<li>Move 1 – change S[2] to ‘1’. S becomes “011?00”</li>
+<li>Move 2 – change S[3] to ‘0’. S becomes “011000”</li>
+<li>Move 3 – swap S[1] with S[4]. S becomes “001010”</li>
+<li>S is now equal to T</li>
+</ul></section>
+<section data-kind="input"><p>The ﬁrst line of input is an integer C (C ≤ 200) that indicates the number of test cases. Each case consists of two lines. The ﬁrst line is the string S consisting of ‘0’, ‘1’ and ‘?’. The second line is the string T consisting of ‘0’ and ‘1’. The lengths of the strings won’t be larger than 100.</p></section>
+<section data-kind="output"><p>For each case, output the case number ﬁrst followed by the minimum number of moves required to convert S into T. If the transition is impossible, output -1 instead.</p></section>
+</section>
+</article>

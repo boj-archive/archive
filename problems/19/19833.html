@@ -1,0 +1,145 @@
+<article data-problem-id="19833" data-locale="en">
+<h1 data-kind="title">19833. Equal Maximums</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Sasha is preparing for programming contests, so he is studying data structures and corresponding problems. One common problem he has noticed is Range Maximum Query. </p>
+<p>That problem is defined as follows. There is an array $a$ of $n$ integers: $a_1, a_2, \ldots, a_n$. One has to answer queries "find the maximum value in a range from the $i$-th element to the $j$-th one", so the problem is to calculate $\max \{a_i, a_{i+1}, \ldots, a_j\}$.</p>
+<p>Of course, this task is not difficult for Sasha, and soon there was a very fast program that answers such queries. Looking at the answers, he has noticed that the answers for different queries are often the same. </p>
+<p>Now Sasha is wondering, how many ways are there to choose a pair of non-overlapping ranges that have equal maximum elements.</p>
+<p>Your task is to help Sasha. Find the number of quadruples $i$, $j$, $k$, $l$, such that $1 \le i \le j &lt; k \le l \le n$ and $\max\{a_i, a_{i+1}, \ldots, a_j\} = \max\{a_k, a_{k+1}, \ldots, a_l\}$. Since that number can be quite large, you have to output it modulo $1\,000\,000\,007$.</p></section>
+<section data-kind="input"><p>The first line of input contains one integer $n$: the length of Sasha's array ($2 \le n \le 100\,000$). The second line of input contains $n$ integers: array elements (they are positive and don't exceed $10^9$).</p></section>
+<section data-kind="output"><p>Output the number of pairs of non-overlapping ranges with equal maximums. Print it modulo $10^9 + 7$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+3 3 4 4 3 2
+</pre>
+<pre data-kind="sample-output">16
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">12
+1 3 2 3 4 1 3 4 3 2 2 5
+</pre>
+<pre data-kind="sample-output">177
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Pairs of ranges from the first sample:</p>
+<table>
+<tbody>
+<tr>
+<td>$[\mathbf{3}], [\mathbf{3}], 4, 4, 3, 2$</td>
+<td>$i=1$</td>
+<td>$j=1$</td>
+<td>$k=2$</td>
+<td>$l=2$</td>
+</tr>
+<tr>
+<td>$[\mathbf{3}], 3, 4, 4, [\mathbf{3}], 2$</td>
+<td>$i=1$</td>
+<td>$j=1$</td>
+<td>$k=5$</td>
+<td>$l=5$</td>
+</tr>
+<tr>
+<td>$[\mathbf{3}], 3, 4, 4, [\mathbf{3}, 2$]</td>
+<td>$i=1$</td>
+<td>$j=1$</td>
+<td>$k=5$</td>
+<td>$l=6$</td>
+</tr>
+<tr>
+<td>$[\mathbf{3}, \mathbf{3}], 4, 4, [\mathbf{3}], 2$</td>
+<td>$i=1$</td>
+<td>$j=2$</td>
+<td>$k=5$</td>
+<td>$l=5$</td>
+</tr>
+<tr>
+<td>$[\mathbf{3}, \mathbf{3}], 4, 4, [\mathbf{3}, 2]$</td>
+<td>$i=1$</td>
+<td>$j=2$</td>
+<td>$k=5$</td>
+<td>$l=6$</td>
+</tr>
+<tr>
+<td>$3, [\mathbf{3}], 4, 4, [\mathbf{3}], 2$</td>
+<td>$i=2$</td>
+<td>$j=2$</td>
+<td>$k=5$</td>
+<td>$l=5$</td>
+</tr>
+<tr>
+<td>$3, [\mathbf{3}], 4, 4, [\mathbf{3}, 2]$</td>
+<td>$i=2$</td>
+<td>$j=2$</td>
+<td>$k=5$</td>
+<td>$l=6$</td>
+</tr>
+<tr>
+<td>$[3, 3, \mathbf{4}], [\mathbf{4}], 3, 2$</td>
+<td>$i=1$</td>
+<td>$j=3$</td>
+<td>$k=4$</td>
+<td>$l=4$</td>
+</tr>
+<tr>
+<td>$[3, 3, \mathbf{4}], [\mathbf{4}, 3], 2$</td>
+<td>$i=1$</td>
+<td>$j=3$</td>
+<td>$k=4$</td>
+<td>$l=5$</td>
+</tr>
+<tr>
+<td>$[3, 3, \mathbf{4}], [\mathbf{4}, 3, 2]$</td>
+<td>$i=1$</td>
+<td>$j=3$</td>
+<td>$k=4$</td>
+<td>$l=6$</td>
+</tr>
+<tr>
+<td>$3, [3, \mathbf{4}], [\mathbf{4}], 3, 2$</td>
+<td>$i=2$</td>
+<td>$j=3$</td>
+<td>$k=4$</td>
+<td>$l=4$</td>
+</tr>
+<tr>
+<td>$3, [3, \mathbf{4}], [\mathbf{4}, 3], 2$</td>
+<td>$i=2$</td>
+<td>$j=3$</td>
+<td>$k=4$</td>
+<td>$l=5$</td>
+</tr>
+<tr>
+<td>$3, [3, \mathbf{4}], [\mathbf{4}, 3, 2]$</td>
+<td>$i=2$</td>
+<td>$j=3$</td>
+<td>$k=4$</td>
+<td>$l=6$</td>
+</tr>
+<tr>
+<td>$3, 3, [\mathbf{4}], [\mathbf{4}], 3, 2$</td>
+<td>$i=3$</td>
+<td>$j=3$</td>
+<td>$k=4$</td>
+<td>$l=4$</td>
+</tr>
+<tr>
+<td>$3, 3, [\mathbf{4}], [\mathbf{4}, 3], 2$</td>
+<td>$i=3$</td>
+<td>$j=3$</td>
+<td>$k=4$</td>
+<td>$l=5$</td>
+</tr>
+<tr>
+<td>$3, 3, [\mathbf{4}], [\mathbf{4}, 3, 2]$</td>
+<td>$i=3$</td>
+<td>$j=3$</td>
+<td>$k=4$</td>
+<td>$l=6$</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia Team High School Programming Contest &gt; Russia Team High School Programming Contest 2017 D번</p></section>
+</article>

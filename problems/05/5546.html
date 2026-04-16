@@ -1,0 +1,117 @@
+<article data-problem-id="5546" data-locale="ko">
+<h1 data-kind="title">5546. 파스타</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 매일 저녁으로 파스타를 만들어 먹는다. 상근이가 만들 수 있는 파스타는 총 세 종류로 토마토 소스, 크림 소스, 바질 소스이다.</p>
+<p>상근이는 앞으로 N일 동안 먹을 파스타를 계획하려고 한다. 매일 매일 세 종류의 파스타 중 한 종류를 선택할 것이다. 하지만, 같은 파스타를 계속해서 먹으면 질려버릴 수 있기 때문에, 3일 이상 연속해서 같은 파스타를 먹지 않는다.</p>
+<p>또, N일 중 K일에 먹을 파스타는 미리 정해두었다.</p>
+<p>N과 K일에 먹을 파스타가 주어졌을 때, 가능한 계획의 수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 N과 K가 주어진다. (3 ≤ N ≤ 100, 1 ≤ K ≤ N)</p>
+<p>둘째 줄부터 K개 줄에는, 미리 파스타를 정해놓은 날의 정보가 주어진다. 이 정보는 A<sub>i</sub> B<sub>i</sub>와 같은 형식이며, A<sub>i</sub>일에 먹을 파스타는 B<sub>i</sub>라는 뜻이다. 이때, B<sub>i</sub> = 1이면 토마토 소스, 2이면 크림 소스, 3이면 바질 소스이다. A<sub>i</sub>는 모두 다르다.</p></section>
+<section data-kind="output"><p>상근이가 세울 수 있는 계획의 수를 10000으로 나눈 나머지를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 3
+3 1
+1 1
+4 2
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">20 5
+10 2
+4 3
+12 1
+13 2
+9 1
+</pre>
+<pre data-kind="sample-output">2640
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>예제 1의 경우에는 총 6가지가 가능하다.</p>
+<ul>
+<li>1,2,1,2,1</li>
+<li>1,2,1,2,2</li>
+<li>1,2,1,2,3</li>
+<li>1,3,1,2,1</li>
+<li>1,3,1,2,2</li>
+<li>1,3,1,2,3</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2011/2012 예선 4번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: eric00513</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">パスタ (Pasta)</h1>
+<section data-kind="description"><p>あなたはパスタが大好物であり，毎日，晩御飯にパスタを作って食べている．あなたはトマトソース，クリームソース，バジルソースの 3 種類のパスタを作ることができる．</p>
+<p>N 日間の晩御飯の予定を考えることにした．それぞれの日に 3 種類のパスタから 1 種類を選ぶ．ただし，同じパスタが続くと飽きてしまうので，3 日以上連続して同じパスタを選んではいけない．また，N 日のうちの K 日分のパスタはすでに決めてある．</p>
+<p>入力として N の値と，K 日分のパスタの情報が与えられたとき，条件をみたす予定が何通りあるかを 10000 で割った余りを求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は K + 1 行からなる．</p>
+<p>1 行目には 2 つの整数 N, K (3 ≦ N ≦ 100，1 ≦ K ≦ N) が空白を区切りとして書かれている．</p>
+<p>1 + i 行目 (1 ≦ i ≦ K) には 2 つの整数 A<sub>i</sub>, B<sub>i</sub> (1 ≦ A<sub>i</sub> ≦ N，1 ≦ B<sub>i</sub> ≦ 3) が空白を区切りとして書かれている．これは，A<sub>i</sub> 日目のパスタはすでに決まっており，B<sub>i</sub> = 1 のときはトマトソースであり，B<sub>i</sub> = 2 のときはクリームソースであり，B<sub>i</sub> = 3 のときはバジルソースであることを表す．A<sub>i</sub> (1 ≦ i ≦ K) は全て異なる．与えられる入力データにおいて，条件をみたす予定は 1 通り以上あることが保証されている．</p></section>
+<section data-kind="output"><p>条件をみたす予定が何通りあるかを 10000 で割った余りを 1 行で出力せよ．</p></section>
+<section data-kind="hint"><p>入出力例 1 において，あなたは 5 日間の予定を考える．1 日目と 3 日目はトマトソースであり，4 日目はクリームソースである．また，3 日以上連続して同じパスタを選んではいけない．これらの条件をみたす予定は 6 通りある．</p>
+<table>
+<tbody>
+<tr>
+<th> </th>
+<th> 1日目 </th>
+<th> 2日目 </th>
+<th> 3日目 </th>
+<th> 4日目 </th>
+<th> 5日目 </th>
+</tr>
+<tr>
+<th>予定 1   </th>
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">1</td>
+</tr>
+<tr>
+<th>予定 2   </th>
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">2</td>
+</tr>
+<tr>
+<th>予定 3   </th>
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">3</td>
+</tr>
+<tr>
+<th>予定 4   </th>
+<td align="center">1</td>
+<td align="center">3</td>
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">1</td>
+</tr>
+<tr>
+<th>予定 5   </th>
+<td align="center">1</td>
+<td align="center">3</td>
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">2</td>
+</tr>
+<tr>
+<th>予定 6   </th>
+<td align="center">1</td>
+<td align="center">3</td>
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">3</td>
+</tr>
+</tbody>
+</table>
+<p>この表では，1 はトマトソースを，2 はクリームソースを，3 はバジルソースを表す．</p>
+<p>入出力例 2 において，条件をみたす予定は全部で 4112640 通りある．それを 10000 で割った余りである 2640 を出力する．</p></section>
+</section>
+</article>

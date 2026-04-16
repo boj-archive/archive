@@ -1,0 +1,103 @@
+<article data-problem-id="3105" data-locale="ko">
+<h1 data-kind="title">3105. 벽 쌓기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>동규는 큰 벽을 2일동안 만들려고 한다.</p>
+<p>가게에는 N종류의 블록이 있다. 이 블록의 개수는 매우 많기 때문에, 품절되는 경우는 없다. 각 블록의 가격은 C<sub>i</sub>이며, 1*1*D<sub>i</sub> 크기이다.</p>
+<p>2일 중 하루는 모든 블록을 수평으로 쌓을 것이고, 다른 날에는 수직으로 쌓을 것이다.</p>
+<p>벽은 L미터 크기의 평평한 땅 위에 만들 것이다. 벽은 실루엣으로 묘사한다.</p>
+<p>실루엣은 (x<sub>1</sub>, y<sub>1</sub>), (x<sub>2</sub>, y<sub>2</sub>), ..., (X<sub>m</sub>, Y<sub>m</sub>)와 같이 좌표의 연속으로 표현하고, 벽의 위쪽 경계선이다.</p>
+<p>실루엣에 대해서 좀 더 자세히 설명하면 다음과 같다.</p>
+<ul>
+<li>M은 짝수이다.</li>
+<li>x<sub>1</sub> = 0, x<sub>m</sub> = L</li>
+<li>x<sub>2k-1</sub> &lt; x<sub>2k</sub>, x<sub>2k</sub> = x2<sub>k+1</sub></li>
+<li>y<sub>2k-1</sub> = y<sub>2k</sub></li>
+</ul>
+<p>예를 들어, 길이가 7인 벽이 있을 때, 왼쪽 그림을 실루엣으로 표현하면, (0,2), (3,2), (3,1), (5,1), (5,3), (7,3)이며, 오른쪽 그림은 (0,4), (2,4), (2,6), (7,6)이다.</p>
+<p><img alt="" src="./assets/3105/78abe5ce-04fe-4db9-9193-726abe585458"/></p>
+<p>현재 가게에서 파는 블록의 정보와 첫째 날 완성한 벽의 실루엣과 둘째 날 완성한 벽의 실루엣이 주어졌을 때, 벽을 완성하는데 필요한 금액의 최솟값을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 벽의 길이 L이 주어진다. (2 ≤ L ≤ 10<sup>9</sup>)</p>
+<p>둘째 줄에는 블록 종류의 수 N이 주어진다. (1 ≤ N ≤ 100)</p>
+<p>다음 N개의 줄에는 D와 C가 주어진다. D는 블록의 길이이고, C는 블록의 가격이다. (2 ≤ D ≤ 1,000, 1 ≤ C ≤ 1,000,000)</p>
+<p>다음 줄에는 첫째 날 실루엣 점의 개수 M1이 주어진다. (2 ≤ M<sub>1</sub> ≤ 100,000, M<sub>1</sub>은 짝수)</p>
+<p>다음 M<sub>1</sub>개 줄에는, 첫째 날 실루엣의 좌표가 순서대로 주어진다. 좌표는 음이 아닌 정수이다.</p>
+<p>다음 줄에는 둘째 날 실루엣 점의 개수 M<sub>2</sub>가 주어진다. (2 ≤ M<sub>2</sub> ≤ 100,000, M<sub>2</sub>은 짝수)</p>
+<p>다음 M<sub>2</sub>개 줄에는, 둘째 날 실루엣의 좌표가 순서대로 주어진다. 좌표는 음이 아닌 정수이다.</p>
+<p>벽의 높이는 10<sup>9</sup>를 넘지 않는다.</p>
+<p>각각의 x좌표에 대해서, 첫째 날 벽의 실루엣의 높이는 둘째날 벽의 실루엣의 높이보다 작거나 같다.</p></section>
+<section data-kind="output"><p>첫째 줄에 벽의 완성하는데 드는 최소 비용을 출력한다. 항상 벽을 만들 수 있는 경우만 입력으로 주어지며, 벽을 완성하는데 드는 최소 비용은 10<sup>18</sup>을 넘지 않는다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+2
+2 5
+3 7
+6
+0 2
+3 2
+3 1
+5 1
+5 3
+7 3
+4
+0 4
+2 4
+2 6
+7 6
+</pre>
+<pre data-kind="sample-output">92
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10
+2
+3 1
+4 10
+6
+0 0
+4 0
+4 6
+6 6
+6 0
+10 0
+6
+0 10
+4 10
+4 6
+6 6
+6 10
+10 10
+</pre>
+<pre data-kind="sample-output">204
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2010 &gt; Final Exam #2 1번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: doju</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">CIGLE</h1>
+<section data-kind="description"><p>Ljubo is planning to build a big wall in just two days. </p>
+<p>A store offers N distinct types od bricks in unlimited supply. Each brick type has specific price C<sub>i</sub> and dimensions 1×1×D<sub>i</sub>. </p>
+<p>One day Ljubo will place bricks in the wall horizontally, while the other day he will place bricks vertically. He can choose if he will place bricks horizontally the first day or the second day and he will, of course, choose the cheaper variant. </p>
+<p>The wall lies on the flat ground and is L meters long, and can be described by silhouette, a sequence of points (x<sub>1</sub>, y<sub>1</sub>), (x<sub>2</sub>, y<sub>2</sub>), ..., (x<sub>M</sub>, y<sub>M</sub>) that follows the upper border of the wall. Silhouette begins with upper left corner of the wall and ends with upper right corner of the wall. Specifically: </p>
+<ul>
+<li>M is an even number </li>
+<li>x<sub>1</sub> = 0, x<sub>M</sub> = L </li>
+<li>x<sub>2k-1</sub> &lt; x<sub>2k</sub> , x<sub>2k</sub> = x<sub>2k+1</sub>, for each k </li>
+<li>y<sub>2k-1</sub> = y<sub>2k</sub>, for each k </li>
+</ul>
+<p>For example, a wall of length 7 in the left illustration is described by silhouette (0, 2), (3, 2), (3, 1), (5, 1), (5, 3), (7, 3), while the wall on the right illustration is described by silhouette (0, 4), (2, 4), (2, 6), (7, 6). </p>
+<p><img alt="" src="./assets/3105/78abe5ce-04fe-4db9-9193-726abe585458"/></p>
+<p>Given the data for available brick types as well as the wall silhouette after the first day and the final wall silhouette, write a program that will calculate the cost of the cheapest possible total price to build a wall in two days as described. </p></section>
+<section data-kind="input"><p>The first line contains one integer L (2 ≤ L ≤ 10<sup>9</sup>), wall length. </p>
+<p>The second line contains one integer N (1 ≤ N ≤ 100), the number of brick types. </p>
+<p>The next N lines contain two natural numbers each D and C (2 ≤ D ≤ 1000, 1 ≤ C ≤ 1 000 000), the brick length and price for each brick type. </p>
+<p>The next line contains one even integer M1 (2 ≤ M<sub>1</sub> ≤ 100 000), the number of points on a wall silhouette after the first day. </p>
+<p>The next M<sub>1</sub> lines contains points coordinates, two non-negative integers each. </p>
+<p>The next line contains one even integer M<sub>2</sub> (2 ≤ M<sub>2</sub> ≤ 100 000), the number of points on a wall silhouette after the second day. </p>
+<p>The next M<sub>2</sub> lines contains points coordinates, two non-negative integers each. </p>
+<p>Wall height will not exceed 10<sup>9</sup>. </p>
+<p>For each x coordinate, the height of first wall silhouette will be less than or equal to the height of the second wall silhouette. </p></section>
+<section data-kind="output"><p>Output one integer, the minimum cost to build the wall. </p>
+<p>Note: The input data will be such that it will be possible to build the wall in the way described, and the minimum cost will not exceed 10<sup>18</sup>. </p></section>
+</section>
+</article>

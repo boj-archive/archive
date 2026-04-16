@@ -1,0 +1,54 @@
+<article data-problem-id="3997" data-locale="ko">
+<h1 data-kind="title">3997. 하이퍼드롬</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>문자열이 주어졌을 때, 이 문자열에 포함된 문자의 위치를 적절히 바꿔서 팰린드롬으로 만들 수 있을 때, 그 문자열을 하이퍼드롬이라고 한다.</p>
+<p>문자열 S가 주어졌을 때, 그 문자열의 부분 문자열 중 하이퍼드롬의 개수를 구하는 프로그램을 작성하시오.</p>
+<p>문자열의 부분 문자열이란, 문자열의 i번째부터 j번째까지 문자로 이루어진 문자열을 말한다. (1 ≤ i ≤ j ≤ n) 이때, 부분 문자열이 같더라도 (i, j)가 다르다면 다른 부분 문자열이다.</p>
+<p>x<sub>1</sub>,x<sub>2</sub>,...,x<sub>l</sub>로 이루어진 문자열이 모든 위치 i에서 x<sub>i</sub> = x<sub>l-i+1</sub>을 만족할 때, 팰린드롬이라고 한다.</p>
+<p>문자열은 알파벳 대소문자로 이루어져 있고, ('a'-'z', 'A'-'Z') 대문자와 소문자는 다른 문자로 생각하면 된다. (A와 a는 다른 문자다)</p></section>
+<section data-kind="input"><p>첫째 줄에 S의 크기 n이 주어진다. (1 ≤ n ≤ 3·10<sup>5</sup>)</p>
+<p>둘째 줄에는 S가 주어진다.</p></section>
+<section data-kind="output"><p>S의 부분 문자열 중, 하이퍼드롬의 개수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+aaa
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7
+abadaba
+</pre>
+<pre data-kind="sample-output">12
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3
+aAA
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>첫 번쨰 예제의 경우에 6개의 하이퍼드롬이 있다. - (1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 3).</p>
+<p>두 번째 예제의 경우에는 12개가 있다. - (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (1, 3), (3, 5), (5, 7), (2, 6), (1, 7)</p>
+<p>세 번째 예제의 경우에는 5개의 하이퍼드롬 부분문자열이 있다. - (1, 1), (1, 3), (2, 2), (2, 3), (3, 4). 부분문자열 (1, 3) "aAA" 는 하이퍼드롬이다. 이 문자열은 팰린드롬이 아니지만, 재배열해서 "AaA"를 만들 수 있기 때문이다.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 2012 H번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Hyperdrome</h1>
+<section data-kind="description"><p>Hypergnome planet is famous for its Great Universal Games between gnomes — the Games between gnomes from each part of the galaxy in various disciplines.</p>
+<p>The most popular discipline in the Games is the Hyperdrome discipline. The rules are the follows: one string of length n is given to all gnomes. The gnomes shall ﬁnd, as fast as they can, the total number of Hyperdrome substrings — such strings that characters inside the string can be rearranged to get a palindrome.</p>
+<p>Substring is deﬁned as a sequence of characters from position i to position j inclusive, where 1 ≤ i ≤ j ≤ n. Substrings with diﬀerent pairs of positions (i, j) are considered diﬀerent regardless of their contents.</p>
+<p>Palindrome is deﬁned as a string x<sub>1</sub>x<sub>2</sub>...x<sub>l</sub> , where x<sub>i</sub> = x<sub>l</sub>−i+1 for all 1 ≤ i ≤ l.</p>
+<p>Judges choose a string and your task is to help them ﬁnd the answer.</p>
+<p>The gnome alphabet consists of lowercase and uppercase English letters — ‘a’–‘z’ and ‘A’–‘Z’ where letters in diﬀerent case are considered to be diﬀerent letters.</p></section>
+<section data-kind="input"><p>The ﬁrst line of the input ﬁle contains a single integer n (1 ≤ n ≤ 3·10<sup>5</sup>)</p>
+<p>The second line of the input ﬁle contains the string for Hyperdrome discipline — n lowercase or uppercase English letters.</p></section>
+<section data-kind="output"><p>Output the answer for the Hyperdrome discipline — the number of Hyperdrome substrings in the input string.</p></section>
+<section data-kind="hint"><p>In the first example there are 6 Hyperdrome substrings — (1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 3).</p>
+<p>In the second example there are 12 Hyperdrome substrings — (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (1, 3), (3, 5), (5, 7), (2, 6), (1, 7).</p>
+<p>In the third example there are 5 Hyperdrome substrings — (1, 1), (1, 3), (2, 2), (2, 3), (3, 3). Note, that a Hyperdrome substring (1, 3) is “aAA”. It is not a palindrome itself, but its characters can be rearranged to get a palindrome “AaA”</p></section>
+</section>
+</article>

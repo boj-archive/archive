@@ -1,0 +1,107 @@
+<article data-problem-id="9940" data-locale="en">
+<h1 data-kind="title">9940. Spectrum</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Swamp County Consulting has just been awarded a contract from a mysterious government agency to build a database to investigate connections between what they call “targets.” Your team has been sub-contracted to implement a system that stores target information and processes the commands listed below.</p>
+<p>A target is represented by a string of up to 32 printing characters with no embedded spaces. A connection is a bi-directional relationship between two targets.</p>
+<p>The hop count between a given target (called “target1”) and other targets is determined by the following rules:</p>
+<ol>
+<li>Targets directly connected to target1 are 0 hops away.</li>
+<li>Targets directly connected to the 0 hop targets, and not already counted as a 0 hop target or the original target, are 1 hop targets. </li>
+<li>Similarly, targets directly connected to n hop targets, and not already counted in 0..n hop targets are n+1 hop targets.</li>
+</ol>
+<p>There will be no more than 100,000 targets and no more than 500,000 connections.</p>
+<p><strong>Commands</strong></p>
+<p>The data base system has only three commands: add, associated, and connections. Targets and connections are never deleted because the Agency never forgets or makes mistakes. Commands start in the first column of a line. Commands and their parameters are separated by whitespace. No input line will exceed 80 columns. No leading or trailing whitespace is to appear on an output line.</p>
+<p>add takes one or two parameters:</p>
+<p><strong>add target1</strong> //single parameter<br/>
+Function: Adds the target to the database, with no connections. <br/>
+Note: If target is already in the database, do nothing (not an error)</p>
+<p><strong>add target1 target2</strong> //two parameters<br/>
+Function: Creates a bidirectional connection between the targets. </p>
+<ul>
+<li>If either target is not yet in the database, add it/them, and create the connection.</li>
+<li>If there is already a connection between the targets, do nothing (not an error) </li>
+<li>If target1 and target2 are the same, treat this as if the command were “add target1” (not an error) There can be at most one direct connection between targets.</li>
+</ul>
+<p><strong>connections target1</strong><br/>
+Function: Returns the number of hops to direct and indirect connections from a target.</p>
+<ul>
+<li>Print the hop count, a colon, a single space, and the number of targets with that hop count with no leading zeroes on a separate line for each hop count. Start with hop count 0 and end with the hop count for the last nonzero number of targets. Do not print trailing spaces.</li>
+<li>If the target has no connections, print a line containing only the string “no connections”.</li>
+<li>If the target is not in the database, print a line containing only the string “target does not exist” (no period).</li>
+</ul>
+<p><strong>associated target1 target2</strong><br/>
+Function: Returns information about the existence of a connection between the two targets</p>
+<ul>
+<li>If there is a path between the targets, print “yes: n” on a separate line, where n is the hop count of target2 with respect to target1. There is one space after the colon and no leading zeroes and no trailing spaces.</li>
+<li>If there is no connection between the targets, print “no” on a separate line. </li>
+<li>If either target1 or target2 is not in the database, print a line containing only the string “target does not exist”.</li>
+</ul></section>
+<section data-kind="input"><p>To allow for multiple test cases on the input file, we add a command “reset” that is not a database command and occurs between the database commands for the different cases on the input file. Be sure to reset all of your data structures when you read this command. Process until end of file; there is no end-of-data flag and no “reset” command at the end of the file.</p></section>
+<section data-kind="output"><p>Start each case with a line consisting of “Case”, one space, the case number, and a colon. End each case with a line of ten minus signs.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">add a b
+add a c
+add b d
+add e b
+add c f
+add c g
+add f h
+add h i
+add j k
+associated a i
+associated i a
+associated f k
+associated a h
+connections a
+connections i
+add k g
+associated a j
+connections a
+add h a
+connections a
+associated a h
+add m
+add n n
+connections n
+add a n
+connections n
+</pre>
+<pre data-kind="sample-output">Case 1:
+yes: 3
+yes: 3
+no
+yes: 2
+0: 2
+1: 4
+2: 1
+3: 1
+0: 1
+1: 1
+2: 1
+3: 2
+4: 1
+5: 2
+yes: 3
+0: 2
+1: 4
+2: 2
+3: 2
+0: 3
+1: 5
+2: 1
+3: 1
+yes: 0
+no connections
+0: 1
+1: 3
+2: 5
+3: 1
+4: 1
+----------
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; North Central North America Regional &gt; NCNA 2013 B번</p></section>
+</article>

@@ -1,0 +1,41 @@
+<article data-problem-id="34613" data-locale="en">
+<h1 data-kind="title">34613. Boarding Queue</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are on your way to compete in The 2025 ICPC Asia Pacific Championship. Unfortunately, you are in the process of the worst part of flying: waiting in the boarding queue.</p>
+<p>You are in a queue with $n$ travelers, numbered from $1$ to $n$ ordered from the front of the queue to the back of the queue.</p>
+<p>The boarding area is represented by a grid of $r$ rows and $c$ columns, where the rows are numbered from $1$ to $r$ (top to bottom) and the columns are numbered from $1$ to $c$ (left to right). Each traveler occupies exactly one distinct cell in the grid. Two travelers are <em>adjacent</em> if the cells they are in share an edge. Traveler $t$ and traveler $t − 1$ are guaranteed to be adjacent, for any $2 ≤ t ≤ n$.</p>
+<p>For example, Figure L.1 illustrates a possible location of the travelers. In this example, traveler $1$ is adjacent to travelers $2$ and $10$ but not adjacent to traveler $11$.</p>
+<p><img alt="" src="./assets/34613/3eada4a8-3db8-4353-8aa6-a5bc2bbc5cb7"/></p>
+<p>Figure L.1: Example location of the travelers.</p>
+<p>At each boarding step, all of the following happen simultaneously:</p>
+<ul>
+<li>The frontmost traveler in the queue, say traveler $t$, boards the aircraft and leaves the boarding area.</li>
+<li>For each $t'$ ($t + 1 ≤ t' ≤ n$), traveler $t'$ takes the cell that traveler $t' − 1$ was occupying immediately before the step.</li>
+</ul>
+<p>For example, Figure L.2 illustrates the locations of the travelers after the first three boarding steps from the initial location above.</p>
+<p><img alt="" src="./assets/34613/84730730-9f72-466d-8a7c-da97e64e2177"/></p>
+<p>Figure L.2: Location of the travelers after $1$, $2$, and $3$ boarding steps respectively.</p>
+<p>You are traveler $p$ (that is, there are $p − 1$ travelers in front of you). You know that your team coach is somewhere in the queue, but you do not know where. Assuming your team coach is equally likely to be any of travelers $1$ to $n$ (except $p$), you want to calculate the probability that you will be adjacent to your team coach at some point before you board the aircraft. Formally, you will be adjacent to traveler $q$ at some point before you board the aircraft if there exists an integer $s$ ($0 ≤ s &lt; p$) such that traveler $p$ and traveler $q$ are adjacent after s boarding steps.</p></section>
+<section data-kind="input"><p>The first line of input contains four integers $r$, $c$, $n$, and $p$ ($1 ≤ r, c ≤ 1000$; $2 ≤ n ≤ r \times c$; $1 ≤ p ≤ n$). Each of the next $r$ lines contains $c$ integers. The $j$-th integer in the $i$-th line denotes $G_{i,j}$ ($0 ≤ G_{i,j} ≤ n$), where a non-zero value of $G_{i,j}$ means that traveler $G_{i,j}$ initially occupies the cell at row $i$ and column $j$ of the boarding area, while a zero value of $G_{i,j}$ means that no traveler occupies the cell. Across all pairs $(i, j)$, each of the integers $1$ to $n$ appears exactly once in $G_{i,j}$. The input guarantees that traveler $t$ and traveler $t − 1$ are adjacent, for all $2 ≤ t ≤ n$.</p></section>
+<section data-kind="output"><p>Output a fraction in the $x/y$ format indicating the probability that you will be adjacent to your team coach at some point before you board the aircraft. The value of $y$ must be equal to $n − 1$. Note that there must not be spaces between the integers and the <code>/</code> delimiter.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 5 11 2
+11 0 0 0 0
+10 1 2 0 0
+9 0 3 4 0
+8 7 6 5 0
+</pre>
+<pre data-kind="sample-output">3/10
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 7 7 6
+1 2 3 4 5 6 7
+</pre>
+<pre data-kind="sample-output">2/6
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Asia Pacific Championship &gt; The 2025 ICPC Asia Pacific Championship L번</p></section>
+</article>

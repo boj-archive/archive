@@ -1,0 +1,62 @@
+<article data-problem-id="15024" data-locale="en">
+<h1 data-kind="title">15024. Import Spaghetti</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You just graduated from programming school and nailed a Python programming job. The first day at work you realize that you have inherited a mess. The spaghetti design pattern was chosen by the previous maintainer, who recently fled the country. You try to make sense of the code, but immediately discover that different files depend cyclically on each other. Testing the code, in fact running the code, has not yet been attempted.</p>
+<p>As you sit down and think, you decide that the first thing to do is to eliminate the cycles in the dependency graph. So you start by finding a shortest dependency cycle.</p></section>
+<section data-kind="input"><p>The first line of input contains a number n, 1 ≤ n ≤ 500, the number of files. Then follows one line with n names of files. Each name is a string with at least 1 and at most 8 lower case letters ‘a’ to ‘z’. Then follow n sections, one section per file name, in the order they were given on the second line. Each section starts with one line containing the name of the file and an integer k, followed by k lines, each starting with “import”.</p>
+<p>Each “import” line is a comma-space separated line of dependencies. No file imports the same file more than once, and every file imported is listed in the second line of the input. Comma-space separated means that every line will start with “import”, then have a list of class names separated by “, ” (see sample inputs for examples).</p></section>
+<section data-kind="output"><p>If the code base has no cyclic dependencies, output “SHIP IT”. Otherwise, output a line containing the names of files in a shortest cycle, in the order of the cycle. If there are many shortest cycles, any one will be accepted.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+a b c d
+a 1
+import d, b, c
+b 2
+import d
+import c
+c 1
+import c
+d 0
+</pre>
+<pre data-kind="sample-output">c
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+classa classb myfilec execd libe
+classa 2
+import classb
+import myfilec, libe
+classb 1
+import execd
+myfilec 1
+import libe
+execd 1
+import libe
+libe 0
+</pre>
+<pre data-kind="sample-output">SHIP IT
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+classa classb myfilec execd libe
+classa 2
+import classb
+import myfilec, libe
+classb 1
+import execd
+myfilec 1
+import libe
+execd 1
+import libe, classa
+libe 0
+</pre>
+<pre data-kind="sample-output">classa classb execd
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Nordic Collegiate Programming Contest &gt; NCPC 2017 I번</p><ul><li>문제를 만든 사람: Markus Dregi, Pål Grønås Drange</li></ul></section>
+</article>

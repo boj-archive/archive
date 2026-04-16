@@ -1,0 +1,68 @@
+<article data-problem-id="33087" data-locale="en">
+<h1 data-kind="title">33087. Sorting Machine</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1.5" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Adrian knows that Morgan the robot is capable of sorting texts, but he is uncertain about Morgan’s efficiency in doing the task. Adrian decides to give Morgan a test on his efficiency.</p>
+<p>First, Adrian gives Morgan a list of $N$ equal-length texts, numbered from $1$ to $N$. Each text is a string $S_i$ that contains $M$ characters, indexed from $1$ to $M$. $S_{ij}$ represents character $j$ in string $S_i$.</p>
+<p>Adrian will give Morgan $Q$ tasks. Each task is represented by a tuple $&lt;A, B, L, R, X&gt;$ satisfying the following.</p>
+<ul>
+<li>$1 ≤ A ≤ B ≤ N$</li>
+<li>$1 ≤ L ≤ R ≤ M$</li>
+<li>$1 ≤ X ≤ B - A + 1$</li>
+</ul>
+<p>For each task, Morgan should perform the following procedures.</p>
+<ol>
+<li>Copy the original list of texts; let $T$ be the copied list. This list will be updated throughout the task.</li>
+<li>Remove all texts $i$ from $T$ that are <strong>not</strong> within the range of $A ≤ i ≤ B$.</li>
+<li>For all remaining texts in $T$, remove all characters at index $j$ that are <strong>not</strong> within the range of $L ≤ j ≤ R$;</li>
+<li>The remaining texts in $T$ is renumbered from $1$ to $B - A + 1$. Mark text $X$ in $T$.</li>
+<li>Sort $T$ lexicographically; let the result be $T'$. Note that the performed sort is a stable sort, meaning that if two texts are equal, then they maintain their order in the sorted list.</li>
+<li>Output the position of the marked text in $T'$. The lexicographically smallest text will be at position $1$ (one-based).</li>
+</ol>
+<p>The image below are the ilustrations how the procedure works.</p>
+<p><img alt="" src="./assets/33087/ee126da6-700a-4ee9-9eb9-3e0fd65640d9"/></p>
+<p><img alt="" src="./assets/33087/ab7fbec7-8e31-4cfb-b5d1-028e4aa03634"/></p>
+<p>It turns out that it takes Morgan a lot of time to solve those tasks. Therefore, Adrian asks for your help to improve Morgan’s program so that he can solve those tasks quickly and accurately.</p>
+<p>A string $s$ of length $n$ is lexicographically smaller than string $t$ with the same length if there exists an integer $1 ≤ i ≤ n$ such that $s_j = t_j$ for all $1 ≤ j &lt; i$, and $s_i &lt; t_i$.</p></section>
+<section data-kind="input"><p>Input begins with two integers $N$ $M$ ($1 ≤ N, M ≤ 100\, 000$; $1 ≤ N \times M ≤ 100\, 000$) representing the number of texts and the length of each text, respectively. Each of the next $N$ lines contains a string $S_i$ representing text $i$. Each text contains $M$ lower-case characters.</p>
+<p>The next line contains an integer $Q$ ($1 ≤ Q ≤ 100\, 000$) representing the number of tasks. Each of the next $Q$ lines contains five integers $A$ $B$ $L$ $R$ $X$ ($1 ≤ A ≤ B ≤ N$; $1 ≤ L ≤ R ≤ M$; $1 ≤ X ≤ B - A + 1$) representing a task.</p></section>
+<section data-kind="output"><p>For each task, output an integer in a single line representing the answer of that task.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 6
+adrian
+morgan
+george
+undine
+stella
+5
+1 5 1 6 1
+1 5 1 6 2
+1 2 3 6 1
+2 4 3 5 3
+1 2 5 6 2
+</pre>
+<pre data-kind="sample-output">1
+3
+2
+1
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 9
+indonesia
+nationaln
+contestco
+3
+2 2 1 9 1
+1 2 3 7 2
+1 3 2 5 2
+</pre>
+<pre data-kind="sample-output">1
+2
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Indonesia National Contest &gt; INC 2022 H번</p></section>
+</article>

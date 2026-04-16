@@ -1,0 +1,65 @@
+<article data-problem-id="3083" data-locale="ko">
+<h1 data-kind="title">3083. 고속도로 구매</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>트럭 회사를 운영하는 상근이는 고속도로 통행료를 줄일 수 있는 획기적인 방법을 생각했다. 바로 고속도로를 사는 것이다.</p>
+<p>상근이는 가장 이익이 되는 구간만 고속도로를 구매하려고 한다. 즉, 트럭이 상근이가 소유한 고속도로 구간만 지난다면 통행료를 낼 필요가 전혀 없다.</p>
+<p>고속도로는 1km 구간으로 나누어져 있다. 각 구간을 구매하는데 드는 비용은 구간마다 다르다.</p>
+<p>상근이는 사야하는 구간을 정하기 위해서 내년 운행 계획을 살펴보고 있다. 상근이는 각각의 트럭의 배달 경로를 알고 있다. 각 배달 경로는 세 숫자 A, B, C로 나타낼 수 있다.</p>
+<p>트럭은 고속도로의 시작으로부터 A 킬로미터 구간에서 진입해서 B 킬로미터 구간에서 빠져나가게 된다. 따라서, 총 고속도로를 |B-A| 킬로미터만큼 이용하게 된다.</p>
+<p>트럭이 지나가는 구간이 모두 상근이의 소유라면 통행료를 내지 않는다. 하지만, 그 중 한 구간이라도 상근이가 소유하지 않은 구간이 있다면  통행료로 C를 내야 한다. (지나는 구간의 수와 통행료는 상관이 없다)</p>
+<p>또, 이 나라에는 간단한 법이 있다. 각 구간을 같은 방향으로 지나는 차의 최대 개수는 K개이다. (반대 방향으로도 최대 K개) 하지만, 이 법은 상근이가 소유한 구간에는 적용되지 않는다.</p>
+<p>다음 해에 트럭 회사를 운영하는데 드는 최소 비용을 구하는 프로그램을 작성하시오. 회사를 운영하는 비용은 고속도로를 구매하는 비용과 통행료 두 가지이다.</p></section>
+<section data-kind="input"><p>첫째 줄에 고속도로의 총 길이 L이 주어진다. (1 ≤ L ≤ 100,000)</p>
+<p>둘째 줄에는 총 L개의 정수 X<sub>i</sub>가 주어진다. (0 ≤ X<sub>i</sub> ≤ 1,000,000,000) X<sub>i</sub>는 i번 구간을 구매하는데 드는 비용이다.</p>
+<p>셋째 줄에는 상근이네 회사의 트럭의 수 N이 주어진다. (1 ≤ N ≤ 100,000)</p>
+<p>다음 N개 줄에는 i번 트럭의 운행 정보를 나타내는 세 개의 자연수 A<sub>i</sub>, B<sub>i</sub>, C<sub>i</sub>가 주어진다. (0 ≤ A<sub>i</sub>, B<sub>i</sub> ≤ L, A<sub>i</sub> ≠ B<sub>i</sub>, 0 ≤ C<sub>i</sub> ≤ 1,000,000,000)</p>
+<p>마지막 줄에는 K가 주어진다. (1 ≤ K ≤ 100)</p></section>
+<section data-kind="output"><p>첫째 줄에 다음 해에 회사를 운영하는데 드는 비용의 최솟값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+300 300 300
+2
+0 3 400
+2 1 400
+99
+</pre>
+<pre data-kind="sample-output">700
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10
+1 3 3 1 1 1 2 2 2 3
+5
+0 10 2
+1 5 4
+1 4 4
+9 0 2
+10 9 4
+2
+</pre>
+<pre data-kind="sample-output">15
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2012 &gt; Final Exam #2 1번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">AUTOCESTA</h1>
+<section data-kind="description"><p>One well known wealthy trader has figured out a way to save on road tolls which his trucks pay on the state highway. Simply put - he will buy the highway. After some thinking, he came up with an even better plan - he will only buy those parts of the highway which are most profitable. That way the trucks whose routes are completely owned by him won't have to pay any toll. </p>
+<p>The highway is split into sections with length of one kilometer. For each kilometer of the highway we know its purchase price. </p>
+<p>To determine which sections he wants to buy, the trader will check out the ride plan for the next year. He knows all the routes his trucks will ride. Each route is determined with three numbers A, B and C in the following manner: </p>
+<ul>
+<li>On that route the truck will enter the highway A kilometers from the start of the highway and leave the highway B kilometers from the start, thus traveling |B-A| kilometers on the highway. For instance, if the truck needs to drive L kilometers from the start of the highway, A=0 and B=L. </li>
+<li>If the whole route from A to B is owned by the trader, the truck won't pay any toll. Otherwise, if the truck has to pass through at least one section not owned by the trader, he will have to pay total of C (regardless of the number of state owned sections of the highway that the truck has to pass through). </li>
+</ul>
+<p>Additionally, the state has set a simple law - on each section of the highway, at most K trucks can pass in one direction and K in the other direction. However, this law only holds for the sections of the highway owned by the state (i.e. not owned by the trader). </p>
+<p>Write a program that calculates he minimal total expense for the wealthy trader, in such a way that all his trucks can take complete their routes. The total expense is defined as the expense for buying some parts of the highway plus all the tolls paid by every truck going by a route not owned by the trader. </p></section>
+<section data-kind="input"><p>In the first line you can read L (1 ≤ L ≤ 100 000), total length of the highway in kilometers. </p>
+<p>In the second line there are L integers X<sub>i</sub> (0 ≤ X<sub>i</sub> ≤ 1 000 000 000), purchase price of i-th section of the highway. </p>
+<p>Third line contains N (1 ≤ N ≤ 100 000), the number of routes the trucks will take. </p>
+<p>In each of the following N lines there are three integers A<sub>i</sub>, B<sub>i</sub> and C<sub>i</sub> (0 ≤ A<sub>i</sub>, B<sub>i</sub> ≤ L, A<sub>i</sub> ≠ B<sub>i</sub>, 0 ≤ C<sub>i</sub> ≤ 1 000 000 000), description of i-th route. </p>
+<p>Last line contains number K (1 ≤ K ≤ 100), maximal number of trucks that can go in each direction on a state owned section of the highway.</p></section>
+<section data-kind="output"><p>Write only one integer - minimal total expense for the trader if he optimally selects and buys some sections of the highway.</p></section>
+<section data-kind="hint"><p>If the trader doesn't buy any section, he must pay a total of 800 - 400 of toll for each route. If he buys the whole highway, he will pay 900. But if he buys only second section, he will pay 300 for it plus 400 for toll for first route (second route goes only through second section). </p></section>
+</section>
+</article>

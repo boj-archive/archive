@@ -1,0 +1,72 @@
+<article data-problem-id="3116" data-locale="ko">
+<h1 data-kind="title">3116. 생물학자</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>생물학자를 꿈꾸는 강산이는 새해 선물로 현미경을 받았다. </p>
+<p>어느 날, 물 속에 있는 박테리아의 움직임을 관찰하고 있었다. 관찰을 한 시간 정도 하다보니, 일정한 규칙대로 움직인다는 것을 알 수 있었다.</p>
+<p>물방울은 크기가 무한대인 정사각형 격자로 모델링 할 수 있다. 박테리아는 한 정사각형에 있다. 박테리아가 움직이는 방향은 다음과 같이 숫자로 표현할 수 있다.</p>
+<table>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>B</td>
+<td>4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>6</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>모든 박테리아는 동시에 움직이고, 1초 단위로 움직이고, 한 방향으로만 움직인다. 박테리아 여러 마리가 같은 칸에 있을 수도 있다.</p>
+<p>박테리아의 위치와 움직이는 방향이 주어졌을 때, 박테리아 여러 마리가 같은 칸에 제일 많이 있을 때가 언제인지, 그리고 그 때 몇 마리가 같은 칸에 있었는지 구하는 프로그램을 작성하시오. 만약 이러한 최댓값이 여러개라면, 가장 빠른 시간을 출력한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 박테리아의 수 N(1 ≤ N ≤ 5,000)이 주어진다.다음 N개의 줄에는 세 개의 정수 X, Y, D (-1,000,000 ≤ X,Y ≤ 1,000,000), (1 ≤ D ≤ 8) 가 주어진다. </p>
+<p>X와 Y는 박테리아의 시작 좌표이며, D는 방향이다. X값은 왼쪽에서 오른쪽으로 갈 수록 증가하며, Y값은 위로 갈수록 증가한다.</p>
+<p>박테리아의 시작 위치가 겹치는 경우는 없으며, 적어도 한 번은 박테리아가 만난다.</p></section>
+<section data-kind="output"><p>첫째 줄에 박테리아가 같은 칸에 가장 많이 있었을 때, 몇 마리나 있었는지 출력한다. 둘째 줄에는 그 때의 시간을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+2 2 2
+2 3 6
+5 1 2
+5 9 6
+</pre>
+<pre data-kind="sample-output">2
+4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 
+1 1 1 
+-6 0 3 
+-2 0 2 
+1 7 7 
+-6 4 4
+</pre>
+<pre data-kind="sample-output">3 
+4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2009 &gt; National Competition #2 - Seniors 1번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">MIKRO</h1>
+<section data-kind="description"><p>In the national biology competition, Mirko won a brand new microscope and now spends his free time exploring the micro-world. </p>
+<p>In one of his experiments, Mirko is studying the movement of bacteria in a sample of water from the stream near his building. He noticed that bacteria move in a very specific way. </p>
+<p>A drop of water can be modelled by an infinite square grid. For each bacterium, we know the coordinates of the unit square it is in and the direction it is moving in. The direction is a number between 1 and 8 as in the figure below. </p>
+<p><img alt="" src="./assets/3116/41b73329-47f8-4927-8c20-b8bb2381fdea.png"/></p>
+<p>All bacteria move at the same time, at discrete time points, each in its own direction. Sometimes multiple bacteria find themselves in the same square. We say that a meeting of rank K took place at time T if some K bacteria found themselves in the same square exactly T moves after the beginning of the experiment. </p>
+<p>Mirko is intrigued by meetings of high rank so he wants to predict which meeting will have the highest rank and when it will happen. If there will be multiple such meetings of the highest rank, he is interested only in the time of the first meeting. </p></section>
+<section data-kind="input"><p>The first line contains an integer N (1 ≤ N ≤ 5000), the number of bacteria. Each of the following N lines contains three integers X, Y and D (-1 000 000 ≤ X, Y ≤ 1 000 000), (1 ≤ D ≤ 8), the starting coordinates and direction of one bacteria. X-coordinates increase from left to right, y-coordinates increase upwards. </p>
+<p>No two bacteria will initially share the same coordinates. </p>
+<p>The input will guarantee that at least one meeting will occur. </p></section>
+<section data-kind="output"><p>On the first line, output the highest rank of all meetings. </p>
+<p>On the second line, output the time of the first meeting of this highest rank. </p></section>
+</section>
+</article>

@@ -1,0 +1,70 @@
+<article data-problem-id="3314" data-locale="en">
+<h1 data-kind="title">3314. An Arithmetic Rectangle</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>After the lesson on arithmetic progressions, the teacher gave Peter homework: a sheet of paper with numbers written in some cells of a R × C grid. Some of the cells were empty. Peter's task is to create an arithmetic rectangle by filling in the missing numbers. In an arithmetic rectangle, all the numbers in each row and in each column have to form an arithmetic progression in the order in which they appear.</p>
+<p>For example, this is a 3 × 5 arithmetic rectangle:</p>
+<pre>
+ 1 3 5 7 9
+ 2 2 2 2 2
+ 3 1 -1 -3 -5</pre>
+<p>Peter is lazy to do such tasks manually. He wants you to write a program that will do it for him.</p>
+<p>You are given a grid of integers, some of them substituted by dots. Find out whether it is possible to replace the dots by some rational numbers in order to obtain an arithmetic rectangle. If there is a solution, find one.</p>
+<p>Note: An arithmetic progression is a sequence of numbers such that the difference of any two successive elements of the sequence is a constant.</p></section>
+<section data-kind="input"><p>The first line of the input contains two positive integers R and C: the dimensions of the grid. R lines follow, each of them containing C tokens separated by single spaces. Each of the tokens is either a dot (.), or an integer.</p></section>
+<section data-kind="output"><p>If there is no solution, output a single line with the string "No solution." (quotes for clarity). If there are multiple solutions, pick and output any single solution.</p>
+<p>When outputting a solution, output R rows, each with C space-separated rational numbers.</p>
+<p>Each rational number shall be printed as "N/D", where D is positive and N and D are relatively prime. If D is 1, omit the "/D" part.</p>
+<p>No number in your output may have more than 20 digits. (It should be easy to satisfy this restriction, its only intent is to simplify checking your outputs.)</p></section>
+<section data-kind="constraint"><p>Each number given in the grid is between -100 and 100, inclusive. There are 10 batches of test cases, worth 10 points each. In batches 1 through 9 we have 1 ≤ R, C ≤ 6. The properties of the individual batches are given below.</p>
+<ul>
+<li>Batch 1. All numbers are already filled in.</li>
+<li>Batch 2. Either R = 1 or C = 1 in each test case.</li>
+<li>Batch 3. R = C = 2 in each test case.</li>
+<li>Batch 4. Each test case has a unique solution that can be found using the approach suggested in the first example.</li>
+<li>Batch 5. Each test case has a unique solution, and the solution contains integers only.</li>
+<li>Batch 6. Each test case has a unique solution.</li>
+<li>Batch 7. Each test case either has a unique solution that contains integers only, or has no solution at all.</li>
+<li>Batch 8. Each test case either has a unique solution, or has no solution at all.</li>
+<li>Batch 9. Arbitrary test cases.</li>
+<li>Batch 10. Arbitrary test cases with 1 ≤ R, C ≤ 50.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 5
+. . 3 . 5
+. . . 5 .
+. . . . 7
+</pre>
+<pre data-kind="sample-output">1 2 3 4 5
+2 3 4 5 6
+3 4 5 6 7
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 6
+4 . . 0 . .
+</pre>
+<pre data-kind="sample-output">4 8/3 4/3 0 -4/3 -8/3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">1 4
+1 2 . 2
+</pre>
+<pre data-kind="sample-output">No solution.
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3 3
+1 . .
+. 2 .
+. . 3
+</pre>
+<pre data-kind="sample-output">1 2 3
+1 2 3
+1 2 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2010 &gt; Day 1 2번</p></section>
+</article>

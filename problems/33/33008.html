@@ -1,0 +1,58 @@
+<article data-problem-id="33008" data-locale="en">
+<h1 data-kind="title">33008. Mixing Solutions</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Let’s prepare for an experiment with the chemical <em>Yokohama Yellow</em>, or YY in short. You have several containers of aqueous solution of YY. While YY is evenly dissolved in each solution, the concentration may differ among containers. You will take arbitrary amounts of solution from some of the containers and mix them to prepare a new solution with the predetermined total amount.</p>
+<p>Ideally, the mixed solution should contain the <em>target amount</em> of YY, but there is a problem. While the exact amount of solution in each container is known, the amount of YY in each solution is guaranteed only to fall within a certain range. Due to this uncertainty, it is difficult to match the amount of YY in the mixed solution exactly to the target amount. Still, you can ensure that the error, the difference from the target amount, will never exceed a certain limit.</p>
+<p>To be more precise, let the target and actual amounts of YY in the mixed solution be $y_t$ mg (milligrams) and $y_a$ mg, respectively. Given the amounts of solution taken from the containers, $y_a$ is guaranteed to fall within a certain range. The <em>maximum error</em> is defined as the maximum of $|y_a - y_t|$ when $y_a$ varies within this range.</p>
+<p>Find the minimum achievable value of the maximum error, given that you can take any portion of the solution in each container as long as their total is equal to the predetermined amount.</p></section>
+<section data-kind="input"><p>The input consists of a single test case of the following format.</p>
+<blockquote>
+<p>$n$ $s$ $c$</p>
+<p>$a_1$ $l_1$ $r_1$</p>
+<p>$\vdots$</p>
+<p>$a_n$ $l_n$ $r_n$</p>
+</blockquote>
+<p>The first line contains three integers, $n$, $s$, and $c$, satisfying $1 ≤ n ≤ 1000$, $1 ≤ s ≤ 10^5$, and $0 ≤ c ≤ M$, where $M = 10^4$ here and in what follows. Here, $n$ denotes the number of containers of YY solution. The predetermined total amount of the mixed solution is $s$ mg, and the target amount of YY is $\frac{c}{M}s$ mg. The $i$-th of the following $n$ lines contains three integers, $a_i$, $l_i$, and $r_i$, satisfying $1 ≤ a_i ≤ 10^5$ and $0 ≤ l_i ≤ r_i ≤ M$. These integers indicate that the $i$-th container has ai mg of solution and that the amount of YY in it is guaranteed to be between $\frac{l_i}{M}a_i$ mg and $\frac{r_i}{M} a_i$ mg, inclusive. They satisfy $\sum^{n}_{i=1} {a_i} ≥ s$.</p></section>
+<section data-kind="output"><p>The minimum achievable value of the maximum error can be proven to be a rational number. Express the value as an irreducible fraction $p/q$ with $q &gt; 0$, and output $p$ and $q$ separated by a space on a single line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 10 5000
+10 2000 3000
+10 4000 6000
+10 7000 8000
+</pre>
+<pre data-kind="sample-output">1 2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 10 5000
+7 4500 5500
+12 3500 6000
+</pre>
+<pre data-kind="sample-output">4 5
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 1 4159
+1 1 1
+1 100 100
+1 10000 10000
+</pre>
+<pre data-kind="sample-output">0 1
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">6 12345 6789
+2718 2818 2845
+9045 2353 6028
+7471 3526 6249
+7757 2470 9369
+9959 5749 6696
+7627 7240 7663
+</pre>
+<pre data-kind="sample-output">23901191037 67820000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; 2024 ICPC Asia Yokohama Regional Contest J번</p></section>
+</article>

@@ -1,0 +1,41 @@
+<article data-problem-id="20089" data-locale="en">
+<h1 data-kind="title">20089. Unscrambling a Messy Bug</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>Ilshat is a software engineer working on efficient data structures. One day he invented a new data structure. This data structure can store a set of <em>non-negative</em> <em>n</em> - bit integers, where <em>n</em> is a power of two. That is, <em>n</em> = 2<em><sup>b</sup></em> for some non-negative integer <em>b</em>.</p>
+<p>The data structure is initially empty. A program using the data structure has to follow the following rules:</p>
+<ul>
+<li>The program can add elements that are <em>n</em>-bit integers into the data structure, one at a time, by using the function <code>add_element(x)</code>. If the program tries to add an element that is already present in the data structure, nothing happens.</li>
+<li>After adding the last element the program should call the function <code>compile_set()</code> exactly once.</li>
+<li>Finally, the program may call the function <code>check_element(x)</code> to check whether the element <em>x</em> is present in the data structure. This function may be used multiple times.</li>
+</ul>
+<p>When Ilshat first implemented this data structure, he made a bug in the function <code>compile_set()</code>. The bug reorders the binary digits of each element in the set in the same manner. Ilshat wants you to find the exact reordering of digits caused by the bug.</p>
+<p>Formally, consider a sequence <em>p</em> = [<em>p</em><sub>0</sub>, ..., <em>p</em><sub><em>n</em>-1</sub>] in which every number from 0 to <em>n</em> - 1 appears exactly once. We call such a sequence a <em>permutation</em>. Consider an element of the set, whose digits in binary are <em>a</em><sub>0</sub>, ..., <em>a</em><sub><em>n</em>-1</sub> (with <em>a</em><sub>0</sub> being the most significant bit). When the function <code>compile_set()</code> is called, this element is replaced by the element <em>a</em><sub><em>p</em><sub>0</sub></sub>, <em>a</em><sub><em>p</em><sub>1</sub></sub>, ..., <em>a</em><sub><em>p</em><sub><em>n</em>-1</sub></sub>.</p>
+<p>The same permutation <em>p</em> is used to reorder the digits of every element. Any permutation is possible, including the possibility that <em>p<sub>i</sub></em> = <em>i</em> for each 0 ≤ <em>i</em> ≤ <em>n</em> - 1.</p>
+<p>For example, suppose that <em>n</em> = 4, <em>p</em> = [2, 1, 3, 0], and you have inserted into the set integers whose binary representations are <code>0000</code>, <code>1100</code> and <code>0111</code>. Calling the function <code>compile_set</code> changes these elements to <code>0000</code>, <code>0101</code> and <code>1110</code>, respectively.</p>
+<p>Your task is to write a program that finds the permutation <em>p</em> by interacting with the data structure. It should (in the following order):</p>
+<ol>
+<li>choose a set of <em>n</em>-bit integers,</li>
+<li>insert those integers into the data structure,</li>
+<li>call the function <code>compile_set</code> to trigger the bug,</li>
+<li>check the presence of some elements in the modified set,</li>
+<li>use that information to determine and return the permutation <em>p</em>.</li>
+</ol>
+<p>Note that your program may call the function compile_set only once.</p>
+<p>In addition, there is a limit on the number of times your program calls the library functions. Namely, it may</p>
+<ul>
+<li>call <code>add_element</code> at most <em>w</em> times (<em>w</em> is for "writes"),</li>
+<li>call <code>check_element</code> at most <em>r</em> times (<em>r</em> is for "reads").</li>
+</ul></section>
+<section data-kind="attachment"><ul>
+<li>messy.h</li>
+<li>messy.cpp</li>
+<li>grader.cpp</li>
+<li>01.in</li>
+<li>01.out</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2016 &gt; Day 2 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

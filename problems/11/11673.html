@@ -1,0 +1,53 @@
+<article data-problem-id="11673" data-locale="en">
+<h1 data-kind="title">11673. Hole in One</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Janine recently went to her local game store and bought “Hole in One”, a new mini-golf game for her computer. As indicated by the name, the objective of the game is to shoot a ball into a hole using just one shot. The game also borrows elements from brick breaker style games: in the playing field, several walls are placed that will be destroyed upon being hit by the ball. The score of a successful shot depends on the number of destroyed walls, so Janine wonders: what is the maximum number of walls that can be hit while performing a “Hole in One”?</p>
+<p>For the purposes of this problem you can think of the playing field as a cartesian plane with the initial position of the ball at the origin. The walls are non-intersecting axis-parallel line segments in this plane (i.e., parallel to either the x axis or the y axis). The diameter of the ball is negligible so it is represented as a single point.</p>
+<p><img alt="" src="./assets/11673/3b49a036-2a01-4cc7-8746-03c17231a722.png"/></p>
+<p>Figure H.1: Illustration of the first sample input: The ball first bounces off two walls at points 1 and 2. When it passes point 3 the wall has already vanished.</p>
+<p>Whenever the ball hits a wall, two things happen:</p>
+<ul>
+<li>The direction of the ball changes in the usual way: the angle of incidence equals the angle of reflection.</li>
+<li>The wall that the ball touched is destroyed. Following common video game logic, no rubble of the wall remains; it will be as though it vanished.</li>
+</ul>
+<p>The behaviour of the ball is also affected by the power of the shot. In particular, an optimal shot may need to first roll over the hole, then hit some more walls, and only later drop into the hole.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>one line with one integer n (0 ≤ n ≤ 8), the number of walls;</li>
+<li>one line with two integers x and y, the coordinates of the hole;</li>
+<li>n lines each with four integers x<sub>1</sub>, y<sub>1</sub>, x<sub>2</sub>, and y<sub>2</sub> (either x<sub>1</sub> = x<sub>2</sub>, or y<sub>1</sub> = y<sub>2</sub>, but not both), representing a wall with end points (x<sub>1</sub>, y<sub>1</sub>) and (x<sub>2</sub>, y<sub>2</sub>).</li>
+</ul>
+<p>The hole is not at the origin and not on a wall. The walls do not touch or intersect each other. No wall lies completely on the x axis or the y axis. All coordinates in the input are integers with absolute value at most 1 000.</p></section>
+<section data-kind="output"><p>If there is no way to shoot the ball such that it reaches the hole, print “impossible”. Otherwise, print the maximum number of walls that can be destroyed in a single “Hole in One” shot.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+4 2
+1 1 1 2
+2 1 2 2
+3 1 3 2
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1
+2 0
+1 -1 1 1
+</pre>
+<pre data-kind="sample-output">impossible
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2
+-2 4
+2 4 2 2
+0 6 -2 6
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2015 H번</p><ul><li>문제를 만든 사람: Paul Wild</li></ul></section>
+</article>

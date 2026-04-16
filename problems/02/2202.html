@@ -1,0 +1,39 @@
+<article data-problem-id="2202" data-locale="en">
+<h1 data-kind="title">2202. Custom table sorter</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Web site users are often presented with data in tables. Different users may want table rows displayed in different orders. For a web site listing available hotels, possible orders include hotel name, hotel locality, hotel star rating and room rate. For this problem you are to write a piece of support software for possible inclusion in such a site.</p></section>
+<section data-kind="input"><p>Input will consist of a number of data sets. Each data set consists of a heading line, a table section and a sorter section. The heading line contains the title of the data set. The sequence of data sets is terminated by a (heading) line consisting of a single ‘#’. A table section consists of at least 1 and no more than 20 lines, terminated by a line consisting of a single ‘#’. Each line contains between 1 and 10 fields, separated by commas; each field contains a string(20). All lines have the same number of fields and there are no empty fields. A sorter section consists of several sorter lines. Each sorter line contains one or more field sorters separated by commas, each consisting of a field number (a distinct number in the range 1 to the number of fields), and a direction (‘A’ or ‘D’). A sorter section is terminated by a line consisting of ‘0#’.</p></section>
+<section data-kind="output"><p>The output starts with the title of the data set, followed by several groups of lines, indented two spaces and separated by a blank line between groups. Each group consists of the contents of the table section, sorted according to the corresponding sort specification. Sorting is primarily done based on the first field sorter, and the second and subsequent field sorters are only used for those rows with the same value(s) in the field(s) used by previous field sorter(s). If there are still ties (equal elements), the tied elements should appear in the order of the original table. Leave a blank line between the output for successive data sets.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">Hotel rooms and locations
+Lowton_Hotel,Airport,**
+Hotel_foobar,CBD,*
+Dug_Inn,Airport,*
+#
+3A,1D
+2A
+0#
+General enquiry
+One_value,here
+#
+1A
+0#
+#
+</pre>
+<pre data-kind="sample-output">Hotel rooms and locations
+  Hotel_foobar,CBD,*
+  Dug_Inn,Airport,*
+  Lowton_Hotel,Airport,**
+
+  Lowton_Hotel,Airport,**
+  Dug_Inn,Airport,*
+  Hotel_foobar,CBD,*
+
+General enquiry
+  One_value,here
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; New Zealand Programming Contest &gt; NZPC 2005 H번</p><ul><li>잘못된 데이터를 찾은 사람: doju</li></ul></section>
+</article>

@@ -1,0 +1,57 @@
+<article data-problem-id="25481" data-locale="pl">
+<h1 data-kind="title">25481. Kometi</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>NASA želi postaviti u svemir novu postaju. Za potrebe ovog zadatka, svemir ćemo prikazati kao matricu s $N \times M$ polja raspoređenih u $N$ redaka i $M$ stupaca. Postaja je <strong>kvadratnog</strong> oblika veličine $K$ redaka i $K$ stupaca. Postaju treba postaviti tako da joj stranice budu <strong>paralelne</strong> sa stranicama svemira te da u potpunosti bude <strong>unutar njega</strong>.</p>
+<p>U svemiru postoje kometi od kojih se svaki <strong>kreće</strong> u jednom od četiri smjera: gore, dolje, lijevo i desno. Na svakom polju matrice može se na početku nalaziti najviše jedan komet. Svaki komet se kreće brzinom od <strong>jednog polja u sekundi</strong>. Kometi nikada neće promijeniti smjer kretanja.</p>
+<p>Ako se komet u nekom trenutku nađe na polju kojeg zauzima postaja, kažemo da je taj komet udario u postaju. Ako se komet u nekom trenutku nađe izvan matrice, on nestane. U nekom trenutku, nakon početnog, više kometa smije biti na istom polju te se oni mimoilaze.</p>
+<p>Postaju ne možemo postaviti u svemir na način da postoji polje na kojem su istovremeno i postaja i komet. Garantirano je da će se postaja uvijek moći postaviti barem na jednu poziciju. <strong>Poziciju</strong> postaje definiramo <strong>poljem</strong> koje zauzima <strong>gornji lijevi kut postaje</strong>.</p>
+<p>Kako bi NASA mogla izabrati najbolju poziciju, zanima ju gdje treba postaviti postaju tako da komet prvi put u nju udari što je kasnije moguće (možda nikada). Ako takva pozicija nije jednoznačna, uzimamo ono polje koje ima najmanji indeks retka i najmanji indeks stupca.</p></section>
+<section data-kind="input"><p>U prvom su retku dva prirodna broja $N$ i $M$ ($1 ≤ N, M ≤ 1000$) iz teksta zadatka.</p>
+<p>U drugom je retku prirodan broj $K$ ($1 ≤ K ≤ \min{(N, M)}$) iz teksta zadatka.</p>
+<p>U svakom od sljedećih $N$ redaka je po $M$ znakova koji predstavljaju početni izgled matrice. Na svakom polju nalazit će se jedan od znakova: ‘<code>.</code>’, ‘<code>U</code>’, ‘<code>D</code>’, ‘<code>L</code>’, ‘<code>R</code>’. Znak ‘<code>.</code>’ označava da se na tom polju na početku ne nalazi komet, a ostali znakovi označavaju da se na tom polju nalazi komet. Znak ‘<code>U</code>’ označava komet koji je usmjeren prema gore, ‘<code>D</code>’ označava komet usmjeren prema dolje, ‘<code>L</code>’ prema lijevo i ‘<code>R</code>’ prema desno.</p></section>
+<section data-kind="output"><p>U prvi i jedini redak ispiši dva prirodna broja odvojena razmakom koji predstavljaju redak i stupac polja matrice na koje treba postaviti gornji lijevi kut postaje.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 4
+2
+R...
+.L..
+...R
+L...
+</pre>
+<pre data-kind="sample-output">3 2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 3
+1
+.DL
+R..
+..D
+...
+U..
+</pre>
+<pre data-kind="sample-output">5 2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">9 7
+4
+R.....D
+.L.....
+.......
+L......
+.......
+.......
+.......
+.....U.
+.U.....
+</pre>
+<pre data-kind="sample-output">2 3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Opis prvog probnog primjera: Postaju postavljenu na polje u trećem retku i drugom stupcu nikada neće udariti komet.</p>
+<p>Opis trećeg probnog primjera: Ako postaju postavimo na polje u drugom retku i trećem stupcu ili na polje u trećem retku i drugom stupcu, prvi komet će u nju udariti nakon tri sekunde. Za sva ostala polja na koja možemo postaviti postaju je to vrijeme kraće. Kako tražimo najgornje najlijevije polje, odabrat ćemo polje u drugom retku i trećem stupcu.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2020 &gt; Junior Croatian Olympiad in Informatics 2020 2번</p></section>
+</article>

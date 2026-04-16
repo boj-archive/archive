@@ -1,0 +1,98 @@
+<article data-problem-id="14419" data-locale="en">
+<h1 data-kind="title">14419. Foehn Phenomena</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In the Kingdom of IOI, the wind always blows from sea to land. There are N + 1 spots numbered from 0 to N. The wind from Spot 0 to Spot N in order. Mr. JOI has a house at Spot N. The altitude of Spot 0 is A<sub>0</sub> = 0, and the altitude of Spot i (1 ≤  i ≤ N) is A<sub>i</sub>.</p>
+<p>The wind blows on the surface of the ground. The temperature of the wind changes according to the change of the altitude. The temperature of the wind at Spot 0, which is closest to the sea, is 0 degree. For each i (0 ≤  i ≤ N - 1), the change of the temperature of the wind from Spot i to Spot i + 1 depends only on the values of A<sub>i</sub> and A<sub>i+1</sub> in the following way:</p>
+<ul>
+<li>If A<sub>i</sub> &lt; A<sub>i+1</sub>, the temperature of the wind decreases by S degrees per altitude.</li>
+<li>If A<sub>i</sub> ≧ A<sub>i+1</sub>, the temperature of the wind increases by T degrees per altitude.</li>
+</ul>
+<p>The tectonic movement is active in the land of the Kingdom of IOI. You have the data of tectonic movements for Q days. In the j-th (1 ≤  j ≤ Q) day, the change of the altitude of Spot k for L<sub>j</sub> ≤ k ≤ R<sub>j</sub> (1 ≤ L<sub>j </sub>≤ R<sub>j</sub> ≤ N) is described by X<sub>j</sub>. If X<sub>j</sub> is not negative, the altitude increases by X<sub>j</sub>. If X<sub>j </sub>is negative, the altitude decreases by |X<sub>j</sub>|.</p>
+<p>Your task is to calculate the temperature of the wind at the house of Mr. JOI after each tectonic movement.</p>
+<p>Given the data of tectonic movements, write a program which calculates, for each j (1 ≤ j ≤ Q), the temperature of the wind at the house of Mr. JOI after the tectonic movement on the j-th day.</p></section>
+<section data-kind="input"><p>Read the following data from the standard input.</p>
+<ul>
+<li>The first line of input contains four space separated integers N; Q; S; T. This means there is a house of Mr. JOI at Spot N, there are Q tectonic movements, the temperature of the wind decreases by S degrees per altitude if the altitude increases, and the temperature of the wind increases by T degrees per altitude if the altitude decreases.</li>
+<li>The i-th line (1 ≤ i ≤ N +1) of the following N +1 lines contains an integer A<sub>i-1</sub>, which is the initial altitude at Spot (i - 1) before tectonic movements.</li>
+<li>The j-th line (1 ≤ j ≤ Q) of the following Q lines contains three space separated integers L<sub>j</sub>; R<sub><span>j</span></sub>; X<sub><span>j</span></sub>. This means, for the tectonic movement on the j-th day, the change of the altitude at the spots from L<sub><span>j</span></sub> to R<sub><span>j</span></sub> is described by X<sub><span>j</span></sub>.</li>
+</ul></section>
+<section data-kind="output"><p>Write Q lines to the standard output. The j-th line (1 ≤ j ≤ Q) of output contains the temperature of the wind at the house of Mr. JOI after the tectonic movement on the j-th day.</p></section>
+<section data-kind="constraint"><p>All input data satisfy the following conditions.</p>
+<ul>
+<li>1 ≤ N ≤ 200 000.</li>
+<li>1 ≤ Q ≤ 200 000.</li>
+<li>1 ≤ S ≤ 1 000 000.</li>
+<li>1 ≤ T ≤ 1 000 000.</li>
+<li>A<sub>0</sub> = 0.</li>
+<li>-1 000 000 ≤ A<sub>i</sub> ≤ 1 000 000 (1 ≤ i ≤ N).</li>
+<li>1 ≤ L<sub>j </sub>≤ R<sub><span>j</span></sub> ≤ N (1 ≤ j ≤ Q).</li>
+<li>-1 000 000 ≤ X<sub><span>j</span></sub> ≤ 1 000 000 (1 ≤ j ≤ Q).</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 5 1 2
+0
+4
+1
+8
+1 2 2
+1 1 -2
+2 3 5
+1 2 -1
+1 3 5
+</pre>
+<pre data-kind="sample-output">-5
+-7
+-13
+-13
+-18
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 2 5 5
+0
+6
+-1
+1 1 4
+1 2 8
+</pre>
+<pre data-kind="sample-output">5
+-35
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7 8 8 13
+0
+4
+-9
+4
+-2
+3
+10
+-9
+1 4 8
+3 5 -2
+3 3 9
+1 7 4
+3 5 -1
+5 6 3
+4 4 9
+6 7 -10
+</pre>
+<pre data-kind="sample-output">277
+277
+322
+290
+290
+290
+290
+370
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2016/2017 1번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

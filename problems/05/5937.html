@@ -1,0 +1,49 @@
+<article data-problem-id="5937" data-locale="en">
+<h1 data-kind="title">5937. Chocolate Milk</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer John's milk production and shipping system is an intricate one! He uses milking machines for his many cows to harvest the milk that then flows into pipes.</p>
+<p>Each of these pipes connects a milking machine to a joint, where it might be joined by exactly one more pipe (the milk flowing through both pipes merges). The milk then flows through additional pipes (which all start and end at joints) until it reaches the long central pipe connecting to the distribution room.</p>
+<p>The milk then goes through a reverse process of splitting at various joints until it is flows into milk tanks that are picked up and taken to market.</p>
+<p>Farmer John notices that there is at most one way for milk to travel from one joint to any other joint. Furthermore, since Farmer John is an efficient man by nature, he has made sure that milk will flow through each and every pipe; in other words, no pipe is unneeded.</p>
+<p>If we think of a milking machine, joint, or milk tank as a node, there are N (2 &lt;= N &lt;= 100,000) nodes in total (and N-1 pipes connecting them). The input describes each pipe as an ordered pair of nodes, A_i (1 &lt;= A_i &lt;= N) and B_i (1 &lt;= B_i &lt;= N; A_i &lt; B_i) indicating milk flows from node A_i to node B_i. If there is no pipe coming in to A_i, it is a milking machine. Likewise, if no pipe goes out from B_i, it is a tank.</p>
+<p>The demand of chocolate milk has skyrocketed in recent months, and Farmer John wants to install a chocolate inserter at one of the joints so he can create delicious chocolate milk for customers.</p>
+<p>Being thrifty, Farmer John has only bought one chocolate inserter, so he wants to place it at a joint through which all the milk passes. He knows that such a joint exists.</p>
+<p>Help Farmer John find all the possible places he can install the chocolate inserter.  (Note that Farmer John cannot install the chocolate inserter at the same location as a milking machine.)</p>
+<p>As an example, consider a milking setup like this one:</p>
+<pre>
+           1 ----+
+                 |
+                 v
+           2 --&gt; 4 --&gt; 6 ------------------&gt; 7 --&gt; 8
+                       ^                     |
+                       |                     |
+           3 --&gt; 5 ----+                     + --&gt; 9</pre>
+<p>Visual inspection shows that the chocolate inserter can be installed at either joint 6 or 7, as all milk flows through those joints.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: A single integer: N</li>
+<li>Lines 2..N: Line i+1 contains two space-separated integers that describe a pipe's connectivity: A_i and B_i</li>
+</ul>
+<p> </p></section>
+<section data-kind="output"><ul>
+<li>Lines 1..??: Integers, one per line and in ascending order, each denoting a possible joint at which to install the chocolate inserter.</li>
+</ul>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">9
+1 4
+3 5
+2 4
+5 6
+6 7
+7 8
+4 6
+7 9
+</pre>
+<pre data-kind="sample-output">6
+7
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2010-2011 Season &gt; USACO November 2010 Contest &gt; Silver 3번</p></section>
+</article>

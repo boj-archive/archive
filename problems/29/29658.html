@@ -1,0 +1,44 @@
+<article data-problem-id="29658" data-locale="en">
+<h1 data-kind="title">29658. Файловая система</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Вася хочет написать новый драйвер для файловой системы, для этого ему надо преобразовывать имена файлов в формат 8.3.</p>
+<p>Будем говорить, что имя файла находится в формате 8.3, если выполняются следующие условия:</p>
+<ul>
+<li>Имя файла содержит только заглавные латинские буквы, цифры или символы &lt;&lt;<code>'-!#$%&amp;()@^_{}. </code>&gt;&gt;.</li>
+<li>В имени файла встречается не более одной точки.</li>
+<li>Число символов слева от точки (число символов в имени файла при отсутствии точки) не превосходит восемь.</li>
+<li>Число символов справа от точки не превосходит три.</li>
+</ul>
+<p>Для преобразования имени файла к формату 8.3 выполняется следующая последовательность действий:</p>
+<ul>
+<li>Имя файла переводится в верхний регистр. Если после этого имя файла находится в формате 8.3, то преобразование завершается.</li>
+<li>Все пробелы удаляются.</li>
+<li>Все символы из набора &lt;&lt;<code>"/\[]:;=,</code>&gt;&gt; заменяются на подчеркивания.</li>
+<li>Удаляются все подряд идущие точки в конце имени файла.</li>
+<li>Удаляются все точки, кроме последней.</li>
+<li>Пусть X --- первые шесть символов имени файла, Y --- первые три символа после точки в имени файла. Если в имени файла есть точка, то имя в формате 8.3 будет иметь вид &lt;&lt;X~1.Y&gt;&gt;, а если точки нет, то &lt;&lt;X~1&gt;&gt;.</li>
+</ul></section>
+<section data-kind="input"><p>В первой строке входного файла находится имя файла --- строка длиной не более 255 символов. Имя файла содержит только латинские буквы, цифры, пробелы и символы из набора &lt;&lt;<code>'-!#$%&amp;()@^_{}. "/\[]:;=,</code>&gt;&gt;.</p></section>
+<section data-kind="output"><p>В выходной файл выведите имя файла в формате 8.3.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">Windows
+</pre>
+<pre data-kind="sample-output">WINDOWS
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">Program files
+</pre>
+<pre data-kind="sample-output">PROGRA~1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">a=b.txt
+</pre>
+<pre data-kind="sample-output">A_B~1.TXT
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2009-2010 Season &gt; April 10, 2010 B번</p></section>
+</article>

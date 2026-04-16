@@ -1,0 +1,60 @@
+<article data-problem-id="5970" data-locale="en">
+<h1 data-kind="title">5970. Tree Decoration</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer John is decorating his Spring Equinox Tree (like a Christmas tree but popular about three months later). It can be modeled as a rooted mathematical tree with N (1 &lt;= N &lt;= 100,000) elements, labeled 1...N, with element 1 as the root of the tree. Each tree element e &gt; 1 has a parent, P_e (1 &lt;= P_e &lt;= N). Element 1 has no parent (denoted '-1' in the input), of course, because it is the root of the tree.</p>
+<p>Each element i has a corresponding subtree (potentially of size 1) rooted there. FJ would like to make sure that the subtree corresponding to element i has a total of at least C_i (0 &lt;= C_i &lt;= 10,000,000) ornaments scattered among its members. He would also like to minimize the total amount of time it takes him to place all the ornaments (it takes time K*T_i to place K ornaments at element i (1 &lt;= T_i &lt;= 100)).</p>
+<p>Help FJ determine the minimum amount of time it takes to place ornaments that satisfy the constraints.  Note that this answer might not fit into a 32-bit integer, but it will fit into a signed 64-bit integer.</p>
+<p>For example, consider the tree below where nodes located higher on the display are parents of connected lower nodes (1 is the root):</p>
+<pre>
+               1 
+               |
+               2
+               |
+               5
+              / \
+             4   3</pre>
+<p>Suppose that FJ has the following subtree constraints:</p>
+<pre>
+                  Minimum ornaments the subtree requires
+                    |     Time to install an ornament
+       Subtree      |       |
+        root   |   C_i  |  T_i
+       --------+--------+-------
+          1    |    9   |   3
+          2    |    2   |   2
+          3    |    3   |   2
+          4    |    1   |   4
+          5    |    3   |   3</pre>
+<p>Then FJ can place all the ornaments as shown below, for a total cost of 20:</p>
+<pre>
+            1 [0/9(0)]     legend: element# [ornaments here/
+            |                      total ornaments in subtree(node install time)]
+            2 [3/9(6)]
+            |
+            5 [0/6(0)]
+           / \
+ [1/1(4)] 4   3 [5/5(10)]</pre></section>
+<section data-kind="input"><ul>
+<li>Line 1: A single integer: N</li>
+<li>Lines 2..N+1: Line i+1 contains three space-separated integers: P_i, C_i, and T_i</li>
+</ul>
+<p> </p></section>
+<section data-kind="output"><ul>
+<li>Line 1: A single integer: The minimum time to place all the ornaments</li>
+</ul>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+-1 9 3
+1 2 2
+5 3 2
+5 1 4
+2 3 3
+</pre>
+<pre data-kind="sample-output">20
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2010-2011 Season &gt; USACO March 2011 Contest &gt; Gold 3번</p></section>
+</article>

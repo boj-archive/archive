@@ -1,0 +1,43 @@
+<article data-problem-id="17319" data-locale="en">
+<h1 data-kind="title">17319. Magic Chessboard</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Just going into the second grade, little Q has purchased a popular educational game — the magic chessboard! This game takes place on an N row by M column grid, where each grid cell contains a single positive integer. The chessboard guardian is located at row X, column Y(rows and columns are numbered starting from 1) and will never move. The chessboard guardian will perform two types of operations:</p>
+<ol>
+<li>Query: Using his current location as a base, he will expand outwards in 4 directions to produce a rectangle of variable size. Then, you will be asked for the greatest common divisor of all integers in the region.</li>
+<li>Update: He will randomly choose a rectangular region on the chessboard and simultaneously add a fixed value to the integers on each of the cells in the region.</li>
+</ol>
+<p>The game's instruction manual contains an message reading "My smart young friends, when you have continuously answered 19930324 correct queries, there will be a surprise!" Little Q is incredibly eager to discover the surprise, so he plays this game every day. However due to his carelessness, mistakes are very often made. So, he has come to you for help, hoping that you can write a program to help him correctly answer the chessboard guardian's queries 100% of the time.</p>
+<p>To make this problem simpler, your program will only need to complete T operations of the chessboard guardian. It is guaranteed that all numbers on the chessboard will be positive integers not exceeding 2<sup>62</sup> − 1.</p></section>
+<section data-kind="input"><p>The first line of input contains two positive integers N and M, representing the dimensions of the chessboard.</p>
+<p>The second line contains two positive integers X and Y, representing the chessboard guardian's position.</p>
+<p>The third line contains a positive integer T, representing the number of operations carried out by the chessboard guardian.</p>
+<p>For the following N lines, each line contains M integers, describing the numbers in all of the grid cells.</p>
+<p>For the following T lines, each line will describe a single operation. Each line will start with either the number 0 or 1:</p>
+<ul>
+<li>If the line starts with a 0, then this operation is a query. Four nonnegative integers x<sub>1</sub>, y<sub>1</sub>, x<sub>2</sub>, and y<sub>2</sub> will follow. This indicates that the query range of the chessboard guardian will span x<sub>1</sub> rows above him, x<sub>2</sub> rows below him, y<sub>1</sub> columns to his left, and y<sub>2</sub> columns to his right (refer to the sample below).</li>
+<li>If the line starts with a 1, then this operation is an update. Four positive integers x<sub>1</sub>, y<sub>1</sub>, x<sub>2</sub>, y<sub>2</sub> and an integer c will follow. This indicates that the upper and lower boundaries of the updated region are respectively x<sub>1</sub> and x<sub>2</sub>, while the left and right boundaries of the region are respectively y<sub>1</sub> and y<sub>2</sub> (refer to the sample below). All of the numbers in this range are simultaneously incremented by c (note that c can be negative).</li>
+</ul></section>
+<section data-kind="output"><p>For each query, output a single number on a separate line representing the greatest common divisor of the queried region.</p></section>
+<section data-kind="constraint"><ul>
+<li>N × M ≤ 500000</li>
+<li>T ≤ 100000.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 2
+1 1
+4
+6 12
+18 24
+0 0 0 1 0
+1 1 1 1 2 6
+1 2 1 2 2 6
+0 0 0 1 1
+</pre>
+<pre data-kind="sample-output">6
+6
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2012 3번</p></section>
+</article>

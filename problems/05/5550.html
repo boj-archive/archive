@@ -1,0 +1,90 @@
+<article data-problem-id="5550" data-locale="ko">
+<h1 data-kind="title">5550. 헌책방</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	상근이가 살고있는 도시에는 헌책방이 있다. 데이트 비용을 점점 감당할 수 없게된 상근이는 집에 있는 책을 헌책방에 팔려고 한다. 각 책에는 기준 가격이 정해져있고, 헌책방은 이 가격으로 매입한다.</p>
+<p>
+	헌책방은 책을 소설, 만화, 잡지등 10개의 장르로 분류한다. 장르는 1부터 10까지 번호가 매겨져 있다. 이 가게는 같은 장르의 책을 한 번에 매입할 때, 고가로 매입해 준다.</p>
+<p>
+	같은 장르의 책을 T권 매입할 때, 책 한 권 당 매입 가격이 기준 가격보다 T-1원 높아진다. 예를 들어, 같은 장르에서 기준 가격이 100원, 120원, 150원인 책을 한 번에 헌책방에 판다면, 매입 가격은 102원, 122원, 152원이 된다.</p>
+<p>
+	상근이는 내일 데이트를 가기 위해서 가지고 있는 책 N권 중 K권을 팔려고 한다.</p>
+<p>
+	책 N권의 기준 가격과 장르 번호가 주어졌을 때, 총 매입 가격의 최댓값을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>
+	첫째 줄에 상근이가 가지고 있는 책의 개수 N과 파려고 하는 책의 수 K가 주어진다. (2 ≤ N ≤ 2000, 1 ≤ K &lt; N)</p>
+<p>
+	둘째 줄부터 N개 줄에는 상근이가 가지고 있는 책의 기준 가격 C<sub>i</sub>와 장르 G<sub>i</sub>가 공백으로 구분되어 주어진다. (1 ≤ C<sub>i</sub> ≤ 10<sup>5</sup>, 1 ≤ G<sub>i</sub> ≤ 10)</p></section>
+<section data-kind="output"><p>
+	첫째 줄에 총 매입 가격의 최댓값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 4
+14 1
+13 2
+12 3
+14 2
+8 2
+16 3
+11 2
+</pre>
+<pre data-kind="sample-output">60
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>
+	2, 4, 6, 7번 책을 판매하면 된다.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2010/2011 2번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">古本屋 (Books)</h1>
+<section data-kind="description"><p>あなたの町には JOI 古本店という老舗の古本屋があり，あなたは JOI 古本店をよく利用している．それぞれの本には基準価格が定まっており，JOI 古本店に行けばその価格で買い取ってもらえる．</p>
+<p>JOI 古本店では，本を小説・漫画・雑誌など 10 種類のジャンルに分類して扱っている．ジャンルには 1から 10 までの番号が付けられている．JOI 古本店には，同じジャンルの本をまとめて買い取ってもらうと高値で買い取ってくれるというサービスがある．具体的には，同じジャンルの本をまとめて T 冊買い取ってもらう場合，そのジャンルの本の一冊あたりの買取価格が基準価格より T - 1 円高くなる．例えば，同じジャンルで基準価格 100 円，120 円，150 円の本をまとめて JOI 古本店に売ったとすると，買取価格はそれぞれ 102 円，122 円，152 円となる．</p>
+<p>さて，あなたは一身上の都合で急遽引越しをすることになった．あなたは N 冊の本を持っているが，新しい住居にすべての本を持っていくことは困難なため，N 冊の本のうち K 冊を JOI 古本店に売ることにした．</p>
+<p>N 冊の本それぞれの基準価格とジャンルの番号が与えられるとき，合計買取価格の最大値を求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>標準入力から以下の入力を読み込め．</p>
+<ul>
+<li>1 行目には整数 N, K が空白を区切りとして書かれており，あなたの持っている本の冊数が N で，そのうち K 冊を JOI 古本店に売ることを表す．</li>
+<li>続く N 行にはあなたの持っている本の情報が書かれている．i + 1 行目 (1 ≤ i ≤ N) には，整数 C<sub>i</sub>, G<sub>i</sub>が空白を区切りとして書かれており，i 番目の本の基準価格が C<sub>i</sub> で，ジャンルの番号が G<sub>i</sub> であることを表す．</li>
+</ul></section>
+<section data-kind="output"><p>標準出力に，合計買取価格の最大値を表す整数を 1 行で出力せよ．</p></section>
+<section data-kind="hint"><p>この入力例では，2 番目，4 番目，6 番目，7 番目の 4 冊の本を売ったとき，ジャンル 2 の本の買取価格 が 1 冊あたり 2 円高くなるので，これらの本の買取価格は以下のようになる．</p>
+<table>
+<thead>
+<tr>
+<th>番号</th>
+<th>基準価格</th>
+<th>ジャンル</th>
+<th>買取価格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>13</td>
+<td>2</td>
+<td>15</td>
+</tr>
+<tr>
+<td>4</td>
+<td>14</td>
+<td>2</td>
+<td>16</td>
+</tr>
+<tr>
+<td>6</td>
+<td>16</td>
+<td>3</td>
+<td>16</td>
+</tr>
+<tr>
+<td>7</td>
+<td>11</td>
+<td>2</td>
+<td>13</td>
+</tr>
+</tbody>
+</table>
+<p>よって合計買取価格は 15 + 16 + 16 + 13 = 60 円である．このとき合計買取価格は最大となる．</p></section>
+</section>
+</article>

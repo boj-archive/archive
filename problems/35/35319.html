@@ -1,0 +1,52 @@
+<article data-problem-id="35319" data-locale="en">
+<h1 data-kind="title">35319. Pluses and Minuses</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer John once painted a rectangular grid on the ground of his pasture. In each cell, he painted either a $+$ or a $−$ (representing $+1$ and $−1$, respectively).</p>
+<p>Over time, the paint faded, and Farmer John now remembers the values of only some cells. However, Farmer John does remember one important fact about the original painting:</p>
+<p>In every row and every column, the sum of the values in any contiguous subsegment was always between $−1$ and $2$ (inclusive).</p>
+<p>As an example, consider the row <code>+ - - +</code>. It does not satisfy the condition, since the subsegment <code>+ [ - - ] +</code> has sum $-2$.</p>
+<p>However, the row <code>- + + -</code> does satisfy the condition.</p>
+<pre>
+[ - ] + + -    sum = -1
+[ - + ] + -    sum = 0
+[ - + + ] -    sum = +1
+[ - + + - ]    sum = 0
+- [ + ] + -    sum = +1
+- [ + + ] -    sum = +2
+- [ + + - ]    sum = +1
+- + [ + ] -    sum = +1
+- + [ + - ]    sum = 0
+- + + [ - ]    sum = -1
+</pre>
+<p>Count the number of different grids consistent with Farmer John's memory.</p></section>
+<section data-kind="input"><p>The first line contains $T$ ($1\le T\le 100$), the number of independent tests. Each test is specified as follows:</p>
+<p>The first line contains $R$, $C$, and $X$ ($1\le R,C\le 5\cdot 10^5$, $0\le X\le \min(10^5,RC)$), meaning that the grid has dimensions $R\times C$ and Farmer John remembers the values of $X$ different cells in the grid.</p>
+<p>Then following $X$ lines each contain a character $v\in \{+, -\}$ followed by two integers $r$ and $c$ ($1\le r\le R, 1\le c\le C$), meaning that the value at the $r$th row and $c$th column of the grid is $v$. It is guaranteed that no ordered pair $(r,c)$ appears more than once within a single test.</p>
+<p>Additionally, it is guaranteed that neither the sum of $R$ nor the sum of $C$ over all tests exceeds $10^6$, and that the sum of $X$ over all tests does not exceed $2\cdot 10^5$.</p></section>
+<section data-kind="output"><p>For each test, output the number of grids on a separate line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+1 3 3
++ 1 3
++ 1 1
+- 1 2
+1 3 3
++ 1 1
++ 1 3
++ 1 2
+</pre>
+<pre data-kind="sample-output">1
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1
+2 2 0
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2025-2026 Season &gt; USACO 2026 First Contest &gt; Platinum 3번</p></section>
+</article>

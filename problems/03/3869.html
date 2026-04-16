@@ -1,0 +1,58 @@
+<article data-problem-id="3869" data-locale="en">
+<h1 data-kind="title">3869. The Two Men of the Japanese Alps</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Two experienced climbers are planning a first-ever attempt: they start at two points of the equal altitudes on a mountain range, move back and forth on a single route keeping their altitudes equal, and finally meet with each other at a point on the route. A wise man told them that if a route has no point lower than the start points (of the equal altitudes) there is at least a way to achieve the attempt. This is the reason why the two climbers dare to start planning this fancy attempt.</p>
+<p>The two climbers already obtained altimeters (devices that indicate altitude) and communication devices that are needed for keeping their altitudes equal. They also picked up a candidate route for the attempt: the route consists of consequent line segments without branches; the two starting points are at the two ends of the route; there is no point lower than the two starting points of the equal altitudes. An illustration of the route is given in Figure E.1 (this figure corresponds to the first dataset of the sample input).</p>
+<p><img alt="" src="./assets/3869/542229c4-0566-449a-9f08-bf4d9c4c7989.png"/></p>
+<p>Figure E.1: An illustration of a route</p>
+<p>The attempt should be possible for the route as the wise man said. The two climbers, however, could not find a pair of move sequences to achieve the attempt, because they cannot keep their altitudes equal without a complex combination of both forward and backward moves. For example, for the route illustrated above: a climber starting at p1 (say A) moves to s, and the other climber (say B) moves from p6 to p5; then A moves back to t while B moves to p4; finally A arrives at p3 and at the same time B also arrives at p3. Things can be much more complicated and thus they asked you to write a program to find a pair of move sequences for them.</p>
+<p>There may exist more than one possible pair of move sequences, and thus you are requested to find the pair of move sequences with the shortest length sum. Here, we measure the length along the route surface, i.e., an uphill path from (0, 0) to (3, 4) has the length of 5.</p></section>
+<section data-kind="input"><p>The input is a sequence of datasets.</p>
+<p>The first line of each dataset has an integer indicating the number of points N (2 ≤ N ≤ 100) on the route. Each of the following N lines has the coordinates (x<sub>i</sub>, y<sub>i</sub>) (i = 1, 2,...,N) of the points: the two start points are (x<sub>1</sub>, y<sub>1</sub>) and (x<sub>N</sub>, y<sub>N</sub>); the line segments of the route connect (x<sub>i</sub>, y<sub>i</sub>) and (x<sub>i+1</sub>, y<sub>i+1</sub>) for i = 1, 2,...,N − 1. Here, x<sub>i</sub> is the horizontal distance along the route from the start point x<sub>1</sub>, and y<sub>i</sub> is the altitude relative to the start point y<sub>1</sub>. All the coordinates are non-negative integers smaller than 1000, and inequality x<sub>i</sub> &lt; x<sub>i+1</sub> holds for i = 1, 2,...,N − 1, and 0 = y<sub>1</sub> = y<sub>N</sub> ≤ y<sub>i</sub> for i = 2, 3,...,N − 1.</p>
+<p>The end of the input is indicated by a line containing a zero.</p></section>
+<section data-kind="output"><p>For each dataset, output the minimum sum of lengths (along the route) of move sequences until the two climbers meet with each other at a point on the route. Each output value may not have an error greater than 0.01.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+0 0
+3 4
+9 12
+17 6
+21 9
+33 0
+5
+0 0
+10 0
+20 0
+30 0
+40 0
+10
+0 0
+1 2
+3 0
+6 3
+9 0
+11 2
+13 0
+15 2
+16 2
+18 0
+7
+0 0
+150 997
+300 1
+450 999
+600 2
+750 998
+900 0
+0
+</pre>
+<pre data-kind="sample-output">52.5
+40.0
+30.3356209304689
+10078.072814085803
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2010 in Tokyo E번</p></section>
+</article>

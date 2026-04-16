@@ -1,0 +1,86 @@
+<article data-problem-id="5574" data-locale="ja">
+<h1 data-kind="title">5574. 認証レベル</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>あなたは Just Odd Inventions 社を知っているだろうか? この会社の業務は「ただ奇 妙な発明 (just odd inventions)」をすることである．ここでは略して JOI 社と呼ぶ．</p>
+<p>JOI 社には 2 つの事務所があり，それぞれ同じ大きさの正方形の部屋がマス目状に 並んでできている．辺で接しているすべての部屋の間に，身分証による認証機能の 付いた扉がある．JOI 社では様々なレベルの機密情報を扱っているため，部屋ごとに 機密レベルという正の整数が設定されており，身分証の事務所ごとに定められた非 負整数の認証レベルが，機密レベル以上でないとその部屋に入室することができな い．各事務所の出入り口は唯一あるエレベーターホールのみで，エレベーターホー ルの部屋の機密レベルは最低の 1 である．その事務所についての認証レベルが 0 の ときはエレベーターホールに入ることさえできない．</p>
+<p>JOI 社では，社長の突発的な提案で，一般の人に社内を見学してもらうツアーを実 施することになった．あなたは見学者に渡す身分証の認証レベルの組み合わせを決 める必要がある．見学者は開けられる扉を見つけると必ず開けて中に入る (同じ部屋 を何度も訪れることも可能である)．そのため，必要以上に見学者の身分証の認証レ ベルを高くしたくはない．しかし，ツアーに魅力を持たせるため，ツアーではエレ ベーターホールの部屋を含め 2 つの事務所であわせて R 個以上の部屋を訪れること ができるようにする必要がある．身分証の認証レベルを低くしすぎると，この条件 を満たすことができないかもしれない．</p>
+<p>JOI 社には事務所が 2 個あり，第 k 事務所 (k = 1, 2) の部屋は東西方向に W<sub>k</sub> 個，南 北方向に H<sub>k</sub> 個並んでおり，全部で W<sub>k</sub> × H<sub>k</sub> 個ある．西から i 番目，北から j 番目の 部屋を (i, j)<sub>k</sub> で表すことにする．</p>
+<p>W<sub>k</sub> と H<sub>k</sub> と R の値，エレベーターホールの位置 (X<sub>k</sub>, Y<sub>k</sub>)<sub>k</sub>，各部屋の機密レベルが 与えられたとき，見学者が 2 つの事務所であわせて R 個以上の部屋を訪れることが できるための，見学者の身分証の認証レベルの和の最小値を求めるプログラムを作 成せよ．</p>
+<p>なお，JOI 社が「ただ奇妙な発明」をすることでどうやって利益を得ているかは， 社内でも最高機密であり社長以外の誰も知らない．</p></section>
+<section data-kind="input"><p>1 行目には正整数 R (1 ≤ R ≤ 100000) が書かれている．2 行目以降には，2 つの事 務所のデータが順に与えられる．</p>
+<p>事務所のデータは，最初の行に正整数 W<sub>k</sub>, H<sub>k</sub>, X<sub>k</sub>, Y<sub>k</sub> (1 ≤ X<sub>k</sub> ≤ W<sub>k</sub> ≤ 500, 1 ≤ Y<sub>k</sub> ≤ H<sub>k</sub> ≤ 500) ，続く H<sub>k</sub> 行の j 行目の i 番目に，部屋 (i, j)<sub>k</sub> の機密レベルを表す整数 L<sub>k,i,j</sub> (1 ≤ L<sub>k,i,j</sub> &lt; 100000000 = 10<sup>8</sup>) として与えられる．</p>
+<p>また，R ≤ W<sub>1</sub> × H<sub>1</sub> + W<sub>2</sub> × H<sub>2</sub> を満たす．</p></section>
+<section data-kind="output"><p>求める身分証の認証レベルの和の最小値のみを含む1行からなる．</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+2 2 1 2
+9 5
+1 17
+3 2 2 1
+6 1 20
+8 18 3
+</pre>
+<pre data-kind="sample-output">15
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8
+5 4 1 3
+5 5 4 5 5
+8 2 1 9 7
+1 1 3 5 1
+7 2 7 1 3
+6 5 6 2
+2 3 5 8 2 7
+1 6 9 4 5 1
+2 4 5 4 2 2
+5 4 2 5 3 3
+7 1 5 1 5 6
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6
+3 3 2 2
+2 9 2
+9 1 9
+2 9 2
+2 2 1 1
+1 3
+5 7
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>例 1 では，見学者に渡す身分証の認証レベルを，事務所 1 の認証レベルが 9，事務 所 2 の認証レベルが 6 となるように設定すると，見学者は 5 個の部屋 (事務所 1 の部 屋 (1, 1)<sub>1</sub>, (1, 2)<sub>1</sub>, (2, 1)<sub>1</sub> と，事務所 2 の部屋 (1, 1)<sub>2</sub>, (2, 1)<sub>2</sub>) を訪れることができる．こ のとき，認証レベルの和は 15 となる．これが合計 5 個以上の部屋を訪れることがで きるための認証レベルの和の最小値である．</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/5574/570f0918-253b-4159-be75-3b339ac81a65"/></td>
+<td><img alt="" src="./assets/5574/1871dd02-9284-4044-a099-58fe40098402"/></td>
+</tr>
+<tr>
+<td>事務所 1 (認証レベル 9)</td>
+<td>事務所 2 (認証レベル 6)</td>
+</tr>
+</tbody>
+</table>
+<p>例 3 では，見学者に渡す身分証の認証レベルを，事務所 1 の認証レベルが 9，事務 所 2 の認証レベルが 0 となるように設定すると，見学者は 9 個の部屋 (事務所 1 の部 屋 (1, 1)<sub>1</sub>, (1, 2)<sub>1</sub>, (1, 3)<sub>1</sub>, (2, 1)<sub>1</sub>, (2, 2)<sub>1</sub>, (2, 3)<sub>1</sub>, (3, 1)<sub>1</sub>, (3, 2)<sub>1</sub>, (3, 3)<sub>1</sub>) を訪れることがで きる．事務所 2 の部屋は 1 個も訪れることができない．(エレベーターホール (1, 1)<sub>2</sub> にすら入ることができない．) このとき，認証レベルの和は 9 となる．これが合計 6 個以上の部屋を訪れることができるための認証レベルの和の最小値である．</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/5574/057c7dc4-be8a-43da-9765-8931c48b376d"/></td>
+<td><img alt="" src="./assets/5574/1726a41a-2847-4390-810e-4971ecc69993"/></td>
+</tr>
+<tr>
+<td>事務所 1 (認証レベル 9)</td>
+<td>事務所 2 (認証レベル 0)</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2008/2009 5번</p></section>
+</article>

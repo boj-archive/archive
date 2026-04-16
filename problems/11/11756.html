@@ -1,0 +1,96 @@
+<article data-problem-id="11756" data-locale="en">
+<h1 data-kind="title">11756. Post Office Investigation</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In this country, all international mails from abroad are first gathered to the central post office, and then delivered to each destination post office relaying some post offices on the way. The delivery routes between post offices are described by a directed graph G = (V, E), where V is the set of post offices and E is the set of possible mail forwarding steps. Due to the inefficient operations, you cannot expect that the mails are delivered along the shortest route.</p>
+<p>The set of post offices can be divided into a certain number of groups. Here, a group is defined as a set of post offices where mails can be forwarded from any member of the group to any other member, directly or indirectly. The number of post offices in such a group does not exceed 10.</p>
+<p>The post offices frequently receive complaints from customers that some mails are not delivered yet. Such a problem is usually due to system trouble in a single post office, but identifying which is not easy. Thus, when such complaints are received, the customer support sends staff to check the system of each candidate post office. Here, the investigation cost to check the system of the post office u is given by c<sub>u</sub>, which depends on the scale of the post office.</p>
+<p>Since there are many post offices in the country, and such complaints are frequently received, reducing the investigation cost is an important issue. To reduce the cost, the post service administration determined to use the following scheduling rule: When complaints on undelivered mails are received by the post offices w<sub>1</sub>, . . . , w<sub>k</sub> one day, staff is sent on the next day to investigate a single post office v with the lowest investigation cost among candidates. Here, the post office v is a candidate if all mails from the central post office to the post offices w<sub>1</sub>, . . . , w<sub>k</sub> must go through v. If no problem is found in the post office v, we have to decide the order of investigating other post offices, but the problem is left to some future days.</p>
+<p>Your job is to write a program that finds the cost of the lowest-cost candidate when the list of complained post offices in a day, described by w<sub>1</sub>, . . . , w<sub>k</sub>, is given as a query.</p></section>
+<section data-kind="input"><p>The input consists of a single test case, formatted as follows.</p>
+<pre>
+n m
+u<sub>1</sub> v<sub>1</sub>
+.
+.
+.
+u<sub>m</sub> v<sub>m</sub>
+c<sub>1</sub>
+.
+.
+.
+c<sub>n</sub>
+q
+k<sub>1</sub> w<sub>1</sub>1 · · · w<sub>1</sub>k<sub>1</sub>
+.
+.
+.
+k<sub>q</sub> w<sub>q</sub>1 · · · w<sub>q</sub>k<sub>q</sub></pre>
+<p>n is the number of post offices (2 ≤ n ≤ 50, 000), which are numbered from 1 to n. Here, post office 1 corresponds to the central post office. m is the number of forwarding pairs of post offices (1 ≤ m ≤ 100, 000). The pair, ui and vi, means that some of the mails received at post office ui are forwarded to post office v<sub>i</sub> (i = 1, . . . , m). c<sub>j</sub> is the investigation cost for the post office j (j = 1, . . . , n, 1 ≤ c<sub>j</sub> ≤ 10<sup>9</sup>). q (q ≥ 1) is the number of queries, and each query is specified by a list of post offices which received undelivered mail complaints. k<sub>i</sub> (k<sub>i</sub> ≥ 1) is the length of the list and w<sub>i</sub>1, . . . , w<sub>i</sub>k<sub>i</sub> are the distinct post offices in the list. Σ<sup>q</sup><sub>i=1</sub>k<sub>i</sub> ≤ 50, 000.</p>
+<p>You can assume that there is at least one delivery route from the central post office to all the post offices.</p></section>
+<section data-kind="output"><p>For each query, you should output a single integer that is the lowest cost of the candidate of troubled post office.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 8
+1 2
+1 3
+2 4
+2 5
+2 8
+3 5
+3 6
+4 7
+1000
+100
+100
+10
+10
+10
+1
+1
+3
+2 8 6
+2 4 7
+2 7 8
+</pre>
+<pre data-kind="sample-output">1000
+10
+100
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10 12
+1 2
+2 3
+3 4
+4 2
+4 5
+5 6
+6 7
+7 5
+7 8
+8 9
+9 10
+10 8
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+3
+2 3 4
+3 6 7 8
+3 9 6 3
+</pre>
+<pre data-kind="sample-output">8
+5
+8
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2015 in Tsukuba J번</p></section>
+</article>

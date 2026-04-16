@@ -1,0 +1,66 @@
+<article data-problem-id="17521" data-locale="ko">
+<h1 data-kind="title">17521. Byte Coin</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.5" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>국제자본부동산회사(ICPC)는 바이트 코인(Byte Coin)에 자금을 투자하고 있다. 바이트 코인은 김박사가 만든 가상 화폐이다. 실제로는 바이트 코인 가격을 예상할 수 없지만 이 문제에서는 바이트 코인 가격 등락을 미리 정확히 예측할 수 있다고 가정하자.</p>
+<p>우리는 1일부터 <em>n</em>일까지 <em>n</em>일 동안 그림 1과 같이 바이트 코인의 등락을 미리 알 수 있으며 우리에게는 초기 현금 <em>W</em>가 주어져 있다. 그림 1의 빨간색 네모는 해당 일자의 바이트 코인 가격을 나타낸다. 매일 바이트 코인을 매수하거나 매도할 수 있다고 하자. 다만 바이트 코인 하나를 나누어 매도하거나 매수할 수는 없다. 우리는 <em>n</em>일 날 보유하고 있는 모든 코인을 매도할 때 가지고 있는 현금을 최대화하고 싶다. </p>
+<p><img alt="" src="./assets/17521/a22ccf30-ceb0-4636-91d4-0194698cb2f2"/></p>
+<p><strong>그림 1</strong>. 10 일간 바이트 코인 가격 등락 그래프</p>
+<p>예를 들어, 그림 1과 같은 바이트 코인 등락 그래프를 첫날 미리 알 수 있다고 하고 우리에게 주어진 초기 현금이 24라고 하자. 수익을 최대한 높이려면 다음과 같이 바이트 코인을 매수, 매도할 수 있다. 첫 날 현금 20을 써서 4개의 코인을 산다. 둘째 날 모든 코인을 매도해서 현금 28을 얻고 모두 32의 현금을 갖게 된다. 5일째 되는 날 현금 32를 써서 16개의 코인을 매수한다. 7일째 되는 날 모든 코인을 매도해서 모두 128의 현금을 갖게 된다. 9일째 되는 날 현금 126을 써서 42개의 코인을 사고 10일 날 모든 코인을 매도한다. 그러면 10일 날 현금이 170이 되고 이것이 최대이다.</p>
+<p>요일 수 <em>n</em>, 초기 현금 <em>W</em>, 1일부터 <em>n</em>일까지 각 요일의 바이트 코인 가격이 주어질 때, <em>n</em>일 날 보유하고 있는 모든 코인을 매도할 때 보유하게 될 최종 현금의 최댓값을 출력하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 표준입력을 사용한다. 첫 번째 줄에 요일 수를 나타내는 양의 정수 <em>n</em>과 초기 현금 <em>W</em>(1 ≤ <em>n</em> ≤ 15, 1 ≤ <em>W</em> ≤ 100,000)가 주어진다. 다음 <em>n</em> 개의 줄에서, <em>i</em>번째 줄은 <em>i</em>일의 바이트 코인 가격을 나타내는 정수 <em>s<sub>i</sub></em>가 주어진다(1 ≤ <em>s<sub>i</sub></em> ≤ 50).</p></section>
+<section data-kind="output"><p>출력은 표준출력을 사용한다. <em>n</em>일 날 보유하고 있는 모든 코인을 매도할 때 가지고 있는 현금의 최댓값을 한 행에 출력한다. 비록 초기 현금 <em>W</em>는 그렇게 크지 않지만 최종 현금은 매우 커질 수 있음에 주의하자.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 24
+5
+7
+5
+4
+2
+7
+8
+5
+3
+4
+</pre>
+<pre data-kind="sample-output">170
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 15
+5
+4
+4
+2
+7
+</pre>
+<pre data-kind="sample-output">50
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7 54
+7
+5
+5
+4
+2
+2
+1
+</pre>
+<pre data-kind="sample-output">54
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Seoul Nationalwide Internet Competition 2019 C번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Byte Coin</h1>
+<section data-kind="description"><p>International Capital and Property Company (ICPC) is investing money to Byte Coin, a virtual currency invented by Dr. Kim. In reality, the price of Byte Coin is unpredictable. But in this problem, assume that the price of Byte Coin can be accurately estimated in advance.</p>
+<p>We are given stock prices of <em>n</em> days from day 1 to day <em>n</em>, like Figure 1, and the initial amount <em>W</em> of real money. The red square in Figure 1 represents the price Byte Coin on each day. We assume that we can sell and buy Byte Coins on each day. For buying and selling Byte Coins, we cannot split a Byte Coin. We want to maximize the money that we have when selling all the coins we have on day <em>n</em>.</p>
+<p><img alt="" src="./assets/17521/a22ccf30-ceb0-4636-91d4-0194698cb2f2"/></p>
+<p><strong>Figure 1</strong>. The Byte Coin price change for ten days</p>
+<p>For example, the price of Byte Coin is given as Figure 1 in advance on the day 1 and the initial money <em>W</em> is 24. To maximize the revenue, the best strategy is like the following. On day 1, we buy 4 coins by paying money 20. On day 2, we sell all the coins and get money 28. So we have totally money 32. On day 5, we buy 16 coins by paying money 32. We sell all the coins on day 7 and have totally money 128. On day 9, we buy 42 coins by paying money 126 and on day 10, the last day, we sell all the coins. Then, we have money 170 on day 10, which is maximum.</p>
+<p>Given the number of days <em>n</em>, the initial amount of money <em>W</em>, and the prices of Byte Coin on each of day 1 to <em>n</em>, write a program to maximize the final amount of money when selling all the coins we have on day <em>n</em>.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input starts with a line containing two integers <em>n</em> and <em>W</em> (1 ≤ <em>n</em> ≤ 15, 1 ≤ <em>W</em> ≤ 100,000), where <em>n</em> is the number of days and <em>W</em> is the initial money. In the following <em>n</em> lines, the <em>i</em>-th line contains an integer <em>s<sub>i</sub></em> (1 ≤ <em>s<sub>i</sub></em> ≤ 50), where <em>s<sub>i</sub></em> denotes the price of Byte Coin on the day <em>i</em>.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line containing the maximum money that we have when selling all the coins we have on day <em>n</em>. Beware that even though the initial amount of money <em>W</em> is not so big but the final amount of money can be very large.</p></section>
+</section>
+</article>

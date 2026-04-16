@@ -1,0 +1,54 @@
+<article data-problem-id="4693" data-locale="en">
+<h1 data-kind="title">4693. Mark-up</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mark-up languages are computer languages that assist in the formatting of text files. Special keywords are used to mark the text to allow control of fonts, page styles, paragraph styles, etc. TeX, troff, and HTML are examples of mark-up languages.</p>
+<p>Spell checking can be difficult to adapt to these special texts. In general, special processors or spell checkers must be created in order to accommodate mark-up languages. A special processor would recognize the mark-up language and strip it from the text so that the "plain" text could then be processed by a spell checker. For this problem, you are to write such a processor for a small mark-up language so that the output of your program will be the plain text without the mark-ups.</p>
+<p>The mark-up language to consider is one which allows the modification of fonts within the text. Each markup command will be preceded by a \ character. If the letter following the \ character is not a recognized command from the table below then the character following the \ is printed as part of the plain text. For instance, the mark-up \\ can be used to print a single \.</p>
+<table>
+<tbody>
+<tr>
+<td><code>\b</code></td>
+<td>toggle bold font on/off (default state is off)</td>
+</tr>
+<tr>
+<td><code>\i</code></td>
+<td>toggle italics font on/off (default state is off)</td>
+</tr>
+<tr>
+<td><code>\s</code></td>
+<td>set font size; the s is immediately followed by an optional number; if the number is missing then the command will restore the previous size</td>
+</tr>
+<tr>
+<td><code>\*</code></td>
+<td>toggle processing of mark-ups on/off; if processing is toggle off then mark-ups are considered to be literal text (default state is on)</td>
+</tr>
+</tbody>
+</table>
+<p>The number following the \s command can have a decimal point so 12, 9.5, 11., and .5 should all be recognized as valid numbers.</p></section>
+<section data-kind="input"><p>The input file will be plain text containing mark-ups from the language above. At the start, processing of mark-ups should be on. The file should be processed until the end-of-file is encountered.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">\s18.\bMARKUP sample\b\s
+
+\*For bold statements use the \b command.\*
+
+If you wish to \iemphasize\i something use the \\i command.
+
+For titles use \s14BIG\s font sizes, 14 points usually works well.
+
+Remember that all of the commands toggle except for the \\s command.
+</pre>
+<pre data-kind="sample-output">MARKUP sample
+
+For bold statements use the \b command.
+
+If you wish to emphasize something use the \i command.
+
+For titles use BIG font sizes, 14 points usually works well.
+
+Remember that all of the commands toggle except for the \s command.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 1995 Mid-Central Regional Programming Contest 7번</p></section>
+</article>

@@ -1,0 +1,40 @@
+<article data-problem-id="15251" data-locale="en">
+<h1 data-kind="title">15251. Chase</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Tom the cat is chasing Jerry the mouse again! Jerry is trying to gain some advantage by running into crowds of pigeons, where it is harder for Tom to follow him. Conveniently, Jerry arrived to Central Park in Ljubljana. The park has n statues, numbered 1 . . . n, and n − 1 non-intersecting passages connecting them in such a way that it is possible to reach any statue from any other statue by traversing the passages. Clustered tightly around each statue i there are pi pigeons. Jerry has v breadcrumbs in his pocket. If he drops a breadcrumb by a statue at his current location, pigeons from neighbouring statues will immediately fly to this statue to eat the breadcrumb. As a result the current number of pigeons p around this and neighbouring statues changes.</p>
+<p>It all happens in the following order: First, Jerry arrives to the statue i and meets p<sub>i</sub> pigeons. Then, he drops the breadcrumb. He leaves the statue. The pigeons from neighbouring statues move to statue i before Jerry arrives to the next statue (so they don’t count towards his count of the pigeons met).</p>
+<p>Jerry may enter the park at any statue, run down some passages (but never using the same passage twice), and then leave the park anywhere he wants. After Jerry exits the park, Tom will enter and traverse exactly the same route. By dropping at most v breadcrumbs, Jerry wants to maximize the difference between the number of pigeons Tom will meet on the route and the number of pigeons he meets. Note that only pigeons that are present at some statue right before Jerry arrives there count toward the total number of pigeons he meets. See the comment of the example for further explanation.</p></section>
+<section data-kind="input"><p>The first line contains the number of statues n and number of breadcrumbs v. The second line contains n integers separated with a space, p<sub>1</sub> . . . p<sub>n</sub>. The following n−1 lines describe the passages with pairs of numbers a<sub>i</sub> and b<sub>i</sub>, which indicate there is a passage between statues a<sub>i</sub> and b<sub>i</sub>.</p>
+<p>Constraints</p>
+<ul>
+<li>1 ≤ n ≤ 10<sup>5</sup></li>
+<li>0 ≤ v ≤ 100</li>
+<li>0 ≤ p<sub>i</sub> ≤ 10<sup>9</sup></li>
+</ul></section>
+<section data-kind="output"><p>Output only one number, maximum difference between the number of pigeons Tom meets and the number of pigeons Jerry meets.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">12 2
+2 3 3 8 1 5 6 7 8 3 5 4
+2 1
+2 7
+3 4
+4 7
+7 6
+5 6
+6 8
+6 9
+7 10
+10 11
+10 12
+</pre>
+<pre data-kind="sample-output">36
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>One possible solution is the following. Jerry enters the park at the statue 6. There he encounters 5 pigeons. He drops a breadcrumb. p<sub>6</sub> is now 27 and p<sub>5</sub> = p<sub>7</sub> = p<sub>8</sub> = p<sub>9</sub> = 0. Next he runs to the statue 7 and encounters 0 pigeons. He drops the second breadcrumb. p<sub>7</sub> is now 41 and p<sub>2</sub> = p<sub>4</sub> = p<sub>6</sub> = p<sub>10</sub> = 0. He exits the park. He encountered 5 + 0 = 5 pigeons. Tom follows him over the same route but encounters p<sub>6</sub> + p<sub>7</sub> = 0 + 41 = 41 pigeons. The difference is 41 − 5 = 36.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2017 &gt; Day 2 6번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

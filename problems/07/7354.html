@@ -1,0 +1,97 @@
+<article data-problem-id="7354" data-locale="ko">
+<h1 data-kind="title">7354. 트리의 순서</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>다음과 과정을 거쳐서 바이너리 트리에 번호를 붙일 수 있다.</p>
+<ul>
+<li>비어있는 트리의 번호는 0이다.</li>
+<li>노드가 1개인 트리는 1번이다.</li>
+<li>노드가 m개인 바이너리 트리의 번호는 m+1개인 트리의 번호보다 작다.</li>
+<li>노드가 m개이고, 왼쪽과 오른쪽 서브트리가 각각 L과 R인 바이너리 트리의 번호 n은 아래와 같은 두 조건 중 하나라도 만족하는 트리보다 번호가 작다. 
+	<ul>
+<li>왼쪽 서브 트리가 L보다 번호가 크다. 또는</li>
+<li>왼쪽 서브 트리가 L과 같고, 오른쪽 서브트리가 R보다 번호가 크다.</li>
+</ul>
+</li>
+</ul>
+<p>처음 10개 바이너리 트리와 20번째 바이너리 트리를 그림으로 그려보면 아래와 같다.</p>
+<pre>
+        0  1  2      3  4      5      6      7      8  9        ...     20
+
+           X  X      X  X      X      X      X      X  X                 X
+               \    /    \      \    / \    /      /    \               /
+                X  X      X      X  X   X  X      X      X             X
+                           \    /           \    /        \           / \
+                            X  X             X  X          X         X   X
+                                                            \
+                                                             X
+</pre>
+<p>n이 주어졌을 때, n번째 바이너리 트리를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있으며, n이 하나 주어진다. (1 ≤ n ≤ 500,000,000) n=0인 경우에 프로그램을 종료하면 된다.</p></section>
+<section data-kind="output"><p>각각의 n에 대해서, 트리를 아래와 같이 출력한다.</p>
+<ul>
+<li>자식이 없는 트리는 x로 출력한다.</li>
+<li>왼쪽, 오른쪽 서브트리가 L과 R이고, 각각을 출력한 결과가 L', R'일 때, (L')x(R')을 출력한다.
+	<ul>
+<li>L이 비어잇으면 X(R')을 출력한다.</li>
+<li>R이 비어있으면 (L')x를 출력한다.</li>
+</ul>
+</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+20
+31117532
+0
+</pre>
+<pre data-kind="sample-output">X
+((X)X(X))X
+(X(X(((X(X))X(X))X(X))))X(((X((X)X((X)X)))X)X)
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; East Central North America Regional &gt; 2001 East Central Regional Contest D번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Trees Made to Order</h1>
+<section data-kind="description"><p>We can number binary trees using the following scheme:</p>
+<ul>
+<li>The empty tree is numbered 0.</li>
+<li>The single-node tree is numbered 1.</li>
+<li>All binary trees having m nodes have numbers less than all those having m + 1 nodes.</li>
+<li>Any binary tree having m nodes with left and right subtrees L and R is numbered n such that all trees having m nodes numbered &gt; n have either
+	<ul>
+<li>left subtrees numbered higher than L, or</li>
+<li>a left subtree = L and a right subtree numbered higher than R.</li>
+</ul>
+</li>
+</ul>
+<p>The first 10 binary trees and tree number 20 in this sequence are shown below:</p>
+<pre>
+        0  1  2      3  4      5      6      7      8  9        ...     20
+
+           X  X      X  X      X      X      X      X  X                 X
+               \    /    \      \    / \    /      /    \               /
+                X  X      X      X  X   X  X      X      X             X
+                           \    /           \    /        \           / \
+                            X  X             X  X          X         X   X
+                                                            \
+                                                             X
+</pre>
+<p>Your job for this problem is to output a binary tree when given its order number</p></section>
+<section data-kind="input"><p>Input consists of multiple problem instances. Each instance consists of a single integer n, where 1$ \le$n$ \le$500, 000, 000. A value of n = 0 terminates input. (Note that this means you will never have to output the empty tree.)</p>
+<p> </p></section>
+<section data-kind="output"><p>For each problem instance, you should output one line containing the tree corresponding to the order number for that instance. To print out the tree, use the following scheme:</p>
+<ul>
+<li>A tree with no children should be output as X.</li>
+<li>A tree with left and right subtrees L and R should be output as (L')X(R'), where L' and R' are the representations of L and R.
+	<ul>
+<li>If L is empty, just output X(R').
+		<ul>
+<li>If R is empty, just output (L')X.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul></section>
+</section>
+</article>

@@ -1,0 +1,47 @@
+<article data-problem-id="34777" data-locale="en">
+<h1 data-kind="title">34777. Investigating Quadradômeda</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.5" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The Society for Beyond-Earth Cosmonautics (SBC) is training its teams for the next edition of the International Challenge of Planetary Cosmonautics (ICPC).</p>
+<p>SBC will conduct a simulated exploration of a distant galaxy called Quadrameda. For this mission, $N$ stars were selected for their geometrically strategic locations, and a visitation order was determined, numbered from $1$ to $N$. To prepare the teams, simplified models are used, in which each star is represented by a point in the plane with integer coordinates $(x_i , y_i)$.</p>
+<p>The stars are arranged so that, for each $1 ≤ i &lt; N$, star $i$ is aligned with star $i + 1$, that is, they share the same $x$ coordinate or the same $y$ coordinate.</p>
+<p>The mission’s objective is to orbit each star $i$ along a circle of constant integer radius $R_i ≥ 1$. During the simulation, the spacecraft orbits the current star and, upon reaching the point of the orbit closest to the next star, leaves this orbit and immediately begins orbiting the following star. For this maneuver to be possible, for each $1 ≤ i &lt; N$, the radius $R_i$ must be strictly less than the Euclidean distance between stars $i$ and $i + 1$.</p>
+<p>The example below illustrates a valid orbit configuration with $N = 3$; the stars are at the points $(0, 0)$, $(4, 0)$ and $(4, 4)$. In this configuration, we have $R_1 = 1$, $R_2 = 3$ and $R_3 = 1$.</p>
+<p><img alt="" src="./assets/34777/c684ad86-ded1-401b-b8ee-5e0090bc7913"/></p>
+<p>Your task is to determine the largest integer value of $R_1$ such that it is possible to choose values $R_1, R_2, \dots , R_N$ that satisfy all the conditions above. If no valid orbit configuration exists, report that the mission is impossible.</p></section>
+<section data-kind="input"><p>The first line contains an integer $N$ ($2 ≤ N ≤ 10^5$), the number of stars.</p>
+<p>Each of the next $N$ lines contains two integers $x_i$ and $y_i$ ($|x_i |, |y_i | ≤ 10^9$), the coordinates of star $i$. For each $1 ≤ i &lt; N$, stars $i$ and $i + 1$ are aligned horizontally or vertically.</p></section>
+<section data-kind="output"><p>Your program should produce a single line containing the largest integer value of $R_1$ such that a valid orbit configuration exists, or <code>-1</code> if the mission is impossible.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+0 0
+4 0
+4 4
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+0 0
+4 0
+4 2
+4 6
+6 6
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+0 0
+4 0
+4 4
+4 7
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Sub-Regional Brasil do ACM ICPC &gt; Maratona SBC de Programação 2025 I번</p></section>
+</article>

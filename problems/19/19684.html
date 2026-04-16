@@ -1,0 +1,47 @@
+<article data-problem-id="19684" data-locale="en">
+<h1 data-kind="title">19684. Chess Rush</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2.3" data-unit="s"></span><span data-kind="memory-limit" data-value="64" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The mythic world of Chess Land is a rectangular grid of squares with <em>R</em> rows and <em>C</em> columns, <em>R</em> being greater than or equal to <em>C</em>. Its rows and columns are numbered from 1 to <em>R</em> and 1 to <em>C</em>, respectively.</p>
+<p>The inhabitants of Chess Land are usually mentioned as <em>pieces</em> in everyday language, and there are 5 specific types of them roaming the land: pawns, rooks, bishops, queens and kings. Contrary to popular belief, chivalry is long dead in Chess Land, so there are no knights to be found.</p>
+<p>Each piece is unique in the way it moves around from square to square: in one step,</p>
+<ul>
+<li>a pawn can move one row forward (i.e. from row <em>r</em> to <em>r</em> + 1), without changing columns;</li>
+<li>a rook can move any number of columns left/right without changing rows OR move any number of rows forward/backward without changing columns;</li>
+<li>a bishop can move to any square of the two diagonals intersecting at its currently occupied square;</li>
+<li>a queen can move to any square where a rook or a bishop could move to from her position;</li>
+<li>and a king can move to any of the 8 adjacent squares.</li>
+</ul>
+<p>In the following figure, we marked by X the squares each piece can move to in a single step (here, the rows are numbered from bottom to top, and the columns from left to right).</p>
+<p><img alt="" src="./assets/19684/6ecaee60-5fef-4f72-8fa3-1eebacf0409e"/></p>
+<p>Recently, Chess Land has become a dangerous place: pieces that are passing through the land can get captured unexpectedly by unknown forces and simply disappear. As a consequence, they would like to reach their destinations as fast (i.e. in as few moves) as possible, and they are also interested in the number of different ways it is possible for them to reach it, using the minimal number of steps – because more paths being available could mean lower chances of getting captured. Two paths are considered different if they differ in at least one visited square.</p>
+<p>For this problem, let us assume that pieces are entering Chess Land in a given column of row 1, and exit the land in a given column of row R. Your task is to answer Q questions: given the type of a piece, the column it enters row 1 and the column it must reach in row R in order to exit, compute the minimal number of moves it has to make in Chess Land, and the number of different ways it is able to do so.</p></section>
+<section data-kind="input"><p>The first line contains three space separated integers <em>R</em>, <em>C</em> and <em>Q</em>, the number of rows and columns of Chess Land, and the number of questions, respectively. Then <em>Q</em> lines follow.</p>
+<p>Each line consists of</p>
+<ul>
+<li>a character <em>T</em>, corresponding to the type of the piece in question (‘P’ for pawn, ‘R’ for rook, ‘B’ for bishop, ‘Q’ for queen and ‘K’ for king);</li>
+<li>two integers <em>c</em><sub>1</sub> and <em>c<sub>R</sub></em>, 1 ≤ <em>c</em><sub>1</sub>, <em>c<sub>R</sub></em> ≤ <em>C</em>, denoting that the piece starts from the <em>c</em><sub>1</sub>-th column of row 1, and has to reach the <em>c<sub>R</sub></em>-th column of row <em>R</em>.</li>
+</ul></section>
+<section data-kind="output"><p>You have to print <em>Q</em> lines, the <em>i</em>-th one containing two space separated integers, the answer to the <em>i</em>-th question: the first one is the minimal number of steps needed, the second is the number of different paths available using this number of steps. Since the answer can be quite large, you have to compute it modulo 10<sup>9</sup> + 7, using the library functions provided by the grader.</p>
+<p>If it is impossible to reach the target square, output the line “0 0”.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 8 5
+P 1 2
+R 4 8
+Q 2 3
+B 3 6
+K 5 5
+</pre>
+<pre data-kind="sample-output">0 0
+2 2
+2 5
+2 2
+7 393
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2020 &gt; Day 2 6번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

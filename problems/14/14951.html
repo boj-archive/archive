@@ -1,0 +1,54 @@
+<article data-problem-id="14951" data-locale="en">
+<h1 data-kind="title">14951. Broadcast Stations</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There is a network of cities where broadcast stations, broadcasting identical information, should be placed on some cities. Each broadcast station has its own transmission power <em>p</em> so that it can broadcast to any city within distance <em>p</em> from it. Here, the distance between two vertices is the number of edges included in the (unique) path between them. In this problem, the network of cities is a tree <em>T</em> with <em>n</em> vertices each of which represents a city.</p>
+<p>For a tree <em>T</em> with a set <em>V</em> of <em>n </em>vertices, we will assign a non-negative integer <em>p</em>(<em>v</em>), called a broadcast power, to every vertex <em>v</em> in <em>V</em> such that every vertex <em>u</em> with <em>p</em>(<em>u</em>) = 0 is within distance <em>p</em>(<em>v</em>) from some vertex <em>v</em> with <em>p</em>(<em>v</em>) &gt; 0. Then we can regard the vertices <em>v</em> with <em>p</em>(<em>v</em>) &gt; 0 as broadcast stations of transmission power <em>p</em>(<em>v</em>), and a vertex <em>u</em> with <em>p</em>(<em>u</em>) = 0 can hear the broadcast of <em>v</em>, if <em>u</em> is within distance <em>p</em>(<em>v</em>) from <em>v</em>.</p>
+<p>The goal of the problem is to find an assignment of the broadcast powers <em>p</em>(<em>v</em>) of vertices <em>v</em> in <em>V</em> described above, minimizing ∑<em><sub>v</sub></em><sub>∈</sub><em><sub>V</sub></em><em>p</em>(<em>v</em>).</p>
+<p>For example, in Figure A.1, two cases of an assignment of broadcast powers to vertices are shown. In the case of Figure A.1 (a), only the vertex 6 has the broadcast power 4 and the other vertices have zero. Then all the vertices with the broadcast power 0 can hear the broadcast of the vertex 6. In the case of Figure A.1 (b), two vertices 3 and 9 have the broadcast powers 2 and 1, respectively. Then all the vertices with the broadcast power 0 can hear the broadcast of either the vertex 3 or 9. This case minimizes the sum of broadcast powers.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/14951/960525e3-1911-41b5-90d1-51794196afea.png"/></td>
+<td><img alt="" src="./assets/14951/2fa82a7b-01b8-4741-9294-f7297883f88f.png"/></td>
+</tr>
+<tr>
+<td>(a)</td>
+<td>(b)</td>
+</tr>
+</tbody>
+</table>
+<p>Figure A.1: Two assignments of broadcast powers</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The first line contains one integer <em>n</em> (1 ≤ <em>n</em> ≤ 5,000) representing the number of vertices of the input tree <em>T</em>. The vertices of <em>T</em> are numbered from 1 to <em>n</em>. Each of the following <em>n</em>-1 lines contains two integers <em>a</em> and <em>b</em> (1 ≤ <em>a</em>, <em>b</em> ≤ <em>n</em>) representing an edge to connect two vertices <em>a</em> and <em>b</em> in <em>T</em>.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line which contains an integer that is the minimum sum of broadcast powers among all the possible assignments of broadcast powers to the vertices in <em>T</em> described above.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+1 2
+3 2
+2 4
+5 4
+6 4
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">12
+1 2
+2 3
+4 5
+5 3
+3 6
+6 7
+7 8
+8 9
+12 9
+9 11
+10 9
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2017 A번</p></section>
+</article>

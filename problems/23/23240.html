@@ -1,0 +1,68 @@
+<article data-problem-id="23240" data-locale="ko">
+<h1 data-kind="title">23240. Colorful Tower of Hanoi</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>이 문제는 잘 알려진 하노이 탑 문제의 변형이다.</p>
+<p>하노이 탑 문제는 다음과 같다. 세 개의 막대기, 즉 막대기-1, 막대기-2, 막대기-3 이 있고, 막대기1 에 크기가 다른 $n$ 개의 디스크가 내림차순으로 쌓여 있다. 즉, 가장 작은 디스크가 가장 위에, 가장 큰 디스크가 가장 아래에 놓여 있다. 문제의 목표는 막대기-1 에 쌓여 있는 모든 디스크를 막대기-3 으로 옮기는 것이다. 단, 옮기는 과정에서, 한 번에 하나의 디스크만 옮길 수 있으며, 어떤 경우에도 큰 디스크가 작은 디스크 위에 놓여서는 안 된다.</p>
+<p>원래의 하노이 탑 문제가 아래와 같이 변형된다.</p>
+<ol>
+<li>동일한 크기의 디스크가 허용된다. 따라서 디스크를 이동하는 과정에서 어떤 디스크는 크기가 동일하거나 또는 더 큰 디스크 위에 놓을 수 있다.</li>
+<li>각 디스크는 빨간색(<code>R</code>), 녹색(<code>G</code>) 또는 파란색(<code>B</code>)의 세 가지 색상 중 하나로 칠해져 있다. 하지만, 동일한 크기의 디스크는 동일한 색상을 가진다.</li>
+<li>동일한 크기의 디스크가 둘 이상일 경우, 디스크를 옮긴 후 이들 간의 상대적 순서가 유지될 수도 있고, 반대로 될 수 있는데, 이를 디스크 색이 결정한다. 즉, 디스크 색이 빨간색이면 모든 디스크를 최종적으로 이동한 후 동일한 크기의 디스크의 상대적인 순서가 반대로 되어야 한다. 디스크의 색이 파란색이면 모든 디스크의 이동이 완료된 후의 상대적인 순서가 처음의 순서와 동일해야 한다. 그리고 색이 녹색이면 이동 후의 상대적인 순서가 중요하지 않다. 다만, 디스크를 이동시키는 중간 과정에서는 상대적인 순서에 대한 조건을 만족할 필요는 없다.</li>
+<li>디스크 이동의 총 횟수를 최소화해야 한다.</li>
+</ol>
+<p>그림 C.1 은 디스크를 모두 옮긴 후, 크기가 같은 디스크의 색상에 따른 상대적 순서의 조건을 만족시키는 예를 보여준다.</p>
+<p><img alt="" src="./assets/23240/56ac717e-5ec5-4660-b897-c8c9226ed513"/></p>
+<p>그림 C.1</p></section>
+<section data-kind="input"><p>입력은 표준입력을 사용한다. 첫 번째 줄에는 정수 $m$ ($1 \le m \le 25$)이 주어진다. 여기서, $m$은 가장 큰 디스크의 지름을 나타낸다. 이어지는 $m$ 줄에서, $i$ ($1 \le i \le m$) 번째 줄에는 하나의 영어 대문자와 정수 $𝑘$ ($\ge 1$)가 주어지는데, 이는 지름의 크기가 $i$ 인 디스크에 관한 정보를 나타낸다. 즉, 영어 대문자는 디스크의 색을, 정수 $k$는 동일한 크기의 디스크 개수를 나타낸다. 문자 ‘<code>R</code>’은 빨간색, ‘<code>G</code>’는 녹색, ‘<code>B</code>’는 파란색을 각각 의미한다. $1$부터 $m$까지의 디스크 지름 각각에 대해서, 그 지름을 가진 디스크가 적어도 하나 이상 존재한다.</p>
+<p>참고로, 쌓여 있는 디스크의 총 개수는 50 을 넘지 않는다.</p></section>
+<section data-kind="output"><p>출력은 표준출력을 사용한다. 결과를 한 줄에 출력하되, 디스크의 색에 따른 상대적인 순서의 조건을 만족시키면서 막대기-1 에 쌓여 있는 모든 디스크를 막대기-3 으로 이동하기 위한 최소 이동 횟수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+R 1
+B 3
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+G 1
+B 2
+R 3
+</pre>
+<pre data-kind="sample-output">11
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+G 2
+R 3
+R 2
+G 3
+B 3
+</pre>
+<pre data-kind="sample-output">120
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Seoul Nationalwide Internet Competition 2021 C번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Colorful Tower of Hanoi</h1>
+<section data-kind="description"><p>This problem is a variant of the well-known Tower of Hanoi problem.</p>
+<p>The Tower of Hanoi problem can be described as follows. There are three rods, say, rod-1, rod-2, and rod-3. On rod-1, $n$ disks of different sizes are stacked in decreasing order. That is, the smallest disk is at the top and the largest is at the bottom. The goal of the problem is to move all the disks stacked on rod-1 to rod-3. However, during the transfer process, only one disk can be moved from on rod to another at a time, and a disk must not be placed on top of a smaller one.</p>
+<p>The original problem is changed as follows.</p>
+<ol>
+<li>Disks of the same size are allowed. Therefore, in the process of moving disks, a disk can be placed on top of a disk of the same size or larger.</li>
+<li>Each disk is painted in one of three colors: red, green, or blue. However, disks of the same size are painted in the same color.</li>
+<li>If there are two or more disks of the same size, the relative order between them may be maintained or reversed after moving the disks, which is determined by the disk color. That is, if the disk color is red, the relative order of disks of the same size should be reversed after all disks are finally moved. If the color of the disk is blue, the relative order must be the same as the initial order. And if the color is green, the relative order after movement is not important. However, it is not necessary to satisfy the condition for the relative order in the intermediate process of moving the disks.</li>
+<li>The total number of disk moves should be minimized.</li>
+</ol>
+<p>Figure C.1 shows an example which satisfies the conditions of relative order depending on the colors after moving all the disks from rod-1 to rod-3.</p>
+<p><img alt="" src="./assets/23240/56ac717e-5ec5-4660-b897-c8c9226ed513"/></p>
+<p>Figure C.1</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input starts with a line containing an integer $m$ ($1 \le m \le 25$), where $m$ indicates the largest diameter of disks. For each disk of size $1$ to $m$, the disk information is given in turn in the following $m$ lines. More specifically, the $i$-th ($1 \le i \le m$) line contains an upper-case character and an integer $k$ ($\ge 1$), which indicate the color and the number of the disks with diameter $i$, respectively. The character to specify the color is either ‘<code>R</code>’ for red, ‘<code>G</code>’ for green, or ‘<code>B</code>’ for blue. Note that for each size of $1$ to $m$, there is at least one disk with that size.</p>
+<p>Note that the total number of disks is no more than 50.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line. The line should contain the minimum number of moves to move all the disks initially stacked on rod-1 to rod-3 satisfying the conditions on relative order depending on colors.</p></section>
+</section>
+</article>

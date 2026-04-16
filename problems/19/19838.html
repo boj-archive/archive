@@ -1,0 +1,80 @@
+<article data-problem-id="19838" data-locale="en">
+<h1 data-kind="title">19838. Circuit</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Zhenya studies electricity at Physics practice lessons in his school. His next task is to analyze an electrical network.</p>
+<p>Electrical network is the set of nodes, connected by wires. One of the nodes is a source node, and another one is a sink node. The electrical network in this task is <em>correct</em>.</p>
+<p>Electrical network is called <em>correct</em> iff it can be constructed using following rules:</p>
+<ul>
+<li>Basic network, that has a source node and a sink node connected by a single wire, is correct.</li>
+<li>If there are two correct networks $A$ and $B$, then the network $S(A, B)$, created by joining the sink node of $A$ and the source node of $B$, is correct. The source node of the resulting network is the source node of $A$, the sink node is the sink node of $B$.</li>
+<li>If there are two correct networks $A$ and $B$, then the network $P(A, B)$, created by joining the source node of $A$ with the source node of $B$ and the sink node of $A$ with the sink node of $B$ is correct. The source node of the resulting network is the joined source node, the sink node is the joined sink node.</li>
+<li>Every correct network can be created from basic networks using a finite number of the two previous rules.</li>
+</ul>
+<p>The picture shows examples of correct networks.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/19838/982413e7-66be-4a6e-bcbe-23ead6bcf3a0"/></td>
+<td><img alt="" src="./assets/19838/04686c60-76b8-4659-b552-78af9e8d3cdc"/></td>
+<td><img alt="" src="./assets/19838/8869f4f5-b437-466e-9cde-e0ce17fb697e"/></td>
+<td><img alt="" src="./assets/19838/2eb333be-5291-4fd0-86fa-e07c2b80a6a6"/></td>
+</tr>
+<tr>
+<td>Basic network</td>
+<td>Network from example 1</td>
+<td>Network from example 2</td>
+<td>Network from example 3</td>
+</tr>
+<tr>
+<td><img alt="" src="./assets/19838/d0503898-2dd6-41de-a7d5-f0edb2012845"/></td>
+<td><img alt="" src="./assets/19838/693ec1eb-e7e2-4d1d-b649-4f1eed5e97ce"/></td>
+<td><img alt="" src="./assets/19838/16bb07d7-5ece-46c6-bae4-b1b2fed8ce19"/></td>
+<td><img alt="" src="./assets/19838/e0a38c6a-1248-425b-aa48-1646e9c6141d"/></td>
+</tr>
+<tr>
+<td colspan="4">Other examples of correct networks</td>
+</tr>
+</tbody>
+</table>
+<p>Zhenya doesn't like Physics, but he likes Graph Theory. So, instead of doing his task, he wants to count the number of ways to remove some wires from the network, so that the remaining wires formed a <em>tree</em>: there was exactly one path by wires from any node to any other node. </p>
+<p>That number could be very big, so Zhenya wants to find its reminder modulo $998\,244\,353$.</p></section>
+<section data-kind="input"><p>The first line of input contains two itnegers $n$ and $m$ --- number of nodes in the network and the number of wires ($1 \le n,m \le 100\,000$).</p>
+<p>The following $m$ lines contain the description of wires. Each of them contains two integers $a$ and $b$, they mean that nodes $a$ and $b$ are connected by a wire ($1 \le a, b \le n$; $a \ne b$).</p>
+<p>It's guaranteed, that the given network is correct. The source node is the node number $1$, and the sink node is the node number $n$. Note, that correct networks can have several wires between a pair of nodes.</p></section>
+<section data-kind="output"><p>Print one integer --- the number of ways to remove the wires, modulo $998\,244\,353$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+1 2
+2 3
+3 1
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6 7
+1 2
+1 3
+1 6
+2 4
+3 5
+4 6
+5 6
+</pre>
+<pre data-kind="sample-output">15
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 2
+1 2
+1 2
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first and in the third exmaple any single wire can be removed.</p>
+<p>In the second example either wire $(1, 6)$ and any other wire can be removed, or one wire from each of the chains $1-2-4-6$ and $1-3-5-6$.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia Team High School Programming Contest &gt; Russia Team High School Programming Contest 2017 I번</p></section>
+</article>

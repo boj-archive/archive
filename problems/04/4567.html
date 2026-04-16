@@ -1,0 +1,66 @@
+<article data-problem-id="4567" data-locale="en">
+<h1 data-kind="title">4567. The Mark of a Wizard</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/4567/7fa6f661-676c-4b30-9418-371ea7701fb5.png"/></td>
+<td><img alt="" src="./assets/4567/687a9e18-cf72-4a3e-abfb-398787953092.png"/></td>
+</tr>
+<tr>
+<td>Figure 1</td>
+<td>Figure 2</td>
+</tr>
+</tbody>
+</table>
+<p>Goblins have a web of tunnels up from their underground lairs. A schematic for one of their simpler systems is shown in Figure 1.  The vertical direction is oriented upward on the page.  The lair is at label A.  The surface is at label F.  The other labels mark tunnel intersections.  Tunnels heading toward the surface from a given intersection are oriented as such in our diagram. This is a 2D schematic of a 3D tunnel system, so the paths shown crossing elsewhere than at a lettered intersection do not actually intersect. (For example, in the above model, the edge BD does not intersect the edge CE.)</p>
+<p>A group of good wizards finds the need to rush through such tunnels to the surface in many of their adventures, following an upward path that takes the minimum amount of time. Many upward tunnels can leave an intersection, and there is no obvious way to choose the best tunnel in general. The wizards took the trouble to map the tunnels systems, noting the time required to travel up from one intersection to the next, as labeled in the above figures.  They do not have opportunity to consult elaborate notes when in a hurry.  Nor do they want to help their enemies that might be rushing through the same tunnels. They decide to put up a very discreet private mark at intersections where needed. A mark on a tunnel leaving an intersection means that wizards should follow that tunnel. They hope that they can make marks that only they will recognize, as there is a possibility that their system is discovered, particularly if they put up too many markers.  It is important to mark as few intersections of tunnels as possible, while still guaranteeing that a wizard who always heads up at any intersection, and always take a marked tunnel where shown, will emerge in the minimum time.  In Figure 1 possible direction markings are shown as arrow heads at A pointing toward B, and then at B pointing toward C.  There is only one route up from C, so then any wizard following the markings to C would head for F and be out of the tunnels, with the total time of 3+1+4 = 8, the minimum possible.</p>
+<p>Figure 2 shows the same schematic, except there is just one mark, directing any wizard at E to go to D.  This does not totally determine a path, but it does ensure the minimum time:  A wizard can go from A toward either B or E.  If the wizard goes to B, there are two choices again, but all these paths heading upward cover the same minimum distance, 8.  The only marker, at E, cannot be removed, or a wizard might try the route AECF for a total distance of 2+3+4=9.  Hence to guarantee getting through the tunnels in minimum time (8), the minimum number of markers needed is 1.  As an aside, there is another way to place just one marker for this example:  at A pointing toward B. </p>
+<p>You are to help the wizard plan the use of markers.  Be careful of your algorithm.  This could be time-consuming.</p></section>
+<section data-kind="input"><p>The input will consist of one to 16 data sets, followed by a line containing only 0.  </p>
+<p>The first line of a data set contains an integer<em> n</em>,  (2 ≤ <em>n</em> ≤  17), which is the number of labeled places; those consist of the starting point, ending point, and any intersections in the tunnel system in between. </p>
+<p>Each of the next <em>n</em> lines describes the upward tunnels from one labeled point.  Each line has the same form, with blank separated parts: The first part is a letter labeling a tunnel starting point, then an integer, <em>u</em>, that is the number of upward tunnels from that point. After the label letter and <em>u</em> come <em>u</em> pairs, <em>letter time, </em>giving the integer <em>time</em> (1 ≤ <em>time</em> ≤ 500) to go through a tunnel from the current labeled point to the point with label <em>letter</em>. The labels at the beginning of the <em>n</em> lines will be taken in order from the beginning of the capital letters.  <em>A</em> will always be the starting point and the last letter used will always be the exit.  Only the final line (for the exit) will have <em>u</em> = 0.  For previous lines, 1 ≤ <em>u</em> ≤  6. </p>
+<p>Limiting assumptions:</p>
+<ul>
+<li>Wizards may only follow upward tunnels out of any intersection.</li>
+<li>The total number of tunnels is at most 35.</li>
+<li>There is always a path from the lair to the surface using the minimum time and involving at most 7 tunnels.</li>
+<li>All labeled points other than the starting point and the exit have at least one tunnel coming up <em>to</em> it, at least one heading up <em>from</em> it.</li>
+</ul>
+<p>The first sample input corresponds to that given in the introductory figures.</p></section>
+<section data-kind="output"><p>There is one line of output for each data set, with two space-separated numbers:  the minimum time to travel from the lair to the surface, and the minimum number of markers needed to assure that all wizards travel that minimum time.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+A 2 B 3 E 2
+B 2 C 1 D 4
+C 1 F 4
+D 1 F 1
+E 2 C 3 D 5
+F 0
+7
+A 3 B 1 C 5 D 4
+B 2 C 2 E 5
+C 2 E 4 F 3
+D 2 C 2 F 3
+E 1 G 6
+F 1 G 4
+G 0
+7
+A 2 B 2 C 4
+B 2 D 4 C 1
+C 2 D 3 E 5
+D 2 F 4 E 2
+E 2 F 2 G 5
+F 1 G 2
+G 0
+0
+</pre>
+<pre data-kind="sample-output">8 1
+10 3
+12 2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2012 Mid-Central Regional Programming Contest E번</p></section>
+</article>

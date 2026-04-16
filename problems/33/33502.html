@@ -1,0 +1,61 @@
+<article data-problem-id="33502" data-locale="en">
+<h1 data-kind="title">33502. Reachable Pairs</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Consider an undirected graph with $N$ nodes labeled $1\dots N$ and $M$ edges ($1\le N\le 2\cdot 10^5, 0\le M\le 4\cdot 10^5$). You're given a binary string $s_1s_2\dots s_N$. At time $t$ for each $t\in [1,N]$,</p>
+<ul>
+<li>If $s_t=0$, node $t$ is removed from the graph.</li>
+<li>If $s_t=1$, node $t$ is removed from the graph, and edges are added between every pair of neighbors that node $t$ had just before removal.</li>
+</ul>
+<p>Note that in both cases, when a node is removed from the graph all of its incident edges are removed as well.</p>
+<p>Count the number of pairs of nodes that can reach each other via some sequence of edges just before each of timesteps $1\ldots N$.</p></section>
+<section data-kind="input"><p>The first line contains $N$ and $M$.</p>
+<p>The second line contains the bit string $s$ of length $N$.</p>
+<p>The next $M$ lines each contain two integers denoting an edge of the graph.</p></section>
+<section data-kind="output"><p>$N$ lines, the number of pairs before each timestep.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2
+111
+1 2
+1 3
+</pre>
+<pre data-kind="sample-output">3
+1
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 2
+000
+1 2
+1 3
+</pre>
+<pre data-kind="sample-output">3
+0
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7 8
+1101101
+6 2
+1 2
+2 3
+6 3
+1 3
+1 7
+4 5
+2 7
+</pre>
+<pre data-kind="sample-output">11
+7
+4
+2
+1
+1
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2024-2025 Season &gt; USACO 2025 January Contest &gt; Gold 2번</p></section>
+</article>

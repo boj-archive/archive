@@ -1,0 +1,70 @@
+<article data-problem-id="25457" data-locale="en">
+<h1 data-kind="title">25457. Dugput</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><blockquote>
+<p>“It’s a <strong>long way</strong> to the top if you wanna rock ’n’ roll” – ACϟDC</p>
+</blockquote>
+<p>Dug je put do statusa rock-zvijezde, dug je put kada putujete hrvatskim željeznicama, dug je put do zahoda kad vam je najpotrebniji, dug je put. . .</p>
+<p>Postoje razni dugi putovi i svašta bi se o njima dalo napisati, no to je već tema za vaš najdraži blog(aritam). Vjerujemo da ćete se složiti kako je put do plasmana u hrvatsku informatičku reprezentaciju također dug. Srećom, vaš se ovogodišnji put bliži kraju, a da biste ga uspješno savladali morate nam odgovoriti na $Q$ jednostavnih pitanja o dugim putovima.</p>
+<p>U $i$-tom upitu promatramo pravokutnu ploču koja se sastoji od $N_i$ redaka i $M_i$ stupaca. Pronađite što dulji put između polja koje se nalazi u $A_i$-tom retku i $B_i$-tom stupcu i polja koje se nalazi u $C_i$-tom retku i $D_i$-tom stupcu. Pritom se smijete kretati u četiri osnovna smjera (gore, dolje, lijevo i desno) te na svako polje smijete stati najviše jednom.</p>
+<blockquote>
+<p>♫ Well it’s a long way, you should’ve told me... it’s a long way, such a long way... ♪ ♫</p>
+</blockquote></section>
+<section data-kind="input"><p>U prvom je retku prirodan broj $Q$ iz teksta zadatka.</p>
+<p>U $i$-tom od sljedećih $Q$ redaka su brojevi $N_i$, $M_i$, $A_i$, $B_i$, $C_i$ i $D_i$ iz teksta zadatka. Pritom vrijedi $1 ≤ A_i , C_i ≤ N_i$, $1 ≤ B_i , D_i ≤ M_i$, te $(A_i , B_i) ≠ (C_i , D_i)$.</p></section>
+<section data-kind="output"><p>Postoje dva tipa podzadataka (vidi tablicu bodovanja).</p>
+<p><strong>Tip <em>konstrukcija</em></strong>:</p>
+<p>Kao odgovor na $i$-ti upit potrebno je ispisati $2N_i - 1$ redaka s po $3M_i - 2$ znakova koji predstavljaju put koji ste pronašli.</p>
+<p>Početno i završno polje ploče predstavljamo znakom '<code>*</code>' (ASCII 42), preostala polja ploče predstavljamo znakom '<code>o</code>' (ASCII 111), okomite dijelove puta (povezana polja u istom stupcu) predstavljamo znakom '<code>|</code>' (ASCII 124), a vodoravne dijelove puta (povezana polja u istom retku) predstavljamo znakovima '<code>--</code>' (ASCII 45).</p>
+<p>Između susjednih polja gdje put ne prolazi nalaze se bjeline, i to dva znaka razmaka (ASCII 32) između polja u istom retku, odnosno jedan znak razmaka između polja u istom stupcu.</p>
+<p><strong>Tip <em>duljina puta</em></strong>:</p>
+<p>Kao odgovor na $i$-ti upit potrebno je ispisati prirodan broj koji predstavlja najveću moguću duljinu puta.</p>
+<p><em>Napomena</em>: Duljinu puta definiramo kao <strong>broj polja</strong> kroz koje put prolazi.</p></section>
+<section data-kind="constraint"><p>U svim podzadacima vrijedi $1 ≤ N_i , M_i ≤ 5\,000$ i $1 ≤ Q ≤ 1\,600$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+2 3 1 1 2 2
+3 3 1 1 3 3
+</pre>
+<pre data-kind="sample-output">*--o--o
+      |
+o  *--o
+*  o--o
+|  |  |
+o  o  o
+|  |  |
+o--o  *
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+2 3 1 1 2 2
+3 3 1 1 3 3
+</pre>
+<pre data-kind="sample-output">*--o  o
+   |
+o  *  o
+*  o  o
+|
+o  o--o
+|  |  |
+o--o  *
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2
+2 3 1 1 2 2
+3 3 1 1 3 3
+</pre>
+<pre data-kind="sample-output">5
+9
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Pojašnjenje probnih primjera: Prva dva probna primjera su tipa <em>konstrukcija</em>. Prvi primjer prikazuje optimalno rješenje i taj izlaz donio bi $100\%$ bodova. Drugi primjer prikazuje suboptimalno rješnje. Za taj izlaz je $k = \frac{1}{2}\left(\frac{3}{5} + \frac{7}{9}\right) = \frac{31}{45}$, te stoga nosi $\frac{31}{45} \cdot 70\% ≈ 48.2\%$ bodova. Treći primjer je tipa duljina puta.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2022 &gt; Final Exam #2 1번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

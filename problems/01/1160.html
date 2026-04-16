@@ -1,0 +1,82 @@
+<article data-problem-id="1160" data-locale="ko">
+<h1 data-kind="title">1160. Random Number Generator</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>홍준이는 통계학을 공부하다가 ‘무작위 추출’의 매력에 푹 빠졌고, 난수 발생기를 이용해 직접 ‘무작위 추출’을 한다. 홍준이는 일차 점화식으로 생성되는 수열을 이용한 난수 발생기가 적당하다고 생각했다. 수열을 만들기 위해서는 음이 아닌 정수 m, a, c, X<sub>0</sub>이 필요하다. 수열 &lt;X<sub>n</sub>&gt;의 점화식은 다음과 같다:</p>
+<p>X<sub>n+1</sub> = (aX<sub>n</sub> + c) mod m</p>
+<p>"A mod m"이라는 말은 A를 m으로 나눈 나머지를 뜻한다.</p>
+<p>최종적으로, X<sub>n</sub>을 양의 정수 g로 나눈 나머지가 난수로 사용한다. 따라서 생성된 난수는 0, 1, …, g-1사이의 값을 가지게 될 것이다.</p>
+<p>착한 명우는, 친구 홍준이의 속마음을 읽고, 난수 발생기를 만들어주려고 한다. 명우를 도와 홍준이에게 줄 난수 발생기 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 6개의 정수 m, a, c, X<sub>0</sub>, n, g (m, a, c, X<sub>0</sub>, n ≤ 10<sup>18</sup>, g ≤ 10<sup>8</sup>)가 차례대로 주어진다. a, c, X<sub>0</sub>는 음이 아닌 정수이고 m, n, g는 양의 정수이다.</p></section>
+<section data-kind="output"><p>첫째 줄에 X<sub>n</sub> mod g의 값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">11 8 7 1 5 3
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>예제 입력으로 생성되는 수열 &lt;X<sub>n</sub>&gt;을 구해보면 아래와 같다.</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X<sub>k</sub></td>
+<td>1</td>
+<td>4</td>
+<td>6</td>
+<td>0</td>
+<td>7</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>따라서 답은 X<sub>5</sub> mod g = 8 mod 3 = 2이다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2012 1번</p><ul><li>문제를 번역한 사람: h0ngjun7</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title"></h1>
+<section data-kind="description"><p>DongDong recently became obsessed with randomization, and random number generators is the foundation of randomization. DongDong plans to use the linear congruential method to generate a number sequence. This method requires for non-negative integer parameters m, a, c, X<sub>0</sub>. Then, a random sequence &lt;X<sub>n</sub>&gt; can be generated using the following formula:</p>
+<p>X<sub>n+1</sub> = (aX<sub>n</sub> + c) mod m</p>
+<p>where "mod m" means to take the remainder after the left hand expression has divided m. It can be observed from this equation that the next number in a sequence will always be based off of the current number.</p>
+<p>Sequences generated this way are very random in nature, which is why this method has been used extensively. Even randomization functions in the widely used standard libraries of C++ and Pascal employ this method.</p>
+<p>DongDong knows that sequences produced this way are very random, but he is also impatient about wanting to know the value X<sub>n</sub> as soon as possible. Since DongDong needs a random number that's one of 0, 1, …, g-1, he will have to modulo the number X<sub>n</sub> by g to get the final result. All you have to do is determine the value of X<sub>n</sub> mod g for DongDong.</p></section>
+<section data-kind="input"><p>The input consists of 6 space-separated integers m, a, c, X<sub>0</sub>. n, and g (m, a, c, X<sub>0</sub>, n ≤ 10<sup>18</sup>, g ≤ 10<sup>8</sup>). Here, a, c, and X<sub>0</sub> are non-negative while m, n, g are positive.</p></section>
+<section data-kind="output"><p>Output a single integer, the value of X<sub>n</sub> mod g.</p></section>
+<section data-kind="hint"><p>The first few terms of &lt;X<sub>n</sub>&gt; are:</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X<sub>k</sub></td>
+<td>1</td>
+<td>4</td>
+<td>6</td>
+<td>0</td>
+<td>7</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>Thus the answer is X<sub>5</sub> mod g = 8 mod 3 = 2.</p></section>
+</section>
+</article>

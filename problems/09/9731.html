@@ -1,0 +1,55 @@
+<article data-problem-id="9731" data-locale="en">
+<h1 data-kind="title">9731. Recurrence</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Consider a tuple P1,P2,P3,…,Pn. Now consider the following recurrence function.</p>
+<p>\( F(P_1,P_2,P_3,...,P_n)= \begin{cases} 0  &amp; \text{if any of the P_i is negative or the tuple P is not sorted in non-increasing order} \\ F(P_1-1,P_2,P_3,...,P_n)+F(P_1,P_2-1,P_3,...,P_n)+ \\ F(P_1,P_2,P_3-1,...,P_n)+...+F(P_1,P_2,P_3,...,P_n-1)   &amp; \text{otherwise} \end{cases} \)</p>
+<p>F(0,0,0….,0) = 1.</p>
+<p>For example, if n is 4 then the value<br/>
+F(4,3,2,-1) is 0 because the last parameter is negative.<br/>
+F(4,3,2,5) is 0 because the tuple is not sorted from the largest to smallest.<br/>
+F(4,3,2,1) = F(3,3,2,1)+F(4,2,2,1)+F(4,3,1,1)+F(4,3,2,0)<br/>
+Given the tuple P, your task is to calculate the value of F(P<sub>1</sub>,P<sub>2</sub>,P<sub>3</sub>,…,P<sub>n</sub>).<br/>
+The result can be very big so output the result mod 1,000,000,009 (this is<br/>
+a prime number). </p></section>
+<section data-kind="input"><p>Input starts with an integer T, the number of test cases.<br/>
+Each test case consists of two lines. First line contains n. Second line contains n integers separated by a single space. These are the tuple P. n is between 1 and 1000 inclusive. Each of the numbers in tuple P is between 1 and 1000 inclusive. P will be sorted in non-increasing order.</p></section>
+<section data-kind="output"><p>For each test case, the output contains a line in the format Case #x: R, where x is the case number (starting from 1) and R is the value of F(P_1,O_2,P_3,…,P_n) mod 1,000,000,009.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10
+3
+7 5 4
+6
+7 7 5 3 2 1
+2
+4 2
+3
+7 4 4
+4
+8 7 5 5
+5
+7 7 6 5 5
+2
+8 7
+3
+6 3 1
+4
+8 7 4 4
+3
+6 3 2
+</pre>
+<pre data-kind="sample-output">Case #1: 100100
+Case #2: 398009117
+Case #3: 9
+Case #4: 25025
+Case #5: 923714728
+Case #6: 311516464
+Case #7: 1430
+Case #8: 315
+Case #9: 41100051
+Case #10: 990
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Malaysia &gt; Malaysia National Programming Contest &gt; Al-Khawarizmi National Programming Contest 2010 I번</p></section>
+</article>

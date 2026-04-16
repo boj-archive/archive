@@ -1,0 +1,54 @@
+<article data-problem-id="26117" data-locale="en">
+<h1 data-kind="title">26117. Tourists</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are n cities in Utopia, numbered from 1 through n. There are also n − 1 two-way roads connecting the cities. It is possible to travel between each pair of cities using only these roads. Because Utopia is very beautiful, there are m tourists, numbered from 1 through m, who are currently visiting this country. Initially, the i<sup>th</sup> tourist is visiting city a<sub>i</sub>. It is possible that multiple tourists are in the same city; that is, it can be that a<sub>i</sub> = a<sub>j</sub> for a pair i, j such that i ≠ j.</p>
+<p>Each tourist has an opinion on how interesting their current visit in Utopia is, represented as a number. Initially each tourist's opinion is 0. In order to encourage further visits, Utopian government wants to increase the tourists' opinion of the country by organizing events in selected cities. When an event is held in city c, all tourists who are currently staying there will have their opinion increased by d, where d is a value depending on the type of the event.</p>
+<p>Some of the tourists have planned to travel between cities during their stay in Utopia. Although traveling from one city to another takes almost no time (thanks to efficient Utopian roads), it still is an inconvenience and thus results in a lower tourist opinion. To be exact, a tourist who traveled a path consisting of k roads will have their opinion decreased by k (tourists will always choose the shortest path between two cities).</p>
+<p>You are asked by the Utopian government to track the tourists' opinions, as they travel through the country. As part of this request, you will be given q queries as part of the input. You are supposed to carry out and answer all queries in the order they appear in the input.</p></section>
+<section data-kind="input"><p>The first line contains three integers n,m, q (2 ≤ n ≤ 200 000, 1 ≤ m, q ≤ 200 000) - number of cities, tourists and queries, respectively.</p>
+<p>The second line contains m integers a<sub>1</sub>, a<sub>2 </sub>,..., a<sub>m</sub> (1 ≤ a<sub>i</sub> ≤ n), where a represents the starting city of the i<sup>th</sup> tourist.</p>
+<p>Next n − 1 lines contain 2 integers each: v<sub>i</sub> and w<sub>i</sub> (1 ≤ v<sub>i</sub>, w<sub>i</sub> ≤ n, v<sub>i</sub> ≠ w<sub>i</sub>) implying that there exists a road between city v<sub>i</sub> and w<sub>i</sub>.</p>
+<p>Next q lines describe queries in the order they are asked. Each line is in one of the following three forms:</p>
+<ul>
+<li>The letter 't' followed by three integers f<sub>i</sub>, g<sub>i</sub>, c<sub>i</sub> (1 ≤ f<sub>i</sub> ≤ g<sub>i</sub> ≤ m, 1 ≤ c<sub>i</sub> ≤ n), meaning that all tourists with numbers from f<sub>i</sub> to g<sub>i</sub> (inclusively) travel to city c<sub>i</sub>. Those who are already in city c<sub>i</sub> do not move, and their opinion does not change.</li>
+<li>The letter 'e' followed by two integers c<sub>i</sub>, d<sub>i</sub> (1 ≤ c<sub>i</sub> ≤ n, 0 ≤ d<sub>i</sub> ≤ 10<sup>9</sup>), meaning that in city c<sub>i</sub>, an event is being held that increases the tourists' opinion by d<sub>i</sub>.</li>
+<li>The letter 'q' followed by one integer v<sub>i</sub> (1 ≤ v<sub>i</sub> ≤ m), representing a question about the current opinion of the tourist v<sub>i</sub>.</li>
+</ul>
+<p>It is guaranteed that there is at least one 'q' query in the input.</p></section>
+<section data-kind="output"><p>Print the answer for all 'q' queries, each in a separate line, in the order they were asked.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 4 11
+1 4 8 1
+6 4
+6 3
+3 7
+6 5
+5 1
+1 2
+1 8
+q 4
+t 3 4 5
+t 2 2 7
+q 4
+e 5 10
+e 1 5
+q 4
+t 1 1 5
+t 2 2 1
+q 1
+q 2
+</pre>
+<pre data-kind="sample-output">0
+-1
+9
+4
+-7
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2022 &gt; Day 1 D번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

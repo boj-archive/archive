@@ -1,0 +1,39 @@
+<article data-problem-id="6306" data-locale="en">
+<h1 data-kind="title">6306. Reflections</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Rendering realistic images of imaginary environments or objects is an interesting topic in computer graphics. One of the most popular methods for this purpose is ray-tracing.</p>
+<p>To render images using ray-tracing, one computes (traces) the path that rays of light entering a scene will take. We ask you to write a program that computes such paths in a restricted environment.</p>
+<p>For simplicity, we will consider only two-dimensional scenes. All objects in the scene are totally reflective (mirror) spheres. When a ray of light hits such a sphere, it is reflected such that the angle of the incoming ray and the leaving ray against the tangent are the same:</p>
+<p><img alt="" src="./assets/6306/c2743300-26f3-4387-9e06-b7784e9f0b88.png"/></p>
+<p>The following figure shows a typical path that a ray of light may take in such a scene:</p>
+<p><img alt="" src="./assets/6306/4ebe9347-b782-4609-b6bb-17e2346adece.png"/></p>
+<p>Your task is to write a program, that given a scene description and a ray entering the scene, determines which spheres are hit by the ray.</p></section>
+<section data-kind="input"><p>The input consists of a series of scene descriptions. Each description starts with a line containing the number n (n ≤ 25) of spheres in the scene. The following n lines contain three integers x<sub>i</sub> y<sub>i</sub> r<sub>i</sub> each, where (x<sub>i</sub>, y<sub>i</sub>) is the center, and r<sub>i</sub> &gt; 0 is the radius of the i-th sphere. Following this is a line containing four integers x y d<sub>x</sub> d<sub>y</sub>, which describe the ray. The ray originates from the point (x, y) and initially points in the direction (d<sub>x</sub>, d<sub>y</sub>). At least one of d<sub>x</sub> and d<sub>y</sub> will be non-zero.</p>
+<p>The spheres will be disjoint and non-touching. The ray will not start within a sphere, and never touch a sphere tangentially.</p>
+<p>A test case starting with n = 0 terminates the input. This case should not be processed.</p></section>
+<section data-kind="output"><p>For each scene first output the number of the scene. Then print the numbers of the spheres that the ray hits in its first ten deflections (the numbering of spheres is according to their order in the input).</p>
+<p>If the ray hits at most ten spheres (and then heads towards infinity), print inf after the last sphere it hits. If the ray hits more than 10 spheres, print three points (...) after the tenth sphere.</p>
+<p>Output a blank line after each test case.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+3 3 2
+7 7 1
+8 1 1
+3 8 1 -4
+2
+0 0 1
+5 0 2
+2 0 1 0
+0
+</pre>
+<pre data-kind="sample-output">Scene 1
+1 2 1 3 inf
+
+Scene 2
+2 1 2 1 2 1 2 1 2 1 ...
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 1998 D번</p></section>
+</article>

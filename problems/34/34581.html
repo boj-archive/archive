@@ -1,0 +1,75 @@
+<article data-problem-id="34581" data-locale="pl">
+<h1 data-kind="title">34581. Particija</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><em>Particija</em> skupa $\{1, 2, \dots , N\}$ (za neki zadani prirodni broj $N$) je bilo koja kolekcija nepraznih skupova takvih da se svaki broj od $1$ do $N$ pojavljuje u točno jednom od tih skupova. Na primjer, jednu particiju skupa $\{1, 2, 3, 4, 5\}$ čine skupovi $\{1, 3\}$, $\{2, 4\}$ i $\{5\}$. Jedan način na koji možemo zadati particiju je koristeći niz brojeva $x_1, x_2, \dots , x_N$ ($1 ≤ x_i ≤ N$) tako da proglasimo da se $i$ i $j$ nalaze u istom skupu particije ako i samo ako vrijedi da je $x_i = x_j$. Particiju iz prethodnog primjera mogli smo zadati nizom $1, 2, 1, 2, 3$, ali također i nizom poput $5, 1, 5, 1, 4$.</p>
+<p><em>Patricija</em> je djevojka koja u svom vlasništvu ima dvije particije skupa $\{1, 2, \dots , N\}$. Prva od tih particija zadana je nizom $a_1, a_2, \dots , a_N$, a druga nizom $b_1, b_2, \dots , b_N$. Patriciju zanima odgovor na sljedeće pitanje: koji je najmanji broj skupova koji tvore particiju skupa $\{1, 2, \dots , N\}$, ako na raspolaganju ima skupove navedenih dviju particija.</p>
+<p>U ovisnosti o zadanom broju $k ∈ \{0, 1, 2\}$ potrebno je napraviti sljedeće.</p>
+<ul>
+<li>Ako je $k = 0$, potrebno je pronaći odgovor na Patricijino pitanje.</li>
+<li>Ako je $k = 1$, dozvoljeno je promijeniti najviše jedan od danih $2N$ brojeva koji određuju particije. Potrebno je pronaći najmanji mogući odgovor na Patricijino pitanje nakon najviše jedne promjene. Drugim riječima, potrebno je <strong>minimizirati najmanji</strong> broj skupova koji tvore particiju.</li>
+<li>Ako je $k = 2$, dozvoljeno je promijeniti najviše jedan od danih $2N$ brojeva koji određuju particije. Potrebno je pronaći najveći mogući odgovor na Patricijino pitanje nakon najviše jedne promjene. Drugim riječima, potrebno je <strong>maksimizirati najmanji</strong> broj skupova koji tvore particiju.</li>
+</ul>
+<p>Napomenimo da kada je $k = 1$ ili $k = 2$, nova vrijednost promijenjenog broja mora biti između $1$ i $N$.</p>
+<p>Pomozite Patriciji te napravite program koji rješava $T$ ovakvih test primjera.</p></section>
+<section data-kind="input"><p>U prvom su retku brojevi $T$ i $k$, redom broj test primjera te parametar koji određuje vrstu zadatka.</p>
+<p>Slijede opisi $T$ test primjera.</p>
+<p>Svaki test primjer započinje prirodnim brojem $N$, veličinom particije.</p>
+<p>U sljedeća dva retka nalaze se nizovi $a_1, \dots , a_N$ te $b_1, \dots , b_N$ koji određuju particije.</p></section>
+<section data-kind="output"><p>Za svaki od $T$ test primjera u zasebni redak ispišite odgovor na traženo pitanje.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 0
+4
+1 1 2 3
+1 2 3 3
+7
+1 1 1 1 2 3 4
+1 2 3 4 4 4 4
+</pre>
+<pre data-kind="sample-output">2
+4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 1
+4
+1 1 2 3
+1 2 3 3
+4
+1 1 1 1
+1 2 3 3
+7
+1 1 1 1 2 3 4
+1 2 3 4 4 4 4
+</pre>
+<pre data-kind="sample-output">2
+1
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 2
+4
+1 1 2 3
+1 2 3 3
+4
+1 1 1 3
+1 2 3 3
+7
+1 1 1 2 3 4 5
+1 2 3 4 4 4 4
+</pre>
+<pre data-kind="sample-output">3
+3
+4
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Pojašnjenje prvog probnog primjera:</p>
+<p>Za prvi test primjer: Prvi niz određuje particiju na skupove $\{1, 2\}$, $\{3\}$ i $\{4\}$, a drugi na skupove $\{1\}$, $\{2\}$ i $\{3, 4\}$. Koristeći te skupove možemo napraviti particiju na dva skupa $\{1, 2\}$ i $\{3, 4\}$.</p>
+<p>Za drugi test primjer: Prvi niz određuje particiju na skupove $\{1, 2, 3, 4\}$, $\{5\}$, $\{6\}$ i $\{7\}$, a drugi na skupove $\{1\}$, $\{2\}$, $\{3\}$ i $\{4, 5, 6, 7\}$. Bilo koja od tih particija ujedno je i optimalna.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2024 &gt; Final Exam #2 1번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

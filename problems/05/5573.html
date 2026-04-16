@@ -1,0 +1,46 @@
+<article data-problem-id="5573" data-locale="ko">
+<h1 data-kind="title">5573. 산책</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 건강을 위해 산책을 하려고 한다.</p>
+<p>상근이가 사는 마을은 아래 그림과 같이 가로 방향 도로가 (H+1)개, 세로 방향 도로가 (W+1)개가 바둑판 모양으로 배치되어 있다. 상근이네 집은 가장 왼쪽 위 교차로에 있으며, 이곳에서 산책을 시작한다.</p>
+<p>(a,b)는 위쪽에서 a번째, 왼쪽에서 b번째에 있는 교차로이다. 예를 들어, 상근이네 집은 교차로 (1,1)에 있다.</p>
+<p><img alt="" src="./assets/5573/7f8ca89e-8eba-45da-a808-c31ae48dddfc.png"/></p>
+<p>상근이는 산책 경로가 매일 달라야 질리지 않고 산책을 할 수 있다고 생각한다. 따라서, (1,1)에서 (H,W)까지 H × W개 교차로에 오른쪽을 뜻하는 오 또는 아래를 뜻하는 아를 쓰고, 다음과 같은 규칙에 따라서 산책을 하기로 했다.</p>
+<p>교차로에 쓰여 있는 문자가 오라면, 이 문자를 지우고 아를 쓴다. 그 다음에 오른쪽으로 진행한다. 만약, 교차로에 쓰여 있는 문자가 아라면, 이 문자를 지우고 오를 쓴뒤, 아래로 진행한다.</p>
+<p>이렇게 산책을 하다가 가장 오른쪽이나 아래쪽 도로에 도착하면 산책을 종료한다.</p>
+<p>상근이는 이런 방법으로 산책을 계속 한다면, N번째 산책 경로가 어떻게 될지 궁금해졌다. H, W와 각 교차로에 써놓은 글자가 주어졌을 때, N번째 산책 경로를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 H, W, N이 주어진다. (1 ≤ H,W ≤ 1000, 1 ≤ N ≤ 10<sup>7</sup>)</p>
+<p>둘째 줄부터 H개 줄에는 W개 정수가 주어진다. 이 정수는 상근이가 교차로에 써 놓은 문자의 정보이다. 0은 아래쪽을 의미하는 '아', 1은 오른쪽을 의미하는 '오'이다.</p></section>
+<section data-kind="output"><p>N번째 산책에서 산책을 종료하는 교차로가 (i,j)라고 할 때, i와 j를 공백으로 구분하여 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4 3
+1 0 1 1
+0 1 0 0
+1 0 1 0
+</pre>
+<pre data-kind="sample-output">1 5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/5573/9e1101c8-580a-42c7-8593-84409d6f3b68.png"/></p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2008/2009 4번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: kyaryunha</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">散歩</h1>
+<section data-kind="description"><p>JOI町に住む太郎君は，ある日，健康増進のために散歩を日課にしようと思い立った．</p>
+<p>太郎君の住む JOI 町には，図のように，東西方向に走る (H + 1) 本の道路と，南北方向に走る (W + 1) 本の道路が碁盤目状に通っている．太郎君の家はもっとも北西の交差点にあり，ここから散歩を開始する．</p>
+<p>以降，北から a 番目，西から b 番目の交差点を (a, b) で表す．たとえば，太郎君の家がある交差点は (1, 1) である．</p>
+<p><img alt="" src="./assets/5573/a93f12cf-0fc1-4840-978a-d619d9b1710e"/></p>
+<p>図: JOI 町の図 (H = 3, W = 4 の場合)．図の上が北，左が西に対応する．</p>
+<p>太郎君は，散歩のルートが日々違ったほうが面白いと考えたので，(1, 1)から(H, W)までの H × W 個の交差点に，「東」または「南」の文字を書き，次のようなルールに従って毎日散歩を行うことにした．</p>
+<ul>
+<li>文字の書かれた交差点にいる場合，その交差点に書かれている文字が「東」なら「南」に，「南」なら「東」に文字を書き換え，もともと書かれていた文字の方角にある次の交差点まで進む．</li>
+<li>もっとも東やもっとも南の道路に到達したら散歩を終了する．</li>
+</ul>
+<p>この計画を考えた後，太郎君は，将来の散歩で自分がどのようなルートをたどることになるのかが気になった．太郎君のために，太郎君の N 回目の散歩のルートを予測するプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>1行目には，3つの正整数が空白区切りで書かれている．これらは，問題文中の3つの数値 H, W, N の値である．H, W, N はそれぞれ，1 ≤ H ≤ 1000, 1 ≤ W ≤ 1000, 1 5N ≤ 10000000 = 10<sup>7</sup> をみたす．2 行目から H + 1 行目には，それぞれ W 個の整数が空白区切りで書かれている．これらは，太郎君が最初に交差点に書いた文字の情報を表す．i + 1 行目の j 番目の整数が 0 なら，交差点 (i, j) に書かれた文字が「南」であることを，1 なら，交差点 (i, j) に書かれた文字が「東」であることを表す．</p></section>
+<section data-kind="output"><p>N 回目の散歩において太郎君が散歩を終了する交差点が (i, j) のとき，i と j をこの順に空白で区切って出力せよ．</p></section>
+<section data-kind="hint"><p><img alt="" src="./assets/5573/d5221bc8-3c37-4bf7-9abf-8878dae3cc0b"/></p></section>
+</section>
+</article>

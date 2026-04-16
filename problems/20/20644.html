@@ -1,0 +1,63 @@
+<article data-problem-id="20644" data-locale="en">
+<h1 data-kind="title">20644. Replication</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The ill-fated result of watching too many "do it yourself" engineering videos on the web, Farmer John has accidentally released a self-replicating robot on his farm!</p>
+<p>The farm can be represented by an $N\times N$ grid ($3\le N\le 1000$) where each grid cell is either empty or filled with rock, and all border squares are filled with rock. Some non-rock cells are designated as possible starting locations for the robot.</p>
+<p>Farmer John initially places the robot at one of the possible starting positions. In every hour that follows, all copies of the robot move in one coordinated mass in the same direction, either north, south, east, or west. After every $D$ hours ($1 \leq D \leq 10^9$), every copy of the robot replicates --- a robot at cell $(x,y)$ that replicates creates new copies in cells $(x+1,y)$, $(x-1,y)$, $(x,y+1)$, and $(x,y-1)$; the original robot remains at $(x,y)$. Over time, multiple robots might come to occupy the same cell.</p>
+<p>If moving or replicating would cause any of the robots to move into a rock, then all robots shut down immediately. Note that this implies that the robots must eventually shut down, due to the border of the farm being rock.</p>
+<p>Help the cows figure out the number of empty squares that could potentially at some point in time hold a robot.</p></section>
+<section data-kind="input"><p>The first line contains two space-separated integers $N$ and $D$. The next $N$ lines of input each contain $N$ characters. Each character is one of '.', 'S', or '#'. '.' and 'S' both represent empty cells, with 'S' denoting a possible starting position for the robot. '#' denotes a rock.</p>
+<p>All characters in the first and last row and first and last column are '#'.</p></section>
+<section data-kind="output"><p>An integer counting the number of cells that could at some point in time hold a robot.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 1
+##########
+#........#
+#S.......#
+#........#
+##########
+#S....S..#
+##########
+##########
+##########
+##########
+</pre>
+<pre data-kind="sample-output">15
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10 2
+##########
+#.#......#
+#.#......#
+#S.......#
+#.#......#
+#.#......#
+##########
+##########
+##########
+##########
+</pre>
+<pre data-kind="sample-output">28
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10 2
+##########
+#.S#.....#
+#..#.....#
+#S.......#
+#..#.....#
+#..#.....#
+##########
+##########
+##########
+##########
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2020-2021 Season &gt; USACO 2020 December Contest &gt; Gold 1번</p></section>
+</article>

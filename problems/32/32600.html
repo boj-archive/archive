@@ -1,0 +1,60 @@
+<article data-problem-id="32600" data-locale="en">
+<h1 data-kind="title">32600. Failing Factory</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The gigafactory for your new range of Battery-Assisted Postal Cars is finally up and running. This manufacturing plant is a highly complex facility, consisting of many individual steps, where the parts of each car are milled, stamped, welded, soldered, screwed, glued, assembled, tested, detailed, layered, painted, and cleaned. Every step is optimized to the tiniest detail, making them very complicated.</p>
+<p>As you are preparing for a visit from your main investor, alarm bells start going off. One of the steps failed, causing a cascade of failures across the factory! After hurriedly resolving the failures, panic creeps up to you: what if a failure happens during the visit of the investor?</p>
+<p>Currently, all processes in the factory are working, but your engineers determined that each of them has some independent probability of failing before the visit. As the visit is soon, there will be no time for any repairs, and as soon as a step fails, this will quickly halt all dependent steps as well.</p>
+<p>Thus, you decide to show only a single processing step of your factory, and specifically, the one with the smallest probability of failing. As an example, consider the second sample case. The probability that step $1$ fails is $0.72$, but step $2$ is slightly more stable with a failure probability of $0.6$. Thus, you show step $2$ to your investor, with a probability of $0.4$ that it will <em>not</em> fail.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with two integers $n$ and $m$ ($1 \leq n \leq 10^5$, $0 \leq m \leq 10^5$), the number of steps and the number of dependencies between steps.</li>
+<li>One line with $n$ floating point numbers $p$ ($0 \leq p \leq 1$), the individual failure probability of each step. Each probability is given in decimal form<sup>1</sup> with exactly three digits after the decimal point.</li>
+<li>$m$ lines, each with two integers $a$ and $b$ ($1 \leq a, b \leq n$, $a \neq b$), indicating that step $a$ depends on step $b$: failure of step $b$ will cause failure of step $a$. A direct dependency of one step on another occurs at most once. Cyclic dependencies are allowed.</li>
+</ul>
+<hr/>
+<p><sup>1</sup>When a floating-point number is written in decimal form, it is not in scientific notation.</p></section>
+<section data-kind="output"><p>For the step with the smallest probability of failing, output the probability that it will <em>not</em> fail.</p>
+<p>Your answer should have an <em>absolute</em> error of at most $10^{-200}$ or a <em>relative</em> error of at most $10^{-6}$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 2
+0.600 0.300
+1 2
+2 1
+</pre>
+<pre data-kind="sample-output">0.28
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 1
+0.300 0.600
+1 2
+</pre>
+<pre data-kind="sample-output">0.4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4 3
+0.999 0.994 0.998 0.996
+1 2
+2 3
+3 4
+</pre>
+<pre data-kind="sample-output">0.004
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4 4
+0.999 0.994 0.998 0.996
+1 2
+2 3
+3 4
+4 1
+</pre>
+<pre data-kind="sample-output">4.8e-11
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2024 F번</p><ul><li>문제를 만든 사람: Reinier Schmiermann</li></ul></section>
+</article>

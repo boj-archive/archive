@@ -1,0 +1,90 @@
+<article data-problem-id="4574" data-locale="ko">
+<h1 data-kind="title">4574. 스도미노쿠</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>스도쿠가 세계적으로 유행이 된 이후에, 비슷한 퍼즐이 매우 많이 나왔다. 게임 매거진 2009년 7월호에는 스도쿠와 도미노를 혼합한 게임인 스도미노쿠가 소개되었다. </p>
+<p>이 퍼즐은 스도쿠 규칙을 따른다. 스도쿠는 9×9 크기의 그리드를 1부터 9까지 숫자를 이용해서 채워야 한다. 스도쿠는 다음과 같은 조건을 만족하게 숫자를 채워야 한다.</p>
+<ul>
+<li>각 행에는 1부터 9까지 숫자가 하나씩 있어야 한다.</li>
+<li>각 열에는 1부터 9까지 숫자가 하나씩 있어야 한다.</li>
+<li>3×3크기의 정사각형에는 1부터 9가지 숫자가 하나씩 있어야 한다.</li>
+</ul>
+<p>스도미노쿠의 그리드에는 1부터 9까지 숫자가 쓰여져 있고, 나머지 72칸은 도미노 타일 36개로 채워야 한다. 도미노 타일은 1부터 9까지 서로 다른 숫자의 가능한 쌍이 모두 포함되어 있다. (1+2, 1+3, 1+4, 1+5, 1+6, 1+7, 1+8, 1+9, 2+3, 2+4, 2+5, ...) 1+2와 2+1은 같은 타일이기 때문에, 따로 구분하지 않는다. 도미노 타일은 회전 시킬 수 있다. 또, 3×3 크기의 정사각형의 경계에 걸쳐서 놓여질 수도 있다.</p>
+<p>왼쪽 그림은 퍼즐의 초기 상태를 나타내고, 오른쪽은 퍼즐을 푼 상태이다.</p>
+<p><img alt="" src="./assets/4574/3f524fbc-7a3a-4398-85ac-ac5b2d1f588d.png"/><img alt="" src="./assets/4574/dcc5cb55-7e49-4887-ad7b-22deb0e1fab6.png"/></p>
+<p>스도미노쿠의 퍼즐의 초기 상태가 주어졌을 때, 퍼즐을 푸는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스의 첫째 줄에는 채워져 있는 도미노의 개수 N이 주어진다. (10 ≤ N ≤ 35) 다음 N개 줄에는 도미노 하나를 나타내는 U LU V LV가 주어진다. U는 도미노에 쓰여 있는 한 숫자이고, LU는 길이가 2인 문자열로 U의 위치를 나타낸다. V와 LV는 도미노에 쓰여 있는 다른 숫자를 나타낸다. 도미노의 위치는 문제에 나와있는 그림을 참고한다. 입력으로 주어지는 도미노의 각 숫자 위치는 항상 인접해 있다.</p>
+<p>N개의 도미노의 정보가 주어진 다음 줄에는 채워져 있는 숫자의 위치가 1부터 9까지 차례대로 주어진다. 위치는 도미노의 위치를 나타낸 방법과 같은 방법으로 주어진다.</p>
+<p>모든 도미노와 숫자가 겹치는 경우는 없다.</p>
+<p>입력의 마지막 줄에는 0이 하나 주어진다.</p></section>
+<section data-kind="output"><p>각 퍼즐에 대해서, 스도쿠를 푼 결과를 출력한다. 항상 답이 유일한 경우만 입력으로 주어진다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10
+6 B2 1 B3
+2 C4 9 C3
+6 D3 8 E3
+7 E1 4 F1
+8 B7 4 B8
+3 F5 2 F6
+7 F7 6 F8
+5 G4 9 G5
+7 I8 8 I9
+7 C9 2 B9
+C5 A3 D9 I4 A9 E5 A2 C6 I1
+11
+5 I9 2 H9
+6 A5 7 A6
+4 B8 6 C8
+3 B5 8 B4
+3 C3 2 D3
+9 D2 8 E2
+3 G2 5 H2
+1 A2 8 A1
+1 H8 3 I8
+8 I3 7 I4
+4 I6 9 I7
+I5 E6 D1 F2 B3 G9 H7 C9 E5
+0
+</pre>
+<pre data-kind="sample-output">Puzzle 1
+872643195
+361975842
+549218637
+126754983
+738169254
+495832761
+284597316
+657381429
+913426578
+Puzzle 2
+814267593
+965831247
+273945168
+392176854
+586492371
+741358629
+137529486
+459683712
+628714935
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2011 Mid-Central Regional Programming Contest D번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: kipa00</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Su-domino-ku</h1>
+<section data-kind="description"><p>As if there were not already enough sudoku-like puzzles, the July 2009 issue of Games Magazine describes the following variant that combines facets of both sudoku and dominos. The puzzle is a form of a standard sudoku, in which there is a nine-by-nine grid that must be filled in using only digits 1 through 9. In a successful solution:</p>
+<ul>
+<li>Each row must contain each of the digits 1 through 9.</li>
+<li>Each column must contain each of the digits 1 through 9.</li>
+<li>Each of the indicated three-by-three squares must contain each of the digits 1 through 9.</li>
+</ul>
+<p>For a su-domino-ku, nine arbitrary cells are initialized with the numbers 1 to 9. This leaves 72 remaining cells. Those must be filled by making use of the following set of 36 domino tiles. The tile set includes one domino for each possible pair of unique numbers from 1 to 9 (e.g., 1+2, 1+3, 1+4, 1+5, 1+6, 1+7, 1+8, 1+9, 2+3, 2+4, 2+5, ...). Note well that there are not separate 1+2 and 2+1 tiles in the set; the single such domino can be rotated to provide either orientation. Also, note that dominos may cross the boundary of the three-by-three squares (as does the 2+9 domino in our coming example).</p>
+<p>To help you out, we will begin each puzzle by identifying the location of some of the dominos. For example, Figure 1 shows a sample puzzle in its initial state. Figure 2 shows the unique way to complete that puzzle.</p>
+<p><img alt="" src="./assets/4574/3f524fbc-7a3a-4398-85ac-ac5b2d1f588d.png"/><img alt="" src="./assets/4574/dcc5cb55-7e49-4887-ad7b-22deb0e1fab6.png"/></p></section>
+<section data-kind="input"><p>Each puzzle description begins with a line containing an integer N, for 10 ≤ N ≤ 35, representing the number of dominos that are initially placed in the starting configuration. Following that are N lines, each describing a single domino as U LU V LV. Value U is one of the numbers on the domino, and LU is a two-character string representing the location of value U on the board based on the grid system diagrammed in Figure 1. The variables V and LV representing the respective value and location of the other half of the domino. For example, our first sample input beings with a domino described as 6 B2 1 B3. This corresponds to the domino with values 6+1 being placed on the board such that value 6 is in row B, column 2 and value 1 in row B, column 3. The two locations for a given domino will always be neighboring.</p>
+<p>After the specification of the N dominos will be a final line that describes the initial locations of the isolated numbers, ordered from 1 to 9, using the same row-column conventions for describing locations on the board. All initial numbers and dominos will be at unique locations.</p>
+<p>The input file ends with a line containing 0.</p></section>
+<section data-kind="output"><p>For each puzzle, output an initial line identifying the puzzle number, as shown below. Following that, output the 9x9 sudoku board that can be formed with the set of dominos. There will be a unique solution for each puzzle.</p>
+<p> </p></section>
+</section>
+</article>

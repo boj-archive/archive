@@ -1,0 +1,39 @@
+<article data-problem-id="25442" data-locale="ko">
+<h1 data-kind="title">25442. 드문 곤충</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>블랑콘씨의 집 주위를 돌아다니는 $N$ 마리의 곤충이 있고, 각각 $0$에서 $N - 1$로 번호가 매겨져 있다. 각 곤충마다 자신이 속하는 <strong>종류</strong>가 있고, $0$ 이상 $10^9$ 이하인 정수로 표현된다. 복수의 곤충이 같은 종류에 속할 수 있다.</p>
+<p>곤충들을 종류에 따라 그룹으로 모아보기로 하자. <strong>가장 자주 나오는</strong> 곤충 종류 그룹의 크기는 가장 많은 수의 곤충이 속하는 그룹의 곤충 수이다. 비슷하게, <strong>가장 드문</strong> 곤충 종류 그룹의 크기는 가장 적은 수의 곤충이 속하는 그룹의 곤충 수이다.</p>
+<p>예를 들어, $11$ 마리의 곤충이 있고, 종류가 차례로 $[5, 7, 9, 11, 11, 5, 0, 11, 9, 100, 9]$라고 하자. 이 경우, <strong>가장 자주 나오는</strong> 곤충 종류 그룹의 크기는 $3$이다. 종류 $9$인 곤충의 그룹과 종류 $11$인 곤충의 그룹이 가장 자주 나오는 곤충 종류 그룹이며, 각각 $3$ 마리의 곤충으로 이루어져 있다. <strong>가장 드문</strong> 곤충 종류 그룹의 크기는 $1$이다. 종류 $7$, 종류 $0$, 종류 $100$인 곤충의 그룹에는 각각 $1$ 마리의 곤충이 속한다.</p>
+<p>블랑콘씨는 곤충의 종류를 알지 못한다. 곤충의 종류에 대한 정보를 알려주는 단추가 하나 달린 기계가 있다. 처음, 이 기계는 비어 있다. 기계를 이용하기 위해, 다음 세 가지 종류의 연산을 사용할 수 있다.</p>
+<ol>
+<li>곤충 한 마리를 기계 안에 넣는다.</li>
+<li>곤충 한 마리를 기계에서 빼낸다.</li>
+<li>기계의 단추를 누른다.</li>
+</ol>
+<p>각각의 연산은 최대 $40\,000$ 번 수행될 수 있다.</p>
+<p>단추가 눌려질 때마다, 이 기계는 현재 기계에 들어 있는 곤충들만 이용해서, 이 중 <strong>가장 자주 나오는</strong> 곤충 종류 그룹의 크기를 알려준다.</p>
+<p>당신이 할 일은 이 기계를 사용해서 블랑콘씨 집 주위의 $N$ 마리 곤충들 중 <strong>가장 드문</strong> 곤충 종류 그룹의 크기를 구하는 것이다. 덤으로, 어떤 서브태스크에서는, 특정한 명령이 실행되는 횟수에 따라 여러분의 점수가 결정된다 (자세한 내용은 Subtasks 참고).</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 \le N \le 2000$</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2022 &gt; Day 2 5번</p><ul><li>문제를 만든 사람: Hazem Issa</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Rarest Insects</h1>
+<section data-kind="description"><p>There are $N$ insects, indexed from $0$ to $N - 1$, running around Pak Blangkon's house. Each insect has a <strong>type</strong>, which is an integer between $0$ and $10^9$ inclusive. Multiple insects may have the same type.</p>
+<p>Suppose insects are grouped by type. We define the cardinality of the <strong>most frequent</strong> insect type as the number of insects in a group with the most number of insects. Similarly, the cardinality of the <strong>rarest</strong>insect type is the number of insects in a group with the least number of insects.</p>
+<p>For example, suppose that there are $11$ insects, whose types are $[5, 7, 9, 11, 11, 5, 0, 11, 9, 100, 9]$. In this case, the cardinality of the <strong>most frequent</strong> insect type is $3$. The groups with the most number of insects are type $9$ and type $11$, each consisting of $3$ insects. The cardinality of the <strong>rarest</strong> insect type is $1$. The groups with the least number of insects are type $7$, type $0$, and type $100$, each consisting of $1$ insect.</p>
+<p>Pak Blangkon does not know the type of any insect. He has a machine with a single button that can provide some information about the types of the insects. Initially, the machine is empty. To use the machine, three types of operations can be performed:</p>
+<ol>
+<li>Move an insect to inside the machine.</li>
+<li>Move an insect to outside the machine.</li>
+<li>Press the button on the machine.</li>
+</ol>
+<p>Each type of operation can be performed at most $40\,000$ times.</p>
+<p>Whenever the button is pressed, the machine reports the cardinality of the <strong>most frequent</strong> insect type, considering only insects inside the machine.</p>
+<p>Your task is to determine the cardinality of the <strong>rarest</strong> insect type among all $N$ insects in Pak Blangkon's house by using the machine. Additionally, in some subtasks, your score depends on the maximum number of operations of a given type that are performed (see Subtasks section for details).</p></section>
+</section>
+</article>

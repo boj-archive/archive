@@ -1,0 +1,56 @@
+<article data-problem-id="6125" data-locale="en">
+<h1 data-kind="title">6125. Treasure Cave</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Bessie's grandfather was a pirate who accumulated a great treasure chest of golden plunder. He hid the treasure chest in a cave that Bessie has recently discovered right on Farmer John's land! Just inside the cave's entrance she found a map that told her how to get the treasure.</p>
+<p>The cave has P passages (3 &lt;= P &lt;= 5,000) conveniently numbered 1..P. The entrance is passage 1; the treasure is located in some reachable passage T (2 &lt;= T &lt;= P), whose value is supplied. Passages are all approximately the same length; each one leads to a split where hitherto unexplored numbered passages take the inquisitive cow deeper underground. No passage appears as the split from more than one passage, and the map contains a total of NS splits (1 &lt;= NS &lt;= 5,000).</p>
+<p>Bessie wants to know both how far away from the entrance the treasure lies and also which passage numbers to take to get to the treasure.</p>
+<p>Consider the schematic representation of a cave shown below. Passage numbers are shown close to the passage they name. For this example, the treasure is at the end of passage number 7:</p>
+<pre>
+                   3/
+                   /
+                  +
+                 / \   /5
+               2/  4\ /
+           1   /     +
+          ----+      6\   #7    /11
+               \       \ /     /
+              13\       +     +
+                        8\ 10/ \
+                          \ /   \12
+                           +
+                           9\
+                             \</pre>
+<p>Bessie would have to traverse passages 1, 2, 4, 6, and 7 to get to the treasure, a total distance of 5 (which is simply the passage count).</p>
+<p>The input file includes a set of lines, each with a passage number N (1 &lt;= N &lt;= P) and the two passages (B1 and B2; 1 &lt;= B1 &lt;= P; 1 &lt;= B2 &lt;= P) that branch off from it. Some line in the input file will include passage number 1 and its two branches (for our example, passages 2 and 13; likewise, passage number 8 has two branches: 9 and 10).</p>
+<p>Tell Bessie how to get to the treasure.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: Line 1 contains three space-separated integers: P, NS, and T</li>
+<li>Lines 2..NS+1: Each line contains three space-separated integers: N, B1, and B2</li>
+</ul>
+<p> </p></section>
+<section data-kind="output"><ul>
+<li>Line 1: The distance D from the entrance to the treasure</li>
+<li>Lines 2..D+1: Line i+1 contains a single integer that is next passage Bessie takes to get to the treasure.</li>
+</ul>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">13 6 7
+6 7 8
+2 3 4
+10 11 12
+8 9 10
+1 2 13
+4 5 6
+</pre>
+<pre data-kind="sample-output">5
+1
+2
+4
+6
+7
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2008-2009 Season &gt; USACO US Open 2009 Contest &gt; Bronze 4번</p></section>
+</article>

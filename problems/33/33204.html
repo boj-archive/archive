@@ -1,0 +1,98 @@
+<article data-problem-id="33204" data-locale="en">
+<h1 data-kind="title">33204. Old Orhei</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Old Orhei (Orheiul Vechi) is a natural and historical complex located on a narrow bend of the Răut River. It consists of $N$ archaeological vestiges and $M$ <strong>one-way</strong> roads between some pairs of vestiges. Every road has a unique index between $1$ and $M$, defined by the input order in which it is given. Please refer to the <em>Examples</em> section for visualizing such a configuration.</p>
+<p>Recently an array left by the Cucuteni–Trypillia civilization was discovered by the local scientists. The array consists of $T$ integers with values between $1$ and $M$. In order to figure out the mystical meaning of this array, the new intern will be instructed to follow this procedure:</p>
+<p>At the beginning, the intern starts at some initial archaeological vestige. The other scientists start broadcasting to him a contiguous sub-array of the main array (first broadcasting the first element of the subarray, then the second one, and so on). The intern then changes his location depending on the following rules:</p>
+<ul>
+<li>If the intern can use the road indexed with the current broadcast number (in other words, the intern's current location is equal to the starting point of the corresponding road), the intern traverses it (goes to the end-point of the corresponding road).</li>
+<li>Otherwise the intern does nothing, and remains in his current location.</li>
+</ul>
+<p>With the occasion of the $8$-th European Junior Olympiad in Informatics, the local scientists have asked you to help them perform the following $Q$ queries:</p>
+<ul>
+<li>$1$ $L$ $R$ $S$ - the scientists want to know what will be the final location of the intern if initially he is located in the $S$-th vestige, and only the contiguous sub-array of the initial array which starts at index $L$ and ends at index $R$ is broadcasted.</li>
+<li>$2$ $i$ $K$ - the scientists override the $i$-th element of the array with the value $K$. The change is permanent. (In other words, the array changes so that $A_i = K$ after performing the query).</li>
+</ul>
+<p>Your task is to answer correctly to all the queries of type $1$.</p></section>
+<section data-kind="input"><p>The first line contains two space-separated integers $N$ and $M$, the number of archaeological vestiges and one-way roads.</p>
+<p>The next $M$ lines contain the description of the roads. In particular, line i will contain two space-separated numbers indicating that the $i$-th road starts in $X_i$ and ends in $Y_i$. There can exist roads for which $X_i = Y_i$ as well as pairs of roads for which $X_i = X_j$ , $Y_i = Y_j$ but $i \ne j$.</p>
+<p>The next line contains an integer $T$, the length of the found array.</p>
+<p>The next line contains $T$ space-separated integers $A_1 ,A_2, \dots ,A_T$, representing the array elements.</p>
+<p>The next line contains an integer $Q$, the number of queries.</p>
+<p>The next $Q$ lines contain the query description:</p>
+<ul>
+<li>$1$ $L$ $R$ $S$ for a query of type $1$.</li>
+<li>$2$ $i$ $K$ for a query of type $2$.</li>
+</ul></section>
+<section data-kind="output"><p>For each query of type $1$ output the answer on a separate line.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 ≤ N ≤ 50$</li>
+<li>$1 ≤ M,T,Q ≤ 10^5$</li>
+<li>$1 ≤ X ,Y ≤ N$</li>
+<li>$1 ≤ A ≤ M$</li>
+<li>$1 ≤ L ≤ R ≤ T$</li>
+<li>$1 ≤ S ≤ N$</li>
+<li>$1 ≤ i ≤ T$</li>
+<li>$1 ≤ K ≤ M$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 6
+1 2
+3 2
+4 2
+2 5
+5 1
+4 5
+6
+2 1 4 2 5 3
+3
+1 3 5 2
+1 3 5 2
+1 1 2 3
+</pre>
+<pre data-kind="sample-output">1
+1
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 3
+1 2
+2 3
+3 1
+4
+3 1 1 2
+4
+1 1 2 3
+2 2 2
+1 1 2 3
+1 1 4 2
+</pre>
+<pre data-kind="sample-output">2
+1
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 3
+1 1
+1 2
+1 2
+4
+1 1 2 3
+3
+1 1 2 1
+2 1 2
+1 1 2 1
+</pre>
+<pre data-kind="sample-output">1
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; European Junior Olympiad in Informatics &gt; eJOI 2024 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,73 @@
+<article data-problem-id="5559" data-locale="ko">
+<h1 data-kind="title">5559. JOI 깃발</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>일본 정보올림피아드 위원회는 일본 정보올림피아드(JOI)를 홍보하기 위해서 JOI로고를 모티브로 한 깃발을 만들었다. 깃발은 "좋은 깃발" 이어야 한다. "좋은 깃발"은 알파벳 J, O, I중 하나의 문자를 M행 N열 사각형 형태로 배치한 것으로, 아래 그림과 같이 배치되어 있는 곳이 깃발에 적어도 한 곳 있는 깃발이다.</p>
+<p><img alt="" src="./assets/5559/314a194e-3958-4361-83d5-763ef312f38b.png"/></p>
+<p>다음은 "좋은 깃발"의 예이다.</p>
+<p><img alt="" src="./assets/5559/6291d1b0-b63f-4b84-8f46-5e85787a3d7a.png"/></p>
+<p>다음은 "좋은 깃발"이 아닌 예이다.</p>
+<p><img alt="" src="./assets/5559/afa86527-e818-43e5-9cea-7600edeb1901.png"/></p>
+<p>일부 위치에는 이미 그 칸을 채울 문자가 정해져 있다. 이때, M, N이 주어졌을 때, 좋은 깃발을 만들 수 있는 방법의 수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 깃발의 크기 M과 N이 주어진다. (2 ≤ M, N ≤ 20)</p>
+<p>다음 M개 줄에는 깃발의 모양인 N개 문자가 주어진다. 각 문자는 J, O, I, ?중 하나이다. J, O, I인 경우에는 i행 j열 위치의 문자가 이미 그 문자로 정해져 있는 뜻이고, ?는 아직 정해져 있지 않다는 뜻이다.</p></section>
+<section data-kind="output"><p>첫째 줄에 "좋은 깃발"을 만들 수 있는 방법의 수를 100000으로 나눈 나머지를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3
+??O
+IIJ
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 2
+??
+??
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 3
+??I
+???
+O?J
+</pre>
+<pre data-kind="sample-output">53
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">5 4
+JOI?
+????
+????
+????
+?JOI
+</pre>
+<pre data-kind="sample-output">28218
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>예제 1의 경우 아래와 같이 좋은 깃발을 만들 수 있다.</p>
+<p><img alt="" src="./assets/5559/c5ea1d3c-5da6-46f4-acd0-ead8ae777f2e.png"/></p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2010/2011 예선 6번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">JOI 旗 (JOI Flag)</h1>
+<section data-kind="description"><p>オリンピック日本委員会では，今年の日本情報オリンピック (JOI) を宣伝するために， JOI のロゴをモチーフにした旗を作ることになった． 旗は「良い旗」でなければならない． 「良い旗」とは，アルファベットの J, O, I のいずれかの文字を，縦 M 行，横 N 列の長方形状に並べたもので， J, O, I が以下の図のように (すなわち，J の右隣に O が，その J の下隣に I が) 並んでいる箇所が旗の少なくとも 1 か所にあるものである．</p>
+<p><img alt="" src="./assets/5559/314a194e-3958-4361-83d5-763ef312f38b.png"/></p>
+<p>以下の図に，「良い旗」の例を 2 つ示す．</p>
+<p><img alt="" src="./assets/5559/6291d1b0-b63f-4b84-8f46-5e85787a3d7a.png"/></p>
+<p>以下の図に，「良い旗」ではない例を 2 つ示す．</p>
+<p><img alt="" src="./assets/5559/afa86527-e818-43e5-9cea-7600edeb1901.png"/></p>
+<p>いま M, N の値，および旗の一部の場所について J, O, I のどの文字にするかが決まっており，入力としてその情報が与えられる． 考えられる「良い旗」は何通りあるかを計算し，その数を 100000 (=10<sup>5</sup>) で割った余りを出力するプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は 1 + M 行からなる．</p>
+<p>1 行目には旗の大きさを表す 2 つの整数 M, N (2 ≦ M ≦ 20, 2 ≦ N ≦ 20) が空白で区切られて書かれている．</p>
+<p>1 + i 行目 (1 ≦ i ≦ M) には，N 文字からなる文字列が書かれている． 各文字は J, O, I, ? のいずれかであり， j 文字目 (1 ≦ j ≦ N) が J, O, I のいずれかである場合は i 行 j 列の場所の文字がそれぞれ J, O, I に決まっていること， ? である場合はまだ決まっていないことを表す．</p></section>
+<section data-kind="output"><p>考えられる「良い旗」の個数を 100000 (=10<sup>5</sup>) で割った余りを 1 行で出力せよ．</p></section>
+<section data-kind="hint"><p>入力例 1 においては，以下の図の 4 通りの「良い旗」が考えられる．</p>
+<p><img alt="" src="./assets/5559/c5ea1d3c-5da6-46f4-acd0-ead8ae777f2e.png"/></p>
+<p>入力例 4 においては，「良い旗」は 2428218 通り考えられるので，それを 100000 (=10<sup>5</sup>) で割った余りである 28218 を出力する．</p></section>
+</section>
+</article>

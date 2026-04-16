@@ -1,0 +1,224 @@
+<article data-problem-id="3874" data-locale="en">
+<h1 data-kind="title">3874. Matrix Calculator</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Dr. Jimbo, an applied mathematician, needs to calculate matrices all day for solving his own problems. In his laboratory, he uses an excellent application program for manipulating matrix expressions, however, he cannot use it outside his laboratory because the software consumes much of resources. He wants to manipulate matrices outside, so he needs a small program similar to the excellent application for his handheld computer.</p>
+<p>Your job is to provide him a program that computes expressions of matrices.</p>
+<p>Expressions of matrices are described in a simple language. Its syntax is shown in Table J.1. Note that even a space and a newline have meaningful roles in the syntax.</p>
+<p>Table J.1: Syntax in BNF (a newline is denoted by <code>NL</code>)</p>
+<pre>
+program            ::= assignment | program assignment
+assignment         ::= var "=" expr "." NL
+var                ::= "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H"
+                     | "I" | "J" | "K" | "L" | "M" | "N" | "O" | "P"
+                     | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X"
+                     | "Y" | "Z"
+expr               ::= term | expr "+" term | expr "-" term
+term               ::= factor | term "*" factor
+factor             ::= primary | "-" factor
+primary            ::= inum | var | matrix | "(" expr ")"
+                     | indexed-primary | transposed-primary
+indexed-primary    ::= primary "(" expr "," expr ")"
+transposed-primary ::= primary "’"
+matrix             ::= "[" row-seq "]"
+row-seq            ::= row | row-seq ";" row
+row                ::= expr | row " " expr
+inum               ::= digit | inum digit
+digit              ::= "0" | "1" | "2" | "3" | "4"
+                     | "5" | "6" | "7" | "8" | "9"</pre>
+<p>The start symbol of this syntax is <code>program</code> that is defined as a sequence of <code>assignments</code> in Table J.1. Each <code>assignment</code> has a variable on the left hand side of an equal symbol (“<code>=</code>”) and an expression of matrices on the right hand side followed by a period and a newline (<code>NL</code>). It denotes an assignment of the value of the expression to the variable. The variable (<code>var</code> in Table J.1) is indicated by an uppercase Roman letter. The value of the expression (<code>expr</code>) is a matrix or a scalar, whose elements are integers. Here, a scalar integer and a 1 × 1 matrix whose only element is the same integer can be used interchangeably.</p>
+<p>An expression is one or more terms connected by “<code>+</code>” or “<code>-</code>” symbols. A term is one or more factors connected by “<code>*</code>” symbol. These operators (“<code>+</code>”, “<code>-</code>”, “<code>*</code>”) are left associative.</p>
+<p>A factor is either a primary expression (<code>primary</code>) or a “<code>-</code>” symbol followed by a factor. This unary operator “<code>-</code>” is right associative.</p>
+<p>The meaning of operators are the same as those in the ordinary arithmetic on matrices: Denoting matrices by <code>A</code> and <code>B</code>, <code>A + B</code>, <code>A − B</code>, <code>A * B</code>, and <code>−A</code> are defined as the matrix sum, difference, product, and negation. The sizes of <span>A</span> and <span>B</span> should be the same for addition and subtraction. The number of columns of <span>A</span> and the number of rows of <span>B</span> should be the same for multiplication.</p>
+<p>Note that all the operators <code>+</code>, <code>−</code>, <code>*</code> and unary − represent computations of addition, subtraction, multiplication and negation modulo <code>M</code> = 2<sup>15</sup> = 32768, respectively. Thus all the values are nonnegative integers between 0 and 32767, inclusive. For example, the result of an expression 2 − 3 should be 32767, instead of −1.</p>
+<p><code>inum</code> is a non-negative decimal integer less than <code>M</code>.</p>
+<p><code>var</code> represents the matrix that is assigned to the variable <code>var</code> in the most recent preceding assignment statement of the same variable.</p>
+<p><code>matrix</code> represents a mathematical matrix similar to a 2-dimensional array whose elements are integers. It is denoted by a <code>row-seq</code> with a pair of enclosing square brackets. <code>row-seq</code> represents a sequence of <code>row</code>s, adjacent two of which are separated by a semicolon. <code>row</code> represents a sequence of expressions, adjacent two of which are separated by a space character.</p>
+<p>For example, <code>[1 2 3;4 5 6]</code> represents a matrix \(\begin{pmatrix}  1&amp;2&amp;3  \\  4&amp;5&amp;6  \end{pmatrix}\). The first row has three integers separated by two space characters, i.e. “1 2 3”. The second row has three integers, i.e. “4 5 6”. Here, the <code>row-seq</code> consists of the two rows separated by a semicolon. The matrix is denoted by the <code>row-seq</code> with a pair of square brackets.</p>
+<p>Note that elements of a row may be matrices again. Thus the nested representation of a matrix may appear. The number of rows of the value of each expression of a <code>row</code> should be the same, and the number of columns of the value of each <code>row</code> of a <code>row-seq</code> should be the same.</p>
+<p>For example, a matrix represented by <code>[[1 2 3;4 5 6] [7 8;9 10] [11;12];13 14 15 16 17 18]</code> is \(\begin{pmatrix} 1&amp;2&amp;3&amp;7&amp;8&amp;11 \\ 4&amp;5&amp;6&amp;9&amp;10&amp;12 \\ 13&amp;14&amp;15&amp;16&amp;17&amp;18 \end{pmatrix}\). The sizes of matrices should be consistent, as mentioned above, in order to form a well-formed matrix as the result. For example, <code>[[1 2;3 4] [5;6;7];6 7 8]</code> is not consistent since the first row “<code>[1 2;3 4] [5;6;7]</code>” has two matrices (2 × 2 and 3 × 1) whose numbers of rows are different. <code>[1 2;3 4 5]</code> is not consistent since the number of columns of two rows are different.</p>
+<p>The multiplication of 1 × 1 matrix and m × n matrix is well-defined for arbitrary m &gt; 0 and n &gt; 0, since a 1 × 1 matrices can be regarded as a scalar integer. For example, <code>2*[1 2;3 4]</code> and <code>[1 2;3 4]*3</code> represent the products of a scalar and a matrix \(2 * \begin{pmatrix} 1&amp;2 \\ 3&amp;4 \end{pmatrix} = \begin{pmatrix} 2&amp;4 \\ 6&amp;8 \end{pmatrix}\) and \(\begin{pmatrix} 1&amp;2 \\ 3&amp;4 \end{pmatrix} * 3 = \begin{pmatrix} 3&amp;6 \\ 9&amp;12 \end{pmatrix}\). <code>[2]*[1 2;3 4]</code> and <code>[1 2;3 4]*[3]</code> are also well-defined similarly. An indexed-primary is a primary expression followed by two expressions as indices. The first index is 1 × k integer matrix denoted by (i<sub>1</sub> i<sub>2</sub> ··· i<sub>k</sub>), and the second index is 1 × <sub>ℓ</sub> integer matrix denoted by (j<sub>1</sub> j<sub>2</sub> ··· j<sub>ℓ</sub>). The two indices specify the submatrix extracted from the matrix which is the value of the preceding primary expression. The size of the submatrix is k× and whose (a, b)-element is the (i<sub>a</sub>, j<sub>b</sub>)-element of the value of the preceding primary expression. The way of indexing is one-origin, i.e., the first element is indexed by 1.</p>
+<p>For example, the value of <code>([1 2;3 4]+[3 0;0 2])([1],[2])</code> is equal to 2, since the value of its primary expression is a matrix <code>[4 2;3 6]</code>, and the first index <code>[1]</code> and the second <code>[2]</code> indicate the (1, 2)-element of the matrix. The same integer may appear twice or more in an index matrix, e.g., the first index matrix of an expression <code>[1 2;3 4]([2 1 1],[2 1])</code> is <code>[2 1 1]</code>, which has two 1’s. Its value is \(\begin{pmatrix} 4&amp;3 \\ 2&amp;1 \\ 2&amp;1 \end{pmatrix}\).</p>
+<p>A <code>transposed-primary</code> is a primary expression followed by a single quote symbol (“<code>’</code>”), which indicates the transpose operation. The transposed matrix of an m × n matrix A = (a<sub>ij</sub>) (i = 1,...,m and j = 1,...,n) is the n × m matrix B = (b<sub>ij</sub>) (i = 1,...,n and j = 1,...,m), where b<sub>ij</sub> = a<sub>ji</sub>. For example, the value of <code>[1 2;3 4]’</code> is \(\begin{pmatrix} 1&amp;3 \\ 2&amp;4 \end{pmatrix}\).</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, followed by a line containing a zero. Each dataset has the following format.</p>
+<pre>
+n
+program</pre>
+<p>n is a positive integer, which is followed by a program that is a sequence of single or multiple lines each of which is an assignment statement whose syntax is defined in Table J.1. n indicates the number of the assignment statements in the program. All the values of <code>var</code>s are undefined at the beginning of a program.</p>
+<p>You can assume the following:</p>
+<ul>
+<li>1 ≤ n ≤ 10,</li>
+<li>the number of characters in a line does not exceed 80 (excluding a newline),</li>
+<li>there are no syntax errors and semantic errors (e.g., reference of undefined <code>var</code>),</li>
+<li>the number of rows of matrices appearing in the computations does not exceed 100, and</li>
+<li>the number of columns of matrices appearing in the computations does not exceed 100.</li>
+</ul></section>
+<section data-kind="output"><p>For each dataset, the value of the expression of each assignment statement of the program should be printed in the same order. All the values should be printed as non-negative integers less than <code>M</code>.</p>
+<p>When the value is an m × n matrix A = (a<sub>ij</sub>) (i = 1,...,m and j = 1,...,n), m lines should be printed. In the k-th line (1 ≤ k ≤ m), integers of the k-th row, i.e., a<sub>k1</sub>,...,a<sub>kn</sub>, should be printed separated by a space.</p>
+<p>After the last value of a dataset is printed, a line containing five minus symbols ’-----’ should be printed for human readability.</p>
+<p>The output should not contain any other extra characters.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+A=[1 2 3;4 5 6].
+1
+A=[[1 2 3;4 5 6] [7 8;9 10] [11;12];13 14 15 16 17 18].
+3
+B=[3 -2 1;-9 8 7].
+C=([1 2 3;4 5 6]+B)(2,3).
+D=([1 2 3;4 5 6]+B)([1 2],[2 3]).
+5
+A=2*[1 2;-3 4]'.
+B=A([2 1 2],[2 1]).
+A=[1 2;3 4]*3.
+A=[2]*[1 2;3 4].
+A=[1 2;3 4]*[3].
+2
+A=[11 12 13;0 22 23;0 0 33].
+A=[A A';--A''' A].
+2
+A=[1 -1 1;1 1 -1;-1 1 1]*3.
+A=[A -A+-A;-A'([3 2 1],[3 2 1]) -A'].
+1
+A=1([1 1 1],[1 1 1 1]).
+3
+A=[1 2 -3;4 -5 6;-7 8 9].
+B=A([3 1 2],[2 1 3]).
+C=A*B-B*A+-A*-B-B*-A.
+3
+A=[1 2 3 4 5].
+B=A'*A.
+C=B([1 5],[5 1]).
+3
+A=[-11 12 13;21 -22 23;31 32 -33].
+B=[1 0 0;0 1 0;0 0 1].
+C=[(A-B) (A+B)*B (A+B)*(B-A)([1 1 1],[3 2 1]) [1 2 3;2 1 1;-1 2 1]*(A-B)].
+3
+A=[11 12 13;0 22 23;0 0 33].
+B=[1 2].
+C=------A((((B))),B)(B,B)''''''.
+2
+A=1+[2]+[[3]]+[[[4]]]+2*[[[[5]]]]*3.
+B=[(-[([(-A)]+-A)])].
+8
+A=[1 2;3 4].
+B=[A A+[1 1;0 1]*4;A+[1 1;0 1]'*8 A+[1 1;0 1]''*12].
+C=B([1],[1]).
+C=B([1],[1 2 3 4]).
+C=B([1 2 3 4],[1]).
+C=B([2 3],[2 3]).
+A=[1 2;1 2].
+D=(A*-A+-A)'(A'(1,[1 2]),A'(2,[1 2])).
+0
+</pre>
+<pre data-kind="sample-output">1 2 3
+4 5 6
+-----
+1 2 3 7 8 11
+4 5 6 9 10 12
+13 14 15 16 17 18
+-----
+3 32766 1
+32759 8 7
+13
+0 4
+13 13
+-----
+2 32762
+4 8
+8 4
+32762 2
+8 4
+3 6
+9 12
+2 4
+6 8
+3 6
+9 12
+-----
+11 12 13
+0 22 23
+0 0 33
+11 12 13 11 0 0
+0 22 23 12 22 0
+0 0 33 13 23 33
+11 0 0 11 12 13
+12 22 0 0 22 23
+13 23 33 0 0 33
+-----
+3 32765 3
+3 3 32765
+32765 3 3
+3 32765 3 32762 6 32762
+3 3 32765 32762 32762 6
+32765 3 3 6 32762 32762
+32765 3 32765 32765 32765 3
+32765 32765 3 3 32765 32765
+3 32765 32765 32765 3 32765
+-----
+1 1 1 1
+1 1 1 1
+1 1 1 1
+-----
+1 2 32765
+4 32763 6
+32761 8 9
+8 32761 9
+2 1 32765
+32763 4 6
+54 32734 32738
+32752 32750 174
+32598 186 32702
+-----
+1 2 3 4 5
+1 2 3 4 5
+2 4 6 8 10
+3 6 9 12 15
+4 8 12 16 20
+5 10 15 20 25
+5 1
+25 5
+-----
+32757 12 13
+21 32746 23
+31 32 32735
+1 0 0
+0 1 0
+0 0 1
+32756 12 13 32758 12 13 32573 32588 180 123 62 32725
+21 32745 23 21 32747 23 32469 32492 276 28 33 15
+31 32 32734 31 32 32736 32365 32396 372 85 32742 32767
+-----
+11 12 13
+0 22 23
+0 0 33
+1 2
+11 12
+0 22
+-----
+40
+80
+-----
+1 2
+3 4
+1 2 5 6
+3 4 3 8
+9 2 13 14
+11 12 3 16
+1
+1 2 5 6
+1
+3
+9
+11
+4 3
+2 13
+1 2
+1 2
+32764 32764
+32764 32764
+-----
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2010 in Tokyo J번</p></section>
+</article>

@@ -1,0 +1,150 @@
+<article data-problem-id="34206" data-locale="ko">
+<h1 data-kind="title">34206. 로봇</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span></header>
+<section data-kind="description"><p>수직선 위 서로 다른 위치에 $N$개의 점프대가 설치되어 있다. $i$번 점프대는 고정된 위치 $X_i$와 초기 점프 파워 $P_i$를 가진다. 당신은 이 수직선 위의 어떤 위치에 로봇을 놓을 것이다.</p>
+<p>로봇은 다음과 같은 규칙에 따라 움직인다:</p>
+<ul>
+<li>로봇이 위치한 지점에 점프대가 없을 경우, 로봇은 왼쪽으로 $1$만큼 이동한다. 이 과정에서 $1$의 시간이 소요된다.</li>
+<li>로봇이 위치한 지점에 점프대가 있을 경우, 로봇은 즉시 점프대를 작동시켜 오른쪽으로 점프대의 파워만큼 이동한다. 점프 후 점프대의 파워는 기존의 두 배로 증가한다. 이 과정에서 $1$의 시간이 소요된다.</li>
+</ul>
+<p>예를 들어, $N = 2$개의 점프대가 다음과 같이 설치되어 있다고 하자.</p>
+<table>
+<tbody>
+<tr>
+<th>점프대 번호</th>
+<th>위치 $X_i$</th>
+<th>초기 파워 $P_i$</th>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$2$</td>
+<td>$2$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$5$</td>
+<td>$3$</td>
+</tr>
+</tbody>
+</table>
+<p>로봇이 초기 위치 $S = 3$에서 출발하여 $T = 7$만큼의 시간 동안 이동하는 과정은 다음과 같다.</p>
+<table>
+<tbody>
+<tr>
+<th>시간 ($T$)</th>
+<th>로봇 위치</th>
+<th>설명</th>
+<th>점프대 상태</th>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$3$</td>
+<td>초기 위치에서 시작한다.</td>
+<td>$P_1 = 2$, $P_2 = 3$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$2$</td>
+<td>점프대가 없으므로 왼쪽으로 $1$칸 이동했다.</td>
+<td>$P_1 = 2$, $P_2 = 3$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$4$</td>
+<td>위치 $2$에 있는 $1$번 점프대를 작동시켜 오른쪽으로 $2$만큼 점프했다.</td>
+<td>$P_1 = 4$, $P_2 = 3$</td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>$3$</td>
+<td>점프대가 없으므로 왼쪽으로 $1$칸 이동했다.</td>
+<td>$P_1 = 4$, $P_2 = 3$</td>
+</tr>
+<tr>
+<td>$4$</td>
+<td>$2$</td>
+<td>점프대가 없으므로 왼쪽으로 $1$칸 이동했다.</td>
+<td>$P_1 = 4$, $P_2 = 3$</td>
+</tr>
+<tr>
+<td>$5$</td>
+<td>$6$</td>
+<td>위치 $2$에 있는 $1$번 점프대를 작동시켜 오른쪽으로 $4$만큼 점프했다.</td>
+<td>$P_1 = 8$, $P_2 = 3$</td>
+</tr>
+<tr>
+<td>$6$</td>
+<td>$5$</td>
+<td>점프대가 없으므로 왼쪽으로 $1$칸 이동했다.</td>
+<td>$P_1 = 8$, $P_2 = 3$</td>
+</tr>
+<tr>
+<td>$7$</td>
+<td>$8$</td>
+<td>위치 $5$에 있는 $2$번 점프대를 작동시켜 오른쪽으로 $3$만큼 점프했다.</td>
+<td>$P_1 = 8$, $P_2 = 6$</td>
+</tr>
+</tbody>
+</table>
+<p>$Q$개의 정수 쌍 $(S_j , T_j )$ ($1 ≤ j ≤ Q$)이 주어진다. 각 쌍에 대해, 로봇이 위치 $S_j$에서 출발하여 정확히 $T_j$의 시간이 지난 후 도달하게 되는 위치를 구하는 프로그램을 작성하라.</p>
+<p>로봇의 위치는 서로 <strong>독립적</strong>으로 계산되어야 하며, 항상 점프대의 초기 상태에서 시작한다. 즉, 각 경우마다 로봇은 수직선 위에 단 하나 존재하며, 점프대의 파워는 입력에서 주어진 초깃값으로부터 다시 시작한다.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 $N$이 주어진다.</p>
+<p>다음 $N$개의 줄에 걸쳐 $N$개의 정수 쌍이 주어진다. 이 중 $i$ ($1 ≤ i ≤ N$)번째 줄에는 $X_i$와 $P_i$가 공백을 사이에 두고 주어진다.</p>
+<p>다음 줄에는 $Q$가 주어진다.</p>
+<p>다음 $Q$개의 줄에 걸쳐 $Q$개의 정수 쌍이 주어진다. 이 중 $j$ ($1 ≤ j ≤ Q$)번째 줄에는 $S_j$와 $T_j$가 공백을 사이에 두고 주어진다.</p></section>
+<section data-kind="output"><p>$Q$개의 줄을 출력한다. 이 중 $j$ ($1 ≤ j ≤ Q$)번째 줄에는 로봇이 $S_j$에서 출발하여 정확히 $T_j$의 시간이 지난 후 도달하는 위치를 출력한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>주어지는 모든 수는 정수이다.</li>
+<li>$1 ≤ N ≤ 300\, 000$</li>
+<li>$−10^{17} ≤ X_1 &lt; X_2 &lt; \dots &lt; X_N ≤ 10^{17}$</li>
+<li>$1 ≤ P_i ≤ 10^{17}$ ($1 ≤ i ≤ N$)</li>
+<li>$1 ≤ Q ≤ 300\, 000$</li>
+<li>$−10^{17} ≤ S_j ≤ 10^{17}$, $1 ≤ T_j ≤ 10^{17}$ ($1 ≤ j ≤ Q$)</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+2 2
+5 3
+7
+3 1
+3 2
+3 3
+3 4
+3 5
+3 6
+3 7
+</pre>
+<pre data-kind="sample-output">2
+4
+3
+2
+6
+5
+8
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+-3 3
+2 2
+11 6
+4
+1 6
+6 12
+11 3
+9 4
+</pre>
+<pre data-kind="sample-output">-1
+2
+15
+5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; 한국정보올림피아드 &gt; KOI 2025 2차대회 &gt; 중등부 3번</p><ul><li>문제를 만든 사람: kyo20111</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

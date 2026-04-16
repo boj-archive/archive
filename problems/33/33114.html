@@ -1,0 +1,40 @@
+<article data-problem-id="33114" data-locale="en">
+<h1 data-kind="title">33114. Count DFS Tree</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are currently studying a tree traversal algorithm called the Depth First Search (DFS). Suppose you have a rooted tree of $n$ nodes (numbered from $1$ to $n$) with a depth of $K$ (numbered from $1$ to $K$). The root (the node at depth $1$) is located at node $1$. <strong>All leaves are located at the same depth</strong>, that is, at depth $K$. Node $i$ has an array of children nodes $c_i$, which could be empty if $i$ is a leaf node. The pseudocode of the algorithm is presented as follows.</p>
+<pre>
+DFS(u, depth):
+  let res be an empty array
+  append depth to res
+
+  for each v in c[u]:
+    let D be an array initialized with DFS(v, depth + 1)
+    for each x in D:
+      append x to res
+
+return res
+</pre>
+<p>Consider the trees in the following illustration. The return values of <code>DFS(1, 1)</code> for the tree on the left and the tree on the right are $[1, 2, 3, 3, 3]$ and $[1, 2, 3, 2, 3]$, respectively.</p>
+<p><img alt="" src="./assets/33114/f5bae1e9-844b-46ee-a954-08599c4869ac"/></p>
+<p>Denote $f_K(n)$ as the number of <strong>distinct</strong> return values of <code>DFS(1, 1)</code> across all trees consisting of $n$ nodes and all leaves are located in depth $K$. You are given $M$ integers: $A_1, A_2, \dots , A_M$. Determine the value of $f_K(A_1) \times f_K(A_2) \times \cdots \times f_K(A_M)$. As the answer can be very large, find the answer modulo $998\, 244\, 353$.</p></section>
+<section data-kind="input"><p>The first line consists of two integers $K$ $M$ ($1 ≤ K, M ≤ 100\, 000$).</p>
+<p>The following line consists of $M$ integers $A_i$ ($K ≤ A_i ≤ 200\, 000$).</p></section>
+<section data-kind="output"><p>Output a single integer representing the value of $f_K(A_1) \times f_K(A_2) \times \cdots \times f_K(A_M)$ modulo $998\, 244\, 353$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2
+5 6
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">100000 1
+200000
+</pre>
+<pre data-kind="sample-output">269130693
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Indonesia National Contest &gt; INC 2024 I번</p></section>
+</article>

@@ -1,0 +1,73 @@
+<article data-problem-id="2835" data-locale="ko">
+<h1 data-kind="title">2835. 인기도 조사</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>최근에 상근이가 살고 있는 나라에서는 인구 조사가 있었다. 사실 이번 인구 조사의 진짜 이유는 바로 텔레비전 인기도 조사이다.</p>
+<p>각 사람이 텔레비전을 시청한 시간은 아래와 같은 형식이다.</p>
+<p>HH:MM:SS - HH:NN:SS</p>
+<p>앞 시간은 그 사람이 텔레비전을 시청하기 시작한 시간이며, 다음 시간은 시청을 마친 시간이다. 사람들은 그 구간의 가장 처음과 마지막 초에도 텔레비전을 시청한다. 만약, 어떤 사람이 자정이 넘기 전(23:45:30) 에 텔레비전을 시작했다면, 다음날 텔레비전 시청을 종료한다. (01:15:00)</p>
+<p>모든 데이터를 수집했고, 이제 이 데이터를 분석하려고 한다.</p>
+<p>어떤 초의 인기도는 그 초에 티비를 보고 있던 사람의 수로 나타낼 수 있다. 또, 구간의 인기도는 구간에 포함되는 초의 인기도의 합을 그 구간의 길이로 나눈 값이다.</p>
+<p>Q개의 구간이 주어졌을 때, 그 구간의 인기도를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 상근이가 살고 있는 나라의 국민의 수 N이 주어진다. (N ≤ 100,000)</p>
+<p>다음 N개 줄에는 각 사람이 티비를 시청한 구간이 문제에서 설명한 대로 주어진다. (0 ≤ HH ≤ 23, 0 ≤ MM ≤ 59, 0 ≤ SS ≤ 59)</p>
+<p>다음 줄에는 인기도를 조사하려고 하는 구간의 수 Q가 주어진다. (Q ≤ 100,000)</p>
+<p>다음 Q개 줄에는 인기도를 구하려고 하는 구간이 같은 형식으로 주어진다.</p></section>
+<section data-kind="output"><p>총 Q개의 구간에 대해서 각 구간의 인기도를 출력한다. 정답과의 오차는 최대 10<sup>-6</sup>까지 허용한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+00:00:00 - 00:00:01
+00:00:01 - 00:00:03
+00:00:00 - 00:00:02
+00:00:05 - 00:00:09
+00:00:06 - 00:00:06
+5
+00:00:00 - 00:00:03
+00:00:07 - 00:00:09
+00:00:06 - 00:00:06
+00:00:05 - 00:00:09
+00:00:00 - 00:00:09
+</pre>
+<pre data-kind="sample-output">2.0000000000
+1.0000000000
+2.0000000000
+1.2000000000
+1.4000000000
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+00:00:00 - 10:00:00
+10:00:00 - 00:00:00
+01:01:01 - 02:02:02
+4
+00:00:00 - 23:59:59
+23:59:59 - 23:59:58
+23:59:59 - 23:59:59
+08:34:43 - 12:22:17
+</pre>
+<pre data-kind="sample-output">1.0424074074
+1.0424074074
+1.0000000000
+1.0000732332
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2011 &gt; Croatian Olympiad in Informatics 2011 2번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">TELKA</h1>
+<section data-kind="description"><p>Recently there was a population census in Mirko's country. Along with numerous other data that was being collected, very important part was the data about television ratings. </p>
+<p>Each of the N citizens provided two timestamps in the following format: </p>
+<p>HH:MM:SS – HH:MM:SS </p>
+<p>The first timestamp describes the time of the day when citizen started watching television, and the second one the time when that citizen stopped watching. Citizen also watched television during the first and the last second of the given interval. Note that it is possible to start watching before midnight, eg., at 23:45:30, and not finish until the next day, eg., at 01:15:00. </p>
+<p>After all the data has been collected, statisticians are gathered in order to analyse it. </p>
+<p>We define the popularity of some second as the total number of citizens that were watching television during that second. Furthermore, the popularity of the given time interval is defined as the sum of popularities of seconds contained within that interval, divided by the length of the interval. </p>
+<p>Calculate the popularities of the Q given time intervals that are of special interest to the statisticians. </p></section>
+<section data-kind="input"><p>The first line of input contains integer N (N ≤ 100 000), the number of citizens. </p>
+<p>The following N lines each contain two timestamps given by that citizen, in the format described above (0 ≤ HH ≤ 23, 0 ≤ MM ≤ 59, 0 ≤ SS ≤ 59). </p>
+<p>In the following line there is an integer Q (Q ≤ 100 000), describing the number of time intervals that statisticians are interested in. </p>
+<p>The following Q lines contain time intervals in the same format as above.</p></section>
+<section data-kind="output"><p>For each of the Q given intervals, output it's popularity in seperate line. </p>
+<p>Solution will be accepted if apsolute or relative error is at most 10<sup>-6</sup>. </p></section>
+</section>
+</article>

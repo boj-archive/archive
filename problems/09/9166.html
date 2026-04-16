@@ -1,0 +1,155 @@
+<article data-problem-id="9166" data-locale="en">
+<h1 data-kind="title">9166. And Now For Something Completely Different!</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Bart and Lisa Simpson have many chores, but they don't always do them well. So their father began keeping score, giving them credit only if a chore was done right. After a month, he showed them his record keeping.</p>
+<table>
+<tbody>
+<tr>
+<td colspan="7" rowspan="1">Assigned chores for first month</td>
+<td> </td>
+<td colspan="2" rowspan="1">Chores done correctly</td>
+</tr>
+<tr>
+<td>Bart</td>
+<td>Bart</td>
+<td>Bart</td>
+<td>Lisa</td>
+<td>Lisa</td>
+<td>Lisa</td>
+<td>Bart</td>
+<td> </td>
+<td>Bart</td>
+<td>Lisa</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td> </td>
+<td>75.00%</td>
+<td>66.67%</td>
+</tr>
+</tbody>
+</table>
+<p>This showed that Bart had done 3 out of 4 chores correctly and Lisa had done 2 out of 3 chores correctly. Then for a second month, Bart and Lisa did chores and the record keeping looked like this:</p>
+<table>
+<tbody>
+<tr>
+<td colspan="9" rowspan="1">Assigned chores for second month</td>
+<td> </td>
+<td colspan="2" rowspan="1">Chores done correctly</td>
+</tr>
+<tr>
+<td>Bart</td>
+<td>Bart</td>
+<td>Lisa</td>
+<td>Lisa</td>
+<td>Lisa</td>
+<td>Lisa</td>
+<td>Lisa</td>
+<td>Lisa</td>
+<td>Lisa</td>
+<td> </td>
+<td>Bart</td>
+<td>Lisa</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td> </td>
+<td>50.00%</td>
+<td>42.86%</td>
+</tr>
+</tbody>
+</table>
+<p>The father made the following chart to support the hypothesis that Bart was doing the most chores:</p>
+<table>
+<tbody>
+<tr>
+<td> </td>
+<td>Month1</td>
+<td>Month2</td>
+<td>Computation</td>
+<td>Total</td>
+</tr>
+<tr>
+<td>Bart</td>
+<td>75.00%</td>
+<td>50.00%</td>
+<td>125.00 / 234.53</td>
+<td>53.30%</td>
+</tr>
+<tr>
+<td>Lisa</td>
+<td>66.67%</td>
+<td>42.86%</td>
+<td>109.53 / 234.53</td>
+<td>46.70%</td>
+</tr>
+</tbody>
+</table>
+<p>Lisa looked at the tables then said "No no no, that's not right, I've done more." Bart pointed at the statistics and said, "Numbers don't lie." Lisa said, "But look, I've done 5 chores and you've only done 4. You just look good because you always run away before somebody asks you to do something. The total should give me 55% of the total chores done right." Bart laughed and ran away. Now Lisa needs your help to show the unfairness of these chore evaluations. She wants a program which computes the averages over the entire dataset and displays where the before and after averages support the opposite hypothesis than would be indicated by considering the total dataset. To be fair, she only wants to consider record keeping times when both she and Bart have chores assigned both before and after the record keeping.</p>
+<p> </p></section>
+<section data-kind="input"><p>The first line of each test case contains one integer N (2 ≤ N ≤ 50000) the number of chore records. Each of the next N lines in each test case contains either "Bart" or "Lisa" followed by an integer, 0 or 1. The name shows who was assigned a chore, and the integer is a value of 1 if it was done correctly, or a 0 if it was not. Both Bart and Lisa will have chores assigned to them in each dataset. Input ends when N = 0.</p>
+<p> </p></section>
+<section data-kind="output"><p>Write on the first line of the output for each test case, the test case number, and the number of chores correctly performed by Bart (CB) and Lisa (CL) in the following format:</p>
+<p>Case &lt;case number&gt;: Bart did &lt;CB&gt; and Lisa did &lt;CL&gt;</p>
+<p>If Bart and Lisa do the same number of chores over the entire dataset, there is no trend to oppose. In that case, print "Bart and Lisa accomplished same number of chores".</p>
+<p>If Bart and Lisa do a different number of chores over the entire dataset, determine if there are any places in the dataset where taking the averages of all results before and after a record keeping break would produce results which would indicate a trend opposing the trend over the entire dataset. If there are no such cases, print on the next line, "Simpson's paradox not detected". Otherwise, print on the next line "Trend measured in 2 parts is reversed" and on every following line print the following:</p>
+<p>After chore &lt;chore number&gt;: &lt;B<sub>Before</sub>&gt;% &lt;L<sub>Before</sub>&gt;% &lt;B<sub>After</sub>&gt;% &lt;L<sub>After</sub>&gt;%</p>
+<p>where B<sub>Before</sub> is Bart's correctly performed chore percentage before the record keeping, L<sub>Before</sub> is Lisa's correctly performed chore percentage before the recordkeeping, B<sub>After</sub> is Bart's correctly performed chore percentage after the first record keeping until the end of the dataset, and L<sub>After</sub> is Lisa's correctly performed chore percentage after the first record keeping until the end of the dataset. Note that chores are numbered from 1 to N in order of appearance in the dataset. All percentages must be rounded to the nearest .0001. Print a blank line between the outputs for two consecutive test cases.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">16
+Bart 1
+Bart 0
+Bart 1
+Lisa 0
+Lisa 1
+Lisa 1
+Bart 1
+Bart 0
+Bart 1
+Lisa 0
+Lisa 1
+Lisa 1
+Lisa 0
+Lisa 1
+Lisa 0
+Lisa 0
+2
+Lisa 1
+Bart 1
+2
+Lisa 0
+Bart 1
+0
+</pre>
+<pre data-kind="sample-output">Case 1: Bart did 4 and Lisa did 5
+Trend measured in 2 parts is reversed
+After chore 4: 66.6667% 0.0000% 66.6667% 55.5556%
+After chore 5: 66.6667% 50.0000% 66.6667% 50.0000%
+After chore 7: 75.0000% 66.6667% 50.0000% 42.8571%
+
+Case 2: Bart did 1 and Lisa did 1
+Bart and Lisa accomplished same number of chores
+
+Case 3: Bart did 1 and Lisa did 0
+Simpson's paradox not detected
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Clarification: Because Lisa wants a program which “displays where the before and after averages support the opposite hypothesis than would be indicated by considering the total dataset”, then any averages which, after rounding, are printed as equal must be disregarded.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Pacific Northwest Regional &gt; 2006 Pacific Northwest Region Programming Contest H번</p></section>
+</article>

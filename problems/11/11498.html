@@ -1,0 +1,60 @@
+<article data-problem-id="11498" data-locale="ko">
+<h1 data-kind="title">11498. 홀수 싸이클</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>최근에 유능한 학생 홍준이는 일반적인 무방향성 그래프에서는 어려운 문제 몇 개가 홀수 싸이클이 없을 경우 다항 시간안에 해결되는 것을 알게 되었다. 방향성 그래프에서 같은지도 확인하기 위해 그의 지도교수 백준과 함께 관련 연구를 하기로 했다. 연구의 첫 목표는 방향성 그래프에서 홀수 싸이클이 있는지 확인하는 것이다. 홍준이가 찾은 알고리즘은 연구실에서 성능이 좋기로 인정을 받지만, 더욱 더 효율 좋은 알고리즘을 찾고 싶어한다. 그를 도와 아주 아주 성능좋은 방향성 그래프에서 홀수 싸이클을 찾는 알고리즘을 찾자. 홀수 싸이클이 존재한다면 존재 유무 뿐만아니라 싸이클이 "어떤" 싸이클이 존재하는지도 찾아내자.</p>
+<p>G를 자기 루프와 중복 간선 없는 단순 방향성 그래프라고 하자. 어떤 두 정점 v, w가 G에 있다고 할 때, v에서 w로 가는 경로를 (u<sub>1</sub>, u<sub>2</sub>, … ,u<sub>l</sub>)라 하자. 이때, u<sub>i</sub>들은 서로 다르고, u<sub>1</sub> = v, u<sub>l</sub> = w이고, 1이상 l 미만인 모든 i에 대해 u<sub>i</sub>에서 u<sub>i+1</sub>로 가는 방향성 간선이 존재한다. 만약 l ≥ 2이고 u<sub>l</sub>에서 u<sub>1</sub>으로 가는 방향성 간선이 존재한다면, 이를 싸이클이라고 한다. 홀수 싸이클이란 싸이클 중에서 길이 l이 홀수인 싸이클을 의미한다. 아래 &lt;그림 1&gt;을 참고하자.</p>
+<p><img alt="" src="./assets/11498/ece414e4-c706-43af-8aaf-a52896355813.png"/><br/>
+&lt;그림 1&gt; 단순 방향성 그래프들</p></section>
+<section data-kind="input"><p>입력의 첫 줄에는 테스트케이스 수를 나타내는 자연수 T가 입력으로 주어진다. 이어서 각 테스트케이스마다 첫 줄에는 정점의 개수를 나타내는 자연수 N과 간선의 수를 나타내는 자연수 M이 주어진다. 정점의 번호는 1부터 N까지 매겨져있고, N ≤ 100,000, M ≤ 1,000,000이다. 이후 M개의 줄에는 단순 방향성 그래프의 간선들이 주어진다. 만약 v w가 주어졌다면 v번 정점에서 w번 정점으로 가는 방향성 간선이 있다는 뜻이다.</p></section>
+<section data-kind="output"><p>각 테스트케이스에 대해서 홀수 싸이클이 없으면 -1을 출력하고, 있다면 1을 출력한 뒤 싸이클의 크기, 싸이클에 있는 정점 번호들을 방문 순서대로 줄로 구분하여 출력한다. 싸이클에 있는 정점 번호들이 서로 달라야 됨에 유의하자.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+3 3
+2 3
+2 1
+1 3
+3 4
+2 3
+3 2
+1 2
+1 3
+3 4
+2 1
+2 3
+1 3
+3 2
+8 9
+1 2
+2 3
+3 4
+4 1
+5 6
+6 7
+7 8
+8 5
+5 8
+</pre>
+<pre data-kind="sample-output">-1
+-1
+1
+3
+2
+1
+3
+-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2015 F번</p><ul><li>문제를 번역한 사람: myungwoo</li><li>데이터를 추가한 사람: kcm1700</li><li>데이터를 만든 사람: ainta, baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Odd Cycle</h1>
+<section data-kind="description"><p>Recently, a smart student SeoJin realized that not a few hard problems for general undirected graphs are polynomially solvable for graphs that have no cycles of odd length. Wondering whether or not the same follows for directed graphs, she made up her mind to start a study on the subject under the supervision of HyeongSeok, a distinguished scholar in this field. Her first research finding is effective recognition of the directed graphs without odd cycles, i.e., an algorithm for determining if a given directed graph has a cycle of odd length. Still, she is promoting utmost efficiency in recognizing her class of graphs. In order to help her, you are going to write an ultra-efficient program that determines the existence of an odd cycle in a directed graph and report an arbitrary odd cycle, if any. </p>
+<p>Let G be a simple directed graph having no self-loops or multiple edges. For any two vertices v and w of G, a (directed) path from v to w in G is a sequence (u<sub>1</sub>, u<sub>2</sub>, … ,u<sub>l</sub>) of distinct vertices of G such that u<sub>1</sub> = v, u<sub>l</sub> = w, and u<sub>i</sub> is adjacent to u<sub>i+1</sub> in G for all i ∈ {1, … , l − 1}. If l ≥ 2 and u<sub>l</sub> is adjacent to u<sub>1</sub>, the sequence is called a (directed) cycle. An odd cycle refers to a cycle of odd length, where the length of a cycle is simply the number of edges of the cycle. Refer to Figure 1 for illustrative examples.</p>
+<p><img alt="" src="./assets/11498/ece414e4-c706-43af-8aaf-a52896355813.png"/></p>
+<p>(a) There is no cycle. (b) There is no odd cycle. (c) There is an odd cycle (2,1,3).</p>
+<p>Figure 1. Simple directed graphs.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases, where the positive integer T is given in the first line of the input, followed by the description of each test case. The first line of a test case contains two positive integers n and m, respectively, indicating the numbers of vertices and directed edges in a simple directed graph, in which we assume n ≤ 100,000 and m ≤ 1,000,000. The vertices are indexed 1 to n. In the following 5lines, each line contains two integers v and w, which represent a directed edge from vertex v to vertex w. The two integers given in a single line are always separated by a space.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. For each test case, the first line must contain an integer indicating whether the given directed graph has an odd cycle. If yes, the integer must be 1; otherwise -1. When and only when the first line is 1, it must be followed by the description of an arbitrary odd cycle of the input graph. A cycle is described by a single line containing an integer l, representing its length, followed by l lines containing, one by one, the vertices encountered when we traverse the cycle starting from an arbitrary vertex. Note that the vertices of the cycle must be distinct.</p></section>
+</section>
+</article>

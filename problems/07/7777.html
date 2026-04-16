@@ -1,0 +1,46 @@
+<article data-problem-id="7777" data-locale="ko">
+<h1 data-kind="title">7777. 병원</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>선영이는 대형 병원에서 사용하는 인사 관리 프로그램을 만들고 있다. 가장 먼저 만들고 있는 부분은 직원들의 휴가 관리 프로그램이다.</p>
+<p>병원에서 일하는 간호사는 두 종류가 있다. 일반 간호사는 입원해 있는 환자를 간호하는 간호사이고, 특수 간호사는 "수술 간호사", "간호부장"과 같이 특별히 맡은 자리가 있는 간호사이다.</p>
+<p>일반 간호사가 휴가를 갔을 때는 다른 간호사가 그 간호사의 업무를 대신해 주면 되기 때문에, 큰 문제가 생기지 않는다. 하지만, 특수 간호사는 반드시 대체자가 있어야지만 휴가를 갈 수 있다. 따라서, 모든 특수 간호사는 자신을 대체할 수 있는 간호사의 목록을 가지고 있다. 만약, 대체 간호사도 특수 간호사인 경우에는 그 대체 간호사도 대체할 간호사를 찾아야 한다. 가끔, 특수 간호사는 대체를 할 수 없어서 휴가를 갈 수 없는 경우도 있다.</p>
+<p>아래와 같은 예를 보자. 이 병원에는 총 일곱 명의 간호사가 있다. Alice, Bob, Clara, Dona, Emma는 특수 간호사이고, Fiona, Gloria는 일반 간호사이다. 누가 누구를 대체할 수 있는지는 아래 그림에 화살표로 나타나있다. (A에서 B로 가는 화살표는 A가 B를 대체할 수 있다는 의미)</p>
+<p><img alt="" src="./assets/7777/ff68fd42-c46a-474a-81d0-704747c16e6a.png"/></p>
+<p>위의 예제에서 Dona와 Emma는 휴가를 절대로 갈 수 없다. 그 이유는 서로가 서로를 대체하기 때문에, 한 명이 휴가를 갔을 때, 휴가를 가지 않은 한 사람이 두 업무를 동시에 맡을 수 없기 때문이다. Alice, Bob, Clara는 휴가에 갈 수 있다. 하지만, Gloria는 동시에 Bob과 Clara를 대체할 수 없기 때문에, Bob과 Clara는 동시에 휴가를 갈 수 없다.</p>
+<p>간호사의 정보가 주어졌을 때, 휴가를 절대로 갈 수 없는 간호사와 휴가를 갈 수는 있지만, 동시에 휴가를 갈 수 없는 간호사의 쌍을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 간호사의 수 n과 특수 간호사의 수 k가 주어진다. 간호사 1번부터 k번까지는 특수 간호사, k+1번부터 n번까지는 일반 간호사이다. (1 ≤ k &lt; n ≤ 1000)</p>
+<p>다음 k개 줄에는 가능한 대체 정보가 주어진다. (i+1)번째 줄의 첫 번째 숫자는 i번 간호사를 대체할 수 있는 간호사의 수 d<sub>i</sub>이다. 다음 d<sub>i</sub>개의 숫자는 그 간호사를 대체할 수 있는 간호사의 번호이다. 전체 리스트의 길이는 10,000을 넘지 않는다.</p></section>
+<section data-kind="output"><p>첫째 줄에 절대로 휴가를 갈 수 없는 간호사의 수를 출력하고, 다음 줄에는 그러한 간호사의 번호를 모두 출력한다.</p>
+<p>다음 줄에는 휴가를 갈 수는 있지만, 동시에 휴가를 갈 수 없는 간호사 쌍의 수를 출력한다. 만약, 쌍의 수가 10,000보다 작거나 같다면, 다음 줄부터 한 줄에 하나씩 그러한 쌍을 출력한다. (쌍 (A,B)와 (B,A)는 같은 쌍이다)</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 5
+2 6 7
+1 7
+2 2 7
+1 5
+1 4
+</pre>
+<pre data-kind="sample-output">2
+4 5
+3
+2 3
+2 7
+3 7
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2012 H번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Hospital</h1>
+<section data-kind="description"><p>You are writing a personnel management tool for a large hospital. One of the problems is managing the vacation plans of employees.</p>
+<p>There are two types of nurses working in the hospital: staﬀ nurses continuously take care of the patients and special nurses ﬁll special positions like “surgical nurse” or “nurse supervisor”. When a staﬀ nurse goes on vacation, nothing critical happens, because other nurses will do her work. But when special nurse goes on vacation, she must be substituted. For every special nurse there is a list of nurses, who can substitute her. If the substituting nurse is a special nurse too, then some third nurse must substitute her as well, and so on. Sometimes it is impossible for special nurse to go on vacation, because there is no sequence of substitutions, after that all special nurse positions are ﬁlled.</p>
+<p>Consider the following example. There are seven nurses in a hospital. Alice, Bob, Clara, Dona and Emma are special nurses, Fiona and Gloria are staﬀ nurses. They can substitute each other according to the following scheme (arrow from A to B means A can substitute B):</p>
+<p><img alt="" src="./assets/7777/ff68fd42-c46a-474a-81d0-704747c16e6a.png"/></p>
+<p>In this example, Dona and Emma cannot go on vacation, because if one of them does, another cannot ﬁll both positions. Alice, Bob and Clara can go on vacation, but Bob and Clara cannot do it at the same time, because Gloria cannot substitute them both simultaneously.</p>
+<p>Your task is to ﬁnd all nurses who cannot go on vacation, and all pairs of nurses, such that both can go on vacation, but not in the same time.</p></section>
+<section data-kind="input"><p>The ﬁrst line of the input ﬁle contains two integer numbers n and k — the total number of nurses and number of special nurses. Nurses 1 ... k are special nurses, and nurses k + 1 ... n are staﬀ nurses (1 ≤ k &lt; n ≤ 1000). Next k lines contain the lists of possible substitutions. The ﬁrst number in (i+1)-th line is d<sub>i</sub> — the number of nurses, who can substitute i-th nurse. Following d<sub>i</sub> numbers in the same line are the indices of substituting nurses. The total length of all lists does not exceed 10 000.</p></section>
+<section data-kind="output"><p>First output the number of nurses who cannot go on vacation. Then output their indices.</p>
+<p>After that, output the number of pairs of nurses, such that both can go on vacation, but not at the same time. Finally, if the number of such pairs is not greater then 10 000, output all these pairs (pairs (A, B) and (B, A) are considered equal).</p></section>
+</section>
+</article>

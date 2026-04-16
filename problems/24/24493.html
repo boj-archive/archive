@@ -1,0 +1,46 @@
+<article data-problem-id="24493" data-locale="en">
+<h1 data-kind="title">24493. Cereal 2</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer John's cows like nothing more than cereal for breakfast! In fact, the cows have such large appetites that they will each eat an entire box of cereal for a single meal.</p>
+<p>The farm has recently received a shipment with $M$ different types of cereal $(2\le M\le 10^5)$. Unfortunately, there is only one box of each cereal! Each of the $N$ cows $(1\le N\le 10^5)$ has a favorite cereal and a second favorite cereal. When given a selection of cereals to choose from, a cow performs the following process:</p>
+<ol>
+<li>If the box of her favorite cereal is still available, take it and leave.</li>
+<li>Otherwise, if the box of her second-favorite cereal is still available, take it and leave.</li>
+<li>Otherwise, she will moo with disappointment and leave without taking any cereal.</li>
+</ol>
+<p>Find the minimum number of cows that go hungry if you permute them optimally. Also, find any permutation of the $N$ cows that achieves this minimum.</p></section>
+<section data-kind="input"><p>The first line contains two space-separated integers $N$ and $M.$</p>
+<p>For each $1\le i\le N,$ the $i$-th line contains two space-separated integers $f_i$ and $s_i$ ($1\le f_i,s_i\le M$ and $f_i\neq s_i$) denoting the favorite and second-favorite cereals of the $i$-th cow.</p></section>
+<section data-kind="output"><p>Print the minimum number of cows that go hungry, followed by any permutation of $1\ldots N$ that achieves this minimum. If there are multiple permutations, any one will be accepted.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 10
+2 1
+3 4
+2 3
+6 5
+7 8
+6 7
+7 5
+5 8
+</pre>
+<pre data-kind="sample-output">1
+1
+3
+2
+8
+4
+6
+5
+7
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In this example, there are $8$ cows and $10$ types of cereal.</p>
+<p>Note that we can effectively solve for the first three cows independently of the last five, since they share no favorite cereals in common.</p>
+<p>If the first three cows choose in the order $[1,2,3]$, then cow $1$ will choose cereal $2$, cow $2$ will choose cereal $3$, and cow $3$ will go hungry.</p>
+<p>If the first three cows choose in the order $[1,3,2]$, then cow $1$ will choose cereal $2$, cow $3$ will choose cereal $3$, and cow $2$ will choose cereal $4$; none of these cows will go hungry.</p>
+<p>Of course, there are other permutations that result in none of the first three cows going hungry. For example, if the first three cows choose in the order $[3,1,2]$ then cow $3$ will choose cereal $2$, cow $1$ will choose cereal $1$, and cow $2$ will choose cereal $3$; again, none of cows $[1,2,3]$ will go hungry.</p>
+<p>It can be shown that out of the last five cows, at least one must go hungry.</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2021-2022 Season &gt; USACO 2022 January Contest &gt; Silver 3번</p></section>
+</article>

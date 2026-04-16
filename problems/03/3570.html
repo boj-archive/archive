@@ -1,0 +1,48 @@
+<article data-problem-id="3570" data-locale="en">
+<h1 data-kind="title">3570. KINA Is Not Abbreviation</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>When introducing new terms consisting of several words, it is useful to use abbreviations. An <em>abbreviation</em> is a word that consists of the first letters of several consecutive words.</p>
+<p>An abbreviation is called <em>unambiguous</em> if the following two conditions are satisfied:</p>
+<ul>
+<li>It corresponds to exactly one sequence of words in a given text (although this sequence can appear in the text more than once);</li>
+<li>It does not appear in the text by itself.</li>
+</ul>
+<p>For example, in the text “<code>A recursive acronym KINA means "KINA is not abbreviation"</code>”, strings “<code>ARA</code>” and “<code>K</code>” are unambiguous abbreviations, strings “<code>A</code>” and “<code>KINA</code>” are ambiguous abbreviations, and strings “<code>RAA</code>” and “<code>KNA</code>” are not abbreviations.</p>
+<p>To introduce an abbreviation in a text, it is placed in parentheses right after the sequence of words it corresponds to. Future occurrences of this sequence of words can be replaced by the abbreviation. In the example text above, introduction of the abbreviation “<code>K</code>” produces the following text: “<code>A recursive acronym KINA (K) means "K is not abbreviation"</code>”.</p>
+<p>If two occurrences of a sequence of words overlap, only one of them can be replaced by the abbreviation. Words in a sequence are separated by one or more non-alphabetic characters. Comparison of words is case-insensitive. For example, “<code>i18n</code>” is an occurrence of the word sequence “<code>I n</code>”.</p>
+<p>The <em>effectiveness</em> of an abbreviation is the decrease in the number of letters after introduction of this abbreviation. Only letters are taken into account; spaces, parentheses and all other non-alphabetical characters do not count.</p>
+<p>Given a text, find an unambiguous abbreviation with the maximum effectiveness.</p></section>
+<section data-kind="input"><p>The input file contains a text with at most 4 000 characters. The text contains only characters with ASCII codes 32 (space) to 126 (“<code>~</code>”), 13 (carriage return), and 10 (line feed).</p></section>
+<section data-kind="output"><p>If there is no unambiguous abbreviation with positive effectiveness, then the output file should contain the single number 0.</p>
+<p>Otherwise, the first line of the output file should contain the effectiveness of the optimal abbreviation. The second line should contain the unambiguous abbreviation itself. If there are multiple unambiguous abbreviations with the maximum effectiveness, output any one of them.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">This problem name is &quot;KINA is not abbreviation&quot;.
+Once again: KINA is not abbreviation.
+</pre>
+<pre data-kind="sample-output">11
+NA
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">To be or not to be: that is the question.
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">Here is the chorus of the song &quot;Jingle Bells&quot;:
+Jingle bells, jingle bells,
+Jingle all the way;
+Oh what fun it is to ride
+In a one-horse open sleigh.
+</pre>
+<pre data-kind="sample-output">16
+JB
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first example, the optimal abbreviations are “<code>NA</code>” and “<code>INA</code>”.</p>
+<p>In the third example, the optimal abbreviations are “<code>JB</code>” and “<code>BJ</code>”.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 2008 K번</p></section>
+</article>

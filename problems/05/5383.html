@@ -1,0 +1,80 @@
+<article data-problem-id="5383" data-locale="ko">
+<h1 data-kind="title">5383. 안녕! 난 루피! 장래에 해적왕이 될 사내다!</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>안녕! 난 몽키 D. 루피라고 해! 해적왕이 될 남자지! 우리는 며칠 전에 드디어 전설의 보물 원피스가 숨겨진 섬을 표시해 둔 보물지도를 손에 넣었어! 원피스가 뭐냐고? 에이 참, 그것도 모르다니... 전설의 해적왕 골 D. 로저가 숨겨놓은 보물이라구! 여튼, 이 보물지도를 보고 우리는 그 섬이 어딘지 찾아가야 해!</p>
+<p>보물섬이 위치해 있는 해안은 아주 작은 섬들이 굉장히 많이 있다고 들었어. 그래서 섬을 하나하나 뒤져보는 건 너무 오래 걸린다구! 그런데 이 보물지도 좀 이상해. 보통 생각하는 조감 시점의 보물지도가 아니라, 보물섬의 정상에서 바닷가를 바라보았을 때 어떤 섬들이 보이는지만 그려놓았어. 이건 워낙에 그 바다가 위험천만하고 재해가 많이 일어나서였나 봐.</p>
+<p><img alt="" src="./assets/5383/1ca40acf-8023-4d39-b296-3165072c5196.png"/></p>
+<p>예를 들면 왼쪽 그림이 실제 섬들의 위치이고, 오른쪽이 보물지도야. 보물지도에서 왼쪽에 그려진 섬은 실제로도 보물섬의 정상에서 바라보았을 때 왼쪽에 있다는 뜻이야. 그런데 그림을 그린 사람이 실력이 형편없었는지 두 섬이 떨어진 거리는 실제 보는 것과 차이가 심하다고 해. 게다가 이 해안이 안개까지 짙어서 실제로 안개에 가려서 보이지 않은 섬들은 그려지지도 않았어. 다행히 시력은 좋아서 180도 전방을 다 그려냈고, 섬마다 정확한 표식을 해 놓아서 그 섬이 어떤 섬인지는 확실히 알 수 있어.</p>
+<p>만약 보물섬이 Rummet이었다고 치자면, Rummet에서 동쪽을 바라보았을 때 첫 번째 보물지도처럼 왼쪽부터 Wisket, Ginnet, Vinnet 섬 순으로 보일 것이고, 아니면 Liquorel, Cidrel 섬들이 보일 수도 있어. 아까 말했듯이 안개 때문에 몇몇 섬들이 그려지지 않은데다가, 실제로 볼 때 이 섬들 사이의 거리와 지도상에 그려진 거리는 아주 다르고 들쑥날쑥하지?</p>
+<p>하지만 우리는 이제 보물지도뿐 아니라 그 해안에 어떤 섬이 있는지를 아주 정확히 나타내는 조감 시점의 지도도 찾았어! 이 지도들을 갖고 보물섬이 어딘지 찾아내서 기필코 해적왕이 되고 말 거야! 보물섬을 찾아낼 수 있겠어?</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 테스트 케이스의 개수가 주어져. 각 테스트 케이스는 다음과 같은 형식으로 이루어져 있어.</p>
+<ul>
+<li>첫 번째 줄에 섬의 개수를 나타내는 정수 n이 주어져. (1 ≤ n ≤ 125,000)</li>
+<li>이어서 N개의 줄에 각 섬의 좌표가 정수 x<sub>i</sub>와 y<sub>i</sub>가 주어져. (0 &lt; x<sub>i</sub>, y<sub>i</sub> &lt; 2<sup>29</sup>) i+1번째 줄은 섬 T<sub>i</sub>의 좌표야.</li>
+<li>이어서 하나의 줄에, 이 바다에서 해결해야 할 문제 개수 k가 주어져. 각 문제는 다음과 같은 형식으로 이루어져 있어.
+	<ul>
+<li>첫 번째 줄에 정보의 개수 m이 주어져. (0 ≤ m ≤ 10,000)</li>
+<li>이어서 m개의 줄에 두 정수 l, r이 주어져. (1 ≤ l, r ≤ n, l ≠ r) 이건 보물지도에서 섬 T<sub>l</sub>이 섬 T<sub>r</sub>보다 왼쪽에 그려졌다는 뜻이야.</li>
+</ul>
+</li>
+</ul>
+<p>어떤 바닷가든지, 동일한 x좌표를 가진 두 섬은 존재하지 않고, 동일한 y좌표를 가진 두 섬도 존재하지 않아. 그리고 어떠한 세 섬도 일직선상에 있지 않아.</p></section>
+<section data-kind="output"><p>각 문제마다 다음과 같이 정답을 출력하면 돼.</p>
+<p>보물섬일 가능성이 있는 섬들의 번호를 오름차순으로 한 줄에 하나씩 출력해.</p>
+<p>마지막 줄에는 정수 0을 하나 출력해.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+9
+28 34
+32 30
+12 29
+27 22
+42 23
+18 18
+5 14
+26 12
+34 5
+1
+4
+1 2
+1 9
+2 9
+4 5
+</pre>
+<pre data-kind="sample-output">6
+7
+8
+0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>주어진 입력 예제는 문제 설명에서 보여준 지도를 나타낸 예제이다. 주어진 정보로 추측할 수 있는 보물섬들은 Rummet, Alet, Schnaphpsum이다.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2011 C번</p><ul><li>문제를 번역한 사람: kks227</li><li>문제의 오타를 찾은 사람: plzrun</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Find the Treasure</h1>
+<section data-kind="description"><p>Four hundred years ago, a group of pirates hid a treasure on an island in an archipelago that consists of many very small islands. Unfortunately, these pirates were particularly bad navigators and cartographers. Therefore, instead of a map, they made drawings of views from the top of the mountain on the treasure island. Each view shows two or more other islands of the archipelago that can be seen from the treasure island, ordered from left to right. The views also contain lots of fog, so the drawings may fail to show some islands that must have been in the field of view between the islands that appear in the drawing. For example, in Figure 2 below, if the treasure is hidden on Rummet, then the pirates could have drawn a view showing (from left to right) Wisket, Ginnet and Vinnet, or a view showing (from left to right) Liquorel and Cidrel. The pirates are known to have had acute vision, with a viewing angle of 180 degrees, but bad drawing skills: the distances between Wisket, Ginnet and Vinnet in their drawing are meaningless, and Liquorel may be drawn far to the left of Cidrel while in the actual view from Rummet, Liquorel must have been only slightly to the left of Cidrel, even obscuring part of it. Fortunately, all islands in the drawings can be identified easily thanks to the unique towers on top of each island.</p>
+<p><img alt="" src="./assets/5383/1ca40acf-8023-4d39-b296-3165072c5196.png"/></p>
+<p>Figure 2: Map of a hypothetical archipelago, and some views from Rummet as the pirates could have drawn them.</p>
+<p>Now, four hundred years later, you have got the pirates’ drawings and an excellent, accurate map of the archipelago, showing all islands. On which island is the treasure hidden?</p></section>
+<section data-kind="input"><p>The first line of the input contains a single number: the number of archipelagos to follow. Each<br/>
+archipelago has the following format:</p>
+<ul>
+<li>One line with an integer n, satisfying 1 ≤ n ≤ 125,000: the number of islands in the archipelago.</li>
+<li>n lines, each with two integers x<sub>i</sub> and y<sub>i</sub>, satisfying 0 &lt; x<sub>i</sub> &lt; 2<sup>29</sup> and 0 &lt; y<sub>i</sub> &lt; 2<sup>29</sup>: these are the coordinates of the tower T<sub>i</sub> on each island.</li>
+<li>One line with an integer k: the number of test cases for this archipelago. Each test case has the following format:
+	<ul>
+<li>One line with an integer m, satisfying 0 ≤ m ≤ 10, 000: the number of pairs of islands that appear in the pirates’ drawings.</li>
+<li>m lines, each with two integers l and r such that 1 ≤ l ≤ n, 1 ≤ r ≤ n, l ≠ r, meaning that the tower T<sub>l</sub> is drawn to the left of tower T<sub>r</sub>.</li>
+</ul>
+</li>
+</ul>
+<p>In any archipelago, no two towers have the same x-coordinate, no two towers have the same y-coordinate, and no three towers lie on a line.</p></section>
+<section data-kind="output"><p>For every test case in the input, the output should contain:</p>
+<ul>
+<li>One line with an integer i (1 ≤ i ≤ n), identifying the i-th island in the archipelago, for each island that could be the treasure island. These lines need to be in increasing order.</li>
+<li>One line containing the number 0.</li>
+</ul></section>
+<section data-kind="hint"><p>The following input describes one archipelago with one test case, namely the information corresponding to the map and the views shown in Figure 2. The potential treasure islands are Rummet, Alet, and Schnahpsum.</p></section>
+</section>
+</article>

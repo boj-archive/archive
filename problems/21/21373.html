@@ -1,0 +1,394 @@
+<article data-problem-id="21373" data-locale="en">
+<h1 data-kind="title">21373. Känd klartext</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>När Alice skickar email med sin vän Bob så krypterar hon all text så att inte obehöriga kan läsa den. Totalt använder Alice och Bob fem olika chiffer för att kryptera sina mail.</p>
+<p>Din uppgift är att, givet ett krypterat email och vilket chiffer som användes för att kryptera mailet, skriva ut emailet i klartext. Med klartext menas emailet som det såg ut innan det krypterades.</p>
+<p>Till din hjälp får du för varje chiffer ett antal krypterade email och deras klartext.</p></section>
+<section data-kind="input"><p>Indata består först av ett tecken 1, 2, 3, 4 eller 5 - vilket chiffer som användes för att kryptera emailet. Talet är följt av ett mellanslag, och avslutas med det krypterade emailet på en rad.</p></section>
+<section data-kind="output"><p>Du ska skriva ut klartexten för det krypterade mailet.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 19-aqxsmeakkd
+</pre>
+<pre data-kind="sample-output">tjqlfxtddw
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 10-clitu
+</pre>
+<pre data-kind="sample-output">mvsde
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">1 21-tfpkp
+</pre>
+<pre data-kind="sample-output">oakfk
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">2 oowysruoqxylxyq
+</pre>
+<pre data-kind="sample-output">oloxwyyqsxryuqo
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">2 xpfmteiggqcxquf
+</pre>
+<pre data-kind="sample-output">xxpqfcmftqeuigg
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">2 txypu
+</pre>
+<pre data-kind="sample-output">tuxpy
+</pre>
+</div>
+<div data-kind="sample" data-index="7">
+<pre data-kind="sample-input">2 jxwripcv
+</pre>
+<pre data-kind="sample-output">jcxpwvri
+</pre>
+</div>
+<div data-kind="sample" data-index="8">
+<pre data-kind="sample-input">2 ukhazdnkbyevzw
+</pre>
+<pre data-kind="sample-output">uekvhyawzbdznk
+</pre>
+</div>
+<div data-kind="sample" data-index="9">
+<pre data-kind="sample-input">3 cbdcbccbbbddbcbbbbaccbcda
+</pre>
+<pre data-kind="sample-output">abcbbbcbbcdbacccdbbdcbbdc
+</pre>
+</div>
+<div data-kind="sample" data-index="10">
+<pre data-kind="sample-input">3 ccbddaaabcbdbdabbacddbbba
+</pre>
+<pre data-kind="sample-output">cbdabbacaabbabdddabbdcdbc
+</pre>
+</div>
+<div data-kind="sample" data-index="11">
+<pre data-kind="sample-input">3 acccbbdcdacacbddcadddadca
+</pre>
+<pre data-kind="sample-output">dcdadddacbcaaddbadccccbca
+</pre>
+</div>
+<div data-kind="sample" data-index="12">
+<pre data-kind="sample-input">3 dacabdbbccadbddbcacaddcad
+</pre>
+<pre data-kind="sample-output">ccaabcbcbdaddcddddbaaabcd
+</pre>
+</div>
+<div data-kind="sample" data-index="13">
+<pre data-kind="sample-input">3 dddcdccadbbcbababbbabdcab
+</pre>
+<pre data-kind="sample-output">bbabadcbacadbcbacbbbcdddd
+</pre>
+</div>
+<div data-kind="sample" data-index="14">
+<pre data-kind="sample-input">3 daabcdaabdbbcbdbbccbdaddc
+</pre>
+<pre data-kind="sample-output">cbbcbbadaddacddbbdcbbacad
+</pre>
+</div>
+<div data-kind="sample" data-index="15">
+<pre data-kind="sample-input">3 bbcdabcabaadbdaccaccdcabb
+</pre>
+<pre data-kind="sample-output">cccacbcaabbcbadddabadbacb
+</pre>
+</div>
+<div data-kind="sample" data-index="16">
+<pre data-kind="sample-input">3 dacacaaacaacabdcdaccbcaca
+</pre>
+<pre data-kind="sample-output">cdcaccaaaaccaabbcdaaaaccd
+</pre>
+</div>
+<div data-kind="sample" data-index="17">
+<pre data-kind="sample-input">3 abaabdcabddbccbbbbabbacbd
+</pre>
+<pre data-kind="sample-output">abbbbbcdadbadcbcbbcdabbaa
+</pre>
+</div>
+<div data-kind="sample" data-index="18">
+<pre data-kind="sample-input">4 isqlervn
+</pre>
+<pre data-kind="sample-output">nvrelqsi
+</pre>
+</div>
+<div data-kind="sample" data-index="19">
+<pre data-kind="sample-input">4 vhugnzlvoehjl
+</pre>
+<pre data-kind="sample-output">gnzvhulhjlvoe
+</pre>
+</div>
+<div data-kind="sample" data-index="20">
+<pre data-kind="sample-input">4 ch
+</pre>
+<pre data-kind="sample-output">hc
+</pre>
+</div>
+<div data-kind="sample" data-index="21">
+<pre data-kind="sample-input">4 lv
+</pre>
+<pre data-kind="sample-output">vl
+</pre>
+</div>
+<div data-kind="sample" data-index="22">
+<pre data-kind="sample-input">4 ycbupwaew
+</pre>
+<pre data-kind="sample-output">ubcypweaw
+</pre>
+</div>
+<div data-kind="sample" data-index="23">
+<pre data-kind="sample-input">4 nzbmzdo
+</pre>
+<pre data-kind="sample-output">nzbmzdo
+</pre>
+</div>
+<div data-kind="sample" data-index="24">
+<pre data-kind="sample-input">4 esuqzyluymznzny
+</pre>
+<pre data-kind="sample-output">esuqzyluymznzny
+</pre>
+</div>
+<div data-kind="sample" data-index="25">
+<pre data-kind="sample-input">4 dsjuck
+</pre>
+<pre data-kind="sample-output">uckdsj
+</pre>
+</div>
+<div data-kind="sample" data-index="26">
+<pre data-kind="sample-input">4 khrvaooowdjehnq
+</pre>
+<pre data-kind="sample-output">khrvaooowdjehnq
+</pre>
+</div>
+<div data-kind="sample" data-index="27">
+<pre data-kind="sample-input">4 f
+</pre>
+<pre data-kind="sample-output">f
+</pre>
+</div>
+<div data-kind="sample" data-index="28">
+<pre data-kind="sample-input">4 upaui
+</pre>
+<pre data-kind="sample-output">puaiu
+</pre>
+</div>
+<div data-kind="sample" data-index="29">
+<pre data-kind="sample-input">4 dvfbngyidftghz
+</pre>
+<pre data-kind="sample-output">idftghzdvfbngy
+</pre>
+</div>
+<div data-kind="sample" data-index="30">
+<pre data-kind="sample-input">4 auaimqkt
+</pre>
+<pre data-kind="sample-output">tkqmiaua
+</pre>
+</div>
+<div data-kind="sample" data-index="31">
+<pre data-kind="sample-input">5 011100101011011111010101000
+</pre>
+<pre data-kind="sample-output">ehmgu
+</pre>
+</div>
+<div data-kind="sample" data-index="32">
+<pre data-kind="sample-input">5 0111101000111011110011110111001
+</pre>
+<pre data-kind="sample-output">msfiqp
+</pre>
+</div>
+<div data-kind="sample" data-index="33">
+<pre data-kind="sample-input">5 110000111111011110000001011110110101110100
+</pre>
+<pre data-kind="sample-output">omxadxhn
+</pre>
+</div>
+<div data-kind="sample" data-index="34">
+<pre data-kind="sample-input">5 0000001110010110
+</pre>
+<pre data-kind="sample-output">zzit
+</pre>
+</div>
+<div data-kind="sample" data-index="35">
+<pre data-kind="sample-input">5 0010111110110011110111000
+</pre>
+<pre data-kind="sample-output">dqvqo
+</pre>
+</div>
+<div data-kind="sample" data-index="36">
+<pre data-kind="sample-input">5 001010010110010101001010101010110110
+</pre>
+<pre data-kind="sample-output">clcvkht
+</pre>
+</div>
+<div data-kind="sample" data-index="37">
+<pre data-kind="sample-input">5 000000100010011000100111101001010001010
+</pre>
+<pre data-kind="sample-output">zzuvuvqcc
+</pre>
+</div>
+<div data-kind="sample" data-index="38">
+<pre data-kind="sample-input">5 01110011100000010110110010101101110100100
+</pre>
+<pre data-kind="sample-output">eadtkxxj
+</pre>
+</div>
+<div data-kind="sample" data-index="39">
+<pre data-kind="sample-input">5 1000001101010110110100
+</pre>
+<pre data-kind="sample-output">urkxn
+</pre>
+</div>
+<div data-kind="sample" data-index="40">
+<pre data-kind="sample-input">5 1010011001001001000101010011100111000011000101000110
+</pre>
+<pre data-kind="sample-output">npjugeaont
+</pre>
+</div>
+<div data-kind="sample" data-index="41">
+<pre data-kind="sample-input">5 11100111100000110010100010101001100110101001001101
+</pre>
+<pre data-kind="sample-output">iatkcvvgsx
+</pre>
+</div>
+<div data-kind="sample" data-index="42">
+<pre data-kind="sample-input">5 10011011111001101010
+</pre>
+<pre data-kind="sample-output">vwig
+</pre>
+</div>
+<div data-kind="sample" data-index="43">
+<pre data-kind="sample-input">5 11100010010100010011001
+</pre>
+<pre data-kind="sample-output">bcjp
+</pre>
+</div>
+<div data-kind="sample" data-index="44">
+<pre data-kind="sample-input">5 101011101011111000010110010010110100000011100101010
+</pre>
+<pre data-kind="sample-output">hhawjwszeg
+</pre>
+</div>
+<div data-kind="sample" data-index="45">
+<pre data-kind="sample-input">5 101000011111100100001101110001010
+</pre>
+<pre data-kind="sample-output">nryjrek
+</pre>
+</div>
+<div data-kind="sample" data-index="46">
+<pre data-kind="sample-input">5 111000101010001010001000011001010
+</pre>
+<pre data-kind="sample-output">bkcjrc
+</pre>
+</div>
+<div data-kind="sample" data-index="47">
+<pre data-kind="sample-input">5 1010101001000101011111000111101110010001111
+</pre>
+<pre data-kind="sample-output">gvzhbqpzy
+</pre>
+</div>
+<div data-kind="sample" data-index="48">
+<pre data-kind="sample-input">5 1110100101011010111000001110001001011
+</pre>
+<pre data-kind="sample-output">qcxezbd
+</pre>
+</div>
+<div data-kind="sample" data-index="49">
+<pre data-kind="sample-input">5 101001000001111100001100011100000111011101110001001
+</pre>
+<pre data-kind="sample-output">nuraoafxov
+</pre>
+</div>
+<div data-kind="sample" data-index="50">
+<pre data-kind="sample-input">5 10101101010111010101110100
+</pre>
+<pre data-kind="sample-output">hkqln
+</pre>
+</div>
+<div data-kind="sample" data-index="51">
+<pre data-kind="sample-input">5 10100010111110101000100011100101110111111
+</pre>
+<pre data-kind="sample-output">nlqssewwy
+</pre>
+</div>
+<div data-kind="sample" data-index="52">
+<pre data-kind="sample-input">5 1010111100000011100010101100101110100001011
+</pre>
+<pre data-kind="sample-output">hozbldnd
+</pre>
+</div>
+<div data-kind="sample" data-index="53">
+<pre data-kind="sample-input">5 1110011010111110111100110100
+</pre>
+<pre data-kind="sample-output">ihqin
+</pre>
+</div>
+<div data-kind="sample" data-index="54">
+<pre data-kind="sample-input">5 1000010000011100001100010101111101111000101001111
+</pre>
+<pre data-kind="sample-output">uszaohqbsy
+</pre>
+</div>
+<div data-kind="sample" data-index="55">
+<pre data-kind="sample-input">5 101010100000100010100010101111101100100101011
+</pre>
+<pre data-kind="sample-output">gujkcywjh
+</pre>
+</div>
+<div data-kind="sample" data-index="56">
+<pre data-kind="sample-input">5 1000100101001010111010101010100110
+</pre>
+<pre data-kind="sample-output">uvshggt
+</pre>
+</div>
+<div data-kind="sample" data-index="57">
+<pre data-kind="sample-input">5 1000011100110111101
+</pre>
+<pre data-kind="sample-output">uexq
+</pre>
+</div>
+<div data-kind="sample" data-index="58">
+<pre data-kind="sample-input">5 01111100101110010111010111111
+</pre>
+<pre data-kind="sample-output">mvewhy
+</pre>
+</div>
+<div data-kind="sample" data-index="59">
+<pre data-kind="sample-input">5 101010001000111011010011001
+</pre>
+<pre data-kind="sample-output">gjfnp
+</pre>
+</div>
+<div data-kind="sample" data-index="60">
+<pre data-kind="sample-input">5 01010011101001111001010001111001010
+</pre>
+<pre data-kind="sample-output">kfrpsmc
+</pre>
+</div>
+<div data-kind="sample" data-index="61">
+<pre data-kind="sample-input">5 011110100011100001011100110100001001011101011000
+</pre>
+<pre data-kind="sample-output">msedvnjwhz
+</pre>
+</div>
+<div data-kind="sample" data-index="62">
+<pre data-kind="sample-input">5 11100001010011001010001010
+</pre>
+<pre data-kind="sample-output">anpsk
+</pre>
+</div>
+<div data-kind="sample" data-index="63">
+<pre data-kind="sample-input">5 0111010010111101010101001001010000011100000011101
+</pre>
+<pre data-kind="sample-output">fdxkvczezf
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2016 &gt; District Championships A번</p><ul><li>문제를 만든 사람: Johan Sannemo</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

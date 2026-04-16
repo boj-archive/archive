@@ -1,0 +1,42 @@
+<article data-problem-id="13783" data-locale="en">
+<h1 data-kind="title">13783. Hashing</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A string hashing function is an algorithm that turns arbitrary strings into numbers. If S is a string of length N, one simple hashing function is</p>
+<pre>
+S[0] * 31^(N‐1) + S[1] * 31^(N‐2) + ... + S[N‐1]</pre>
+<p>where S[i] is the ASCII code of the i'th character and ^ indicates exponentiation. The computation is done using big integer arithmetic (it never overflows).</p>
+<p>Note: In most programming languages ^ does NOT perform exponentiation.</p>
+<p>Here are some example strings and the corresponding values computed by this hashing function:</p>
+<ol>
+<li>"ab" (N = 2, ASCII codes of characters: 97 98) hash = 97 * 31 + 98 = 3105</li>
+<li>"Hi!" (N = 3, ASCII codes of characters: 72 105 33) hash = 72 * 31^2 + 105 * 31 + 33 = 72480</li>
+<li>"IJ!" (N = 3, ASCII codes of characters: 73 74 33). hash = 73 * 31^2 + 74 * 31 + 33 = 72480</li>
+</ol>
+<p>Sometimes different strings have the same hash (like the second and third strings above).</p>
+<p>A string is considered valid if all its characters have ASCII codes in the range 32 to 126 inclusive.</p>
+<p>Your task is to count the number of valid strings that have the same hash as a given input string.</p></section>
+<section data-kind="input"><p>Input consists of several lines. Each line describes a string using a sequence of space‐separated integers in the</p>
+<p>format</p>
+<pre>
+N S[0] S[1] ... S[N‐1] </pre>
+<p>N is the length of the string (1 &lt;= N &lt;= 1000) and S[i] is the ASCII code of the i'th character (32 &lt;= S[i] &lt;= 126).</p>
+<p>A value of N = 0 indicates the end of the input and should not be processed.</p></section>
+<section data-kind="output"><p>For each test case, print a single integer: the number of valid strings that have the same hash as the input string (including the input string itself), modulo 1,000,000,007 (10^9 + 7).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 97 98
+3 72 105 33
+3 32 32 32
+0
+</pre>
+<pre data-kind="sample-output">3
+12
+1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The first line in the input describes the string "ab" which hashes to 3105. There are two other valid strings with the same hash: "bC" (ASCII: 98 67) and "c$" (ASCII: 99 36), so in total there are three strings. The string which in ASCII is 100 5 also hashes to 3105 but is not valid because 5 is outside the range 32 to 126.</p>
+<p>The second line corresponds to the string "Hi!" which hashes to 72480. There are 12 valid strings with this hash.</p>
+<p>The third line corresponds to a string with three spaces which hashes to 31776. There are no other valid strings that hash to 31776.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; New Zealand Programming Contest &gt; NZPC 2016 M번</p></section>
+</article>

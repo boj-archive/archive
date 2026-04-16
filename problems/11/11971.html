@@ -1,0 +1,53 @@
+<article data-problem-id="11971" data-locale="ko">
+<h1 data-kind="title">11971. 속도 위반</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>말썽꾸러기 연정이는 오늘도 태우의 자동차를 몰래타고 신나게 도로를 달리는 중이다.</p>
+<p>도로는 정확히 100km 이고, 연정이는 무조건 도로의 끝까지 달려야한다.</p>
+<p>도로의 각 구간에는 제한속도를 지정해 두었으나 쿨한 연정이는 속도 위반에는 개의치 않아 (더군다나 자신의 차도 아니므로) 자신이 원하는 속도로 달린다.</p>
+<p>도로는 N개의 구간으로 나뉘며 각 구간에는 도로 길이와 해당 도로의 제한속도가 주어진다. </p>
+<p>도로 N개의 총 합은 100km 이며 각 구간별 도로 길이와 제한 속도는 모두 양의 정수이다. 예를 들어, N이 3이고 (40, 75), (50, 35), (10, 45) 이라면 </p>
+<ul>
+<li>첫 구간의 도로 길이는 40km, 제한속도는 75km/h </li>
+<li>두 번째 구간의 도로 길이는 50km, 제한 속도는 35km/h </li>
+<li>세 번째 구간의 도로 길이는 10km, 제한 속도는 45km/h</li>
+</ul>
+<p>연정이가 달린 도로 또한 M 개 구간으로 나뉘며 각 구간에는 도로 길이와 연정이가 달린 속도가 주어진다. </p>
+<p>M 개의 도로 총 합은 100km 이며 각 구간별 도로 길이와 달린 속도는 모두 양의 정수이다. 예를 들어 M 이 3이고 (40, 76), (20, 30), (40, 40) 이라면 </p>
+<ul>
+<li>첫 구간에서 연정이가 달린 도로 길이는 40km, 달린 속도는 76km/h</li>
+<li>두 번째 구간에서 달린 도로 길이는 20km, 달린 속도는 30km/h</li>
+<li>세 번째 구간에서 달린 도로 길이는 40km, 달린 속도는 40km/h</li>
+</ul>
+<p>연정이가 100km 도로를 달리는 동안 속도를 위반한 최댓값을 구하시오.</p></section>
+<section data-kind="input"><p>첫 줄에 N과 M이 주어진다. 그 다음 줄부터 N개의 줄은 각 구간의 길이 및 해당 구간에서의 제한 속도가 주어지며, 다음 M개의 줄은 연정이가 달린 각 구간의 길이와 해당 구간에서 달린 속도가 주어진다.</p></section>
+<section data-kind="output"><p>연정이가 도로를 달리는 동안 속도 위반한 최댓값을 출력하시오. 단, 속도 위반을 하지 않았다면 0을 출력하시오.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+40 75
+50 35
+10 45
+40 76
+20 30
+40 40
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>예를 들어 도로가 3구역 [(40km, 75km/h), (50km, 35km/h), (10km, 45km/h)] 이고. 연정이가 달린 3구역 [(40km, 76km/h), (20km, 30km/h), (40km, 40km/h)] 이라면, 처음 0 ~ 40km 영역에서 1km/h 만큼 위반했으나 60km ~ 90km 사이에서 5km/h 만큼 위반했기에 연정이가 위반한 최대 값은 5 이다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2015-2016 Season &gt; USACO December 2015 Contest &gt; Bronze 2번</p><ul><li>문제를 번역한 사람: john6014</li><li>문제의 오타를 찾은 사람: cheetose</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Speeding Ticket</h1>
+<section data-kind="description"><p>Always the troublemaker, Bessie the cow has stolen Farmer John's tractor and taken off down the road!</p>
+<p>The road is exactly 100 miles long, and Bessie drives the entire length of the road before ultimately being pulled over by a police officer, who gives Bessie a ticket for exceeding the speed limit, for having an expired license, and for operating a motor vehicle while being a cow. While Bessie concedes that the last two tickets are probably valid, she questions whether the police officer was correct in issuing the speeding ticket, and she wants to determine for herself if she has indeed driven faster than the speed limit for part of her journey.</p>
+<p>The road is divided into \(N\) segments, each described by a positive integer length in miles, as well as an integer speed limit in the range \(1 \ldots 100\) miles per hour. As the road is 100 miles long, the lengths of all \(N\) segments add up to 100. For example, the road might start with a segment of length 45 miles, with speed limit 70, and then it might end with a segment of length 55 miles, with speed limit 60.</p>
+<p>Bessie's journey can also be described by a series of segments, \(M\) of them. During each segment, she travels for a certain positive integer number of miles, at a certain integer speed. For example, she might begin by traveling 50 miles at a speed of 65, then another 50 miles at a speed of 55. The lengths of all \(M\) segments add to 100 total miles. Farmer John's tractor can drive 100 miles per hour at its fastest.</p>
+<p>Given the information above, please determine the maximum amount over the speed limit that Bessie travels during any part of her journey.</p></section>
+<section data-kind="input"><p>The first line of the input contains \(N\) and \(M\), separated by a space.</p>
+<p>The next \(N\) lines each contain two integers describing a road segment, giving its length and speed limit.</p>
+<p>The next \(M\) lines each contain two integers describing a segment in Bessie's journey, giving the length and also the speed at which Bessie was driving.</p></section>
+<section data-kind="output"><p>Please output a single line containing the maximum amount over the speed limit Bessie drove during any part of her journey. If she never exceeds the speed limit, please output 0.</p></section>
+<section data-kind="hint"><p>In this example, the road contains three segments (40 miles at 75 miles per hour, followed by 50 miles at 35 miles per hour, then 10 miles at 45 miles per hour). Bessie drives for three segments (40 miles at 76 miles per hour, 20 miles at 30 miles per hour, and 40 miles at 40 miles per hour). During her first segment, she is slightly over the speed limit, but her last segment is the worst infraction, during part of which she is 5 miles per hour over the speed limit. The correct answer is therefore 5.</p></section>
+</section>
+</article>

@@ -1,0 +1,87 @@
+<article data-problem-id="17634" data-locale="ko">
+<h1 data-kind="title">17634. 이상한 기계</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>고고학자들은 고대 문명이 남긴 이상한 기계를 발견하였다. 이 기계는 두 정수 x와 y를 출력하는 두 부분이 있다.</p>
+<p>이 기계를 조사해보고, 고고학자들은 이 기계가 과거의 어느 시점부터 시작하여 시점 t에 대한 정보를 출력 하는 특별한 시계라는 결론을 내렸다. 시점 T에서 첫 번째 출력 부분에서는 정수 x = ((t + ⌊t/B⌋ ) mod A)를 출력하고, 두번째 출력 부분에서는 정수 y = (t mod B)를 출력한다. (⌊x⌋는 x 이하이면서 가장 큰 정수를 나타낸다.)</p>
+<p>분석을 해 보니 이 기계가 항상 동작하는 것은 아니며, n개의 연속된 구간 [l<sub>i</sub>, r<sub>i</sub>]에서만 동작하는 것을 알게 되었다. 향후 연구를 위해서, 고고학자들은 당신에게 이 기계가 출력하는 순서쌍 (x, y) 중 서로 다른 것이 모두 몇 개인지를 알아내는 프로그램을 작성하도록 부탁했다.</p>
+<p>두 순서쌍 (x<sub>1</sub>, y<sub>1</sub>)와 (x<sub>2</sub>, y<sub>2</sub>)는 만약 x<sub>1</sub> ≠ x<sub>2</sub>이거나 y<sub>1</sub> ≠ y<sub>2</sub>이라면 서로 다르다.</p></section>
+<section data-kind="input"><p>첫 줄에는 세 정수 n, A, B가 주어진다. (1 ≤ n ≤ 10<sup>6</sup>; 1 ≤ A, B ≤ 10<sup>18</sup>).</p>
+<p>다음 n줄의 각각에는 두 정수 l<sub>i</sub>와 r<sub>i</sub>가 주어지는데, 이 기계가 동작하는 구간 [l<sub>i</sub>, r<sub>i</sub>]의 시작 시점과 종료 시점을 나타낸다. (0 ≤ l<sub>i</sub> ≤ r<sub>i</sub> ≤ 10<sup>18</sup> , r<sub>i</sub> &lt; l<sub>i+1</sub>).</p></section>
+<section data-kind="output"><p>이 기계가 동작하는 동안 출력하는 서로 다른 순서쌍 (x, y)의 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3 3
+4 4
+7 9
+17 18
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 5 10
+1 20
+50 68
+89 98
+</pre>
+<pre data-kind="sample-output">31
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 16 13
+2 5
+18 18
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>첫 번째 테스트에서, 이 기계는 시점 4에서 (2, 1)을, 시점 7에서 (0, 1)을, 시점 8에서 (1, 2)를, 시점 9 에서 (0, 0)를, 시점 17에서 (1, 2)를, 시점 18에서 (0, 0)를 출력한다. 따라서 서로 다른 네 개의 순서쌍 (0, 0),(0, 1),(1, 2),(2, 1)을 출력한다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2019 A번</p><ul><li>데이터를 추가한 사람: klimmek55</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Strange Device</h1>
+<section data-kind="description"><p>Archaeologists have found a strange device that was probably created by some ancient civilization. The device has a screen that displays two integers: x and y.</p>
+<p>After exploring the device the scientists have made a conclusion that the device is kind of a clock. It measures time t passed from some moment in the past, but shows it in some weird way, probably used by the creators of the device. If the time passed is an integer t, the two integers displayed are: x = ((t + ⌊t/B⌋ ) mod A), and y = (t mod B). Here ⌊x⌋ is the floor function — the greatest integer less or equal to x.</p>
+<p>The archaeologists have studied the device and found out that its screen wasn’t turned on all the time. Actually it was only working during n continuous periods of time, the i-th of them was from the moment l<sub>i</sub> to the moment r<sub>i</sub>, inclusive. Now the scientists would like to calculate how many distinct pairs (x, y) were shown by the device when its screen was on.</p>
+<p>Two pairs (x<sub>1</sub>, y<sub>1</sub>) and (x<sub>2</sub>, y<sub>2</sub>) are distinct if x<sub>1</sub> ≠ x<sub>2</sub> or y<sub>1</sub> ≠ y<sub>2</sub>.</p></section>
+<section data-kind="input"><p>The first line contains three integers n, A, and B (1 ≤ n ≤ 10<sup>6</sup>; 1 ≤ A, B ≤ 10<sup>18</sup>).</p>
+<p>Each of the following n lines contains two integers l<sub>i</sub> and r<sub>i</sub>, the beginning and the end of the i-th segment [l<sub>i</sub>, r<sub>i</sub>] when the device screen was turned on (0 ≤ l<sub>i</sub> ≤ r<sub>i</sub> ≤ 10<sup>18</sup>; r<sub>i</sub> &lt; l<sub>i+1</sub>).</p></section>
+<section data-kind="output"><p>Output the number of distinct pairs (x, y) that were shown on the device screen when it was turned on.</p></section>
+<section data-kind="hint"><p>In the first test, the device screen shows the following integers.</p>
+<table>
+<thead>
+<tr>
+<th>t</th>
+<th>(x, y)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>(2, 1)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>(0, 1)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>(1, 2)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>(0, 0)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>(1, 2)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>(0, 0)</td>
+</tr>
+</tbody>
+</table>
+<p>So there are four distinct pairs (0, 0),(0, 1),(1, 2),(2, 1).</p></section>
+</section>
+</article>

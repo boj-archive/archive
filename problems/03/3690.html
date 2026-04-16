@@ -1,0 +1,83 @@
+<article data-problem-id="3690" data-locale="en">
+<h1 data-kind="title">3690. Videopoker</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Videopoker is the slot machine variant of the currently immensely popular game of poker. It is a variant on draw poker. In this game the player gets a hand consisting of five cards randomly drawn from a standard 52-card deck. From this hand, the player may discard any number of cards (between 0 and 5, inclusive), and change them for new cards randomly drawn from the remainder of the deck. After that, the hand is evaluated and the player is rewarded according to a payout structure. A common payout structure is as follows:</p>
+<table>
+<thead>
+<tr>
+<th>hand</th>
+<th>payout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one pair</td>
+<td>1</td>
+</tr>
+<tr>
+<td>two pair</td>
+<td>2</td>
+</tr>
+<tr>
+<td>three of a kind</td>
+<td>3</td>
+</tr>
+<tr>
+<td>straight</td>
+<td>4</td>
+</tr>
+<tr>
+<td>flush</td>
+<td>5</td>
+</tr>
+<tr>
+<td>full house</td>
+<td>10</td>
+</tr>
+<tr>
+<td>four of a kind</td>
+<td>25</td>
+</tr>
+<tr>
+<td>straight flush</td>
+<td>100</td>
+</tr>
+<tr>
+<td>royal flush</td>
+<td>250</td>
+</tr>
+</tbody>
+</table>
+<p>Once you know the payout structure, you can determine for a given hand which cards you must change to maximize your expected reward. We’d like to know this expected reward, given a hand.</p></section>
+<section data-kind="input"><p>On the first line one positive number: the number of testcases, at most 100. After that per testcase:</p>
+<ul>
+<li>One line with nine integers x<sub>i</sub> (0 ≤ x<sub>i</sub> ≤ 1 000) describing the payout structure. The numbers are in increasing order and describe the payout for one pair, two pair, etc, until the royal flush.</li>
+<li>One line with one integer n (1 ≤ n ≤ 10): the number of starting hands to follow.</li>
+<li>n lines, each describing a starting hand. A hand consists of five space separated tokens of the form Xs, with X being the rank (‘2’ . . . ‘9’, ‘T’, ‘J’, ‘Q’, ‘K’ or ‘A’) and s being the suit (‘c’, ‘d’, ‘h’ or ‘s’).</li>
+</ul></section>
+<section data-kind="output"><p>Per testcase:</p>
+<ul>
+<li>One line for each starting hand with a floating point number that is the maximal expected reward for that hand. These numbers must have an absolute or relative error less than 10<sup>−6</sup>.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+1 2 3 4 5 10 25 100 250
+5
+Ah Ac Ad As 2s
+Ks Qs Js Ts 2h
+Ks Qs 2d 2h 3s
+2d 4h 5d 3c 9c
+2h 3h 6d 8h Tc
+</pre>
+<pre data-kind="sample-output">25.000000
+8.9574468
+1.5467160
+0.9361702
+0.6608135
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2008 K번</p></section>
+</article>

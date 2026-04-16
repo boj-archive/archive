@@ -1,0 +1,73 @@
+<article data-problem-id="26023" data-locale="en">
+<h1 data-kind="title">26023. Mirror Madness</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Yesterday, a new attraction was opened at the local funfair: a hall of mirrors. This is a labyrinth in which all the walls are covered with mirrors so that visitors lose their sense of direction in a sea of reflections. The layout of the labyrinth can be described by a polygon with all sides parallel to either the x-axis or y-axis.</p>
+<p>On the opening day, many visitors got so lost that the ride operators had to intervene and help them find their way out. To better understand where visitors get lost the most, the operators decided to install a monitoring system. This system involves an invisible laser beam running through the hall of mirrors at foot level, so that the movement of the visitors can be tracked by observing when and where the laser beam gets interrupted.</p>
+<p>The laser beam starts at some boundary point of the polygon at an angle of $45$ degrees to the wall. Whenever it hits a mirror, it bounces off in a $90$ degree angle. To get their monitoring system to work, the operators are planning to install sensors at each of the first $m$ bouncing points of the laser beam. Find the locations where the sensors need to be installed.</p>
+<p><img alt="" src="./assets/26023/684ab269-a41f-4b2e-9975-cc015e6db828"/></p>
+<p>Figure M.1: Illustration of the second sample case.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with two integers $n$ and $m$ ($1 \le n,m \le 5\cdot 10^5$), the number of vertices of the polygon and the number of bounces.</li>
+<li>$n$ lines, each with two integers $x$ and $y$ giving the coordinates of one vertex.</li>
+<li>One line with integers $x_s$ and $y_s$, the coordinates of the starting point.</li>
+</ul>
+<p>Additionally, the input satisfies the following constraints:</p>
+<ul>
+<li>The vertices of the polygon are given in counterclockwise order.</li>
+<li>The edges of the polygon do not touch or intersect each other, except for consecutive edges, which share their endpoints.</li>
+<li>The edges of the polygon alternate between horizontal and vertical.</li>
+<li>The perimeter (the total length of all sides) of the polygon does not exceed $10^6$.</li>
+<li>All coordinates in the input have absolute value at most $10^6$.</li>
+<li>All coordinates of the vertices of the polygon and exactly one coordinate of the starting point are even (so the laser never hits a vertex of the polygon).</li>
+<li>The starting point is on the boundary of the polygon.</li>
+<li>The initial direction of the laser beam is $(1,1)$, and this points inside the polygon.</li>
+</ul></section>
+<section data-kind="output"><p>Output $m$ lines, each with two integers $x$ and $y$, giving the coordinates of the bounce locations in order.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 6
+0 0
+10 0
+10 10
+0 10
+1 0
+</pre>
+<pre data-kind="sample-output">10 9
+9 10
+0 1
+1 0
+10 9
+9 10
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10 10
+-2 -2
+8 -2
+8 8
+4 8
+4 0
+2 0
+2 6
+-4 6
+-4 2
+-2 2
+4 1
+</pre>
+<pre data-kind="sample-output">8 5
+5 8
+4 7
+8 3
+3 -2
+-4 5
+-3 6
+2 1
+-1 -2
+-2 -1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; German Collegiate Programming Contest &gt; GCPC 2022 M번</p><ul><li>문제를 만든 사람: Paul Wild</li></ul></section>
+</article>

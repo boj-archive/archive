@@ -1,0 +1,43 @@
+<article data-problem-id="7051" data-locale="en">
+<h1 data-kind="title">7051. Puzzle</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The king of Byteland has received a gift, a jigsaw puzzle. The puzzle consists of a board of size n×n. The field in the i-th row and j-th column (1 ≤ i, j ≤ n) has coordinates (i, j) and contains a piece with the number p(i, j), 1 ≤ p(i, j) ≤ n<sup>2</sup>. Each of the numbers 1 ... n<sup>2</sup> appears on exactly one of the pieces.</p>
+<p><img alt="" src="./assets/7051/5bf3e0e8-5286-413e-b711-c393889ee1c8"/></p>
+<p>Coordinates of the fields</p>
+<p>To solve the puzzle, you have to put the pieces in order, so that for each 1 ≤ i, j ≤ n the field (i, j) contains the piece with number j + (i - 1) × n.</p>
+<p>The following moves are allowed to solve the puzzle:</p>
+<ul>
+<li>a cyclic shift of all pieces in a row a certain number of fields to the right,</li>
+<li>a cyclic shift of all pieces in a column a certain number of fields down.</li>
+</ul>
+<p>The king of Byteland managed to solve his puzzle, but he is not sure if he would be able to solve it starting from a different initial configuration. Help him to solve this problem.</p>
+<p>Write a program that:</p>
+<ul>
+<li>Reads from the standard input the description of the initial configurationof the puzzle.</li>
+<li>Finds out if the pieces on the board can be put in order using only the moves given above. If the solution is possible, the program should find the moves putting the pieces in order.</li>
+<li>Writes the result to the standard output.</li>
+</ul></section>
+<section data-kind="input"><p>In the first line of the standard input there is one integer n the size of the board side (2 ≤ n ≤ 200). The following n lines contain the description of the initial configuration. The line i + 1 contains n integers p(i, 1), p(i, 2), ..., p(i, n)separated by single spaces.</p></section>
+<section data-kind="output"><p>If there is no solution, the program should write to the standard output only one line containing only one word <code>NO</code>.</p>
+<p>If a solution exists, the first line should contain one integer m the number of moves leading to the solution of the puzzle. The number of moves in your solution must not exceed 400 000. The following m lines should contain the descriptions of the moves, one move per line.</p>
+<p>Each such line should consist of a letter <code>R</code> (for shifting a row to the right) or <code>C</code> (for shifting a column down), a space, and two integers: k and l separated by a space; 1 ≤ k ≤ n, 1 ≤ l ≤ n − 1. A line containing <code>R</code> k l describes a cyclic shift of the k-th row l fields to the right. Such a move leads to the following</p>
+<p>board configuration: \[p'(i,j) = \begin{cases} p(i,j+n-l) &amp; \text{if } i = k \text { and }j \le l\\ p(i, j-l) &amp; \text{if } i = k \text{ and } j &gt; l \\ p(i, j)) &amp; \text {if } i \ne k\end{cases}\] Similarly, a line containing <code>C</code> k l describes a cyclic shift of the k-th column filelds down.</p>
+<p>If there are several possible solutions, your program should output anyon eof them.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+4 6 2 3
+5 10 7 8
+9 14 11 12
+13 1 15 16
+</pre>
+<pre data-kind="sample-output">2
+C 2 1
+R 1 3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The above sequence of moves gives the following sequence of configurations:</p>
+<p><img alt="" src="./assets/7051/65105809-eeb8-4284-919b-644d99261398"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2004 &gt; Day 2 5번</p></section>
+</article>

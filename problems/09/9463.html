@@ -1,0 +1,47 @@
+<article data-problem-id="9463" data-locale="ko">
+<h1 data-kind="title">9463. 순열 그래프</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>그래프 G는 정점의 집합 V와 간선의 집합 E로 이루어져 있고, G = (V, E)로 나타낸다. 대부분의 경우에 V와 E는 명시되어 있다. 일부 그래프의 경우에는 집합이 명시되어 있지 않다. 예를 들어, 순열 그래프는 간선의 집합이 명시되어 있지 않다.</p>
+<p>{1, 2, 3, 4, 5}로 이루어진 두 순열 (2, 5, 4, 1, 3)과 (1, 5, 3, 2, 4)가 있다. 평행선을 그리고, 그 위에 순열에 적힌 숫자 순서대로 정점을 그린다. 그 다음 같은 숫자끼리 선분을 연결한다. 아래 그림과 같이 교차하는 선분의 쌍은 총 여섯 개라는 것을 알 수 있다.</p>
+<p><img alt="" src="./assets/9463/d06b40ee-57cb-4885-89fb-b761520ecf1d.png"/></p>
+<p>교차하는 쌍은 순열 그래프의 간선이 된다. 순열 그래프의 정점은 숫자가 되고, 간선은 교차하는 쌍이 된다. 위의 예를 이용해 순열 그래프를 만들면 V = {1, 2, 3, 4, 5}, E = {(1,2), (1,4), (1,5), (2,3), (2,5), (3,4)}. 위의 두 순열을 이용해 순열 그래프를 그리면 아래 그림과 같이 된다.</p>
+<p><img alt="" src="./assets/9463/f4eda0f3-e471-4024-a185-a3001ca670a9.png"/></p>
+<p>{1, 2, ..., n}으로 이루어진 두 순열이 주어졌을 때, 두 순열을 이용해 만든 순열 그래프의 간선의 개수를 구하는 프로그램을 작성하시오. 예를 들어, (2, 5, 4, 1, 3)과 (1, 5, 3, 2, 4)로 만든 순열 그래프의 간선의 개수는 6개이다.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T가 주어진다. 각 테스트 케이스의 첫째 줄에는 n이 주어진다. 둘째 줄과 셋째 줄에는 두 순열이 주어진다. 순열은 {1, 2, ..., n}으로 이루어져 있고, 공백으로 구분되어져 있다. (1 ≤ n ≤ 100,000)</p></section>
+<section data-kind="output"><p>각 테스트 케이스 마다, 입력으로 주어진 두 순열로 만든 순열 그래프의 간선의 개수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+5
+2 5 4 1 3
+1 5 3 2 4
+7
+5 6 7 1 2 3 4
+5 6 7 1 2 3 4
+7
+1 5 3 4 2 7 6
+7 1 5 3 4 2 6
+</pre>
+<pre data-kind="sample-output">6
+0
+5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2013 I번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Permutation Graphs</h1>
+<section data-kind="description"><p>A graph G is defined as a tuple of the set of vertices V and the set of edges E, i.e. G = (V, E). The two sets, V and E, are usually given explicitly. For some graphs, however, these sets are given implicitly. A permuation graph is such a graph, where the set of edges is given implicitly. <br/>
+ <br/>
+For instance, consider two permutations (2, 5, 4, 1, 3) and (1, 5, 3, 2, 4) of the numbers {1, 2, 3, 4, 5}. If we draw line segments connecting the corresponding numbers between two parallel lines, containing the vertices in the two permutation orders, we can find six intersecting pairs of line segments as shown in Figure 1. </p>
+<p><img alt="" src="./assets/9463/d06b40ee-57cb-4885-89fb-b761520ecf1d.png"/></p>
+<p>Figure 1: Six intersecting pairs of line segments given two permutations </p>
+<p>The intersecting pairs define a permutation graph. Its vertices are the numbers and its edges are the intersecting pairs. In this example, V = {1, 2, 3, 4, 5} and E = {(1, 2), (1, 4), (1, 5), (2, 3), (2, 5), (3, 4)}. This kind of graphs is called a permutation graph. The two permutations above define the permutation graph as shown in Figure 2. </p>
+<p><img alt="" src="./assets/9463/f4eda0f3-e471-4024-a185-a3001ca670a9.png"/></p>
+<p>Figure 2: The permutation graph defined by two permutations (2, 5, 4, 1, 3) and (1, 5, 3, 2, 4)</p>
+<p>The problem is to find the number of edges of the permutation graph given two permutations of the same set of numbers {1, 2, …, n} for some n. For instance, if the two permutations (2, 5, 4, 1, 3) and (1, 5, 3, 2, 4) are given as input, your program should print 6. </p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. From the second line, each test case is given. A test case consists of three lines. The first line of a test case contains n, the upper bound of the elements of the set {1, 2, …, n} for which the permutations are to be defined. The second and the third lines of the test case contain two permutations. The permutations are given as a sequence of natural numbers in {1, 2, …, n} separated by one space. The largest possible number n of a permutation is less than or equal to 100,000 (1 ≤ n ≤ 100,000). </p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case. The line should contain the number of edges for the permutation graph corresponding to each test case. </p>
+<p> </p></section>
+</section>
+</article>

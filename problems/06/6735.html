@@ -1,0 +1,54 @@
+<article data-problem-id="6735" data-locale="en">
+<h1 data-kind="title">6735. Returning books</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Like Mr. Lamb, librarians have their problems with borrowers too. People don’t put books back where they should. Instead, returned books are kept at the main desk until a librarian is free to replace them in the right places on the shelves. Even for librarians, putting the right book in the right place can be very time-consuming. But since many libraries are now computerized, you can write a program to help.</p>
+<p>When a borrower takes out or returns a book, the computer keeps a record of the title. Periodically, the librarian will ask your program for a list of books that have been returned so the books can be placed in their correct place on the shelves. Before they are put on the shelves, the returned books are sorted by author first and then title using the ASCII character set. Your program should output the list of returned books in the same order as they should appear on the shelves. For each book, your program should tell the librarian which book (including those previously shelved) is already on the shelf immediately before which the returned book should go.</p></section>
+<section data-kind="input"><p>First, the stock of the library will be listed, one book per line, in no particular order. Initially, they are all on the shelves. No two books have the same title. The format of each line will be:</p>
+<p>    "title" by "author"</p>
+<p>The end of the stock listing will be marked by a line containing only one word:</p>
+<p>    END</p>
+<p>Following the stock list will be a series of records of books borrowed and returned, and requests from the librarians for assistance in restocking the shelves. Each record will appear on a single line, in one of the following formats:</p>
+<p>    BORROW "title" <br/>
+    RETURN "title" <br/>
+    SHELVE</p>
+<p>The list will be terminated by a line containing only the word</p>
+<p>    END</p>
+<p>returned, and requests from the librarians for assistance in restocking the shelves. Each record will appear on a single line, in one of the following formats:</p>
+<p>BORROW "title" <br/>
+RETURN "title" <br/>
+SHELVE</p>
+<p>The list will be terminated by a line containing only the word</p>
+<p>END</p></section>
+<section data-kind="output"><p><span>Each time the SHELVE command appears, your program should output a series of instructions for the librarian, one per line, in the format:</span></p>
+<p>    Put "title1" after "title2"</p>
+<p>or, for the special case of the book being the first in the collection:</p>
+<p>    Put "title" first</p>
+<p>After each set of instructions for each SHELVE, output a line containing only one word:<br/>
+    <br/>
+    END</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">&quot;The Canterbury tales&quot; by &quot;Chaucer, G.&quot;
+&quot;Algorithms&quot; by &quot;Sedgwick, R.&quot;
+&quot;The C programming language&quot; by &quot;Kernighan, R&quot;
+END
+BORROW &quot;The Canterbury tales&quot;
+BORROW &quot;Algorithms&quot;
+BORROW &quot;The C programming language&quot;
+RETURN &quot;Algorithms&quot;
+RETURN &quot;The C programming language&quot;
+SHELVE
+RETURN &quot;The Canterbury tales&quot;
+SHELVE
+END
+</pre>
+<pre data-kind="sample-output">Put &quot;The C programming language&quot; first
+Put &quot;Algorithms&quot; after &quot;The C programming language&quot;
+END
+Put &quot;The Canterbury tales&quot; first
+END
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Nordic Collegiate Programming Contest &gt; NCPC 2000 G번</p></section>
+</article>

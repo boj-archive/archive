@@ -1,0 +1,125 @@
+<article data-problem-id="21812" data-locale="en">
+<h1 data-kind="title">21812. Routing Schemes</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Consider a network of $N$ ($2\le N\le 100$) nodes labeled $1\ldots N$. Each node is designated as a sender, a receiver, or neither. The number of senders, $S$, is equal to the number of receivers ($S\ge 1$).</p>
+<p>The connections between the nodes in this network can be described by a list of directed edges each of the form $i\to j$, meaning that node $i$ may route to node $j$. Interestingly, all of these edges satisfy the property that $i&lt;j$, aside from $K$ that satisfy $i&gt;j$ ($0\le K\le 2$). There are no self-loops (edges of the form $i\to i$).</p>
+<p>The description of a "routing scheme" consists of a set of $S$ directed paths from senders to receivers such that no two of these paths share an endpoint. That is, the paths connect distinct senders to distinct receivers. A path from a sender $s$ to a receiver $r$ can be described as a sequence of nodes</p>
+<div>$$s=v_0\to v_1 \to v_2\to \cdots \to v_e=r$$</div>
+<p>such that the directed edges $v_i\to v_{i+1}$ exist for all $0\le i&lt;e$. A node may appear more than once within the same path.</p>
+<p>Count the number of distinct routing schemes such that every directed edge is traversed exactly once. Since the answer may be very large, report it modulo $10^9+7$. It is guaranteed that there is at least one routing scheme satisfying these constraints.</p>
+<p>Each input contains $T$ ($1\le T\le 20$) test cases that should be solved independently. It is guaranteed that the sum of $N^2$ over all test cases does not exceed $2\cdot 10^4$.</p></section>
+<section data-kind="input"><p>The first line of the input contains $T$, the number of test cases.</p>
+<p>The first line of each test case contains the integers $N$ and $K$. Note that $S$ is not explicitly given within the input.</p>
+<p>The second line of each test case contains a string of length $N$. The $i$-th character of the string is equal to S if the $i$-th node is a sender, R if the $i$-th node is a receiver, or . if the $i$-th node is neither. The number of Rs in this string is equal to the number of Ss, and there is at least one S.</p>
+<p>The next $N$ lines of each test case each contain a bit string of $N$ zeros and ones. The $j$-th bit of the $i$-th line is equal to $1$ if there exists a directed edge from node $i$ to node $j$, and $0$ otherwise. As there are no self-loops, the main diagonal of the matrix consists solely of zeros. Furthermore, there are exactly $K$ ones below the main diagonal.</p>
+<p>Consecutive test cases are separated by newlines for readability.</p></section>
+<section data-kind="output"><p>For each test case, the number of routing schemes such that every edge is traversed exactly once, modulo $10^9+7$. It is guaranteed that there is at least one valid routing scheme for each test case.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+
+8 0
+SS....RR
+00100000
+00100000
+00011000
+00000100
+00000100
+00000011
+00000000
+00000000
+
+13 0
+SSS.RRRSS.RR.
+0001000000000
+0001000000000
+0001000000000
+0000111000000
+0000000000000
+0000000000000
+0000000000000
+0000000001000
+0000000001000
+0000000000110
+0000000000000
+0000000000000
+0000000000000
+</pre>
+<pre data-kind="sample-output">4
+12
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+
+5 1
+SS.RR
+00101
+00100
+10010
+00000
+00000
+
+6 2
+S....R
+001000
+000100
+010001
+000010
+001000
+000000
+</pre>
+<pre data-kind="sample-output">3
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+
+3 2
+RS.
+010
+101
+100
+
+4 2
+.R.S
+0100
+0010
+1000
+0100
+
+4 2
+.SR.
+0000
+0011
+0100
+0010
+
+5 2
+.SSRR
+01000
+10101
+01010
+00000
+00000
+
+6 2
+SS..RR
+001010
+000010
+000010
+000010
+100101
+000000
+</pre>
+<pre data-kind="sample-output">2
+1
+2
+6
+24
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2020-2021 Season &gt; USACO 2021 US Open Contest &gt; Platinum 2번</p></section>
+</article>

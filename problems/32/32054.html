@@ -1,0 +1,67 @@
+<article data-problem-id="32054" data-locale="en">
+<h1 data-kind="title">32054. All Survived?</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="8" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are playing a first-person shooter with your friends. In this game, <i>n</i> players are divided into two teams fighting against each other. Each player is crowned with a balloon on top of the head, and players try to pop the balloons of the players of the opposing team.</p>
+<p>Players are numbered from 1 through <i>n,</i> which are called the <i>action orders.</i> Also, each player is given a real number called the <i>hit probability.</i> The game consists of <i>n</i> phases. In the <i>i</i>-th (<i>i</i> = 1, …, <i>n</i>) phase, the player of the action order <i>i</i> (the <em>attacker</em>) takes the following action.</p>
+<ul>
+<li>If the balloon of the attacker has already been popped, the attacker is <em>dead</em> and this phase is skipped without any actions.</li>
+<li>If all of the opposing team members are dead, the phase is skipped as well.</li>
+<li>Otherwise, one of the opposing players alive is chosen as the <em>target</em> to attack. The choice may be based on the results of previous actions. The attack succeeds with the hit probability of the attacker, regardless of the target. When the attack succeeds, the balloon of the target is popped, and the target is killed.</li>
+</ul>
+<p>The game ends when all of the phases are completed.</p>
+<p>You don't want any of the players of your team to be killed. Calculate the probability of keeping all the players of your team alive until the end of the game by optimally choosing the targets. Assume that the opposing players choose their targets at random.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, each in the following format. The number of datasets does not exceed 50.</p>
+<blockquote>
+<p><i>n</i></p>
+<p><i>s</i><sub>1</sub> <i>p</i><sub>1</sub></p>
+<p>⋮</p>
+<p><i>s</i><sub><i>n</i></sub> <i>p</i><sub><i>n</i></sub></p>
+</blockquote>
+<p>The integer <i>n</i> is the number of the players between 2 and 300, inclusive. For each <i>i</i> = 1, …, <i>n,</i> <i>s</i><sub><i>i</i></sub> and <i>p</i><sub><i>i</i></sub> represent the team and the hit probability of the player of action order <i>i,</i> respectively. <i>s</i><sub><i>i</i></sub> is a string either of "Ally" or "Enemy", which means that the player belongs to your team or the opposite, respectively. <i>p</i><sub><i>i</i></sub> is a real number between 0 and 1, inclusive, with 9 digits after the decimal point. It is guaranteed that both teams have at least one player.</p>
+<p>The end of the input is indicated by a line consisting of a zero.</p></section>
+<section data-kind="output"><p>For each dataset, output in a line the probability of keeping all the players of your team alive when targets are optimally selected. The absolute or relative error must be less than or equal to 10<sup>−9</sup>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+Ally 0.800000000
+Enemy 0.300000000
+Enemy 0.600000000
+2
+Enemy 0.444444444
+Ally 0.111111111
+5
+Ally 0.500000000
+Ally 0.750000000
+Enemy 0.400000000
+Enemy 0.100000000
+Enemy 0.800000000
+6
+Ally 0.250000000
+Ally 0.300000000
+Enemy 0.200000000
+Ally 0.800000000
+Enemy 1.000000000
+Enemy 0.750000000
+10
+Enemy 0.032876598
+Ally 0.273941411
+Ally 0.560821701
+Ally 0.798896750
+Enemy 0.559524781
+Enemy 0.627232231
+Enemy 0.864686751
+Ally 0.991458997
+Enemy 0.699768375
+Enemy 0.675523871
+0
+</pre>
+<pre data-kind="sample-output">0.616000000000
+0.555555556000
+0.621000000000
+0.419750000000
+0.142319776535
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2024 Japan Domestic Contest I번</p></section>
+</article>

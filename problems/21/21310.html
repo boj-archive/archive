@@ -1,0 +1,52 @@
+<article data-problem-id="21310" data-locale="en">
+<h1 data-kind="title">21310. Stern’s Sequence</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><em><strong>Stern’s Triangle</strong></em> is similar to <em>Pascal’s Triangle</em> in that some values in each row are the sums of values in the previous row. In this case the previous row values are also copied down:</p>
+<pre>
+                                                              1                                                               
+                              1                               1                               1                              
+              1               1               2               1               2               1               1              
+      1       1       2       1       3       2       3       1       3       2       3       1       2       1       1      
+  1   1   2   1   3   2   3   1   4   3   5   2   5   3   4   1   4   3   5   2   5   3   4   1   3   2   3   1   2   1   1  
+1 1 2 1 3 2 3 1 4 3 5 2 5 3 4 1 5 4 7 3 8 5 7 2 7 5 8 3 7 4 5 1 5 4 7 3 8 5 7 2 7 5 8 3 7 4 5 1 4 3 5 2 5 3 4 1 3 2 3 1 2 1 1</pre>
+<p>Row <strong>n</strong> has <strong>2<sup>n</sup> - 1</strong> elements <strong>S(n, k)</strong>. Where:</p>
+<ul>
+<li><strong>S(n, k) = 0</strong> for <strong>k ≤ 0</strong> or <strong>k ≥ 2<sup>n</sup></strong></li>
+<li><strong>S(1, 1) = 1</strong></li>
+<li><strong>S(n+1, 2*k) = S(n, k)</strong> for <strong>n ≥ 1</strong></li>
+<li><strong>S(n+1, 2*k+1) = S(n, k) + S(n, k+1)</strong></li>
+</ul>
+<p>If we align the <strong>S(n, k)</strong> values so <strong>S(n+1, k)</strong> is directly below <strong>S(n, k)</strong>, we get:</p>
+<pre>
+1
+1 1 1
+1 1 2 1 2 1 1
+1 1 2 1 3 2 3 1 3 2 3 1 2 1 1
+1 1 2 1 3 2 3 1 4 3 5 2 5 3 4 1 4 3 5 2 5 3 4 1 3 2 3 1 2 1 1
+1 1 2 1 3 2 3 1 4 3 5 2 5 3 4 1 5 4 7 3 8 5 7 2 7 5 8 3 7 4 5 1 5 4 7 3 8 5 7 2 7 5 8 3 7 4 5 1 4 3 5 2 5 3 4 1 3 2 3 1 2 1 1
+</pre>
+<p>We see that for <strong>n</strong> sufficiently large, <strong>S(n+1, k) = S(n, k)</strong>.</p>
+<p>The sequence of these limiting values in called <em>Stern’s Diatomic Sequnce</em>:</p>
+<p><strong>b(1), b(2), b(3), …</strong></p>
+<p>It has the property that for every positve rational number, <strong>r</strong>, there is exactly one value <strong>k</strong> for which <strong>r = b(k)/b(k+1)</strong>.</p>
+<p>For example: <strong>3 / 5 = b(10) / b(11)</strong></p>
+<p>Write a program which takes as input a rational number <strong>p/q</strong> in lowest terms and outputs the value <strong>k</strong> for which <strong>p = b(k)</strong> and <strong>q = p(k+1)</strong>. This number can get quite large, so out put it modulo the large prime <strong>998,244,353</strong>.</p></section>
+<section data-kind="input"><p>Input consists of a single line containing two relatively prime, space separated decimal integers, <strong>p</strong> and <strong>q</strong> (1 ≤ <strong>p</strong>, <strong>q</strong> ≤ 400000).</p></section>
+<section data-kind="output"><p>The single output line consists of the integer <strong>k</strong>, for which <strong>p = b(k)</strong> and <strong>q = b(k+1)</strong> printed modulo 998,244,353.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 5
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1234 763
+</pre>
+<pre data-kind="sample-output">525909
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2020 Greater New York Programming Contest K번</p></section>
+</article>

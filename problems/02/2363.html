@@ -1,0 +1,38 @@
+<article data-problem-id="2363" data-locale="ko">
+<h1 data-kind="title">2363. 약수부분수열</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>한 수열의 부분수열은 주어진 수열에서 몇 개의(1개 이상) 숫자를 제거하여 얻어진 수열을 말한다. 이때 제거하는 수들이 꼭 연속적일 필요는 없다. 예를 들어 1234의 부분수열로는 1, 2, 12, 13, 24 등이 있지만, 1234는 제거한 숫자가 없으므로 부분수열이 아니다.</p>
+<p>약수부분수열이란, 부분수열이 나타내는 수가 동시에 약수인 것을 의미한다. 예를 들어 8013824의 약수부분수열로는 8, 13, 14 등이 있다.</p>
+<p>입력으로 한 자연수 N이 주어졌을 때, N에서 약수부분수열을 하나 제거해 다음 수 N[2]를 만든다. 이 N[2]에서 약수부분수열을 또 하나 제거하면 N[3]를 만들 수 있고, N[3]에서 약수부분수열을 또 하나 제거하면 N[4]를 만들 수 있다. 이와 같은 과정을 더 이상 다음 수를 만들 수 없을 때까지 반복하면 N, N[2], …, N[k]와 같은 수열을 얻을 수 있다. 이때 k를 최대로 하려고 한다.</p>
+<p>8013824와 같은 경우에는 약수부분수열 80을 제거하여 N[2]=13824을 얻고, N[3]=1324,  N[4]=132, N[5]=12, N[6]=1을 얻는다. 이때 k=6이 되고, 이 경우가 k가 제일 커지는 경우이다.</p></section>
+<section data-kind="input"><p>첫째 줄에는 자연수 N(1 ≤ N ≤ 1,000,000,000)이 주어진다.</p></section>
+<section data-kind="output"><p>첫째 줄에 차례로 N, N[1], N[2], …, N[k]를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8013824
+</pre>
+<pre data-kind="sample-output">8013824 13824 1324 132 12 1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7457762
+</pre>
+<pre data-kind="sample-output">7457762 5772 77 7
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2004 Mid-Central Regional Programming Contest A번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Primary X-Subfactor Series</h1>
+<section data-kind="description"><p>Let n be any positive integer. A factor of n is any number that divides evenly into n, without leaving a remainder. For example, 13 is a factor of 52, since 52/13 = 4. A subsequence of n is a number without a leading zero that can be obtained from n by discarding one or more of its digits. For example, 2, 13, 801, 882, and 1324 are subsequences of 8013824, but 214 is not (you can't rearrange digits), 8334 is not (you can't have more occurrences of a digit than appear in the original number), 8013824 is not (you must discard at least one digit), and 01 is not (you can't have a leading zero). A subfactor of n is an integer greater than 1 that is both a factor and a subsequence of n. 8013824 has subfactors 8, 13, and 14. Some numbers do not have a subfactor; for example, 6341 is not divisible by 6, 3, 4, 63, 64, 61, 34, 31, 41, 634, 631, 641, or 341.</p>
+<p>An x-subfactor series of n is a decreasing series of integers n<sub>1</sub>, ..., n<sub>k</sub>, in which (1) n = n<sub>1</sub>, (2) k ≥ 1, (3) for all 1 ≤ i &lt; k, n<sub>i+1</sub> is obtained from ni by first discarding the digits of a subfactor of n<sub>i</sub>, and then discarding leading zeros, if any, and (4) nk has no subfactor. The term "x-subfactor" is meant to suggest that a subfactor gets x'ed, or discarded, as you go from one number to the next. For example, 2004 has two distinct x-subfactor series, the second of which can be obtained in two distinct ways. The highlighted digits show the subfactor that was removed to produce the next number in the series.</p>
+<p><em><strong><u>2</u></strong></em>004   4<br/>
+200<u><strong><em>4</em></strong></u>   <u><em><strong>20</strong></em></u>0   0<br/>
+200<u><strong><em>4</em></strong></u>   <u><em><strong>2</strong></em></u>00   0</p>
+<p>The primary x-subfactor series has maximal length (the largest k possible, using the notation above). If there are two or more maximal-length series, then the one with the smallest second number is primary; if all maximal-length series have the same first and second numbers, then the one with the smallest third number is primary; and so on. Every positive integer has a unique primary x-subfactor series, although it may be possible to obtain it in more than one way, as is the case with 2004.</p></section>
+<section data-kind="input"><p>The input consists of one or more positive integers, each less than one billion, without leading zeroes, and on a line by itself. Following is a line containing only "0" that signals the end of the input.</p>
+<p> </p></section>
+<section data-kind="output"><p>For each positive integer, output its primary x-subfactor series using the exact format shown in the examples below.</p>
+<p> </p></section>
+</section>
+</article>

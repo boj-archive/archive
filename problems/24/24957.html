@@ -1,0 +1,92 @@
+<article data-problem-id="24957" data-locale="en">
+<h1 data-kind="title">24957. Loop of Chocolate</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s" data-extra="추가 시간 없음"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Let’s make sweets of a fancy shape that is a loop of chocolate.</p>
+<p><img alt="" src="./assets/24957/a2d09be5-739d-47c3-bba5-84a78645d6a1"/></p>
+<p>Figure A.1. A loop of chocolate formed by a union of six spheres</p>
+<p>The shape of a loop is formed by a union of a number of spheres of the same size, where every sphere intersects with exactly two others.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/24957/4d640d16-7d5d-49cd-8ba4-5a46b459a05c"/></td>
+<td><img alt="" src="./assets/24957/4e3b421c-4fac-4672-b12f-f8b4efff01ed"/></td>
+</tr>
+<tr>
+<td>(a) Union of four spheres</td>
+<td>(b) Four intersections of the four spheres in (a)</td>
+</tr>
+<tr>
+<td colspan="2">Figure A.2. A loop of chocolate formed by a union of four spheres</td>
+</tr>
+</tbody>
+</table>
+<p>Your job is to write a program that, for given the size and the positions of spheres, computes the total volume of the union of the spheres, i.e., the amount of chocolate required for filling the loop formed by the union.</p>
+<p><strong>[Hints]</strong> Two spheres of the same radius $r$ intersect each other when the distance between their centers, $d$, is less than $2r$. The volume of the intersection is known to be $$\frac{2}{3}\pi (r - d/2)^2(2r+d/2)\text{.}$$</p>
+<p>The volume of the sphere of radius $r$ is $4\pi r^3/3$.</p></section>
+<section data-kind="input"><p>The input consists of a single test case of the following format.</p>
+<p>$\begin{align*}&amp;n \, r \\ &amp; x_1 \, y_1 \, z_1 \\ &amp; \vdots \\ &amp; x_n \, y_n \, z_n \end{align*}$</p>
+<p>$n$ and $r$ are integers. $n$ is the number of spheres ($4 ≤ n ≤ 100$). All the spheres has the same radius $r$ ($2 ≤ r ≤ 100$). $(x_k, y_k, z_k)$ indicates the coordinates of the center of the $k$-th sphere ($k = 1, \dots , n$). All of $x_k$, $y_k$, and $z_k$ are integers between $-100$ and $100$, inclusive.</p>
+<p>The $k$-th and the $k + 1$-th spheres intersect each other for $1 ≤ k &lt; n$. The $1$-th and the $n$-th spheres also intersect. No other pairs of spheres intersect.</p></section>
+<section data-kind="output"><p>Output in a line the volume of the union of the spheres. Relative error of the output should be within $10^{-7}$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 9
+20 0 10
+20 10 0
+10 20 0
+0 20 10
+0 10 20
+10 0 20
+</pre>
+<pre data-kind="sample-output">17149.528141
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 12
+10 10 0
+10 -10 0
+-10 -10 0
+-10 10 0
+</pre>
+<pre data-kind="sample-output">27813.56696
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 9
+23 3 13
+20 10 0
+10 20 0
+3 23 13
+0 10 20
+10 0 20
+</pre>
+<pre data-kind="sample-output">17470.837758
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4 2
+0 0 0
+3 0 0
+3 3 0
+0 3 0
+</pre>
+<pre data-kind="sample-output">122.52211349
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">8 70
+100 100 0
+0 100 0
+-100 100 0
+-100 0 0
+-100 -100 0
+0 -100 0
+100 -100 0
+100 0 0
+</pre>
+<pre data-kind="sample-output">10220648.1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; ICPC 2021 Asia Yokohama Regional A번</p></section>
+</article>

@@ -1,0 +1,40 @@
+<article data-problem-id="20288" data-locale="en">
+<h1 data-kind="title">20288. Metralhadora</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Fulanito foi jogar um arcade das antigas. No jogo, ele pode colocar uma metralhadora em qualquer lugar da sua base, que consiste de todos os pontos (x, y) com coordenadas inteiras e x &lt; 0. Há N inimigos no campo de batalha. O i-ésimo inimigo (1 ≤ i ≤ N) está na posição (x<sub>i</sub>, y<sub>i</sub>) com x<sub>i</sub> &gt; 0. Todas as posições são dadas de antemão.</p>
+<p>Uma metralhadora posicionada em (x<sub>m</sub>, y<sub>m</sub>) cobre um ângulo de visão para a direita centrado na reta y = y<sub>m</sub>, cujos limites são dados pelas retas y = y<sub>m</sub> ± (x−x<sub>m</sub>)/2 . Quando colocada, ela atinge todos os inimigos na região delimitada por esse ângulo, incluindo os localizados nas retas-limite.</p>
+<p><img alt="" src="./assets/20288/29623ee3-ed22-4dd1-930c-2d463fd23fec"/></p>
+<p>Figura 1: Representação pictória da entrada de exemplo</p>
+<p>O sistema de pontuação usado por esse jogo é desnecessariamente complicado; muitos acreditam que tal sistema foi um grande erro dos desenvolvedores (que, em resposta, afirmam com convicção que “não é um bug, é um recurso!”). Especificamente, a pontuação obtida por um dado posicionamento da metralhadora é calculada executando os seguintes passos:</p>
+<ul>
+<li>Liste os índices (i entre 1 e N) de todos os inimigos que a metralhadora atinge.</li>
+<li>Ordene os índices em ordem crescente, e chame os valores ordenados de i<sub>0</sub> &lt; i<sub>1</sub> &lt; · · · &lt; i<sub>k−1</sub>.</li>
+<li>Compute a pontuação usando a fórmula (Σi<sub>j</sub> · 5782344<sup>j</sup> (0 ≤ j ≤ k - 1))  mod (10<sup>9</sup> + 7), onde a mod b denota o resto da divisão de a por b.</li>
+<li>Nota: Uma metralhadora que não atinge inimigos recebe uma pontuação exatamente igual a 0.</li>
+</ul>
+<p>Para melhorar nesse jogo, Fulanito te faz Q perguntas: cada consulta pede o placar que seria obtido se posicionássemos a metralhadora numa certa posição (x<sub>m</sub>, y<sub>m</sub>). Para tornar o problema mais desafiador, os valores de (x<sub>m</sub>, y<sub>m</sub>) não são dados diretamente. Ao invés disso, são dados valores a e b que podem ser usados para calcular x<sub>m</sub> e y<sub>m</sub> através das fórmulas x<sub>m</sub> = −1− (p + a) mod (10<sup>9</sup> + 7) e y<sub>m</sub> = (p + b) mod (10<sup>9</sup> + 7), onde p é a resposta da consulta anterior (p = 0 ao processar a primeira consulta).</p>
+<p>NOTA: E garantido que a soma do número de inimigos atingidos em todas as consultas é no ´ máximo 10<sup>6</sup>.</p></section>
+<section data-kind="input"><p>A entrada consiste de várias linhas. A primeira linha da entrada contém dois inteiros N, Q (1 ≤ N, Q ≤ 10<sup>5</sup>), o número de inimigos e o número de consultas.</p>
+<p>As próximas N linhas da entrada contém dois inteiros cada: x<sub>i</sub> e y<sub>i</sub> (1 ≤ x<sub>i</sub>, y<sub>i</sub> ≤ 10<sup>9</sup>), as coordenadas da posição do i-ésimo inimigo.</p>
+<p>As próximas Q linhas contém dois inteiros cada: Os valores a e b (0 ≤ a, b &lt; 10<sup>9</sup>+7) que especificam cada consulta, como explicado no enunciado</p></section>
+<section data-kind="output"><p>Para cada consulta, imprima um único inteiro contendo a resposta para a consulta.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 2
+2 8
+5 7
+1 6
+4 5
+1 3
+2 2
+4 1
+2 3
+373785639 373785644
+</pre>
+<pre data-kind="sample-output">626214369
+981053491
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Sub-Regional Brasil do ACM ICPC &gt; Maratona de Programação SBC 2020 M번</p></section>
+</article>

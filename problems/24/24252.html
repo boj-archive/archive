@@ -1,0 +1,63 @@
+<article data-problem-id="24252" data-locale="en">
+<h1 data-kind="title">24252. News</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Deni is the boss of a company with $N$ workers, numbered from $1$ to $N$. The company structure is strictly hierarchical – every worker (except number $1$) has exactly one direct supervisor. So, every worker has $1$ or more subordinates (direct and indirect) including himself. For example, worker $1$ has exactly $N$ subordinates, including himself. Of course, there isn’t a situation where some subordinate of a worker is his direct supervisor. For some worker $x$, we will call $x$ a $0$-level subordinate. Then, his direct subordinates will be called $1$-level subordinates of $x$. All of their direct subordinates (which are indirect subordinates of $x$) will be called $2$-level subordinates of $x$ and so on.</p>
+<p>There is a breaking piece of news that is known by some of the workers. Deni wants to inform all of the company employees. So, multiple times she chooses worker $x$ and number $k$, and tells the news to all $0$-level, $1$-level (if they exist), …, $k$-level (if they exist) subordinates of $x$. We will call all these subordinates, $k$-subordinates of $x$. The problem with this type of announcement is that most of the time, many chosen subordinates already know the piece of news. That’s why Deni wants a system that can tell her the number of workers among all the $k$-subordinates of $x$ that have already learned about the news. Write a program that can help her.</p></section>
+<section data-kind="input"><p>From the first line of the standard input read one integer $N$ – the number of workers in Deni’s company. From each of the next $N-1$ lines read two integers $x$ and $y$, which show that the worker $y$ is a direct subordinate to the worker $x$. From the next line read $N$ integers: $b_1$, $b_2$, …, $b_N$, where $b_i$ is $1$, if the worker $i$ knows the news at the beginning and $0$ otherwise. From the next line read one integer $Q$ – the number of queries. From each of the last $Q$ lines, read queries of two types:</p>
+<ul>
+<li>type $1$ (news announcement query): $1$ $x$ $k$ – Deni tells the news to all the $k$-subordinates of $x$</li>
+<li>type $2$ (question query): $2$ $x$ $k$ – Deni asks for the number of the workers that know the news among the $k$-subordinates of $x$</li>
+</ul></section>
+<section data-kind="output"><p>For every query of type $2$, on separate lines in the same order as in the input, write one integer – the answer for the corresponding question.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 ≤ N ≤ 2 × 10^5$</li>
+<li>$1 ≤ Q ≤ 2 × 10^5$</li>
+<li>$0 ≤ k ≤ N$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10
+1 2
+1 3
+3 4
+3 5
+3 6
+4 7
+4 8
+8 9
+8 10
+0 1 0 1 0 1 0 1 0 1
+9
+2 1 1
+2 4 4
+2 3 0
+1 1 2
+2 3 4
+1 4 1
+2 1 1
+2 4 4
+2 3 2
+</pre>
+<pre data-kind="sample-output">1
+3
+0
+6
+3
+4
+6
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/24252/1c66bf78-8eb0-4c24-b59c-48c843b0d017"/></p>
+<p>The above picture shows the hierarchy of the company and the workers that know the news at the beginning are colored in orange.</p>
+<p>For the first query $2$ $4$ $4$:</p>
+<p>The $0$-level subordinate of worker $4$ is $4$, the $1$-level subordinates of worker $4$ are workers $7$ and $8$, the $2$-level subordinates of worker $4$ are $9$ and $10$ and there are no $3$-level and $4$-level subordinates of worker $4$. Workers $4$, $8$ and $10$ know the news, so the answer to this question query is $3$.</p>
+<p>For query $1$ $4$ $1$:</p>
+<p>The $1$-subordinates of worker $4$ are workers $4$, $7$ and $8$. Workers $4$ and $8$ already know the news, so only worker $7$ learns the news at this time.</p>
+<p>For the second query $2$ $4$ $4$:</p>
+<p>The $4$-subordinates of worker $4$ are $4$, $7$, $8$, $9$ and $10$. Workers $4$, $7$, $8$ and $10$ know the news, so the answer to the query this time is $4$.</p></section>
+<section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2021 &gt; Group A (Seniors) 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

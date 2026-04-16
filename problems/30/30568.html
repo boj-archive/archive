@@ -1,0 +1,54 @@
+<article data-problem-id="30568" data-locale="en">
+<h1 data-kind="title">30568. Kernel Scheduler</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are developing the scheduling module for the new operating system. This module takes $n$ tasks to be executed and the dependencies between them and then puts them in a certain order for execution.</p>
+<p>More formally, there are $n$ tasks numbered from $1$ to $n$. You are also given $m$ dependencies numbered from $1$ to $m$; $i$-th of them is described by two numbers --- $a_i$ and $b_i$, meaning that the task $a_i$ should be executed before the task $b_i$.</p>
+<p>In some cases, there are <em>cyclical dependencies</em> --- situations when according to the dependencies given some task $t_1$ should be executed before $t_2$, $t_2$ before $t_3$, \ldots, and $t_{k-1}$ before $t_k$ and $t_k$ before $t_1$. Cyclical dependencies create a problem for scheduling, so you decided to remove some of the given dependencies in such a way that the resulting set does not contain any cyclical ones.</p>
+<p>However, you still need to keep at least $m/2$ original dependencies to preserve some of the original information. You are to write the program performing this task.</p></section>
+<section data-kind="input"><ul>
+<li>One line containing the numbers $n$ and $m$ ($2 \le n \le 10^5$, $1 \le m \le 3 \cdot 10^5$).</li>
+<li>$m$ further lines, each containing two numbers $a_i$ and $b_i$ ($1 \le a_i, b_i \le n$, $a_i \ne b_i$), describing the corresponding dependency between two tasks $a_i$ and $b_i$.</li>
+</ul></section>
+<section data-kind="output"><p>The first line should should contain <code>YES</code> in case the desired subset of dependencies exists, and <code>NO</code> otherwise.</p>
+<p>In the <code>YES</code> case second line should contain the number $k$ of the selected dependencies (please note that $k$ should be at least $m/2$) and the third line should contain $k$ numbers --- the ids of the selected dependencies. They are numbered from $1$ to $m$ in the order given in the input.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+1 2
+2 3
+3 1
+</pre>
+<pre data-kind="sample-output">YES
+2
+1 2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 5
+1 2
+1 2
+1 2
+2 1
+2 1
+</pre>
+<pre data-kind="sample-output">YES
+3
+1 2 3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4 4
+1 2
+2 3
+2 4
+3 4
+</pre>
+<pre data-kind="sample-output">YES
+4
+1 2 3 4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; The UK &amp; Ireland Programming Contest &gt; UKIEPC 2023 K번</p></section>
+</article>

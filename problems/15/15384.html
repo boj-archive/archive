@@ -1,0 +1,70 @@
+<article data-problem-id="15384" data-locale="en">
+<h1 data-kind="title">15384. Disco Dance Debacle</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Daryl owns a disco dance club named the Disco Dance Den. It has a disco dance floor which is in the shape of an m × n grid. At first, all of these cells are lit up. When the music starts playing, some cells of this grid become unlit.</p>
+<p>A disco dance is a sequence of at least two steps done by a disco dancer while the music plays. The last step of a disco dance must be on the disco dancer’s starting cell.</p>
+<p>A disco dancer only steps on lit cells while doing a disco dance. At the exact moment he steps on a lit cell, it immediately becomes unlit. Moreover, a disco dancer always satisfies the following four conditions:</p>
+<ol>
+<li>A disco dancer alternates using his left foot and right foot at each step. He never moves both feet at the same time.</li>
+<li>Whenever he moves his left foot, it always steps on a lit cell which is on the same column as his right foot.</li>
+<li>Whenever he moves his right foot, it always steps on a lit cell which is on the same row of as his left foot.</li>
+<li>The foot he uses for his first and last step is different.</li>
+</ol>
+<p>Now, we say that Daryl’s Disco Dance Den is dark if all the cells of the disco dance floor becomes unlit.</p>
+<p>Daryl discusses a disco dare with a group of disco dancers in his den. The disco dare goes as follows:</p>
+<ol>
+<li>Daryl tells the disco dancers which cells will remain lit and which cells will become unlit when the music starts.</li>
+<li>The disco dancers choose how many of them go on the dance floor. They can choose to let none of them go on the dance floor.</li>
+<li>The disco dancers decide their starting cells and stand on them before the music starts. We clarify that standing on a cell is not the same as stepping on it.</li>
+<li>The disco dancers on the dance floor must each perform a disco dance.</li>
+<li>The disco dancers on the dance floor must do their disco dances one-by-one.</li>
+<li>After the last disco dancer finishes his disco dance, the Disco Dance Den must be dark.</li>
+</ol>
+<p>As an example, if this is the setup:</p>
+<p><img alt="" src="./assets/15384/3e406f4e-9abe-4e36-b7d6-6f92be925198.png"/></p>
+<p>Then the disco dare can be done by having two disco dancers start at the cells indicated in the left side of the figure below:</p>
+<p><img alt="" src="./assets/15384/4fadb682-1f8d-4253-be15-4d05950517a0.png"/></p>
+<p>After all the disco dancers finish their disco dance, Daryl’s Disco Dance Den is expected to go dark since all the lit cells have been stepped on. In addition, the two disco dancers on the dance floor satisfied all four conditions a disco dancer must satisfy.</p>
+<p>Is it possible for them to do the disco dare they discussed with Daryl? If not, what is the smallest number of cells that must change their state (from lit to unlit, or vice-versa) so that it becomes possible for them to do the disco dare?</p></section>
+<section data-kind="input"><p>The first line of input contains a single integer T, the number of test cases. The following lines describe the test cases.</p>
+<p>The first line of each test case contains three space-separated integers m, n and k, in that order, specifying the number of rows and columns of the grid, respectively, and the number of groups of cells which will become unlit once the music starts.</p>
+<p>The next k lines describe which cells of the disco dance floor become unlit when the music starts. Each of these lines contain four space-separated integers i<sub>0</sub>, j<sub>0</sub>, i<sub>1</sub>,  j<sub>1</sub>. This tells us that for all i and j that satisfy i<sub>0</sub> ≤ i ≤ i<sub>1</sub> and j<sub>0</sub> ≤ j ≤ j<sub>1</sub>, the cell on the ith row and jth column becomes unlit when the music starts.</p>
+<p>Note: The groups of unlit cells may overlap.</p>
+<p>Constraints</p>
+<ul>
+<li>1 ≤ T ≤ 2000</li>
+<li>0 ≤ k ≤ 10<sup>5</sup></li>
+<li>1 ≤ m, n ≤ 10<sup>5</sup></li>
+<li>1 ≤ i<sub>0</sub> ≤ i<sub>1</sub> ≤ m</li>
+<li>1 ≤ j<sub>0</sub> ≤ j<sub>1</sub> ≤ n</li>
+<li>The sum of the ks is ≤ 3 · 10<sub>5</sub></li>
+</ul></section>
+<section data-kind="output"><p>For each test case, one line containing a single integer N, which is the smallest number of cells whose states must change so that the disco dancers can complete Daryl’s disco dare.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+5 5 4
+1 1 2 3
+1 3 3 3
+3 4 5 5
+5 1 5 1
+4 4 8
+1 1 1 1
+1 3 1 3
+2 2 2 2
+2 4 2 4
+3 1 3 1
+3 3 3 3
+4 2 4 2
+4 4 4 4
+1 2 0
+</pre>
+<pre data-kind="sample-output">1
+0
+2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The first sample input shows that the groups of unlit cells may overlap. The solution is to flip just one cell, namely (4,2), so it becomes just like the grid shown in the images above.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Philippines &gt; 2016 ACM-ICPC Asia-Manila Regional Programming Contest D번</p></section>
+</article>

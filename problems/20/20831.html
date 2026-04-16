@@ -1,0 +1,84 @@
+<article data-problem-id="20831" data-locale="en">
+<h1 data-kind="title">20831. Låssmeden</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Låssmeden Lårs har blivit ansvarig för att dela ut nycklar till låsen i Mattelandet. Landet har $N$ lås, som numreras $1,2,\ldots,N$. Varje invånare har en egen nyckel som öppnar vissa (de som invånaren har rätt att öppna) av låsen i landet.</p>
+<p>Varje gång en person flyttar till landet ger Lårs dem en nyckel som består av två tal $a,b$. Därefter kan personen öppna alla lås med nummer $m$ som uppfyller $m\equiv a \pmod{b}$ (Här betecknar $\equiv$ kongruens. Två tal $x,y$ sägs vara kongruenta modulo $n$, betecknas $x\equiv y \pmod{n}$, om $n|(x-y)$, alltså att $x-y$ är jämnt delbart med $n$. Detta är samma sak som att $x$ och $y$ har samma rest när de delas med $n$. I de flesta programmeringsspråk kan det skrivas som att $x\%n==y\%n$). När en person flyttar från landet tar Lårs tillbaka deras nyckel. </p>
+<p>Det finns tre typer av händelser som Lårs, i egenskap av låsansvarig, behöver hantera -- svara på frågan om någon invånare kan öppna ett specifikt lås, någon som flyttar till landet och någon som flyttar från landet. Lårs ska på varje fråga om det finns någon invånare som kan öppna ett specifikt lås svara "ja" eller "nej". Från början bor ingen i landet.</p></section>
+<section data-kind="input"><p>Den första raden innehåller två heltal $N,Q$, antalet lås och antalet händelser ($1\leq N,Q \leq 2\cdot 10^5$).</p>
+<p>Därefter kommer $Q$ rader som är på någon av följande former:</p>
+<ul>
+<li>$1\enspace x$, en fråga om det finns någon invånare som kan öppna lås $x$ ($1\leq x \leq N$).</li>
+<li>$2\enspace a\enspace b$, någon flyttar till landet, och får nyckel $a,b$ som fungerar som beskrivet ovan ($0\leq a &lt; b \leq N$).</li>
+<li>$3\enspace a\enspace b$, någon med nyckel $a,b$ flyttar från landet och Lårs tar tillbaka deras nyckel. Det är garanterat att en person med nyckel $a,b$ tidigare flyttat till landet ($0\leq a &lt; b \leq N$).</li>
+</ul></section>
+<section data-kind="output"><p>För varje fråga om någon kan låsa upp ett specifikt lås (första siffran är 1) ska du skriva ut "ja" om låset kan öppnas av någon invånare som just nu bor i landet, eller "nej" om låset inte kan öppnas.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 5
+1 7
+2 1 3
+1 7
+3 1 3
+1 7
+</pre>
+<pre data-kind="sample-output">nej
+ja
+nej
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7 7
+1 7
+2 1 3
+1 7
+2 1 3
+1 7
+3 1 3
+1 7
+</pre>
+<pre data-kind="sample-output">nej
+ja
+ja
+ja
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">20 8
+2 2 3
+2 0 2
+1 7
+1 8
+1 9
+3 0 2
+1 8
+1 5
+</pre>
+<pre data-kind="sample-output">nej
+ja
+nej
+ja
+ja
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">200000 7
+1 200000
+2 2 3
+1 200000
+2 0 1
+1 200000
+3 2 3
+1 200000
+</pre>
+<pre data-kind="sample-output">nej
+ja
+ja
+ja
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>I det första exemplet finns först ingen nyckel, därför kan inte lås $7$ öppnas. Därefter läggs en nyckel till som gör att alla heltal $m$ som har $m\equiv 1 (\mod 3)$ öppnar låsen, då kan lås $7$ öppnas. Slutligen tas nyckeln bort, då kan inte lås $7$ öppnas igen.</p>
+<p>I det andra exemplet delas två likadana nycklar ut. När den ena av dem tas in igen kan fortfarande lås $7$ öppnas (alla likadana nycklar tas alltså <u>inte</u> in samtidigt).</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2020 &gt; Programming Camp B번</p><ul><li>문제를 만든 사람: Simon Lindholm</li></ul></section>
+</article>

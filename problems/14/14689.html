@@ -1,0 +1,71 @@
+<article data-problem-id="14689" data-locale="en">
+<h1 data-kind="title">14689. RMT</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The Rail Metro Transit (RMT) operates a very unusual subway system. There are N subway stations numbered from 1 to N. There are M subway lines numbered from 1 to M, with each station belonging to exactly one line and at least one station per line. The subway lines are circular. That is, if a station is numbered S, the next station after S is the station on the same line with the next largest number, unless S is the greatest number of a station in the line, in which case the next station after S is the station on the same line with the least number.</p>
+<p>RMT is conducting a load test of their system using volunteer passengers to ride the subway trains. The test begins with one subway train in each station and for every i, there are A<sub>i</sub> passengers in the train at station i. The volunteers do not leave their assigned trains throughout the entire duration of the load test.</p>
+<p>Throughout the test, RMT will perform Q actions. Each of the Q actions is one of two types: either they will survey the total number of passengers in the trains at the stations numbered from l to r; or they will operate all the trains on some line x. When a train on line x is operated, it goes to the next station in that line.</p>
+<p>You are RMT’s biggest fan, so you have generously volunteered to keep track of RMT’s actions and report the answers to their surveys.</p></section>
+<section data-kind="input"><p>The first line will contain three space-separated integers N, M, and Q (1 ≤ M ≤ N ≤ 150 000; 1 ≤ Q ≤ 150 000). The second line will contain the subway line numbers that each station from 1 to N belongs to: L<sub>1</sub>, L<sub>2</sub>, . . . , L<sub>N</sub>. The third line will contain N integers A<sub>1</sub>, A<sub>2</sub>, . . . , A<sub>N</sub> (1 ≤ A<sub>i</sub> ≤ 7 000) representing the initial number of passengers at each station from 1 to N.</p>
+<p>The next Q lines will each have one of the following forms:</p>
+<ul>
+<li>1 l r, which represents a survey (1 ≤ l ≤ r ≤ N).</li>
+<li>2 x, which represents RMT operating line x (1 ≤ x ≤ M).</li>
+</ul>
+<p>For 2 of the 15 available marks, N ≤ 1 000 and Q ≤ 1 000.</p>
+<p>For an additional 2 of the 15 available marks, L<sub>i</sub> ≤ L<sub>i+1</sub> (1 ≤ i &lt; N).</p>
+<p>For an additional 3 of the 15 available marks, M ≤ 200.</p>
+<p>For an additional 3 of the 15 available marks, there will be no more than 200 trains on any single line.</p></section>
+<section data-kind="output"><p>For every survey, output the answer to the survey on a separate line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 2 5
+1 2 1 2 2
+1 2 3 4 5
+1 1 5
+2 1
+1 3 5
+2 2
+1 1 3
+</pre>
+<pre data-kind="sample-output">15
+10
+9
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 1 7
+1 1 1
+114 101 109
+1 1 1
+2 1
+1 1 1
+2 1
+1 1 1
+2 1
+1 1 1
+</pre>
+<pre data-kind="sample-output">114
+109
+101
+114
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Explanation for Output for Sample Input 1</p>
+<p>The subway system is illustrated below, with the stations numbered from 1 to 5 and the lines connecting stations marked as either being line 1 or line 2:</p>
+<p><img alt="" src="./assets/14689/f56f934f-794d-48e3-bb96-1fec56c25068.png"/></p>
+<p>Initially, the number of passengers at each station is {1, 2, 3, 4, 5}.</p>
+<p>The answer to the first survey is 1 + 2 + 3 + 4 + 5 = 15.</p>
+<p>After line 1 is operated, the number of passengers at each station is {3, 2, 1, 4, 5}.</p>
+<p>The answer to the second survey is 1 + 4 + 5 = 10.</p>
+<p>After line 2 is operated, the number of passengers at each station is {3, 5, 1, 2, 4}.</p>
+<p>The answer to the third survey is 3 + 5 + 1 = 9.</p>
+<p>Explanation for Output for Sample Input 2</p>
+<p>The subway system is illustrated below, with the stations numbered from 1 to 3 and the lines connecting stations marked as all being line 1:</p>
+<p><img alt="" src="./assets/14689/cad8bc0a-525e-4c64-8b7a-7bdc8255af8c.png"/></p>
+<p>Just before the first survey, the number of passengers at each station is {114, 101, 109}.</p>
+<p>Just before the second survey, the number of passengers at each station is {109, 114, 101}.</p>
+<p>Just before the third survey, the number of passengers at each station is {101, 109, 114}.</p>
+<p>Just before the fourth survey, the number of passengers at each station is {114, 101, 109}.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2017 &gt; CCC 2017 Senior Division 5번</p><ul><li>문제의 오타를 찾은 사람: ainch96</li></ul></section>
+</article>

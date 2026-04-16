@@ -1,0 +1,58 @@
+<article data-problem-id="10859" data-locale="ko">
+<h1 data-kind="title">10859. 뒤집어진 소수</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>어제 자다가 알람 시계를 떨어뜨렸는지, 08:15분이 51:80분이 되어 있었다. 그때 나는 디지털로 표시된 어떤 숫자는 180도 뒤집혔을 때도 숫자가 될 수 있다는 걸 깨달았다.</p>
+<p><img alt="" src="./assets/10859/4962a7d8-71a1-45f1-9aef-9a686949d583.png"/></p>
+<p>소수 18115211이 디지털로 표시된 그림</p>
+<p><img alt="" src="./assets/10859/6800129d-d7ce-41e8-acb6-cc35fc224277.png"/></p>
+<p>18115211이 180도 뒤집혀서 11251181이 되었다. (소수가 아님)</p>
+<ul>
+<li><img alt="" src="./assets/10859/669cb511-364f-4f70-98cc-f38d0ffd0493.png"/>, <img alt="" src="./assets/10859/c44c0a9e-be30-4e21-825d-c3a2353333d6.png"/>, <img alt="" src="./assets/10859/f281bbe6-e2e6-4404-ae29-f32ecab7f697.png"/>, <img alt="" src="./assets/10859/6f4c32a1-6708-457f-8bf8-674a20c91ef5.png"/> 은 뒤집혀서도 <img alt="" src="./assets/10859/669cb511-364f-4f70-98cc-f38d0ffd0493.png"/>, <img alt="" src="./assets/10859/c44c0a9e-be30-4e21-825d-c3a2353333d6.png"/>, <img alt="" src="./assets/10859/f281bbe6-e2e6-4404-ae29-f32ecab7f697.png"/>, <img alt="" src="./assets/10859/6f4c32a1-6708-457f-8bf8-674a20c91ef5.png"/> 그대로이다.</li>
+<li><img alt="" src="./assets/10859/b8334e3d-98f9-4c4c-8779-87f5a55ed85f.png"/> 은 그냥 왼쪽으로 옮겨진다. <img alt="" src="./assets/10859/bd613f45-3810-4588-8318-de770c11e8bf.png"/></li>
+<li><img alt="" src="./assets/10859/e9a24226-2f6c-498e-8823-c34f58e1547e.png"/> 은 <img alt="" src="./assets/10859/b432c578-0c30-45c3-9788-e7d48c73af58.png"/>가 되고, <img alt="" src="./assets/10859/b432c578-0c30-45c3-9788-e7d48c73af58.png"/> 는 <img alt="" src="./assets/10859/e9a24226-2f6c-498e-8823-c34f58e1547e.png"/>이 된다.</li>
+<li><img alt="" src="./assets/10859/bb5676d5-d559-49da-a754-15b5a3f9ae4f.png"/>, <img alt="" src="./assets/10859/8cf9bd71-33f6-40ee-b442-7f5886e5690d.png"/>, <img alt="" src="./assets/10859/180af8a3-06dd-49f4-b7f5-6d28568816a1.png"/> 은 더 이상 숫자가 아니다. (<img alt="" src="./assets/10859/c7a74334-76af-4f5a-a731-dae456c9c87c.png"/>, <img alt="" src="./assets/10859/ae8cd015-997f-4ea4-9c25-06baba4fbff5.png"/>, <img alt="" src="./assets/10859/46bd0e85-509a-4fde-aff5-d11381c5b9ca.png"/>)</li>
+</ul>
+<p>내가 좋아하는 숫자는 소수이다. 당신이 할 일은 주어진 숫자가 소수인지, 뒤집혀서도 소수인지 확인하는 것이다.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 N이 주어진다 (1 ≤ N ≤ 10<sup>16</sup>).</p>
+<p>N의 첫 숫자는 0이 아니다.</p></section>
+<section data-kind="output"><p>첫 번째 줄에 N이 소수이고 뒤집혀서도 소수이면 "yes"를 출력하고, 아니면 "no"를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">151
+</pre>
+<pre data-kind="sample-output">yes
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">23
+</pre>
+<pre data-kind="sample-output">no
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">18115211
+</pre>
+<pre data-kind="sample-output">no
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; German Collegiate Programming Contest &gt; GCPC 2015 K번</p><ul><li>문제를 번역한 사람: onjo0127</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Upside down primes</h1>
+<section data-kind="description"><p>Last night, I must have dropped my alarm clock. When the alarm went off in the morning, it showed 51:80 instead of 08:15. This made me realize that if you rotate a seven segment display like it is used in digital clocks by 180 degrees, some numbers still are numbers after turning them upside down.</p>
+<p><img alt="" src="./assets/10859/4962a7d8-71a1-45f1-9aef-9a686949d583.png"/></p>
+<p>Figure K.1: Prime number 18115211 on a seven segment display (see third sample).</p>
+<p><img alt="" src="./assets/10859/6800129d-d7ce-41e8-acb6-cc35fc224277.png"/></p>
+<p>Figure K.2: 18115211 turned upside down (i.e. rotated by 180 degrees) gives 11251181, which is not prime.</p>
+<p>As you can see,</p>
+<ul>
+<li><img alt="" src="./assets/10859/669cb511-364f-4f70-98cc-f38d0ffd0493.png"/>, <img alt="" src="./assets/10859/c44c0a9e-be30-4e21-825d-c3a2353333d6.png"/>, <img alt="" src="./assets/10859/f281bbe6-e2e6-4404-ae29-f32ecab7f697.png"/>, and <img alt="" src="./assets/10859/6f4c32a1-6708-457f-8bf8-674a20c91ef5.png"/> still are <img alt="" src="./assets/10859/669cb511-364f-4f70-98cc-f38d0ffd0493.png"/>, <img alt="" src="./assets/10859/c44c0a9e-be30-4e21-825d-c3a2353333d6.png"/>, <img alt="" src="./assets/10859/f281bbe6-e2e6-4404-ae29-f32ecab7f697.png"/>, and <img alt="" src="./assets/10859/6f4c32a1-6708-457f-8bf8-674a20c91ef5.png"/>.</li>
+<li><img alt="" src="./assets/10859/b8334e3d-98f9-4c4c-8779-87f5a55ed85f.png"/> is still readable as <img alt="" src="./assets/10859/bd613f45-3810-4588-8318-de770c11e8bf.png"/> (only moved left).</li>
+<li><img alt="" src="./assets/10859/e9a24226-2f6c-498e-8823-c34f58e1547e.png"/> turns into <img alt="" src="./assets/10859/b432c578-0c30-45c3-9788-e7d48c73af58.png"/>, while <img alt="" src="./assets/10859/b432c578-0c30-45c3-9788-e7d48c73af58.png"/> turns into <img alt="" src="./assets/10859/e9a24226-2f6c-498e-8823-c34f58e1547e.png"/>.</li>
+<li><img alt="" src="./assets/10859/bb5676d5-d559-49da-a754-15b5a3f9ae4f.png"/>, <img alt="" src="./assets/10859/8cf9bd71-33f6-40ee-b442-7f5886e5690d.png"/>, and <img alt="" src="./assets/10859/180af8a3-06dd-49f4-b7f5-6d28568816a1.png"/> are no longer valid numbers (<img alt="" src="./assets/10859/c7a74334-76af-4f5a-a731-dae456c9c87c.png"/>, <img alt="" src="./assets/10859/ae8cd015-997f-4ea4-9c25-06baba4fbff5.png"/> and <img alt="" src="./assets/10859/46bd0e85-509a-4fde-aff5-d11381c5b9ca.png"/>)</li>
+</ul>
+<p>My favourite numbers are primes, of course. Your job is to check whether a number is a prime and still a prime when turned upside down.</p></section>
+<section data-kind="input"><p>One line with the integer N in question (1 ≤ N ≤ 10<sup>16</sup>). N will not have leading zeros.</p></section>
+<section data-kind="output"><p>Print one line of output containing “yes” if the number is a prime and still a prime if turned upside down, “no” otherwise.</p></section>
+</section>
+</article>

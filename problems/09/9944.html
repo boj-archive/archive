@@ -1,0 +1,46 @@
+<article data-problem-id="9944" data-locale="ko">
+<h1 data-kind="title">9944. NxM 보드 완주하기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s" data-extra="See Below"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>N×M 보드 위에서 할 수 있는 게임이 있다. 보드는 크기가 1×1인 정사각형 칸으로 나누어져 있다. 보드의 각 칸은 빈 칸 또는 장애물이다. 장애물은 아래 그림에선 어두운 사각형으로 표시되어져 있다.</p>
+<p>게임을 시작하려면 보드의 빈 칸 위에 공을 하나 놓아야 한다. 아래 그림에서 공은 회색 점으로 표시되어져 있다. 게임은 단계로 이루어져 있고, 각 단계는 아래와 같이 구성되어져 있다.</p>
+<ul>
+<li>위, 아래, 오른쪽, 왼쪽 중 방향 하나를 고른 다음, 그 방향으로 공을 계속해서 이동시킨다.</li>
+<li>공은 장애물, 보드의 경계, 이미 공이 지나갔던 칸을 만나기 전까지 계속해서 이동한다.</li>
+</ul>
+<p>게임은 공이 더 이상 이동할 수 없을 때 끝난다. 이 때, 모든 빈 칸을 공이 방문한 적이 있어야 한다.</p>
+<p>아래 그림은 총 10단계 만에 모든 칸을 방문하는 방법이다.</p>
+<p><img alt="" src="./assets/9944/59affe71-b401-4b16-afbf-e2aaff65e4e2.png"/></p>
+<p>보드의 상태가 주어졌을 때, 모든 칸을 방문하기 위한 이동 횟수의 최솟값을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다.</p>
+<p>각 테스트 케이스의 첫째 줄에는 보드의 크기를 나타내는 N과 M이 주어진다. N은 세로 크기, M은 가로 크기이고, 두 값은 30보다 작거나 같은 자연수이다. 둘째 줄부터 N개의 줄에는 보드의 상태가 주어진다. 보드의 상태는 장애물을 나타내는 '*'과 빈 칸을 나타내는 '.'으로 이루어져 있다.</p>
+<p>입력으로 주어진 보드가 장애물로만 이루어진 경우는 없다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 보드의 모든 빈 칸을 방문하는 최소 이동 횟수를 출력한다. 출력 형식은 예제를 참고한다.</p>
+<p>만약, 모든 빈 칸을 방문할 수 없다면 최소 이동 횟수는 -1이다. 가능한 이동 경로의 수는 1,000,000개를 넘지 않는다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5
+**...
+.....
+....*
+..*..
+.....
+3 4
+****
+*...
+*..*
+</pre>
+<pre data-kind="sample-output">Case 1: 10
+Case 2: 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; North Central North America Regional &gt; NCNA 2013 F번</p><ul><li>문제의 오타를 찾은 사람: sky1357</li><li>빠진 조건을 찾은 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Full Board</h1>
+<section data-kind="description"><p>A game starts with an M × N board with some squares marked as “obstacles” (drawn as dark squares in the figure below). The player chooses a starting position for a ball (drawn as solid gray dot) and chooses a direction (up, down, left, or right) to advance. Once the direction is chosen, the ball will advance in that direction until it hits an obstacle, the boundary of the board, or its own trajectory. When it hits one of these, the ball stops. Then the player is allowed to choose another direction, and the ball will advance in the same manner. The game ends when no legal move can be made. The player wins if and only if the trajectory includes all the empty squares on the board. The figure below traces a trajectory that shows one way to win the game in 10 steps.</p>
+<p><img alt="" src="./assets/9944/59affe71-b401-4b16-afbf-e2aaff65e4e2.png"/></p>
+<p>Given an initial setting of a board, write a program to calculate the minimum number of steps to win the game.</p></section>
+<section data-kind="input"><p>Each case on the input file begins with two integers m and n (1 ≤ m, n ≤ 30), indicating the size of board.The next m lines describe the initial setting of the board. Each line contains n characters, either ‘*’ or ‘.’, indicating if the corresponding square is an obstacle or empty, respectively. [For example, see below for the input file corresponding to the case in the figure above.] It is guaranteed that the initial board is not fully covered by obstacles. Process until end-of-file; there is no end of data flag.</p></section>
+<section data-kind="output"><p>Output the minimum number of steps to cover the board. Follow the format exactly: “Case”, one space, the case number, a colon and one space, and one integer indicating the minimum number of steps to win the game, or if there is no way to win, the number -1. Do not print any trailing spaces</p></section>
+</section>
+</article>

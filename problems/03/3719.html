@@ -1,0 +1,40 @@
+<article data-problem-id="3719" data-locale="ko">
+<h1 data-kind="title">3719. 팰린드롬 날짜</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	어떤 날자가 팰린드롬이 되려면, "YearMMDD"형태로 썼을 때, 팰린드롬이어야 한다. 예를 들면, "1년 1월 1일"은 숫자로 나타내면 "10101"이기 때문에 팰린드롬이며, "1021년 12월 1일"도 숫자로 나타내면 "10211201"이기 때문에 팰린드롬이다.</p>
+<p>
+	날짜가 주어졌을 때, 그 날짜 다음에 나오는 팰린드롬 날짜를 찾는 프로그램을 작성하시오. </p>
+<p>
+	이 문제에서 연도는 1보다 크거나 같고, 2147483647보다 작거나 같다. 또한, 윤년도 계산해야 하며, 윤년에 대한 정보는 2753번에서 찾을 수 있다.</p></section>
+<section data-kind="input"><p>
+	첫째 줄에 테스트 케이스의 개수 T가 주어진다. 각 테스트 케이스는 한 줄로 이루어져 있고, 날짜가 일/월/연도 형태로 주어진다. 월과 일을 나타낼 때, 앞에 0이 있을 수도 있고 없을 수도 있다. 예를 들어, 2011년 7월 4일은 "04/07/2011", "4/07/2011", "4/7/2011", "04/7/2011"로 나타낼 수 있다.</p></section>
+<section data-kind="output"><p>
+	입력으로 주어진 날짜의 다음에 오는 팰린드롬 날짜를 일/월/연도 형태로 출력한다. 연도의 첫 번째 숫자는 0이 되면 안되고, 월과 일은 두자리로 출력해야 한다. (1대신에 01, 2대신에 02) 항상 다음 팰린드롬 날짜가 존재하는 경우만 입력으로 주어진다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1/1/1
+12/11/1
+01/06/138048967
+</pre>
+<pre data-kind="sample-output">01/02/1
+11/12/1
+31/08/138048984
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southeastern European Regional Contest &gt; SEERC 2011 E번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Palindromic Dates</h1>
+<section data-kind="description"><p>A date is said to be palindromic if, when written in the form “YearMMDD”, the result is a  palindrome (a number that has the same value regardless if we read it left-to-right or right-to-left). For example, the date “January 1st, 1” is palindromic since it would be written as “10101”; “December 1st, 1021” is palindromic too, since it would be written as “10211201”.</p>
+<p>Given a date, you are required to find the next valid date (in chronological order) that is  palindromic (according to the definition of “palindromic date” that was given in the previous paragraph). For the purpose of this problem, a date is considered valid if the year is between 1 and 2147483647, the month is between 1 and 12, the day is at least 1 and:</p>
+<ul>
+<li>for months 1,3,5,7,8,10,12 – the day is not greater than 31</li>
+<li>for months 4,6,9,11 – the day is not greater than 30</li>
+<li>for month 2, the day is not greater than 29, and can be 29 only during leap years. A year is considered “leap year” if it is divisible by 400, or is divisible by 4 but not by 100</li>
+</ul></section>
+<section data-kind="input"><p>The input file contains one date per line: thee numbers separated by the character ‘/’,  representing (in order) the day, month and year. For example, July 4th 2011 would be written as “04/07/2011” (or 4/07/2011, or 4/7/2011). The last line in the input file is empty.</p></section>
+<section data-kind="output"><p>The output file shall contain the next valid palindromic date for each date in the input file, one date per line. The date format in the output file is DD/MM/Year – i.e. the separator character is '/', the year’s first digit must never be 0, and you must always use two digits for day and month (use 01 instead of 1, 02 instead of 2 etc.). It is guaranteed that all input dates are valid, and that for all input dates there is a “next valid palindromic date”.</p></section>
+</section>
+</article>

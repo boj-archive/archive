@@ -1,0 +1,39 @@
+<article data-problem-id="30142" data-locale="en">
+<h1 data-kind="title">30142. Sales Prediction</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The department store where my family goes shopping is trying to predict how much of each item they stock they will sell each month.  Keeping a large amount of inventory is costly, and running out of items is also not a good idea.  Since the manager asked for my help as a sales consultant, I decided to formulate a model for predicting each month's sales S of an item based on its sales during the previous R months.  After a lot of trial and error, I came up with such a model, where</p>
+<p>S(n) = a1*S(n-1) + a2*S(n-2) + ... + aR*S(n-R)</p>
+<p>where S[n] is the predicted sales for the nth month for n &gt; R, and S(1) to S(R) are seed values.</p>
+<p>The store manager was pleased with my model's ability to help him in controlling his inventory. He asked me to list out every Kth month's sales, and give him the sum of the first N values from this list.  For example he wanted every Christmas month's sales summed up for the next 10 years (N=10 and K=12, month 1 being January), or every end-of-quarter month's sales for the next 2 years (N=8, K=3).</p>
+<p>Can you please help me write a program that does all the above?</p></section>
+<section data-kind="input"><p>The first line of the input T, the number of test cases. Each test case consists of three lines.</p>
+<p>The first line of each test case contains N, R, K.</p>
+<p>The second line of each test case contains R integers denoting S(1), S(2), ..., S(R).</p>
+<p>The third line of each test case contains R integers denoting the coefficients a1, a2, ..., aR of the predictive model.</p></section>
+<section data-kind="output"><p>For each test case, output the sum requested by the manager as given in the problem statement, modulo 1,000,000,007.</p></section>
+<section data-kind="constraint"><ul>
+<li>T ≤ 40</li>
+<li>1 ≤ N ≤ 1000000000</li>
+<li>1 ≤ R ≤ 8</li>
+<li>1 ≤ K ≤ 8</li>
+<li>0 ≤ All other input values &lt; 1000000007</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+4 1 1
+1
+2
+3 2 3
+1 1
+1 1
+</pre>
+<pre data-kind="sample-output">15
+44
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first test case, it is given that F(1) = 1 and the relation is F(n)=2*F(n-1). The sequence G consists of all the terms of F since K is 1. Hence, the answer is just the sum of the first 4 terms of F.</p>
+<p>In the second test case, the sequence F is the fibonacci sequence which is: 1, 1, 2, 3, 5, 8, 13, 21, 34. Sequence G consists of 2, 8, 34 which sum up to 44.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; India &gt; The 2010 ACM-ICPC Asia Amritapuri Regional Contest E번</p></section>
+</article>

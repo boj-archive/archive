@@ -1,0 +1,101 @@
+<article data-problem-id="28329" data-locale="ko">
+<h1 data-kind="title">28329. 바보 자물쇠</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span></header>
+<section data-kind="description"><p>자물쇠를 빠르게 맞추는 대회가 KOI 나라에 개최될 예정이다. 이 대회에 참가하는 당신은 자물쇠를 맞추는 능력을 연습하려고 한다. 이번 대회에서 다룰 자물쇠는 그 성질이 특이하여, <strong>바보 자물쇠</strong> 라는 이름이 붙어 있다.</p>
+<p>바보 자물쇠는 알파벳 소문자로만 이루어진 문자열 $S$ 로 표현할 수 있다. 당신은 한 번의 연산으로 자물쇠의 특정 문자를 골라, 알파벳 순서로 인접한 문자로 바꿀 수 있다. 예를 들어, 바보 자물쇠의 상태가 <code>ioiaa</code> 일 때, 당신에게 가능한 연산의 종류는 총 $8$ 가지이다:</p>
+<ul>
+<li>$1$ 번째 문자를 <code>i</code> 에서 <code>h</code> 로 바꾼다.</li>
+<li>$1$ 번째 문자를 <code>i</code> 에서 <code>j</code> 로 바꾼다.</li>
+<li>$2$ 번째 문자를 <code>o</code> 에서 <code>n</code> 로 바꾼다.</li>
+<li>$2$ 번째 문자를 <code>o</code> 에서 <code>p</code> 로 바꾼다.</li>
+<li>$3$ 번째 문자를 <code>i</code> 에서 <code>h</code> 로 바꾼다.</li>
+<li>$3$ 번째 문자를 <code>i</code> 에서 <code>j</code> 로 바꾼다.</li>
+<li>$4$ 번째 문자를 <code>a</code> 에서 <code>b</code> 로 바꾼다.</li>
+<li>$5$ 번째 문자를 <code>a</code> 에서 <code>b</code> 로 바꾼다.</li>
+</ul>
+<p>바보 자물쇠는 순서대로 나열된 문자가 알파벳 오름차순으로 <strong>정렬되어 있을 경우</strong> 풀리는 특이한 성질을 가진다. 다시 말해, 바보 자물쇠의 $i$ 번째 문자는 $i+1$ 번째 문자보다 알파벳 순으로 뒤쳐지지 않아야 한다. 예를 들어, <code>aabbcc</code>, <code>eel</code>, <code>a</code>, <code>zzzzz</code> 는 알파벳 오름차순으로 정렬되어 있다. <code>lee</code>, <code>ccbbaa</code>, <code>koi</code> 는 알파벳 오름차순으로 정렬되어 있지 않다.</p>
+<p>어떠한 바보 자물쇠의 상태가 문자열 $S$ 로 주어졌을 때, 이 자물쇠를 풀기 위해 필요한 최소 연산 횟수를 자물쇠의 <strong>난이도</strong> 라고 하자. 당신은 문자열 $S$ 의 난이도를 빠르게 계산하기 위해 열심히 연습하였다. 이제는 연습을 아래와 같은 방법으로 더 어렵게 하려고 한다.</p>
+<p>초기 바보 자물쇠의 상태가 $S$ 로 주어지고, $S$ 의 길이를 $N$ 이라고 할 때, 당신에게는 $Q$ 개의 갱신 쿼리가 주어진다. 각 쿼리는 $1$ 이상 $N$ 이하의 정수 $i$ 와 알파벳 소문자 $c$ 로 주어지는데, 이는 $S$ 의 $i$ 번째 문자를 $c$ 로 바꾸라는 뜻이다. 쿼리는 주어진 순서대로 적용하여야 한다. 당신은 맨 처음 주어진 바보 자물쇠 $S$의 난이도를 출력한 후, 각 갱신 쿼리가 끝날 때마다 변경된 바보 자물쇠 $S$의 난이도를 출력하여야 한다.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 문자열 $S$ 가 주어진다.</p>
+<p>다음 줄에 쿼리의 수 $Q$ 가 주어진다.</p>
+<p>$Q &gt; 0$ 이라면, 다음 $Q$ 개의 줄에 정수 $i$ 와 알파벳 소문자 $c$ 가 공백으로 구분되어 주어진다.</p></section>
+<section data-kind="output"><p>총 $Q + 1$ 개의 정수를 출력한다. 첫 번째 줄에는 바보 자물쇠 $S$ 의 난이도를 출력한다. $Q &gt; 0$ 이라면, 이후 $Q$ 개의 줄에 걸쳐서 각 갱신 이후 변경된 바보 자물쇠 $S$ 의 난이도를 출력한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>$S$ 는 알파벳 소문자로만 이루어져 있다.</li>
+<li>$S$ 의 길이를 $N$ 이라고 하였을 때, $1 \le N \le 100\,000$.</li>
+<li>$0 \le Q \le 100\,000$</li>
+<li>$1 \le i \le N$</li>
+<li>$c$ 는 알파벳 소문자이다.</li>
+<li>$c$ 는 갱신 전 $S$ 의 $i$ 번째 문자와 다름이 보장된다.</li>
+<li>"알파벳 소문자"는 영문 알파벳 소문자를 의미하며, 순서대로 다음과 같은 26개가 있다: <code>abcdefghijklmnopqrstuvwxyz</code></li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">ababba
+5
+1 b
+3 b
+2 a
+2 b
+5 a
+</pre>
+<pre data-kind="sample-output">2
+2
+1
+2
+1
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">acabed
+5
+1 c
+2 a
+3 d
+4 c
+5 a
+</pre>
+<pre data-kind="sample-output">3
+4
+3
+5
+4
+5
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">acaykp
+6
+1 c
+2 a
+5 a
+6 k
+3 p
+4 c
+</pre>
+<pre data-kind="sample-output">16
+16
+16
+26
+26
+31
+17
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">zaire
+1
+5 r
+</pre>
+<pre data-kind="sample-output">38
+25
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; 한국정보올림피아드 &gt; KOI 2023 2차대회 &gt; 고등부 4번</p><ul><li>문제를 만든 사람: koosaga</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

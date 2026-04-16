@@ -1,0 +1,38 @@
+<article data-problem-id="11007" data-locale="en">
+<h1 data-kind="title">11007. Inverse Move-to-Front Transform</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The Move-to-Front (MTF) transform is an encoding scheme which maps the input data into a sequence of numbers. Entropy encoding schemes often achieve better compression ratio on the data encoded by the MTF transform. The MTF transform is quite simple. The following scheme is the MTF transform on string consisting of only characters in lowercase.</p>
+<ol>
+<li>Maintain a list of characters in lowercase. Initially, the list is sorted in the lexicographic order. I.e., the list is [abcdefghijklmnopqrstuvwxyz] at the beginning.</li>
+<li>Read a character α from the string. Output the index of α in the list, then move α to the front of the list.</li>
+<li>Repeat the previous step until all characters in the string are read.</li>
+</ol>
+<p>For example, the following is how the transform above works on the string hakka.</p>
+<ol>
+<li>The first character h has index 7 in [abcdefghijklmnopqrstuvwxyz]. Output 7, then move h to the front of the list.</li>
+<li>The second character a has index 1 in [habcdefgijklmnopqrstuvwxyz]. Output 1, then move a to the front of the list.</li>
+<li>The third character k has index 10 in [ahbcdefgijklmnopqrstuvwxyz]. Output 10, then move k to the front of the list.</li>
+<li>The fourth character k has index 0 in [kahbcdefgijlmnopqrstuvwxyz]. Output 0, then move k to the front of the list.</li>
+<li>The fourth character a has index 1 in [kahbcdefgijlmnopqrstuvwxyz]. Output 1, then move a to the front of the list.</li>
+</ol>
+<p>The MTF transform maps hakka into the sequence (7, 1, 10, 0, 1). Please write a program to inverse the MTF transform. In other words, your program reads a sequence of numbers (a<sub>1</sub>,...,a<sub>n</sub>), then compute the string s such that the MTF transform maps s into (a<sub>1</sub>,...,a<sub>n</sub>).</p></section>
+<section data-kind="input"><p>The first line of the input contains an integer T, T ≤ 50, which indicates the number of test cases. Each test case consists of two lines. The first one contains a positive integer n, 1 ≤ n ≤ 100, which indicates the length of the sequence. The second line contains n integers a<sub>1</sub>,...,a<sub>n</sub> separated by blanks. The input sequence is (a<sub>1</sub>,...,a<sub>n</sub>), and a<sub>i</sub> ∈ {0, 1,..., 25} for i ∈ {1,...,n}.</p></section>
+<section data-kind="output"><p>For each test case, output the string s such that the MTF transform maps s into (a<sub>1</sub>,...,a<sub>n</sub>).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+5
+7 1 10 0 1
+6
+1 1 13 1 1 1
+8
+7 1 1 1 20 4 0 1
+</pre>
+<pre data-kind="sample-output">hakka
+banana
+hahauccu
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Taiwan &gt; Taiwan Online Programming Contest &gt; TOPC 2015 B번</p></section>
+</article>

@@ -1,0 +1,51 @@
+<article data-problem-id="17151" data-locale="en">
+<h1 data-kind="title">17151. Beautiful Bridges</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>What connects us all? Well, it is often bridges. Since ancient times, people have been building bridges for roads, for trains, for pedestrians, and as aqueducts to transport water. It is humanity’s way of not taking inconvenient geography for an answer.</p>
+<p>The company Arch Bridges Construction (ABC) specializes in—you guessed it—the construction of arch bridges. This classical style of bridge is supported by pillars that extend from the ground below the bridge. Arches between pillars distribute the bridge’s weight onto the adjacent pillars.</p>
+<p>The bridges built by ABC often have pillars spaced at irregular intervals. For aesthetic reasons, ABC’s bridges always have semicircular arches, as illustrated in Figure B.1. However, while a bridge arch can touch the ground, it cannot extend below the ground. This makes some pillar placements impossible.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/17151/c5bfd517-5823-4007-b2e6-3a65807a8df7"/></td>
+<td><img alt="" src="./assets/17151/d9355bb3-99c7-407e-a3ae-49dbb9b26e5c"/></td>
+<td><img alt="" src="./assets/17151/c9bf0139-6bcc-4543-9699-f841b68d4eed"/></td>
+</tr>
+<tr>
+<td>(a) Consecutive pillars at distance d are connected by a semicircular arch with radius r = d/2.</td>
+<td>(b) An invalid pillar placement (arches cannot extend below ground).</td>
+<td>(c) A bridge corresponding to Sample Input 1.</td>
+</tr>
+</tbody>
+</table>
+<p>Figure B.1: Bridge examples.</p>
+<p>Given a ground profile and a desired bridge height h, there are usually many ways of building an arch bridge. We model the ground profile as a piecewise-linear function described by n key points (x<sub>1</sub>, y<sub>1</sub>),(x<sub>2</sub>, y<sub>2</sub>), . . . ,(x<sub>n</sub>, y<sub>n</sub>), where the x-coordinate of a point is the position along the bridge, and the y-coordinate is the elevation of the ground above sea level at this position along the bridge. The first and last pillars must be built at the first and last key points, and any intermediate pillars can be built only at these key points. The cost of a bridge is the cost of its pillars (which is proportional to their heights) plus the cost of its arches (which is proportional to the amount of material used). So a bridge with k pillars of heights h<sub>1</sub>, . . . , h<sub>k</sub> that are separated by horizontal distances d<sub>1</sub>, . . . , d<sub>k−1</sub> has a total cost of</p>
+<p>\[\alpha \cdot \sum_{i=1}^{k}{h_i} + \beta \cdot \sum_{i=1}^{k-1}{d_i^2}\]</p>
+<p>for some given constants α and β. ABC wants to construct each bridge at the lowest possible cost.</p></section>
+<section data-kind="input"><p>The first line of input contains four integers n, h, α, and β, where n (2 ≤ n ≤ 10<sup>4</sup>) is the number of points describing the ground profile, h (1 ≤ h ≤ 10<sup>5</sup>) is the desired height of the bridge above sea level, and α, β (1 ≤ α, β ≤ 10<sup>4</sup>) are the cost factors as described earlier. Then follow n lines, the i<sup>th</sup> of which contains two integers x<sub>i</sub>, y<sub>i</sub> (0 ≤ x<sub>1</sub> &lt; x<sub>2</sub> &lt; . . . &lt; x<sub>n</sub> ≤ 10<sup>5</sup> and 0 ≤ y<sub>i</sub> &lt; h), describing the ground profile.</p></section>
+<section data-kind="output"><p>Output the minimum cost of building a bridge from horizontal position x<sub>1</sub> to x<sub>n</sub> at height h above sea level. If it is impossible to build any such bridge, output impossible.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 60 18 2
+0 0
+20 20
+30 10
+50 30
+70 20
+</pre>
+<pre data-kind="sample-output">6460
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 10 1 1
+0 0
+1 9
+9 9
+10 0
+</pre>
+<pre data-kind="sample-output">impossible
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; World Finals &gt; ICPC World Finals 2019 B번</p></section>
+</article>

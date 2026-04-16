@@ -1,0 +1,85 @@
+<article data-problem-id="14138" data-locale="pl">
+<h1 data-kind="title">14138. Filtar</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Digitalni signal možemo zamisliti kao funkciju koja svakom cijelum broju k pridružuje cijeli broj u[k]. Kako bi (beskonačne) signale predstavili uz pomoć konačno mnogo brojeva, koristimo se interpolacijom. Naime, neke vrijednosti ćemo eksplicitno zadati, dok ćemo ostale vrijednosti izračunati linearnom interpolacijom. </p>
+<p><img alt="" src="./assets/14138/2d1899d6-a5a3-4e98-a174-c4081d44495c.png"/></p>
+<p>Na primjer, signal na gornjoj slici možemo predstaviti točkama (−2, 3), (0, 1), (3, 7) i (5, 7), odnosno poznato nam je samo u[−2] = 3, u[0] = 1, u[3] = 7 i u[5] = 7. Ostale vrijednosti dobivamo provlačenjem pravaca kroz susjedne točke. Tako na primjer:</p>
+<ul>
+<li>Vrijednosti na intervalu &lt;−∞, 0] izračunavamo pomoću pravca koji prolazi točkama (−2, 3) i (0, 1).</li>
+<li>Vrijednosti na intervalu [0, 3] izračunavamo pomoću pravca koji prolazi točkama (0, 1) i (3, 7).</li>
+<li>Vrijednosti na intervalu [3, ∞&gt; izračunavamo pomoću pravca koji prolazi točkama (3, 7) i (5, 7).</li>
+</ul>
+<p>Primijetimo da isti signal možemo opisati sa proizvoljno mnogo točaka, sve dok pravci koji prolaze susjednim točkama točno interpoliraju signal.</p>
+<p>Za uklanjanje šuma u signalima često se koriste median filtri. Median filtar širine 2·d+1 sustav je koji na ulaz prima signal u[k], a na izlaz daje signal y[k] = median{ u[k-i]; –d ≤ i ≤ d }.</p>
+<p>Drugim riječima, y[k] dobivamo tako da sortiramo vrijednosti u[k-d], u[k-d+1], ..., u[k+d] te u sortiranom nizu odaberemo vrijednost u sredini niza.</p>
+<p>Slike na lijevoj strani prikazuju ulazni signal, dok slike na desnoj strani odgovarajući izlazni signal za širinu filtra jednaku 5. </p>
+<p><img alt="" src="./assets/14138/72f8aeaf-1ce4-4a58-b07a-9a8a350bd229.png"/><img alt="" src="./assets/14138/c98126a5-45b7-4bcc-ac77-b2d537524c01.png"/><br/>
+<img alt="" src="./assets/14138/31e521b2-5a11-4423-87d0-dc54550ded18.png"/><img alt="" src="./assets/14138/0f9757cb-e85a-4163-bb2a-42dd29a127a3.png"/></p>
+<p>Napišite program koji će izračunati izlazni signal iz median filtra širine 2·d+1 ako je ulazni signal zadan točkama. Na izlaz je dozvoljeno ispisati proizvoljan broj točaka, sve dok je on manji od 100 000 i dok točke ispravno interpoliraju izlazni signal. </p></section>
+<section data-kind="input"><p>U prvom retku nalazi se prirodan broj N (2 ≤ N ≤ 50), broj točaka koje opisuju ulazni digitalni signal.</p>
+<p>U sljedećih N redaka nalaze se po dva cijela broja po apsolutnoj vrijednosti manja ili jednaka od 10<sup>9</sup> , koordinate točaka. Točke će biti zadane strogo uzlazno prema prvoj koordinati. Sve interpolirane vrijednosti bit će cjelobrojne.</p>
+<p>U zadnjem retku nalazi se prirodni broj d (0 ≤ d ≤ 50), gdje je 2·d+1 širina median filtra. </p></section>
+<section data-kind="output"><p>U prvi redak potrebno je ispisati prirodan broj M (2 ≤ M ≤ 100 000), broj točaka koje opisuju izlazni signal.</p>
+<p>U sljedećih M redaka treba ispisati po dva cijela broja, koordinate točaka. Ispisani brojevi moraju stati u 64-bitni cjelobrojni tip podataka s predznakom. Točke moraju biti poredane strogo uzlazno prema prvoj koordinati.</p>
+<p>Rješenje nije jedinstveno. </p>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+-2 3
+0 1
+3 7
+5 7
+2
+</pre>
+<pre data-kind="sample-output">5
+-9 10
+-2 3
+1 3
+3 7
+9 7
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">11
+-8 -2
+-7 -2
+-6 7
+-5 -2
+-3 -2
+-2 5
+-1 0
+2 3
+3 -3
+4 5
+5 6
+2
+</pre>
+<pre data-kind="sample-output">8
+-8 -2
+-3 -2
+-2 0
+0 2
+1 1
+3 3
+4 5
+8 9
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3
+-1 10000
+0 0
+1 -10000
+50
+</pre>
+<pre data-kind="sample-output">4
+-1000000 10000000000
+-2 20000
+0 0
+30000000 -300000000000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; The Croatian Programming Contest &gt; CPC 2009 B번</p><ul><li>스페셜 저지를 만든 사람: alex9801</li></ul></section>
+</article>

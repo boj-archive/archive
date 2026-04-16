@@ -1,0 +1,49 @@
+<article data-problem-id="25531" data-locale="en">
+<h1 data-kind="title">25531. Village of Lore</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Icpca village, said to lie in a deep jungle, is known by strange, contradictory lore. Some say there lies a epitome of happiness while others say it is a terrible fortress of horror.</p>
+<p>An old soothsayer, who is a precious source of information, reported that Icpca village has a rectangular form with streets of a grid pattern. <i>n</i> west-east straight streets and <i>m</i> north-south straight streets pass through the village. <i>n</i> and <i>m</i> are both even. To investigate the reality of the lore, a team of <i>n</i> + <i>m</i> researchers were sent to Icpca village. The plan of the investigation was as follows.</p>
+<ul>
+<li>The <i>i</i>-th of the first <i>n</i> researchers walks from the western end to the eastern end on the <i>i</i>-th street from the north.</li>
+<li>The <i>j</i>-th of the remaining <i>m</i> researchers walks from the northern end to the southern end on the <i>j</i>-th street from the west.</li>
+</ul>
+<p>Some of the researchers returned from Icpca village as planned. However, nothing has been heard from the rest...</p>
+<p>According to the pseudopsia of the old soothsayer, there stands exactly one statue on each of the <i>nm</i> intersections of west-east and north-south streets in Icpca village. Each statue is either beautiful or horrible.</p>
+<p>Each researcher has a value called sanity. All the researchers have the sanity of 0 before they start the investigation. When a researcher comes to an intersection with a beautiful statue, his/her sanity is increased by 1. When a researcher comes to an intersection with a horrible statue, his/her sanity is decreased by 1. Since the horrible statues are extraordinarily horrible, if the sanity of a researcher becomes negative, he/she cannot move anymore because of the fear, and will never return from the village. Since the beautiful statues are extraordinarily beautiful, if the sanity of a researcher is positive on going out of the village, the euphoria prevents him/her from leaving the village. The rest of the researchers, those who keep non-negative sanity and have the sanity of 0 on exiting the village, will return.</p>
+<p>The investigation is over, regrettably with many missing persons. Now you have the list of returned researchers. Your task is to decide whether there exist any arrangements of beautiful and horrible statues not conflicting with the list, and, if any, show one of such arrangements.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, each in the following format.</p>
+<pre>
+<i>n</i> <i>m</i>
+<i>A</i>
+<i>B</i></pre>
+<p><i>n</i> and <i>m</i> are the numbers of west-east and north-south streets, respectively. <i>n</i> and <i>m</i> are both positive even numbers at most 100. <i>A</i> and <i>B</i> are strings representing whether each researcher has returned from the village. <i>A</i> has the length <i>n</i> and <i>B</i> has the length <i>m</i>. Each string consists only of 0s and 1s. The <i>i</i>-th character of <i>A</i> represents whether the <i>i</i>-th of the first <i>n</i> researchers has returned from the village; 1 means the researcher has returned, and 0 means he/she has not. The <i>j</i>-th character of <i>B</i> represents whether the <i>j</i>-th of the remaining <i>m</i> researchers has returned from the village in the same manner.</p>
+<p>The number of datasets does not exceed 100. The end of the input is indicated by a line containing two zeros.</p></section>
+<section data-kind="output"><p>For each dataset, if there exists no statue arrangement that does not contradict the list, output No in one line. Otherwise, output Yes in one line followed by <i>n</i> lines describing one of the possible arrangements. Each of the <i>n</i> lines should be a string of length <i>m</i> consisting only of '+'s and '−'s. A '+' being the <i>j</i>-th character of the <i>i</i>-th string means a beautiful statue on the intersection of the <i>i</i>-th street from the north and the <i>j</i>-th street from the west, while a '−' means a horrible statue.</p>
+<p>Note that there may be multiple arrangements not contradicting the list. Any such output is judged as a correct output.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 2
+10
+10
+2 2
+11
+11
+4 6
+0010
+100011
+0 0
+</pre>
+<pre data-kind="sample-output">Yes
++-
+-+
+No
+Yes
++---++
+----++
++++---
+---+--
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2022 Japan Domestic Contest E번</p></section>
+</article>

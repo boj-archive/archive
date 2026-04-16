@@ -1,0 +1,92 @@
+<article data-problem-id="2726" data-locale="ko">
+<h1 data-kind="title">2726. 삼각 N-Queen</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	한 변에 N칸이 있는 삼각형 모양의 체스판이 있다. 이 체스판에서 퀸은 변과 평행하면서 퀸을 포함하는 줄의 모든 칸을 공격할 수 있다. 예를 들어, 아래 그림에서 검정색 칸이 퀸일때, 퀸이 공격할 수 있는 칸을 표시해 놓은 것이다.</p>
+<p>
+<img alt="" src="./assets/2726/15a6fc99-0e1f-470c-929a-ba105a95f416.png"/></p>
+<p>
+	삼각 N-Queen 문제는 한 변에 N칸이 있는 삼각형 체스판에서 퀸을 서로 공격할 수 없게 최대한 배치하는 것이다. 아래 그림은 N=6일때, 퀸을 서로 공격할 수 없게 최대한 배치한 것이다.</p>
+<p>
+<img alt="" src="./assets/2726/0ea1e1c2-7971-4eb9-8bb0-e203631e8569.png"/></p>
+<p>
+	삼각형 한 변의 칸의 수가 N이면, 항상 floor((2*N+1)/3)개의 퀸을 서로 공격할 수 없게 배치할 수 있다.</p>
+<p>
+	N이 주어졌을 때, 삼각 N-Queen문제를 푸는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>
+	첫째 줄에 테스트 케이스의 개수 C(1 ≤ C ≤ 1000)가 주어진다. 각 테스트 케이스는 N(1 ≤ N ≤ 1000)을 포함하고 있으며, 한 줄로 이루어져 있다.</p></section>
+<section data-kind="output"><p>
+	각 테스트 케이스에 대해서, 첫 줄에 놓을 수 있는 퀸의 최대 개수를 출력한다. 둘째 줄부터 N개의 줄에는 퀸의 위치를 출력한다. 제일 윗 줄의 번호는 1이고, 그 줄의 가장 왼쪽 칸의 번호는 1이다. 위치는 줄 번호와 열 번호를 공백으로 구분해서 한 줄에 하나씩 출력하면 된다. 가능한 배치가 여러 가지인 경우에는 아무거나 출력하면 된다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+3
+6
+9
+10
+14
+18
+</pre>
+<pre data-kind="sample-output">2
+1 1
+3 2
+4
+3 1
+4 3
+5 5
+6 2
+6
+4 1
+5 3
+6 5
+7 7
+8 2
+9 4
+7
+4 1
+5 3
+6 5
+7 7
+8 2
+9 4
+10 6
+9
+6 1
+7 3
+8 5
+9 7
+10 9
+11 11
+12 2
+13 4
+14 6
+12
+7 1
+8 3
+9 5
+10 7
+11 9
+12 11
+13 13
+14 2
+15 4
+16 6
+17 8
+18 10
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2006 Greater New York Programming Contest G번</p><ul><li>문제를 번역한 사람: baekjoon, hahaha</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Triangular N-Queens Problem</h1>
+<section data-kind="description"><p>A “queen” piece on a triangular array of cells, N cells on a side, can attack any cell on a file parallel to one of the sides containing the queen’s cell. For example, in the array in Figure 1, a queen on the black cell, attacks all of the shaded cells. The Triangular NQueens Problem of size N, is to find a maximal set of queen positions in a triangular array with N cells on a side so that no queen is attacking any other queen. For example,the black cells in Figure 2 give a maximal set of queen positions in a size 6 array. It turns out that a size N array always has floor((2*N + 1)/3) as the maximal number of non-attacking queen positions.</p>
+<p><img alt="" src="./assets/2726/959bb37d-b535-4d48-aaf0-a08fc907601e.png"/></p>
+<p>Write a program, which, given the size, N, of the triangular array, finds a maximal set of non-attacking queen positions on the array (floor((2*N + 1)/3) of them).</p></section>
+<section data-kind="input"><p>The input begins with a line containing an integer value specifying the number of datasets that follow, C, (1 ≤ C ≤ 1000). Each dataset consists of a single line containing a single integer N, (1 ≤ N ≤ 1000), which is the size of the triangular array. </p></section>
+<section data-kind="output"><p>The first output line for each problem gives the problem number starting at 1, a single space, the input size, a single space and the number of queen positions. Following the first line will be the queen positions, 8 positions per line except perhaps for the last line of positions. Each position has the format open bracket (‘[‘), row number starting with 1, a comma, the position from the left within the row starting at 1 and a close bracket (‘]’). Positions within a line are separated by a single space. For example, the queen positions in Figure 2 are [1,1] [4,2] [5,4] [6,3]. The lines of position values are followed by a single blank line.</p></section>
+<section data-kind="hint"><ol>
+<li>There may be many different correct answers to a particular problem, so your answers need not be the same as those in the Sample Output above. </li>
+<li>Some solution methods for this problem may cause the time limit to be exceeded. Be sure to try the larger values before submitting your solution</li>
+</ol></section>
+</section>
+</article>

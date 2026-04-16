@@ -1,0 +1,64 @@
+<article data-problem-id="28487" data-locale="en">
+<h1 data-kind="title">28487. Expeditions</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.15" data-unit="s"></span><span data-kind="memory-limit" data-value="16" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Deni is working at the accounting department of the Shumen university and was given the following task: during the summer the university has sent $M$ students, numbered from $1$ to $M$, on ethnographic expeditions in different places. Due to the circumstances, all places are near a road that starts from Shumen and student with number $i$ is located in place that is $x_i$ kilometers away from Shumen. All $x_i$ are non-negative integers and we have that $x_1 ≤ x_2 ≤ \dots ≤ x_{M-1} ≤ x_M$.</p>
+<p>Because of the intense science work during the summer 😉 the students have spent all their money and have made a request to the university for more money so that they can return to Shumen. Each student will use the road, leading to Shumen, in the direction from his place to Shumen. He can walk and use a bus from some of the places near Shumen. When he walks, student with number $i$ needs $v_i$ levs for each kilometer for food and other needs. Also, there are buses in $N$ places which the students can rent. A bus in a place, which is $y_j$ kilometers away from Shumen, costs $c_j$ levs to be rented and it can transport the students that are using it to return to Shumen. <strong>If a bus is rented once, then it can be used by several students, who have gathered at this place, paying the cost $c_j$ only once.</strong> The buses travel directly to Shumen without intermediate stops for other people to get in. The university has set the condition that every student should return to Shumen with a bus so it will be certain that every student will get off at the stop of the university and will go to the university to give the materials that have been collected during the expedition.</p>
+<p>Write a program <code>expedition</code> to help Deni calculate the minimum total amount of money which is needed so that all students can return to Shumen. Furthermore – the university management wants to know what are the minimal amounts for the return of only the first student (who is located in the nearest place), only the first $2$ students (with numbers $1$ and $2$) and so on, lastly of all the $M$ students.</p></section>
+<section data-kind="input"><p>The first line of the standard input contains the positive integer $N$ – the number of places that have buses for rent.</p>
+<p>The following $N$ lines contain two non-negative integers, separated by a space, and the $j$-th of them contains:</p>
+<ul>
+<li>$y_j$ – the distance from Shumen to the corresponding place in which a bus can be rent;</li>
+<li>$c_j$ – the cost for renting a bus in that place.</li>
+</ul>
+<p>The next line contains the positive integer $M$ – the number of students which are sent on ethnographic expeditions.</p>
+<p>The last $M$ lines contain two non-negative integers, separated by a space, and the $i$-th of them contains:</p>
+<ul>
+<li>$x_i$ – the distance from Shumen to the place where the corresponding student was sent on ethnographic expedition;</li>
+<li>$v_i$ – the amount of money that student needs for walking one kilometer.</li>
+</ul></section>
+<section data-kind="output"><p>On the only line of the standard output print $M$ numbers, separated by spaces – the minimum amounts of money which are needed for the return of only the first student (who is located in the nearest place), only the first $2$ students (with numbers $1$ and $2$) and so on, lastly of all the $M$ students. It is guaranteed that all amounts are smaller than $2\times 10^{18}$.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 ≤ N, M ≤ 10^5$</li>
+<li>$0 ≤ x_i, y_j ≤ 2^{30}$; $y_0 ≤ x_0$ and $x_i ≤ x_{i+1}$ for all $1 ≤ i &lt; N$; $y_j ≤ y_{j+1}$ for all $1 ≤ j &lt; M$</li>
+<li>$1 ≤ v_i ≤ 2^{30}$</li>
+<li>$1 ≤ c_j ≤ 2^{40}$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+1 3
+2 10
+3 100
+4 100
+5 15
+6 10
+3
+2 5
+4 9
+8 3
+</pre>
+<pre data-kind="sample-output">8 28 44
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6
+1 3
+2 10
+3 100
+4 100
+5 15
+6 10
+3
+2 7
+4 7
+8 7
+</pre>
+<pre data-kind="sample-output">10 34 58
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2022 &gt; Group B (Juniors) 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,73 @@
+<article data-problem-id="22012" data-locale="en">
+<h1 data-kind="title">22012. Railway</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There is a railway between Zürich and Lugano of length $s$ kilometers. The railway crosses the beautiful Alps, resulting in a spectacular scenery during the ride. Since some passes are too high for the railway, there are $t$ tunnels on the track. The $i$-th of them starts $a_i$ kilometers from Zürich and ends $b_i$ kilometers from Zürich. (Thus, the length of the $i$-th tunnel is $b_i - a_i$.)</p>
+<p>You have a timetable of the rail $m$ service between the two cities. There are services from Zürich to Lugano, the $j$-th of which departs at $c_j$ minutes, and $n$ services from Lugano to Zürich, the $k$-th of which departs at $d_k$ minutes. All trains operating on the track have a constant speed of $1$ kilometer per minute, regardless of their direction and whether they are in a tunnel or not. There are no stations on the route, and the trains never stop at semaphores. Hence, each service arrives to its destination in exactly $s$ minutes.</p>
+<p>The length of a train is negligible in comparison to the length of the railway, so in this problem <strong>please assume that each train is a point</strong> that moves along the railway.</p>
+<p>Usually, the railway has two tracks: one in each direction. The only exception are the tunnels. Each tunnel has just a single track that can be used in either direction.</p>
+<p>Whenever two trains going in the opposite directions meet outside a tunnel, they can pass each other safely. This includes trains meeting exactly at either end of a tunnel. On the other hand, if a pair of trains meets strictly inside a tunnel, there is a collision.</p>
+<p>Given the description of the tunnels and the train services, determine whether there will be any collision.</p></section>
+<section data-kind="input"><p>The first line contains four space-separated integers $s$, $t$, $m$, $n$ ($1 \le s \le 1\,000\,000\,000$, $0 \le t \le 100\,000$, $0 \le m, n \le 2\,000$) — the length of the track, the number of tunnels, the number of services from Zürich and the number of services from Lugano, respectively.</p>
+<p>The second line contains $t$ space-separated integers $a_i$ ($0 \le a_i &lt; s$) — the starting positions of the tunnels.</p>
+<p>The third line contains $t$ space-separated integers $b_i$ ($0 &lt; b_i \le s$) — the ending positions of the tunnels.</p>
+<p>For each $i$ between $1$ and $t$, $a_i &lt; b_i$ holds. Additionally, for each $i$ between $1$ and $t-1$, $b_i &lt; a_{i+1}$. (In other words, each tunnel has a positive length, the tunnels are pairwise disjoint, and they are given in increasing order of distance from Zürich.)</p>
+<p>The fourth line contains $m$ space-separated integers $c_j$ ($0 \le c_j \le 1\,000\,000\,000$) — the starting times (in minutes) of the services starting in Zürich. The times are given in increasing order, that is, $c_j &lt; c_{j+1}$ for all valid $j$.</p>
+<p>The fifth line contains $n$ space-separated integers $d_k$ ($0 \le d_k \le 1\,000\,000\,000$) — the starting times (in minutes) of the services starting in Lugano. The times are given in increasing order, that is, $d_k &lt; d_{k+1}$ for all valid $k$.</p></section>
+<section data-kind="output"><p>Output a single line, containing "<code>YES</code>" (quotes for clarity) if at least one crash occurs, or "<code>NO</code>" if all trains reach their destination safely.</p></section>
+<section data-kind="constraint"><p>In all subtasks except the last one, the value of $s$ and all $c_j$ and $d_k$ are <strong>even</strong>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">100 2 1 4
+20 50
+30 60
+120
+30 100 200 250
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1000 1 1 1
+600
+700
+100
+400
+</pre>
+<pre data-kind="sample-output">YES
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">1000 1 1 1
+600
+700
+100
+300
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">1000 1 1 1
+600
+700
+100
+500
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first example there are two tunnels on a track of length $100$ kilometers: one $20$ to $30$ kilometers from Zürich, the other $50$ to $60$ kilometers from Zürich. The only train coming from Zürich manages to avoid all the Lugano services as follows:</p>
+<ul>
+<li>the first is met $5$ kilometers from Zürich,</li>
+<li>the second is met halfway between the tunnels,</li>
+<li>the third is met $10$ kilometers from Lugano,</li>
+<li>the fourth starts long after the Zürich train had arrived at its destination.</li>
+</ul>
+<p>In the second example the only two trains meet exactly in the middle of the only tunnel, resulting in a crash.</p>
+<p>In the third example the two trains meet exactly at the end of the tunnel that is closer to Zürich. In the fourth example they meet exactly at the other end of the tunnel. Both cases are fine, the trains pass each other and reach their destination safely.</p></section>
+<section data-kind="source"><p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2021 &gt; Day 2 B번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,42 @@
+<article data-problem-id="4928" data-locale="en">
+<h1 data-kind="title">4928. The Earth is Flat!</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Consider the following language:</p>
+<p>\( expression = \begin{cases} c &amp; \text {where c is a single, lower-case letter} \\ (e_1 e_2 \cdots e_t n) &amp; \text{zero or more expressions followed by a natural number} \end{cases} \)</p>
+<p>The left column of the table below includes sample expressions of this language. Now the flattening of an expression is defined as follows: A single letter is flattened to itself. An expression of the form ( e1 e2 ··· et n ) is flattened by concatenating n copies of the concatenation of the flattening of ei. In other words, if f(e) is the flattening of e, and + symbolizes concatenation, then f( (e1 e2 ··· et n) ) is:</p>
+<p>\( \underbrace {f(e_1)+f(e_2) +\cdots+f(e_t)}_{once}+\overbrace {f(e_1)+f(e_2)+\cdots+f(e_t)}^{twice}+\cdots+\underbrace {f(e_1)+f(e_2)+\cdots+f(e_t)}_{n^{th} time} \)</p>
+<p>The following tables show some sample expressions and the result of flattening each.</p>
+<table>
+<tbody>
+<tr>
+<td>expression</td>
+<td>flattend expression</td>
+</tr>
+<tr>
+<td>w<br/>
+			(c 4)<br/>
+			(a (b c 2) 3)</td>
+<td>w<br/>
+			cccc<br/>
+			abcbcabcbcabcbc</td>
+</tr>
+</tbody>
+</table>
+<p>Write a program to flatten a given expression.</p></section>
+<section data-kind="input"><p>Your program will be tested on one or more test cases. Each test case is made of one correctly formed expression written on a separate line. A ’\$’ character identifies the end of line. The last line of the input, which is not part of the test cases, contains a ’\$’ by itself (possibly with leading and/or trailing white spaces). Every expression in the input is grammatically correct according to the grammar specified above. Note that an expression may contain leading, trailing, and/or embedded spaces. Such spaces should be ignored. Letters and numbers are separated from each other by at least one space character.</p></section>
+<section data-kind="output"><p>For each test case expression, write its flattening on a separate line. There should be no spaces (other than newlines) in the output.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">w$ 
+(c 4)$ 
+(a (b c 2) 3)$ 
+$
+</pre>
+<pre data-kind="sample-output">w 
+cccc 
+abcbcabcbcabcbc
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2005 Arab Collegiate Programming Contest A번</p></section>
+</article>

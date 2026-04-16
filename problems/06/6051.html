@@ -1,0 +1,96 @@
+<article data-problem-id="6051" data-locale="ko">
+<h1 data-kind="title">6051. 시간 여행</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>모범생 현수는 코딩하는 시간을 늘리기 위해 타임 머신을 구매 했다. 현수는 정상적으로 문제를 코딩하거나 (타임 머신을 사용하지 않고), 과거의 임의의 지점으로 시간여행 할 수 있다.  미래로 시간 여행 할 수 없으며, 과거로 가면 새로운 미래가 진행된다.</p>
+<p>현수는 자유롭게 문제를 풀거나 과거로 돌아가면서 자신이 푼 문제 목록을 기록한다. 과거로 돌아가면 과거 이전까지 풀었던 문제 목록만 남는다.</p>
+<p>현수는  기록 되어 있는 문제 목록 중 가장 최근에 푼 문제 번호를 알고 싶다. (가장 최근에 푼 문제가 없다면 -1을 출력)</p>
+<p>매 쿼리마다 문제 목록에 기록되어 있는 가장 최근에 푼 문제를 출력하는 프로그램을 작성하시오.</p>
+<p>현수는 개인의 타임라인 관점에서 연속적인 업데이트를 나타내는  N (1 &lt;= N &lt;= 80,000) 개의 쿼리 Q<sub>i</sub>(1...N) 를 제공한다.</p>
+<p>각 쿼리는 한 줄의 입력이다. 각 줄은 하나의 문자 c ( 'a', 's', 't' 중 하나)로 시작한다. c가 'a'또는 't' 이면 c 다음에 공백과 정수 K가 주어진다. (1 &lt;= K &lt;= 1,000,000)</p>
+<p>c가 'a' 이면 현수는 문제 번호가 K인 문제를 풀고 문제 목록에 기록 한다.</p>
+<p>c가 's' 이면 현수는 가장 최근에 작성한 문제 목록을 삭제한다.</p>
+<p>c가 't'이면, 현수는 K 번째 쿼리 직전까지 시간을 거슬러 올라 간다. 즉, 현수는 K-1번째 쿼리와 K번째 쿼리 사이로 시간 여행한다. (입력을 위해 예제 입력 참조). K 쿼리  바로 전에 있던 푼 문제 목록으로 되돌아 간다.</p>
+<p>이해를 돕기 위해 아래에 푼 문제 목록과 12개의 쿼리, 각 쿼리에 대한 출력결과가 주어진다.  </p>
+<pre>
+Q#   쿼리     문제목록      출력         참조
+ 1   a 5  -&gt; [5]         =&gt; 5        5번 문제를 목록에 기록
+ 2   a 3  -&gt; [5,3]       =&gt; 3        3번 문제를  목록에 기록
+ 3   a 7  -&gt; [5,3,7]     =&gt; 7        7번 문제를 목록에 기록
+ 4   s    -&gt; [5,3]       =&gt; 3        가장 최근 기록한 7를 목록에서 삭제
+ 5   t 2  -&gt; [5]         =&gt; 5        2번째 쿼리 직전으로 되돌아감
+ 6   a 2  -&gt; [5,2]       =&gt; 2        2번 문제를 목록에 기록
+ 7   t 4  -&gt; [5,3,7]     =&gt; 7        4번째 쿼리 직전으로 되돌아감
+ 8   a 4  -&gt; [5,3,7,4]   =&gt; 4        4번 문제를 목록에 기록
+ 9   s    -&gt; [5,3,7]     =&gt; 7        가장 최근 기록한 4를 목록에서 삭제
+10   t 7  -&gt; [5,2]       =&gt; 2        7번째 쿼리 직전으로 되돌아감
+11   s    -&gt; [5]         =&gt; 5        가장 최근 기록한 2를 목록에서 삭제
+12   s    -&gt; []          =&gt; -1       가장 최근 기록한 5를 목록에서 삭제</pre></section>
+<section data-kind="input"><p>첫 번째 줄 : 하나의 정수 N</p>
+<p>두 번째 줄 부터 N+1번째 줄까지: 쿼리 Q<sub>i</sub> </p></section>
+<section data-kind="output"><p>1부터 N번째 줄 : Q<sub>i</sub> 처리 후 목록에 기록 되어 있는 가장 최근에 푼 문제를 출력하시오 (가장 최근에 푼 문제가 없으면 -1).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">12
+a 5
+a 3
+a 7
+s
+t 2
+a 2
+t 4
+a 4
+s
+t 7
+s
+s
+</pre>
+<pre data-kind="sample-output">5
+3
+7
+3
+5
+2
+7
+4
+7
+2
+5
+-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2009-2010 Season &gt; USACO US Open 2010 Contest &gt; Silver 3번</p><ul><li>문제를 번역한 사람: skykhs3</li><li>데이터를 추가한 사람: xhdtlsid2</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Time Travel</h1>
+<section data-kind="description"><p>Farmer John has purchased an Acme Time Machine. He can now travel forward in time normally (without using the machine) or else jump back to an arbitrary point in the past, at which point time will start to go forward again, but potentially with events unfolding in a new, different way. FJ can never travel forward in time in his time machine.</p>
+<p>FJ wants to raise the best possible cow herd, so he is going to try several different ideas, keeping track of various statistics of his cow herd through different possible time and event paths.</p>
+<p>One statistic FJ cares about is the ID number of the cow he has had for the shortest period of time. Please help him out by writing a program to keep track of his herd and, after each command, reporting the ID of the most recently acquired cow of the cows he owns (or -1 if he has no cows).</p>
+<p>FJ has a set of N (1 &lt;= N &lt;= 80,000) queries Q_i, conveniently numbered 1..N, which represent consecutive updates from the point of view of FJ's personal timeline.</p>
+<p>Each query is a single line of input. The line begins with a single character c (one of 'a', 's', or 't'). If c = 'a' or c = 't', then c is followed by a space and an integer K (1 &lt;= K &lt;= 1,000,000).</p>
+<p>If c = 'a', then FJ acquires a cow with ID K; add the cow to the herd.</p>
+<p>If c = 's', then FJ sold his most recently acquired cow (it is guaranteed that FJ will have at least one cow whenever this type of query appears); remove the cow from the herd.</p>
+<p>If c = 't', then FJ traveled back in time to just before the Kth query. Note that this means that FJ can potentially travel between parallel time paths (see sample input for clarification). Revert to the herd that was present just before query K.</p>
+<p>By way of example, consider a series of 12 queries, shown below along with the cow name list and the resulting output for each query.</p>
+<pre>
+    Q#   Query   Owned Cows    Output      Comments
+     1   a 5  -&gt; [5]        =&gt; 5        Add a new cow with ID 5
+     2   a 3  -&gt; [5,3]      =&gt; 3        Add a new cow with ID 3
+     3   a 7  -&gt; [5,3,7]    =&gt; 7        Add a new cow with ID 7
+     4   s    -&gt; [5,3]      =&gt; 3        Sell recent cow 7
+     5   t 2  -&gt; [5]        =&gt; 5        Revert time to before query 2
+     6   a 2  -&gt; [5,2]      =&gt; 2        Add a new cow with ID 2
+     7   t 4  -&gt; [5,3,7]    =&gt; 7        Revert time to before query 4
+     8   a 4  -&gt; [5,3,7,4]  =&gt; 4        Add a new cow with ID 4
+     9   s    -&gt; [5,3,7]    =&gt; 7        Sell recent cow 4
+    10   t 7  -&gt; [5,2]      =&gt; 2        Revert time to before query 7
+    11   s    -&gt; [5]        =&gt; 5        Sell recent cow 2
+    12   s    -&gt; []         =&gt; -1       Sell recent cow 5</pre></section>
+<section data-kind="input"><ul>
+<li>Line 1: A single integer: N</li>
+<li>Lines 2..N+1: Line i+1: query Q_i</li>
+</ul></section>
+<section data-kind="output"><ul>
+<li>Lines 1..N: Line i: The ID of the most recently purchased cow after query i takes effect (-1 if no cows are owned).</li>
+</ul></section>
+</section>
+</article>

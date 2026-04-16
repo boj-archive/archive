@@ -1,0 +1,62 @@
+<article data-problem-id="20383" data-locale="en">
+<h1 data-kind="title">20383. The Programmer's Hex</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The goal of this problem is to solve a puzzle that consists of 7 hexagonally- shaped pieces of wood (from now on referred to simply as 'hexagons') that can be placed on 7 pegs that are mounted on a wooden base. The pegs are arranged in the pattern shown in figure 1. Notice that we have numbered the pegs (0 through 6) in order to facilitate this discussion. The hexagons are labeled with the capital letters 'A' through 'G' (see figure 2 for one example). An integer (between 0 and 9, inclusive) is printed adjacent to each edge of each hexagon.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/20383/44ba9e08-7c17-41cc-a592-048d5cf71322"/></td>
+<td><img alt="" src="./assets/20383/7637c4b3-0dec-4ab1-8433-175f43df0964"/></td>
+</tr>
+</tbody>
+
+<tr>
+<th>Figure 1</th>
+<th>Figure 2</th>
+</tr>
+
+</table>
+<p>You will notice that when 7 hexagons are placed on the 7 pegs that 3 edges of each of the outer hexagons and all edges of the hexagon on peg 0 are adjacent to an edge of some other hexagon. In order to solve the puzzle you must find an arrangement and orientation of all 7 hexagons so that the numbers associated with each edge that is adjacent to some other edge equals the number associated with that other edge. (See figure 3).</p>
+<p><img alt="" src="./assets/20383/d55524de-44df-47ac-8af5-ff7613db9bf5"/></p>
+<p>Figure 3 - Overhead View of a Solved Puzzle</p>
+<p>The program must read a description of seven hexagons, find a solution to the puzzle using those 7 hexagons (if one exists), and write to the output a description of the puzzle's solution. If more than one solution exists, you may choose any one of them (Obviously, once a solution is found, one could rotate the hexagon on peg 0 and move the other hexagons around to find other closely-related solutions.) If no solution exists, your program should report same by writing an appropriate message to the output. After solving the puzzle for one set of hexagon solutions, your program should read the next set, solve the new puzzle, and continue until the end-of-file is detected in the input.</p></section>
+<section data-kind="input"><p>As stated above the input contains several sets of hexagon descriptions. The first 7 lines contain 6 digits on each line (no spaces). These digits represent the integers that are printed on the 6 sides of each hexagon. The first line contains the integers printed on the hexagon labeled 'A'. The second line corresponds to hexagon 'B', and so forth through line 7 that corresponds to hexagon 'G'. The first digit on each line corresponds to the integer printed on the edge that is initially in the "12 O'Clock" position that we'll call "TOP". The next 5 digits are the numbers on the edges as you proceed in a clockwise fashion from the edge that is "TOP". For example the hexagon in figure 2 on the previous page could be represented by the data line: 123456. As you can see in figure 3, the edges of a given hexagon do NOT necessarily have unique integers.</p>
+<p>After the 7 lines that describe a given set of hexagons, there is a line that contains a single asterisk (*) in column 1 which is used as a delimiter between sets of hexagon. After finding a solution for the current set of hexagons, and until the end-of-file is detected, your program should read the next 7 lines that represent a new set of hexagons and a new puzzle that should be solved. The asterisk follows every set, including the final one.</p></section>
+<section data-kind="output"><p>The output should contain a description of a solution for each set of hexagons given in the input. A solution description consists of reporting which hexagon should be placed on peg 0, peg 1, peg 2, ... and peg 6. In addition it is necessary that the report describe the orientation of each hexagon. Thus the output should consists of a 3 column report. Column 1 is a list of the pegs 0 through 6. Column 2 is a list of the letters that represent the hexagons that should be placed on peg 0, peg 1, ... and peg 6, in that order. Column 3 is a list of the edge numbers for the hexagon listed in column 2. The digits should begin with the edge that is in the "TOP" position when the puzzle is solved. The next 5 digits should correspond to the edges as you proceed in a clockwise fashion. Each column should have a heading. The first column's heading should be "PEG". The heading for column 2 should be "HEX". The third heading should be "POSITION".</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">665403
+444444
+666666
+123456
+123456
+040404
+289766
+*
+123456
+111111
+222222
+333333
+444444
+555555
+666666
+*
+</pre>
+<pre data-kind="sample-output">PEG   HEX   POSITION
+---   ---   --------
+ 0     A     665403
+ 1     G     976628
+ 2     C     666666
+ 3     E     612345
+ 4     B     444444
+ 5     F     404040
+ 6     D     123456
+
+************************************
+No solution possible
+************************************
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 1993 Mid-Central Regional Programming Contest 1번</p></section>
+</article>

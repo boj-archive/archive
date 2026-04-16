@@ -1,0 +1,134 @@
+<article data-problem-id="15165" data-locale="en">
+<h1 data-kind="title">15165. Killer Sudoku</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Standard Sudoku puzzles have been popular for long enough now that you are probably very familiar with them. However, just in case you have missed them, we will start with a quick recap.</p>
+<p>A Sudoku puzzle is a 9 × 9 grid of squares that must be filled in with the numbers 1 to 9, one number per square, such that each of the nine rows, nine columns and nine major sub-grids contain a permutation of the numbers 1 to 9. (The major sub-grids are the nine 3×3 sub-grids that make up the overall 9 × 9 grid.) A standard Sudoku puzzle starts with some numbers already placed in their squares and the aim is to fill in the rest of the puzzle so as to meet the row, column and major sub-grid constraints. Figure K.1 is an example of a solved standard Sudoku.</p>
+<p>Killer Sudoku is a popular variant on the standard form, such that instead of starting with some individual numbers already placed in their squares, the grid is divided into one or more connected regions popularly known as cages and there are constraints on the numbers that may appear in the cages. Each cage has a total specifying what the number(s) in the cage must sum to. In the sub-variant that we consider here, the number(s) in a cage must also be a set (that is, there must be no repeated numbers in a cage).</p>
+<p><img alt="" src="./assets/15165/ac4d8fa6-4d39-43b8-898b-ce44ddafc01b.png"/></p>
+<p>Figure K.1: A standard Sudoku.</p>
+<p><img alt="" src="./assets/15165/c8f378ef-1899-469f-9fe9-5e7f18613ac9.png"/></p>
+<p>Figure K.2: A Killer Sudoku grid (left) with a solution (right).</p>
+<p>Your task is to check whether a completed grid meets all Killer Sudoku constraints for the sub-variant we consider: the row, column, major sub-grid and cage constraints. Note that there is no guarantee that the cages in a grid are such that the grid is soluble as a Killer Sudoku puzzle.</p></section>
+<section data-kind="input"><p>The input starts with a diagram of the grid. The diagram is a 19 × 37 array of characters.</p>
+<p>The grid is a 9 × 9 grid of (not quite square) “squares”, as would be expected. A square, including its border, consists of 3 (vertically aligned) rows of 5 characters each. The border of each square is shared with the relevant adjacent squares, where they exist, and the border is filled in around the grid’s edge, as though the exterior were boundaries of an extra cage. The interior of each square consists of a row of 3 characters: a space, the integer N (1 ≤ N ≤ 9) in the square and another space.</p>
+<p>The 4 border corners of a square are each defined by a plus (+) character. Each border side between vertically adjacent squares is defined by 3 characters between the corresponding corners. These 3 characters are all spaces if the two squares sharing the border are in the same cage and otherwise they are all hyphens (-). Each border side between horizontally adjacent squares is defined by a single character (under one corner and above another). This character is a space if the squares sharing the border are in the same cage and is a vertical bar (|) otherwise.</p>
+<pre>
++---+---+---+---+---+---+---+---+---+      +---+---+---+---+---+---+---+---+---+
+| 0   0   0   0   0   0   0   0   0 |      | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++   +   +   +   +   +   +   +   +   +      +---+---+---+---+---+---+---+---+---+
+| 0   0   0   0   0   0   0   0   0 |      | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++   +   +   +   +   +   +   +   +   +      +---+---+---+---+---+---+---+---+---+
+| 0   0   0   0   0   0   0   0   0 |      | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++   +   +   +   +   +   +   +   +   +      +---+---+---+---+---+---+---+---+---+
+| 0   0   0   0   0   0   0   0   0 |      | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++   +   +   +   +   +   +   +   +   +      +---+---+---+---+---+---+---+---+---+
+| 0   0   0   0   0   0   0   0   0 |      | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++   +   +   +   +   +   +   +   +   +      +---+---+---+---+---+---+---+---+---+
+| 0   0   0   0   0   0   0   0   0 |      | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++   +   +   +   +   +   +   +   +   +      +---+---+---+---+---+---+---+---+---+
+| 0   0   0   0   0   0   0   0   0 |      | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++   +   +   +   +   +   +   +   +   +      +---+---+---+---+---+---+---+---+---+
+| 0   0   0   0   0   0   0   0   0 |      | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++   +   +   +   +   +   +   +   +   +      +---+---+---+---+---+---+---+---+---+
+| 0   0   0   0   0   0   0   0   0 |      | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++---+---+---+---+---+---+---+---+---+      +---+---+---+---+---+---+---+---+---+</pre>
+<p>Figure K.3: The general structure for the grid is given here. Each 0 will be an integer from 1 to 9. The left is the minimal case with one large cage and the right is the maximal case with 81 small cages.</p>
+<p>This is followed by one line for each cage in the diagram. Each line contains three integers R (1 ≤ R ≤ 9), C (1 ≤ C ≤ 9) and S (1 ≤ S ≤ 45). R and C specify the row and column of a square within this cage and S specifies the value that the number(s) within this cage must sum to.</p>
+<p>The rows are numbered from 1 at the top to 9 at the bottom. The columns are numbered from 1 at the left to 9 at the right. The input contains exactly one constraint per cage.</p></section>
+<section data-kind="output"><p>Display OK if all of the constraints are met. Otherwise, display NotOK (note that there is no whitespace between Not and OK).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">+---+---+---+---+---+---+---+---+---+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7   8   9 |
++   +   +   +   +   +   +---+---+---+
+| 4 | 5 | 6 | 7 | 8 | 9 | 1   2   3 |
++   +---+---+---+---+---+---+---+   +
+| 7 | 8   9   1 | 2   3   4 | 5 | 6 |
++---+---+---+---+---+---+---+   +---+
+| 2 | 3   1 | 5   6 | 4   8 | 9 | 7 |
++   +---+---+---+---+---+   +---+   +
+| 5 | 6   4 | 8   9 | 7 | 2 | 3 | 1 |
++---+---+---+---+---+   +---+   +---+
+| 8   9 | 7   2 | 3   1   5 | 6 | 4 |
++---+---+---+---+---+---+---+---+   +
+| 3   1   2 | 6   4 | 5   9 | 7   8 |
++---+---+---+---+---+---+---+   +   +
+| 6   4   5 | 9   7   8 | 3 | 1   2 |
++---+---+---+---+---+   +   +---+---+
+| 9   7 | 8   3   1 | 2 | 6   4   5 |
++---+---+---+---+---+---+---+---+---+
+9 8 18
+2 1 12
+1 2 7
+1 3 9
+1 4 11
+1 5 13
+1 6 15
+1 8 24
+2 7 12
+3 2 18
+3 5 9
+3 8 14
+4 1 7
+4 2 4
+4 4 11
+4 6 14
+4 9 8
+5 2 10
+5 4 17
+5 6 16
+5 8 9
+6 1 17
+6 3 9
+6 9 22
+7 1 6
+7 4 10
+7 6 14
+8 1 15
+8 4 26
+9 1 16
+9 3 12
+</pre>
+<pre data-kind="sample-output">OK
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">+---+---+---+---+---+---+---+---+---+
+| 2   9   5 | 7   4   3 | 8   6   1 |
++   +   +   +   +   +   +   +   +   +
+| 4   3   1 | 8   6   5 | 9   2   7 |
++   +   +   +   +   +   +   +   +   +
+| 8   7   6 | 1   9   2 | 5   4   3 |
++---+---+---+---+---+---+---+---+---+
+| 3   8   7 | 4   5   9 | 2   1   6 |
++   +   +   +   +   +   +   +   +   +
+| 6   1   2 | 3   4   7 | 4   9   5 |
++   +   +   +   +   +   +   +   +   +
+| 5   4   9 | 2   1   6 | 7   3   8 |
++---+---+---+---+---+---+---+---+---+
+| 7   6   3 | 5   2   4 | 1   8   9 |
++   +   +   +   +   +   +   +   +   +
+| 9   2   8 | 6   7   1 | 3   5   4 |
++   +   +   +   +   +   +   +   +   +
+| 1   5   4 | 9   3   8 | 6   7   2 |
++---+---+---+---+---+---+---+---+---+
+2 2 45
+5 2 45
+8 2 45
+2 5 45
+5 5 45
+8 5 45
+2 8 45
+5 8 45
+8 8 45
+</pre>
+<pre data-kind="sample-output">NotOK
+</pre>
+</div>
+</section>
+<section data-kind="hint"><ul>
+<li>Sample Input 1 is Figure K.2.</li>
+<li>Sample Input 2 is Figure K.1 with the centre entry changed to a 4. The cages correspond to the normal Sudoku constraints.</li>
+</ul></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; ACM ICPC South Pacific Divisionals &gt; 2016 South Pacific Divisional Contest K번</p></section>
+</article>

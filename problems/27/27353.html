@@ -1,0 +1,58 @@
+<article data-problem-id="27353" data-locale="en">
+<h1 data-kind="title">27353. Speedrun</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span><span data-kind="tag" data-tag="two-steps"></span></header>
+<section data-kind="description"><p>Marcel started doing speedruns, in hopes to get a new Wr (World Record). Sadly, he cannot master the newly discovered strats, so he has to find a way to gain an unfair advantage.</p>
+<p>The game he’s trying to get good at is called <em>Tree Souls III</em>, and he’s trying to get a Wr in the full-tree% category.</p>
+<p>The game takes place, as the name implies, on a tree (i.e. a graph with $N$ vertices, numbered from $1$ to $N$, and $N - 1$ edges, such that there are no cycles).</p>
+<p>The game works as follows: the character is placed in an arbitrary node inside the tree. He can choose an integer $x$, and try to walk from the node he’s in to the node $x$. If there is an edge between $x$ and the node he’s standing in, he will move to $x$, otherwise nothing happens. His speedrun is valid if he visits each node at least once.</p>
+<p>Now, here comes the cheating part: since he doesn’t know the edge-teleportation-glitch, he is going to set the seed for his world, therefore, he will know how the tree looks like before starting the run. If he just memorizes the tree, it will be too obvious that he’s cheating, so he will be instantly banned from the speedrunning community, therefore he will just put some hints in each node (by tampering with the code). A hint is a binary string of size $l$ ($l$ is the same for every hint in each node). When he sits on a node, he can read the hint assigned to the node he’s currently in.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 ≤ N ≤ 1\,000$</li>
+<li>Let $Q$ be the number of calls to <code>goTo</code> which returned <code>false</code>. In what follows we outline constraints for $l$ and $Q$ that must be respected in order to earn score for each subtask.</li>
+</ul></section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (21 Points)</h3>
+<ul>
+<li>$l ≤ N$</li>
+<li>$Q ≤ 2000$</li>
+<li>The score for the subtask will be $21$ if all tests have been solved correctly, and will be $0$ otherwise.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (8 Points)</h3>
+<ul>
+<li>$l ≤ 20$</li>
+<li>$Q ≤ 2000$</li>
+<li>The tree is a star; i.e. there is a node $x$ ($1 ≤ x ≤ N$) which is connected to every other node.</li>
+<li>The score for the subtask will be $8$ if all tests have been solved correctly, and will be $0$ otherwise.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3 (19 Points)</h3>
+<ul>
+<li>$l ≤ 20$</li>
+<li>$Q ≤ 2000$</li>
+<li>The degree of each node is at most $2$.</li>
+<li>The score for the subtask will be $19$ if all tests have been solved correctly, and will be $0$ otherwise.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>Subtask 4 (12 Points)</h3>
+<ul>
+<li>$l ≤ 316$</li>
+<li>$Q ≤ 32000$</li>
+<li>The score for the subtask will be $12$ if all tests have been solved correctly, and will be $0$ otherwise.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="5">
+<h3>Subtask 5 (40 Points)</h3>
+<ul>
+<li>$Q ≤ 2000$</li>
+<li>The score $s$ of each test is computed as follows. If $l &gt; 40$, then $s = 0$. If $l ≤ 20$, then $s = 40$. Otherwise, $s = 60 − l$. That is, if $l = 40$, you will receive half the points for the test, and if $l ≤ 20$, you will receive full score for the test. The score for the subtask will be the minimum of the values $s$ over all tests in the subtask.</li>
+</ul>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Romanian Master of Informatics &gt; Romanian Master of Informatics 2021 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

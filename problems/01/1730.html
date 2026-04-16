@@ -1,0 +1,66 @@
+<article data-problem-id="1730" data-locale="ko">
+<h1 data-kind="title">1730. 판화</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>W대학교 미술대학 조소과에서는 지루한 목판화 작업을 하는 학생들을 돕기 위해 판화 기계를 제작하였다.</p>
+<p>기계는 로봇 팔이 쥔 조각도를 상하좌우 네 방향으로 움직일 수 있는 구조로서, 조각도 아래에 목판을 놓으면 그 위에 선들을 자동으로 그어주는 기능을 가지고 있다.</p>
+<p>목판에는 N<sup>2</sup>개의 점들이 일정한 간격으로 N행 N열의 격자모양을 이루며 찍혀있다. 처음 로봇의 조각도를 올려놓는 위치는 항상 이 점들 중 맨 왼쪽 맨 위의 꼭짓점이다.</p>
+<p>로봇 팔을 움직이는 명령의 순서가 주어졌을 때, 목판 위에 패인 조각도의 혼적을 출력하는 프로그램을 작성하시오.</p>
+<p>판화 기계는 작동 도중 로봇 팔이 격자 바깥으로 나가도록 하는 움직임 명령을 만나면, 무시하고 그 다음 명령을 진행한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 목판의 크기 N (2 ≤ N ≤ 10)이 주어진다. 행 열의 점들이 찍혀 있다는 의미이다. 둘째 줄에 로봇팔의 움직임이 한 줄로 공백 없이 입력된다. 위쪽으로 이동은 'U', 아래쪽으로 이동은 'D', 왼쪽으로 이동은 'L', 오른쪽으로 이동은 'R'로 표시된다. 로봇팔의 움직임을 나타내는 이 문자열의 길이는 최대 250이다.</p></section>
+<section data-kind="output"><p>로봇팔이 지나지 않은 점은 '.'으로, 로봇팔이 수직 방향으로만 지난 점은 '|'으로, 로봇팔이 수평 방향으로만 지난 점은 '-'으로, 수직과 수평 방향 모두로 지난 점은 '+'로 표기하도록 한다. 네 문자의 ASCII 코드는 각각 46, 124, 45, 43이다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+DRDRRUU
+</pre>
+<pre data-kind="sample-output">|..|.
+++.|.
+.+-+.
+.....
+.....
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+RRRDDDDULL
+</pre>
+<pre data-kind="sample-output">---+
+...|
+.--+
+...|
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+RRDDLLUURRDDLLUUR
+</pre>
+<pre data-kind="sample-output">+-+..
+|.|..
++-+..
+.....
+.....
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2007 &gt; Regional Competition - Juniors 2번</p><ul><li>문제를 번역한 사람: author5</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">CRTALO</h1>
+<section data-kind="description"><p>Slavko's newest invention is a drawing machine. The machine has a pencil and can be programmed to draw various shapes. This particular one draws shapes on a piece of paper divided into N×N squares. </p>
+<p>In the beginning, the paper is empty. The starting position of the pencil is in the upper-left corner.</p>
+<p>Slavko uses a microprocessor (which he found at Mirko’s village hall, next to the bag of sodium and an empty bucket) to send movement orders to the machine. The orders state in which direction the machine moves its pencil (up, down, left, right). As the pencil moves, it leaves a trail on the paper.</p>
+<p>If a command would have the pencil go out of the paper boundaries, that order is ignored, and the pencil stays where it was.</p>
+<p>Given a sequence of commands, output what the paper looks like after the machine has completed those commands. </p>
+<p>We say that the pencil went through a square horizontally if it entered or exited the square while performing the left or right command. Similarly, we define that the pencil went through the square vertically if it entered or exited the square while performing either the up or down command. </p>
+<p>Format the output as follows: </p>
+<ul>
+<li>The squares that the pencil never entered are displayed as dots ('.'); </li>
+<li>The squares that the pencil only went through horizontally are displayed as minus signs ('-'); </li>
+<li>The squares that the pencil only went through vertically are displayed as vertical lines ('|'); </li>
+<li>The squares that the pencil went through both horizontally and vertically are displayed as plus signs ('+'). </li>
+</ul></section>
+<section data-kind="input"><p>The first line of input consists of one integer, N. (2 ≤ N ≤ 10), the paper size. </p>
+<p>The second line contains a string of up to 250 characters. That string represents the orders that Slavko issued to the machine. The orders are: up ('U'), down ('D'), left ('L') and right ('R'). </p></section>
+<section data-kind="output"><p>Output the appearance of the paper as described in the task. </p>
+<p>The output should consist of exactly N lines, and each line of N characters. The only characters allowed in the output are dots (ASCII value 46), minus signs (45), vertical lines (124) and plus signs (43). </p></section>
+</section>
+</article>

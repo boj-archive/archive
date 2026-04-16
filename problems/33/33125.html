@@ -1,0 +1,59 @@
+<article data-problem-id="33125" data-locale="en">
+<h1 data-kind="title">33125. X Aura</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mount ICPC can be represented as a grid of $R$ rows (numbered from $1$ to $R$) and $C$ columns (numbered from $1$ to $C$). The cell located at row $r$ and column $c$ is denoted as $(r, c)$ and has a height of $H_{r,c}$. Two cells are adjacent to each other if they share a side. Formally, $(r, c)$ is adjacent to $(r - 1, c)$, $(r + 1, c)$, $(r, c - 1)$, and $(r, c + 1)$, if any exists.</p>
+<p>You can move only between adjacent cells, and each move comes with a penalty. With an aura of an <strong>odd positive integer</strong> $X$, moving from a cell with height $h_1$ to a cell with height $h_2$ gives you a penalty of $(h_1-h_2)^X$. Note that the penalty can be negative.</p>
+<p>You want to answer $Q$ independent scenarios. In each scenario, you start at the starting cell $(R_s, C_s)$ and you want to go to the destination cell $(R_f , C_f )$ with minimum total penalty. In some scenarios, the total penalty might become arbitrarily small; such a scenario is called <em>invalid</em>. Find the minimum total penalty to move from the starting cell to the destination cell, or determine if the scenario is invalid.</p></section>
+<section data-kind="input"><p>The first line consists of three integers $R$ $C$ $X$ ($1 ≤ R, C ≤ 1000$; $1 ≤ X ≤ 9$; $X$ is an odd integer).</p>
+<p>Each of the next $R$ lines consists of a string $H_r$ of length $C$. Each character in $H_r$ is a number from $0$ to $9$. The $c$<sup>th</sup> character of $H_r$ represents the height of cell $(r, c)$, or $H_{r,c}$.</p>
+<p>The next line consists of an integer $Q$ ($1 ≤ Q ≤ 100\, 000$).</p>
+<p>Each of the next $Q$ lines consists of four integers $R_s$ $C_s$ $R_f$ $C_f$ ($1 ≤ R_s, R_f ≤ R$; $1 ≤ C_s, C_f ≤ C$).</p></section>
+<section data-kind="output"><p>For each scenario, output the following in a single line. If the scenario is invalid, output <code>INVALID</code>. Otherwise, output a single integer representing the minimum total penalty to move from the starting cell to the destination cell.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4 1
+3359
+4294
+3681
+5
+1 1 3 4
+3 3 2 1
+2 2 1 4
+1 3 3 2
+1 1 1 1
+</pre>
+<pre data-kind="sample-output">2
+4
+-7
+-1
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 4 5
+1908
+2023
+2
+1 1 2 4
+1 1 1 1
+</pre>
+<pre data-kind="sample-output">INVALID
+INVALID
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 3 9
+135
+357
+579
+2
+3 3 1 1
+2 2 2 2
+</pre>
+<pre data-kind="sample-output">2048
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Jakarta &gt; The 2024 ICPC Asia Jakarta Regional Contest G번</p></section>
+</article>

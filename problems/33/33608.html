@@ -1,0 +1,35 @@
+<article data-problem-id="33608" data-locale="ko">
+<h1 data-kind="title">33608. 진화 2</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>생명체의 진화 과정을 다루는 연구를 진행하고 있다. <strong>최초 생명체</strong>를 제외한 모든 생명체는 기존에 존재하던 생명체가 <strong>진화</strong>하여 새롭게 탄생한다. 이때, 기존에 존재하던 생명체를 <strong>부모 생명체</strong>, 새롭게 탄생한 생명체를 <strong>자식 생명체</strong>라고 정의한다.</p>
+<p>$N$개의 각 생명체에는 $0$ 이상 $N-1$ 이하의 서로 다른 <strong>탄생 번호</strong>가 붙어 있다. 탄생 번호는 생명체가 탄생한 순서대로 부여된다. 이에 따라, 부모 생명체의 탄생 번호는 자식 생명체의 탄생 번호보다 작으며, 최초 생명체의 탄생 번호는 $0$이다.</p>
+<p>생명체들이 진화를 통해 탄생하는 과정은 생명체를 정점으로, 진화 과정을 부모 생명체와 자식 생명체를 잇는 간선으로 나타내고, 최초 생명체를 루트로 한 트리 구조로 표현할 수 있다. 이러한 트리를 <strong>진화 트리</strong>라고 부르자.</p>
+<p>예를 들어, 아래 그림은 탄생 번호가 0인 생명체가 진화해 탄생 번호가 1, 2인 생명체가 탄생하고, 탄생 번호가 1인 생명체가 진화해 탄생 번호가 3, 4, 5인 생명체가 탄생하고, 탄생 번호가 2인 생명체가 진화해 탄생 번호가 6인 생명체가 탄생하고, 탄생 번호가 5인 생명체가 진화해 탄생 번호가 7, 8인 생명체가 탄생하는 과정을 표현한 진화 트리이다. 아래 그림에서 트리의 각 정점에는 해당하는 생명체의 탄생 번호가 적혀 있다.</p>
+<p><img alt="" src="./assets/33608/a829bc00-ba3b-4be4-b03c-1f546113accc"/></p>
+<p>하지만 아뿔싸, 여러분의 소중한 진화 트리에 조영욱 코치가 커피를 쏟았다. 커피를 쏟은 이후, 진화 트리의 형태와 최초 생명체는 식별할 수 있으나, 최초 생명체를 제외한 각 생명체의 탄생 번호는 식별할 수 없게 되었다.</p>
+<p><img alt="" src="./assets/33608/30089eb7-f5f7-46e5-b4ca-359cce8057c7"/></p>
+<p>조영욱 코치는 급한 대로 각 생명체에 <strong>임시 번호</strong>를 매겼다. 최초 생명체의 임시 번호는 0으로 매겼고, 최초 생명체를 제외한 다른 $N-1$개의 생명체에는 각각 $1$ 이상 $N-1$ 이하의 서로 다른 번호를 임의로 매겼다. 각 생명체의 임시 번호는 탄생 번호와 다를 수도, 같을 수도 있다. 또한, 탄생 번호와는 달리 부모 생명체의 임시 번호가 자식 생명체의 임시 번호보다 작다는 보장은 없다.</p>
+<p>예를 들어, 아래 그림은 위에서 예시로 든 진화 트리와 같으나, 트리의 각 정점에는 해당하는 생명체의 임시 번호가 적혀 있다.</p>
+<p><img alt="" src="./assets/33608/d84b1349-1235-4f13-874a-a24e44eb160a"/></p>
+<p>다행히도 진화 트리의 백업본이 조영욱 코치의 노트북에 저장되어 있었다. 하지만 백업본은 암호화되어 있고, 조영욱 코치는 백업본의 암호를 기억하지 못하고 있다. 대신, 조영욱 코치는 백업본의 백업 프로그램을 사용할 수 있다.</p>
+<p>백업 프로그램에는 두 생명체의 <strong>임시 번호</strong>를 입력하면, 두 생명체 중 어느 생명체의 <strong>탄생 번호</strong>가 더 작은지 알려주는 기능이 있다. 이 기능을 너무 많이 사용한다면 조영욱 코치의 성능 낮은 노트북이 고장날 수도 있으므로, 여러분은 조영욱 코치를 도와 적은 횟수의 질문으로 진화 트리의 모든 생명체의 탄생 번호를 복구하는 코드를 작성해야 한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 \le N \le 10\,000$</li>
+<li>모든 $0 \le i \le N-2$에 대해:
+	<ul>
+<li>$0 \le U[i] \le N - 1$</li>
+<li>$1 \le V[i] \le N-1$</li>
+<li>$U[i] \neq V[i]$</li>
+</ul>
+</li>
+<li>주어지는 입력은 올바른 진화 트리를 구성한다.</li>
+<li>한 번의 실행에서의 모든 <code>recover</code> 호출에 대해 $N$의 합은 $10\,000$ 이하이다.</li>
+<li>이 문제에서 그레이더는 적응적이지 않다(NOT adaptive). 이것은 각 생명체의 탄생 번호가 그레이더의 수행 초기에 고정되어 <code>compare</code> 함수 호출에 따라 변하지 않음을 의미한다.</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2025 &gt; 2차 선발고사 1번</p><ul><li>문제를 만든 사람: koosaga</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

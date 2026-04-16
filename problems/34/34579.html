@@ -1,0 +1,47 @@
+<article data-problem-id="34579" data-locale="en">
+<h1 data-kind="title">34579. Tikvani</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.5" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><em>Dva tikvana šeću ulicom...</em></p>
+<p>Prvi tikvan: <em>E smislio sam predobar zadatak. Znači imaš usmjeren acikličan graf iliti DAG... i želiš svakom bridu pridružiti težinu 0 ili 1, tako da između svaka dva čvora težina puta između njih ne ovisi o odabiru puta...</em></p>
+<p>Drugi tikvan: <em>Hmm... ali što ako nema puta između neka dva čvora?</em></p>
+<p>Prvi tikvan: <em>Ma dobro da, kada postoji više puteva, svi oni imaju istu težinu. Uglavnom, traži se broj takvih pridruživanja težina.</em></p>
+<p>Drugi tikvan: <em>Da, dobar zadatak...​​​​​​​</em></p>
+<p><em>Srećom tada su sreli svog prijatelja netikvana.</em></p>
+<p>Netikvan: <em>Vi to sigurno ne znate riješiti, drugim riječima, kljucate. Ali ja znam riješiti nešto jednostavniji zadatak. Ipak ne mogu tražiti da udaljenost čvorova ne ovisi o odabiru puta, ali mogu tražiti da udaljenost modulo 2 ne ovisi...</em></p>
+<p>Prvi i drugi tikvan: <code>orz</code></p>
+<p>A sada formalno, zadan je usmjeren graf s $N$ čvorova i $M$ bridova. Čvorovi su označeni brojevima od $1$ do $N$ te za svaki usmjereni brid $(u, v)$ vrijedi $u &lt; v$. Bojanje bridova nazivamo pridruživanje svakom bridu vrijednosti $0$ ili $1$. Vrijednost brida $(u, v)$ označavamo s $w(u, v)$.</p>
+<p><em>Put</em> između čvorova $u$ i $v$ svaki je niz čvorova $(a_1, \dots , a_k)$ takav da je $a_1 = u$ te $a_k = v$. Također za svaki $i$ između $1$ i $k − 1$ vrijedi da postoji brid $(a_i , a_{i+1})$. Težina puta zbroj je težina svih bridova na njemu tj. $w(a_1, a_2) + \dots + w(a_{k−1}, a_k)$.</p>
+<p>Neko bojanje $w$ je <em>dobro</em>, ako za svaki par čvorova $(u, v)$ te za svaki par puteva između njih, težine tih dvaju puteva imaju isti ostatak pri dijeljenju s $2$.</p>
+<p>Kako broj dobrih bojanja može biti velik, ispišite njegov ostatak pri dijeljenju s $10^9 + 7$.</p></section>
+<section data-kind="input"><p>U prvom retku su prirodni brojevi $N$ i $M$.</p>
+<p>U sljedećih $M$ redaka nalaze se različiti parovi brojeva $u$ i $v$ ($1 ≤ u &lt; v ≤ N$) koji označavaju bridove grafa.</p></section>
+<section data-kind="output"><p>U jedini redak potrebno je ispisati ostatak pri dijeljenju s $10^9 + 7$ broja dobrih bojanja.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 4
+1 2
+2 3
+3 4
+1 4
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 4
+1 3
+1 4
+2 3
+2 4
+</pre>
+<pre data-kind="sample-output">16
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Pojašnjenje prvog probnog primjera:</p>
+<p>Putevi <code>1-&gt;2-&gt;3-&gt;4</code> te <code>1-&gt;4</code> moraju imati iste težine modulo $2$. Ukoliko bridu $(1, 4)$ dodijelimo težinu $0$, parno mnogo preostalih bridova mora imati težinu $1$, što daje $4$ kombinacije. Ako pak bridu $(1, 4)$ dodijelimo težinu $1$, neparano mnogo preostalih bridova mora imati težinu $1$, što opet daje $4$ kombinacije.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2024 &gt; Final Exam #1 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

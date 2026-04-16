@@ -1,0 +1,38 @@
+<article data-problem-id="19614" data-locale="en">
+<h1 data-kind="title">19614. Travelling Salesperson</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="7" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In the city of RedBlue, every pair of buildings is connected by a road, either red or blue. To switch from travelling along red roads to blue roads or vice versa costs one ticket. The length of a route is the number of buildings that are visited. For example, the following route has a length of five and costs one ticket.</p>
+<p>1 <span style="color:#3498db">—</span> 2 <span style="color:#3498db">—</span> 3 <span style="color:#e74c3c">—</span> 4 <span style="color:#e74c3c">—</span> 3</p>
+<p>If we wanted to travel on a blue road again after visiting vertex 3 for the second time, we would need another ticket, for a total of two tickets:</p>
+<p>1 <span style="color:#3498db">—</span> 2 <span style="color:#3498db">—</span> 3 <span style="color:#e74c3c">—</span> 4 <span style="color:#e74c3c">—</span> 3 <span style="color:#3498db">—</span> 2</p>
+<p>You are a travelling salesperson visiting the city of RedBlue, and you wish to visit each building at least once, while minimizing repeated visits of the same buildings. You have not yet decided which building you are starting your route from, so you would like to plan out all possible routes. Furthermore, you only have access to one ticket. For each building, you would like to find a route of minimum length that begins at that building, visits all the buildings at least once, and uses at most one ticket.</p></section>
+<section data-kind="input"><p>The first line will contain a single integer N (2 ≤ N ≤ 2 000), the number of buildings in RedBlue.</p>
+<p>Lines 2 to N each contain a string, with line i containing the string C<sub>i</sub>, representing the colours of the roads connected to building i. The string C<sub>i</sub> = C<sub>i,1</sub>C<sub>i,2</sub>...C<sub>i,i-1</sub> has a length of i-1 and consists only of the characters <code>R</code> and <code>B</code>. If C<sub>i,j</sub> is R, then the road between buildings i and j is red. Otherwise, it is blue.</p></section>
+<section data-kind="output"><p>Output 2N lines. Lines 2i-1 for 1 ≤ i ≤ N should contain a single integer Mi, representing the length of the travel plan starting at building i. Lines 2i for 1 ≤ i ≤ N should each contain M<sub>i</sub> space separated integers, describing the order in which you visit the buildings, starting at building i.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+R
+RR
+BRB
+</pre>
+<pre data-kind="sample-output">5
+1 4 2 1 3
+6
+2 3 1 2 3 4
+5
+3 1 2 3 4
+4
+4 3 1 2
+</pre>
+</div>
+</section>
+<section data-kind="scoring"><p>For every one of your travel plans, a score is computed. Let K<sub>i</sub> be the length of the optimal route starting at each building, and let M<sub>i</sub> be the length of your route. If M<sub>i</sub> is greater than 2K<sub>i</sub>, then your score will be 0, and you will receive a verdict of Wrong Answer. If M<sub>i</sub> is equal to K<sub>i</sub>, then your score will be 25. Otherwise you will a receive a score of ⌈8 + 8 × (2K<sub>i</sub> - M<sub>i</sub>)/(K<sub>i</sub> - 1)⌉. Your score for the test case is the minimum score for each travel plan.</p>
+<p>If any of your plans are invalid, your score will be 0, and you will receive a verdict of Wrong Answer.</p>
+<p>Your submission’s score is the minimum score over all test cases.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2020 &gt; CCO 2020 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>25점 이상을 획득해야 <span></span>를 받는다.</li>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

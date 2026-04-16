@@ -1,0 +1,76 @@
+<article data-problem-id="17148" data-locale="en">
+<h1 data-kind="title">17148. SEGWAY</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There is a Segway race in the city of Dubrovnik. The race track consists of three sections, each of which is 100 meters long – therefore, the total length of the track is 300 meters. Based on the limitations of her/his Segway battery, each rider has a strategy: the speed at which he rides on the first 100 meters, the speed on the next 100 meters, and the speed on the last 100 meters, except when allowed to speed up the Segway to the maximum speed (explained in the next paragraph). Unfortunately, the Segways are very slow, taking between 1 and 50 seconds for each meter. Therefore, the speeds in this task are given in seconds per meter (instead of meters per second).</p>
+<p>Along the track there are several acceleration points (accelerators). When a rider reaches an accelerator, his Segway gets extra power to ride at the maximum speed of 1 second per meter for the next X mod 20 meters, where X is the number of riders strictly ahead of him at the moment he reached the accelerator (including those who have already completed the race). The rider is unable to use another accelerator before he has spent all extra power from the previous accelerator. At that moment, if there are no new accelerators, the rider continues to move at his default speed for the corresponding track section.</p>
+<p>Assume that a rider will always use an available accelerator, even if it might not be the optimal strategy. An accelerator can be use by multiple riders, even at the same time. Your task is to write a program that simulates this race. Assuming that all Segway riders start at the same time, print the finish time for each rider in seconds.</p></section>
+<section data-kind="input"><p>The first line contains an integer N (2 ≤ N ≤ 20 000), the number of riders.</p>
+<p>The K<sup>th</sup> of the following N lines contains three integers between 1 and 50: the default speed of the K<sup>th</sup> rider on the first 100 meters, the next 100 meters, and the last 100 meters of the track.</p>
+<p>The next line contains an integer M (0 ≤ M ≤ 299), the number of acceleration points.</p>
+<p>If M &gt; 0, the following line contains a strictly increasing sequence of M integers between 1 and 299: the distances of the accelerators from the beginning of the track in meters</p></section>
+<section data-kind="output"><p>You should print N lines, where the K<sup>th</sup> line contains the required time for the K<sup>th</sup> rider.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+1 2 3
+4 5 6
+0
+</pre>
+<pre data-kind="sample-output">600
+1500
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+5 5 5
+6 2 10
+10 9 2
+2
+100 199
+</pre>
+<pre data-kind="sample-output">1496
+1799
+2075
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+2 2 2
+6 6 6
+8 8 8
+9 9 9
+10 10 10
+2
+297 298
+</pre>
+<pre data-kind="sample-output">600
+1790
+2386
+2676
+2973
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (15 Points)</h3>
+<ul>
+<li>M = 1</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (40 Points)</h3>
+<ul>
+<li>N ≤ 300</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3 (45 Points)</h3>
+<ul>
+<li>no additional constraints</li>
+</ul>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2019 &gt; Croatian Olympiad in Informatics 2019 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

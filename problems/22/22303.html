@@ -1,0 +1,92 @@
+<article data-problem-id="22303" data-locale="en">
+<h1 data-kind="title">22303. Chuck's Challenge</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Chuck's Challenge is a game in which a player navigates a maze consisting of various tiles in a grid. The player can encounter doors that may be unlocked using keys they acquire along the way. You must write a program to determine the minimum number of doors that must be opened to reach the exit of the maze.</p>
+<p>Key</p>
+<table>
+<thead>
+<tr>
+<th>Tile</th>
+<th>Meaning</th>
+<th>Passable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&gt;</td>
+<td>Entrance</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>&lt;</td>
+<td>Exit</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>a-z</td>
+<td>Key</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>A-Z</td>
+<td>Door</td>
+<td>See rules</td>
+</tr>
+<tr>
+<td>.</td>
+<td>Ground</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>+</td>
+<td>Wall</td>
+<td>No</td>
+</tr>
+<tr>
+<td> </td>
+<td>Unstable floor</td>
+<td>See rules</td>
+</tr>
+</tbody>
+</table>
+<p>Rules</p>
+<ul>
+<li>Tiles that are diagonal to each other are not considered to be adjacent (only up, down, left, and right).</li>
+<li>The player begins the maze visiting the entrance tile.</li>
+<li>The player may only visit passable tiles that are adjacent to the tile the player is currently visiting.</li>
+<li>Doors are considered impassable until a tile with a matching key ('A' matches 'a', 'B' matches 'b', etc.) has been visited.</li>
+<li>At first, unstable floors are considered passable; however, if the player leaves an unstable floor and visits any other type of tile, it becomes impassable.</li>
+<li>When an unstable floor tile becomes impassable, all adjacent unstable floor tiles become impassable.</li>
+<li>The external edge of the maze is an impassable wall.</li>
+</ul></section>
+<section data-kind="input"><p>The first line of input will contain the number of test cases, <code>T</code> (<code>1 ≤ T ≤ 50</code>). Each test case will begin with a line containing two integers <code>R C</code> (<code>4 ≤ R, C ≤ 50</code>). Following that will be a maze with <code>R</code> rows and <code>C</code> columns. Only the characters in the key will be present in the maze.</p></section>
+<section data-kind="output"><p>Each test case will have a single line of output. Print the minimum number of doors that must be opened to reach the exit or print "Impossible" if the exit cannot be reached.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+8 15
++++++++++++++++
++&gt;............+
++...a...+~+~+B+
++~+++++++~+~+.+
++~++..b..C+~+.+
++~++A++++++~+.+
++....~~~~~~c+&lt;+
++++++++++++++++
+8 6
+++++++
++&gt;.A&lt;+
++.++++
++.+.a+
++~~..+
++~~..+
++~~..+
+++++++
+</pre>
+<pre data-kind="sample-output">2
+Impossible
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2014 South Central USA Regional Programming Contest 7번</p></section>
+</article>

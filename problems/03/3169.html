@@ -1,0 +1,77 @@
+<article data-problem-id="3169" data-locale="ko">
+<h1 data-kind="title">3169. 테트리스 같은 게임</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>선영이는 테트리스 같은 게임을 하고 있다.</p>
+<p>게임은 비어있는 세 열에서 시작한다. 게임이 진행되는 동안 글자가 하나씩 화면의 가장 위에 보여진다. 글자가 보여지면, 선영이는 세 열중 하나를 선택한다. 선택한 열이 비어있다면, 그 열의 가장 아래에 글자를 놓고, 비어있지 않다면, 그 열의 가장 위에 있는 단어의 위에 글자를 놓는다.</p>
+<p>게임이 끝난 후에 선영이가 얻은 점수는 각 열의 점수의 합이다. 각 열의 점수는 다음과 같이 계산할 수 있다.</p>
+<p>먼저, 동일한 단어로 이루어진 그룹을 모두 찾는다.</p>
+<p>예를 들어, 어떤 열의 글자가 아래 그림과 같다고 하자.</p>
+<pre>
+A
+A
+A
+B
+C
+C
+C
+A
+A</pre>
+<p>위의 그림에는 총 4개의 그룹이 있다. 그 다음, 각 그룹의 크기(포함되어 있는 글자의 개수)에 따라서 점수를 계산하면 된다.</p>
+<p>예를 들어, 크기가 1인 그룹은 3점, 2인 그룹은 7점, 3인 그룹은 5점이라고 한다면, 위의 그림은 5+3+5+7=20점이 된다.</p>
+<p>각 그룹의 점수와 화면의 가장 위에 보여지는 글자가 순서대로 주어진다. 이때, 선영이가 테트리스 같은 게임에서 얻을 수 있는 가장 높은 점수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 다섯 개의 자연수 B<sub>1</sub>, B<sub>2</sub>, B<sub>3</sub>, B<sub>4</sub>, B<sub>5</sub>가 주어진다. i=1, 2, 3, 4인 경우에 B<sub>i</sub>는 글자 i개로 이루어진 그룹의 점수이고, B<sub>5</sub>는 글자 5개 또는 그 이상으로 이루어진 그룹의 점수이다. 이 다섯 자연수는 100보다 작거나 같다.</p>
+<p>둘째 줄에는 화면에 보여지는 글자의 개수 N이 주어진다. (1 ≤ N ≤ 1000)</p>
+<p>셋째 줄에는 화면에 보여지는 글자 N개가 순서대로 주어진다. 글자는 알파벳 대문자이다.</p></section>
+<section data-kind="output"><p>첫째 줄에 선영이가 얻을 수 있는 가장 높은 점수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5 5 5 5
+9
+ABCABCABC
+</pre>
+<pre data-kind="sample-output">45
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 5 1 1 1
+9
+ABCABCABC
+</pre>
+<pre data-kind="sample-output">18
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 3 10 3 3
+17
+AAABBCCCAAACBAAAB
+</pre>
+<pre data-kind="sample-output">56
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2006 &gt; National Competition #2 - Juniors 3번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">kockice</h1>
+<section data-kind="description"><p>Little Luka is playing an interesting tetris-like game. </p>
+<p>In the beginning of the game, there are three empty columns on the screen. During the game, letters appear on the top of the screen. When a letter appears, Luka chooses one of the columns and puts this letter on top of the topmost letter in that column, or on the bottom if that column is empty. </p>
+<p>When the game is over, we define the total number of points that Luka gets as sum of the points for each column. The number of points for a column is calculated in the following way: we first find groups of identical consecutive letters (borders between two groups are between different letters). </p>
+<p>For example, if the letters in some column are: </p>
+<pre>
+A
+A
+A
+B
+C
+C
+C
+A
+A</pre>
+<p>then this column consists of 4 groups. Now, for each of the groups, we get some number of points that depends only on the number of letters in that group. </p>
+<p>For example, if we get 3 points for the groups with size 1, 7 points for the groups with size 2, and 5 points for the groups with size 3, then the number of points for the example column would be 5+3+5+7=20. </p>
+<p>Write a program that, given a sequence of letters and the assignment of scores to group sizes, finds the maximum number of points that Luka can get in this game.</p></section>
+<section data-kind="input"><p>The first line of input contains five integers B<sub>1</sub>, B<sub>2</sub>, B<sub>3</sub>, B<sub>4</sub>, and B<sub>5</sub>. For i=1,2,3,4 the number B<sub>i</sub> is the number of points for groups consisting of i letters and the number B<sub>5</sub> is the number of points for groups of 5 or more letters. Each of these 5 numbers will be less than or equal to 100. </p>
+<p>The second line contains an integer N, 1 ≤ N ≤ 1000 – the number of letters appearing. </p>
+<p>The third line contains a sequence of N uppercase letters of the English alphabet ('A'-'Z'), in the order in which they appear on the top of the screen during the game. </p></section>
+<section data-kind="output"><p>The first and only line of output should contain a single integer – the maximum number of points from the task description. </p></section>
+</section>
+</article>

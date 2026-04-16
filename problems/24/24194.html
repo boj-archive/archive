@@ -1,0 +1,55 @@
+<article data-problem-id="24194" data-locale="en">
+<h1 data-kind="title">24194. Örnattack</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="7" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Ekorrarna och örnarna har krigat sedan urminnes tider. Gammelekorren är en mästare på astrologi och har förutspått att örnarna snart kommer försöka sig på en sista attack mot storträdet. Enligt gammelekorren kommer ett antal örnar flyga in i trädet i hög fart för att få hela trädet att skaka så att ekorrarna riskerar att ramla ned.</p>
+<p>Trädet består av $N - 1$ grenar, som går samman i $N$ olika punkter som vi kallar för <em>noder</em> (varav trädets stam är nod $1$). Varje gren i trädet går alltså mellan två av dessa noder. Gammelekorren har förutspått i vilken av trädets $N$ noder var och en av örnarna kommer krascha och med vilken fart. Han vill veta hur mycket varje nod kommer skaka under attacken för att kunna varna alla ekorrar om de farligaste noderna. Tyvärr är gammelekorren inte lika bra på programmering som på astrologi, så han har anställt dig för att räkna ut hur mycket varje nod kommer skaka under attacken.</p>
+<p>När en örn kraschar med fart $v$ i nod $u$ börjar nod $u$ skaka med styrkan $v$. Skakningen sprider sig sedan genom de grenar som utgår från nod $u$. När skakningen når en viss nod kommer den spridas genom alla grenar som möts i den nya node, förutom den som skakningen kom från. Skakstyrkan sprids i lika delar längs dessa nya grenar, så om skakningen hade styrka $v$ och sprids längs $k$ grenar kommer skakningen som färdas längs grenarna ha styrkan $\frac{v}{k}$. Detta pågår ända tills skakningen till slut når noder som inte har några andra grenar än den från vilken skaningen kom från, där skakningen slutas spridas vidare.</p>
+<p>Du kan anta att skakningen från en krasch hinner sprida sig genom hela trädet och försvinna innan nästa örn kraschar. För var och en av noderna i trädet vill gammelekorren veta summan av alla skakningars styrkor som noden kommer utsättas för.</p></section>
+<section data-kind="input"><p>På den första raden finns heltalet $N$ ($1 \le N \le 100\,000$), antalet noder i trädet. De följande $N-1$ raderna innehåller två heltal $a$ och $b$ ($1 \le a,b \le N$), vilket betyder att det går en gren mellan nod $a$ och nod $b$.</p>
+<p>Därefter följer en rad med heltalet $K$ ($1 \le K \le 100\,000$), antalet örnar som kommer attackera. Slutligen följer $K$ rader som beskriver örnarna i den ordning de kraschar in i trädet. På varje rad finns två heltal, noden $u$ ($1 \le u \le N$) där örnen kommer krascha och örnens fart $v$ ($1 \le v \le 10^9$).</p></section>
+<section data-kind="output"><p>Skriv ut en rad för varje nod i ordningen $1$, $2$, $\dots$ med summan av alla skakningars styrkor noden kommer utsättas för. Ditt svar anses korrekt om det har ett absolut eller relativt fel om högst $10^{-5}$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+1 2
+2 3
+3 4
+3
+2 7
+3 4
+2 3
+</pre>
+<pre data-kind="sample-output">7
+12
+9
+7
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+1 2
+1 3
+3 4
+3 5
+2
+4 5
+3 6
+</pre>
+<pre data-kind="sample-output">4.5
+4.5
+11
+7
+4.5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/24194/dab49eb9-c43d-4042-a0aa-6ca2b77cdffd"/></p>
+<p>Figure 1: Första örnen.</p>
+<p><img alt="" src="./assets/24194/edc70d33-2497-4558-9ae5-a74f20afefe0"/></p>
+<p>Figure 2: Andra örnen.</p>
+<p>Den första örnen kraschar i nod $4$ med fart $5$. Från nod $4$ sprids skakningen endast till nod $3$ och från nod $3$ till både nod $1$ och $5$. Från nod $5$ har skakningen ingenstans att ta vägen men från nod $1$ sprids den till nod $2$.</p>
+<p>Den andra örnen kraschar i nod $3$ med fart $6$. Från nod $3$ sprids skakningen till nod $1$, $4$ och $5$. Skakningarna i nod $4$ och $5$ har ingenstans att ta vägen men skakningen i nod $1$ sprids till nod $2$.</p>
+<p>För att få svaren ska varje nods skakningar adderas, exempelvis blir svaret $2.5+2=4.5$ i nod $1$ och $5+6=11$ i nod $3$.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2022 &gt; Online Qualification F번</p><ul><li>문제를 만든 사람: Gustav Kalander, Victor Vatn</li></ul></section>
+</article>

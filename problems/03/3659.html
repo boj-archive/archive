@@ -1,0 +1,65 @@
+<article data-problem-id="3659" data-locale="ko">
+<h1 data-kind="title">3659. RFID 추적</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>선영이는 창고를 하나 운영하고 있다. 고객이 선영이에게 물건을 주문을 했을 때, 선영이는 물건을 창고에서 찾아서 박스에 포장해 택배로 보낸다.</p>
+<p>창고에 보관되는 모든 물건에는 RFID 칩이 하나씩 붙어져 있다. 또, 창고의 천장에는 물건의 위치를 추적하기 위한 센서가 붙여져 있다.</p>
+<p>각 센서의 범위는 r이다. 즉, 센서와의 일직선 거리가 많아야 r인 칩의 위치를 알 수 있다는 뜻이다. 하지만, 센서와 물건 사이의 일직선이 벽과 교차하거나 접하는 경우에는 교차하거나 접한 벽의 개수만큼 범위가 줄어든다. 또, 센서가 너무 가까이 있으면 간섭을 일으킬 수 있기 때문에, 모든 센서들 사이의 거리는 적어도 r이다. 센서나 물건이 벽에 위치한 경우는 없다.</p>
+<p>각 물건에 대해서, 그 물건의 RFID 칩을 읽을 수 있는 센서를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수가 주어진다. 테스트 케이스는 100개를 넘지 않는다.</p>
+<p>각 테스트 케이스의 첫째 줄에는 센서의 수 s, 센서의 범위 r, 벽의 수 w, 물건의 수 p가 주어진다. (1 ≤ s ≤ 250,000, 1 ≤ r ≤ 20, 0 ≤ w ≤ 10, 1 ≤ p ≤ 10,000)</p>
+<p>다음 s개 줄에는 센서의 위치 (xi, yi)가 주어진다. 각 센서 간의 거리는 적어도 r이다. (-10,000 ≤ xi, yi ≤ 10,000)</p>
+<p>다음 w개 줄에는 네 정수 bxi, byi, exi, eyi가 주어진다. (-10,000 ≤ bxi, byi, exi, eyi ≤ 10,000) 벽은 (bxi, byi)와 (exi, eyi)를 잇는 선분이고, 선분의 길이는 양수이다.</p>
+<p>마지막 p개 줄에는 물건의 위치 (pxi, pyi)가 주어진다. (-10,000 ≤ pxi, pyi ≤ 10,000)</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 각 물건을 감지할 수 있는 센서의 개수와 위치를 출력한다. 만약, 센서가 여러 개라면, x좌표가 증가하는 순으로, x좌표가 같으면 y좌표가 증가하는 순으로 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+4 3 4 7
+0 0
+-1 3
+2 3
+11 5
+-4 -1 5 -1
+3 4 6 1
+11 4 11 3
+12 5 12 8
+1 1
+0 -2
+4 4
+11 2
+13 5
+13 7
+14 5
+</pre>
+<pre data-kind="sample-output">3 (-1,3) (0,0) (2,3)
+1 (0,0)
+0
+0
+1 (11,5)
+0
+0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/3659/99f20587-7650-4dbe-b89d-4e8f2d3370ab.png"/></p></section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2011 I번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: mitslll</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Tracking RFIDs</h1>
+<section data-kind="description"><p>Jeroen operates a warehouse storage facility for the North Western Electrical Resource Company (NWERC). When a customer places an order with NWERC, this order is conveyed to the warehouse. Jeroen’s task is to then ﬁnd the products ordered, pack them into a box, and ship them to the customer.</p>
+<p>NWERC has an unusual warehouse policy: the products are not arranged in any particular order, and are strewn all over the place. However, it is possible for Jeroen to do his job because each product is tracked using RFID technology. Speciﬁcally, each product is assigned a wireless RFID chip as soon as it enters the warehouse, and sensors located on the warehouse ceiling are used to automatically track the products.</p>
+<p>By default, each sensor has a range of r units – that is, it can read any RFID chip that is located at most r units from it in a straight line. However, if the line segment between a sensor and a product intersects with or touches x walls, the range of the sensor is reduced by x units in that direction. Furthermore, the sensors may fail to read an RFID chip due to interference from other sensors, so the distance between any pair of sensors in the warehouse is guaranteed to be at least r units. You may further assume that no sensor or product is placed on a wall.</p>
+<p>Jeroen now wants to determine, for each product, which sensors can read its RFID chip. Can you help him?</p></section>
+<section data-kind="input"><p>On the ﬁrst line one positive integer: the number of test cases, at most 100. After that per test case:</p>
+<ul>
+<li>one line with four integers s (1 ≤ s ≤ 250 000), r (1 ≤ r ≤ 20), w (0 ≤ w ≤ 10) and p(1 ≤ p ≤ 10 000) where s represents the number of sensors, r the range of each sensor, w the number of walls and p the number of products.</li>
+<li>s lines containing two integers xi and yi (-10 000 ≤ xi, yi ≤ 10 000). Each such line represents a sensor at location (xi, yi). The distance between any pair of sensors is guaranteed to be at least r units.</li>
+<li>w lines containing four integers bxi, byi, exi and eyi (-10 000 ≤ bxi, byi, exi, eyi ≤ 10 000). Each such line represents a wall, which should be considered as straight line segment from (bxi, byi) to (exi, eyi). The length of this line segment will be positive.</li>
+<li>p lines, each containing two integers pxi and pyi (-10 000 ≤ pxi, pyi ≤ 10 000). Each such line represents a product at location (pxi, pyi).</li>
+</ul></section>
+<section data-kind="output"><p>Per test case:</p>
+<ul>
+<li>p lines, each representing a product in the order they appear in the input. Each line should contain an integert, the number of sensors that can track the product; this integer should then be followed by a list of t ordered pairs representing the corresponding sensor locations. If there are multiple sensors, they should be sorted in increasing order by x-coordinate. If multiple sensors have the same x-coordinate, they should be sorted in increasing order by y-coordinate.</li>
+</ul></section>
+</section>
+</article>

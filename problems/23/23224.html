@@ -1,0 +1,84 @@
+<article data-problem-id="23224" data-locale="en">
+<h1 data-kind="title">23224. My Bad</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>A logic circuit maps its input through various gates to its output with no feedback loops in the circuit. The input and output are an ordered set of logical values, represented here by ones and zeros. The circuits we consider are comprised of <em>and</em> gates (which output 1 only when their two inputs are both 1), <em>or</em> gates (which output 1 when one or both of their inputs are 1), <em>exclusive or</em> (xor) gates (which output 1 only when exactly one of the two inputs is 1), and <em>not</em> gates (which output the complement of their single input). The figures below show two circuits.</p>
+<table>
+<tbody>
+<tr>
+<td> <img alt="" src="./assets/23224/4ef88a2b-4606-411c-abe3-dd3401b08a22"/></td>
+<td><img alt="" src="./assets/23224/7db9a1b7-4cd6-4bd8-94ed-e4ceaed676a6"/></td>
+</tr>
+<tr>
+<td>Figure 1: Circuit with 2 gates</td>
+<td>Figure 2: Circuit with 4 gates</td>
+</tr>
+</tbody>
+</table>
+<p>Unfortunately, real gates sometimes fail. Although the failures may occur in many different ways, this problem limits attention to gates that fail in one of three ways: 1) always inverting the correct output, 2) always yielding 0, and 3) always yielding 1. In the circuits for this problem, at most one gate will fail.</p>
+<p>You must write a program that analyzes a circuit and a number of observations of its input and output to see if the circuit is performing correctly or incorrectly. If at least one set of inputs produces the wrong output, your program must also attempt to determine the unique failing gate and the way in which this gate is failing. This may not always be possible.</p></section>
+<section data-kind="input"><p>The input consists of multiple test cases, each representing a circuit with input and output descriptions. Each test case has the following parts in order.</p>
+<ol>
+<li>A line containing three positive integers giving the number of inputs (N ≤ 8), the number of gates (G ≤ 19), and the number of outputs (U ≤ 19) in the circuit.</li>
+<li>One line of input for each gate. The first line describes gate g<sub>1</sub>. If there are several gates, the next line describes gate g<sub>2</sub>, and so on. Each of these lines contains the gate type (<code>a</code> = <em>and</em>, <code>n</code> = <em>not</em>, <code>o</code> = <em>or</em>, and <code>x</code> = <em>exclusive or</em>), and identification of the input(s) to the gate. Gate input comes from the circuit inputs (<code>i1</code>, <code>i2</code>, …) or the output of another gate (<code>g1</code>, <code>g2</code>, …).</li>
+<li>A line containing the numbers of the gates connected to the U outputs u<sub>1</sub>, u<sub>2</sub>, …. For example, if there are three outputs, and u<sub>1</sub> comes from g<sub>5</sub>, u<sub>2</sub> from g<sub>1</sub>, and u<sub>3</sub> from g<sub>4</sub>, then the line would contain: <code>5 1 4</code></li>
+<li>A line containing an integer which is the number of observations of the circuit’s behavior (B).</li>
+<li>Finally B lines, each containing N values (ones and zeros) giving the observed input values and U values giving the corresponding observed output values. No two observations have the same input values.</li>
+</ol>
+<p>Consecutive entries on any line of the input are separated by a single space. The input is terminated with a line containing three zeros.</p></section>
+<section data-kind="output"><p>For each circuit in the input, print its case number (starting with 1), followed by a colon and a blank, and then the circuit analysis, which will be one of the following (with <code>#</code> replaced by the appropriate gate number):</p>
+<pre>
+No faults detected
+Gate # is failing; output inverted
+Gate # is failing; output stuck at 0
+Gate # is failing; output stuck at 1
+Unable to totally classify the failure</pre>
+<p>The circuits pictured in Figure 1 and Figure 2 are used in the first and last sample test cases.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 2 1
+o i1 i2
+n g1
+2
+2
+1 0 0
+0 0 1
+2 1 1
+a i1 i2
+1
+1
+1 0 1
+2 1 1
+a i1 i2
+1
+2
+1 0 1
+1 1 1
+1 1 1
+n i1
+1
+2
+1 1
+0 0
+3 4 4
+n g4
+a i1 i2
+o i2 i3
+x i3 i1
+2 3 4 1
+4
+0 1 0 0 1 0 1
+0 1 1 0 1 1 0
+1 1 1 0 1 0 1
+0 0 0 0 0 0 1
+0 0 0
+</pre>
+<pre data-kind="sample-output">Case 1: No faults detected
+Case 2: Unable to totally classify the failure
+Case 3: Gate 1 is failing; output stuck at 1
+Case 4: Gate 1 is failing; output inverted
+Case 5: Gate 2 is failing; output stuck at 0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; World Finals &gt; ACM-ICPC World Finals 2009 B번</p></section>
+</article>

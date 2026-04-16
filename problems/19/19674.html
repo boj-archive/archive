@@ -1,0 +1,91 @@
+<article data-problem-id="19674" data-locale="en">
+<h1 data-kind="title">19674. Shuffle</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>Lim Li loves anime, and has recently bought a complete season of Umaru from Amazon. The N episodes of Umaru comes in a set of N CDs, with one episode in each CD. The CDs are labelled 1, . . . , N, and the episodes of Umaru are also numbered 1, . . . , N. She was prepared to begin watching, when she realised that due to a manufacturing fault, the episode numbers don’t match up with the labels on the CDs!</p>
+<p>She immediately contacts Amazon, and is informed that although the CD labels do not match up with the episode numbers, the episodes are merely shuffled and <strong>no single episode is missing from the set</strong>. Wishing to avoid spoilers,</p>
+<p>Lim Li is unwilling to play the CDs herself to figure out which episode lies in each CD. Lim Li thus decides to engage the help of her friend, Rar the Cat. The procedure she will follow is as follows:</p>
+<ul>
+<li>Lim Li will group her CDs into B boxes, containing K CDs each. (N = B × K)</li>
+<li>The boxes are shipped to Rar. In transit, the CDs in each box may move around within the box and the boxes themselves may arrive in a different order. As such, the order of CDs in each box and the order of the boxes themselves may be shuffled in transit.</li>
+<li>Rar will receive the boxes, and play the CDs on his own CD player.</li>
+<li>Rar will then write down the set of episodes he finds in each box, and send this information back to Lim Li in B separate pieces of paper. Each piece of paper states K integers, the episode numbers of the CDs inside the box.</li>
+<li>The entire set of N CDs are returned to Lim Li.</li>
+</ul>
+<p>This procedure can be done a maximum of Q times, before Rar gets annoyed and stops helping her. Help Lim Li figure out the episode numbers in each CD with minimal help from Rar. </p></section>
+<section data-kind="constraint"><ul>
+<li>B, K ≥ 2</li>
+<li>N ≥ 6</li>
+<li>N = B × K</li>
+</ul></section>
+<section data-kind="hint"><p>Suppose N = 6, B = 3, K = 2, Q = 100, and the testcase belongs to Subtask 2. The episodes are [3, 1, 4, 5, 2, 6]. Your function will be called with the following parameters:</p>
+<ul>
+<li><code>solve(6, 3, 2, 100, 2)</code></li>
+</ul>
+<p>A possible interaction could be as follows:</p>
+<ul>
+<li><code>shuffle([[1, 2], [3, 4], [5, 6]]) = [[6, 2], [5, 4], [3, 1]]</code><br/>
+	The 2D array [[1, 2], [3, 4], [5, 6]] represents the CD labels in the three boxes sent by Lim Li. Since the boxes are mis-ordered and the CDs in each box are shuffled, the boxes received by Rar may correspond to the 2D array [[6, 5], [4, 3], [1, 2]]. Rar finds the episodes for these CD labels and reports [[6, 2], [5, 4], [3, 1]].</li>
+<li><code>shuffle([[2, 6], [3, 1], [5, 4]]) = [[6, 1], [2, 5], [4, 3]]</code><br/>
+	Since the boxes are shuffled, the boxes received by Rar may correspond to the 2D array [[6, 2], [5, 4], [3, 1]]. Rar finds the episodes for these CD labels and reports [[6, 1], [2, 5], [4, 3]].</li>
+<li><code>shuffle([[6, 5], [4, 2], [3, 1]]) = [[5, 1], [3, 4], [2, 6]]</code><br/>
+	Since the boxes are shuffled, the boxes received by Rar may correspond to the 2D array [[4, 2], [1, 3], [5, 6]]. Rar finds the episodes for these CD labels and reports [[5, 1], [3, 4], [2, 6]].</li>
+</ul>
+<p>At this point, your program decides that it has enough information and concludes that the episodes are [3, 4, 1, 5, 2, 6]. As such, your program will return [3, 4, 1, 5, 2, 6]. As the episodes are correct, and the program has used less than 100 queries, it would be deemed as correct for this testcase.</p></section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (2 Points)</h3>
+<ul>
+<li>N = 6</li>
+<li>B = 2</li>
+<li>K = 3</li>
+<li>Q = 100</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (3 Points)</h3>
+<ul>
+<li>N = 6</li>
+<li>B = 3</li>
+<li>K = 2</li>
+<li>Q = 100</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3 (12 Points)</h3>
+<ul>
+<li>N ≤ 1000</li>
+<li>Q = 12</li>
+<li>The order of the B boxes will remain the same.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>Subtask 4 (16 Points)</h3>
+<ul>
+<li>N ≤ 1000</li>
+<li>K = 2</li>
+<li>Q = 4</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="5">
+<h3>Subtask 5 (15 Points)</h3>
+<ul>
+<li>N ≤ 1000</li>
+<li>B = 2</li>
+<li>Q = 12</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="6">
+<h3>Subtask 6 (52 Points)</h3>
+<ul>
+<li>N ≤ 1000</li>
+<li>Q = 2000</li>
+<li>B, K &gt; 2</li>
+</ul>
+</section>
+<section data-kind="attachment"><ul>
+<li>shuffle.h</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (Singapore) &gt; NOI 2019 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

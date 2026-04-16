@@ -1,0 +1,45 @@
+<article data-problem-id="6041" data-locale="en">
+<h1 data-kind="title">6041. MasterMind</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Jessie was learning about programming contests at Bessie's knee. "Do they play games?" she asked.</p>
+<p>"Oh yes," Bessie nodded sagely. "Here's a classic."</p>
+<p>MasterMind is a classic two player game. One of the players is the 'codemaker'; she picks a four digit secret number S (1000 &lt;= S &lt;= 9999). The other player is the 'codebreaker' who repeatedly guesses four digit numbers until she solves the code.</p>
+<p>The codemaker provides feedback that comprises two integers for each codebreaker guess G_i (1000 &lt;= G_i &lt;= 9999). For each codebreaker guess, the codemaker's feedback comprises two integers:</p>
+<p>The first integer C_i (0 &lt;= C_i &lt;= 4) specifies how many of the guess's digits are correct and in their correct location in the secret number</p>
+<p>The second integer W_i (0 &lt;= W_i &lt;= 4-C_i) specifies how many of the remaining digits (i.e., those not described by C_i) are correct but in the wrong location.</p>
+<p>For example, suppose codemaker's secret number is 2351. If codebreaker guesses 1350, the codemaker provides the feedback "2 1", since 3 and 5 are in correct locations in the number, and 1 is in the wrong location. As another example, if the secret number is 11223 (in a five-digit version of mastermind) and the guess is 12322, then the feedback would be "2 2".</p>
+<p>Below is a sample game where the secret number is 2351:</p>
+<pre>
+        Correct digits in correct location
+        | Correct digits in wrong location
+Guess   | |
+3157    1 2
+1350    2 1
+6120    0 2
+2381    3 0
+2351    4 0</pre>
+<p>For this task, you are given N (1 &lt;= N &lt;= 100) guesses with their feedback in the middle of a game. You are asked to output the smallest four digit number which can be a candidate for codemaker's secret code (i.e., which satisfies all the constraints).</p>
+<p>If there are no such numbers, output "NONE" (without the quotes).</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: A single integer: N</li>
+<li>Lines 2..N+1: Line i+1 contains guess i and its two responses expressed as three space-separated integers: G_i, C_i, and W_i</li>
+</ul>
+<p> </p></section>
+<section data-kind="output"><ul>
+<li>Line 1: A single integer that is the smallest four-digit number (same range as the secret integer: 1000..9999) which could be the secret code. If there are no such numbers, output a single line containing the word "NONE" (without quotes).</li>
+</ul>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+3157 1 2
+1350 2 1
+6120 0 2
+2381 3 0
+</pre>
+<pre data-kind="sample-output">2351
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2009-2010 Season &gt; USACO March 2010 Contest &gt; Bronze 3번</p></section>
+</article>

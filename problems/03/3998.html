@@ -1,0 +1,67 @@
+<article data-problem-id="3998" data-locale="ko">
+<h1 data-kind="title">3998. 단백질 식별</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>단백질은 아미노산의 연결체이다. 단백질은 이중 질량 분석기 (MS<sup>2</sup>)를 이용해서 단백질의 서열을 알아낼 수 있다.</p>
+<p>문제를 풀기 위해 다음과 같은 상황을 가정한다.</p>
+<ul>
+<li>단백질은 최대 400개 아미노산이 연결된 형태이다.</li>
+<li>아미노산은 두 종류 P와 Q만 있다.</li>
+<li>P의 질량은 97.05276돌턴, Q의 질량은 128.05858돌턴이다.</li>
+</ul>
+<p>MS<sup>2</sup>의 결과는 실수의 집합이며, 각각의 실수는 피크라고 부른다. 집합은 단백질의 모든 prefix와 suffix의 질량이 포함(전체 단백질의 질량 포함)되어 있으며, 다른 숫자는 포함되어 있지 않다.</p>
+<p>알 수 없는 단백질을 MS<sup>2</sup>로 실험한 결과가 주어진다. 실험은 오차가 발생할 수 있기 때문에, 결과는 아래 조건을 만족한다.</p>
+<ul>
+<li>일부 prefix와 suffix의 결과는 집합에 포함되어 있지 않다.</li>
+<li>단백질의 prefix/suffix 질량에 해당하지 않는 피크가 집합에 포함되어 있을 수도 있다. 이러한 피크를 노이즈 피크라고 한다.</li>
+<li>모든 피크는 양수이다.</li>
+<li>가장 큰 피크는 단백질 전체 질량이다.</li>
+<li>prefix/suffix 질량에 해당하는 피크는 정확한 값이다.</li>
+</ul>
+<p>실험 결과가 주어졌을 때, 최대 피크가 단백질의 질량이면서, 노이즈 피크의 수가 최소인 단백질을 만드는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 MS2의 실험 결과인 피크의 수 n이 주어진다. (1 ≤ n ≤ 100,000)</p>
+<p>다음 n개 줄에는 i번째 피크 p<sub>i</sub>가 주어진다.</p>
+<p>항상 문제의 모든 조건을 만족시키며, 모든 피크는 다르다. 각 피크는 소수점 최대 5째자리까지 주어진다.</p></section>
+<section data-kind="output"><p>길이가 최대 400인 P와 Q로 이루어진 문자열(단백질)을 출력한다. 노이즈 피크의 수를 최소로하는 답이 여러 가지인 경우에는 아무거나 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+225.11134
+353.16992
+353.16991
+291.15828
+97.05276
+128.05858
+</pre>
+<pre data-kind="sample-output">PQQ
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>가능한 단백질은 PQQ와 QQP이다. 두 단백질 모두 291.15828, 353.16991 결과를 제외하면 얻을 수 있다. </p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 2012 I번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Identification of Protein</h1>
+<section data-kind="description"><p>A protein is a sequence of amino acids. One of the ways to sequence (i.e. to read) a protein is to use Tandem mass spectrometry (usually abbreviated as MS<sup>2</sup>).</p>
+<p>In this problem the following toy situation is considered:</p>
+<ul>
+<li>A protein is a sequence of at most 400 amino acids.</li>
+<li>The are only two types of amino acids, P and Q.</li>
+<li>Mass of P is 97.05276 daltons, mass of Q is 128.05858 daltons.</li>
+</ul>
+<p>The result of an ideal measurement via MS<sup>2</sup> is a set of real numbers called peaks, which contains the mass of each preﬁx and each suﬃx of the protein (including the entire protein), and no other numbers.</p>
+<p>But it’s never ideal in practice. You’re given the results of MS<sup>2</sup> experiment for an unknown protein. The following conditions hold:</p>
+<ul>
+<li>masses of some preﬁxes and/or some suﬃxes might be absent in the set.</li>
+<li>some peaks that do not correspond to any preﬁx/suﬃx mass might be included in the set (they are called noise peaks).</li>
+<li>all peaks are positive numbers.</li>
+<li>the largest peak in the set is equal to the mass of the entire protein.</li>
+<li>all peaks that correspond to preﬁx/suﬃx masses are exact measurements.</li>
+</ul>
+<p>Reconstruct the protein that has the mass equal to the largest peak and minimizes the number of noise peaks (and thus maximizes the number of peaks that correspond to its suﬃxes or preﬁxes).</p></section>
+<section data-kind="input"><p>The ﬁrst line contains integer n (1 ≤ n ≤ 100 000), the number of peaks in the given MS<sup>2</sup> experiment results.</p>
+<p>Each of the next n lines contains a positive real number p<sub>i</sub>, the mass of the i-th peak.</p>
+<p>All of above conditions are guaranteed to be satisﬁed. All peaks are distinct. Each peak has no more than 5 digits after a decimal point.</p></section>
+<section data-kind="output"><p>Output a string of up to 400 characters consisting only of ‘P’ and ‘Q’ characters — the reconstructed protein. If there are multiple answers that minimize the number of noise peaks, output any one of them.</p></section>
+<section data-kind="hint"><p>In the given example, the protein PQQ (or QQP) explains all peaks except two: 291.15828 and 353.16991.</p>
+<p> </p></section>
+</section>
+</article>

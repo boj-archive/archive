@@ -1,0 +1,36 @@
+<article data-problem-id="30759" data-locale="en">
+<h1 data-kind="title">30759. Open Olympiad in Design</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Nowadays, many of the people who prepare programming competitions are the former participants. This is good because former competitors not only know many competition details, but are also able to prepare the statements, admin the judgement system and do a lot of other interesting (or not so interesting) stuff. How would the things look like if the competition will be prepared by designers?</p>
+<p>In one imaginary world the Open Olympiad in Design takes place. There are $n$ problem, which are prepared by $n$ statements designers (one for each problem), one designer of problem names and one font designer. Each of the $n$ designers who prepare statements has already finished his job and left some fixed space for the problem name. In particular, the lengths of the name of the $i$-th problem should be equal to exactly $l_i$ characters.</p>
+<p>According to competition rules problem names should be made of Unicode characters, be <strong>distinct</strong> and be located in lexicographical order (check the notes section). Font designer asked the problem names designer to pick such names that all conditions are satisfied and least possible number of distinct letters is used, so the amount of job he has to do is minimized.</p>
+<p>Find out the minimum possible amount of distinct letters, required to obtain $n$ words of given lengths such that they are distinct and go in lexicographical order. Please, not that you are <strong>not allowed</strong> to change the order of the problems.</p></section>
+<section data-kind="input"><p>The first line of the input contains a single integer $n$ ($1 \leq n \leq 100\,000$) --- the number of problems.</p>
+<p>The second line contains $n$ integers $l_1, l_2, \ldots, l_n$ ($1 \leq l_i \leq 10^9$) --- lengths of the problem names.</p></section>
+<section data-kind="output"><p>Print one integer --- the minimum possible amount of distinct letters font designer has to paint in order to make it possible for names designer to achieve his goal.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+2 2 2 2 2
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+3 1 2 2
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>String $x_1 x_2 \ldots x_a$ of length $a$ is called <em>lexicographically smaller</em> than string $y_1 y_2 \ldots y_b$ of length $b$, if one of the two following statements holds:</p>
+<ul>
+<li>In the first position $i$ such that $x_i \neq y_i$ the first string has the smaller symbol than the second string, i.e. $x_1 = y_1$, $x_2 = y_2$, $\ldots$, $x_{i-1} = y_{i-1}$, $x_i &lt; y_i$;</li>
+<li>the first string is a strict prefix of a second string, i.e. $a &lt; b$ and $x_1 = y_1$, $x_2 = y_2$, $\ldots$, $x_a = y_a$.</li>
+</ul>
+<p>The sequence of distinct words is said to be sorted in lexicographical order if each word (except the last one) is lexicographically smaller than the next word.</p>
+<p>In the first sample, it's enough to use characters '<code>a</code>' $&lt;$ '<code>o</code>' $&lt;$ '<code>x</code>' and names "<code>aa</code>", "<code>ao</code>", "<code>ax</code>", "<code>ox</code>", "<code>xx</code>".</p>
+<p>In the second sample, only two distinct letters are required, for example '<code>l</code>' $&lt;$ '<code>o</code>' and names "<code>lol</code>", "<code>o</code>", "<code>ol</code>" and "<code>oo</code>".</p></section>
+<section data-kind="source"><p>Olympiad &gt; Moscow Open Olympiad in Informatics &gt; Moscow Open Olympiad in Informatics 2016-17 &gt; Day 2 Eclair번</p></section>
+</article>

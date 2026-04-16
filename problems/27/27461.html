@@ -1,0 +1,58 @@
+<article data-problem-id="27461" data-locale="en">
+<h1 data-kind="title">27461. Bounded Spanning Tree</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2.5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are given a connected undirected edge-weighted graph with $n$ vertices and $m$ edges. There are no self-loops in this graph (that is, there is no edge which goes from a vertex to itself), but there can be multiple edges between some pairs of vertices.</p>
+<p>Your friend told you the following about this graph:</p>
+<ul>
+<li>The edge weights are <strong>distinct</strong> integers from the range $[1,m]$. In other words, they form some permutation of integers from $1$ to $m$.</li>
+<li>The weight of the $i$-th edge is from the range $[l , r]$ for each $i$ from $1$ to $m$.</li>
+<li>The edges with indices $1, 2, \dots ,n - 1$ (the first $n - 1$ edges in the input) form a <strong>minimum</strong> spanning tree of this graph.</li>
+</ul>
+<p>You want to know if it is possible. Determine if there exist such assignments of edge weights for which these conditions hold and if yes, find any of them.</p>
+<p>As a reminder, a spanning tree of a graph is any subset of its edges that forms a tree (connected graph on $n$ vertices with $n - 1$ edges). The minimum spanning tree of a graph is any spanning tree with the smallest sum of weights among all spanning trees of the graph.</p></section>
+<section data-kind="input"><p>The first line contains a single integer $t$ ($1 ≤ t ≤ 10^5$) - the number of test cases. The description of test cases follows.</p>
+<p>The first line of each test case contains two integers $n$ and $m$ ($1 ≤ n - 1 ≤ m ≤ 5 ⋅ 10^5$) - the number of vertices and the number of edges, respectively.</p>
+<p>The $i$-th of the following $m$ lines contains four integers $u_i$, $v_i$, $l_i$, $r_i$ ($1 ≤ u &lt; v ≤ n$, $1 ≤ l ≤ r ≤ m$) - indicating that there is an edge connecting vertices $u_i$, $v_i$, and that its weight should be in range $[l_i, r_i]$.</p>
+<p>It's guaranteed that for each test case, edges with indices $1, 2, \dots , n - 1$ form a spanning tree of the given graph.</p>
+<p>It's guaranteed the sum of m over all test cases doesn't exceed $5 ⋅ 10^5$.</p></section>
+<section data-kind="output"><p>For each test case, if an array of edge weights that satisfy the conditions doesn't exist, output <code>"NO"</code> in the first line.</p>
+<p>Otherwise, in the first line, output <code>"YES"</code>. In the second line output $m$ integers $w_1 ,w_2 , \dots ,w_m$ ($1 ≤ w_i ≤ m$, all $w_i$ are <strong>distinct</strong>) - the edge weights (where $w_i$ is the weight assigned to the $i$-th edge in the input).</p>
+<p>If there are multiple answers, output any of them.</p>
+<p>You can output each letter in any case (for example, <code>"YES"</code>, <code>"Yes"</code>, <code>"yes"</code>, <code>"yEs"</code>, <code>"yEs"</code> will be recognized as a positive answer).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+4 6
+1 2 1 3
+1 3 2 6
+3 4 1 2
+1 4 2 5
+2 3 2 4
+2 4 4 6
+4 4
+1 2 2 2
+2 3 3 3
+3 4 4 4
+1 4 1 4
+5 6
+1 2 1 1
+2 3 1 2
+3 4 2 4
+4 5 6 6
+1 4 4 6
+1 4 5 6
+</pre>
+<pre data-kind="sample-output">YES
+2 3 1 5 4 6
+NO
+YES
+1 2 3 6 4 5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; European Junior Olympiad in Informatics &gt; eJOI 2022 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

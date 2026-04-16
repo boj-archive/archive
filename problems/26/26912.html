@@ -1,0 +1,43 @@
+<article data-problem-id="26912" data-locale="en">
+<h1 data-kind="title">26912. Översättning</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Ett enkelt översättningsprogram används för att översätta texter mellan två olika språk, kalla dem $A$ och $B$. Programmet översätter texten ord för ord enligt en ordlista. När ett ord ska översättas letar programmet upp den första förekomsten av ordet i ordlistan och översätter enligt den. </p>
+<p>Om vi med ett sådant program översätter en text från $A$ till $B$ och sedan tillbaka till $A$ är det inte säkert att vi får tillbaka precis samma text. I den här uppgiften ska du upprepa denna procedur tills texten inte ändrar sig längre. Närmare bestämt:</p>
+<ol>
+<li>Låt $a$ vara en text (en samling ord) i språket $A$.</li>
+<li>Översätt $a$ från $A$ till $B$, kalla den nya texten $b$.</li>
+<li>Översätt $b$ från $B$ till $A$, kalla den nya texten $a'$.</li>
+<li>Om $a \not = a'$, börja om från steg 1 med $a'$. Annars är texten färdigöversatt.</li>
+</ol>
+<p>Givet en ordlista och en text, skriv ut texten som skapas av ovanstående algoritm.</p></section>
+<section data-kind="input"><p>På första raden står ett heltal $N$ ($1 \leq N \leq 50\,000$), antalet ord i ordlistan.</p>
+<p>Sedan följer $N$ rader med två ord (bestående av endast tecken <code>a-z</code>, inga mellanslag) på varje rad som beskriver hur ord ska översättas. Ett ord är maximalt 20 tecken långt. Det första ordet är i språket $A$ och det andra i språket $B$.</p>
+<p>Sedan följer ett heltal $1 \leq M \leq 100\,000$, antalet ord i textsträngen som ska översättas. Sista raden innehåller textsträngen som ska översättas bestående av ord separerade av mellanslag. Det är garanterat att alla ord i texten finns i ordlistan.</p></section>
+<section data-kind="output"><p>Skriv ut en enda rad, texten som ges av algoritmen när den är färdig.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8
+programmering programming
+ar is
+valdigt very
+kul fun
+skoj fun
+mycket very
+skoj amusing
+roligt amusing
+4
+programmering ar mycket roligt
+</pre>
+<pre data-kind="sample-output">programmering ar valdigt kul
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Algoritmen kommer att översätta meningen i följande steg:</p>
+<ol>
+<li><code>programmering ar valdigt roligt</code></li>
+<li><code>programmering ar valdigt skoj</code></li>
+<li><code>programmering ar valdigt kul</code></li>
+</ol></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2014 &gt; Final B번</p><ul><li>문제를 만든 사람: Emanuel Gedin</li></ul></section>
+</article>

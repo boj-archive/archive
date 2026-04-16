@@ -1,0 +1,56 @@
+<article data-problem-id="10534" data-locale="ko">
+<h1 data-kind="title">10534. 락페스티벌</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>덕휘는 로맨틱펀치의 팬이다. 어느 날 그가 사는 마을에 로맨틱펀치가 락페스티벌 행사에 초청받아 공연을 왔다! 덕휘는 기뻐 날뛰기 시작했다. 그러나 마을 사람들은 조용한 것을 좋아해서 로맨틱펀치를 내쫓았다. 덕휘는 화가 나서 이렇게 된 이상 자신의 저택 뒤뜰에 로맨틱펀치를 초청하여 공연을 부탁하려고 한다.</p>
+<p>그러나 뒤뜰을 쓴 지 오래돼서 이곳저곳에 잡초가 자라 있다. 잡초를 깎기는 귀찮은 덕휘는 남아있는 맨땅 중 그 면적이 가장 넓은 곳을 무대로 쓰려고 한다. 맨땅은 여러 개의 직사각형들로 이루어져 있고, 인접해 있는 직사각형들은 하나의 맨땅으로 친다. 이때, 모서리에서만 만나는 두 땅도 인접한 것으로 친다.</p>
+<p>덕휘의 저택 뒤뜰에 있는 맨땅들 중 가장 넓은 면적은 얼마인지 알아내시오.</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 잡초가 없는 땅 정보의 개수 N이 주어진다. (0 &lt; N ≤ 50,000)</p>
+<p>이어서 각 줄에 땅의 위치와 넓이 정보가 직사각형 형태로 주어진다. 차례대로 X, Y, W, H이며, 이는 땅의 제일 왼쪽 아래 지점이 (X, Y)이고 너비가 W, 높이가 H라는 뜻이다. 모든 땅의 변은 x축, y축에 평행하다. (0 &lt; W, H ≤ 500)</p>
+<p>입력으로 주어지는 땅의 모서리 좌표와 면적 값은 모두 32bit 정수 자료형으로 처리 가능하다. 또한, 입력의 모든 직사각형은 서로 겹치지 않는다.</p></section>
+<section data-kind="output"><p>첫째 줄에 가장 넓은 땅 묶음의 면적을 출력한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>0 &lt; N ≤ 50 000 Number of stones.</li>
+<li>0 &lt; W ≤ 500, 0 &lt; H ≤ 500 Dimensions of stones.</li>
+</ul>
+<p>It is guaranteed that, for the given inputs, the coordinates of the stone corners can be handled using normal 32-bit signed integers, as well as the total area of any stoned surface. For every pair of distinct stones, the area of the intersection of the two rectangles that represent them in the park is zero (i.e., there are no overlaps).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8
+14 1 2 2
+16 9 1 5
+11 3 5 2
+3 4 2 5
+5 9 3 2
+21 3 2 8
+13 2 1 1
+13 8 3 5
+</pre>
+<pre data-kind="sample-output">20
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>예제를 그림으로 나타내면 다음과 같다.</p>
+<p><img alt="" src="./assets/10534/2c0d851d-eb9f-4cbb-8451-c5b2146caf63.png"/></p>
+<p>그림에는 총 4개의 땅 묶음이 존재한다.</p>
+<ul>
+<li>3, 4번: 넓이 16</li>
+<li>7, 1번: 넓이 20</li>
+<li>0, 2, 6번: 넓이 15</li>
+<li>5번: 넓이 16</li>
+</ul>
+<p>따라서 가장 큰 면적은 20이다.</p></section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2014 F번</p><ul><li>문제를 번역한 사람: kks227</li><li>문제의 오타를 찾은 사람: dofwk1526</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">City Park</h1>
+<section data-kind="description"><p>Porto is blessed with a beautiful city park. The park, in the western section of the city, borders the Atlantic Ocean. It has great lawns, small forests, plenty of flowerbeds, a variety of ponds, and, in all, lots of points of interest. Porto families love the park and flock to in on weekends and holidays.</p>
+<p>With such multitudes, it is hard work to keep the lawns in good shape. In order to control the movements of the crowd, the engineers of the municipality designed a system of paths connecting points of interest. These paths are built with large rectangular shale stones from the nearby Milhária quarry. Using sophisticated location systems, the engineers were able to lay the stones perfectly aligned with the north-south direction (and hence also with the east-west direction). Stones linking one from one point of interest to another touch each other, forming a contiguous stoned surface, and do not touch any stones belonging to any other stoned surface.</p>
+<p>The “defend our park” movement wants to stage a demonstration in the park to publicise their cause. Since they do not want to harm the lawns, they must stage the demonstration in one of those stoned surfaces. In order to summon as many supporters as possible, but not too many, they need to find out the area of the stoned surface with largest area.</p>
+<p>Given the locations and dimensions of stones in the park, compute the area of the stoned surface with the largest area.</p></section>
+<section data-kind="input"><p>The first line contains one positive integer, N, representing the number of rectangular stones. N lines follow, each one describing the location and dimensions of a stone, by four integers, X, Y , W, H, where (X, Y ) are the coordinates of the location of the lower left corner the stone, W is its length along the x-axis, and H is its length along the y-axis.</p></section>
+<section data-kind="output"><p>A single line with an integer: the area of the stoned surface with largest area.</p></section>
+<section data-kind="hint"><p>The following figure represents the configuration of stones described in the sample input.</p>
+<p><img alt="" src="./assets/10534/2c0d851d-eb9f-4cbb-8451-c5b2146caf63.png"/></p>
+<p>There are 4 stoned surfaces: one made up by stones 3 and 4, on the left, with area 16; another, made up by stones 7 and 1, with area 20; a third one, below the previous, made up by stones 0, 2 and 6, with area 15; and the one on the right, made up by stone 5 only, with area 16. The largest area is 20.</p></section>
+</section>
+</article>

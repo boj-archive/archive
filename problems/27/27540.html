@@ -1,0 +1,150 @@
+<article data-problem-id="27540" data-locale="en">
+<h1 data-kind="title">27540. Modern Machine</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2.5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Bitaro is given JOI machine as a birthday present. JOI machine consists of one <strong>ball</strong>, $N$ <strong>light tiles</strong>, and $M$ <strong>buttons</strong>. The light tiles are numbered from $1$ to $N$. When Bitaro turns the power on, Light tile $i$ ($1 ≤ i ≤ N$) emit light of color $C_i$ (blue (<code>B</code>) or red (<code>R</code>)). The buttons are numbered from $1$ to $M$. If Bitaro pushes Button $j$ ($1 ≤ j ≤ M$), the following happen.</p>
+<ol>
+<li>The ball is placed on Light tile $A_j$.</li>
+<li>Light tile $A_j$ becomes red (regardless of its original color).</li>
+<li>The following operations are performed until the ball is removed.
+	<ul>
+<li>Let $p$ be the index of the light tile where the ball is currently placed.</li>
+<li>If Light tile $p$ is blue,
+		<ul>
+<li>Light tile $p$ becomes red. After that, if $p = 1$, the ball is removed. Otherwise, the ball moves to Light tile $p - 1$.</li>
+</ul>
+</li>
+<li>If Light tile $p$ is red,
+		<ul>
+<li>Light tile $p$ becomes blue. After that, if $p = N$, the ball is removed. Otherwise, the ball moves to Light tile $p + 1$.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<p>Bitaro is interested in JOI machine. He plans to perform $Q$ experiments. In the $k$-th experiment ($1 ≤ k ≤ Q$), after Bitaro turns the power on, Bitaro pushes Buttons $L_k, L_{k + 1}, \dots , R_k$ in this order. After Bitaro pushes a button, he will not push the next button and wait until the ball is removed.</p>
+<p>Given information of JOI machine and the experiments, write a program which calculates, for each experiment, the number of light tiles whose colors are red when the experiment finishes.</p></section>
+<section data-kind="input"><p>Read the following data from the standard input.</p>
+<blockquote>
+<p>$N$ $M$</p>
+<p>$C_1C_2 \cdots C_N$</p>
+<p>$A_1$ $A_2$ $\cdots$ $A_M$</p>
+<p>$Q$</p>
+<p>$L_1$ $R_1$</p>
+<p>$L_2$ $R_2$</p>
+<p>$\vdots$</p>
+<p>$L_Q$ $R_Q$</p>
+</blockquote></section>
+<section data-kind="output"><p>Write $Q$ lines to the standard output. In the $k$-th line ($1 ≤ k ≤ Q$), the output should contain the number of light tiles whose colors are red when the $k$-th experiment finishes.</p></section>
+<section data-kind="constraint"><ul>
+<li>$3 ≤ N ≤ 120\,000$.</li>
+<li>$1 ≤ M ≤ 120\,000$.</li>
+<li>$C_i$ ($1 ≤ i ≤ N$) is either <code>B</code> or <code>R</code>.</li>
+<li>$1 ≤ A_j ≤ N$ ($1 ≤ j ≤ M$).</li>
+<li>$1 ≤ Q ≤ 120\,000$.</li>
+<li>$1 ≤ L_k ≤ R_k ≤ M$ ($1 ≤ k ≤ Q$).</li>
+<li>$N$, $M$, $A_j$, $Q$, $L_k$, $R_k$ are integers.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 1
+RBRRB
+4
+1
+1 1
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 3
+RBRBR
+1 3 4
+2
+2 3
+1 3
+</pre>
+<pre data-kind="sample-output">5
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10 3
+BBRRBRBRRB
+2 10 5
+1
+1 3
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">10 10
+RRRRRRRRRR
+3 1 4 1 5 9 2 6 5 3
+5
+1 7
+2 8
+3 9
+4 10
+1 10
+</pre>
+<pre data-kind="sample-output">4
+8
+10
+0
+9
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">10 10
+RRRBBBBBBB
+3 1 4 1 5 9 2 6 5 3
+5
+1 10
+2 9
+3 8
+4 7
+5 6
+</pre>
+<pre data-kind="sample-output">2
+6
+0
+10
+7
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">30 10
+RRRBBRBBBRBBBRBRBRRRRRBBBBRBRR
+3 28 2 29 1 30 6 14 7 7
+10
+1 10
+2 3
+2 5
+2 8
+3 3
+3 6
+4 5
+4 7
+5 9
+10 10
+</pre>
+<pre data-kind="sample-output">21
+15
+15
+4
+17
+16
+14
+20
+12
+23
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2022/2023 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

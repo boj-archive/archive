@@ -1,0 +1,68 @@
+<article data-problem-id="30378" data-locale="en">
+<h1 data-kind="title">30378. Queue</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are $n$ worms numbered from $1$ to $n$. The length of a worm can be represented by a positive integer between $1$ and $6$. You want to arrange the worms into several queues. Initially, each worm is in its own queue with only one worm (itself). Each worm is both at the front and at the end of its queue.</p>
+<p>There are $m$ operations. Each operation is one of the following three types:</p>
+<ul>
+<li><code>1 i j</code> where $1 \leq i,j \leq n$: Merge the queue worm $i$ is in with the queue worm $j$ is in. In the new queue, worm $j$ will be immediately after worm $i$ (and for the rest of the worms, the worm before/after them remains unchanged). It is guaranteed that worm $i$ is at the tail of some queue , worm $j$ is at the front of some queue, and $i,j$ are not in the same queue.</li>
+<li><code>2 i</code> where $1 \leq i \leq n$: Split the queue between worm $i$ and the worm immediately after $i$. It is guaranteed that worm $i$ is not at the tail of some queue.</li>
+<li><code>3 s k</code> where $k$ is a positive integer and $s$ is a numeric string with length at least $k$: Find the product of $f(t)$ modulo $998\,244\,353$ where $t$ is over all substrings of length $k$ in $s$. There are $|s| - k + 1$ such substrings $t$ given $s$ and $k$.</li>
+</ul>
+<p>The definition of $f(t)$ is given below.</p>
+<p>For a given queue, the $k$-string after worm $i$ is obtained by starting from worm $i$, walking towards the tail of the queue, and finding the $k$ nearest worms to $i$, including $i$, and concatenating the lengths of these worms. If there are fewer than $k$ worms before reaching the tail, then worm $i$ won't have a $k$-string. For example, if the numbers of worms in a queue are $10,22,3$ and they have lengths $4,5,6$; then the 3-string after worm $10$ is $456$, worm $22$ does not have a 3-string, but its 2-string is $56$ and its 1-string is $5$.</p>
+<p>$f(t)$ denotes the number of worms whose $k$-string is exactly $t$.</p></section>
+<section data-kind="input"><p>The first line consists of two positive integers $n,m$ denoting the number of worms and the number of operations.</p>
+<p>In the second line, there are $n$ positive integers not exceeding $6$ denoting the length of worm $1,\ldots,n$.</p>
+<p>In the following $m$ lines, each line specifies an operation.</p>
+<p>The input file might be large.</p></section>
+<section data-kind="output"><p>For each operation <code>3 s k</code>, output a line with an integer denoting the output.</p></section>
+<section data-kind="constraint"><p>$n \leq 2 \times 10^5, m \leq 5 \times 10^5, k \leq 50$.</p>
+<p>Let $\sum |s|$ denote the sum of lengths of $s$ in all queries. $\sum |s| \leq 10^7$.</p>
+<p>Let $c$ denote the number of operations of the form <code>2 i</code>, then $c \leq 10^3$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 9
+3 1 3 5 3
+3 333135 2
+3 333135 1
+1 1 3
+1 2 5
+1 3 2
+1 5 4
+3 333135 2
+3 333135 1
+3 333135 3
+</pre>
+<pre data-kind="sample-output">0
+81
+1
+81
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 10
+6 6
+3 666666 1
+1 1 2
+3 666666 2
+3 666666 4
+3 666666666666666666666666666666 1
+2 1
+1 2 1
+3 666666 2
+3 666666 4
+3 666666666666666666666666666666 1
+</pre>
+<pre data-kind="sample-output">64
+1
+0
+75497471
+1
+0
+75497471
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2017 2번</p></section>
+</article>

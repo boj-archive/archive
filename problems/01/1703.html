@@ -1,0 +1,50 @@
+<article data-problem-id="1703" data-locale="ko">
+<h1 data-kind="title">1703. 생장점</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>branchorama 나무는 특이한 규칙을 가지고 성장합니다. 어린 branchorama 초목은 하나의 잎을 꼭대기에 가진 가는 묘목이며, 그 잎에는 생장점이 있습니다. 성장하는 계절 동안 나무의 생장점들은 여러 개의 가지로 나뉘게 되며, 성장이 끝나면 각 가지는 생장점을 가진 하나의 잎을 꼭대기에 매달게 됩니다. 놀랍게도 같은 나무의 모든 생장점들은 같은 숫자(splitting factor)의 가지로 나뉘며, 그 숫자는 해가 지남에 따라 변합니다.</p>
+<p>아래의 예는 Brown 씨의 과수원에서 한 branchorama 나무가 유목에서부터 3년간 자란 결과를 보여줍니다.</p>
+<p><img alt="" src="./assets/1703/c196be2b-6a84-4ea9-be3c-e549df013590.png"/></p>
+<p>예시에서 예측할 수 있듯이, branchorama 나무는 과밀하게 성장하는 경향이 있습니다. 따라서 Brown 씨는 매 겨울마다 과도하게 성장한 나무들의 가지를 쳐냅니다. 아래는 가지를 쳐낸  branchorama 나무의 예입니다</p>
+<p><img alt="스크린샷 2017-01-12 오전 8.31.53.png" src="./assets/1703/05b8d4ba-d2b3-40ba-9340-8a594363f43c"/></p>
+<p>branchorama 나뭇잎은 굉장히 크고 광합성에 유리하지만, 오직 생장점이 온전히 보존된 가지의 끝에만 달립니다. 따라서 나무가 버티지 못할 정도로 가지를 쳐내는 일은 없어야 합니다.</p>
+<p>Brown 씨는 각 나무가 몇 개의 잎을 가졌는지 알고 싶어합니다. 나뭇잎을 일일이 세는 것은 지루하기 때문에, 각 해(level) 성장기의 splitting factor와 그 해 겨울에 쳐낸 가지의 수를 이용해 Brown 씨에게 나뭇잎의 수를 알려주세요.</p></section>
+<section data-kind="input"><p>입력의 각 줄은 하나의 branchorama 나무를 의미합니다.</p>
+<p>각 줄은 나무의 나이 a(1 ≤ a ≤ 20)로 시작하며, 그 뒤로 2a 개의 정수가 공백을 두고 주어집니다. 2a 개의 정수는 splitting factor와 가지치기 한 가지의 수가 level 별로 나열된 것입니다.</p>
+<p>마지막 줄로  '0'이 주어지며 더 이상의 입력은 없습니다. '0'은 처리하지 않습니다.</p></section>
+<section data-kind="output"><p>각 나무에 대하여 나무에 달려있는 잎의 수를 한 줄씩 출력하세요. 나뭇잎의 수가 signed 32-bit integer를 초과하지 않는다고 가정해도 좋습니다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 3 0
+2 3 0 2 0
+3 3 0 2 0 2 0
+3 3 0 2 1 2 3
+2 4 1 3 4
+4 5 0 5 1 5 2 5 101
+0
+</pre>
+<pre data-kind="sample-output">3
+6
+12
+7
+5
+489
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>처음에 심는 것은 가지 하나에 잎이 하나 달린 묘목입니다.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; New Zealand Programming Contest &gt; NZPC 2006 G번</p><ul><li>문제를 번역한 사람: hidonggi</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Growth Tips</h1>
+<section data-kind="description"><p>The branchorama tree grows in an extraordinarily regular way. A juvenile specimen is a slender sapling topped by a growth tip with a single leaf. During each growing season, each of the tree’s growth tips splits into a number of branches and by the end of the season each of those branches is topped by a fully-formed growth tip and its leaf. Remarkably, every growth tip on a tree splits into the same number of branches, though this number can vary from year to year.</p>
+<p>For example, here are the juvenile form and the results of the first three years of growth for one of the trees in Farmer Brown’s orchard:</p>
+<p><img alt="" src="./assets/1703/c196be2b-6a84-4ea9-be3c-e549df013590.png"/></p>
+<p>As you might imagine, branchorama trees have a tendency to overcrowd themselves. So each winter Farmer Brown takes a saw out to the orchard and lops a few branches off the most overgrown trees. Here’s what our specimen tree and its neighbour looked like at the end of one year’s pruning session:</p>
+<p><img alt="" src="./assets/1703/04ba0ff4-e9b6-45eb-9f7b-2812d4650780.png"/></p>
+<p>Though the leaves are large and very efficient at photosynthesis, they are found only at the intact growth tips at the ends of a tree’s smallest branches. So it is important not to prune a tree so heavily that it is left without enough leaves to sustain itself.</p>
+<p>Farmer Brown would like to know how many leaves each tree has, but considers it tedious to count the leaves themselves. It is more interesting to count the branch ‘splitting factor’ at each level of a tree and the total number of branches that have been pruned at each level, and calculate from this data the number of remaining growth tips and, hence, leaves.</p>
+<p>The fieldwork has already been done by Farmer Brown, and you are to write a program to do this calculation on the data gathered.</p></section>
+<section data-kind="input"><p>Input consists of one line for each tree, terminated by a line containing only ‘0’. Each tree line contains an integer, a, which is the tree’s age (1 ≤ a ≤ 20), followed by 2a other integers, all separated by spaces. From left to right, these integers are the splitting factor and pruning count for the tree’s lowest level (i.e., the tree’s first year of growth), followed by the splitting factor and pruning count for the second level, and so on.</p></section>
+<section data-kind="output"><p>For each tree, output a line giving the number of leaves on the tree.</p>
+<p>You may assume that the tree’s leaf count and the leaf count of a similarly shaped tree that has never been pruned both fit in a standard signed 32-bit integer.</p></section>
+</section>
+</article>

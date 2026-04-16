@@ -1,0 +1,62 @@
+<article data-problem-id="18073" data-locale="en">
+<h1 data-kind="title">18073. Golf Time</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Galina is an aspiring golfer and spends all her free time at a minigolf park. Her favorite golf course in this park is a rectangle, with one of its sides parallel to the north-south direction, and the other one parallel to the east-west direction. The ball is really small and can be considered a point.</p>
+<p>Galina wants to practice a specific shot called “put”. In this shot, a ball is placed somewhere inside the golf course and hit north-east, obtaining the speed of √2 inches per second. This means that the ball starts moving by exactly 1 inch to the north and 1 inch to the east per second.</p>
+<p>The golf park uses an innovative technology that eliminates all friction, and the ball will continue to move at the initial speed regardless of the traveled distance. Collisions with golf course borders will be perfectly elastic. Fancy!</p>
+<p>Inside the course there is a pond that is represented as a simple polygon with edges parallel to the sides of the golf course. If the ball touches the pond, it sinks momentarily.</p>
+<p>You are given a list of starting coordinates for Galina’s next put training session. For each starting position, assuming a put is shot from this place, calculate how long the ball will travel before falling into the pond and find exactly where it happens, or determine that the ball will move indefinitely.</p></section>
+<section data-kind="input"><p>The first line contains two integers w and h, the width and the height of the golf course in inches (4 ≤ w, h ≤ 5 · 10<sup>8</sup>). A coordinate system is introduced in such a way that the corners of the golf course have coordinates (0, 0), (w, 0), (w, h), (0, h), and the point (1, 1) is to the north-east of the point (0, 0).</p>
+<p>The second line contains a single integer n, denoting the number of vertices in the polygon (4 ≤ n ≤ 1000).</p>
+<p>Each of the following n lines contains two integers x<sub>i</sub> and y<sub>i</sub>, denoting the coordinates of the i-th vertex (1 ≤ x<sub>i</sub> ≤ w − 1; 1 ≤ y<sub>i</sub> ≤ h − 1). The vertices are listed in traversal order.</p>
+<p>All polygon vertices are distinct and none of them lie at the polygon’s edge. All polygon edges are either vertical (x<sub>i</sub> = x<sub>i+1</sub>; x<sub>n</sub> = x<sub>1</sub>) or horizontal (y<sub>i</sub> = y<sub>i+1</sub>; y<sub>n</sub> = y<sub>1</sub>), and none of them intersects another.</p>
+<p>The next line contains a single integer t, denoting the number of starting points for a shot (1 ≤ t ≤ 100).</p>
+<p>Each of the following t lines contains two integers <span>x</span><sub>i</sub> and <span>y</span><sub>i</sub>, denoting the coordinates of the i-th starting point (1 ≤ <span>x</span><sub>i</sub> ≤ w − 1; 1 ≤ <span>y</span><sub>i</sub> ≤ h − 1). No starting point lies inside or on the border of the pond.</p>
+<p>Note that all starting points are independent of each other. In particular, you can assume that there is exactly one ball inside the golf course at any moment.</p></section>
+<section data-kind="output"><p>For each starting point in order of input, output either a single integer −1 if the ball will never sink, or three integers τ x<sub>s</sub> y<sub>s</sub>, denoting the time before the ball sinks in seconds, and coordinates of the point where it happens (τ &gt; 0; 1 ≤ x<sub>s</sub> ≤ w − 1; 1 ≤ y<sub>s</sub> ≤ h − 1). Point (x<sub>s</sub>, y<sub>s</sub>) must belong to the border of the pond.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 8
+6
+1 4
+1 5
+3 5
+3 6
+4 6
+4 4
+4
+2 2
+1 7
+4 7
+7 5
+</pre>
+<pre data-kind="sample-output">2 4 4
+3 4 6
+13 3 4
+15 2 4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6 6
+4
+2 2
+4 2
+4 4
+2 4
+3
+5 5
+5 2
+5 5
+</pre>
+<pre data-kind="sample-output">3 4 4
+-1
+3 4 4
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first example, the ball trajectories look as shown:</p>
+<p><img alt="" src="./assets/18073/c8c67426-270d-4a1f-981d-ba99f46c422e"/></p>
+<p>In the second example, starting positions 1 and 3 coincide, and for the position 2 the ball will never stop:</p>
+<p><img alt="" src="./assets/18073/58d78b73-899c-4016-8b29-1babcf27a2d2"/></p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; ICPC 2019-2020 North-Western Russia Regional Contest G번</p></section>
+</article>

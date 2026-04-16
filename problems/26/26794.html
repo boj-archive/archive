@@ -1,0 +1,104 @@
+<article data-problem-id="26794" data-locale="pl">
+<h1 data-kind="title">26794. Konkurs tańca towarzyskiego</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Bajtazar został wybrany na organizatora Bajtockiego Konkursu Tańca Towarzyskiego. Aby usprawnić zapisy na konkurs, Bajtazar przygotował formularz dla zgłaszających się tancerzy. Uczestnicy rejestrują się na konkurs pojedynczo. Każda zgłaszająca się osoba widzi tancerzy już zarejestrowanych, po czym deklaruje ona, z którymi z tych osób mogłaby zatańczyć. Przyjmujemy, że jeśli osoba A deklaruje chęć zatańczenia z osobą B, to osoba B może zatańczyć z osobą A.</p>
+<p>Bajtazar zauważył, że zgłaszających się tancerzy można podzielić na wybrednych i zazdrosnych. Osoby wybredne deklarują, że spośród zarejestrowanych już osób mogą zatańczyć tylko z jedną osobą. Osoby zazdrosne deklarują, że spośród zarejestrowanych już osób mogą tańczyć z tymi samymi osobami, co jeden z zarejestrowanych uczestników. Dla uproszczenia zgłaszający się uczestnicy numerowani są kolejnymi liczbami naturalnymi począwszy od 1. Początkowo zapisani są uczestnicy o numerach 1 i 2, którzy mogą ze sobą tańczyć.</p>
+<p>Bajtazar napisał już program, który pozwoli kojarzyć uczestników w pary. Aby jego program działał poprawnie, Bajtazar potrzebuje co jakiś czas dowiadywać się, z iloma osobami może tańczyć wskazany przez niego uczestnik. Twoim zadaniem będzie napisanie programu, który pomoże Bajtazarowi odpowiadać na takie zapytania.</p></section>
+<section data-kind="input"><p>W pierwszym wierszu wejścia znajduje się liczba całkowita q (1 ≤ q ≤ 1 000 000) oznaczająca liczbę akcji do przetworzenia. Każdy z kolejnych q wierszy jest jednej z następujących postaci:</p>
+<ul>
+<li><code>W</code> x – oznacza przyjście nowej wybrednej osoby (o kolejnym numerze), która deklaruje możliwość zatańczenia z osobą o numerze x;</li>
+<li><code>Z</code> x – oznacza przyjście nowej zazdrosnej osoby (o kolejnym numerze), która deklaruje, że spośród zarejestrowanych już osób może tańczyć z tymi samymi, co osoba o numerze x;</li>
+<li><code>?</code> x – oznacza pytanie programu Bajtazara o to, z iloma osobami może tańczyć w tym momencie osoba o numerze x (możesz założyć, że program Bajtazara zada zawsze co najmniej jedno takie pytanie).</li>
+</ul></section>
+<section data-kind="output"><p>Wyjście powinno zawierać dokładnie tyle wierszy, ile było zapytań <code>?</code> na wejściu. Kolejne wiersze powinny zawierać po jednej liczbie całkowitej będącej odpowiedzią na pytanie programu Bajtazara.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+? 1
+Z 2
+? 1
+Z 1
+W 2
+? 2
+? 3
+</pre>
+<pre data-kind="sample-output">1
+2
+3
+2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Wyjaśnienie przykładu: Poniżej opisujemy, z kim mogą tańczyć osoby po kolejnych zgłoszeniach oraz których uczestników dotyczyły pytania:</p>
+<table>
+<tbody>
+<tr>
+<td>Osoba</td>
+<td> </td>
+<td><code>?</code> 1</td>
+<td><code>Z</code> 2</td>
+<td><code>?</code> 1</td>
+<td><code>Z</code> 1</td>
+<td><code>W</code> 2</td>
+<td><code>?</code> 2</td>
+<td><code>?</code> 3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>←</td>
+<td>2, 3</td>
+<td>←</td>
+<td>2, 3</td>
+<td>2, 3</td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td>1, 4</td>
+<td>1, 4, 5</td>
+<td>←</td>
+<td> </td>
+</tr>
+<tr>
+<td>3</td>
+<td> </td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td>1, 4</td>
+<td>1, 4</td>
+<td> </td>
+<td>←</td>
+</tr>
+<tr>
+<td>4</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>2, 3</td>
+<td>2, 3</td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td>5</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>2</td>
+<td> </td>
+<td> </td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 2021/2022 &gt; Stage 2 4번</p></section>
+</article>

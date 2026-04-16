@@ -1,0 +1,70 @@
+<article data-problem-id="25019" data-locale="ko">
+<h1 data-kind="title">25019. 날다람쥐</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>2차원 평면 위에 $N$개의 기둥이 일렬로 놓여 있다. 기둥들에는 왼쪽에서 오른쪽으로 $1$번부터 $N$번까지의 자연수 번호가 붙어 있다.</p>
+<p>$i$ ($1 \le i \le N$)번째 기둥의 바닥은 점 $(D_i, 0)$에 위치하고, 높이는 $H_i$이다. 따라서 이 기둥은 점 $(D_i, 0)$와 $(D_i, H_i)$를 잇는 선분이다. 또한, $D_1 = 0$이다.</p>
+<p>처음에 날다람쥐는 제일 왼쪽 기둥의 높이 $L$인 곳, 즉 점 $(0, L)$에 있다. 날다람쥐는 <strong>모든</strong> 기둥을 왼쪽부터 <strong>순서대로</strong> 거쳐서 제일 오른쪽 기둥의 높이 $R$인 곳, 즉 점 $(D_N, R)$에 가려고 한다.</p>
+<p>날다람쥐가 한 기둥에서 다음 기둥으로 날아갈 때 오른쪽으로 $d$ ($d \ge 0$)만큼 움직이면 높이가 $d$만큼 감소한다. 다음 기둥에 도착하기 전에 땅에 닿으면 안 된다. 다음 기둥의 높이 $0$인 곳에 도착하는 것은 허용된다.</p>
+<p>날다람쥐는 한 기둥에서 위로 기어오르거나 아래로 내려갈 수 있다. 기둥의 높이보다 더 높은 곳으로 오를 수는 없다. $i$번째 기둥에서 위로 $h$ ($h \ge 0$)만큼 오르면 $W_i \times h$의 비용이 든다. 기둥에서 아래로 내려갈 때는 비용이 들지 않는다.</p>
+<p>아래 <strong>그림 1</strong>은 날다람쥐가 이동하는 한 가지 예이다.</p>
+<p><img alt="" src="./assets/25019/456902fc-bbad-4e55-80ad-c0f4490911f9"/></p>
+<p><strong>그림 1</strong></p>
+<p><strong>그림 2</strong>의 왼쪽처럼 이동하는 것은 중간에 땅에 닿은 경우가 있어 허용되지 않는다. <strong>그림 2</strong>의 오른쪽처럼 이동하는 것은 기둥을 거치지 않은 경우가 있어 역시 허용되지 않는다.</p>
+<p><img alt="" src="./assets/25019/6615f396-92c2-472f-bbc3-32a14499aff1"/></p>
+<p><strong>그림 2</strong></p>
+<p>가장 작은 총 비용으로 날다람쥐가 목표 위치에 도착할 수 있는 방법을 계산하라. </p></section>
+<section data-kind="constraint"><ul>
+<li>$2 \le N \le 500\,000$</li>
+<li>$0 = D_1 &lt; D_2 &lt; \cdots &lt; D_N \le 10^9$</li>
+<li>$1 \le H_i \le 10^9$ $(1 \le i \le N)$</li>
+<li>$0 \le W_i \le 10^9$ $(1 \le i \le N)$</li>
+<li>$0 \le L \le H_1$</li>
+<li>$0 \le R \le H_N$</li>
+</ul></section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (4 Points)</h3>
+<ul>
+<li>$W_i=0$ $(1 \le i \le N)$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (13 Points)</h3>
+<ul>
+<li>$W_i=1$ $(1 \le i \le N)$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3 (18 Points)</h3>
+<ul>
+<li>$W_i \le W_{i+1}$ $(1 \le i \le N-1)$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>Subtask 4 (15 Points)</h3>
+<ul>
+<li>$N \le 500$</li>
+<li>$H_i \le 500$ $(1 \le i \le N)$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="5">
+<h3>Subtask 5 (18 Points)</h3>
+<ul>
+<li>$N \le 5\,000$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="6">
+<h3>Subtask 6 (32 Points)</h3>
+<ul>
+<li>추가적인 제약 조건이 없다.</li>
+</ul>
+</section>
+<section data-kind="attachment"><ul>
+<li>squirrel_public.zip</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2022 &gt; 1차 선발고사 4번</p><ul><li>문제를 만든 사람: 정보올림피아드위원회</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

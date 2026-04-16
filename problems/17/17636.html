@@ -1,0 +1,258 @@
+<article data-problem-id="17636" data-locale="ko">
+<h1 data-kind="title">17636. 가로등</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>이노폴리스에서는 자율 주행 택시가 운행하고 있다. 이 도시의 도로망은 n + 1개의 택시를 탈 수 있는 정류 장과 이들을 잇는 n개의 도로로 이루어져 있다. 도로 하나마다 가로등이 있다. i 번 가로등이 켜져 있다면, 정류장 i와 정류장 i + 1를 잇는 도로를 밝힌다. 만약 꺼져 있다면, 이 도로는 어둡다.</p>
+<p>보안 문제로, 자율 주행 택시는 가로등이 켜진 도로만 달릴 수 있다. 다른 말로 하면, 택시가 정류장 a에서 정류장 b로 가려면 (a &lt; b), 정류장 a과 정류장 a + 1를 잇는 도로, 정류장 a + 1과 정류장 a + 2를 잇는 도로, . . . , 정류장 b − 1과 정류장 b를 잇는 도로의 가로등이 켜져야 한다.</p>
+<p>고장이 나거나, 수리를 하면 가로등이 켜지거나 꺼질 수 있다.</p>
+<p>시점 0에서는 가로등의 초기 상황이 주어진다. 1, 2, . . . , q 시간이 지나면 다음 두 상황 중 하나가 벌어질 수 있다.</p>
+<ul>
+<li>“<code>toggle i</code>” — i 번 가로등이 반전된다. 즉, 이 가로등이 켜져 있었다면 꺼지고, 꺼져 있었다면 켜진다.</li>
+<li>“<code>query a b</code>” — 자율 주행 택시를 운영하는 곳의 대표가 다음을 궁금해한다. 시점 0에서 시작해서 현재에 이르기 까지 자율 주행 택시가 정류장 a에서 정류장 b까지 운행할 수 있었던 총 시간은 얼마일까?</li>
+</ul>
+<p>자율 주행 택시를 운영하는 곳이 이 질의를 답하는 것을 도와주자</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 두 정수 n, q가 주어진다. (1 ≤ n, q ≤ 300 000) — 이는 가로등의 수와 이벤트의 개수이다.</p>
+<p>두번째 줄에는 최초의 가로등 상태를 알려주는 문자열 s가 주어진다. (|s| = n), 만약 가로등 i가 켜져 있으면 s<sub>i</sub>는 ‘1’이고, 가로등 i가 꺼져 있으면 s<sub>i</sub>는 ‘0’이다.</p>
+<p>다음 q 줄 각각은 이벤트를 설명한다. 이 중 i 번째 줄은 i 시간이 지났을 때 이벤트를 설명한다.</p>
+<ul>
+<li>“<code>toggle i</code>” (1 ≤ i ≤ n) — 가로등 i이 반전된다.</li>
+<li>“<code>query a b</code>” (1 ≤ a &lt; b ≤ n + 1) — 정류장 a에서 정류장 b까지 자율 주행 택시가 운행할 수 있었던 총 시간 수를 계산한다.</li>
+</ul>
+<p>이벤트 중 최소 하나는 <code>query</code>이다.</p></section>
+<section data-kind="output"><p>각각의 <code>query</code> 이벤트마다 하나의 정수를 출력하고, 이 수는 질의에 대한 답이다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 7
+11011
+query 1 2
+query 1 2
+query 1 6
+query 3 4
+toggle 3
+query 3 4
+query 1 6
+</pre>
+<pre data-kind="sample-output">1
+2
+0
+0
+1
+2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>예제 입력의 결과는 다음과 같다.</p>
+<table>
+<thead>
+<tr>
+<th>시간</th>
+<th>가로등 상태</th>
+<th>이벤트</th>
+<th>응답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>11011</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query 1 2</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>11011</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query 1 2</code></td>
+<td>1 and 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>11011</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query 1 6</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>11011</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query 3 4</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>11011</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>toggle 3</code></td>
+<td> </td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>11111</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query 3 4</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>11111</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query 1 6</code></td>
+<td>6 and 7</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2019 C번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Street Lamps</h1>
+<section data-kind="description"><p>There is a self-driving taxi in Innopolis that drives on a long street. The street consists of n + 1 taxi stops and n segments connecting adjacent stops. There is a street lamp on each segment. The i-th lamp illuminates the segment connecting stop i and i+ 1, if the lamp is on. Otherwise, it’s dark on the segment.</p>
+<p>For the purpose of safety the self-driving taxi can only drive on the segments that are illuminated. In other words, the taxi can drive from the stop a to the stop b (a &lt; b), if the segments between a and a+ 1, a + 1 and a + 2, . . . , b − 1 and b are illuminated.</p>
+<p>After breakdowns or repairs the street lamps can turn on or turn off. You are given the initial state of the lamps at the moment 0. After that in the end of hours 1, 2, . . . , q events take place. Exactly one event takes place in the end of each hour, there are two types of events:</p>
+<ul>
+<li>“<code>toggle i</code>” — the i-th lamp changes its state: if the lamp was on, it turns off, if the lamp was off, it turns on.</li>
+<li>“<code>query a b</code>” — the head of the self-driving taxi department wonders, what is the total time in hours from 0 up to the current time when the taxi was able to drive from stop a to stop b.</li>
+</ul>
+<p>Help the head of self-driving taxi department to answer the questions.</p></section>
+<section data-kind="input"><p>The first line contains two integers n and q (1 ≤ n, q ≤ 300 000) — the number of street lamps and number of events.</p>
+<p>The second line contains a string s that describes the initial state of the lamps (|s| = n), s<sub>i</sub> is ‘1’ if the i-th lamp is on, and s<sub>i</sub> is ‘0’ if the i-th lamp is off.</p>
+<p>Each of the following q lines describes events. The i-th of these lines describes an event that takes place in the end of the hour i.</p>
+<ul>
+<li>“<code>toggle i</code>” (1 ≤ i ≤ n) — the i-th lamp changes its state.</li>
+<li>“<code>query a b</code>” (1 ≤ a &lt; b ≤ n + 1) — calculate the number of hours until the current moment when the taxi was able to drive from stop a to stop b.</li>
+</ul>
+<p>At least one of the events is <code>query</code>.</p></section>
+<section data-kind="output"><p>For each <code>query</code> event print a single integer: the answer to the question.</p></section>
+<section data-kind="hint"><p>In the sample test:</p>
+<table>
+<thead>
+<tr>
+<th>Hour</th>
+<th>Lamp states</th>
+<th>Query</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>11011</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query 1 2</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>11011</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query 1 2</code></td>
+<td>1 and 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>11011</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query 1 6</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>11011</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query 3 4</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>11011</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>toggle 3</code></td>
+<td> </td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>11111</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query 3 4</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>11111</code></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td><code>query 1 6</code></td>
+<td>6 and 7</td>
+</tr>
+</tbody>
+</table></section>
+</section>
+</article>

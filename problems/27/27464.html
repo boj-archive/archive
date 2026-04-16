@@ -1,0 +1,68 @@
+<article data-problem-id="27464" data-locale="en">
+<h1 data-kind="title">27464. LCS of Permutations</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>For two sequences $x$ and $y$, we define $\text{LCS}(x, y)$ as the length of their longest common subsequence.</p>
+<p>You are given $4$ integers $n$, $a$, $b$, $c$. Determine if there exist $3$ permutations $p$, $q$, $r$ of integers from $1$ to $n$, such that:</p>
+<ul>
+<li>$\text{LCS}(p, q) = a$</li>
+<li>$\text{LCS}(p, r) = b$</li>
+<li>$\text{LCS}(q, r) = c$</li>
+</ul>
+<p>If such permutations exist, find any such triple of permutations.</p>
+<p>A permutation $p$ of integers from $1$ to $n$ is a sequence of length $n$ such that all elements are distinct integers in the range $[1,n]$. For example, $(2, 4, 3, 5, 1)$ is a permutation of integers from $1$ to $5$ while $(1, 2, 1, 3, 5)$ and $(1, 2, 3, 4, 6)$ are not.</p>
+<p>A sequence c is a subsequence of a sequence $d$ if $c$ can be obtained from $d$ by deletion of several (possibly, zero or all) elements. For example, $(1, 3, 5)$ is a subsequence of $(1, 2, 3, 4, 5)$ while $(3, 1)$ is not.</p>
+<p>The longest common subsequence of the sequences $x$ and $y$ is the longest sequence $z$ which is a subsequence of both $x$ and $y$. For example, the longest common subsequence of the sequences $x = (1, 3, 2, 4, 5)$ and $y = (5, 2, 3, 4, 1)$ is $z = (2, 4)$ since it is a subsequence of both sequences and is the longest among such subsequences. $\text{LCS}(x, y)$ is the length of the longest common subsequence, which is $2$ in the example above.</p></section>
+<section data-kind="input"><p>The first line of the input contains a single integer $t$ ($1 ≤ t ≤ 10^5$) - the number of test cases. The description of the test cases follows.</p>
+<p>The only line of each test case contains $5$ integers $n$, $a$, $b$, $c$, $output$ ($1 ≤ a ≤ b ≤ c ≤ n ≤ 2 ⋅ 10^5$, $0 ≤ output ≤ 1$).</p>
+<p>If $output = 0$, just determine if such permutations exist. If $output = 1$, you also have to find such a triple of permutations if it exists.</p>
+<p>It's guaranteed that the sum of n over all test cases doesn't exceed $2 ⋅ 10^5$.</p></section>
+<section data-kind="output"><p>For each test case, in the first line, output <code>"YES"</code>, if such permutations $p$, $q$, $r$ exist, and <code>"NO"</code> otherwise. If $output = 1$, and such permutations exist, output three more lines:</p>
+<p>In the first line output $n$ integers $p_1 , p_2 , \dots , p_n$ - the elements of the permutation $p$.</p>
+<p>In the second line output $n$ integers $q_1 , q_2 , \dots , q_n$ - the elements of the permutation $q$.</p>
+<p>In the third line output $n$ integers $r_1 , r_2 , \dots , r_n$ - the elements of the permutation $r$.</p>
+<p>If there are multiple triples, output any of them.</p>
+<p>You can output each letter in any case (for example, <code>"YES"</code>, <code>"Yes"</code>, <code>"yes"</code>, <code>"yEs"</code>, <code>"yEs"</code> will be recognized as a positive answer).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8
+1 1 1 1 1
+4 2 3 4 1
+6 4 5 5 1
+7 1 2 3 1
+1 1 1 1 0
+4 2 3 4 0
+6 4 5 5 0
+7 1 2 3 0
+</pre>
+<pre data-kind="sample-output">YES
+1
+1
+1
+NO
+YES
+1 3 5 2 6 4
+3 1 5 2 4 6
+1 3 5 2 4 6
+NO
+YES
+NO
+YES
+NO
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first test case, $\text{LCS}((1),(1))$ is $1$.</p>
+<p>In the second test case, it can be shown that no such permutations exist.</p>
+<p>In the third test case, one of the examples is $p = (1, 3, 5, 2, 6, 4)$, $q = (3, 1, 5, 2, 4, 6)$, $r = (1, 3, 5, 2, 4, 6)$. It's easy to see that:</p>
+<ul>
+<li>$\text{LCS}(p, q) = 4$ (one of the longest common subsequences is $(1, 5, 2, 6)$)</li>
+<li>$\text{LCS}(p, r) = 5$ (one of the longest common subsequences is $(1, 3, 5, 2, 4)$)</li>
+<li>$\text{LCS}(q, r) = 5$ (one of the longest common subsequences is $(3, 5, 2, 4, 6)$)</li>
+</ul>
+<p>In the fourth test case, it can be shown that no such permutations exist.</p></section>
+<section data-kind="source"><p>Olympiad &gt; European Junior Olympiad in Informatics &gt; eJOI 2022 6번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

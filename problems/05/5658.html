@@ -1,0 +1,88 @@
+<article data-problem-id="5658" data-locale="en">
+<h1 data-kind="title">5658. Hexagonal Sticks</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In this problem, we will consider an infinite hexagonal grid. The grid consists of equal regular hexagonal cells arranged in the fashion shown below. The figure also elucidates the coordinate system used to identify each cell. Each cell of the grid can be empty or blocked.</p>
+<p><img alt="" src="./assets/5658/7047be1d-3bbe-4644-b606-dacf3740d677"/></p>
+<p>Figure: A portion of the grid</p>
+<p>There are few sticks placed randomly on this grid. The length of each stick is one ‘hexagonal unit’. This means, the end points of a stick lies on the centers of neighboring cells. Your job is to move the sticks so that a closed regular hexagonal figure is formed. The diagrams below show some closed hexagonal figures made of sticks.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/5658/dd6ca182-386f-4d11-9576-749ba6446827"/></td>
+<td><img alt="" src="./assets/5658/db30794e-f0e3-47f2-be8e-f7ab3b6b9e09"/></td>
+<td><img alt="" src="./assets/5658/54ffceac-c691-4bf0-a1e3-2ddda6454b73"/></td>
+</tr>
+<tr>
+<td>Hexagon with 6 sticks</td>
+<td>Hexagon with 6 sticks</td>
+<td>Hexagon with 12 sticks</td>
+</tr>
+</tbody>
+</table>
+<p>You will be given the initial coordinates of the sticks that are placed on the grid. You will also be given the coordinates of the cells that are blocked. In each move you can do one of the followings:</p>
+<ul>
+<li>Select one stick and throw it out</li>
+<li>Select one stick and rotate it 60 degrees clockwise/anti-clockwise about one of the end points</li>
+<li>Select one stick and push it along the length of the stick.</li>
+</ul>
+<p>The sticks can never occupy a cell that is blocked. However, two sticks can occupy the same cells at the same time.</p>
+<p><img alt="" src="./assets/5658/9f246146-6a7a-4f9f-b7b4-cff3d23dec12"/></p>
+<p>Consider the scenario shown above. We have an obstacle situated at coordinate (1, 1) and a stick at coordinate (0, 0) -&gt; (1, 0). The four possible moves that can be made are depicted below</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/5658/b710b01c-ea3e-4926-8fc9-cfa9056e111e"/></td>
+<td><img alt="" src="./assets/5658/223bd55d-548c-4bca-8021-17560e6e211a"/></td>
+<td><img alt="" src="./assets/5658/3581969e-4b1c-42a0-aa47-a5b1568ab84a"/></td>
+<td><img alt="" src="./assets/5658/edc65c28-adba-4572-845b-f6a4a457b91b"/></td>
+</tr>
+<tr>
+<td>Rotate 60 degrees cw about (0, 0)</td>
+<td>Rotate 60 degrees a-cw about (1, 0)</td>
+<td>Push along the length</td>
+<td>Push along the length</td>
+</tr>
+</tbody>
+</table>
+<p>After all the moves are made, you have to ensure a closed regular hexagonal shape is formed with no other sticks lying around. This means the grid should contain exactly 6*x sticks where x is positive integer. Can you do this in minimum number of moves?</p></section>
+<section data-kind="input"><p>The first line of input is an integer T(T &lt; 50) that indicates the number of test cases. Each case starts with a non-negative integer S(S&lt;9) that gives you the number of sticks available. The next S lines give you the coordinates of the sticks. The coordinates of the sticks will be of the format x1 y1 x2 y2, which means there is a stick from (x1, y1) to (x2, y2). The coordinates will be valid and the length of each stick will be one hexagonal unit as mentioned above. The next line will give you a non-negative integer B(B &lt; 20) that indicates the number of obstacles. Each of the next B lines will give you the coordinates of the obstacles. The coordinate will be of the format x1 y1. It is guaranteed that the given blocks will not overlap with any given sticks. All the coordinates (sticks and blocks) will have values in the range [-4, 4].</p>
+<p>Note: Remember that we are dealing with infinite grids. So in the optimal result, it could be possible that the hexagonal sticks lie outside [-4, 4].</p></section>
+<section data-kind="output"><p>For each case, output the case number first followed by the minimum number of moves required. If it is impossible to form a hexagonal grid, output “impossible” instead. Adhere to the sample input/output for exact format.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+6
+-1 -1 -1 0
+-1 0 0 1
+0 1 1 1
+1 1 1 0
+1 0 0 -1
+0 -1 -1 -1
+0
+5
+-1 0 0 1
+0 1 1 1
+1 1 1 0
+1 0 0 -1
+0 -1 -1 -1
+0
+7
+-2 -2 -2 -1
+-1 -1 -1 0
+0 0 1 1
+0 0 1 1
+0 0 1 1
+1 1 2 2
+1 2 2 2
+2
+1 0
+2 0
+</pre>
+<pre data-kind="sample-output">Case 1: 0
+Case 2: impossible
+Case 3: 9
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; 2009 ACM-ICPC Asia Phuket Regional Programming Contest G번</p></section>
+</article>

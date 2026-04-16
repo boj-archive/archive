@@ -1,0 +1,75 @@
+<article data-problem-id="35331" data-locale="en">
+<h1 data-kind="title">35331. Dynamic Instability</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer Nhoj has trapped Bessie on a rooted tree with $N$ ($2 \le N \le 2 \cdot 10^5$) nodes, where node $1$ is the root. Scared and alone, Bessie makes the following move each second:</p>
+<ul>
+<li>If Bessie's current node has no children, then she will move to a random ancestor of the current node (excluding the node itself).</li>
+<li>Otherwise, Bessie will move to a random child of the current node.</li>
+</ul>
+<p>Initially, Bessie is at node $x$, and her only way out is the exit located at node $y$ ($1\le x,y\le N$). For $Q$ ($1 \le Q \le 2 \cdot 10^5$) independent queries of $x$ and $y$, compute the expected number of seconds it would take Bessie to reach node $y$ for the first time if she started at node $x$, modulo $10^9+7$.</p></section>
+<section data-kind="input"><p>The first line contains $N$ and $Q$.</p>
+<p>The next line contains $N-1$ integers $p_2, \ldots p_N$ describing the tree ($1\le p_i&lt;i$). For each $2 \le i \le N$, there is an edge between nodes $i$ and $p_i$.</p>
+<p>Each of the next $Q$ lines contains integers $x$ and $y$ representing the nodes for that query.</p></section>
+<section data-kind="output"><p>For each query, output the expected number of seconds for Bessie to reach node $y$ for the first time starting at node $x$, modulo $10^9+7$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5
+1 2 2 1
+1 1
+2 1
+3 1
+4 1
+5 1
+</pre>
+<pre data-kind="sample-output">0
+4
+3
+3
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 5
+1 2 2 1
+1 1
+1 2
+1 3
+1 4
+1 5
+</pre>
+<pre data-kind="sample-output">0
+3
+500000011
+500000011
+6
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">13 10
+1 2 2 4 3 1 5 6 4 7 8 10
+1 12
+10 6
+5 12
+1 13
+13 10
+6 4
+7 12
+3 1
+12 8
+2 1
+</pre>
+<pre data-kind="sample-output">166666700
+21
+2
+166666701
+500000023
+18
+166666704
+750000018
+800000021
+500000018
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2025-2026 Season &gt; USACO 2026 Second Contest &gt; Platinum 3번</p></section>
+</article>

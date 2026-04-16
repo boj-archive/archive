@@ -1,0 +1,64 @@
+<article data-problem-id="17879" data-locale="en">
+<h1 data-kind="title">17879. Molecules</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A molecule consists of atoms that are held together by chemical bonds. Each bond links two atoms together. Each atom may be linked to multiple other atoms, each with a separate chemical bond. All atoms in a molecule are connected to each other via chemical bonds, directly or indirectly.</p>
+<p>The chemical properties of a molecule is determined by not only how pairs of atoms are connected by chemical bonds, but also the physical locations of the atoms within the molecule. Chemical bonds can pull atoms toward each other, so it is sometimes difficult to determine the location of the atoms given the complex interactions of all the chemical bonds in a molecule.</p>
+<p>You are given the description of a molecule. Each chemical bond connects two distinct atoms, and there is at most one bond between each pair of atoms. The coordinates of some of the atoms are known and fixed, and the remaining atoms naturally move to the locations such that each atom is at the average of the locations of the connected neighboring atoms via chemical bonds. For simplicity, the atoms in the molecule are on the Cartesian xy-plane.</p></section>
+<section data-kind="input"><p>The first line of input consists of two integers n (2 ≤ n ≤ 100), the number of atoms, and m (n − 1 ≤ m ≤ n(n−1)/2), the number of chemical bonds.</p>
+<p>The next n lines describe the location of the atoms. The i<sup>th</sup> of which contains two integers x, y (0 ≤ x, y ≤ 1 000 or x = y = −1), which are the x and y coordinates of the i<sup>th</sup> atom. If both coordinates are −1, however, the location of this atom is not known.</p>
+<p>The next m lines describe the chemical bonds. The i<sup>th</sup> of which contains two integers a and b (1 ≤ a &lt; b ≤ n) indicating that there is a chemical bond between atom a and atom b.</p>
+<p>It is guaranteed that at least one atom has its location fixed.</p></section>
+<section data-kind="output"><p>Display n lines that describe the final location of each atom. Specifically, on the i<sup>th</sup> such line, display two numbers x and y, the final coordinates of the i<sup>th</sup> atom. If there are multiple solutions, any of them is accepted. A solution is accepted if the coordinates of each unknown atom and the average coordinates of all its neighboring atoms via chemical bonds differ by at most 10<sup>−3</sup>. Note that it is acceptable for multiple atoms to share the same coordinates.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2
+0 0
+-1 -1
+2 0
+1 2
+2 3
+</pre>
+<pre data-kind="sample-output">0 0
+1 0
+2 0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 4
+0 0
+-1 -1
+-1 -1
+-1 -1
+4 0
+1 2
+2 3
+3 4
+4 5
+</pre>
+<pre data-kind="sample-output">0 0
+1 0
+2 0
+3 0
+4 0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4 3
+0 0
+2 0
+1 1
+-1 -1
+1 4
+2 4
+3 4
+</pre>
+<pre data-kind="sample-output">0 0
+2 0
+1 1
+1 0.3333333
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2019 Rocky Mountain Regional Contest F번</p></section>
+</article>

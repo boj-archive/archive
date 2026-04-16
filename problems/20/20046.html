@@ -1,0 +1,65 @@
+<article data-problem-id="20046" data-locale="ko">
+<h1 data-kind="title">20046. Road Reconstruction</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>홍수의 발생으로 인해 도시의 도로들이 유실되어 많은 ICP(International Computational Plan) 시민들이 불편을 겪고 있다. 도시는 아래와 같은 격자 형태로 표현이 된다고 가정하자. 검정색 단위 격자가 ‘단위도로’를 의미하며 흰색 단위 격자는 도로가 없었거나 유실된 상태를 의미한다. X로 표시된 단위 격자는 도로를 건설할 수 없는 곳을 의미한다.</p>
+<p><img alt="" src="./assets/20046/787471e8-7199-4fb6-b6e2-fcf4a31594ca"/></p>
+<p>도시의 차들은 단위 도로 상에서 가로나 세로 방향으로만 움직인다고 가정했을 때 도시의 기능을 회복시키기 위해 맨 왼쪽 위 단위 격자에서 맨 오른쪽 아래 단위 격자로 도시의 차들이 가는 경로를 만들기 위해 필요한 최소한의 도로 건설 비용을 계산하고자 한다. 단위 도로 하나를 건설하기 위해 1 또는 2 의 비용이 소요된다고 가정하자. 위 그림에서는 흰색 단위 격자에 단위 도로 하나를 건설하기 위해서는 1 의 비용이 든다고 가정한다.</p>
+<p><img alt="" src="./assets/20046/225ac966-5818-4e54-8e0d-79410a7073cc"/></p>
+<p>위와 같이 회색으로 표시된 단위 도로들을 4 의 비용으로 건설하면 목적을 달성할 수 있다.</p>
+<p>도시가 위와 같이 격자 형태로 주어졌을 때 맨 왼쪽 위 단위 격자에서 맨 오른쪽 아래 단위 격자로 가는 경로를 만들기 위해 필요한 최소 도로 건설 비용을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 표준입력을 사용한다. 첫 번째 줄에 도시를 표현하는 격자의 행과 열의 크기를 각각 나타내는 두 개의 양의 정수 <em>m</em>, <em>n</em> (1 ≤ <em>m</em>, <em>n</em> ≤ 1,000, 1 &lt; m×n)이 주어진다. 다음 <em>m</em>개의 각 줄에 격자의 각 열의 정보를 나타내는 <em>n</em>개의 숫자가 주어진다. 각 열의 정보는 정수 0, 1, 2, -1 로 나타내며 0 은 단위도로가 이미 존재하는 것을, 즉, 도로에 유실이 없는 상태, 1 은 단위 도로가 없고 1 의 비용으로 도로를 건설할 수 있는 단위 격자, 2 는 단위 도로가 없고 2 의 비용으로 도로를 건설할 수 있는 단위 격자를 의미한다. -1 은 X로 표시된 단위 격자로 그 위치에 단위 도로를 건설할 수 없는 상태를 의미한다.</p></section>
+<section data-kind="output"><p>출력은 표준출력을 사용한다. 도시의 맨 왼쪽 위 단위 격자에서 맨 오른쪽 아래 단위 격자로 가는 경로를 만들기 위해 필요한 최소한의 도로 건설 비용을 한 줄에 출력한다. 해당 경로를 건설할 수 없을 때는 -1 을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3
+1 -1 -1
+1 -1 2
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 3
+-1 1 -1
+1 1 -1
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 8
+0 0 1 1 -1 1 0 1
+1 0 1 1 1 1 1 1
+1 0 0 -1 1 0 1 1
+1 -1 1 1 1 0 1 1
+1 0 1 0 0 0 1 1
+1 0 0 0 1 1 1 0
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">6 8
+2 0 1 1 -1 1 0 1
+1 0 1 1 1 1 1 1
+1 0 0 -1 1 0 1 1
+1 -1 2 1 1 0 1 1
+1 0 2 0 0 0 -1 1
+1 0 0 0 1 2 2 0
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Seoul Nationalwide Internet Competition 2020 K번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Road Reconstruction</h1>
+<section data-kind="description"><p>ICP(International Computational Plan) City is faced with natural disaster, flooding. A lot of its transportation roads are destructed because of the flooding. The city is planning to reconstruct its roads. To simplify the problem, the city is represented by a grid structure like the following figure. We call it as city grid. A unit grid cell with black color means a unit road. A unit grid cell with white color means an area where a unit road is destructed or where a unit road has not existed previously. A unit grid cell with X denotes an area where a road cannot be constructed.</p>
+<p><img alt="" src="./assets/20046/787471e8-7199-4fb6-b6e2-fcf4a31594ca"/></p>
+<p>We assume that cars in the city can go horizontally or vertically from a black colored cell to an adjacent black colored cell. For two grid cells <em>u</em> and <em>v</em> in the city grid, if a car can go from <em>u</em> to <em>v</em> and the both cells are black colored, then <em>u</em> and <em>v</em> are called <em>connected</em>. ICP city is planning to reconstruct its transportation roads by connecting grid cells from the upper and leftmost grid to the lower and rightmost one with minimum construction cost. We assume that it costs 1 or 2 for constructing a unit road. For the example above, the gray cells in the following figure show how to construct roads that connect the upper and leftmost grid cell with the lower and rightmost one by the minimum construction cost 4. We assume that it costs 1 for constructing a unit road on the white cells in the figure. Note that it costs 1 or 2 for constructing a unit road in general case.</p>
+<p><img alt="" src="./assets/20046/225ac966-5818-4e54-8e0d-79410a7073cc"/></p>
+<p>Given a city grid, write a program to compute the minimum construction cost that connects roads from the upper and leftmost grid cell to the lower and rightmost one.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input starts with a line containing two integers, <em>m</em> and <em>n</em> (1 ≤ <em>m</em> ≤ 1,000, 1 ≤ <em>n</em> ≤ 1,000), where <em>m</em> and <em>n</em> denote the numbers of rows and columns of the grid that represent the city, respectively. In the following <em>m</em> lines, the <em>i</em>-th line contains <em>n</em> integers that represent states of unit grid cells in the <em>i</em>-th row of the city grid. Each state is represented by using four numbers 0, 1, 2, and -1. The number 0 indicates that the current unit grid cell is a unit road, that is, an undamaged road. The numbers 1 and 2 indicate that the current unit grid cell is empty and a unit road is constructible with the costs 1 and 2, respectively. The number -1 indicates that the current unit grid cell cannot be used for constructing a road.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line. The line should contain the minimum construction cost that connects roads from the upper and leftmost unit grid cell to the lower and rightmost unit one. When it is impossible to connect roads from the upper and leftmost unit grid cell to the lower and rightmost one, the program should print out -1 on the line.</p></section>
+</section>
+</article>

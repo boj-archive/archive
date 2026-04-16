@@ -1,0 +1,60 @@
+<article data-problem-id="5547" data-locale="ko">
+<h1 data-kind="title">5547. 일루미네이션</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>부유한 집안의 상속자 상근이네 집은 그림과 같이 1미터의 정육각형이 붙어있는 상태이다. 크리스마스가 다가오기 때문에, 여자친구에게 잘 보이기 위해 상근이는 건물의 벽면을 조명으로 장식하려고 한다. 외부에 보이지 않는 부분에 조명을 장식하는 것은 낭비라고 생각했기 때문에, 밖에서 보이는 부분만 장식하려고 한다.</p>
+<p><img alt="" src="./assets/5547/66f83924-bbe4-42ea-8d9c-201db5280cc1.png"/></p>
+<p>위의 그림은 상공에서 본 상근이네 집의 건물 배치이다. 정육각형 안의 숫자는 좌표를 나타낸다. 여기서 회색 정육각형은 건물의 위치이고, 흰색은 건물이 없는 곳이다. 위에서 붉은 색 선으로 표시된 부분이 밖에서 보이는 벽이고, 이 벽에 조명을 장식할 것이다. 벽의 총 길이는 64미터이다.</p>
+<p>상근이네 집의 건물 위치 지도가 주어졌을 때, 조명을 장식할 벽면의 길이의 합을 구하는 프로그램을 작성하시오. 지도의 바깥은 자유롭게 왕래 할 수 있는 곳이고, 인접한 건물 사이는 통과할 수 없다.</p></section>
+<section data-kind="input"><p>첫째 줄에 두 개의 정수 W와 H가 주어진다. (1 ≤ W, H ≤ 100) 다음 H줄에는 상근이네 집의 건물 배치가 주어진다. i+1줄에는 W개의 정수가 공백으로 구분되어 있다. j번째 (1 ≤ j ≤ w) 정수의 좌표는 (j, i)이며, 건물이 있을 때는 1이고, 없을 때는 0이다. 주어지는 입력에는 건물이 적어도 하나 있다.</p>
+<p>지도는 다음과 같은 규칙에 의해 만들어졌다.</p>
+<ul>
+<li>지도의 가장 왼쪽 위에 있는 정육각형의 좌표는 (1,1)이다.</li>
+<li>(x,y)의 오른족에 있는 정육각형의 좌표는 (x+1,y)이다.</li>
+<li>y가 홀수 일 때, 아래쪽에 있는 정육각형의 좌표는 (x,y+1)이다.</li>
+<li>y가 짝수 일 때, 오른쪽 아래에 있는 정육각형의 좌표는 (x,y+1)이다.</li>
+</ul></section>
+<section data-kind="output"><p>조명을 장식하는 벽면의 길이의 합을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 4
+0 1 0 1 0 1 1 1
+0 1 1 0 0 1 0 0
+1 0 1 0 1 1 1 1
+0 1 1 0 1 0 1 0
+</pre>
+<pre data-kind="sample-output">64
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8 5
+0 1 1 1 0 1 1 1
+0 1 0 0 1 1 0 0
+1 0 0 1 1 1 1 1
+0 1 0 1 1 0 1 0
+0 1 1 0 1 1 0 0
+</pre>
+<pre data-kind="sample-output">56
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2011/2012 예선 5번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: lein</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">イルミネーション (Illumination)</h1>
+<section data-kind="description"><p>JOI 社の建物は図のような 1 辺 1 メートルの正六角形をつなぎ合わせた形である．クリスマスが近づいているので，JOI 社では建物の壁面をイルミネーションで飾り付けることにした．ただし，外から見えない部分にイルミネーションを施すのは無駄なので，イルミネーションは外から建物の中を通らずに行くことのできる壁面にのみ飾り付けることにした．</p>
+<p><img alt="" src="./assets/5547/66f83924-bbe4-42ea-8d9c-201db5280cc1.png"/></p>
+<p>図: JOI 社の建物の配置の例</p>
+<p>上の図は上空から見た JOI 社の建物の配置の例である．正六角形内の数字は座標を表す．灰色の正六角形は建物がある場所を表し，白色の正六角形は建物がない場所を表す．この例では，赤の実線で示される部分がイルミネーションで飾り付けを行う壁面となり，その壁面の長さの合計は 64 メートルとなる．</p>
+<p>JOI 社の建物の配置を表す地図が与えられたとき，飾り付けを行う壁面の長さの合計を求めるプログラムを作成せよ．ただし，地図の外側は自由に行き来できるものとし，隣接した建物の間は通ることはできないものとする．</p></section>
+<section data-kind="input"><p>入力ファイルの 1 行目には 2 つの整数 W, H (1 ≦ W ≦ 100，1 ≦ H ≦ 100) が空白を区切りとして書かれている．続く H 行には JOI 社の建物の配置が書かれている．i + 1 行目 (1 ≦ i ≦ H) には W 個の整数が空白を区切りとして書かれており，j 個目 (1 ≦ j ≦ W) の整数は座標 (j, i) の正六角形に建物がある時は 1 であり，ない時は 0 である．また，与えられる入力データには建物が必ず 1 つ以上ある．</p>
+<p>地図は以下の規則によって記述されている．</p>
+<ul>
+<li>地図の最も北の行の最も西の正六角形は座標 (1, 1) である．</li>
+<li>座標 (x, y) の正六角形に隣接する東隣の正六角形は座標 (x + 1, y) である．</li>
+<li>y が奇数の時，座標 (x, y) の正六角形に隣接する南西の正六角形の座標は (x, y + 1) である．</li>
+<li>y が偶数の時，座標 (x, y) の正六角形に隣接する南東の正六角形の座標は (x, y + 1) である．</li>
+</ul></section>
+<section data-kind="output"><p>イルミネーションで飾り付けを行う壁面の長さの合計を 1 行で出力せよ．</p></section>
+<section data-kind="hint"><p>入出力例 1 は問題文中の例に対応しており，イルミネーションで飾り付けを行う壁面の長さの合計は 64 メートルである．</p></section>
+</section>
+</article>

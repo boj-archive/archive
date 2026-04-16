@@ -1,0 +1,54 @@
+<article data-problem-id="3462" data-locale="ko">
+<h1 data-kind="title">3462. 이진 스털링 수</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>n명을 m개의 그룹으로 나누는 방법의 수를 제 2종 스털링 수(Stirling numbers of the second kind)라고 하고, S(n,m)으로 표현한다. S(n,k)는 크기가 n인 집합을 k개의 공집합이 아닌 부분집합으로 나누는 방법의 수와 같다. 예를 들어, n=4, k=2일 때 다음과 같이 나눌 수 있다.</p>
+<ul>
+<li>{1,2,3} ∪ {4}, {1,2,4} ∪ {3}, {1,3,4} ∪ {2}, {2,3,4} ∪ {1}</li>
+<li>{1,2} ∪ {3,4}, {1,3} ∪ {2,4}, {1,4} ∪ {2,3}</li>
+</ul>
+<p>S(n,m)은 다음과 같이 계산할 수 있다.</p>
+<ul>
+<li>S(0,0) = 1</li>
+<li>S(n,0) = 0 (n&gt;0)</li>
+<li>S(0,m) = 0 (m&gt;0)</li>
+<li>S(n,m) = mS(n-1,m) + S(n-1,m-1) (n,m &gt; 0)</li>
+</ul>
+<p>1 ≤ m ≤ n을 만족하는 n과 m이 주어졌을 때, S(n,m)가 짝수이면 0, 홀수이면 1을 출력하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 D가 주어진다. (1 ≤ D ≤ 200) 각 테스트 케이스는 한 줄로 이루어져 있고, n과 m이 공백으로 구분되져 있다. (1 ≤ m ≤ n ≤ 10<sup>9</sup>)</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, S(n,m)이 짝수이면 0, 홀수이면 1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+4 2
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2001 B번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: kcm1700</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Binary Stirling Numbers</h1>
+<section data-kind="description"><p>The Stirling number of the second kind S(n, m) stands for the number of ways to partition a set of n things into m nonempty subsets. For example, there are seven ways to split a four-element set into two parts:</p>
+<ul>
+<li>{1, 2, 3} U {4}, {1, 2, 4} U {3}, {1, 3, 4} U {2}, {2, 3, 4} U {1}</li>
+<li>{1, 2} U {3, 4}, {1, 3} U {2, 4}, {1, 4} U {2, 3}.</li>
+</ul>
+<p>There is a recurrence which allows to compute S(n, m) for all m and n.</p>
+<ul>
+<li>S(0, 0) = 1; S(n, 0) = 0 for n &gt; 0; S(0, m) = 0 for m &gt; 0;</li>
+<li>S(n, m) = m S(n - 1, m) + S(n - 1, m - 1), for n, m &gt; 0.</li>
+</ul>
+<p>Your task is much "easier". Given integers n and m satisfying 1 &lt;= m &lt;= n, compute the parity of S(n, m), i.e. S(n, m) mod 2.</p>
+<p>Example</p>
+<p>S(4, 2) mod 2 = 1.</p>
+<p>Write a program which for each data set:</p>
+<ul>
+<li>reads two positive integers n and m,</li>
+<li>computes S(n, m) mod 2,</li>
+<li>writes the result.</li>
+</ul></section>
+<section data-kind="input"><p>The first line of the input contains exactly one positive integer d equal to the number of data sets, 1 ≤ d ≤ 200. The data sets follow.</p>
+<p>Line i + 1 contains the i-th data set - exactly two integers n<sub>i</sub> and m<sub>i</sub> separated by a single space, 1 ≤ m<sub>i</sub> ≤ n<sub>i</sub> ≤ 10<sup>9</sup>.</p></section>
+<section data-kind="output"><p>The output should consist of exactly d lines, one line for each data set. Line i, 1 ≤ i ≤ d, should contain 0 or 1, the value of S(n<sub>i</sub>, m<sub>i</sub>) mod 2.</p></section>
+</section>
+</article>

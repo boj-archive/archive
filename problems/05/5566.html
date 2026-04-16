@@ -1,0 +1,77 @@
+<article data-problem-id="5566" data-locale="ko">
+<h1 data-kind="title">5566. 주사위 게임</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 혼자 보드 게임을 하고 있다. 이 보드 게임의 보드는 N칸으로 이루어져 있고, 출발점은 1칸, 도착점은 N칸이다. 각 칸에는 지시 사항이 적혀있다. 지시 사항은 말을 얼만큼 이동해야 하는지가 쓰여 있다. </p>
+<p>상근이는 도착점에 도착할 때까지 주사위를 굴려 나온 눈의 수만큼 그 칸으로 이동한다. 이때, 도착한 칸에 쓰여 있는 지시만큼 말을 다시 이동시킨다. 지시 사항으로 이동해서 도착한 칸에 쓰여 있는 지시는 따르지 않는다.</p>
+<p>N칸에 도착했을 때와 그 칸을 넘는 경우도 도착한 것이다.</p>
+<p>상근이가 던졌을 때 나온 주사위의 눈과 보드판의 지시사항이 주어졌을 때, 몇 번 만에 도착하는지 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 N과 M이 주어진다. M은 상근이가 주사위를 던진 횟수이다. (2 ≤ N ≤ 1000, 1 ≤ M ≤ 1000)</p>
+<p>다음 N개 줄에는 -999이상 999이하의 정수가 하나씩 적혀있다. i번째 정수는 i번 칸에 쓰여 있는 지시사항 X이다. 이때, X가 0이면 아무것도 하지 않고 그 자리에 멈춰 있는다. X가 양수인 경우에는 X칸 더 앞으로 진행하는 것을, 음수인 경우에는 |X|칸 뒤로 진행하는 것을 나타낸다.</p>
+<p>다음 M개 줄에는 1이상 6이하의 정수가 주어진다. j번째 정수는 상근이가 주사위를 j번째로 던졌을 때, 나온 눈이다.</p>
+<p>1번 칸과 N번 칸에 쓰여 있는 지시사항은 항상 0이다. 또, 항상 주사위를 M번 이하로 던져서 도착할 수 있다.  또, 1보다 작은 칸으로 이동하라는 지시가 있는 경우도 없다.</p></section>
+<section data-kind="output"><p>주사위를 몇 번 던져서 도착할 수 있는지 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 5
+0
+0
+5
+6
+-3
+8
+1
+8
+-4
+0
+1
+3
+5
+1
+5
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10 10
+0
+-1
+-1
+4
+4
+-5
+0
+1
+-6
+0
+1
+5
+2
+4
+6
+5
+5
+4
+1
+6
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2009/2010 예선 2번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: jh05013</li><li>어색한 표현을 찾은 사람: topology</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">すごろく</h1>
+<section data-kind="description"><p>JOI さんは一人ですごろく遊びをしている． このすごろくには一直線上に N 個のマスがあり，それぞれ移動の指示が書かれている．スタート地点は 1 マス目であり，ゴールはNマス目である． JOI さんはゴールするまで次を繰り返す．</p>
+<p>サイコロを振って出た目の数だけ現在のマスから進み，そのマスの指示に従う． 指示に従って移動した先のマスの指示には従わない．</p>
+<p>ちょうど N マス目に止まる時だけでなく，移動先が N マス目を超える場合もゴールとなる．</p>
+<p>すごろくの盤面と， M 回分のサイコロの出る目が与えられたとき，サイコロを何回振ったところでゴールするかを出力するプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は 1+N+M 行からなる．</p>
+<p>入力の 1 行目には２つの整数 N,M （2 ≦ N ≦ 1000 ，1 ≦ M ≦ 1000 ）が空白を区切りとして書かれている． N はすごろくのマス目の個数を， M は与えられるサイコロの目の個数を表す．</p>
+<p>続く N 行には -999 以上 999 以下の整数が１つずつ書かれている． 1+i 行目 （ 1 ≦ i ≦ N ） の整数は，すごろくの i 番目のマスの指示を表す． 書かれている整数を X とする． X=0 のときは「何もしない」を， X&gt;0 のときは「 X マス進む」を，X&lt;0 のときは「 |X| マス戻る」の指示を表す．ただし， |X| は X の絶対値を表す．</p>
+<p>続く M 行には 1 以上 6 以下の整数が１つずつ書かれており， 1+N+j 行目 （ 1 ≦ j ≦ M ）の数は j 回目に出るサイコロの目を表す．</p>
+<p>ただし， 2 行目と 1+N 行目の数は必ず 0 である． 1 マス目よりも前のマスに移動させる指示が書かれているマスはない． また，どの採点用入力データにおいてもサイコロを振る回数が M 以下でゴールできる．</p></section>
+<section data-kind="output"><p>出力は，サイコロを何回振ったところでゴールするかを表す整数のみを含む 1 行からなる．</p></section>
+</section>
+</article>

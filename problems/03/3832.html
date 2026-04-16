@@ -1,0 +1,61 @@
+<article data-problem-id="3832" data-locale="en">
+<h1 data-kind="title">3832. Company Organization</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You started a company a few years ago and fortunately it has been highly successful. As the growth of the company, you noticed that you need to manage employees in a more organized way, and decided to form several groups and assign employees to them.</p>
+<p>Now, you are planning to form n groups, each of which corresponds to a project in the company. Sometimes you have constraints on members in groups. For example, a group must be a subset of another group because the former group will consist of senior members of the latter group, the members in two groups must be the same because current activities of the two projects are closely related, the members in two groups must not be exactly the same to avoid corruption, two groups cannot have a common employee because of a security reason, and two groups must have a common employee to facilitate collaboration.</p>
+<p>In summary, by letting X<sub>i</sub> (i = 1, . . . , n) be the set of employees assigned to the i-th group, we have five types of constraints as follows.</p>
+<ol>
+<li>X<sub>i</sub> ⊆ X<sub>j</sub></li>
+<li>X<sub>i</sub> = X<sub>j</sub></li>
+<li>X<sub>i</sub> ≠ X<sub>j</sub></li>
+<li>X<sub>i</sub> ∩ X<sub>j</sub> = ∅</li>
+<li>X<sub>i</sub> ∩ X<sub>j</sub> ≠ ∅</li>
+</ol>
+<p>Since you have listed up constraints without considering consistency, it might be the case that you cannot satisfy all the constraints. Constraints are thus ordered according to their priorities, and you now want to know how many constraints of the highest priority can be satisfied.</p>
+<p>You do not have to take ability of employees into consideration. That is, you can assign anyone to any group. Also, you can form groups with no employee. Furthermore, you can hire or fire as many employees as you want if you can satisfy more constraints by doing so.</p>
+<p>For example, suppose that we have the following five constraints on three groups in the order of their priorities, corresponding to the first dataset in the sample input.</p>
+<ol>
+<li>X<sub>2</sub> ⊆ X<sub>1</sub></li>
+<li>X<sub>3</sub> ⊆ X<sub>2</sub></li>
+<li>X<sub>1</sub> ⊆ X<sub>3</sub></li>
+<li>X<sub>1</sub> ≠ X<sub>3</sub></li>
+<li>X3 ⊆ X1</li>
+</ol>
+<p>By assigning the same set of employees to X<sub>1</sub>,X<sub>2</sub>, and X<sub>3</sub>, we can satisfy the first three con- straints. However, no matter how we assign employees to X<sub>1</sub>, X<sub>2</sub>, and X<sub>3</sub>, we cannot satisfy the first four highest priority constraints at the same time. Though we can satisfy the first three constraints and the fifth constraint at the same time, the answer should be three.</p></section>
+<section data-kind="input"><p>The input consists of several datasets. The first line of a dataset consists of two integers n (2 ≤ n ≤ 100) and m (1 ≤ m ≤ 10000), which indicate the number of groups and the number of constraints, respectively. Then, description of m constraints follows. The description of each constraint consists of three integers s(1 ≤ s ≤ 5), i(1 ≤ i ≤ n),and j(1 ≤ j ≤ n, j ≠ i), meaning a constraint of the s-th type imposed on the i-th group and the j-th group. The type number of a constraint is as listed above. The constraints are given in the descending order of priority.</p>
+<p>The input ends with a line containing two zeros.</p></section>
+<section data-kind="output"><p>For each dataset, output the number of constraints of the highest priority satisfiable at the same time.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 5
+1 2 1
+1 3 2
+1 1 3
+3 1 3
+1 3 1
+4 4
+1 2 1
+1 3 2
+1 1 3
+4 1 3
+4 5
+1 2 1
+1 3 2
+1 1 3
+4 1 3
+5 1 3
+2 3
+1 1 2
+2 1 2
+3 1 2
+0 0
+</pre>
+<pre data-kind="sample-output">3
+4
+4
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2012 in Tokyo H번</p></section>
+</article>

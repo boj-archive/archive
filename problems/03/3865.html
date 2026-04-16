@@ -1,0 +1,102 @@
+<article data-problem-id="3865" data-locale="ko">
+<h1 data-kind="title">3865. 학회원</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 Sogang ACM-ICPC Team의 회장이다. 서강대학교 컴퓨터 학생들은 하나 또는 그 이상의 학회에 소속되어 있다. 상근이는 학생들이 어떤 학회에 소속되어 있는지 조사해보려고 한다.</p>
+<p>상근이는 학회원의 정보를 다음과 같이 작성한다. 아래 예시는 sisobus와 weissblume은 icpc의 학회원이라는 뜻이다.</p>
+<pre>
+icpc:weissblume,sisobus.</pre>
+<p>콜론(:)의 앞에는 학회의 이름이 쓰여 있고, 뒤에는 학회원이 주어진다.</p>
+<p>어떤 학회는 모든 회원이 다른 학회에 소속되어 있을 수도 잇다. 따라서, 학회원을 적는 곳에 학회의 이름을 적을 수도 있다.</p>
+<pre>
+slug:sisobus,minhyeok,icpc,exupery.</pre>
+<p>icpc에 소속되어 있는 사람은 slug에도 소속되어 있다는 뜻이다. 즉, slug의 학회원은 아래와 같다.</p>
+<pre>
+slug:sisobus,minhyeok,weissblume,sisobus,exupery.</pre>
+<p>이 경우에 sisobus는 두 번 등장한다. 중복되는 사람의 이름을 하나로 줄이게 되면, 아래와 같이 하나로 줄여서 작성할 수 있다.</p>
+<pre>
+slug:sisobus,minhyeok,weissblume,exupery.</pre>
+<p>학회의 회원 정보가 주어졌을 때, 각 학회의 학회원이 몇 명인지 구하는 프로그램을 작성하시오.</p>
+<p>상근이가 작성하는 방법에는 학회의 이름이 중첩될 수도 있다. 아래 예시에서 one에 소속된 회원은 abckhw 한 명이다.</p>
+<pre>
+one:another.
+another:yetanother.
+yetanother:abckhw.</pre></section>
+<section data-kind="input"><p>입력은 여러 테스트 케이스로 이루어져 있다. 각 테스트 케이스의 첫째 줄에는 학회의 수 n이 주어진다. n은 100을 넘지 않는 양의 정수이다. 다음 n개 줄에는 각 학회의 학회원 정보가 문제에서 설명한 형식으로 주어진다. 콜론(:) 앞은 학회 이름이고, 그 뒤쪽은 회원의 이름이 콤마(,)로 구분되어져 있다. 각 정보의 마지막에는 마침표(.)가 하나 주어진다.</p>
+<p>학회의 이름은 서로 다르다. 학회원 정보에서 주어지는 회원이 학회 이름이 아닌 경우에는 사람의 이름이다.</p>
+<p>입력으로 주어지는 학회 정보에서 순환을 이루는 정보는 없다.</p>
+<p>각 그룹 또는 사람의 이름은 비어있지 않은 문자열이며, 길이가 1과 15 사이이다. 또, 알파벳 소문자로만 이루어져 있다.</p>
+<p>각 학회에 속한, 그룹이나 사람의 수는 1 이상 10 이하이다.</p>
+<p>입력의 마지막 줄에는 0이 하나 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 제일 처음으로 주어지는 학회에 포함되어 있는 회원의 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+development:alice,bob,design,eve.
+design:carol,alice.
+3
+one:another.
+another:yetanother.
+yetanother:dave.
+3
+friends:alice,bob,bestfriends,carol,fran,badcompany.
+bestfriends:eve,alice.
+badcompany:dave,carol.
+5
+a:b,c,d,e.
+b:c,d,e,f.
+c:d,e,f,g.
+d:e,f,g,h.
+e:f,g,h,i.
+4
+aa:bb.
+cc:dd,ee.
+ff:gg.
+bb:cc.
+0
+</pre>
+<pre data-kind="sample-output">4
+1
+6
+4
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2010 in Tokyo A번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: chogahui05, jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Membership Management</h1>
+<section data-kind="description"><p>Peter is a senior manager of Agile Change Management (ACM) Inc., where each employee is a member of one or more task groups. Since ACM is agile, task groups are often reorganized and their members frequently change, so membership management is his constant headache.</p>
+<p>Peter updates the membership information whenever any changes occur: for instance, the following line written by him means that Carol and Alice are the members of the Design Group.</p>
+<pre>design:carol,alice.</pre>
+<p>The name preceding the colon is the group name and the names following it specify its members.</p>
+<p>A smaller task group may be included in a larger one. So, a group name can appear as a member of another group, for instance, as follows.</p>
+<pre>development:alice,bob,design,eve.</pre>
+<p>Simply unfolding the design above gives the following membership speciﬁcation, which is equivalent to the original.</p>
+<pre>development:alice,bob,carol,alice,eve.</pre>
+<p>In this case, however, alice occurs twice. After removing one of the duplicates, we have the following more concise speciﬁcation.</p>
+<pre>development:alice,bob,carol,eve.</pre>
+<p>Your mission in this problem is to write a program that, given group speciﬁcations, identifies group members.</p>
+<p>Note that Peter’s speciﬁcations can include deeply nested groups. In the following, for instance, the group one contains a single member dave.</p>
+<pre>one:another.
+another:yetanother.
+yetanother:dave.</pre></section>
+<section data-kind="input"><p>The input is a sequence of datasets, each being in the following format.</p>
+<pre>
+n
+group<sub>1</sub>:member<sub>1,1</sub>,...,member<sub>1,m1.</sub>
+.
+.
+.
+group<sub>i</sub>:member<sub>i,1</sub>,...,member<sub>i,mi.</sub>
+.
+.
+.
+group<sub>n</sub>:member<sub>n,1</sub>,...,member<sub>n,mn</sub>.</pre>
+<p>The first line contains n, which represents the number of groups and is a positive integer no more than 100. Each of the following n lines contains the membership information of a group: group<sub>i</sub> (1 ≤ i ≤ n) is the name of the i-th task group and is followed by a colon (:) and then the list of its m<sub>i</sub> members that are delimited by a comma (,) and terminated by a period (.).</p>
+<p>Those group names are mutually diﬀerent. Each m<sub>i</sub> (1 ≤ i ≤ n) is between 1 and 10, inclusive. A member is another group name if it is one of group<sub>1</sub>, group<sub>2</sub>, . . . , or group<sub>n</sub>. Otherwise it is an employee name.</p>
+<p>There are no circular (or recursive) definitions of group(s). You may assume that mi member names of a group are mutually diﬀerent.</p>
+<p>Each group or employee name is a non-empty character string of length between 1 and 15, inclusive, and consists of lowercase letters.</p>
+<p>The end of the input is indicated by a line containing a zero.</p></section>
+<section data-kind="output"><p>For each dataset, output the number of employees included in the ﬁrst group of the dataset, that is group<sub>1</sub>, in a line. No extra characters should occur in the output.</p></section>
+</section>
+</article>

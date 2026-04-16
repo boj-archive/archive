@@ -1,0 +1,103 @@
+<article data-problem-id="29981" data-locale="en">
+<h1 data-kind="title">29981. Seif</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>Arheoloogid leidsid merre uppunud laevalt seifi, millel on väga omapärane digitaalne lukk. Luku ekraanil on kaks ühepikkust täisarvu, mis aeg-ajalt muutuvad. Uurijad on märganud, et ekraani oleku muutusi on kolme liiki:</p>
+<ul>
+<li>kummalegi arvule lisandub paremale üks number;</li>
+<li>mõlemal arvul kustub paremalt mingi arv numbreid;</li>
+<li>ekraanile ilmub kolmas arv ja selle kõrvale ühe numbri suurune sisestusväli.</li>
+</ul>
+<p>Uurijatel tekkis hüpotees, et seifi avamiseks tuleb sisestusvälja sisestada kahe suure arvu summast see number, mille positsiooni näitab kolmas arv. Kuna andmed ekraanil muutuvad käsitsi arvutamiseks liiga kiiresti, on nüüd vaja programmi, mis küsimustele vastaks.</p>
+<p>Selle programmi põhikomponent on teek, mis reageerib seifi ekraanil toimuvatele sündmustele. Sinu ülesanne ongi kirjutada teek, mille järgnevaid funktsioone kutsutakse välja kokku $N$ korda:</p>
+<table>
+<tbody>
+<tr>
+<th>Funktsioon</th>
+<th>Kirjeldus</th>
+</tr>
+<tr>
+<td><code>void Add(int f, int s)</code></td>
+<td>Esimesele pikale arvule lisandus paremale number $f$ ja teisele number $s$.</td>
+</tr>
+<tr>
+<td><code>void Del(int k)</code></td>
+<td>Mõlemast pikast arvust kadusid $k$ parempoolset numbrit. Võib eeldada, et selle funktsiooni kasutamise hetkel on suured arvud vähemalt $k$-kohalised. On võimalik, et sellega ei jäänud neisse üldse numbreid.</td>
+</tr>
+<tr>
+<td><code>int Get(int p)</code></td>
+<td>Ekraanile ilmus kolmas arv $p$. Funktsioon peab tagastama kahe pika arvu summas paremalt $p$. kohal oleva numbri. Võib eeldada, et selle funktsiooni kasutamise hetkel on summa vähemalt $p$-kohaline.</td>
+</tr>
+</tbody>
+</table>
+<p>Testimiskeskkonnas on näitefailid, kus vajalikud funktsioonid on juba kirjeldatud ja lahendusena on vaja kirjutada ainult nende realisatsioonid. Lisaks võib lahenduse faili kirjutada ka oma funktsioone. Oma lahenduse oma arvutis testimiseks on ka hindamisprogrammi näide, mille sisendi ja väljundi kirjeldus on toodud allpool (serveris on kasutusel teine hindamisprogramm, mis kontrollib ka lahenduse tagastatud vastuste õigsust). Oma lahenduse oma arvutis kompileerimiseks ja testimiseks:</p>
+<table>
+<tbody>
+<tr>
+<th>Keel</th>
+<th>Lahendus</th>
+<th>Käsurida</th>
+</tr>
+<tr>
+<td>C++</td>
+<td><code>seif.cpp</code></td>
+<td>
+<p><code>g++ -o main main.cpp seif.cpp</code></p>
+<p><code>./main</code></p>
+</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="input"><p>Tekstifaili esimesel real on teegi funktsioonide väljakutsete arv $N$ ($1 \le N \le 10^6$) ja järgmisel $N$ real igaühel ühe väljakutse kirjeldus:</p>
+<ul>
+<li>Rida kujul <code>1</code> $F$ $S$ ($1 \le F \le 9$, $1 \le S \le 9$) tähendab kutset <code>Add(f, s)</code>.</li>
+<li>Rida kujul <code>2</code> $K$ ($1 \le K$) tähendab kutset <code>Del(k)</code>.</li>
+<li>Rida kujul <code>3</code> $P$ ($1 \le P$) tähendab kutset <code>Get(p)</code>.</li>
+</ul></section>
+<section data-kind="output"><p>Tekstifaili väljastatakse hindamisprogrammi ja teegi vahelise suhtluse logi.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+1 1 1
+3 1
+1 3 9
+3 1
+3 2
+</pre>
+<pre data-kind="sample-output">add(1, 1)
+get(1) = 2
+add(3, 9)
+get(1) = 2
+get(2) = 3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10
+1 1 1
+1 2 2
+1 3 3
+3 1
+3 2
+3 3
+2 2
+1 4 6
+3 1
+3 2
+</pre>
+<pre data-kind="sample-output">add(1, 1)
+add(2, 2)
+add(3, 3)
+get(1) = 6
+get(2) = 4
+get(3) = 2
+del(2)
+add(4, 6)
+get(1) = 0
+get(2) = 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2017-18 &gt; First Selection Competition 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

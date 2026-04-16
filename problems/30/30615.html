@@ -1,0 +1,83 @@
+<article data-problem-id="30615" data-locale="en">
+<h1 data-kind="title">30615. Variable Assignments</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Unfortunately, this year, you somehow managed to make your math teacher at school really angry with you. He wants to take his revenge but without raising any suspicion. After some thought, he comes up with a plan: he will hand you a list of very boring math exercises that you'll have to solve during the school's Christmas break...</p>
+<p>So he comes up with the following exercise for you:</p>
+<p>Let x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub> be variables.</p>
+<p>You're given an ordered list of constraints (equations) of the form x<sub>i</sub> = x<sub>j</sub> or x<sub>i</sub> = -x<sub>j</sub>. The constraints are transitive, so if you're given x<sub>i</sub> = x<sub>j</sub> and x<sub>j</sub> = x<sub>k</sub>, then x<sub>i</sub> = x<sub>k</sub> holds true even if not explicitly given in the list.</p>
+<p>Then for each constraint between two variables x<sub>i</sub> and x<sub>j</sub>, you must mark it with:</p>
+<ul>
+<li>The letter N if it's a new constraint, meaning that x<sub>i</sub> and x<sub>j</sub> are so far not constrained in any way (neither directly or transitively).</li>
+<li>The letter E if it's an existing constraint, meaning that no new information is added (the constraint existed either directly or transitively).</li>
+<li>The letter C it's a contradicting constraint, meaning that it's impossible to fulfill the constraint given the previous ones. If you come across a contradiction the exercise ends and you don't mark the rest of the constraints.</li>
+</ul>
+<p>In addition, we consider that a constraint x<sub>i</sub> = x<sub>i</sub> is always existing and a constraint x<sub>i</sub> = -x<sub>i</sub> is always contradicting.</p>
+<p>The exercise is difficult, but your teacher is kind enough to give an example with explanations:</p>
+<p>Let's say we have N = 4 variables and the following M = 7 constraints:</p>
+<ol>
+<li>x<sub>1</sub> = x<sub>2</sub></li>
+<li>x<sub>3</sub> = -x<sub>4</sub></li>
+<li>x<sub>1</sub> = -x<sub>4</sub></li>
+<li>x<sub>1</sub> = x<sub>3</sub></li>
+<li>x<sub>2</sub> = -x<sub>4</sub></li>
+<li>x<sub>2</sub> = -x<sub>3</sub></li>
+<li>x<sub>1</sub> = -x<sub>4</sub></li>
+</ol>
+<p>They're marked as follows:</p>
+<ol>
+<li>Is a new constraint, as x<sub>1</sub> and x<sub>2</sub> weren't bound in any way. (N)</li>
+<li>Is a new constraint, as x<sub>3</sub> and x<sub>4</sub> weren't bound in any way. (N)</li>
+<li>Is a new constraint, as x<sub>1</sub> and x<sub>4</sub> weren't bound in any way. (N)</li>
+<li>Is an existing constraint due to the transitive property from constraints 2 and 3: From x<sub>1</sub> =-x<sub>4</sub> and -x<sub>4</sub> = x<sub>3</sub> we can get x<sub>1</sub> = x<sub>3</sub>. (E)</li>
+<li>Is an existing constraint too, by using transitivity on constraints 1 and 2. (E)</li>
+<li>Is a contradiction, because applying the transitive property at constraints 1 and 4 gives us x<sub>2</sub> = x<sub>3</sub> which cannot hold at the same time with x<sub>2</sub> = -x<sub>3</sub>. (C)</li>
+</ol>
+<p>Since we've reached a contradiction, the exercise stops.</p>
+<p>The only thing that your teacher didn't knew is that you're really good at programming. In order to quickly solve all the exercises and get your time back, you've decided to write a program that automatically solves any instance of this exercise.</p></section>
+<section data-kind="input"><p>The first line of the input contains two integers N and M separated with a single whitespace character (1 ≤ N ≤ 10<sup>6</sup>, 1 ≤ M ≤ 10<sup>6</sup>). N is the number of variables (from x<sub>1</sub> to x<sub>N</sub>). After the first line there are M more lines, each with two integers I and J separated with a whitespace character and with I∈ [1, N] and J∈ [-N, 1]∪ [1, N]. Each (I,J) pair represents a constraint. If J&gt;0 then it represents the constraint x<sub>I</sub> = x<sub>J</sub>. If J&lt;0 then it represents the constraint x<sub>I</sub> = -x<sub>|J|</sub>. Although not necessary for the solution, you can assume that I&lt;|J| holds for all input data if you want.</p></section>
+<section data-kind="output"><p>The output must be K lines, each with a single character which can be either N, E or C. The character at line i in the output is what you mark the i-th constraint of the input. It holds that 1≤ K ≤ N, depending on if there's a contradiction.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 7
+1 2
+3 -4
+1 -4
+1 3
+2 -4
+2 -3
+1 -4
+</pre>
+<pre data-kind="sample-output">N
+N
+N
+E
+E
+C
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 9
+1 1
+2 2
+2 3
+1 3
+1 2
+1 3
+3 4
+1 4
+2 4
+</pre>
+<pre data-kind="sample-output">E
+E
+N
+N
+E
+E
+N
+E
+E
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southeastern European Regional Contest &gt; Greek Collegiate Programming Contest &gt; GRCPC 2023 7번</p></section>
+</article>

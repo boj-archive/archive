@@ -1,0 +1,50 @@
+<article data-problem-id="1215" data-locale="ko">
+<h1 data-kind="title">1215. 잘못 작성한 요세푸스 코드</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>요세푸스 문제는 아래와 같이 풀 수 있다.</p>
+<pre>
+r := 0;
+for i from 1 to n do
+    r := (r + k) mod i;
+return r;</pre>
+<p>하지만 상근이는 코드를 잘못 읽고 아래와 같이 작성했다.</p>
+<pre>
+r := 0;
+for i from 1 to n do
+    r := r + (k mod i);
+return r;</pre>
+<p>n과 k가 주어졌을 때, 상근이의 잘못 작성한 소스를 실행시킨 결과를 출력하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫 줄에 n과 k가 주어진다. (1 ≤ n, k ≤ 10<sup>9</sup>)<br/>
+ </p></section>
+<section data-kind="output"><p>첫째 줄에 주어진 n과 k로 상근이의 잘못 작성한 소스의 결과를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 3
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 2005 J번</p><ul><li>문제를 번역한 사람: author6</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Joseph’s Problem</h1>
+<section data-kind="description"><p>Joseph likes taking part in programming contests. His favorite problem is, of course, Joseph’s problem. It is stated as follows.</p>
+<p>There are n persons numbered from 0 to n − 1 standing in a circle. The person number k, counting from the person number 0, is executed. After that the person number k of the remaining persons is executed, counting from the person after the last executed one. The process continues until only one person is left. This person is a survivor. The problem is, given n and k detect the survivor’s number in the original circle.</p>
+<p>Of course, all of you know the way to solve this problem. The solution is very short, all you need is one cycle:</p>
+<pre>r := 0;
+for i from 1 to n do
+    r := (r + k) mod i;
+return r;</pre>
+<p>Here “x mod y” is the remainder of the division of x by y</p>
+<p>But Joseph is not very smart. He learned the algorithm, but did not learn the reasoning behind it. Thus he has forgotten the details of the algorithm and remembers the solution just approximately.</p>
+<p>He told his friend Andrew about the problem, but claimed that the solution can be found using the following algorithm:</p>
+<pre>r := 0;
+for i from 1 to n do
+    r := r + (k mod i);
+return r;</pre>
+<p>Of course, Andrew pointed out that Joseph was wrong. But calculating the function Joseph described is also very interesting.</p>
+<p>Given n and k, find Σ(k mod i) (i=1...n)</p></section>
+<section data-kind="input"><p>The input ﬁle contains n and k (1 ≤ n, k ≤ 10<sup>9</sup>)</p></section>
+<section data-kind="output"><p>Output the sum requested.</p></section>
+</section>
+</article>

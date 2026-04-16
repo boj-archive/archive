@@ -1,0 +1,101 @@
+<article data-problem-id="18382" data-locale="en">
+<h1 data-kind="title">18382. 2048</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>2048 is a sliding block puzzle game. The game's objective is to slide numbered tiles on a grid to combine them to create a tile with the number 2048. It is played on a 4×4 grid, with numbered tiles that slide smoothly when the player moves them using the four arrow keys. Every turn, a new tile will randomly appear in an empty spot on the board with a value of either 2 or 4. Tiles slide as far as possible in the chosen direction until they are stopped by either another tile or the edge of the grid. If two tiles of the same number collide while moving, they will merge into a tile with the total value of the two tiles that collided. The resulting tile cannot merge with another tile again in the same move. The user's score starts at zero, and is incremented whenever two tiles combine, by the value of the new tile.</p>
+<p>Write a program that takes the current user score, M number of moves and random appeared numbers (and their location on grid) and the current grid values as inputs and print the final score of the user.</p></section>
+<section data-kind="input"><p>First line contains current user score. 0 ≤ S ≤ 500</p>
+<p>Next line contains M next moves. 0 ≤ M ≤ 10</p>
+<ul>
+<li>[move][2|4][at-row][at-column] eg: L200, Left arrow is pressed and then a new 2 is appeared at 0x0</li>
+<li>Move: L for left, U for up, R for right, D for down</li>
+</ul>
+<p>Next line contains current grid content in a flatten string.</p>
+<ul>
+<li>From top left (0x0) to right bottom (3x3)</li>
+<li>Value can be 2,4,8,16,32,64,128,256,512, or 0 (zero indicate empty cell) separated by space.</li>
+</ul></section>
+<section data-kind="output"><p>Print the user score after given moves.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">200
+L213D202R211D210D200D212R410R200D401L212
+0 2 0 0 0 4 0 0 2 8 2 0 8 32 16 2
+</pre>
+<pre data-kind="sample-output">348
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Note the user score is 200</p>
+<p>The below is 2048 grid for the input "0 2 0 0 0 4 0 0 2 8 2 0 8 32 16 2":</p>
+<p><img alt="" src="./assets/18382/d0d12f23-c272-4541-beef-67d5e13526b9"/></p>
+<p>Input moves are: L213,D202,R211,D210,D200,D212,R410,R200,D401,L212</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/18382/56030a60-2687-42c4-b625-68b3fea11ab9"/></td>
+<td><img alt="" src="./assets/18382/2a0592a5-b803-4ee0-b2ce-a038f9d0d2b2"/></td>
+<td><img alt="" src="./assets/18382/0053a677-1f2a-4588-8817-3baeff86bc8a"/></td>
+</tr>
+<tr>
+<td>
+<p>L213:<br/>
+			Left, a new 2 at 1x3<br/>
+			No merge</p>
+</td>
+<td>D202:<br/>
+			Down, a new 2 at 0x2<br/>
+<u><strong>4</strong></u> at 3x3</td>
+<td>R211:<br/>
+			Right, a new 2 at 1x1<br/>
+<u><strong>4</strong></u> at 0x3</td>
+</tr>
+<tr>
+<td><img alt="" src="./assets/18382/4ca6ae5e-7253-474c-be55-53e803f93591"/></td>
+<td><img alt="" src="./assets/18382/2b6ae7d2-37f6-44f2-bb29-00ed62a3622c"/></td>
+<td><img alt="" src="./assets/18382/e090cd79-cde5-48af-8dea-5d89a5159f01"/></td>
+</tr>
+<tr>
+<td>D210:<br/>
+			Down, a new 2 at 1x0<br/>
+<u><strong>8</strong></u> at 1x3, <strong><u>4</u></strong> at 2x1</td>
+<td>D200:<br/>
+			Down, a new 2 at 0x0<br/>
+			No merge</td>
+<td>D212:<br/>
+			Down, a new 2 at 1x2<br/>
+<u><strong>4</strong></u> at 2x0</td>
+</tr>
+<tr>
+<td><img alt="" src="./assets/18382/049dbf8b-098b-4f2a-b2a5-1297601922a3"/></td>
+<td><img alt="" src="./assets/18382/dd97d5dd-65df-4f83-b743-9b1180117ac4"/></td>
+<td><img alt="" src="./assets/18382/d7331da1-f5fe-40dd-ace5-db110a212c97"/></td>
+</tr>
+<tr>
+<td>R410:<br/>
+			Right, a new 4 at 1x0<br/>
+<u><strong>8</strong></u> at 2x1</td>
+<td>R200:<br/>
+			Right, a new 2 at 0x0<br/>
+<u><strong>16</strong></u> at 2x2</td>
+<td>D401:<br/>
+			Down, a new 4 at 0x1<br/>
+<u><strong>32</strong></u> a 3x2</td>
+</tr>
+<tr>
+<td><img alt="" src="./assets/18382/ab1d92ac-9c9a-41f4-8918-19140fd0cc60"/></td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td>L212:<br/>
+			Left, a new 2 at 1x2<br/>
+<u><strong>4</strong></u> at 2x2, <u><strong>64</strong></u> at 3x1</td>
+<td> </td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p>Add the merge scores together: 4 + 4 + 8 + 4 + 4 + 8 + 16 + 32 + 4 + 64 = 148</p>
+<p>Add 148 to starting score: 200 + 148 = 348</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; Afghanistan &gt; Asia-Kabul ICPC Regional Contest 2018 A번</p><ul><li>데이터를 추가한 사람: scvhero</li></ul></section>
+</article>

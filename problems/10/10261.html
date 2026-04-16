@@ -1,0 +1,32 @@
+<article data-problem-id="10261" data-locale="en">
+<h1 data-kind="title">10261. Catalan Square</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/10261/4115a512-e6d0-405a-90f2-0453dc74fa82.png"/>Last weekend you and your friends went to visit the local farmer’s market at the town square. As you were standing around in a circle talking, you couldn’t help overhearing two of your friends musing over what sounded like an interesting problem: They were considering the number of ways in which you could all shake hands, such that everyone in the circle simultaneously shaked hands with one other person, but where no arms crossed each other.</p>
+<p>After a few seconds’ thought you decided to join your two friends, to share (with them) the solution to their problem. “If we are \(2n\) persons”, you said, “pick any particular person, and let that person shake hands with somebody. That person will have to leave an even number of people on each side of the person with whom he/she shakes hands. Of the remaining \(n-1\) pairs of people, he/she can leave zero on the right and \(n-1\) pairs on the left, \(1\) on the right and \(n−2\) pairs on the left, and so on. The pairs remaining on the right and left can independently choose any of the possible non-crossing handshake patterns, so the count \(C_n\) for \(n\) pairs of people is given by:</p>
+<p>\[C_n = C_{n−1}C_0 + C_{n−2}C_1 + \dots + C_1C_{n−2} + C_0C_{n−1}\]</p>
+<p>which, together with the fact that \(C_0 = C_1 = 1\), is just the definition of the Catalan numbers.” By consulting your handy combinatorics book, you find out that there is a much more efficient formula for calculating \(C_n\), namely:</p>
+<p>\[C_n = \frac{\begin{pmatrix} 2n \\ n \end{pmatrix}}{n+1}\]</p>
+<p>After a collective groan from the group, your particularly cheeky friend Val called out “Well, since we are at the town square, why don’t you try to square your Catalan numbers!”. This was met with much rejoicing, while you started to think about how to square the Catalan sequence...</p>
+<p>Let \(C_n\) be the \(n\)th Catalan number as defined above. By regarding the sequence \((C_n)_{n \ge 0}\) of Catalan numbers, we can define a sequence (Sn)n≥0, corresponding to “squaring the Catalan sequence”, by considering the Cauchy product, or discrete convolution, of \((C_n)_{n \ge 0}\) with itself, i.e.,</p>
+<p>\[S_n = \sum_{k=0}^{n}{C_kC_{n-k}}\]</p>
+<p>Your task is to write a program for calculating the number \(S_n\).<sup>1</sup></p>
+<p><sup>1</sup>To see why \((S_n)_{n \ge 0}\) could be said to correspond to the square of the Catalan sequence we could look at Cauchy products of power series. Suppose that \(p(x) = \sum_{n=0}^{\infty } {a_nx^n}\) and \(q(x) = \sum_{n=0}^{\infty }{b_nx^n}\), then \(p(x) \cdot q(x) = \sum_{n=0}^{\infty }{c_nx^n}\) where \(c_n = \sum_{k=0}^{n}{a_kb_{n-k}}\).</p></section>
+<section data-kind="input"><p>The input contains one line containing one non-negative integer: \(n\), with 0 ≤ \(n\) ≤ 5 000.</p></section>
+<section data-kind="output"><p>Output a line containing \(S_n\).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">0
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">59
+</pre>
+<pre data-kind="sample-output">1583850964596120042686772779038896
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Nordic Collegiate Programming Contest &gt; NCPC 2014 C번</p><ul><li>문제를 만든 사람: Tommy Färnqvist</li></ul></section>
+</article>

@@ -1,0 +1,75 @@
+<article data-problem-id="2093" data-locale="ko">
+<h1 data-kind="title">2093. 괄호 제거</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>알파벳 소문자, +, -, *(곱하기), /(나누기), 그리고 괄호로 이루어진 수식을 생각하자. 보다 엄밀하게, 그리고 귀납적으로 다음과 같이 정의할 수 있다.</p>
+<ol>
+<li>알파벳 소문자들은 &lt;문자&gt;이다.</li>
+<li>&lt;항&gt;, &lt;수식&gt;+&lt;항&gt;, &lt;수식&gt;-&lt;항&gt;은 모두 &lt;수식&gt;이다.</li>
+<li>&lt;인자&gt;, &lt;항&gt;*&lt;인자&gt;, &lt;항&gt;/&lt;인자&gt;는 모두 &lt;항&gt;이다.</li>
+<li>&lt;문자&gt;, (&lt;수식&gt;)은 모두 &lt;인자&gt;이다.</li>
+</ol>
+<p>즉, 알파벳 소문자들이 &lt;문자&gt;인 것이고, &lt;수식&gt;에 괄호를 친 것들과 &lt;문자&gt;들이 &lt;인자&gt;인 것이고, &lt;인자&gt;들이 *나 /로 연결된 것들이 &lt;항&gt;인 것이고, &lt;항&gt;들이 +나 -로 연결된 것들이 &lt;수식&gt;인 것이다. 잘 따져보면 우리가 일반적으로 생각하는 수식들이 이 규칙에 꼭 맞게 들어맞는 것을 알 수 있다.</p>
+<p>이러한 수식에서 최대한 많은 괄호를 제거하려 한다. 괄호를 제거하는 규칙들은 다음과 같다.</p>
+<ol>
+<li>A, B가 &lt;수식&gt;인 경우, A+(B)는 A+B로 고칠 수 있다.</li>
+<li>A, B가 &lt;수식&gt;인 경우, A-(B)는 A-C로 고칠 수 있다. C는 B에서 +와 -를 뒤바꿔야 하는 경우들을 뒤바꾼 것이다.</li>
+<li>A, B가 &lt;항&gt;인 경우, A*(B)는 A*B로 고칠 수 있다.</li>
+<li>A, B가 &lt;항&gt;인 경우, A/(B)는 A/C로 고칠 수 있다. C는 B에서 *와 /를 뒤바꿔야 하는 경우들을 뒤바꾼 것이다.</li>
+</ol>
+<p>각 경우의 예제들은 다음과 같다.</p>
+<ol>
+<li>a-g/h+(b+c-d+e*(f+h-i))는 a-g/h+b+c-d+e*(f+h-i)로 고칠 수 있다.</li>
+<li>a-g/h-(b+c-d+e*(f+h-i))는 a-g/h-b-c+d-e*(f+h-i)로 고칠 수 있다.</li>
+<li>x/(y+z)*(a*(b-c)/d/(e/f))는 x/(y+z)*a*(b-c)/d/(e/f)로 고칠 수 있다.</li>
+<li>x/(y+z)/(a*(b-c)/d/(e/f))는 x/(y+z)/a/(b-c)*d*(e/f)로 고칠 수 있다.</li>
+</ol>
+<p>당신은 이런 규칙들을 최대한 많이 적용하여, 최소 개수의 괄호만을 남기려고 한다. 수식이 주어졌을 때, 최소 개수의 괄호만 남아있는 수식을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 길이가 1,000을 넘지 않는 수식이 공백 없이 주어진다.</p></section>
+<section data-kind="output"><p>첫째 줄에 최소 개수의 괄호만 남아있는 수식을 공백 없이 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">((a-b)-(c-d)-(z*z*g/f)/(p*(t))*((y-u)))
+</pre>
+<pre data-kind="sample-output">a-b-c+d-z*z*g/f/p/t*(y-u)
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 2005 B번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Brackets Removal</h1>
+<section data-kind="description"><p>Let us consider arithmetic expressions that consist of variables denoted by lower-case letters “a” to “z”; four binary arithmetic operations: addition (“+”), subtraction (“−”), multiplication (“*”), and division (“/”); opening (“(”) and closing (“)”) round brackets. The normal order of precedence is used — multiplication and division have the highest precedence, addition and subtraction have the lowest precedence. Operations of the same precedence are evaluated from left to right (for example a − b + c = (a − b) + c).</p>
+<p>Thus, the grammar for the expressions is the following:</p>
+<pre>
+&lt;expression&gt; → &lt;term&gt; | &lt;expression&gt; + &lt;term&gt; | &lt;expression&gt; − &lt;term&gt;
+      &lt;term&gt; → &lt;factor&gt; | &lt;term&gt; * &lt;factor&gt; | &lt;term&gt; / &lt;factor&gt;
+    &lt;factor&gt; → &lt;variable&gt; | (&lt;expression&gt;)
+  &lt;variable&gt; → a | b | . . . | z
+</pre>
+<p>Your task is to rewrite the given expression so that its semantics is not changed, but the resulting expression has the minimal number of round brackets.</p>
+<p>You can remove any excessive brackets that do not change the order of evaluation, for example</p>
+<p><code>(a + b) + (c) ⇒ a + b + c</code></p>
+<p><code>(a * b)/(c) ⇒ a * b/c,</code></p>
+<p>and you can rewrite expressions using the following rules:</p>
+<ul>
+<li>If A and B are arbitrary expressions, you can change A + (B) to A + B, for example</li>
+</ul>
+<p><code>a − g/h + (b + c − d + e * (f + h − i)) ⇒ a − g/h + b + c − d + e * (f + h − i).</code></p>
+<ul>
+<li>If A and B are arbitrary expressions, you can change A − (B) to A − B' where B' is obtained from B by replacing all top-level “+” operations to “−” operations and vice versa, for example</li>
+</ul>
+<p><code>a − g/h − (b + c − d + e * (f + h − i)) ⇒ a − g/h − b − c + d − e * (f + h − i)).</code></p>
+<ul>
+<li>If A and B are arbitrary terms, you can change A * (B) to A * B, for example</li>
+</ul>
+<p><code>x/(y + z) * (a * (b − c)/d/(e/f)) ⇒ x/(y + z) * a * (b − c)/d/(e/f).</code></p>
+<ul>
+<li>If A and B are arbitrary terms, you can change A/(B) to A/B', where B' is obtained from B by replacing all top-level “*” operations to “/” operations and vice versa, for example</li>
+</ul>
+<p><code>x/(y + z)/(a * (b − c)/d/(e/f)) ⇒ x/(y + z)/a/(b − c) * d * (e/f).</code></p>
+<p>You can think about these transformations as ones that only use “+” and “*” associativity, the fact that “−” is the reverse operation to “+”, “/” is the reverse operation to “*”, and nothing else.</p>
+<p>You can apply the described transformations and remove excessive brackets as many times as you need to get the expression with the minimal number of round brackets.</p>
+<p> </p></section>
+<section data-kind="input"><p>The input file contains a single line with the expression. Expression does not have any leading, trailing, or inner spaces and consists of at most 1000 characters.</p></section>
+<section data-kind="output"><p>Write to the output file a single line with the same expression that is rewritten with the minimal number of round brackets. Do not write any spaces.</p></section>
+</section>
+</article>

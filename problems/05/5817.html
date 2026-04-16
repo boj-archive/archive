@@ -1,0 +1,69 @@
+<article data-problem-id="5817" data-locale="ko">
+<h1 data-kind="title">5817. 고통받는 난쟁이들</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>옛날 옛적, 일곱 언덕과 일곱 바다를 건너 작은 마을이 있었어요. 백설공주는 놀고 먹고 자다가 일어나서 문명 5, 리그 오브 레전드, 풋볼 매니저를 하다가 다시 자는 난쟁이들 N명과 살고 있었어요. 계속되는 이런 생활에 진저리가 난 백설공주는 난쟁이들에게 고통을 주기로 결심했고, 체육 수업을 빙자한 얼차려를 주기로 했답니다!</p>
+<p>수업이 시작할 때, 난쟁이들은 키가 큰 순서로 한 줄로 서 있어야 돼요. 신기하게도 난쟁이들 중 키가 같은 사람은 한 명도 없었고, 정확하게 1, 2, ... , Ncm의 키를 가지고 있었어요. 하지만, 난쟁이들의 머리는 계속되는 트롤링으로 인해 피폐해져 있었고, 자기들끼리 키를 비교해 한 줄로 설만큼의 지능조차 없었답니다. 그래서 백설공주는 다음 명령을 통해 난쟁이들을 조종하기로 했어요.</p>
+<ul>
+<li>1 X Y -- X번째 위치와 Y번째 위치에 있는 난쟁이 둘이 위치를 바꾸도록 합니다.또 백설공주는 다음 명령으로 난쟁이들이 줄 서있는 순서를 살펴봅니다.</li>
+</ul>
+<p>또 백설공주는 다음 명령으로 난쟁이들이 제대로 서 있는지를 확인해요.</p>
+<ul>
+<li>2 A B -- A, A+1, ..., Bcm의 키를 가진 난쟁이들이 모두 이웃해 서 있는지 확인합니다(꼭 A, A+1, ..., B 순서일 필요는 없습니다).</li>
+</ul>
+<p>멍청한 난쟁이들이 백설공주가 시키는대로 잘 따르게 도와줘 더 이상 백설공주가 화나지 않게 해주세요!</p></section>
+<section data-kind="input"><p>입력의 첫 번째 줄에 난쟁이들의 인원수 N과 백설공주가 명령하는 횟수 M이 주어집니다.(2 ≤ N ≤ 200 000, 2 ≤ M ≤ 200 000).</p>
+<p>다음 줄에는 난쟁이들이 처음에 서 있는 순서를 나타내는 N개의 자연수가 주어집니다(자연수의 범위는 1부터 N까지이며, 한 숫자는 한번만 주어집니다).</p>
+<p>다음 M개의 줄에는 백설공주의 명령이 주어지는데, </p>
+<p>"1 X Y" (1 ≤ X, Y ≤N, X ≠ Y) 또는</p>
+<p>“2 A B” (1 ≤ A ≤ B ≤ N) 꼴로 주어지고 그 의미는 위에서 설명한 바와 같습니다.</p></section>
+<section data-kind="output"><p>출력엔 2번째 형태의 백설공주의 명령에 대한 대답을 "YES"나 "NO"로 한 줄에 한번씩 출력합니다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 3
+2 4 1 3 5
+2 2 5
+1 3 1
+2 2 5
+</pre>
+<pre data-kind="sample-output">NO
+YES
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7 7
+4 7 3 5 1 2 6
+2 1 7
+1 3 7
+2 4 6
+2 4 7
+2 1 4
+1 1 4
+2 1 4
+</pre>
+<pre data-kind="sample-output">YES
+NO
+YES
+NO
+YES
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2013 &gt; Croatian Olympiad in Informatics 2013 3번</p><ul><li>문제를 번역한 사람: wwiiiii</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">SNJEGULJICA</h1>
+<section data-kind="description"><p>In a small village beyond seven hills and seven seas, Snow White lives together with N dwarves who spend all their time eating and playing League of Legends. Snow White wants to put an end to this, so she has organized gym classes for them. </p>
+<p>At the beginning of each class, the dwarves must stand in line, ordered by their height. For the purposes of this task, assume that the dwarves have heights 1, 2, ..., N (each exactly once). However, the dwarves' intelligence has somewhat deteriorated from the unhealthy lifestyle, so they are incapable of ordering themselves by height. That's why Snow White helps them by issuing commands of the form: </p>
+<ul>
+<li>1 X Y -- dwarves at positions X and Y in the line must switch places. </li>
+</ul>
+<p>She also checks their ordering by issuing queries of the form: </p>
+<ul>
+<li>2 A B -- do dwarves with heights A, A+1, ..., B (not necessarily in that order) occupy a contiguous subsequence of the current line? </li>
+</ul>
+<p>Help the doofus dwarves follow Snow White's instructions and respond to her queries. </p></section>
+<section data-kind="input"><p>The first line of input contains the two positive integers N and M, the number of dwarves and the number of Snow White's requests, respectively (2 ≤ N ≤ 200 000, 2 ≤ M ≤ 200 000). </p>
+<p>The following line contains N space-separated positive integers from 1 to N, each exactly once, representing the initial arrangement of the dwarves. </p>
+<p>Each of the following M lines contains a single Snow White's request, of the form "1 X Y" (1 ≤ X, Y ≤N, X ≠ Y) or “2 A B” (1 ≤ A ≤ B ≤ N), as described in the problem statement. </p></section>
+<section data-kind="output"><p>The output must contain one line for each request of type 2, containing the reply to the query, either “YES” or “NO”. </p></section>
+</section>
+</article>

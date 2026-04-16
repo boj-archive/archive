@@ -1,0 +1,55 @@
+<article data-problem-id="3732" data-locale="en">
+<h1 data-kind="title">3732. Proof Generator</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A logical formula has the syntax shown in figure 1(a), where a variable stands for a truth value, the formula (<code>+ F<sub>1</sub>...F<sub>n</sub></code>) stands for the logical disjunction of the formulae <code>F<sub>i</sub></code>, (<code>* F<sub>1</sub>...Fn</code>) denotes the logical conjunction of the formulae <code>F<sub>i</sub></code>, and <code>~F</code> is the negation of <code>F</code>. If a formula has the particular syntax given in figure 1(b) we say that the formula is in the ACM Normal Form (ACMNF).</p>
+<pre>
+&lt;formula&gt;::= &lt;variable&gt; | ~&lt;formula&gt; | (+&lt;formulae&gt;) | (*&lt;formulae&gt;)
+&lt;variable&gt;::= a lower case letter from the English alphabet
+&lt;formulae&gt;::= &lt;formula&gt; | &lt;formula&gt;&lt;formulae&gt;</pre>
+<p>figure 1(a). The general syntax of a formula</p>
+<pre>
+&lt;ACMNF_formula&gt;::= &lt;term&gt; | (+&lt;terms&gt;)
+&lt;term&gt;::= &lt;literal&gt; | (*&lt;literals&gt;)
+&lt;terms&gt;::= &lt;term&gt;&lt;term&gt; | &lt;term&gt;&lt;terms&gt;
+&lt;literal&gt;::= &lt;variable&gt; | ~&lt;variable&gt;
+&lt;literals&gt;::= &lt;literal&gt;&lt;literal&gt; | &lt;literal&gt;&lt;literals&gt;
+&lt;variable&gt;::= a lower case letter from the English alphabet</pre>
+<p>Figure 1(b). The ACMNF syntax of a formula</p>
+<p>A formula is converted to ACMNF using the rewriting rules given below, where <code>F</code> represents a formula, <code>S</code> stands for a non empty sequence of formulae, and <code>s</code> and <code>s'</code> denote possibly empty sequences of formulae. Applying a rewriting rule <code>q→r</code> on a formula <code>F</code> means to substitute by <code>r</code> a part of <code>F</code> that matches the pattern <code>q</code>, as in shown figure 2. The conversion terminates when no rewriting rule can be applied. The conversion terminates for any formula, and the result is unique regardless which rules are applied on which parts of the formula and in which order.</p>
+<ol>
+<li><code>~~F→F</code></li>
+<li><code>~(*FS)→(+~F~(*S))</code></li>
+<li><code>~(+FS)→(*~F~(+S))</code></li>
+<li><code>(+F)→F</code></li>
+<li><code>(+s(+S)s')→(+sSs')</code></li>
+<li><code>(*F)→F</code></li>
+<li><code>(*s(*S)s')→(*sSs')</code></li>
+<li><code>(*s(+FS)s')→(+(*sFs')(*s(+S)s'))</code></li>
+</ol>
+<pre>
+(+(*(+~(*ab)) <u>(+~a)</u> )c)    -4→
+(+(*(+ <u>~(*ab)</u> )~a)c)       -2→
+(+(* (+(+~a~ <u>(*b)</u> ))~a)c)  -6→
+(+(* <u>(+(+~a~b))</u> ~a)c)      -4 or 5→
+(+ (*(+~a~b)~a) c)         -8→
+(+(+(*~a~a)(* <u>(+~b)</u> ~a))c) -4→
+<u>(+(+(*~a~a)(*~b~a))c)</u>      -5→
+(+(*~a~a)(*~b~a)c)</pre>
+<p>Figure 2. Converting a formula to ACMNF</p>
+<p>A set of axioms is represented as a list (<code>V<sub>1</sub> V<sub>2</sub> ... V<sub>n</sub></code>) of variables that are true. A variable that is not in the list is false. A proof of a formula <sub>F</sub> according to a set of axioms <code>A</code> is a term from the ACMNF of <code>F</code> such that the term is true according to <code>A</code>. For instance, the terms <code>(*~a~a)</code> and <code>c</code> are the proofs of the formula <code>(+(*(+~(*ab))(+~a))c)</code> according to the axioms <code>(bc)</code>.</p>
+<p>The problem is to code a proof generator that for a given formula <code>F</code>, a set of axioms <code>A</code>, and a number <code>k</code> outputs the next <code>k</code> proofs of <code>F</code> in the order in which they appear in the ACMNF of <code>F</code>. If the proofs are exhausted, the generator continues from the first proof of <code>F</code>. For example, generating the first proof of the formula <code>(+(*(+~(*ab))(+~a))c)</code> according to the axioms <code>(bc)</code> yields <code>(*~a~a)</code>. Generating three more proofs produces <code>c</code>, <code>(*~a~a)</code>, and <code>c</code>. If the ACMNF of a formula contains similar terms, as in the last example in figure 3, these terms are considered distinct.</p>
+<p>Write a proof generator that reads sets of data from the standard input. The content of a data set is <code>F A k<sub>1</sub> ... k<sub>n</sub> 0</code>, <code>n&gt;0</code>, where <code>F</code> is a formula, <code>A</code> is a set of axioms, and <code>k<sub>1</sub> ... k<sub>n</sub></code> are long integers different than 0. For each <code>k<sub>i</sub></code>, <code>i=1,n</code>, the program generates the next |k<sub><code>i</code></sub>| proofs of <sub>F</sub> and, if <code>k<sub>i</sub>&gt;0</code>, prints these proofs on the standard output. Each printed proof starts from the beginning of a line and there are no white spaces between the characters of the proof. The generated proofs are not printed if <code>k<sub>i</sub>&lt;0</code>. White spaces are used freely in the input. A formula has at most 500 characters and a ACMNF term is at most 80 characters long, not counting white spaces. The input data terminate with an end of file, and are correct.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">(+(*(+~(*ab))(+~a))c)
+(bc)  -3 1 1 0
+(+~x~y~y) () -2 1 0
+</pre>
+<pre data-kind="sample-output">c
+(*~a~a)
+~y
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southeastern European Regional Contest &gt; SEERC 2010 I번</p></section>
+</article>

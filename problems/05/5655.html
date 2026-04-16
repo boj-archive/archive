@@ -1,0 +1,40 @@
+<article data-problem-id="5655" data-locale="ko">
+<h1 data-kind="title">5655. 평점</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>아이폰 앱스토어에는 사용자들이 앱에 평점을 매길 수 있는 기능이 있다. 사용자는 별 한 개부터 다섯 개까지 평점을 매길 수 있다. 이러한 사용자의 평점이 모이면, 앱스토어는 그림과 같은 사용자 평점의 평균을 보여준다.</p>
+<p>예를 들어, 사용자 세 명이 별 3개, 4개, 4개를 평가했으면, 평균 평점은 (3+4+4)/3 = 3.67 (소수점 셋째 자리에서 반올림) 이 된다.</p>
+<p><img alt="" src="./assets/5655/068c943d-11fe-4a9a-b5e9-62215c7c27e6.png"/></p>
+<p>위의 그림과 같이 총 126명이 평점을 매겼다면, 평균 평점은 \(\frac{53 \times 5+18 \times 4+ 11 \times 3 + 16 \times 2 + 28 \times 1}{126}=3.4126984\) (소수점 여덟째 자리에서 반올림) 이 된다.</p>
+<p>상근이는 앱을 만들 때 마다 자신의 앱을 평가한 사람의 수와 각각의 별을 평가한 사람의 수, 평균 평점을 소수점 n(0 &lt; n &lt; 9)자리까지 데이터베이스에 저장해놨다. 어느 날, 선영이는 상근이의 데이터베이스를 해킹했고, 평균 평점을 제외한 모든 정보를 삭제해버렸다.</p>
+<p>남은 정보는 평균 평점 뿐이다. 이 정보를 이용해서 그러한 평균 평점을 만들려면 최소 몇 명이 앱을 평가해야 하는지를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 줄로 이루어져 있다. (최대 2000줄) 각 줄은 음이 아닌 소수점 v (1 ≤ v ≤ 5)가 주어진다. v는 소수점 최소 한 자리, 최대 여덟 자리이다. v은 n자리 바로 다음 자리에서 반올림한 값이다.</p>
+<p>입력의 마지막 줄에는 음수가 주어진다.</p></section>
+<section data-kind="output"><p>입력으로 주어지는 평균 평점마다 그러한 평균 평점을 만들기 위해 최소 몇 명이 필요한지 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1.15
+4.56316411
+4.56316
+3.67
+3.66
+-1.00
+</pre>
+<pre data-kind="sample-output">Case 1: 13
+Case 2: 847
+Case 3: 190
+Case 4: 3
+Case 5: 29
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; 2009 ACM-ICPC Asia Phuket Regional Programming Contest D번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Rating Hazard</h1>
+<section data-kind="description"><p>A very important aspect of web portals is customer reviews. The customers can rate any product in the web portal. Generally, a customer can rate a product from one star to five star. Based on the rating of all the customers the average customer rating for a product is shown. Look at the figure on the left to get a clear idea. For example if three customers rate a product as 3 star, 4 star and 4 star respectively then the average rating will be (3+4+4)/3 = 3.67 (Rounded to two digits after the decimal point). In the figure on the below 126 customers have rated a product and 53, 18, 11, 16 and 28 customers have rated the product as 5 star, 4 star, 3 star, 2 star and 1 star respectively. So the average rating is: \(\frac{53 \times 5+18 \times 4+ 11 \times 3 + 16 \times 2 + 28 \times 1}{126}=3.41269841\) (Rounded to eight digits after the decimal point).</p>
+<p><img alt="" src="./assets/5655/068c943d-11fe-4a9a-b5e9-62215c7c27e6.png"/></p>
+<p>Most web portals display the total number of people who have rated the product (As more people rates the product the more reliable the rating is) but do not display the numeric value of the average rating. In the web portal of warzone (A renowned web portal) the total number of customers that have rated a product (In the figure above the total 126 customers have rated the product) and the average rating is stored in two different tables. The average rating is stored, rounded to n (0&lt;n&lt;9) digits after the decimal point so its value is not always the exact average value. Unfortunately, the table that stored the total number of people that rated different products somehow got corrupted. All information available in the database now is the average rating (rounded to at most eight digits after the decimal point). They do not want to lose the huge number of customer ratings they have received throughout 10-15 years but also they cannot cheat with their customers by guessing the number of raters or voters. So from the average rating they want to determine the minimum possible number of people that rated that product. You have to help them find it out by writing a program.</p></section>
+<section data-kind="input"><p>The input can contain up to 2000 lines of inputs. Each line contains a non-negative floating point number v (1 ≤ v ≤ 5). This number will have minimum one digit and maximum eight digits after the decimal point. If this number has n digits after the decimal point then you have to assume that the value of the average is given rounded to n digits after the decimal point.</p>
+<p>Input is terminated by a line containing a negative number.</p></section>
+<section data-kind="output"><p>For each line of input produce one line of output. This line contains the serial of output followed by an integer T which denotes the minimum number of voter that is required for this average rating. </p></section>
+</section>
+</article>

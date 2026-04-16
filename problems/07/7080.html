@@ -1,0 +1,52 @@
+<article data-problem-id="7080" data-locale="en">
+<h1 data-kind="title">7080. A New Beginning</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>An extreme solar eruption has heated the Earth, causing a monstrous cataclysm. Tectonic plates are floating freely along the Earth’s mantle; earthquakes with unseen magnitudes are causing metropolises to collapse to the ground; mountains are inundated by gigantic tsunamis; countries are turning to oceans of lava and volcanic dust.</p>
+<p>It’s 21 December 2012 and your only chance to save yourself and your family from the apocalypse is to reach the government ships in the Himalayas – the modern arks that will save mankind. You have an airplane that flies with constant speed and a map with all standing airports. Unfortunately, not all pairs of airports are connected – enormous clouds of volcanic dust are blocking some of the routes, while other airports are too far away from each other. Furthermore, not all airports have fuel available – some of them have nothing left but the naked roads – and there you can’t refuel the aircraft. And since all means of navigation are destroyed, the only possible path between two airports is the shortest one. And on top of all, due to atmospheric instability and dramatic changes of air density, the fuel efficiency of the engines varies between flights. Thus the fuel consumption is also different. The good new is that you know between which airports it is possible to fly and the amount of fuel it would cost, and also where you can refuel. All you have to do is find a way to get from your airport to the airport in the Himalayas as fast as possible. Write a program that computes the minimum amount of time required to achieve that task, given the coordinates of each airport and whether it has fuel, the fuel tank capacity of the airplane, the speed of the airplane, which pairs of airports are connected by a potential flight and how much fuel does each flight require. </p></section>
+<section data-kind="input"><p>The first line of the standard input consists of four integers: N, M, V and C – the number of airports, the number of pairs of connected airports, the constant speed of the aircraft and the fuel tank capacity, respectively. The next N lines give information about airports. Airports are represented by points in 3-dimensional space and all of them lie on the surface of the Earth whose center is at the origin - (0,0,0). The i-th of these lines consists of three real numbers and a Boolean: X<sub>i</sub>, Y<sub>i</sub>, Z<sub>i</sub> and R<sub>i</sub> – the coordinates of the i-th airport and whether you can refuel in it (R<sub>i</sub> = 1 means you can, R<sub>i</sub> = 0 means you can’t). The next M lines give information about potential flights. Each pair of connected airports is unordered, i.e. a flight from A to B has the same properties as a flight from B to A. The k-th of these lines consists of three integers: A<sub>k</sub>, B<sub>k</sub> and F<sub>k</sub>, denoting a potential flight from airport A<sub>k</sub> to airport B<sub>k</sub> (consequently from B<sub>k</sub> to A<sub>k</sub> as well) that requires an amount of fuel equal to F<sub>k</sub> (in either direction). The last line consists of integers S and T – the first and the last airport in your route. </p></section>
+<section data-kind="output"><p>The only line of the standard output must be one real number representing the minimum time required to get from airport S to airport T. An answer is considered correct if it differs from the author’s by no more than 10<sup>-4</sup>. If a route cannot be found and you are doomed, just print 0 (zero on one line). </p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≤ N ≤ 1000 – number of airports. Integer.</li>
+<li>1 ≤ M ≤ 10000 – number of possible flights. Integer.</li>
+<li>1 ≤ V ≤ 1000 – airplane’s constant speed. Real number with up to 3 digits to the right of the decimal point.</li>
+<li>1 ≤ C ≤ 1000 – fuel tank capacity of airplane. Integer.</li>
+<li>-100 ≤ X<sub>i</sub>, Y<sub>i</sub>, Z<sub>i</sub> ≤ 100 – coordinates of i-th airport. Real numbers with up to 18 digits to the right of the decimal point. Besides, X<sub>i</sub><sup>2</sup> + Y<sub>i</sub><sup>2</sup> + Z<sub>i</sub><sup>2</sup> is constant for all i, i.e. all airports will be the same distance from the Earth’s center in a given test case.</li>
+<li>1 ≤ (number of airports where you can refuel) ≤ 20</li>
+<li>(The Earth’s radius) ≥ 1. Integer. </li>
+<li>1 ≤ A<sub>k</sub>, B<sub>k</sub> ≤ N – airports in k-th potential flight. Different integers. Each (unordered) pair will appear at most once in the input.</li>
+<li>1 ≤ F<sub>k</sub> ≤ C – amount of fuel used up by the airplane in k-th potential flight. Integer. Notes</li>
+<li>A direct route (flight) between two airports is the shortest arc on the sphere representing the Earth’s surface that connects them. Even if there is more than one such arc, it is only the distance that matters.</li>
+<li>No potential flight will be shorter than 10<sup>-6</sup>.</li>
+<li>Due to precision errors, the distance from the Earth’s center could slightly differ for different airports. However, the absolute difference between the distance and the Earth’s radius will be no more than 10<sup>-10</sup> and thus the correctness of an algorithm won’t be affected in any way if all airports are considered to be lying strictly on Earth’s surface.</li>
+<li>R<sub>s</sub> = 1, i.e. the fuel tank of the airplane is always full in the beginning. Also, each time an airport with fuel is visited, the tank is again filled up.</li>
+<li>The time required for landing, refueling, flying off and accelerating is negligibly small and is considered 0 (zero).</li>
+<li>Potential flights between airports are completely independent. If the arc representing a flight from A to B happens to pass through C, this doesn’t mean that there’s a potential flight between A and C, nor between B</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 9 2.5 9
+0.0 5.0 0.0 1
+0.0 0.0 -5.0 0
+0.0 -5.0 0.0 0
+0.0 0.0 5.0 0
+3.0 4.0 0.0 0
+4.0 3.0 0.0 1
+1 2 5
+2 3 8
+1 4 5
+4 3 5
+1 5 1
+5 6 9
+5 2 1
+2 6 2
+6 4 4
+1 3
+</pre>
+<pre data-kind="sample-output">12.5663706144
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/7080/fc82baa7-a999-43e5-91a0-3162ad632b7e.png"/></p>
+<p>Earth’s radius is 5. The airplane’s speed is 2.5 and the fuel tank capacity is 9. We want to get from 1 to 3. In the picture, potential flights are represented by black arcs, airport numbers are inside the squares and fuel consumption is noted beside the corresponding arcs. Points where we can refuel have a white dot in the middle. Obviously, we can’t simply use the direct routes 1-2-3 and 1-4-3: their fuel consumption is 13 and 10, respectively, which is more than the tank capacity. In fact, all routes use up an amount of fuel more than 9 so our only chance is to refuel in airport 6. There are three possible routes to it: 1-2-6, 1-4-6 and 1-5-2-6. The first two are obviously the shorter ones (flights 1-2, 5-2, 2-6, 1-4 and 4-6 require an equal amount of time). After we fill up the tank in 6, if we go to 2 we still won’t be able to continue to 3 – we’ll be short fuel with one unit. The only route is through 4 and although we’ll have no fuel when we reach 3, we will be saved. To sum up, the optimal routes are 1-2-6-4-3 and 1-4-6-4-3. They are both represented by four 90-degree arcs, which makes their total length equal to Earth’s equator, or 2πR. Consequently, the time required to travel that distance is 2πR/V ≈ 12,566370614359172953850573533118. </p></section>
+<section data-kind="source"><p>Olympiad &gt; Balkan Olympiad in Informatics &gt; BOI 2009 1번</p></section>
+</article>

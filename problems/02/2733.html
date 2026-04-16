@@ -1,0 +1,94 @@
+<article data-problem-id="2733" data-locale="ko">
+<h1 data-kind="title">2733. Brainf*ck</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Brainf*ck은 Urban Müller가 1993년에 만든 프로그래밍 언어이다. 그의 목적은 역사상 가장 작은 튜링 완전 언어(Turing -complete language)의 컴파일러를 만드는 것이었다.위키백과에는 다음과 같은 설명이 적혀져 있다. (designed to challenge and amuse programmers, and was not made to be suitable for practical use)</p>
+<p>이 언어는 0으로 초기화 된 크기가 32768바이트인 바이트 배열, 배열의 맨 첫 바이트를 가리키는 포인터를 가지고 있다.</p>
+<p>다음과 같이 7가지 명령어를 가지고 있으며, 각 명령어는 문자 1글자이다. (원래 8가지 명령어를 가지고 있지만, 문제를 위해 하나를 지웠다)</p>
+<ul>
+<li><code>&gt;</code>: 포인터를 증가시킨다. 만약, 포인터 값이 32767이면 0이된다.</li>
+<li><code>&lt;</code>: 포인터를 감소시킨다. 만약, 포인터 값이 0이면 32767이 된다.</li>
+<li><code>+</code>: 포인터가 가리키는 값을 증가시킨다. 255를 증가시키면 0이 된다.</li>
+<li><code>-</code>: 포인터가 가리키는 값을 감소시킨다. 0을 감소시키면 255가 된다.</li>
+<li><code>.</code>: 포인터가 가리키는 값을 ASCII문자로 출력한다.</li>
+<li><code>[</code>: 포인터가 가리키는 값이 0이면, 짝이 되는 뒤쪽의 ]로 이동한다.</li>
+<li><code>]</code>: 포인터가 가리키는 값이 0이 아니면, 짝이되는 앞쪽의 [로 이동한다.</li>
+</ul>
+<p>Brainf*ck 프로그램이 주어졌을 때, 이 프로그램의 출력을 출력하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 프로그램의 개수 T(1 ≤ T ≤ 100)가 주어진다. 각 프로그램은 한줄 또는 그 이상으로 구성되어 있으며, <code>end</code>만 적혀있는 줄로 끝난다. 프로그램에 올바르지 않은 문자 (<code>&lt;&gt;+-.[]</code>)가 있다면, 이는 무시하고 넘어가야 한다. <code>%</code>는 주석을 의미하며, <code>%</code>가 나온 뒤에 나오는 해당 줄의 문자는 모두 무시한다. 프로그램의 최대 명령어 개수는 128,000이다.</p></section>
+<section data-kind="output"><p>각 프로그램의 결과를 다음과 같이 출력한다. 첫째 줄에 <code>PROGRAM #n</code>을 출력한다. <code>n</code>은 프로그램 번호이다. (첫 번째 프로그램부터 차례대로 1이고, 1 ≤ <code>n</code> ≤ N이다). 둘째 줄에는 프로그램의 결과를 출력한다. 만약 <code>[</code>나 <code>]</code>가 짝이 맞지 않을 대는 <code>COMPILE ERROR</code>를 출력하면 된다. 출력에서 여러 줄을 출력할 수도 있다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+++++++++[&gt;+++++++++ % hello-world.
+&lt;-]&gt;.&lt;+++++[&gt;++++++&lt;-]&gt;-.+++++++..
++++.&lt;++++++++[&gt;&gt;++++&lt;&lt;-]&gt;&gt;.&lt;&lt;++++[&gt;
+------&lt;-]&gt;.&lt;++++[&gt;++++++&lt;-]&gt;.+++.
+------.--------.&gt;+.
+end
++++[&gt;+++++++[.
+end
+%% Print alphabet, A-Z.
++ + + + + +++++++++++++++++++++&gt;
+++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++
++&lt; [ &gt;.+&lt;- ]
+end
+</pre>
+<pre data-kind="sample-output">PROGRAM #1:
+Hello World!
+PROGRAM #2:
+COMPILE ERROR
+PROGRAM #3:
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2005 Greater New York Programming Contest E번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>데이터를 추가한 사람: hun3555, timeslump</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">brainf*ck</h1>
+<section data-kind="description"><p>brainf*ck is the ungodly creation of Urban Müller, whose goal was apparently to create a Turing-complete language for which he could write the smallest compiler ever. http://en.wikipedia.org defines it as “a computer programming language designed to challenge and amuse programmers, and is not suitable for practical use. Its name has been variously euphemized, as in brainf*ck.” </p>
+<p>A brainf*ck program has an implicit byte pointer, called “the pointer”, which is free to move around within an array of 32768 bytes, initially all set to zero. The pointer itself is initialized to point to the beginning of this array. </p>
+<p>The brainf*ck programming language consists of seven commands, each of which is represented as a single character. Note: “Industry standard” brainf*ck actually has eight commands, but for the purposes of this problem one command was intentionally omitted. </p>
+<table>
+<thead>
+<tr>
+<th>COMMAND</th>
+<th>OPERATION</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&gt;</td>
+<td>Increment the pointer. Incrementing a pointer value of 32767 results in a pointer value of 0.</td>
+</tr>
+<tr>
+<td>&lt;</td>
+<td>Decrement the pointer. Decrementing a pointer value of 0 results in a pointer value of 32767.</td>
+</tr>
+<tr>
+<td>+</td>
+<td>Increment the byte at the pointer. Incrementing the byte value 255 results in the byte value 0.</td>
+</tr>
+<tr>
+<td>-</td>
+<td>Decrement the byte at the pointer. Decrementing the byte value 0 results in the byte value 255.</td>
+</tr>
+<tr>
+<td>.</td>
+<td>Output the character whose ASCII value is the byte at the pointer</td>
+</tr>
+<tr>
+<td>[</td>
+<td>Jump forward past the matching ] if the byte at the pointer is zero.</td>
+</tr>
+<tr>
+<td>]</td>
+<td>Jump backward to the matching [ unless the byte at the pointer is zero.</td>
+</tr>
+</tbody>
+</table>
+<p>For this problem, you will write a program that reads in, parses and executes a brainf*ck program. </p></section>
+<section data-kind="input"><p>The first line of input contains an integer N,(1 &lt;= N &lt;= 100), which is the number of brainf*ck programs that follow. Each program consists of one or more lines of brainf*ck commands ending with a line that consists of the word “end”. Your program should ignore any illegal characters (I.E. any character not in the set: &lt;&gt;+=.[]), If a percent sign (%) is encountered during parsing, the remainder of the line should be discarded. This constitutes a comment. The maximum number of commands in a brainf*ck program is 128000. </p></section>
+<section data-kind="output"><p>For each brainf*ck program, your program should output the text “PROGRAM #n:” on a single line (where n is the program number: 1 &lt;= n &lt;= N), followed by the output generated by the brainf*ck program, followed by a single newline character. The only possible parsing error that can occur is if there is an unmatched [ or ] in the brainf*ck program. If your program encounters such an error, it should simply print COMPILE ERROR instead of executing the program. All brainf*ck programs will use no more than the specified 32768 bytes of memory. </p></section>
+</section>
+</article>

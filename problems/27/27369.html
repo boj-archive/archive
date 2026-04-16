@@ -1,0 +1,82 @@
+<article data-problem-id="27369" data-locale="en">
+<h1 data-kind="title">27369. Arboras</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Roxanne the mage, after countless hours researching ancient arcana, has decided to go to the local cafe to relax. When she arrived at the old cafe, she saw a strange structure on the wall called an <em>arboras</em> (or tree). Formally, it’s a collection of $N$ vertices numbered with consecutive non-negative integers, where vertex 0 is the root, and all other vertices have a unique parent (vertex $v$ has parent $p_v$). Since the cafe is run by mages and programmers collectively, the <em>arboras</em> (or tree) is drawn with the root at the top.</p>
+<p>The mage is intrigued by this structure, and she decides to pour some magic coffee into one of the vertices. If the coffee is poured into vertex $u$, then it will flow downwards, through the subtree rooted at vertex $u$. Since it is magic coffee, it doesn’t flow randomly: it occupies the <em>longest chain</em> it can possibly occupy, within the subtree rooted at $u$, <strong>while passing through the vertex</strong> $u$. The amount of coffee lost when pouring is proportional to the length of the chain the coffee occupies. Roxanne denotes this amount as $r_u$. Note that individual edges of the tree might have different lengths.</p>
+<p>Roxanne is interested in the amount of coffee she would lose if she poured it in all the vertices of the tree, that is, the sum of $r_u$ over all vertices $u$ of the tree. This is not difficult to compute at first, but then the programmers decide to challenge her, and <strong>increase</strong> the length of certain edges $Q$ times. Can you help Roxanne find the total length of all the chains occupied by the coffee if poured into all vertices, initially and after each of the $Q$ updates? Beware! She needs the answers <strong>modulo</strong> $10^9 + 7$.</p></section>
+<section data-kind="input"><p>The first line contains integer $N$, the number of vertices.</p>
+<p>The second line contains $N − 1$ integers: $p_1, p_2, \dots , p_{N−1}$, where $p_v$ is the parent of vertex $v$, while vertex $0$ is the root.</p>
+<p>The third line contains $N − 1$ integers: $d_1, d_2, \dots , d_{N−1}$, where $d_v$ is the length of the edge between vertices $v$ and $p_v$.</p>
+<p>The fourth line contains $Q$, the number of updates.</p>
+<p>Each of the next $Q$ lines contain two integers $v_i$ and $add_i$, representing the $i$<sup>th</sup> update: the length of the edge between vertices $v_i$ and $p_{v_i}$ is increased by $add_i$.</p></section>
+<section data-kind="output"><p>Print $Q + 1$ lines: on the $i + 1$<sup>th</sup> line you should print the answer after the $i$<sup>th</sup> update. On the first line you should print the answer before any updates.</p>
+<p>All answers must be printed <strong>modulo</strong> $10^9 + 7$.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 ≤ N ≤ 100\,000$</li>
+<li>$1 ≤ Q ≤ 100\,000$</li>
+<li>$1 ≤ d_i ≤ 100\,000\,000$ for all $1 ≤ i ≤ N − 1$</li>
+<li>$0 ≤ p_i &lt; i$</li>
+<li>$1 ≤ add_i ≤ 10^9$ for all $1 ≤ i ≤ Q$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+0 0 1 1
+0 0 0 0
+10
+1 2
+2 2
+3 2
+4 2
+4 1
+3 1
+2 1
+1 1
+4 1000
+2 1000
+</pre>
+<pre data-kind="sample-output">0
+2
+4
+8
+10
+12
+13
+14
+15
+2015
+3015
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (11 Points)</h3>
+<ul>
+<li>$1 ≤ N ≤ 1\,000$</li>
+<li>$1 ≤ Q ≤ 1\,000$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (13 Points)</h3>
+<ul>
+<li>The height of the tree is at most $50$.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3 (31 Points)</h3>
+<ul>
+<li>$d_i = 100\,000\,000$ for all $1 ≤ i ≤ N − 1$</li>
+<li>$add_i = 1$ for all $1 ≤ i ≤ Q$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>Subtask 4 (45 Points)</h3>
+<ul>
+<li>No additional constraints.</li>
+</ul>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Romanian Master of Informatics &gt; Romanian Master of Informatics 2020 6번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

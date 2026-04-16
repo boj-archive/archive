@@ -1,0 +1,57 @@
+<article data-problem-id="4566" data-locale="en">
+<h1 data-kind="title">4566. Is the Name of This Problem</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The philosopher Willard Van Orman Quine (1908–2000) described a novel method of constructing a sentence in order to illustrate the contradictions that can arise from self-reference. This operation takes as input a single phrase and produces a sentence from that phrase. (The author Douglas R. Hofstadter refers to this process as to Quine a phrase.) We can define the Quine operation like so:</p>
+<pre>
+Quine(A) = "A" A
+</pre>
+<p>In other words, if A is a phrase, then Quine(A) is A enclosed in quotes ("), followed by a space, followed by A. For example:</p>
+<pre>
+Quine(HELLO WORLD) = "HELLO WORLD" HELLO WORLD
+</pre>
+<p>Below are some other examples of sentences that can be created by the Quine operation. Note that Quining allows sentences to be indirectly self-referential, such as the last sentence below.</p>
+<pre>
+"IS A SENTENCE FRAGMENT" IS A SENTENCE FRAGMENT
+"IS THE NAME OF THIS PROBLEM" IS THE NAME OF THIS PROBLEM
+"YIELDS FALSEHOOD WHEN QUINED" YIELDS FALSEHOOD WHEN QUINED
+</pre>
+<p>Your goal for this problem is to take a sentence and decide whether the sentence is the result of a Quine operation.</p></section>
+<section data-kind="input"><p>The input will consist of a sequence of sentences, one sentence per line, ending with a line that has the single word, <strong><code>END</code></strong>. Each sentence will contain only uppercase letters, spaces, and quotation marks. Each sentence will contain between 1 and 80 characters and will not have any leading, trailing, or consecutive spaces.</p>
+<p>You must decide whether each sentence is the result of a Quine operation. To be a Quine, a sentence must match the following pattern <em>exactly</em>:</p>
+<ol>
+<li>A quotation mark</li>
+<li>Any nonempty sequence of letters and spaces (call this phrase A)</li>
+<li>A quotation mark</li>
+<li>A space</li>
+<li>Phrase A—exactly as it appeared in (2)</li>
+</ol>
+<p>If it matches this pattern, the sentence is a Quine of the phrase A. Note that phrase A must contain the exact same sequence of characters both times it appears.</p></section>
+<section data-kind="output"><p>There will be one line of output for each sentence in the data set. If the sentence is the result of a Quine operation, your output should be of the form, <code>Quine(A)</code>, where A is the phrase to Quine to create the sentence.</p>
+<p>If the sentence is not the result of a Quine operation, your output should be the phrase, <strong><code>not a quine</code></strong>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">&quot;HELLO WORLD&quot; HELLO WORLD
+&quot;IS A SENTENCE FRAGMENT&quot; IS A SENTENCE FRAGMENT
+&quot;IS THE NAME OF THIS PROBLEM&quot; IS THE NAME OF THIS PROBLEM
+&quot;YIELDS FALSEHOOD WHEN QUINED&quot; YIELDS FALSEHOOD WHEN QUINED
+&quot;HELLO&quot; I SAID
+WHAT ABOUT &quot;WHAT ABOUT&quot;
+&quot; NO EXTRA SPACES &quot; NO EXTRA SPACES
+&quot;NO&quot;QUOTES&quot; NO&quot;QUOTES
+&quot;&quot;
+END
+</pre>
+<pre data-kind="sample-output">Quine(HELLO WORLD)
+Quine(IS A SENTENCE FRAGMENT)
+Quine(IS THE NAME OF THIS PROBLEM)
+Quine(YIELDS FALSEHOOD WHEN QUINED)
+not a quine
+not a quine
+not a quine
+not a quine
+not a quine
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2012 Mid-Central Regional Programming Contest D번</p></section>
+</article>

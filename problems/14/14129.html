@@ -1,0 +1,50 @@
+<article data-problem-id="14129" data-locale="pl">
+<h1 data-kind="title">14129. Kugle</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mirko i Slavko idu u četvrti razred gimnazije i bore se za titulu najboljeg matematičara u školi. Osim matematike Mirko se još u slobodno vrijeme bavi informatikom, a Slavko fizikom. Kako su obojica imala sto posto riješene sve ispite iz matematike tokom školske godine, profesorica im je odlučila zadati jedan težak zadatak, a onaj tko ponudi precizniji odgovor nosit će titulu najboljeg matematičara škole. Zadatak je sljedeći:</p>
+<p>Dana je ploča sa R redaka i S stupaca (R*S polja), takva da su središta susjednih polja povezana ulegnućima kako je prikazano na slici, a ispod nekih polja se nalazi i magnet. Na ploču se postave dvije kugle (A i B) koje se kreću na sljedeći način:</p>
+<ul>
+<li>Kugle se kreću samo po ulegnućima. Potrebna je jedna sekunda kako bi kugla ulegnućem došla od središta jednog polja do središta susjednog polja.</li>
+<li>Kugla A je staklena kugla koja se svake sekunde s bilo kojeg polja na ploči nasumično pomakne po nekom ulegnuću na susjedno polje. Jednako je vjerojatno da će otići u bilo kojem smjeru.</li>
+<li>Kugla B u sebi ima magnet koji se odbija od drugih magneta postavljenih ispod odreñenih polja na ploči. Ta kugla se svake sekunde s bilo kojeg polja na ploči pomakne ulegnućem na susjedno polje u onom smjeru u kojem uopće nema magneta. Ako u svakom smjeru postoji magnet, tada se pomiče u onom smjeru u kojem je prvi magnet najdalji. Ako ima više ravnopravnih smjerova, jednako je vjerojatno da će otići u bilo kojem od njih. </li>
+</ul>
+<p><img alt="" src="./assets/14129/930c7f26-d041-4ad2-ae1c-2f9f7377740f.png"/></p>
+<p>Na slici je prikazan primjer ploče sa tri retka i tri stupca. Ispod sivih polja nalazi se magnet, a slovima su označene početne pozicije kugli. Ako su magneti i kugle rasporeñene kao na slici, koliko je vjerojatno da će se u prvih 10 sekundi kugle sudariti, tj. pomaknuti se u istoj sekundi na isto polje ili se sresti na ulegnuću?</p>
+<p>Slavko je odlučio zadatak riješiti mjerenjem, tako da 1000 puta postavi kugle A i B (u mjerenju koristi plastične umjesto staklenih) na odgovarajuća polja prethodno pripremljene ploče i pričeka 10 sekundi te utvrditi u koliko mjerenja bi se kugle sudarile. Vjerojatnost sudara je izračunao tako da broj slučaja kad se kugle sudare unutar zadanog vremena podijeli sa ukupnim brojem slučaja. Za njegovo rješenje je čuo Mirko, ali on zna da metodom pokušaja i mjerenja neće dobiti dovoljno precizan odgovor te je odlučio napisati program koji će mu dati vrlo precizan odgovor (na 4 decimale) i time osigurati titulu najboljeg matematičara.</p>
+<p>Napišite i Vi program poput Mirka i zaradite još jedan bod na natjecanju. </p></section>
+<section data-kind="input"><p>U prvom retku nalaze se tri broja R, S i T. R predstavlja broj redova ploče, S broj stupaca (2 R, S ≤ 10), a T broj sekundi koliko se kugle kreću (1 ≤ T ≤ 1000).</p>
+<p>U drugom redu se nalaze četiri broja (Ar, As, Br, Bs) koja predstavljaju početne pozicije kugli A i B (1 ≤ A<sub>r</sub>, B<sub>r</sub> ≤ R, 1 ≤ A<sub>s</sub>, B<sub>s</sub> ≤ S).</p>
+<p>U sljedećih R redova nalazi se po S znakova. Znak ’P’ predstavlja polje bez magneta, a znak 'M' polje s magnetom. </p></section>
+<section data-kind="output"><p>U prvi i jedini red ispišite vjerojatnost sudara kugli u danom periodu.</p>
+<p>Vjerojatnost je realan broj izmeñu 0 i 1. Dozvoljeno je apsolutno odstupanje za 0.0001 od točnog rješenja. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 2 1
+1 1 1 2
+PP
+MP
+</pre>
+<pre data-kind="sample-output">0.25
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 3 1
+1 1 1 3
+PPP
+PPM
+</pre>
+<pre data-kind="sample-output">0.5
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 2 2
+1 1 2 2
+PP
+PP
+</pre>
+<pre data-kind="sample-output">.75
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; The Croatian Programming Contest &gt; CPC 2010 B번</p></section>
+</article>

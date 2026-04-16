@@ -1,0 +1,111 @@
+<article data-problem-id="2768" data-locale="ko">
+<h1 data-kind="title">2768. 세금 계산</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>칼리가 살던 곳의 문명은 우리의 문명과는 다르지만 그 곳도 정부, 기업, 기술을 가지고 있었다. 가장 큰 차이는 세율의 결정 방법이었다. 그들은 흥정하는 것을 좋아했기 때문에 세율도 흥정으로 결정하였다. </p>
+<p>세금 계약을 작성할 때, 정부 관료들과 흥정하기 위해 수도로 가야한다. 계약에는 시작일, 만기일, 세율에 관한 내용이 있다. (부기 때문에 만기일은 항상 마지막달의 15일이다.) 계약 마지막 달과 새 계약이 시작하기 전 동안의 짧은 세금이 없는 기간을 즐기는 것은 칼리 가족의 전통이다. 이 기간 역시 흥정을 할 때이기도 하다.</p>
+<p>칼리가 살던 곳은 매우 번영하고 인구가 많아서 정부 관료들은 업무가 매우 많았다. 세금 흥정 거래가 성사되면 관료들은 속기로 써서 일이 진행될 수 있도록 전달한다. 이 속기 노트를 컴퓨터로 입력하려면 XML 형식으로 전환되어야 한다. 때때로 노트가 완성된 게 아니라 세금 계약을 하러 다시 수도로 사람이 불려오기도 했다. 이 일련의 과정은 굉장히 비효율적이지만 이 방식은 이 곳 사람들이 하던 방식이고, 그 방법을 바꿀 생각이 없다.</p>
+<p>노트를 XML 형식으로 바꾸는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러개의 데이터 세트로 구성되어 있으며, 각 세트는 한 줄로 구성되어 있다.</p>
+<p>각 줄은 3개의 정보로 구성되어 있다.</p>
+<ol>
+<li>세율
+	<ul>
+<li>세율은 숫자 뒤에 %가 붙어있다. (예 5%)</li>
+<li>소수점이 없다.</li>
+<li>세율은 분수가 될 수 있지만 분모는 2,4,8 중에 하나이다.</li>
+<li>세율은 분자가 분모보다 작다.</li>
+</ul>
+</li>
+<li>계약 종료 날짜
+	<ul>
+<li>계약이 끝나는 달과 연도의 두자리로 들어온다. 두 숫자는 붙어서 들어오거나 하이픈으로 연결되어 있다. 예를 들어, 12-05 또는 1205는 05년 12월 15일을 뜻한다.</li>
+</ul>
+</li>
+<li>계약 시작 날짜
+	<ul>
+<li>종료 날짜와 마찬가지 형식이며, 현재 날짜보다 이후로 간주한다.</li>
+</ul>
+</li>
+</ol>
+<p>3개의 정보는 0개 이상의 공백으로 구분되어 있다.</p>
+<p>달력은 우리와 같이 12개의 달로 구성되어 있지만, 모든 달은 31일까지 있다.</p>
+<p>최고 세율은 99.875%이다.</p></section>
+<section data-kind="output"><p>각 데이터 세트에 대해 들여쓰기를 올바르게 한 XML을 출력한다. (들여쓰기 하나는 4개의 공백)</p>
+<pre>
+&lt;Kalii Index=N&gt;
+    &lt;startdate&gt;&lt;start date)&lt;/startdate&gt;
+    &lt;rate&gt;(tax rate)&lt;/rate&gt;
+    &lt;enddate&gt;(end date)&lt;/enddate&gt;
+&lt;/Kalii&gt;</pre>
+<p>N은 데이터 세트 번호이며, (start date)는 시작일, (tax rate)는 세율, (end date)는 종료일을 뜻한다.</p>
+<p>데이터가 잘못되었거나 모호하여 출력할 수 없으면</p>
+<p><code>&lt;Kalii Index=N&gt;BAD INPUT&lt;/Kalii&gt;</code> 라고 출력한다. (N은 데이터 세트 번호)</p>
+<p>시작일은 DDMMMYY 형태이며, 종료일은 15MMMYY이다.</p>
+<p>DD는 01-31, MMM은 JAN,FEB,MAR,APR,MAY,JUN,JUL,AUG,SEP,OCT,NOV,DEC로 구성되어 있다. YY는 00-99로 구성되어 있다.</p>
+<p>세율은 소수점 3자리까지 정확해야 한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">25/850812-31
+6%     02110122
+6.75% 2-11 4-23
+</pre>
+<pre data-kind="sample-output">&lt;Kalii Index=1&gt;
+    &lt;startdate&gt;31DEC03&lt;/startdate&gt;
+    &lt;rate&gt;2.625&lt;/rate&gt;
+    &lt;enddate&gt;15MAY08&lt;/enddate&gt;
+&lt;/Kalii&gt;
+&lt;Kalii Index=2&gt;
+    &lt;startdate&gt;22JAN04&lt;/startdate&gt;
+    &lt;rate&gt;6.000&lt;/rate&gt;
+    &lt;enddate&gt;15FEB11&lt;/enddate&gt;
+&lt;/Kalii&gt;
+&lt;Kalii Index=3&gt;BAD DATA&lt;/Kalii&gt;
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2003 Greater New York Programming Contest D번</p><ul><li>문제를 번역한 사람: baekjoon, exupery</li><li>문제의 오타를 찾은 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Taxation With Representation Overdone</h1>
+<section data-kind="description"><p>In the land of Kalii lived a civilization not unlike our own. They had government, business, and technology. The only major difference was how tax rates were decided. You see, the people of Kalii loved to haggle. They haggled over everything including what percentage of their income went to the government coffers. When a Kalii family’s tax contract was up they had to travel to the capital to haggle with government officals and hammer out a new deal. The contract would have a start date, an end date (for bookkeeping purposes the end day was always the 15th of the end month), and a tax rate. It was also traditional for a Kalii family to enjoy a short time period of tax free living between the end of their last contract and the start of the new one. This time period was a point to haggle over as well.</p>
+<p>The land of Kalii was prosperous and very populous and, as a consequence, government officials were often overwhelmed with work. When a deal was agreed upon with a family, the officials would quickly write it down in shorthand and send it off to be processed. These scribbled notes had to be converted to XML format to be entered into their computer system. Sometimes the scribble was inconclusive and the family would have to be recalled to the capital for another round of haggling. This entire process was very inefficient but it was the way the people of Kalii had always done it and they were not about to change anytime soon.</p>
+<p>Your job is to convert the scribblings of the officials into XML format.</p></section>
+<section data-kind="input"><p>Input consists of multiple datasets, one per line. Each correct line contains three pieces of information:</p>
+<ol>
+<li>Tax rate
+	<ul>
+<li>A tax rate always has a ‘%’ after it if it is a whole number (i.e. 5%).</li>
+<li>A tax rate never has a decimal point in it.</li>
+<li>A tax rate may contain a fraction but its denominator must only be a 2, 4, or 8.</li>
+<li>A tax rate must have a numerator that is less than its denominator.</li>
+</ul>
+</li>
+<li>Contract End Date
+	<ul>
+<li>A contract end date is a numerical representation of the month (one or two digits) and the last two digits of the year. The month and year may be separated by a single hyphen (i.e. 12-05 or 1205 would refer to 15DEC05).</li>
+</ul>
+</li>
+<li>Contract Start Date
+	<ul>
+<li>A contract start date is a numerical representation of the month (one or two digits) and a two-digit day of the month. The month and day may be separated by a single hyphen (i.e. 12-05 or 1205 would refer to 05DEC03).</li>
+<li>A contract start date must start on or after the current date. For example, the current year is 2003. If the start date is 305 it is assumed that the year the contract starts will be 2004.
+		<ul>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<p>Note: There may be 0 or more spaces between each of the three fields.<br/>
+Note: The Kalii calendar consists of the twelve months familiar to you, but all months have 31 days.<br/>
+Note: The maximum tax rate is 99.875%</p></section>
+<section data-kind="output"><p>For each data set, print the correctly indented XML (4 spaces per indent level):</p>
+<pre>
+&lt;Kalii Index=N&gt;
+    &lt;startdate&gt;(start date)&lt;/startdate&gt;
+    &lt;rate&gt;(tax rate)&lt;/rate&gt;
+    &lt;enddate&gt;(end date)&lt;/enddate&gt;
+&lt;/Kalii&gt;</pre>
+<p>N should be replaced by the data set number, (start date) by the start date, (tax rate) by the tax rate, and (end date) by the end date. If no output could be computed because of either bad or ambiguous data, simply print &lt;Kalii Index=N &gt;BAD INPUT&lt;/Kalii&gt;, where N should be replaced by the data set number.</p>
+<p>Note: The format for the start date is DDMMMYY. The format for the end date is 15MMMYY. Where DD is the zero-padded day of month (01-31), MMM is the month in upper-case letters (JAN, FEB, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC), and YY is the zero-padded last 2 digits of the year (00-99).</p>
+<p>Note: The tax rate should be accurate to 3 decimal places.</p></section>
+</section>
+</article>

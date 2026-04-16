@@ -1,0 +1,45 @@
+<article data-problem-id="1642" data-locale="ko">
+<h1 data-kind="title">1642. 딱따구리</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>강원도 횡성에는 엄청나게 큰 나무 두 개가 마주보고 있다. 이 나무의 기둥에는 수많은 구멍들이 있고, 수많은 딱따구리들이 이 구멍에서 서식하기 위해 몰려들었다. 하나의 구멍에는 한 마리의 딱따구리만이 서식할 수 있고 비어있는 구멍도 있을 수 있다. 이들 중 몇몇 두 딱따구리는 친밀한 관계를 유지하여 이들의 서식지를 왔다 갔다 한다. 하지만 딱따구리는 워낙 빨리 이동하기 때문에 충돌의 위험을 줄이기 위해 몇몇 규칙으로 딱따구리의 서식지를 배정하려 한다.</p>
+<ol>
+<li>딱따구리의 이동경로는 직선이다.</li>
+<li>친밀한 관계를 가지는 두 딱따구리는 서로 다른 나무에 서식하고 있어야한다.</li>
+<li>친밀한 관계를 가지는 딱따구리의 서식지를 연결하는 선분끼리 교차하면 안 된다. 단, 끝점 즉 서식지는 공유해도 상관없다</li>
+</ol>
+<p>딱따구리는 가능한 한 낮은 곳에 위치한 구멍에서 서식하기를 원한다. 또한 각각의 나무에 있는 구멍의 수는 딱따구리의 수보다 크다. 문제는 이러한 조건을 만족하는 서식지 배정의 가짓수를 구하는 것이다.</p></section>
+<section data-kind="input"><p>첫째 줄에 새들의 숫자를 나타내는 N(1 ≤ N ≤ 1,000,000), 친밀한 관계를 유지하는 딱따구리 쌍의 수를 나타내는 M(1 ≤ M ≤ 10,000,000), 결과를 나눌 제수 K(1 ≤ K ≤ 2,000,000)가 공백으로 구분되어 주어진다. 새들은 1번부터 N번까지 번호가 붙여져 있고 두 번째 줄부터 M+1번째 줄까지 각 줄에 친밀한 관계를 가지는 딱따구리의 번호가 공백으로 구분되어 주어진다.</p></section>
+<section data-kind="output"><p>첫째 줄에 서식지 배정의 가짓수 R을 K로 나눈 나머지를 출력한다. 서식지를 배정할 수 없는 경우는 0을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2 10
+1 2
+1 3
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" height="392" src="./assets/1642/24742795-dff8-453b-b771-aa40e281b74c.PNG" width="422"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 2004/2005 &gt; Stage 3 1번</p><ul><li>문제를 번역한 사람: author6</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Hollows</h1>
+<section data-kind="description"><p>There are two extremely high trees in Byteotia, and each of them has many hollows scooped out in its trunk, one under another. Once upon a time  very fast birds decided to inhabit the hollows. Some of them know each other and therefore would like to be able to pay one another visits in their hollows. The birds fly very fast and always along a straight line. In order to avoid the danger of collision they decided to quarter in a way that:</p>
+<ul>
+<li>each two birds that would like to pay themselves visits live in different trees, and</li>
+<li>for each two pairs of familiar birds, the segments connecting the hollows of the familiar birds do not intersect (they may, however, have a common endpoint).</li>
+</ul>
+<p>In addition, the birds would like to live as low as possible. So in each tree they inhabit a certain number of lower hollows. There are more hollows in each tree than there are birds in whole.</p>
+<p>It is well-known that birds have very small brains. That's why they have asked you - a respected ornithologist - to help them find out in how many ways they can quarter in the hollows.</p>
+<p>Write a programme that:</p>
+<ul>
+<li>reads from the standard input the description of acquaintanceship between the birds,</li>
+<li>calculates in how many ways can the birds be quartered in the trees, satisfying the above constraints,</li>
+<li>writes the result to the standard output.</li>
+</ul></section>
+<section data-kind="input"><p>In the first line of the standard input there are three integers written n, m and k, denoting respectively: the number of birds, the number of distinct pairs of birds knowing each other and the number that is to be used when giving result (see: Output), 2 ≤ n ≤ 1 000 000, 1 ≤ m ≤ 10 000 000, 2 ≤ k ≤ 2 000 000. The birds are numbered from 1 to n. In the following m lines the pairs of birds knowing each other are given, one per line. In the line no. i+1 two integers a<sub>i</sub> and b<sub>i</sub>, separated by a single space, are written (1 ≤ a<sub>i</sub>, b<sub>i</sub> ≤ n, a<sub>i</sub> ≠ b<sub>i</sub>). These are the numbers of the familiar birds. Each (unordered) pair of familiar birds is given exactly once.</p>
+<p> </p></section>
+<section data-kind="output"><p>Let r denote the number of distinct quarterings of birds satisfying the given constraints. Your programme should write one integer in the first line of the standard output: the remainder of division of r by k. If no quartering exists the correct result is 0.</p></section>
+<section data-kind="hint"><p><img alt="" src="./assets/1642/95defe9d-1279-423f-9061-ff1cd802f5de.gif"/></p></section>
+</section>
+</article>

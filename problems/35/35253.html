@@ -1,0 +1,40 @@
+<article data-problem-id="35253" data-locale="en">
+<h1 data-kind="title">35253. Power Grid</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A city consists of a rectangular $N \times M$ grid of blocks. Each block $(i, j)$ has some unknown power consumption $A_{i, j}$. Some of the city blocks house power stations, while some might have no buildings in them at all, so it's possible that $A_{i, j}$ is positive, negative or even zero.</p>
+<p>Previously the city lived in an era of almost unlimited free energy thanks to cheap solar power, but after an incident involving the collisions of millions of Internet-providing satellites resulted in only half of all sunlight being able to reach Earth, your power plants have reverted to more expensive energy sources. As a result, the energy company must start billing its customers for their power usage. Unfortunately nobody bothered to install proper electricity meters.</p>
+<p>While you lack measurements of block-level power usage, the company is able to use the power consumption on a row and column basis in the city to infer, for each block, a number $$C_{i, j} = \left| \sum_{k=1}^N A_{k, j} - \sum_{k=1}^M A_{i, k} \right| \text{,}$$ that is, the difference in the total power consumption of all blocks on the $i$'th row compared to the $j$'th column for each $i, j$.</p>
+<p>Using these numbers, can you reconstruct the original power consumptions $A_{i, j}$?</p></section>
+<section data-kind="input"><p>The first line contains the dimensions of the city $N$ and $M$ ($1 \le N, M \le 1\,000$). This is followed by $N$ lines each containing $M$ integers, where the $j$'th number on the $i$'th line equals $C_{i, j}$ ($0 \le C_{i, j} \le 1\,000$).</p>
+<p>The input has been constructed in such a way that a solution always exists.</p></section>
+<section data-kind="output"><p>Output $N$ lines each containing $M$ integers, where the $j$'th number on the $i$'th line equals $A_{i, j}$. If there are several possible choices of $A_{i, j}$ that are valid, you may output any of them.</p>
+<p>The numbers $A_{i, j}$ must satisfy $-2147483648 \leq A_{i, j} \leq 2147483647$, otherwise you will get wrong answer.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3
+3 4 1
+6 7 2
+</pre>
+<pre data-kind="sample-output">1 2 6
+5 3 4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 4
+0 0 0 0
+0 0 0 0
+0 0 0 0
+</pre>
+<pre data-kind="sample-output">0 0 0 0
+0 0 0 0
+0 0 0 0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Nordic Olympiad in Informatics &gt; 2022 B번</p><ul><li>문제를 만든 사람: Nils Gustafsson</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

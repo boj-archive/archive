@@ -1,0 +1,30 @@
+<article data-problem-id="7978" data-locale="en">
+<h1 data-kind="title">7978. Evaluation of an Expression</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Consider an expression E, containing integer constants from 0 to 9, variables from a to z, and the following operations: addition, multiplication and exponentiation with a constant exponent. Quite surprisingly, each of the variables a, b, . . . , z appears in the expression E at most once. For a given prime number p, we would like to know how many roots modulo p the polynomial represented by this expression has. In other words, we want to count the number of ways in which integers from 0 to p − 1 can be assigned to the variables in E, so that the value of E is divisible by p. Since the number of such roots can turn out large, it suffices to output it modulo 30 011.</p>
+<p>For example, the polynomial represented by the following expression:</p>
+<p>E = ((a + y) · (z + 8))<sup>2</sup></p>
+<p>has 15 roots modulo p = 3, among which the roots:</p>
+<p>(a = 0; y = 0; z = 0); (a = 1; y = 2; z = 0); (a = 2; y = 0; z = 1)</p>
+<p>can be found.</p>
+<p>More formally, an expression is defined as follows:</p>
+<ul>
+<li>Each integer constant 0, 1, . . . , 9 is an expression.</li>
+<li>Each variable a, b, . . . , z is an expression.</li>
+<li>If A and B are any expressions, then each of (A+B) and (A*B) is also an expression: the first is the sum</li>
+<li>of expressions A and B, and the second is their product.</li>
+<li>If A is any expression, and B is an integer constant from 2, 3, . . . , 9, then (A^B) is also an expression: the expression A raised to the power of B.</li>
+</ul></section>
+<section data-kind="input"><p>The first line of input contains one prime number p (2 ≤ p &lt; 15 000). The second line contains an expression E as specified above, described by a sequence of at most 300 characters 0, 1, . . . , 9, a, b, . . . , z, +, *, ^, (, ), without any white space.</p></section>
+<section data-kind="output"><p>Let k denote the number of roots modulo p of the polynomial E. Your program should output one non-negative integer, k mod 30 011.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+(((a+y)*(z+8))^2)
+</pre>
+<pre data-kind="sample-output">15
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; Poland Collegiate Programming Contest &gt; AMPPZ 2012 E번</p></section>
+</article>

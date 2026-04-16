@@ -1,0 +1,44 @@
+<article data-problem-id="9561" data-locale="en">
+<h1 data-kind="title">9561. Error</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Your boss is very upset. He just discovered that his coming flight to the US was booked wrong. Your boss wanted to do his trip using the least number of transit stops. The secretary have booked flight segments that do not meet this condition. Given that the segments are already booked, your boss decided that the resolution of this issue needs you, the programmer.</p>
+<p>You are given the possible flight connections between pairs of cities where each connection can be used in both directions. You are also given the set of faulty segments that were booked by the secretary. Your goal is to book the least number of additional segments, which, when combined with the already booked segments, can enable your boss the flexibility to reach his destination in the least number of stops.</p>
+<p>The segments booked by the secretary are all flexible in timing and can be used in any order. Note that you can use some, all or none of the segments already booked, in addition to the segments you will add. However, an already booked segment from A to B can only be used from A to B and not from B to A. See examples for further clarification.</p></section>
+<section data-kind="input"><p>Your program will be tested on one or more test cases. The first line of the input will be a single integer T, the number of test cases (1 ≤ T ≤ 100). After that follow the specifications of T test cases.</p>
+<p>Each case is specified in N + 2 lines. Each case starts with a line containing an integer N (1 ≤ N ≤ 100, 000), the number of available direct flight connections. Each of the following N lines contain the names of two different airports between which a direct flight connection exists and can be used in both directions. Every airport name is composed of exactly three capital letters. In each case, there will be at most one available direct flight connection between any pair of airports. The last line in each case contains the faulty ticket booked by the secretary.</p>
+<p>The ticket is in the form "M A<sub>1</sub> A<sub>2</sub> ... A<sub>M+1</sub>", where M is the number of flight segments already booked, and A<sub>i</sub> is an airport name (composed of three capital letters). Any two consecutive airport names in this line mean there is a flight segment booked from the earlier airport to the latter airport. The segments booked were so faulty, that there can be cycles and even multiple bookings of the same flight segment. However, the segments are from the available flight connections (which are described in the N lines above).</p></section>
+<section data-kind="output"><p>For each test case, output, on a single line, a single number representing the minimum number of flight segments that have to be booked, such that, when combined with the already booked segments, the final ticket can be used to go from airport A<sub>1</sub> to airport A<sub>M+1</sub> in the least number of segments.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+5
+LHR JFK
+CAI LHR
+FRA CAI
+FRA JFK
+FRA LHR
+3 CAI FRA LHR JFK
+5
+CAI FRA
+FRA LHR
+LHR CDG
+CDG FRA
+LHR JFK
+7 CAI FRA CDG LHR FRA CDG LHR JFK
+3
+CAI FRA
+FRA JFK
+CAI JFK
+1 CAI JFK
+</pre>
+<pre data-kind="sample-output">1
+1
+0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first case, adding the segment FRA-JFK or CAI-LHR will enable the boss to go from CAI to JFK in one stop, which is the least number of stops to go from CAI to JFK.</p>
+<p>In the second case, the least number of stops can be achieved only using the path CAI-FRA-LHR-JFK. However, the secretary had the segment LHR-FRA booked and not the other way around, so you have to add FRA-LHR to achieve the least number of stops.</p>
+<p>In the third case, the secretary booked an optimal ticket so you do not need to add any segments.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2011 Arab Collegiate Programming Contest E번</p></section>
+</article>

@@ -1,0 +1,116 @@
+<article data-problem-id="18296" data-locale="en">
+<h1 data-kind="title">18296. Gnalcats</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Researchers have discovered a new form of life they have named Gnalcats. Gnalcats have a very strange form of DNA and proteins but the researchers have understood how they work. They are now trying to classify species of Gnalcats by comparing their DNA.</p>
+<p>A gene of their DNA is a sequence of bases. These genes operate on proteins, which are extremely long chains of amino-acids (a − b − c − . . .). Amino-acids are either simple or complex (composed of two other amino-acids). Proteins always contain several billions of amino-acids.</p>
+<p>Genes operate on proteins in the following way: the seven different bases (C, D, L, P, R, S, U) correspond to different transformations on the protein. The result of the operation of a gene on a protein is obtained as the combination of the individual transformations by each base of the gene: the first base of the gene transforms the input protein, the resulting protein is then transformed according to the second base of the gene, and so on. Life is not perfect and thus one of these transformations may fail, in which case the overall transformation fails. If, at any point in the transformation, the protein is reduced to a chain of three or fewer amino-acids (simple or complex) then the transformation fails.</p>
+<p>The effect of each base is described in the following table where X denotes the tail of the protein, while a, b, and c are amino-acids (either simple or complex):</p>
+<table>
+<thead>
+<tr>
+<th>base</th>
+<th>input protein</th>
+<th>output protein</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>C</th>
+<td>a − X</td>
+<td>a − a − X</td>
+</tr>
+<tr>
+<th>D</th>
+<td>a − X</td>
+<td>X</td>
+</tr>
+<tr>
+<th>L</th>
+<td>a − X</td>
+<td>b − X (if a is the complex amino-acid &lt;b, c&gt;)<br/>
+			fail (if a is a simple amino-acid)</td>
+</tr>
+<tr>
+<th>P</th>
+<td>a − b − X</td>
+<td>c − X where c is the complex amino-acid &lt;a, b&gt;</td>
+</tr>
+<tr>
+<th>R</th>
+<td>a − X</td>
+<td>c − X (if a is the complex amino-acid &lt;b, c&gt;)<br/>
+			fail (if a is a simple amino-acid)</td>
+</tr>
+<tr>
+<th>S</th>
+<td>a − b − X</td>
+<td>b − a − X</td>
+</tr>
+<tr>
+<th>U</th>
+<td>a − X</td>
+<td>b − c − X (if a is the complex amino-acid &lt;b, c&gt;)<br/>
+			fail (if a is a simple amino-acid)</td>
+</tr>
+</tbody>
+</table>
+<p>For example, the gene PSDSPCRPSDUL transforms a protein like this:</p>
+<ul>
+<li>the input protein is a − b − c − d − e − f − . . .</li>
+<li>then applying the rule for the first P produces: &lt;a, b&gt; − c − d − e − f − . . .</li>
+<li>then applying the rule for S produces: c − &lt;a, b&gt; − d − e − f − . . .</li>
+<li>then D gives: &lt;a, b&gt; − d − e − f − . . .</li>
+<li>then S gives: d − &lt;a, b&gt; − e − f − . . .</li>
+<li>then P gives: &lt;d,&lt;a, b&gt;&gt; − e − f − . . .</li>
+<li>then C gives: &lt;d,&lt;a, b&gt;&gt; − &lt;d,&lt;a, b&gt;&gt; − e − f − . . .</li>
+<li>then R gives: &lt;a, b&gt; − &lt;d,&lt;a, b&gt;&gt; − e − f − . . .</li>
+<li>then P gives: &lt;&lt;a, b&gt;,&lt;d,&lt;a, b&gt;&gt;&gt; − e − f − . . .</li>
+<li>then S gives: e − &lt;&lt;a, b&gt;,&lt;d,&lt;a, b&gt;&gt;&gt; − f − . . .</li>
+<li>then D gives: &lt;&lt;a, b&gt;,&lt;d,&lt;a, b&gt;&gt;&gt; − f − . . .</li>
+<li>then U gives: &lt;a, b&gt; − &lt;d,&lt;a, b&gt;&gt; − f − . . .</li>
+<li>and finally L gives: a − &lt;d,&lt;a, b&gt;&gt; − f − . . .</li>
+</ul>
+<p>You are given two genes, and you must decide whether they are equivalent. Two genes are equivalent if for every input protein composed of at least one billion of simple amino-acids, either the application of both genes produces the same output protein, or both applications fail.</p></section>
+<section data-kind="input"><p>The input consists of two lines, each representing a Gnalcats gene.</p></section>
+<section data-kind="output"><p>The output consists of a single word: “True” if the genes are equivalent, “False” otherwise.</p></section>
+<section data-kind="constraint"><p>Each gene contains at least one base. The sum of the length of input genes is not greater than 10<sup>4</sup>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">PU
+SS
+</pre>
+<pre data-kind="sample-output">True
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">L
+R
+</pre>
+<pre data-kind="sample-output">True
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">PSPCRSL
+PS
+</pre>
+<pre data-kind="sample-output">True
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">U
+C
+</pre>
+<pre data-kind="sample-output">False
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">PL
+PR
+</pre>
+<pre data-kind="sample-output">False
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2019 D번</p></section>
+</article>

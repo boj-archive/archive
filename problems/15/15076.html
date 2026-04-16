@@ -1,0 +1,70 @@
+<article data-problem-id="15076" data-locale="en">
+<h1 data-kind="title">15076. Vin Diagrams</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Venn diagrams were invented by the great logician John Venn as a way of categorizing elements belonging to different sets. Given two sets A and B, two overlapping circles are drawn – a circle representing the elements of A, and another representing the elements of B. The overlapping region of the circles represents element that belong to both A and B, i.e., the intersection of the two sets A ∩ B. A classic Venn diagram might look like this:</p>
+<p><img alt="" src="./assets/15076/d780bbbc-d185-40f7-952d-c201b1abfd61.png"/></p>
+<p>Figure H.1</p>
+<p>One of John’s biggest fans was his grandson, Vin Vaughn Venn. Vin was inspired by his grandfather’s diagrams, but Vin was a very creative individual. Simple overlapping circles struck Vin as too boring of a way to visualize the sometimes messy intersections of categories, so he set out to make his grandfather’s diagrams more interesting. Just like Venn diagrams, Vin diagrams are used as a way of categorizing elements belonging to different sets A and B, but the representation of each set is not required to be a circle. In fact, each set can have any shape as long as there is single overlapping section for elements in the intersection of A and B.</p>
+<p>In this problem, Vin diagrams will be laid out on a grid. Each set representation is a loop of ‘X’ characters, with one ‘X’ in each loop replaced by an ‘A’ or ‘B’ to identify the loop. All empty positions (both inside and outside of the loops) are represented by period (‘.’) characters, and the set of positions inside a loop is contiguous. Each loop character touches exactly two other loop characters either vertically or horizontally. Loops do not self-intersect, and other than the allowed horizontal/vertical paths and right angle connections, different parts of the loop do not touch (see Figures H.2 and H.3 below).</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/15076/47184a47-d2ec-4261-9501-c13cd468adb7.png"/></td>
+<td><img alt="" src="./assets/15076/4573aaf5-148a-41b2-88cf-56eff57daba9.png"/></td>
+</tr>
+<tr>
+<td>Figure H.2: Two legal loops</td>
+<td>Figure H.3: Two illegal loops</td>
+</tr>
+</tbody>
+</table>
+<p>Loops A and B intersect at exactly two points. Loop intersection points always follow the pattern shown in Figure H.4 (including the four ‘.’ positions around the intersection). No loop makes a right angle turn at an intersection point but always flows straight through the intersection, either vertically or horizontally. An example of legally intersecting loops is shown in Figure H.5.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/15076/8a25ca57-0f61-4a1f-8859-8c1d9c736c18.png"/></td>
+<td><img alt="" src="./assets/15076/04fa5a80-1b3f-4d3e-b8b1-16ce408eb20f.png"/></td>
+</tr>
+<tr>
+<td>Figure H.4: Intersection point and surrounding positions</td>
+<td>Figure H.5: Legally intersecting loops</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="input"><p>The input starts with two integers r c describing the number of rows and columns in the Vin diagram (7 ≤ r, c ≤ 100). The following r rows each contain a string of c characters. All positions that are not part of loop A or loop B are marked with a period (‘.’) character. The loop labels ‘A’ and ‘B’ are placed somewhere around the loops’ perimeters at non-intersection positions and are never on the same loop.</p></section>
+<section data-kind="output"><p>Display, in order, the area of the Vin diagram exclusive to set A, the area exclusive to set B, and the area of the intersection. Given the representation of Vin diagrams, the area of a section is defined as the number of periods (‘.’) it encloses.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 7
+AXXXX..
+X...X..
+X.XXXXX
+X.X.X.X
+XXXXX.X
+..X...X
+..XXXXB
+</pre>
+<pre data-kind="sample-output">5 5 1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">11 13
+XXXXXXA......
+X.....X......
+X..XXXXXXXXX.
+X..X..X....X.
+X..X..XXX..XX
+X..B....X...X
+X..X.XXXX...X
+X..X.X......X
+XX.XXXXXX...X
+.X...X..X.XXX
+.XXXXX..XXX..
+</pre>
+<pre data-kind="sample-output">21 22 10
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; East Central North America Regional &gt; 2016 East Central Regional Contest H번</p></section>
+</article>

@@ -1,0 +1,53 @@
+<article data-problem-id="1907" data-locale="ko">
+<h1 data-kind="title">1907. 탄소 화합물</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>세 가지 종류의 원자 - C, H, O로만 이루어진 화합물을 탄소 화합물이라고 한다. 우리는 아래와 같은 단순한 화학식의 계수를 맞추어 균형을 주려고 한다.</p>
+<p>&lt;분자&gt; + &lt;분자&gt; = &lt;분자&gt;</p>
+<p>여기서 &lt;분자&gt;란 아래와 같은 형식으로 되어 있는 문자열을 말한다.</p>
+<p>&lt;원자&gt;[숫자]&lt;원자&gt;[숫자] … &lt;원자&gt;[숫자]</p>
+<p>각각의 분자는 적어도 하나 이상의 원자로 구성되어 있고, 각각의 원자 뒤에 따라붙게 되는 숫자는 그 원자가 몇 번 나타나는가 하는 것이다. 숫자는 2 이상 9 이하이며, 숫자가 표시되지 않은 경우는 그 원자가 한 번만 나타났다는 뜻이다.</p>
+<p>예를 들어 HC3OH2와 같은 문자열은 분자이고, 이는 H 3개, C 3개, O 1개로 되어 있는 분자가 된다. C2HOH + CH = C5O2H4와 같은 식이 우리가 관심이 있는 화학식이 된다.</p>
+<p>어떤 화학식이 균형이 있다는 것은, 등호(=)를 기준으로 왼쪽에 있는 각각의 원자의 개수와 오른쪽에 있는 각각의 원자의 개수가 같을 때를 말한다. 예를 들어 C+CH=C2H와 같은 식이 균형 있는 화학식이 된다.</p>
+<p>만일 어떤 화학식이 균형이 있지 않다면, 적절한 계수를 주어 화학식의 균형을 맞출 수 있다. 즉 각 &lt;분자&gt;가 여러 개 있는 것으로 생각한다는 것이다. 예를 들어 C+CC=CCCCC와 같은 화학식은 C + 2 ( CC ) = CCCCC 와 같이 1, 2, 1의 계수를 주어 균형을 맞출 수 있다는 것이다.</p>
+<p>탄소 화합물 분자로만 이루어진 &lt;분자&gt; + &lt;분자&gt; = &lt;분자&gt; 형태의 화학식이 주어지면, 적절히 계수를 맞추어서 균형 있는 화학식으로 만드는 프로그램을 작성하시오. 단, 계수는 1 이상 10 이하로만 한정하도록 하자.</p></section>
+<section data-kind="input"><p>첫째 줄에 M1+M2=M3 형태의 화학식이 입력으로 주어진다. 주어지는 화학식의 길이는 50을 넘지 않으며, 'C', 'H', 'O', '+', '='와 '2'∼'9'만으로 이루어져 있다.</p></section>
+<section data-kind="output"><p>첫째 줄에 세 정수 X1, X2, X3 (1 이상 10 이하)를 빈 칸을 사이에 두고 순서대로 출력한다. 이는 각각 M1, M2, M3의 계수가 된다. 만일 해가 둘 이상이라면 답을 세 자연수로 이루어진 수열으로 생각해서, 사전순으로 가장 앞선 것을 출력한다. (즉 X1이 가장 작은 것을 먼저 출력하고, 그것도 둘 이상이면 X2가 가장 작은 것, ... 이런 순서로 출력한다.)</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">C+CC=CCCCC
+</pre>
+<pre data-kind="sample-output">1 2 1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">COH+H2O=H3CO2
+</pre>
+<pre data-kind="sample-output">1 1 1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">HO3H2+O=H2O2O2
+</pre>
+<pre data-kind="sample-output">2 6 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2005 &gt; Regional Competition - Juniors 3번</p><ul><li>문제를 번역한 사람: author5</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">KEMIJA</h1>
+<section data-kind="description"><p>Mickey has to balance one simple chemistry equation. </p>
+<p>Equation is the sequence of characters in the following format: </p>
+<p>&lt;molecule&gt;+&lt;molecule&gt;=&lt;molecule&gt; </p>
+<p>Molecule is the sequence of characters in the following format: </p>
+<p>&lt;atom&gt;[number]&lt;atom&gt;[number]...&lt;atom&gt;[number] </p>
+<p>Each molecule consists of one or more atoms, each atom is labeled by a single character and after each  label there can be a number denoting how many of these atoms are appearing. There are three kinds of atoms: C, H or O, and each number is a digit between 2 and 9, inclusive. </p>
+<p>For example, HC3OH2 and O4 are molecules, and C2HOH+CH=C5O2H4 is equation. </p>
+<p>We said that equation is balanced if the total number of atoms of each element is equal on both  sides of the equation. If equation is not balanced, then we can try to balance it by taking more molecules of the types described by the equation. Each molecule from the equation can be taken at most 10 times. </p>
+<p>Write a program that finds the coefficients to balance the equation.</p></section>
+<section data-kind="input"><p>Initial equation is given in the first and only line of input, in format M1+M2=M3. </p>
+<p>Equation will contain at most 50 characters. The only characters that are allowed are: 'C', 'H', 'O', '+', '=' and digits from '2' to '9', inclusive. </p></section>
+<section data-kind="output"><p>First and only line of output should contain 3 integers X1, X2, X3 (1 ≤ X1, X2, X3 ≤ 10), such that the equation X1*M1+X2*M2=X3*M3 is balanced. </p>
+<p>If there is more than one correct solution, output any one of them. </p>
+<p>If there are no possibility of balancing the equation by the method we described, output the word 'NEMOGUCE'.</p></section>
+</section>
+</article>

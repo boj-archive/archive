@@ -1,0 +1,76 @@
+<article data-problem-id="19620" data-locale="ko">
+<h1 data-kind="title">19620. 즐거운 행로</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>자카르타의 제일 큰 놀이동산에는 <em>N</em> 가지 놀이기구가 있는데, 0부터 <em>N</em> - 1까지 번호가 매겨져 있다. 이 탈 것들은 <em>N</em> - 1개의 양방향 도로로 연결되어 있어서, 어떤 두 놀이기구를 골라도 이 둘을 잇는 유일한 경로가 존재한다. 이 도로는 0부터 <em>N</em> - 2까지 번호가 매겨져 있다. <em>i</em>번 도로는 놀이기구 <em>A</em>[<em>i</em>]와 놀이기구 <em>B</em>[<em>i</em>]를 연결하고 걸어서 이동하는데 한 시간이 걸린다. 혼잡을 막기 위해서, 모든 놀이기구는 최대 3개의 도로와 연결되어 있다.  </p>
+<p>모든 놀이기구를 정확하게 한 번 방문하는 행로(tour)를 만들려고 한다. 한 놀이기구에서 다른 놀이기구로 이동할 때 여러 도로를 지나가는 것은 지루하다. 즐거운 행로를 만들려면, 모든 놀이기구에 대해서 순서 관계를 정해서, 다음 놀이기구를 방문하는데 필요한 시간이 직전 놀이기구를 방문하는데 필요한 시간보다 길지 않게 하고 싶다. 다른 말로 하면, 0부터 <em>N</em> - 1까지 모든 정수가 정확하게 한 번씩 나오는 순열 <em>P</em>[0], <em>P</em>[1], …, <em>P</em>[<em>N</em> − 1]을 찾으려 하는데, 모든 0 &lt; <em>i</em> &lt; <em>N</em> − 1에 대해서 놀이기구 <em>P</em>[<em>i</em>]에서 놀이기구 <em>P</em>[<em>i</em> + 1]로 이동하는데 걸리는 시간이 놀이기구 <em>P</em>[<em>i</em> - 1]에서 놀이기구 <em>P</em>[<em>i</em>]로 이동하는데 걸리는 시간보다 길지 않다.</p>
+<p>당신은 놀이기구의 전체 지도를 가지고 있지 않다. 따라서, 즐거운 행로를 만들려면 안내센터에 질문을 여러번 해야 한다. 최대 <em>Q</em>번 질문할 수 있고, 각각의 질문은 두 파라미터 <em>X</em>와 <em>Y</em>로 이루어지는데, 0 ≤ <em>X</em>, <em>Y</em> &lt; <em>N</em>이다. 각 질문은 다음 둘 중 하나이다.  </p>
+<ul>
+<li>놀이기구 <em>X</em>에서 놀이기구 <em>Y</em>로 이동하는데 몇 시간 걸리는가? 특히 <em>X</em> = <em>Y</em>일 때, 답은 0이다.</li>
+<li>놀이기구 <em>X</em>와 놀이기구 <em>Y</em>가 주어졌을 때, 다음 조건을 만족하는 놀이기구 <em>Z</em>가 몇 개 있는가? 놀이기구 <em>X</em>에서 놀이기구 <em>Z</em>로 이동하려면 놀이기구 <em>Y</em>를 반드시 방문해야 한다. 놀이기구 <em>Y</em>도 포함된다. 특히 <em>X</em> = <em>Y</em>일 때, 답은 <em>N</em>이다.</li>
+</ul></section>
+<section data-kind="constraint"><ul>
+<li>2 ≤ <em>N</em> ≤ 100000.</li>
+<li><em>Q</em> = 400000.</li>
+<li>It is possible to travel between any pair of attractions through the roads.</li>
+<li>Each attraction is an endpoint of at most three roads.</li>
+</ul></section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (10 Points)</h3>
+<ul>
+<li><em>N</em> ≤ 17.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (16 Points)</h3>
+<ul>
+<li><em>N</em> ≤ 500.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3 (21 Points)</h3>
+<ul>
+<li>There is a road connecting the <em>i</em>-th attraction and the ⌊(<em>i</em>−1)/2​⌋-th attraction, for all 1 ≤ <em>i</em> &lt; <em>N</em>.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>Subtask 4 (19 Points)</h3>
+<ul>
+<li>There is at least an attraction <em>T</em> such that for all 0 ≤ <em>i</em> &lt; <em>N</em>, <code>hoursRequired(T, i)</code> &lt; 30 and there exists an interval [<em>L</em>[<em>i</em>], <em>R</em>[<em>i</em>]] (0 ≤ <em>L</em>[<em>i</em>] ≤ <em>i</em> ≤ <em>R</em>[<em>i</em>] &lt; <em>N</em>)) satisfying the following conditions:
+	<ul>
+<li>You have to visit the <em>i</em>-th attraction to go from the <em>T</em>-th attraction to the <em>j</em>-th attraction if and only if <em>L</em>[<em>i</em>] ≤ <em>j</em> ≤ <em>R</em>[<em>i</em>].</li>
+<li>If <em>L</em>[<em>i</em>] &lt; <em>i</em>, then there must be exactly one attraction <em>X</em> such that:
+		<ul>
+<li><em>L</em>[<em>i</em>] ≤ <em>X</em> &lt; <em>i</em>.</li>
+<li>There is a road connecting the <em>i</em>-th attraction and the <em>X</em>-th attraction.</li>
+</ul>
+</li>
+<li><em>i</em> &lt; <em>R</em>[<em>i</em>], then there must be exactly one attraction <em>Y</em> such that:
+		<ul>
+<li><em>i</em> &lt; <em>Y</em> ≤ <em>R</em>[<em>i</em>].</li>
+<li>There is a road connecting the <em>i</em>-th attraction and the <em>Y</em>-th attraction.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="5">
+<h3>Subtask 5 (34 Points)</h3>
+
+</section>
+<section data-kind="attachment"><p>The public grader, sample cases, and skeleton files for this problem is available here.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2020 C번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Fun Tour</h1>
+<section data-kind="description"><p>There are <em>N</em> attractions in the biggest theme park in Jakarta, numbered from 0 to <em>N</em> - 1. These attractions are connected by <em>N</em> - 1 bidirectional roads such that there is a unique path between any pair of attractions through the roads. The roads are numbered from 0 to <em>N</em> - 2. The <em>i</em>-th road connects the <em>A</em>[<em>i</em>]-th attraction and the <em>B</em>[<em>i</em>]-th attraction and takes one hour to walk through. To avoid congestion, each attraction is an endpoint of at most three roads.</p>
+<p>You would like to create a tour visiting all attractions exactly once. Going through many roads when going from an attraction to another is boring. To create a fun tour, you would like to find an ordering of all attractions, such that the time required to visit the next attraction is not longer than the time required to visit the previous attraction. In other words, you would like to find a sequence <em>P</em>[0], <em>P</em>[1], …, <em>P</em>[<em>N</em> - 1] containing all integers from 0 to <em>N</em> - 1 exactly once such that the time required to go from the <em>P</em>[<em>i</em>]-th attraction to the <em>P</em>[<em>i</em> + 1]-th attraction is not longer than the time required to go from the <em>P</em>[<em>i</em> - 1]-th attraction to the <em>P</em>[<em>i</em>]-th attraction, for 0 &lt; <em>i</em> &lt; <em>N</em> - 1.</p>
+<p>You do not have the complete map of the attractions. Therefore, you have to ask several questions to the information centre to create a fun tour. You can ask at most <em>Q</em> questions, each with two parameters <em>X</em> and <em>Y</em>, where 0 ≤ <em>X</em>, <em>Y</em> &lt; <em>N</em>. Each question is either of the following:</p>
+<ul>
+<li>How many hours are required to go from the <em>X</em>-th attraction to the <em>Y</em>-th attraction? In particular, if <em>X</em> = <em>Y</em>, the answer is 0.</li>
+<li>How many attractions <em>Z</em> such that you have to visit the <em>Y</em>-th attraction to go from the <em>X</em>-th attraction to the <em>Z</em>-th attraction? The <em>Y</em>-th attraction will be counted as well. In particular, if <em>X</em> = <em>Y</em>, the answer is <em>N</em>.</li>
+</ul></section>
+</section>
+</article>

@@ -1,0 +1,76 @@
+<article data-problem-id="14695" data-locale="en">
+<h1 data-kind="title">14695. Shifty Grid</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are given a rectangular grid of numbered tiles, with no empty spaces. This grid can only be manipulated using a sequence of <em>shift </em>operations. A shift involves either moving an entire row left or right by some number of units, or moving an entire column up or down by some number of units. Tiles which move outside of the rectangular boundaries wrap around to the opposite side of the grid. For example, in the grid</p>
+<pre>
+0   1   2   3
+4   5   6   7
+8   9   10  11
+12  13  14  15</pre>
+<p>a vertical shift downwards by one applied to the second column has the following result:</p>
+<pre>
+0  13   2   3
+4   1   6   7
+8   5  10  11
+12  9  14  15</pre>
+<p>Notice that a left shift by K units is the same a right shift by N − K units. Similarly, an upward shift by K units is a downward shift by M − K units. Thus, without loss of generality, we will restrict the shift directions to be only to the right or down.</p>
+<p>In a grid with N rows and M columns, there are NM tiles in total. You may assume that the tiles are numbered with distinct integers from 0 to NM − 1.</p>
+<p>You may have noticed that in the first example given above, the tiles are in a very organized formation. We call such arrangements solved. That is, a grid of tiles is solved when the first row contains the numbers from 0 to M −1 in order, the second row has the numbers from M to 2M −1 in order, and so on, with the last row having the number (N − 1)M to NM − 1 in order.</p>
+<p>Find a sequence of shift operations that restores a scrambled grid to a solved state.</p></section>
+<section data-kind="input"><p>The first line will contain two space-separated integers N and M (2 ≤ N, M ≤ 100). The next N lines will contain M space-separated integers, representing the grid.</p>
+<p>Note that both N and M will always be even, and there will be a solution requiring at most 10<sup>5</sup> shift operations.</p>
+<p>For 5 of the available 25 marks, N · M ≤ 8.</p>
+<p>For an additional 10 of the available 25 marks, the puzzle is solvable in at most 2 moves.</p></section>
+<section data-kind="output"><p>Output any sequence of moves that solves the puzzle, in the following format:</p>
+<ul>
+<li>The first line of output should contain a single integer K (1 ≤ K ≤ 10<sup>5</sup>), representing the number of moves in the sequence.</li>
+<li>The next K lines should be either of the form <code>1 i r</code> (1 ≤ i ≤ N, 0 ≤ r &lt; M) representing a right shift of the i-th row by r, or of the form <code>2 j d</code> (1 ≤ j ≤ M, 0 ≤ d &lt; N) representing a down shift of the j-th column by d.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 4
+4 2 3 0
+1 5 6 7
+</pre>
+<pre data-kind="sample-output">2
+2 1 1
+1 1 1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 2
+2 3
+5 0
+4 1
+6 7
+</pre>
+<pre data-kind="sample-output">7
+1 1 1
+2 1 1
+1 2 1
+1 3 1
+2 1 2
+1 1 1
+2 1 1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Explanation for Output for Sample Input 1</p>
+<p>We shift the first column down by one to obtain</p>
+<pre>
+1 2 3 0
+4 5 6 7</pre>
+<p>then shift the first row right by one to reach the state</p>
+<pre>
+0 1 2 3
+4 5 6 7</pre>
+<p>which is solved.</p>
+<p>Explanation for Output for Sample Input 2</p>
+<p>The sequence of shifts, starting from the input is:</p>
+<pre>
+2 3    3 2    6 2    6 2    6 2    1 2    2 1    0 1
+5 0 -&gt; 5 0 -&gt; 3 0 -&gt; 0 3 -&gt; 0 3 -&gt; 4 3 -&gt; 4 3 -&gt; 2 3
+4 1    4 1    5 1    5 1    1 5    6 5    6 5    4 5
+6 7    6 7    4 7    4 7    4 7    0 7    0 7    6 7</pre></section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2017 &gt; CCO 2017 6번</p><ul><li>문제의 오타를 찾은 사람: tlsdydaud1</li></ul></section>
+</article>

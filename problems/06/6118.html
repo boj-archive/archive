@@ -1,0 +1,61 @@
+<article data-problem-id="6118" data-locale="ko">
+<h1 data-kind="title">6118. 숨바꼭질</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>재서기는 수혀니와 교외 농장에서 숨바꼭질을 하고 있다. 농장에는 헛간이 많이 널려있고 재서기는 그 중에 하나에 숨어야 한다. 헛간의 개수는 N(2 &lt;= N &lt;= 20,000)개이며, 1 부터 샌다고 하자.  </p>
+<p>재서기는 수혀니가 1번 헛간부터 찾을 것을 알고 있다. 모든 헛간은 M(1&lt;= M &lt;= 50,000)개의 양방향 길로 이어져 있고, 그 양 끝을 A_i 와 B_i(1&lt;= A_i &lt;= N; 1 &lt;= B_i &lt;= N; A_i != B_i)로 나타낸다. 또한 어떤 헛간에서 다른 헛간으로는 언제나 도달 가능하다고 생각해도 좋다. </p>
+<p>재서기는 발냄새가 지독하기 때문에 최대한 냄새가 안나게 숨을 장소를 찾고자 한다. 냄새는 1번 헛간에서의 거리(여기서 거리라 함은 지나야 하는 길의 최소 개수이다)가 멀어질수록 감소한다고 한다. 재서기의 발냄새를 최대한 숨길 수 있는 헛간을 찾을 수 있게 도와주자!</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 N과 M이 공백을 사이에 두고 주어진다.</p>
+<p>이후 M줄에 걸쳐서 A_i와 B_i가 공백을 사이에 두고 주어진다.</p>
+<p> </p></section>
+<section data-kind="output"><p>출력은 한줄로 이루어지며, 세 개의 값을 공백으로 구분지어 출력해야한다. </p>
+<p>첫 번째는 숨어야 하는 헛간 번호를(만약 거리가 같은 헛간이 여러개면 가장 작은 헛간 번호를 출력한다), 두 번째는 그 헛간까지의 거리를, 세 번째는 그 헛간과 같은 거리를 갖는 헛간의 개수를 출력해야한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 7
+3 6
+4 3
+3 2
+1 3
+1 2
+2 4
+5 2
+</pre>
+<pre data-kind="sample-output">4 2 3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>농장의 조감도는 아래와 같다. </p>
+<pre>
+                   1--2--5
+                   | /|
+                   |/ |
+                   3--4
+                   |
+                   6</pre>
+<p>헛간 4, 5, 6은 모두 2의 거리를 가진다. 여기서 4번 헛간을 선택하는 이유는 헛간의 번호가 가장 작기 때문이다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2008-2009 Season &gt; USACO US Open 2009 Contest &gt; Silver 1번</p><ul><li>문제를 번역한 사람: wooljs</li><li>문제의 오타를 찾은 사람: chaos7061</li><li>데이터를 추가한 사람: tncks0121</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Hide and Seek</h1>
+<section data-kind="description"><p>Bessie is playing hide and seek (a game in which a number of players hide and a single player (the seeker) attempts to find them after which various penalties and rewards are assessed; much fun usually ensues).</p>
+<p>She is trying to figure out in which of N (2 &lt;= N &lt;= 20,000) barns conveniently numbered 1..N she should hide. She knows that FJ (the seeker) starts out in barn 1. All the barns are connected by M (1 &lt;= M &lt;= 50,000) bidirectional paths with endpoints A_i and B_i (1 &lt;= A_i &lt;= N; 1 &lt;= B_i &lt;= N; A_i != B_i); it is possible to reach any barn from any other through the paths.</p>
+<p>Bessie decides that it will be safest to hide in the barn that has the greatest distance from barn 1 (the distance between two barns is the smallest number of paths that one must traverse to get from one to the other). Help Bessie figure out the best barn in which to hide.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: Two space-separated integers: N and M</li>
+<li>Lines 2..M+1: Line i+1 contains the endpoints for path i: A_i and B_i</li>
+</ul>
+<p> </p></section>
+<section data-kind="output"><ul>
+<li>Line 1: On a single line, print three space-separated integers: the index of the barn farthest from barn 1 (if there are multiple such barns, print the smallest such index), the smallest number of paths needed to reach this barn from barn 1, and the number of barns with this number of paths.</li>
+</ul>
+<p> </p></section>
+<section data-kind="hint"><p>The farm layout is as follows:</p>
+<pre>
+                   1--2--5
+                   | /|
+                   |/ |
+                   3--4
+                   |
+                   6</pre>
+<p>Barns 4, 5, and 6 are all a distance of 2 from barn 1. We choose barn 4 because it has the smallest index.</p></section>
+</section>
+</article>

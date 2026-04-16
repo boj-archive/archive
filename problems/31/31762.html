@@ -1,0 +1,72 @@
+<article data-problem-id="31762" data-locale="en">
+<h1 data-kind="title">31762. LED Matrix</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A LED matrix is a two-dimensional array of LEDs that is used to display information. This is achieved by turning on the LEDs that form a desired pattern. The figure below represents a LED matrix displaying a smiling-face pattern. LEDs that are turned off are shown in white, while LEDs that are turned on appear colored.</p>
+<p><img alt="" src="./assets/31762/49966249-9ee8-4700-b419-4ce8ede03562"/></p>
+<p>Some LED matrices scroll the pattern from right to left across the matrix, turning on just the appropriate LEDs at each step. Thus, any pattern with the same height than the matrix can be displayed, even patterns that are wider than the matrix. The pattern scrolling works as follows: Initially, all the LEDs in the matrix are turned off. The next step, the last column of the matrix displays the first column of the pattern. At each new step the pattern is moved one column to the left across the matrix, until the first column of the matrix displays the last column of the pattern. Finally, all the LEDs in the matrix are turned off again. If a LED matrix is equipped with pattern scrolling, the scrolling occurs even if the pattern if not wider than the matrix.</p>
+<p>The picture below shows all the step required to display a pattern of an arrow that is pointing to the left.</p>
+<p><img alt="" src="./assets/31762/58fb2f56-ca68-402b-8f93-8365757c4eb6"/></p>
+<p>Astrid has just received an old LED matrix with pattern scrolling, and she thinks that some LEDs might be broken. Since broken LEDs cannot be turned on, she is worried that some patterns will not display properly. Given the description of the state of each LED, and the pattern to display, you must tell whether the appropriate LEDs can be turned on at every step of the pattern scrolling.</p></section>
+<section data-kind="input"><p>The first line contains three integers $R$, $C$ and $K$ ($1 ≤ R, C, K ≤ 1000$), indicating respectively the number of rows of both the LED matrix and the pattern, the number of columns of the matrix, and the number of columns of the pattern.</p>
+<p>The next $R$ lines describe the matrix and the pattern from top to bottom. Each of these lines contains a string $M$ of length $C$ and a string $P$ of length $K$, describing respectively a row of the matrix and a row of the pattern. Each character of both $M$ and $P$ is either “<code>*</code>” (asterisk) or “<code>-</code>” (hyphen). For $M$, the character “<code>*</code>” indicates a good LED while the character “<code>-</code>” represents a broken LED. For $P$, the character “<code>*</code>” indicates a LED the must be turned on while the character “<code>-</code>” represents a LED that must be turned off.</p></section>
+<section data-kind="output"><p>Output a single line with the uppercase letter “<code>Y</code>” if the appropriate LEDs can be turned on at every step of the pattern scrolling, and the uppercase letter “<code>N</code>” otherwise.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 6 6
+****** --*---
+****** -**---
+****** ******
+****** ******
+****** -**---
+*****- --*---
+</pre>
+<pre data-kind="sample-output">N
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 4 6
+**** ------
+***- *-----
+</pre>
+<pre data-kind="sample-output">N
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 6 4
+****** ****
+*-**-* ----
+</pre>
+<pre data-kind="sample-output">Y
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">1 1 1
+* *
+</pre>
+<pre data-kind="sample-output">Y
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">1 1 1
+* -
+</pre>
+<pre data-kind="sample-output">Y
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">1 1 1
+- *
+</pre>
+<pre data-kind="sample-output">N
+</pre>
+</div>
+<div data-kind="sample" data-index="7">
+<pre data-kind="sample-input">1 1 1
+- -
+</pre>
+<pre data-kind="sample-output">Y
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Latin America Championship &gt; The 2024 ICPC Latin America Championship L번</p></section>
+</article>

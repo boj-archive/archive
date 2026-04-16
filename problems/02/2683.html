@@ -1,0 +1,64 @@
+<article data-problem-id="2683" data-locale="ko">
+<h1 data-kind="title">2683. 황금 천장</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	백범로에 있는 서강 은행의 본사는 2002년에 지어졌다. 2013년, 의장인 최준민은 은행 아트리움의 천장을 황금잎으로 재단장하기로 결심했다. (얼마 후 그는 소리소문없이 잠적해버렸다.)</p>
+<p>
+	새 천장은 평범하지 않아서, 아트리움의 일부가 기울어져 있었다. (그래서 아트리움은 더 커보였다) 아트리움의 크기와 기울어진 천장의 위치, 경사도는 정해지지 않았다.</p>
+<p>
+	준민이는 상범마법황금잎회사에서 천장과 기울어진 면을 장식할 황금잎을 얼마나 주문해야하는지 알고 싶었다. 또한 그는 비스듬한 부분이 천장이나 바닥과 닿는 것도 허가했다.</p>
+<p>
+	다음은 아트리움의 예제이다.</p>
+<p>
+<img alt="" src="./assets/2683/eac9b04e-b5c4-4e83-96c7-974a029bbea9.png"/></p>
+<p>
+	Note: 점선으로 그린 부분은 원래 박스를 나타내며, 빗금친 부분은 기울어진 부분을 표시한다.</p>
+<p>
+	빗금이 두번 쳐진 부분은 원래 천장 부분을 나타낸다. 벽과 바닥은 투명하다.</p>
+<p>
+	황금잎으로 덮을 부분은 천장과 기울어진 부분이다.</p>
+<p>
+	천장을 덮기 위해 얼마나 황금잎이 필요한지 계산하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>
+	첫째 줄은 데이터 세트의 개수를 나타내는 P(1 ≤ P ≤ 1000)가 입력으로 들어온다. 각각의 데이터 세트는 한 줄로 구성되어 있으며 L, W, H, A, B, C, D가 공백으로 구분되어 들어온다. L,W,H는 가로, 세로, 높이를 뜻하며 단위는 준민이다. (모두 양수) A,B,C,D는 다음 평면의 방정식의 계수로, 평면은 기울어진 부분을 나타낸다.</p>
+<p>
+	Ax + By + Cz = D</p>
+<p>
+	0 ≤ x ≤ L, 0 ≤ y ≤ W, 0 ≤ z ≤ H</p>
+<p>
+</p><p>
+		원래 박스의 한쪽 끝은 항상 (0,0,0)에 위치하며 다른 쪽은 (L,W,H)에 위치한다. 평면은 수직이 되지 않으며 (C ≥ 1.0) 항상 박스 안쪽을 지나간다.</p></section>
+<section data-kind="output"><p>
+	각각의 데이터 세트에 대해 한 줄씩 천장을 덮기 위해 필요한 황금잎을 제곱준민 단위(정수)를 공백으로 구분하여 출력한다. (제곱준민 단위를 올림)</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+10 12 15 -1.3 1 1.1 3.5
+10 12 10 -1.3 1 1.1 11
+13 9 10 -1.3 1 1.1 0
+</pre>
+<pre data-kind="sample-output">166
+164
+144
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2011 Greater New York Programming Contest I번</p><ul><li>문제를 번역한 사람: baekjoon, exupery</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">The Golden Ceiling</h1>
+<section data-kind="description"><p>The main office of the Bank of Zork was built in the Aragain Village (later known as Flatheadia) in the year 722 of the Great Underground Empire (GUE). In 788 GUE, the chairman, J. Pierpont Flathead, decided (shortly before his unexplained disappearance in 789), that it was time to completely redesign the already ornate bank atrium with a ceiling covered in brilliant gold leaf.</p>
+<p>This new ceiling was not your ordinary ceiling. Although the atrium is essentially a big box, the ceiling would be slanted (supposedly, making the atrium look bigger). At the time, the exact dimensions of the rectangular atrium and the slope and location of the slanted ceiling had not been finalized. Flathead wanted to know how much gold leaf he would have to order from the Frobozz Magic Gold Leaf Company to cover the ceiling for different atrium dimensions and ceiling slants. He also wanted to allow the slanted part to possibly hit the floor of the box and/or the top of the box.</p>
+<p>Consider the following rough sketches of some possible atrium configurations:</p>
+<p><img alt="" src="./assets/2683/eac9b04e-b5c4-4e83-96c7-974a029bbea9.png"/></p>
+<p>Note: The dashed outline represents the original box, the horizontally ruled surface is the slanted part of the ceiling and the cross hatched surface is the part of the top of the box not cut off by the plane. The walls and floor of the atrium are transparent. The total area to be covered (the ceiling) is the slanted part plus any part of the top of the original box that is not cut off by the plane.</p>
+<p>Your job is to write a program that Flathead could have used to calculate the amount gold leaf required to cover the ceiling for a particular configuration.</p>
+<p>As a sad epilogue, the main branch was brought to ruins when the Curse of Megaboz befell it in 883GUE. Between the barbarian invasions of the 880's and the countless looters that had tread the underground ruins in the years that followed, the entire bank with all its valuables, as well as its very expensive gold leaf ceiling, had been removed or vandalized. More information can be found on-line at: http://www.thezorklibrary.corn/history/bank_of_zork.html.</p></section>
+<section data-kind="input"><p>The first line of input contains a single integer P, (1 ≤ P ≤ 1000), which is the number of data sets that follow. Each data set is a single line that contains the data set number, N, followed by a space, followed by seven space separated double precision floating point values, L, W, H, A, B, C and D. The values L, W and H specify the length, width and height of the atrium in Flathead Units (FU's), respectively, and are always positive values. The values A, B, C and D specify the coefficients of the plane equation for the slanted part of the ceiling:</p>
+<pre>
+Ax + By + Cz = D</pre>
+<p>where: 0 ≤ x ≤ L, 0 ≤ y ≤ W, 0 ≤ z ≤ H.</p>
+<p>One corner of the original box is always at the origin (0, 0, 0) and the other at (L, W, H). The plane will never be vertical (C will be ≥ 1.0) and the plane will always pass through the interior of the box (there will be points (x, y, z) in the box and strictly above the plane ( Ax + BY + Cz &gt; D) and others strictly below the plane ( Ax + By + Cz &lt; D).</p></section>
+<section data-kind="output"><p>For each data set there is one line of output. It contains the data set number (N) followed by a single space, followed by an integer value that is the number of square FU's required to cover the ceiling in gold leaf (rounded up to the next square FU).</p></section>
+</section>
+</article>

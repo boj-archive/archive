@@ -1,0 +1,104 @@
+<article data-problem-id="13404" data-locale="en">
+<h1 data-kind="title">13404. Three Kingdoms of Bourdelot</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are an archaeologist at the Institute for Cryptic Pedigree Charts, specialized in the study of the ancient Three Kingdoms of Bourdelot. One day, you found a number of documents on the dynasties of the Three Kingdoms of Bourdelot during excavation of an ancient ruin. Since the early days of the Kingdoms of Bourdelot are veiled in mystery and even the names of many kings and queens are lost in history, the documents are expected to reveal the blood relationship of the ancient dynasties.</p>
+<p>The documents have lines, each of which consists of a pair of names, presumably of ancient royal family members. An example of a document with two lines follows.</p>
+<p>Alice Bob<br/>
+Bob Clare</p>
+<p>Lines should have been complete sentences, but the documents are heavily damaged and therefore you can read only two names per line. At first, you thought that all of those lines described the true ancestor relations, but you found that would lead to contradiction. Later, you found that some documents should be interpreted negatively in order to understand the ancestor relations without contradiction. Formally, a document should be interpreted either as a positive document or as a negative document.</p>
+<ul>
+<li>In a positive document, the person on the left in each line is an ancestor of the person on the right in the line. If the document above is a positive document, it should be interpreted as “Alice is an ancestor of Bob, and Bob is an ancestor of Clare”.</li>
+<li>In a negative document, the person on the left in each line is NOT an ancestor of the person on the right in the line. If the document above is a negative document, it should be interpreted as “Alice is NOT an ancestor of Bob, and Bob is NOT an ancestor of Clare”.</li>
+</ul>
+<p>A single document can never be a mixture of positive and negative parts. The document above can never read “Alice is an ancestor of Bob, and Bob is NOT an ancestor of Clare”.</p>
+<p>You also found that there can be ancestor-descendant pairs that didn’t directly appear in the documents but can be inferred by the following rule: For any persons x, y and z, if x is an ancestor of y and y is an ancestor of z, then x is an ancestor of z. For example, if the document above is a positive document, then the ancestor-descendant pair of “Alice Clare” is inferred.</p>
+<p>You are interested in the ancestry relationship of two royal family members. Unfortunately, the interpretation of the documents, that is, which are positive and which are negative, is unknown. Given a set of documents and two distinct names p and q, your task is to find an interpretation of the documents that does not contradict with the hypothesis that p is an ancestor of q. An interpretation of the documents contradicts with the hypothesis if and only if there exist persons x and y such that we can infer from the interpretation of the documents and the hypothesis that</p>
+<ul>
+<li>x is an ancestor of y and y is an ancestor of x, or</li>
+<li>x is an ancestor of y and x is not an ancestor of y.</li>
+</ul>
+<p>We are sure that every person mentioned in the documents had a unique single name, i.e., no two persons have the same name and one person is never mentioned with different names.</p>
+<p>When a person A is an ancestor of another person B, the person A can be a parent, a grandparent, a great-grandparent, or so on, of the person B. Also, there can be persons or ancestor-descendant pairs that do not appear in the documents. For example, for a family tree shown in Figure F.1, there can be a positive document:</p>
+<p>A H<br/>
+B H<br/>
+D H<br/>
+F H<br/>
+E I</p>
+<p>where persons C and G do not appear, and the ancestor-descendant pairs such as “A E”, “D F”, and “C I” do not appear.</p>
+<p><img alt="" src="./assets/13404/31be3293-0d83-4946-88be-2d233b3501aa.png"/></p>
+<p>Figure F.1. A Family Tree</p></section>
+<section data-kind="input"><p>The input consists of a single test case of the following format.</p>
+<pre>
+p q
+n
+c<sub>1</sub>
+.
+.
+.
+c<sub>n</sub></pre>
+<p>The first line of a test case consists of two distinct names, p and q, separated by a space. The second line of a test case consists of a single integer n that indicates the number of documents. Then the descriptions of n documents follow.</p>
+<p>The description of the i-th document c<sub>i </sub>is formatted as follows:</p>
+<pre>
+m<sub>i</sub>
+x<sub>i,1</sub> y<sub>i,1</sub>
+.
+.
+.
+x<sub>i</sub>,m<sub>i</sub>
+y<sub>i</sub>,m<sub>i</sub></pre>
+<p>The first line consists of a single integer m<sub>i</sub> that indicates the number of pairs of names in the document. Each of the following m<sub>i</sub> lines consists of a pair of distinct names x<sub>i,j</sub> and y<sub>i,j</sub> (1 ≤ j ≤ mi), separated by a space.</p>
+<p>Each name consists of lowercase or uppercase letters and its length is between 1 and 5, inclusive.</p>
+<p>A test case satisfies the following constraints.</p>
+<ul>
+<li>1 ≤ n ≤ 1000.</li>
+<li>1 ≤ m<sub>i</sub>.</li>
+<li>\( \sum_{i=1}^{n} m_i ≤ 100000 \) , that is, the total number of pairs of names in the documents does not exceed 100000.</li>
+<li>The number of distinct names that appear in a test case does not exceed 300.</li>
+</ul></section>
+<section data-kind="output"><p>Output “Yes” (without quotes) in a single line if there exists an interpretation of the documents that does not contradict with the hypothesis that p is an ancestor of q. Output “No”, otherwise.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">Alice Bob
+3
+2
+Alice Bob
+Bob Clare
+2
+Bob Clare
+Clare David
+2
+Clare David
+David Alice
+</pre>
+<pre data-kind="sample-output">No
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">Alice David
+3
+2
+Alice Bob
+Bob Clare
+2
+Bob Clare
+Clare David
+2
+Clare David
+David Alice
+</pre>
+<pre data-kind="sample-output">Yes
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">Alice Bob
+1
+2
+Clare David
+David Clare
+</pre>
+<pre data-kind="sample-output">Yes
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2016 in Tsukuba F번</p><p>Camp &gt; Petrozavodsk Programming Camp &gt; Winter 2017 &gt; Day 8: Japanese Contest F번</p></section>
+</article>

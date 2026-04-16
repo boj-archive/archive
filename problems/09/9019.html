@@ -1,0 +1,49 @@
+<article data-problem-id="9019" data-locale="ko">
+<h1 data-kind="title">9019. DSLR</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="6" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>네 개의 명령어 D, S, L, R 을 이용하는 간단한 계산기가 있다. 이 계산기에는 레지스터가 하나 있는데, 이 레지스터에는 0 이상 10,000 미만의 십진수를 저장할 수 있다. 각 명령어는 이 레지스터에 저장된 n을 다음과 같이 변환한다. n의 네 자릿수를 d<sub>1</sub>, d<sub>2</sub>, d<sub>3</sub>, d<sub>4</sub>라고 하자(즉 n = ((d<sub>1</sub> × 10 + d<sub>2</sub>) × 10 + d<sub>3</sub>) × 10 + d<sub>4</sub>라고 하자)</p>
+<ol>
+<li>D: D 는 n을 두 배로 바꾼다. 결과 값이 9999 보다 큰 경우에는 10000 으로 나눈 나머지를 취한다. 그 결과 값(2n mod 10000)을 레지스터에 저장한다.</li>
+<li>S: S 는 n에서 1 을 뺀 결과 n-1을 레지스터에 저장한다. n이 0 이라면 9999 가 대신 레지스터에 저장된다.</li>
+<li>L: L 은 n의 각 자릿수를 왼편으로 회전시켜 그 결과를 레지스터에 저장한다. 이 연산이 끝나면 레지스터에 저장된 네 자릿수는 왼편부터 d<sub>2</sub>, d<sub>3</sub>, d<sub>4</sub>, d<sub>1</sub>이 된다.</li>
+<li>R: R 은 n의 각 자릿수를 오른편으로 회전시켜 그 결과를 레지스터에 저장한다. 이 연산이 끝나면 레지스터에 저장된 네 자릿수는 왼편부터 d<sub>4</sub>, d<sub>1</sub>, d<sub>2</sub>, d<sub>3</sub>이 된다.</li>
+</ol>
+<p>위에서 언급한 것처럼, L 과 R 명령어는 십진 자릿수를 가정하고 연산을 수행한다. 예를 들어서 n = 1234 라면 여기에 L 을 적용하면 2341 이 되고 R 을 적용하면 4123 이 된다.</p>
+<p>여러분이 작성할 프로그램은 주어진 서로 다른 두 정수 A와 B(A ≠ B)에 대하여 A를 B로 바꾸는 최소한의 명령어를 생성하는 프로그램이다. 예를 들어서 A = 1234, B = 3412 라면 다음과 같이 두 개의 명령어를 적용하면 A를 B로 변환할 수 있다.</p>
+<p>1234 →<sub>L</sub> 2341 →<sub>L</sub> 3412<br/>
+1234 →<sub>R</sub> 4123 →<sub>R</sub> 3412</p>
+<p>따라서 여러분의 프로그램은 이 경우에 LL 이나 RR 을 출력해야 한다.</p>
+<p>n의 자릿수로 0 이 포함된 경우에 주의해야 한다. 예를 들어서 1000 에 L 을 적용하면 0001 이 되므로 결과는 1 이 된다. 그러나 R 을 적용하면 0100 이 되므로 결과는 100 이 된다.</p></section>
+<section data-kind="input"><p>프로그램 입력은 T 개의 테스트 케이스로 구성된다. 테스트 케이스 개수 T 는 입력의 첫 줄에 주어진다. 각 테스트 케이스로는 두 개의 정수 A와 B(A ≠ B)가 공백으로 분리되어 차례로 주어지는데 A는 레지스터의 초기 값을 나타내고 B는 최종 값을 나타낸다. A 와 B는 모두 0 이상 10,000 미만이다.</p></section>
+<section data-kind="output"><p>A에서 B로 변환하기 위해 필요한 최소한의 명령어 나열을 출력한다. 가능한 명령어 나열이 여러가지면, 아무거나 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1234 3412
+1000 1
+1 16
+</pre>
+<pre data-kind="sample-output">LL
+L
+DDDD
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Daejeon Nationalwide Internet Competition 2011 D번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">DSLR</h1>
+<section data-kind="description"><p>Here is a simple calculator providing only four commands, D, S, L, and R. This calculator has only one register for storing a non-negative integer of four decimal digits. Each command modifies the integer n stored in the register as follows. Let us assume the four decimal digits of n from left to right are d<sub>1</sub>, d<sub>2</sub>, d<sub>3</sub>, d<sub>4</sub> and (i.e. n = ((d<sub>1</sub> × 10 + d<sub>2</sub>) × 10 + d<sub>3</sub>) × 10 + d<sub>4</sub>)</p>
+<p>D: D doubles up n. If the result is greater than 9999, modulo 10000 is taken. As a result, the new value (2n mod 10000) is stored to the register.<br/>
+S: S subtracts one from n and stores the result n-1 to the register. If n is zero, 9999 is stored to the register instead.<br/>
+L: L rotates each of four digits of n to the left and stores the result to the register. After this operation, the four digits of the value of the register from left to right are d<sub>2</sub>, d<sub>3</sub>, d<sub>4</sub>, and d<sub>1</sub>.<br/>
+R: R rotates each of four digits of n to the right and stores the result to the register. After this operation, the four digits of the value of the register from left to right are d<sub>4</sub>, d<sub>1</sub>, d<sub>2</sub>, and d<sub>3</sub>.</p>
+<p>As noted above, L and R commands assume the decimal representation. For example, if n = 1234, applying L results in 2341 and applying R results in 4123 to be stored in the register.</p>
+<p>Given two different integers A and B (A ≠ B), you are to write a program to generate a minimal sequence of commands changing the register contents from A to B. For instance, if A = 1234 and B = 3412, applying the following two sequences of commands is changing the register content from A to B.</p>
+<p>1234 →<sub>L</sub> 2341 →<sub>L</sub> 3412<br/>
+1234 →<sub>R</sub> 4123 →<sub>R</sub> 3412</p>
+<p>Therefore, your program should print LL or RR as an output for the above input.</p>
+<p>Beware the cases where n contains 0 as a decimal digit. For instance, applying L to 1000 produces 1 since rotating 1000 to the left results in 0001. But, applying R to 1000 produces 100 since rotating 1000 to the right results in 0100. </p></section>
+<section data-kind="input"><p>Your program is to read the input from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case consists of two integers, A and B (A ≠ B),separated by a space, where the former denotes the initial content of the register and the latter denotes the wanted final content of it. Both A and B are greater than or equal to 0 and less than 10,000.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print a minimal sequence of commands required to change the content of the register from A to B.</p></section>
+</section>
+</article>

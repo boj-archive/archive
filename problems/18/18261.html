@@ -1,0 +1,41 @@
+<article data-problem-id="18261" data-locale="en">
+<h1 data-kind="title">18261. Tree Depth</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>For the new year, Farmer John decided to give his cows a festive binary search tree (BST)!</p>
+<p>To generate the BST, FJ starts with a permutation $a=\{a_1,a_2,\ldots,a_N\}$ of the integers $1\ldots N$, where $N\le 300$. He then runs the following pseudocode with arguments $1$ and $N.$</p>
+<pre>
+generate(l,r):
+  if l &gt; r, return empty subtree;
+  x = argmin_{l &lt;= i &lt;= r} a_i; // index of min a_i in {a_l,...,a_r}
+  return a BST with x as the root, 
+    generate(l,x-1) as the left subtree,
+    generate(x+1,r) as the right subtree;
+</pre>
+<p>For example, the permutation $\{3,2,5,1,4\}$ generates the following BST:</p>
+<pre>
+    4
+   / \
+  2   5
+ / \ 
+1   3
+</pre>
+<p>Let $d_i(a)$ denote the depth of node $i$ in the tree corresponding to $a,$ meaning the number of nodes on the path from $a_i$ to the root. In the above example, $d_4(a)=1, d_2(a)=d_5(a)=2,$ and $d_1(a)=d_3(a)=3.$</p>
+<p>The number of inversions of $a$ is equal to the number of pairs of integers $(i,j)$ such that $1\le i&lt;j\le N$ and $a_i&gt;a_j.$ The cows know that the $a$ that FJ will use to generate the BST has exactly $K$ inversions $(0\le K\le \frac{N(N-1)}{2})$. Over all $a$ satisfying this condition, compute the remainder when $\sum_ad_i(a)$ is divided by $M$ for each $1\le i\le N.$</p></section>
+<section data-kind="input"><p>The only line of input consists of three space-separated integers $N, K,$ and $M$, followed by a new line. $M$ will be a prime number in the range $[10^8,10^9+9].$</p></section>
+<section data-kind="output"><p>Print $N$ space-separated integers denoting $\sum_ad_i(a)\pmod{M}$ for each $1\le i\le N.$</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 0 192603497
+</pre>
+<pre data-kind="sample-output">1 2 3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 1 144408983
+</pre>
+<pre data-kind="sample-output">3 4 4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2019-2020 Season &gt; USACO 2019 December Contest &gt; Platinum 3번</p></section>
+</article>

@@ -1,0 +1,41 @@
+<article data-problem-id="1756" data-locale="ko">
+<h1 data-kind="title">1756. 피자 굽기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>월드피자 원주 지점에서 N개의 피자 반죽을 오븐에 넣고 구우려고 한다. 그런데, 월드피자에서 만드는 피자 반죽은 지름이 제각각이다. 그런가하면, 월드피자에서 사용하는 오븐의 모양도 몹시 오묘하다. 이 오븐은 깊은 관처럼 생겼는데, 관의 지름이 깊이에 따라 들쭉날쭉하게 변한다. 아래는 오븐의 단면 예시이다.</p>
+<p><img alt="" src="./assets/1756/fedf9362-e813-4d61-90cb-1a24f1edca8e.PNG"/></p>
+<p>피자 반죽은 완성되는 순서대로 오븐에 들어간다. 이렇게 N개의 피자가 오븐에 모두 들어가고 나면, 맨 위의 피자가 얼마나 깊이 들어가 있는지가 궁금하다. 이를 알아내는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 오븐의 깊이 D와 피자 반죽의 개수 N이 공백을 사이에 두고 주어진다. (1 ≤ D, N ≤ 300,000) 둘째 줄에는 오븐의 최상단부터 시작하여 깊이에 따른 오븐의 지름이 차례대로 주어진다. 셋째 줄에는 피자 반죽이 완성되는 순서대로, 그 각각의 지름이 주어진다. 오븐의 지름이나 피자 반죽의 지름은 10억 이하의 자연수이다.</p></section>
+<section data-kind="output"><p>첫째 줄에, 마지막 피자 반죽의 위치를 출력한다. 오븐의 최상단이 1이고, 최하단 가장 깊은 곳이 D이 된다. 만약 피자가 모두 오븐에 들어가지 않는다면, 0을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 3
+5 6 4 3 6 2 3
+3 2 5
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/1756/d3a91179-e59c-44d4-b5cb-0b436b3b7bf8.PNG"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 2005/2006 &gt; Stage 1 1번</p><ul><li>문제를 번역한 사람: author10</li><li>문제의 오타를 찾은 사람: ae04071, hayman42, jh05013, kurukaka</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">The Disks</h1>
+<section data-kind="description"><p>For his birthday present little Johnny has received from his parents a new plaything which consists of a tube and a set of disks. The aforementioned tube is of unusual shape. Namely, it is made of a certain number of cylinders (of equal height) with apertures of different diameters carved coaxially through them. The tube is closed at the bottom, open at the top. An exemplary tube consisting of cylinders whose apertures have the diameters: 5cm, 6cm, 4cm, 3cm, 6cm, 2cm and 3cm is presented in the image below.</p>
+<p><img alt="" src="./assets/1756/f210c617-241d-4a5a-8e2b-fd4ddfc6e229.png"/></p>
+<p>The disks in Johnny's plaything are cylinders of different diameters and height equal to those forming the tube.</p>
+<p>Johnny has invented a following game: having a certain set of disks at his disposal, he seeks to find what depth the last of them would stop at, assuming that they are being thrown into the centre of the tube. If, for instance, we were to throw disks of consecutive diameters: 3cm, 2cm and 5cm, we would obtain the following situation:</p>
+<p><img alt="" src="./assets/1756/a058a6e6-a2f4-41bb-bea6-9a83da8147e3.png"/></p>
+<p>As you can see, upon being thrown in, every disk falls until it gets stuck (which means that it lies atop a cylinder, aperture of which has a diameter smaller than the diameter of the disk) or it is stopped by an obstacle: the bottom of the tube or another disk, which has already stopped.</p>
+<p>The game being difficult, Johnny constantly asks his parents for help. As Johnny's parents do not like such intellectual games, they have asked you - an acquaintance of theirs and a programmer - to write a programme which will provide them with answers to Johnny's questions.</p>
+<p>Write a programme which:</p>
+<ul>
+<li>reads the description of the tube and the disks which Johnny will throw into it from the standard input,</li>
+<li>computes the depth which the last disk thrown by Johnny stops at,</li>
+<li>writes the outcome to the standard output.</li>
+</ul></section>
+<section data-kind="input"><p>The first line of the standard input contains two integers n and m (1 ≤ n,m ≤ 300 000) separated by a single space and denoting the height of Johnny's tube (the number of cylinders it comprises) and the number of disks Johnny intends to throw into it, respectively. The second line of the standard input contains n integers r<sub>1</sub>,r<sub>2</sub>,...,r<sub>n</sub> (1 ≤ r<sub>i</sub> ≤ 1 000 000 000 for 1 ≤ i ≤ n) separated by single spaces and denoting the diameters of the apertures carved through the consecutive cylinders (in top-down order), which the tube consists of. The third line contains m integers k<sub>1</sub>,k<sub>2</sub>,...,k<sub>m</sub> (1 ≤ k<sub>j</sub> ≤ 1 000 000 000 for 1 ≤ j ≤ m) separated by single spaces and denoting the diameters of consecutive disks which Johnny intends to throw into the tube.</p>
+<p> </p></section>
+<section data-kind="output"><p>The first and only line of the standard output should contain a single integer denoting the depth which the last disk stops at. Should the disk not fall into the tube at all, the answer should be 0.</p>
+<p> </p></section>
+</section>
+</article>

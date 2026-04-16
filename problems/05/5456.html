@@ -1,0 +1,53 @@
+<article data-problem-id="5456" data-locale="en">
+<h1 data-kind="title">5456. Minotaur</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>While investigating an excavation site on the island Crete, the archaeologist Theseus has discovered the entrance to a maze. Afraid of nothing, our brave and daring Theseus entered the maze. After having mapped part of the entire maze, he arrives at a special hall. When he tries to read some text on the wall, suddenly a projection appears in the middle of the hall. It is Minos, Theseus greatest rival and evil enemy, who seems to have found the maze before Theseus did.</p>
+<p>Minos’ projection tells Theseus that he won’t survive his visit to this maze, because as soon as he leaves the hall, a robot, called Minotaur, will be activated that has one and only one mission: track down Theseus and confront him with his fast rotating archaeologist shredder. Minotaur will also be activated in any case after a period of five hours, so Theseus has limited time. “But,” says Minos’ projection, “to make it a fair game, I will show you a map of the maze with the locations of you, Minotaur and the exit. Also, remember that Minotaur moves twice as fast as you can do.” A map shows up in the air, and Theseus sees the following text faintly appearing near Minotaur:</p>
+<pre>
+function decideDirection()
+    if noWall(myPos.westPos()) and victimPos.isWestOf(myPos) then return(west) 
+    if noWall(myPos.eastPos()) and victimPos.isEastOf(myPos) then return(east) 
+    if noWall(myPos.northPos()) and victimPos.isNorthOf(myPos) then return(north) 
+    if noWall(myPos.southPos()) and victimPos.isSouthOf(myPos) then return(south) return(none)</pre>
+<p>Luckily, Theseus’ girlfriend Ariadne has given him a laptop computer as a present just before he left to go to the excavation site that morning. He decides to write a program to help him find an escape route – most preferably within the five hours.</p>
+<p>Theseus models his situation as a game in which every time Minotaur has two turns to play, followed by one turn for Theseus. In every turn it is allowed to move either one square west, east, north or south, or hold still for the duration of that turn. Minotaur shreds Theseus as soon as they are on the same square, and Theseus escapes as soon as he enters the Exit square.</p>
+<p>In this task you must write the program, in the limited time resting of this five hour programming contest. . .</p></section>
+<section data-kind="input"><p>The first line of the input file contains a single number: the number of test cases to follow. Each test case has the following format:</p>
+<ul>
+<li>One line with two integers, w and h, with 1 ≤ w ≤ 50 the number of squares in East-West direction and 1 ≤ h ≤ 50 the number of squares in North-South direction.</li>
+<li>h lines with each w characters (excluding the newline character). The meaning of the characters is as follows:</li>
+<li># indicates a Wall square</li>
+<li>. (a dot) indicates an empty square</li>
+<li>T indicates the initial position of Theseus </li>
+<li>M indicates the initial position of Minotaur </li>
+<li>X indicates the Exit</li>
+</ul>
+<p>The characters T, M and X appear all exactly once in each input case. The first line describes the most Northern squares, the last line the most Southern squares. The first character on each line describes the most Western square, the last character the most Eastern one. A wall surrounds the entire maze, but it is not included in the input. The exit can be anywhere in the maze, because it is an opening in the roof. It is guaranteed that there is a path of non-Wall squares from Theseus to the Exit.</p></section>
+<section data-kind="output"><p>For every test case in the input file, the output should contain a single number, on a single line: the minimum number of turns Theseus needs to escape from the maze, or 0 if Theseus can never reach the Exit safely. The number of turns should include only Theseus’ turns, not the ones Minotaur played.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+10 7
+.##.##..#.
+.T#M#..##X
+.##.#.##..
+..#.#....#
+#.#....#.#
+..######..
+#........#
+10 7
+.##.##..#.
+.T#M#..##X
+.##.#.##..
+..#....#.#
+#.#.#....#
+..######..
+#........#
+</pre>
+<pre data-kind="sample-output">0
+20
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2005 Preliminaries E번</p></section>
+</article>

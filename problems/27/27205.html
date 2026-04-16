@@ -1,0 +1,80 @@
+<article data-problem-id="27205" data-locale="en">
+<h1 data-kind="title">27205. Wires Puzzle</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="interactive"></span></header>
+<section data-kind="description"><p>This is interactive problem. Your program will interact with judges' program using standard input and standard output.</p>
+<p>Friends are planing a puzzle which has the following structure. There are $n$ similar wires put through the opaque pipe. One of the pipe ends is the left one, another is the right one. The friends see $n$ wires at each end of the pipe, the wires are labeled by distinct integers from $1$ to $n$ at each end, but a wire can have different labels at different ends of the pipe.</p>
+<p>The goal of the puzzle is to make correspondence between wire ends, that is --- for each $i$ from $1$ to $n$ find the number $a_i$ such that the wire with $i$ on the right end is marked with $a_i$ on the left end.</p>
+<p>To solve the puzzle it is possible to make the following requests. You can choose an integer $k$ ($1 \le k \le n$) and divide the wires at the right end to $k$ non-empty groups, connecting all wires inside the same group. After that using a special device it is possible to detect for each pair of wires at their left end, whether their right ends are connected. Therefore for the left ends of the wires it is now known which labels correspond to the wires from the same group.</p>
+<p>It is required to find the correspondence between left and right ends of the wires, using exactly three such queries.</p>
+<p>To better understand the actions in the problem, it is recommended to study the example description below.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+
+
+2
+2 3
+1
+1
+1
+4
+
+
+1
+1
+3
+2 3 4
+
+
+1
+3
+3
+1 2 4
+
+</pre>
+<pre data-kind="sample-output">
+
+3
+1 1 3 2
+
+
+
+
+
+
+2
+1 1 1 2
+
+
+
+
+2
+2 1 2 2
+
+
+
+
+2 3 4 1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Consider the example above.</p>
+<p>There are 4 wires. </p>
+<p><img alt="" src="./assets/27205/cdacc578-88d0-4d40-b294-636d7e59b4e5"/></p>
+<p>The first query: there are three groups, the wires with right labels 1 and 2 are connected, the wire with right label 3 is in a group by itself, so is the wire with right label 4.</p>
+<p>The judges' program responds that the wires with left labels 2 and 3 are in the same group, the wire with the left label 1 is in a group by itself, and so is the wire with the left label 4.</p>
+<p><img alt="" src="./assets/27205/2cb563ec-0c42-44e4-8b20-dffe5c8ad7eb"/></p>
+<p>Analyzing the response, the contestant's program understands that the wires with left labels 2 and 3 are in some order the wires with right labels 1 and 4, and the wires with left labels 1 and 4 are in some order the wires with right labels 3 and 4.</p>
+<p><img alt="" src="./assets/27205/e69e151d-1d5b-41c3-a1a2-727b96551c7c"/></p>
+<p>The second query has two groups of wires, wires with right labels 1, 2 and 3 are connected, the wire with right label 4 is in a group by itself.</p>
+<p>The judges' program responds that the wires with left labels 2, 3 and 4 have the right ends connected.</p>
+<p><img alt="" src="./assets/27205/339c3f6a-72a6-48f8-a744-9a70c0b4f81b"/></p>
+<p>The contestant's program understands that the wire with the right label 4 is has its left label 1, therefore the wire with the right label 3 has its left label 4.</p>
+<p><img alt="" src="./assets/27205/c3edcf29-4084-4801-9afc-00a2988e54b4"/></p>
+<p>The third query similarly allows to distinguish between wires with right labels 1 and 2. Now the correspondence is clear.</p>
+<p><img alt="" src="./assets/27205/618d6264-4c29-4d65-a6a0-fed03e80f176"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia Team High School Programming Contest &gt; Russia Team High School Programming Contest 2022 L번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

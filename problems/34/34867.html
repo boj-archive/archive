@@ -1,0 +1,54 @@
+<article data-problem-id="34867" data-locale="en">
+<h1 data-kind="title">34867. Fair Problemset</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="8" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><strong>This problem adopts exactly the same definition of <em>Fair Problemset</em> as Problem M, “Triple Fairness”.</strong></p>
+<p>ICPC is a team competition. Each team has three members. At the beginning of a contest, most teams divide the $3n$ problem evenly. They use one of two common methods to distribute problems:</p>
+<ol>
+<li><strong>Sequential Distribution</strong>: Each member takes a contiguous block of $n$ problems from the set of $3n$ problems. Specifically, the first member takes problems $1, \cdots , n$, the second member takes problems $n + 1, \cdots , 2n$, and the third member takes problems $2n + 1, \cdots , 3n$.</li>
+<li><strong>Jump Distribution</strong>: Each member takes problems with indices that have the same remainder when divided by $3$ from the set of $3n$ problems. Specifically, the first member takes problems $1, 4, 7, \cdots , 3n − 2$, the second member takes problems $2, 5, 8, \cdots , 3n − 1$, and the third member takes problems $3, 6, 9, \cdots , 3n$.</li>
+</ol>
+<p>The ICPC Seoul Regional Contest Scientific Committee must prepare a problemset consisting of $3n$ problems. The difficulty of each problem is represented by an integer from $1$ to $n$, inclusive. For each difficulty, there are exactly three problems with that difficulty. Thus, the arrangement of difficulties in the problemset can be viewed as a <em>difficulty sequence</em> of length $3n$ containing three problems of each of the $n$ difficulty levels.</p>
+<p>To prevent any advantage or disadvantage for a team based on their chosen problem distribution method, the ICPC Seoul Regional Contest Scientific Committee has defined a standard called a <em>Fair Problemset</em>. A difficulty sequence of length $3n$ is called a Fair Problemset if it satisfies both of the following conditions:</p>
+<ol>
+<li><strong>Sequential Distribution Fairness</strong>: When using Sequential Distribution, for every difficulty level $i$ ($1 ≤ i ≤ n$), each of the three members receives exactly one problem with difficulty $i$.</li>
+<li><strong>Jump Distribution Fairness</strong>: When using Jump Distribution, for every difficulty level $i$ ($1 ≤ i ≤ n$), each of the three members receives exactly one problem with difficulty $i$.</li>
+</ol>
+<p>In other words, regardless of which of the two methods is chosen, each team member must be assigned exactly one problem for each difficulty level from $1$ to $n$, inclusive.</p>
+<p>Given a positive integer $k$, write a program to find the number of Fair Problemset sequences of length $3n$ for each $n = 1, 2, \cdots , k$.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of exactly one line. The line contains two integers, $k$ and $m$ ($1 ≤ k ≤ 10^6$; $10^8 &lt; m &lt; 10^9$; $m$ is a prime number).</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. You should print exactly $k$ lines. On the $n$-th line ($1 ≤ n ≤ k$), print the number of Fair Problemset sequences of length $3n$, modulo $m$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 993244853
+</pre>
+<pre data-kind="sample-output">1
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 998244353
+</pre>
+<pre data-kind="sample-output">1
+2
+12
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Explanation of Sample Input 2:</p>
+<p>Here are $12$ Fair Problemset sequences of length $9 (= 3 \times 3$).</p>
+<ol>
+<li>$1$ $2$ $3$ $2$ $3$ $1$ $3$ $1$ $2$</li>
+<li>$1$ $2$ $3$ $3$ $1$ $2$ $2$ $3$ $1$</li>
+<li>$1$ $3$ $2$ $2$ $1$ $3$ $3$ $2$ $1$</li>
+<li>$1$ $3$ $2$ $3$ $2$ $1$ $2$ $1$ $3$</li>
+<li>$2$ $1$ $3$ $1$ $3$ $2$ $3$ $2$ $1$</li>
+<li>$2$ $1$ $3$ $3$ $2$ $1$ $1$ $3$ $2$</li>
+<li>$2$ $3$ $1$ $1$ $2$ $3$ $3$ $1$ $2$</li>
+<li>$2$ $3$ $1$ $3$ $1$ $2$ $1$ $2$ $3$</li>
+<li>$3$ $1$ $2$ $1$ $2$ $3$ $2$ $3$ $1$</li>
+<li>$3$ $1$ $2$ $2$ $3$ $1$ $1$ $2$ $3$</li>
+<li>$3$ $2$ $1$ $1$ $3$ $2$ $2$ $1$ $3$</li>
+<li>$3$ $2$ $1$ $2$ $1$ $3$ $1$ $3$ $2$</li>
+</ol></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; 2025 ICPC Asia Seoul Regional H번</p><ul><li>문제를 만든 사람: jhnah917</li></ul></section>
+</article>

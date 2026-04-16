@@ -1,0 +1,74 @@
+<article data-problem-id="15478" data-locale="ja">
+<h1 data-kind="title">15478. 森林伐採 (Deforestation)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOI 王国には広大な森林がある．森林は長方形の形をしており，南北に H マス，東西に W マスのマス目状に分けられている．北から i マス目，西から j マス目(1 ≦ i ≦ H, 1 ≦ j ≦ W)の領域には A_{i,j} 本の木が生えている．ただし，北西の端の領域には木材加工工場があり，木が生えていない．すなわち，A_{1,1}=0 である．</p>
+<p>木が生えていない領域には人が立ち入ることが出来る．また人は東西南北に隣接する領域に，その領域に木が生えていなければ，移動することができる．森林の外に出ることはできない．JOI 君は JOI 王国の公共事業として，木を伐採し，北西の端の領域と南東の端の領域を，相互に行き来可能にしたい．</p>
+<p>木の伐採は以下のようにして行う．はじめ，JOI 君は木材加工工場のある北西の端の領域にいる．JOI 君は，現在いる領域と東西南北に隣接する木の生えていない領域に 1 分で移動することができる．また，東西南北に隣接する木の生えている領域から，1 分で木を 1 本伐採することができる．ただし，木を 1 本伐採したら，そのたびに北西の端の領域にある木材加工工場まで伐採した木を運ばなければならない．木を運んでいる間も，JOI 君の移動速度は変わらない．木を運んでいる間は，他の木を伐採することはできない．</p>
+<p>条件を満たすように木を伐採するのにかかる時間の最小値を求めよ．ただし，伐採にかかる時間とは，最後に伐採した木を，木材加工工場に運ぶまでの時間とする．</p></section>
+<section data-kind="input"><p>入力は以下の形式で標準入力から与えられる．</p>
+<pre>
+H W
+A_{1,1} ... A_{1,W}
+:
+A_{H,1} ... A_{H,W}
+</pre></section>
+<section data-kind="output"><p>条件を満たすように木を伐採するのにかかる時間の最小値を 1 行で出力せよ．</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≦ H ≦ 30</li>
+<li>1 ≦ W ≦ 30</li>
+<li>(H, W) ≠ (1, 1)</li>
+<li>0 ≦ A_{i,j} ≦ 10000 (1 ≦ i ≦ H, 1 ≦ j ≦ W)</li>
+<li>A_{1,1}=0</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3
+0 1 2
+3 4 5
+</pre>
+<pre data-kind="sample-output">32
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 5
+0 5 0 0 0
+0 0 0 9 1
+</pre>
+<pre data-kind="sample-output">13
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 5
+0 2 0 0 0
+0 0 0 9 1
+</pre>
+<pre data-kind="sample-output">11
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (15 Points)</h3>
+<ul>
+<li>1 ≦ H ≦ 5</li>
+<li>1 ≦ W ≦ 5</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (28 Points)</h3>
+<ul>
+<li>A_{i,j} ≦ A_{i,j+1} (1 ≦ i ≦ H, 1 ≦ j ≦ W-1)</li>
+<li>A_{i,j} ≦ A_{i+1,j} (1 ≦ i ≦ H-1, 1 ≦ j ≦ W)</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3 (57 Points)</h3>
+<ul>
+<li>追加の制限はない．</li>
+</ul>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2017/2018 예선 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

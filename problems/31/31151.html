@@ -1,0 +1,56 @@
+<article data-problem-id="31151" data-locale="en">
+<h1 data-kind="title">31151. to Pay Respects</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are playing a game, and you are going to fight the secret boss. In this game, the boss doesn't attack you, but they can cast regeneration spells.</p>
+<p>The fight consists of exactly $N$ rounds, in each round the following actions can happen, in this order:</p>
+<ol>
+<li>The boss can choose to cast the "Regeneration" spell.</li>
+<li>You can choose to cast the "Poison" spell if you have any mana left.</li>
+<li>You attack with a sword, dealing $X$ damage.</li>
+<li>All the passive effects are applied.</li>
+</ol>
+<p>There are two types of passive effects: regeneration and poison. The effects stack, which means that the current state of the boss can be described with three integers: current health points ($hp$), current poison stacks ($p$) and current regeneration stacks ($r$). At the beginning of the fight, there are no poison stacks and no regeneration stacks ($p=r=0$). Each poison stack deals $P$ damage, each regeneration stack heals $R$ health points.</p>
+<p>Spells have the following effects:</p>
+<p>"Regeneration": increase the number of regenerations stacks $r$ by $1$.</p>
+<p>"Poison": increase the number of poison stacks $p$ by $1$. <strong>If the number of regeneration stacks is strictly positive</strong> ($r &gt; 0$), then decrease it by $1$.</p>
+<p>After the round the $hp$ will decrease by $X + P \cdot p - R \cdot r$ (this value can be negative if the boss heals faster than you deal damage).</p>
+<p>For each round you know if the boss will cast "Regeneration". You have enough mana to cast "Poison" $K$ times (you don't have to use all of your mana). What's the largest total damage you can deal to the boss, in other words, what is the maximum value of $hp_{start} - hp_{end}$? Assume that $hp_{start} = 10^{1000}$, so you can't actually kill the boss in $N$ rounds. Boss $hp$ can go higher than the initial value (see the third sample case).</p></section>
+<section data-kind="input"><p>The first line of the input contains $5$ integers $N$, $X$, $R$, $P$, $K$ ($1 \le N, X, R, P \le 10^6$, $0 \le K \le N$).</p>
+<p>The second line of the input contains a binary string of length $N$. The $i$-th character of this string is <code>1</code>, if the boss casts "Regeneration" at the beginning of the $i$-th round, and <code>0</code> otherwise.</p></section>
+<section data-kind="output"><p>Output a single integer --- the largest total damage you can deal during the fight.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 1010 1 1 1
+01
+</pre>
+<pre data-kind="sample-output">2021
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 2 1 1 1
+001
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10 1 10 40 1
+1111111111
+</pre>
+<pre data-kind="sample-output">-40
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Let's look at the first sample. We can cast the "Poison" spell at most once. Let's look at what will happen if we cast this spell during the first round.</p>
+<ul>
+<li>During the first round, we apply a "Poison" spell, so at the end of this round there will be $0$ regeneration stacks, and $1$ poison stack. Therefore, the $hp$ will decrease by $X + P\cdot 1 - R\cdot 0 = 1011$ this round.</li>
+<li>At the beginning of the second round, the boss will cast the "Regeneration" spell, so there will be $1$ regeneration stack and $1$ poison stack at the end of the second round. So, the $hp$ will decrease by $X + P\cdot 1 - R\cdot 1 = 1010$ this round. Overall, the health of the boss decreased by $1011 + 1010 = 2021$.</li>
+</ul>
+<p>Now let's look at what will happen if we cast this spell during the second round.</p>
+<ul>
+<li>During the first round, no spells are applied, so at the end of this round there will be $0$ regeneration stacks, and $0$ poison stacks. Therefore, the $hp$ will decrease by $X + P\cdot 0 - R\cdot 0 = 1010$ this round.</li>
+<li>At the beginning of the second round, the boss will cast the "Regeneration" spell, so that there will be one regeneration stack after that. Then, we will we apply a "Poison" spell, decreasing the number of regeneration stacks by one. So, there will be $0$ regeneration stacks and $1$ poison stack at the end of the second round. Therefore, the $hp$ will decrease by $X + P\cdot 1 - R\cdot 0 = 1011$ this round. Overall, the health of the boss decreased by $1010 + 1011 = 2021$ again.</li>
+</ul>
+<p>So, no matter when we cast the "Poison" spell in this sample, we will still decrease the $hp$ by $2021$.</p></section>
+<section data-kind="source"><p>Contest &gt; Open Cup &gt; 2021/2022 Season &gt; Stage 7: Grand Prix of Southeastern Europe F번</p><p>ICPC &gt; Regionals &gt; Europe &gt; Southeastern European Regional Contest &gt; SEERC 2021 F번</p></section>
+</article>

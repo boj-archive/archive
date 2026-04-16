@@ -1,0 +1,100 @@
+<article data-problem-id="16411" data-locale="en">
+<h1 data-kind="title">16411. Illiteracy</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Illiteracy is a simple puzzle game created by Le Sio. After the contest, you can play it at https://le-slo.itch.io/illiteracy. The game consists of a sequence of eight icons; the actual icons are very artistic, but for simplicity, we’ll label the icons using a capital letter <code>A</code>—<code>F</code>. Clicking any icon has a unique effect on the other icons, based on which icon is clicked and that icon’s position in the sequence. Most of the icons rotate the type of other icons. A rotation changes an <code>A</code> to a <code>B</code>, <code>B</code> to <code>C</code>, <code>C</code> to <code>D</code>, <code>D</code> to <code>E</code>, <code>E</code> to <code>F</code>, and <code>F</code> back to <code>A</code>.</p>
+<p>Here’s what the icons do when you click on one, based on the type of the icon and its position x in the sequence (1 ≤ x ≤ 8):</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code></td>
+<td>Rotates the icons immediately to the left and right (at positions x − 1 and x + 1), ignoring any icon that doesn’t exist (when x = 1 or 8).</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>If the icon is at either end of the sequence, does nothing. Otherwise, changes the icon at position x + 1 to the same type as the current icon at x − 1.</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>Rotates the icon at position 9 − x.</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>Rotates all icons between position x and the closest of the sequence’s two ends. (Does nothing if x is one of the two ends, and does not change the icon at position x itself). For example, if x = 3, the icons at x = 1 and 2 would be rotated. If x = 5, then the icons at positions 6, 7, and 8 would be rotated.</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td>If the icon is at either end of the sequence, does nothing. Otherwise, let y be the number of icons between position x and the closest of the sequence’s two ends. Rotates the two icons at positions x − y and x + y. For example, if x = 3, the icons at x = 1 and 5 would be rotated. If x = 5, the icons at positions 8 and 2 would be rotated.</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>If x is odd, rotates the icon at position (x + 9)/2. If x is even, rotates the icon at position x/2.</td>
+</tr>
+</tbody>
+</table>
+<p>Given a starting sequence of icons and a target sequence, what is the minimal number of clicks required to transform the starting sequence into the target sequence?</p></section>
+<section data-kind="input"><p>The input consists of exactly two lines of eight characters each. The first line is the starting icon sequence, and the second is the target sequence. Each character on each line is one of the six capital letters <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, or <code>F</code>. It will always be possible to reach the target sequence from the given starting sequence using a finite number of clicks.</p></section>
+<section data-kind="output"><p>Output a single integer, the smallest number of icon clicks needed to get from the starting sequence to the target sequence.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">ABCDEFCD
+BCEDEFCD
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">DCDAFCBA
+ECEABCCC
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">ABCDEFCD
+ABCDEFCD
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">ACFEFBEB
+EDBFEFDE
+</pre>
+<pre data-kind="sample-output">22
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">ABCDEFCD
+BBBBBBBB
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">BBBBBBBB
+ABCDEFCD
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>For the cases below, we illustrate one possible minimal sequence of clicks to get from the top configuration to the bottom one. The carets indicate which icon on the previous line was clicked to generate the sequence on the following line. The sequence on the left takes 2 clicks; the sequence on the right takes 4 clicks.</p>
+<pre>
+ABCDEFCD        DCDAFCBA
+   ^               ^
+BCDDEFCD        DCEAACBA
+     ^                ^
+BCEDEFCD        DCEAACBC
+                 ^
+                DCEAACCC
+                  ^
+                ECEABCCC</pre></section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2018 Mid-Central Regional Programming Contest G번</p><p>ICPC &gt; Regionals &gt; North America &gt; Southeast USA Regional &gt; 2018 Southeast USA Regional Programming Contest &gt; Division 1 D번</p><p>ICPC &gt; Regionals &gt; North America &gt; Southeast USA Regional &gt; 2018 Southeast USA Regional Programming Contest &gt; Division 2 D번</p></section>
+</article>

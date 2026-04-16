@@ -1,0 +1,28 @@
+<article data-problem-id="19815" data-locale="en">
+<h1 data-kind="title">19815. RotationAlmostSort</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A robot can execute a sequence of commands in an $n \times n$ square filled with numbers. The only type of command the robot can execute is:</p>
+<p><code>[cell 1] &gt; [cell 2] ? [cell 3]</code></p>
+<p>Such command has the following effect: if the number in cell 1 is greater than the number in cell 2, then rotate counterclockwise a $2 \times 2$ square whose upper left corner is cell 3.</p>
+<p>Each cell is described with a letter denoting its column and a digit denoting its row, concatenated without a space. The columns are marked from left to right staring with <code>a</code>, the rows are marked from top to bottom starting with 1.</p>
+<p>If one of the cells in one of the commands doesn't fit into the $n \times n$ square, or if cell 3 is located in the bottommost row or the rightmost column, then the robot becomes broken.</p>
+<p><img alt="" src="./assets/19815/22523ec8-7305-4959-9237-abe18eaae486"/></p>
+<p>An example of a single command execution. The condition is true ($9 &gt; 1$), therefore the rotation is made.</p>
+<p>After the execution of the entire program, the bottommost $n-2$ rows are written down concatenated in the order from top to bottom (the 3-rd row, the 4-th row, $\ldots$, the $n$-th row). The resulting sequence consisting of $n\cdot(n-2)$ numbers must be non-decreasing.</p>
+<p>You are given an integer $n$. Output a program containing only commands of the described type, such that when a robot executes this program on any initial square with numbers, it doesn't become broken and makes the square satisfy the desired state.</p></section>
+<section data-kind="input"><p>The first line contains a positive integer $n$ ($2 \le n \le 9$) --- the size of the square with numbers.</p></section>
+<section data-kind="output"><p>Output a correct program. It must contain no more than $100\,000$ commands. Follow the output format shown in the example.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+</pre>
+<pre data-kind="sample-output">a2 &gt; b2 ? a1
+a2 &gt; b2 ? a1
+a2 &gt; b2 ? a1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In order not to give a hint to the contestants, an example for $n \ge 3$ is not shown.</p>
+<p>For $n = 2$ it is enough to obtain 0 non-decreasing rows, thus any syntactically correct program is a correct solution. But the shown program obtains not just 0, but 1 non-decreasing row in the bottom part of the square: it rotates the only $2 \times 2$ square counterclockwise until its bottom row becomes sorted non-decreasingly. It easy to prove that such situation will happen after 0, 1, 2 or 3 rotations.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia Team High School Programming Contest &gt; Russia Team High School Programming Contest 2019 K번</p></section>
+</article>

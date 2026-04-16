@@ -1,0 +1,45 @@
+<article data-problem-id="33029" data-locale="en">
+<h1 data-kind="title">33029. Cactus without Bridges</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Caroline asked you for help in solving a cactus problem one year ago. During the last year, she researched extensively about cactuses. Today, she is the one presenting the problem.</p>
+<p>You are given a <strong>cactus without bridges</strong> and also <strong>the length of each odd simple cycle is greater than or equal to the number of odd simple cycles in cactus</strong>. Your task is to answer whether it's possible to label the cactus edges with positive integers such that the following conditions are satisfied:</p>
+<ul>
+<li>Let's define the maximum label with $t$. All the integers $1$, $2$, $\ldots$, $t$ are used in labeling (note that you do not need to minimize or maximize the value of $t$);</li>
+<li>For each vertex $v$ of the given cactus, the labels of edges incident to the vertex $v$ should be different and should form an interval of consecutive integers.</li>
+</ul>
+<p>An edge in the graph is called <em>bridge</em> if the deletion of that edge increases the number of connected components of the graph. A <em>cactus</em> is a connected undirected graph in which every edge lies on at most one simple cycle. Intuitively, a cactus is a generalization of a tree where some cycles are allowed. Multiedges (multiple edges between a pair of vertices) and loops (edges that connect a vertex to itself) are not allowed in a cactus.</p></section>
+<section data-kind="input"><p>The first line contains two integers $n$ and $m$ ($3 \le n \le 10^5$, $n \le m \le \lfloor \frac{3(n - 1)}{2} \rfloor$) --- the number of vertices and edges in the cactus. Each of the next $m$ lines contains two integers $u$ and $v$ ($1 \le u, v \le n$; $u \ne v$) --- the edges of the cactus. The given cactus satisfies all constraints from the problem statement.</p></section>
+<section data-kind="output"><p>If finding the labeling satisfying the problem's conditions is impossible, output the single line with the word "<code>NO</code>". Otherwise, in the first line output the single word "<code>YES</code>". In the second line output an integer $t$ ($1 \leq t \leq m$) --- the number of different labels. In the third line output should contain $m$ integers $c_i$ ($1 \leq i \leq m$, $1 \leq c_i \leq t$) --- the labels of the edges.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5
+1 2
+2 3
+3 4
+4 5
+5 1
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8 10
+1 2
+2 3
+1 3
+1 4
+1 5
+4 5
+5 6
+6 7
+7 8
+8 5
+</pre>
+<pre data-kind="sample-output">YES
+4
+1 2 3 2 4 3 1 2 3 2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; Northern Eurasia Finals 2024 C번</p></section>
+</article>

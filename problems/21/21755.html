@@ -1,0 +1,99 @@
+<article data-problem-id="21755" data-locale="en">
+<h1 data-kind="title">21755. Цветные нули</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Толик только что узнал, что на свете существует двоичная система счисления. Обрадованный этим, он записал в столбик двоичные формы чисел 1, 2, ..., $n$. Получились числа 1, 10, 11, 100, 101, 110, 111, ...</p>
+<p>После этого он стер все написанные единицы и стал изучать расположение нулей. Он выбрал число $k$ и в каждой строке, идя слева направо, выделил красным цветом каждый $k$-ый ноль, начиная с первого. Таким образом, оказались выделенными нули с номерами $1, k + 1, 2k + 1, \ldots$ Например если $k = 2$, $n = 56$ то получились бы такие строки:</p>
+<table>
+<tbody>
+<tr>
+<td><span>1</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>0</span></td>
+<td><span>1</span> <span>1</span> <span>1</span> <span>1</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>1</span> <span>0</span></td>
+<td><span>1</span> <span>1</span> <span>1</span> <span>0</span> <span>1</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>1</span> <span>0</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>0</span> <span>1</span> <span>1</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>0</span> <span>1</span> <span>0</span></td>
+</tr>
+<tr>
+<td><span>1</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>1</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>1</span> <span>1</span></td>
+<td><span>1</span> <span>1</span> <span>1</span> <span>1</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>1</span> <span>0</span> <span>1</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>1</span> <span>0</span> <span>0</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>0</span> <span>1</span> <span>1</span></td>
+</tr>
+<tr>
+<td><span>1</span> <span>1</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>0</span> <span>1</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>0</span> <span>0</span></td>
+<td><span>1</span> <span>1</span> <span>1</span> <span>1</span> <span>1</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>1</span> <span>1</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>1</span> <span>0</span> <span>1</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>1</span> <span>0</span> <span>0</span></td>
+</tr>
+<tr>
+<td><span>1</span> <span>0</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>1</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>1</span> <span>0</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>0</span> <span>1</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>1</span> <span>1</span> <span>1</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>1</span> <span>1</span> <span>0</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>1</span> <span>0</span> <span>1</span></td>
+</tr>
+<tr>
+<td><span>1</span> <span>0</span> <span>1</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>1</span> <span>1</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>1</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span> <span>1</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>0</span> <span>0</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>1</span> <span>1</span> <span>1</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>1</span> <span>1</span> <span>0</span></td>
+</tr>
+<tr>
+<td><span>1</span> <span>1</span> <span>0</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>1</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>0</span> <span>0</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>1</span> <span>1</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>0</span> <span>1</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>0</span> <span>0</span> <span>1</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>0</span> <span>0</span> <span>0</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>1</span> <span>1</span> <span>1</span></td>
+</tr>
+<tr>
+<td><span>1</span> <span>1</span> <span>1</span></td>
+<td><span>1</span> <span>1</span> <span>1</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>0</span> <span>1</span></td>
+<td><span>1</span> <span>1</span> <span>1</span> <span>0</span> <span>0</span></td>
+<td><span>1</span> <span>0</span> <span>0</span> <span>0</span> <span>1</span> <span>1</span></td>
+<td><span>1</span> <span>0</span> <span>1</span> <span>0</span> <span>1</span> <span>0</span></td>
+<td><span>1</span> <span>1</span> <span>0</span> <span>0</span> <span>0</span> <span>1</span></td>
+<td><span>1</span> <span>1</span> <span>1</span> <span>0</span> <span>0</span> <span>0</span></td>
+</tr>
+</tbody>
+</table>
+<p>(красные нули выделены жирным шрифтом и подчеркнуты)</p>
+<p>Теперь Толику интересно, сколько же ноликов он выделил. Помогите ему их посчитать.</p></section>
+<section data-kind="input"><p>Во входном файле содержатся числа $n$ и $k$ ($1 \le n &lt; 2^{31}$, $1 \le k \le 30$).</p></section>
+<section data-kind="output"><p>Выходной файл должен содержать одно число --- количество красных нулей.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 1
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">56 2
+</pre>
+<pre data-kind="sample-output">74
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia High School Programming Contest &gt; Russia High School Programming Contest 2004 I번</p></section>
+</article>

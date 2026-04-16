@@ -1,0 +1,61 @@
+<article data-problem-id="15261" data-locale="en">
+<h1 data-kind="title">15261. Donut Drone</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="8" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are building a simulation in which a drone explores a volatile torus-shaped planet. Technically, the drone is moving across a toroidal grid — a rectangular grid that wraps around circularly in both dimensions. The grid consists of cells organized into r rows numbered 1 through r top to bottom and c columns numbered 1 through c left to right. Each grid cell has a certain elevation — a positive integer.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/15261/eee0e094-3b7c-47ce-9368-dd7791485651.png"/></td>
+<td><img alt="" src="./assets/15261/fe4ffce2-9b1d-4bf8-b3f2-37740c0a43e8.png"/></td>
+</tr>
+<tr>
+<td>A toroidal grid.</td>
+<td>The paths in two <code>move</code> events in the second example input.</td>
+</tr>
+</tbody>
+</table>
+<p>The drone is initially located in the cell in the first row and first column. In each step the drone considers three cells: the cell directly to the right, the cell diagonally right-down and the cell diagonally right-up (wrapping around if necessary). The drone flies to the cell with the largest elevation of the three.</p>
+<p>Two types of events may happen during the simulation:</p>
+<ul>
+<li>“<code>move k</code>” — The drone makes k steps.</li>
+<li>“<code>change a b e</code>” — The elevation of the cell in row a column b changes to e.</li>
+</ul>
+<p>Find the drone’s position immediately after each <code>move</code> event. You may assume that at each point in time, no sequence of three circularly consecutive cells in the same column will have the same elevation. Hence, each drone step is well defined.</p></section>
+<section data-kind="input"><p>The first line contains two integers r and c (3 ≤ r, c ≤ 2 000) — the number of rows and the number of columns of the toroidal grid. The i-th of the following r lines contains a sequence of c integers e<sub>i,1</sub>, e<sub>i,2</sub>, . . . , e<sub>i,c</sub> (1 ≤ e<sub>i,j</sub> ≤ 10<sup>9</sup>) — the initial elevations of cells in row i.</p>
+<p>The following line contains an integer m (1 ≤ m ≤ 5 000) — the number of events. The j-th of the following m lines contains the j-th event and is either of the form “<code>move k</code>” where k is an integer such that 1 ≤ k ≤ 10<sup>9</sup> or “<code>change a b e</code>” where a, b and e are integers such that 1 ≤ a ≤ r, 1 ≤ b ≤ c and 1 ≤ e ≤ 10<sup>9</sup>.</p></section>
+<section data-kind="output"><p>Output w lines where w is the number of <code>move</code> events in the input — the j-th line should contain the drone’s position (row and column numbers) after the j-th moveevent in the input.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 4
+1 2 9 3
+3 5 4 8
+4 3 2 7
+5 8 1 6
+4
+move 1
+move 1
+change 1 4 100
+move 1
+</pre>
+<pre data-kind="sample-output">4 2
+1 3
+1 4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 4
+10 20 30 40
+50 60 70 80
+90 93 95 99
+3
+move 4
+change 2 1 100
+move 4
+</pre>
+<pre data-kind="sample-output">3 1
+2 1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2017 D번</p><p>Contest &gt; Open Cup &gt; 2017/2018 Season &gt; Stage 8: Grand Prix of Europe D번</p></section>
+</article>

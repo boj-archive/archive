@@ -1,0 +1,42 @@
+<article data-problem-id="1745" data-locale="ko">
+<h1 data-kind="title">1745. 숨기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>학생들은 선생님들과 조교들이 스타를 하러 간 사이에 여러 방에 들어가 신나게 놀고 있었다. 그리고 시간이 되어 놀던 방에서 자려고 했지만 각 방에서 잘 수 있는 사람의 수가 정해져 있어서 불가피하게 몇몇 학생들은 방을 옮겨 자야한다. 하지만 학생들이 옮기는 시간 중에 스타를 끝내고 오신 원장선생님과 마주치게 되면 안되기 때문에 고민에 빠져있다. 결국 최대한 빠른 시간에  모든 학생들이 방에 잘 수 있는 제한 수를 넘지 않으면서 적당한 방에 숨어 자려고 한다.  </p>
+<p>F개의 방에 학생들이 현재 숨어 있고, 이 방들을 연결하는 P개의 통로가 있다. 통로의 폭은 넓기 때문에 동시에 한 통로에 지나가는 학생 수의 제한은 없고 양방으로 통행 가능하다.</p>
+<p>모든 방의 제한이 넘지 않도록 학생들이 이동해야 하는 최소 시간을 출력하는 것이 문제이다. 물론 몇몇 학생들은 현재 방에 있을 수 있다. (근데, 아마 이 시간보다 스타가 빨리 끝날듯..)</p></section>
+<section data-kind="input"><p>첫 번째 줄에 F(1≤F≤200), P(1≤P≤1,500)가 주어진다. 2번째 줄부터 F개의 줄까지 i번째 줄에는 i-1번째 방에 현재 있는 학생 수와 그 방에 잘 수 있는 학생 수가 빈칸으로 구분되어 주어진다. 두 수 모두 0 이상 1000 이하의 수이다. 다음 P개의 줄에는 한 통로가 연결되는 두 방과 그 통로를 통과하는데 걸리는 시간(≤1,000,000,000)이 주어진다.</p></section>
+<section data-kind="output"><p>학생들이 이동해야 하는 최소 시간을 출력한다. 불가능할 경우 -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4
+7 2
+0 4
+2 6
+1 2 40
+3 2 70
+2 3 90
+1 3 120
+</pre>
+<pre data-kind="sample-output">110
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>1번 방에 있는 학생 중 2명은 이 방에 남고 4명은 2번 방에 이동하며, 남은 1명은 3번 방으로 가면 총 110의 시간이 소요된다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2004-2005 Season &gt; USACO March 2005 Contest &gt; Gold 1번</p><ul><li>문제를 번역한 사람: author6</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Ombrophobic Bovines</h1>
+<section data-kind="description"><p>FJ's cows really hate getting wet so much that the mere thought of getting caught in the rain makes them shake in their hooves. They have decided to put a rain siren on the farm to let them know when rain is approaching. They intend to create a rain evacuation plan so that all the cows can get to shelter before the rain begins. Weather forecasting is not always correct, though. In order to minimize false alarms, they want to sound the siren as late as possible while still giving enough time for all the cows to get to some shelter.</p>
+<p>The farm has F (1 &lt;= F &lt;= 200) fields on which the cows graze. A set of P (1 &lt;= P &lt;= 1500) paths connects them. The paths are wide, so that any number of cows can traverse a path in either direction.</p>
+<p>Some of the farm's fields have rain shelters under which the cows can shield themselves. These shelters are of limited size, so a single shelter might not be able to hold all the cows. Fields are small compared to the paths and require no time for cows to traverse.</p>
+<p>Compute the minimum amount of time before rain starts that the siren must be sounded so that every cow can get to some shelter.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: Two space-separated integers: F and P</li>
+<li>Lines 2..F+1: Two space-separated integers that describe a field. The first integer (range: 0..1000) is the number of cows in that field. The second integer (range: 0..1000) is the number of cows the shelter in that field can hold. Line i+1 describes field i.</li>
+<li>Lines F+2..F+P+1: Three space-separated integers that describe a path. The first and second integers (both range 1..F) tell the fields connected by the path. The third integer (range: 1..1,000,000,000) is how long any cow takes to traverse it.</li>
+</ul></section>
+<section data-kind="output"><ul>
+<li>Line 1: The minimum amount of time required for all cows to get under a shelter, presuming they plan their routes optimally. If it not possible for the all the cows to get under a shelter, output "-1".</li>
+</ul></section>
+<section data-kind="hint"><p>In 110 time units, two cows from field 1 can get under the shelter in that field, four cows from field 1 can get under the shelter in field 2, and one cow can get to field 3 and join the cows from that field under the shelter in field 3. Although there are other plans that will get all the cows under a shelter, none will do it in fewer than 110 time units.</p></section>
+</section>
+</article>

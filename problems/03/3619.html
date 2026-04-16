@@ -1,0 +1,79 @@
+<article data-problem-id="3619" data-locale="en">
+<h1 data-kind="title">3619. Equation</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="64" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A few years ago Nick learned set theory, and liked it so much that sets became the subject of his bachelor’s thesis. Nick’s thesis describes a new kind of mathematical equations — <em>set equations</em>. Set equations are composed of <em>set variables</em>, which represent various subsets of a universal set Ω. The following four operations are defined for set variables:</p>
+<ul>
+<li>Intersection ∩: A ∩ B := {x : x ∈ A ∧ x ∈ B}.</li>
+<li>Union ∪: A ∪ B := {x : x ∈ A ∨ x ∈ B}.</li>
+<li>Difference −: A − B := {x : x ∈ A ∧ x ∉ B}.</li>
+<li>Symmetrical difference 4: A 4 B := (A − B) ∪ (B − A).</li>
+</ul>
+<p>The operations are listed in the order of their precedence, i.e. intersection has the highest precedence, union has lower precedence than intersection, difference has lower precedence than union, and symmetrical difference has the lowest precedence. Parentheses can be used to change operations precedence as usual.</p>
+<p>The thesis includes a chapter dedicated to automated solving of some specific classes of set equations. Nick has already elaborated a notation for storing equations in text files. Here is some quotation from the thesis:</p>
+<p>The following notation is used for describing set equations:</p>
+<pre>
+&lt;space or tab&gt; → space | tabulation symbol
+          &lt;ws&gt; → &lt;space or tab&gt; ∗
+        &lt;char&gt; → ‘A’ | ‘B’ | . . . | ‘Z’ | ‘a’ | ‘b’ | . . . | ‘z’
+         &lt;var&gt; → &lt;char&gt; &lt;char&gt; ∗
+        &lt;expr&gt; → &lt;var&gt;
+               | &lt;expr&gt; &lt;ws&gt; &lt;operator&gt; &lt;ws&gt; &lt;expr&gt;
+               | ‘(’ &lt;ws&gt; &lt;expr&gt; &lt;ws&gt; ‘)’
+    &lt;operator&gt; → ‘+’ | ‘*’ | ‘-’ | ‘^’
+    &lt;equation&gt; → &lt;expr&gt; &lt;ws&gt; ‘=’ &lt;ws&gt; &lt;expr&gt;</pre>
+<p>Operators ∪, ∩, − and 4 are encoded with tokens ‘<code>+</code>’, ‘<code>*</code>’, ‘<code>-</code>’ and ‘<code>^</code>’ respectively. The ‘<code>=</code>’ token denotes the operator of set equality.</p>
+<p>It is possible to assign values to some variable using the following notation:</p>
+<pre>
+         &lt;digit&gt; → ‘0’ | ‘1’ | . . . | ‘9’
+       &lt;element&gt; → &lt;digit&gt; ∗
+&lt;variable value&gt; → &lt;var&gt; &lt;ws&gt; ‘=’ &lt;ws&gt; &lt;values&gt;
+        &lt;values&gt; → &lt;element&gt;
+                 | &lt;element&gt; &lt;space or tab&gt; &lt;ws&gt; &lt;values&gt;</pre>
+<p>Unfortunately Nick is not very skilled in programming so he asks you to help and write a program module for automated solving of one specific simple class of equations — the equations where each variable, except Ω, occurs exactly one time.</p></section>
+<section data-kind="input"><p>Input file is written in Nick’s notation.</p>
+<p>The first line of the input file contains an equation to solve. Total length of the equation does not exceed 1 000 characters. There is exactly one occurece of each variable, except ‘‘Omega’’, in the equation.</p>
+<p>The following lines contain definitions of variable values. Variable name lengths do not exceed ten characters each. There is always a variable called ‘‘Omega’’ that represents the universal set. Both the number of elements in the universal set and the value of each element does not exceed 500.</p>
+<p>The total length of all variable definitions does not exceed 100 000 characters.</p></section>
+<section data-kind="output"><p>First line of the output file must contain ‘‘Solution’’ if there exists at least one solution of the given equation and ‘‘No Solution’’ otherwise.</p>
+<p>If the solution exists the following lines must contain such values of all undefined variables so that equation is satisfied. The variables may be listed in arbitrary order.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">Omega - OneOrThree = Two
+Omega = 1 2 3
+Two = 2
+</pre>
+<pre data-kind="sample-output">Solution
+OneOrThree = 1 3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">Omega * result * result = Empty
+Omega = 1 2 3 4 5
+Empty =
+</pre>
+<pre data-kind="sample-output">Solution
+result=
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">(one+two) ^(TWO+three) = result
+one =1
+TWO =1 3 4 5
+two =2
+three=3
+Omega=1 2 3 4 5
+result = 2 3 4 5
+</pre>
+<pre data-kind="sample-output">Solution
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">Omega ^Omega = Omega
+Omega=123 234 345 456
+</pre>
+<pre data-kind="sample-output">No Solution
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2006 E번</p></section>
+</article>

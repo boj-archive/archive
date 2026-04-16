@@ -1,0 +1,47 @@
+<article data-problem-id="4113" data-locale="en">
+<h1 data-kind="title">4113. Series / Parallel Resistor Circuits</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A series / parallel resistor circuit is shown below.</p>
+<p><img alt="" src="./assets/4113/9023db0c-9dc1-4b98-83ae-a8e97e4e683c.png"/></p>
+<p>The resistance value is given next to each resistor. Connection points (wires connecting two or more resistors together, are denoted by an uppercase letter. A and Z are reserved for the names of the connection points which are the endpoints of the circuit. Our goal is to calculate the equivalent resistance of the circuit (i.e., the equivalent resistance between A and Z).</p>
+<p>Within the circuit, a resistor can be specified by a triple consisting of the connection points at either endpoint, and the resistance. Resistor 9 could be specified as either (C, D, 9) or (D, C, 9). A circuit specification is the set of all resistor specifications.</p>
+<p>A pair of resistors is in series if one of either of their endpoints have a common connection point that is not use by any other resistor (e.g., resistor 6 and 9, are both connected to C, which is not connected to anything else). Two series resistors can be replaced by an equivalent single resistor whose resistance is the sum of the replaced resistors (15, in the previous example). A pair of resistors is in parallel if both their endpoints have common connection points (e.g., resistors 3 and 10 above, both are connected to R and D). Two parallel resistors can be replaced by an equivalent single resistor whose resistance is the inverse of the sum of the inverses of the two resistors ( (1/3 + 1/10)<sup>-1</sup> = 2.307692, in the previous example). </p>
+<p><img alt="" src="./assets/4113/2a05072f-58ad-4a64-9166-3b73ccd7f165.png"/></p>
+<p>The equivalent resistance of a well-formed series-parallel resistor<sup>1</sup> circuit can be determined by successively replacing a series or parallel resistor pair by the single equivalent resistor, until only one is left. If this technique fails, the circuit is not well-formed. </p>
+<p><sup>1</sup>A Wheatstone Bridge circuit, shown on the right, is not a well-formed series-parallel circuit. <img alt="" src="./assets/4113/c10b5d92-5621-4d88-8d74-55567873ee0f.png"/></p></section>
+<section data-kind="input"><p>There will be multiple circuit specifications. The first input line for each circuit specification is an integer N (N &lt;= 1000), being the number of resistors in the circuit. This is followed by N lines, each being a resistor specification in the form: X Y r, where X and Y are uppercase characters, and r is a positive integer resistance (r &lt; 100). The equivalent resistance is guaranteed never to be greater than 100. A line with a single 0 terminates the input. </p></section>
+<section data-kind="output"><p>For each circuit, if the circuit is well-formed and reduces to a single equivalent resistance between A and Z, print the equivalent resistance of the circuit from A to Z, rounded to (and displayed to) 3 decimal places. If the circuit is not well formed, or if there is no equivalent resistance between A and Z, simply print the number -1.000. There should be no blank lines between outputs. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8
+N R 2
+D R 3
+R N 2
+R D 10
+Z R 7
+C D 9
+N C 6
+A N 4
+2
+A Z 3
+Z A 10
+2
+P A 6
+P Z 9
+5
+A B 1
+B Z 4
+A C 8
+C Z 19
+B C 12
+0
+</pre>
+<pre data-kind="sample-output">11.945
+2.308
+15.000
+-1.000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Atlantic Regional &gt; 2008 Mid-Atlantic Regional Programming Contest E번</p><p>ICPC &gt; Regionals &gt; North America &gt; Southeast USA Regional &gt; 2008 Southeast USA Regional Programming Contest A번</p></section>
+</article>

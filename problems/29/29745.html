@@ -1,0 +1,42 @@
+<article data-problem-id="29745" data-locale="en">
+<h1 data-kind="title">29745. Closing Time</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>Hungary is a country with $N$ cities, numbered from $0$ to $N - 1$.</p>
+<p>The cities are connected by $N - 1$ <em>bidirectional</em> roads, numbered from $0$ to $N - 2$. Road $j$ ($0 ≤ j ≤ N - 2$) connects city $U[j]$ and city $V[j]$ and has length $T[j]$, that is, it allows one to travel between the cities in $T[j]$ units of time. Each road connects two different cities, and each pair of cities is connected by at most one road.</p>
+<p>A <strong>path</strong> between two distinct cities $a$ and $b$ is a sequence of <em>distinct</em> cities $p_0 , p_1 , \dots , p_l$ such that:</p>
+<ul>
+<li>$p_0 = a$,</li>
+<li>$p_l = b$,</li>
+<li>for each $i$ ($0 ≤ i &lt; l$), there is a road connecting cities $p_i$ and $p_{i+1}$.</li>
+</ul>
+<p>It is possible to travel from any city to any other city by using the roads, that is, there is a path between every two distinct cities. Note that the path connecting any pair of cities is unique.</p>
+<p>The <strong>length</strong> of a path $p_0 , p_1 , \dots, p_t$ is the sum of the lengths of the $t$ roads connecting consecutive cities along the path.</p>
+<p>In Hungary, many people travel to attend the Foundation Day festivities in two major cities. Once the celebrations are over, they return to their homes. The government wants to prevent the crowd from disturbing the locals, so they plan to lock down all cities at certain times. Each city will be assigned a non-negative <strong>closing time</strong> by the government. The government has decided that the sum of all closing times must not be more than $K$. More precisely, for every $i$ between $0$ and $N - 1$, inclusive, the closing time assigned to city $i$ is a nonnegative integer $c[i]$. The sum of all $c[i]$ must not be greater than $K$.</p>
+<p>Consider a city $a$ and some assignment of closing times. We say that a city $b$ is <strong>reachable</strong> from city $a$ if and only if either $b = a$, or the path $p_0 , \dots , p_t$ between these two cities (so in particular $p_0 = a$ and $p_t = b$) satisfies the following conditions:</p>
+<ul>
+<li>the length of the path $p_0, p_1$ is at most $c[p_1]$, and</li>
+<li>the length of the path $p_0, p_1, p_2$ is at most $c[p_2]$, and</li>
+<li>$\dots$</li>
+<li>the length of the path $p_0 , p_1 , p_2 ,\dots , p_t$ is at most $c[p_t]$.</li>
+</ul>
+<p>This year, the two main festival sites are located in city $X$ and city $Y$. For each assignment of closing times, the <strong>convenience score</strong> is defined as the sum of the following two numbers:</p>
+<ul>
+<li>The number of cities reachable from city $X$.</li>
+<li>The number of cities reachable from city $Y$.</li>
+</ul>
+<p>Note that if a city is reachable from city $X$ and reachable from city $Y$, it counts <em>twice</em> towards the convenience score.</p>
+<p>Your task is to compute the maximum convenience score that can be achieved by some assignment of closing times.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 ≤ N ≤ 200\,000$</li>
+<li>$0 ≤ X &lt; Y &lt; N$</li>
+<li>$0 ≤ K ≤ 10^{18}$</li>
+<li>$0 ≤ U[j] &lt; V[j] &lt; N$ (for each $j$ such that $0 ≤ j ≤ N - 2$)</li>
+<li>$1 ≤ W[j] ≤ 10^6$ (for each $j$ such that $0 ≤ j ≤ N - 2$)</li>
+<li>It is possible to travel from any city to any other city by using the roads.</li>
+<li>$S_N ≤ 200\,000$, where $S_N$ is the sum of $N$ over all calls to max_score in each test case.</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2023 &gt; Day 1 1번</p><ul><li>문제를 만든 사람: Hirotaka Yoneda, Masataka Yoneda</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

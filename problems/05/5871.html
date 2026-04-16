@@ -1,0 +1,81 @@
+<article data-problem-id="5871" data-locale="en">
+<h1 data-kind="title">5871. Balanced Trees</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Fascinated by his experience with balanced parentheses so far, Farmer John is curious if you can help him solve one final problem. As it turns out, FJ's farm is in the shape of a giant tree of N pastures (1 &lt;= N &lt;= 40,000), each of which he has labeled with either ( or ). For example:</p>
+<pre>
+'('--'('--')'--'('--')'
+ |         |
+')'       ')'--'('--'(' 
+ |              |
+')'            '('--')'--')'--')'--'('
+</pre>
+<p>Recall that since his farm is a tree, this means that certain pairs of pastures are connected by corridors so that there is one unique path between any given pair of pastures. FJ believes that some of these paths represent balanced strings of parentheses. In particular, he would like to know, among all such balanced strings represented by paths through the tree, what is the maximum nesting depth one can find. The nesting depth of a balanced string of parentheses is the maximum, over all prefixes of the string, of the excess number of ('s within the prefix. For example, the string ()()() has nesting depth 1, but the string ((()))() has nesting depth 3, as we can see clearly if we count excess ('s for every prefix of the string:</p>
+<pre>
+((()))()
+12321010</pre>
+<p>For the example farm above, the deepest string is ((())) with a depth of 3, and can be obtained by taking the path from A to B below:</p>
+<pre>
+'('--'('--')'--'('--')'
+ |         |
+')'       ')'--'('--'(' &lt; A
+ |              |
+')'            '('--')'--')'--')'--'('
+ ^C                            ^B
+</pre>
+<p>Note that this is different than the longest balanced string; for instance (())(()), starting at A and ending at C, has length 8.</p>
+<p>Your task is to output the nesting depth of the deepest balanced path in the tree.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: A single integer N, the number of nodes in the tree.</li>
+<li>Lines 2..N: Line i+1: A single integer p_(i+1) (1 &lt;= p_(i+1) &lt;= i), denoting an edge between nodes i+1 and p_{i+1} in the tree.</li>
+<li>Lines N+1..2N: Line N+i: Either ( or ), the label of node i.</li>
+</ul></section>
+<section data-kind="output"><ul>
+<li>Line 1: A single integer, giving the maximum nesting depth of a balanced path.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">15
+1
+2
+1
+4
+4
+6
+7
+5
+9
+9
+11
+12
+13
+14
+(
+)
+)
+(
+)
+)
+(
+)
+(
+(
+(
+)
+)
+)
+(
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><h4>Input Details</h4>
+<p>This is the example from the problem description, with the following node labels:</p>
+<pre>
+1'('--4'('--6')'--7'('--8')'
+  |     |
+2')'  5')'--9'('--10'('
+  |           |
+3')'       11'('--12')'--13')'--14')'--15'('</pre></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2012-2013 Season &gt; USACO November 2012 Contest &gt; Gold 3번</p></section>
+</article>

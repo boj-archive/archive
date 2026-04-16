@@ -1,0 +1,69 @@
+<article data-problem-id="17972" data-locale="en">
+<h1 data-kind="title">17972. Network Vulnerability</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Network vulnerability refers to how much the network performance reduces in various cases of disruptions, such as natural disasters, element failures, or adversarial attacks. A network is frequently represented as a graph, in which the vertices and edges correspond to nodes and links, respectively. So the terms network and graph are used interchangeably here. The connectivity, which is defined to be the minimum number of vertices whose deletion results in a disconnected graph or a one-vertex graph, is recognized as the most important measure to evaluate the vulnerability of a network.</p>
+<p>Nonetheless, the connectivity only partly reflects the resistance of a graph to the deletion of vertices. Accordingly, there have been many studies proposing other metrics to account for the network vulnerability, among which the toughness and the scattering number appear to be the most popular. The underlying notion of the toughness and scattering number is the maximum number of connected components resulting from removing <em>k</em> vertices from a graph. Let <em>c<sub>k</sub></em>(<em>G</em>) denote the maximum number of connected components obtained by removing exactly <em>k</em> vertices from a graph <em>G</em>. It is unfortunate that given a graph <em>G</em> and a positive integer <em>k</em>, the problem of determining <em>c<sub>k</sub></em>(<em>G</em>) is computationally intractable.</p>
+<p>For some graph classes like interval graphs, however, <em>c<sub>k</sub></em>(<em>G</em>) can be computed in polynomial time. An interval graph is the intersection graph of a family of (closed) intervals on the real line, where two vertices are connected with an edge if and only if their corresponding intervals intersect. The family is usually called an interval representation for the graph. See Figure E.1 for an example of an interval graph and its interval representation.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/17972/a7085e03-6c6d-4340-a742-79557661a108"/></td>
+<td><img alt="" src="./assets/17972/4735cbb0-3d61-4d59-b211-12f773946efc"/></td>
+</tr>
+<tr>
+<td>(a) an interval graph</td>
+<td>(b) an interval representation of the graph of (a)</td>
+</tr>
+</tbody>
+</table>
+<p>Given an interval representation of an interval graph <em>G</em> with <em>n</em> vertices, your job is to write an efficient running program for computing <em>c<sub>k</sub></em>(<em>G</em>) for all <em>k</em> included in {0, 1, … , <em>k</em> − 1}. If the interval representation shown in Figure E.1(b), for example, is given, then ܿ<em>c</em><sub>0</sub>(<em>G</em>), <em>c</em><sub>1</sub>(<em>G</em>), <em>c</em><sub>2</sub>(<em>G</em>), <em>c</em><sub>3</sub>(<em>G</em>), <em>c</em><sub>4</sub>(<em>G</em>), <em>c</em><sub>5</sub>(<em>G</em>), <em>c</em><sub>6</sub>(<em>G</em>), <em>c</em><sub>7</sub>(<em>G</em>) are 1, 1, 1, 2, 2, 3, 2, 1, respectively.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The first line contains a positive integer <em>n</em> representing the number of intervals, where <em>n</em> ≤ 2,000. In the following <em>n</em> lines, each contains a pair of left and right endpoints of an interval. You may assume that the endpoints, left or right, of intervals are integers between −100,000,000 and 100,000,000, inclusive.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line which contains the sequence ܿ<em>c</em><sub>0</sub>(<em>G</em>), <em>c</em><sub>1</sub>(<em>G</em>), ..., <em>c<sub>n</sub></em><sub>-1</sub>(<em>G</em>) of <em>n</em> numbers separated by a single space.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8
+3 8
+1 8
+1 7
+1 6
+4 8
+1 2
+3 5
+7 8
+</pre>
+<pre data-kind="sample-output">1 1 1 2 2 3 2 1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+-2 -2
+-2 7
+-2 7
+</pre>
+<pre data-kind="sample-output">1 1 1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+-1 -1
+3 4
+5 6
+7 8
+</pre>
+<pre data-kind="sample-output">4 3 2 1
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">5
+1 2
+2 3
+3 4
+6 7
+7 8
+</pre>
+<pre data-kind="sample-output">2 3 3 2 1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Seoul 2019 E번</p></section>
+</article>

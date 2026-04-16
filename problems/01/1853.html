@@ -1,0 +1,58 @@
+<article data-problem-id="1853" data-locale="ko">
+<h1 data-kind="title">1853. 정사영</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>3차원 공간에 입체도형이 있다. 이 입체도형은 볼록하며, xz평면과 yz평면에 수직으로 빛을 비췄을 때에 나오는 그림자가 볼록다각형 형태를 띤다. 즉, 입체도형의 두 평면에 대한 정사영이 볼록다각형이다. 예를 들어 밑의 그림과 같이 xz평면과 yz평면 위로의 정사영을 각각 P<sub>xz</sub>, P<sub>yz</sub>라 했을 때 각각이 볼록다각형임을 확인할 수 있다.</p>
+<p><img alt="" src="./assets/1853/51d30190-e0cd-45e3-a2bc-c86e851af072.png"/></p>
+<p>우리가 해야 할 일은 위와 같은 입체도형을 xz평면과 yz평면에 정사영시킨 형태가 주어졌을 때에 원본 입체도형을 복원해 그 부피를 구하는 것이다. 하지만 이 정보만으로 입체도형을 유일하게 복원할 수 없기 때문에 가능한 최대 부피를 구해야 한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 xz평면에 비친 정사영의 꼭짓점의 개수 N<sub>xz</sub> (3 ≤ N<sub>xz</sub> ≤ 1,000)가 주어진다. 그리고 두 번째 줄부터 N<sub>xz</sub>+1번째 줄까지 P<sub>xz</sub>의 꼭짓점의 좌표 x,z가 시계방향 순서로 공백을 사이에 두고 주어진다. 그리고 N<sub>xz</sub>+2번째 줄에는 yz평면에 비친 정사영의 꼭짓점의 개수 N<sub>yz</sub> (3 ≤ N<sub>yz</sub> ≤ 1,000)가 주어지고 마찬가지로 N<sub>xz</sub>+3번째 줄부터 N<sub>xz</sub>+N<sub>yz</sub>+2번째 줄까지 P<sub>yz</sub>의 꼭짓점 좌표 y, z가 시계방향 순서로 공백을 사이에 두고 주어진다.</p>
+<p>주어지는 모든 좌표는 절댓값이 500이하이다. 또한 입력되는 두 다각형은 볼록다각형임이 보장되며, 두 다각형의 최소, 최대 z 좌표는 각각 동일하다. 각 다각형의 입력에서 인접한 두 점은 항상 다르지만, 한 변 위에 있는 세 개 이상의 점이 입력될 수는 있다.</p></section>
+<section data-kind="output"><p>첫째 줄에 원본 입체도형의 부피로 가능한 최댓값을 출력한다. 절대/상대 오차는 10<sup>-2</sup>까지 허용한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+1 0
+1 -1
+-1 0
+-1 1
+0 1
+5
+-1 1
+0 1
+1 1
+1 -1
+-1 -1
+</pre>
+<pre data-kind="sample-output">5.00
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2006 A번</p><ul><li>데이터를 추가한 사람: gratus907</li><li>문제를 다시 작성한 사람: tlwpdus</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Geodes</h1>
+<section data-kind="description"><p>In the mountains of Geodesia, geodes are found. These 'hollow' stones contain cavities with crystal formations around them. The beautifully colored crystals can be sold for a high price to people both inside and outside of Geodesia. The problem with geodes is that one cannot see from the outside of a given rock whether it is a geode or not. Out of every thousand rocks found in Geodesia only some are geodes. </p>
+<p>In order to find out whether a given rock is in fact a geode, one can try to consider its density </p>
+<p>\[\rho =\frac{m}{V}\]</p>
+<p>where m represents its mass and V its volume. Since a geode contains empty space, a rock contaning one is expected to have a lower density than other rocks. If the density of a rock is too high, it would be a waste of time and effort to further investigate it. </p>
+<p>But how could one determine the density of each of the enormous number of rocks found in the mountains of Geodesia? Minig crafts collect rocks, which they put on mobile conveyer belts. Weighing the rocks automatically at a fast rate is no problem, but how to quickly determine their volume? Measuring e.g. the volume displacement of a liquid(like H2O), where each rock has to be put in and taken out individually is a time consuming process. </p>
+<p>So why not try to estimate the volume just by looking at the rock? Along the conveyer belt, two cameras are placed, perpendicular to each other. Of every rock that passes, they each take a picture. These pictures are sent to a computer for processing. The computer calculates from these pictures an upper bound for the volume of the rock, Vmax. A lower bound for the density of the rock is then given by </p>
+<p>\[\rho_{min} =\frac{m}{V_{max}} \le \frac{m}{V}=\rho.\]</p>
+<p>This lower bound can then be used to reject rocks that are certainly too heavy to be geodes. </p>
+<p>The computer uses a relatively simple trick for estimating the maximal volume. It considers the picures taken as silhouettes, as parallel projections of a rock onto a planes. Since the two cameras are placed perpendicular to each other, the projection planes are also perpendicular to each other. </p>
+<p>In other words, choose a coordinate system in three dimensional space as follows: z runs along the vertical direction and x and y run along the perpendicular horizontal directions in which the two cameras are placed. Let S ∈ R<sup>3</sup> represent a rock. Then the cameras yield the two parallel projections </p>
+<p>\[P_{xz} =\left\{ (x,z) : (x,y,z) \in S ~for ~some~y \in \mathbb{R}  \right\}  ~and <br/>
+P_{yz} =\left\{ (y,z) : (x,y,z) \in S ~for ~some~x \in \mathbb{R}  \right\} \]</p>
+<p>on the xz and yz plane respectively. See Figure 1 for an example. </p>
+<p>Now a curious property of the rocks found in Geodesia makes the measurement of the volume easier: they are all convex1. Furthermore, the projections can be considered as polygons. So first each of the two pictures taken of a rock is converted into a convex polygon by an image recognition program. You are to write a program that will do the second step: compute from these two polygons Vmax: the maximum volume of any rock having exactly these two polygon-shaped projections.</p></section>
+<section data-kind="input"><p>The first line of input contains a single number: the number of test cases to follow. Each test case has the following format: </p>
+<p><img alt="" src="./assets/1853/93c0d223-8c82-4b0d-b7ff-ce044e4d0709.png"/></p>
+<ul>
+<li>One line with the integer n<sub>xz</sub> the number of vertices describing the projection on the xz plane.</li>
+<li>n<sub>xz</sub> lines, each with two integers x and z, separated by a single space: the coordinates of one vertex of the xz projection.</li>
+<li>One line with the integer n<sub>yz</sub>, the number of vertices describing the projection on the yz plane.</li>
+<li>n<sub>yz</sub> lines, each with two integers y and z, seperated by a single space: the coordinates of one vertex of the yz projection.</li>
+</ul>
+<p>Both projections are convex polygons, and the minimum and maximum z coordinates are the same values. The vertices of the polygons are given in clockwise order. Consecutive vertices of the polygons are different, but there may be three or more consecutive vertices on one line. The numbers in the input satisfy 3 ≤ n<sub>xz</sub>, n<sub>yz</sub> ≤ 1000, and |x|, |y|, |z| ≤ 500. </p></section>
+<section data-kind="output"><p>For every test case in the input, the output should contain a single number on a single line: V<sub>max</sub>, the maximum volume of any object having the projections given in the input, rounded in the usual way to two decimals behind the decimal point, A round-off error of 0.01 is permitted in your answer. </p>
+<p> </p></section>
+</section>
+</article>

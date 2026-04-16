@@ -1,0 +1,31 @@
+<article data-problem-id="19927" data-locale="en">
+<h1 data-kind="title">19927. Vision Program</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>You are implementing a vision program for a robot. Each time the robot camera takes a picture, it is stored as a black and white image in the robot's memory. Each image is an $H \times W$ grid of pixels, with rows numbered $0$ through $H-1$ and columns numbered $0$ through $W-1$. There are <strong>exactly two</strong> black pixels in each image, and all other pixels are white.</p>
+<p>The robot can process each image with a program consisting of simple instructions. You are given the values of $H$, $W$, and a positive integer $K$. Your goal is to write a procedure to produce a program for the robot that, for any image, determines whether the <strong>distance</strong> between the two black pixels is exactly $K$. Here, the distance between a pixel in row $r_1$ and column $c_1$ and a pixel in row $r_2$ and column $c_2$ is $|r_1-r_2|+|c_1-c_2|$. In this formula $|x|$ denotes the absolute value of $x$, which equals $x$ if $x \geq 0$ and equals $-x$ if $x \lt 0$.</p>
+<p>We now describe how the robot works.</p>
+<p>The robot's memory is a sufficiently large array of cells, indexed from $0$. Each cell can store either $0$ or $1$ and its value, once set, will not be changed. The image is stored row by row in cells indexed $0$ through $H \cdot W - 1$. The first row is stored in cells $0$ through $W-1$, and the last row is stored in cells $(H - 1) \cdot W$ through $H \cdot W - 1$. In particular, if the pixel in row $i$ and column $j$ is black, the value of cell $i\cdot W + j$ is $1$, otherwise it is $0$.</p>
+<p>A robot's program is a sequence of <strong>instructions</strong>, which are numbered with consecutive integers starting from $0$. When the program is run, the instructions are executed one by one. Each instruction reads the values of one or more cells (we call these values the instruction's <strong>inputs</strong>) and produces a single value equal to $0$ or $1$ (we call this value the instruction's <strong>output</strong>). The output of instruction $i$ is stored in cell $H\cdot W + i$. The inputs of instruction $i$ can only be cells that store either pixels or outputs of previous instructions, i.e. cells $0$ to $H \cdot W + i - 1$.</p>
+<p>There are four types of instructions:</p>
+<ul>
+<li><code>NOT</code>: has exactly one input. Its output is $1$ if the input is $0$, otherwise its output is $0$.</li>
+<li><code>AND</code>: has one or more inputs. Its output is $1$ if and only if <strong>all</strong> of the inputs are $1$.</li>
+<li><code>OR</code>: has one or more inputs. Its output is $1$ if and only if <strong>at least one</strong> of the inputs is $1$.</li>
+<li><code>XOR</code>: has one or more inputs. Its output is $1$ if and only if an <strong>odd number</strong> of the inputs are $1$.</li>
+</ul>
+<p>The output of the last instruction of the program should be $1$ if the distance between the two black pixels is exactly $K$, and $0$ otherwise.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 \leq H \leq 200$</li>
+<li>$1 \leq W \leq 200$</li>
+<li>$2 \leq H \cdot W$</li>
+<li>$1 \leq K \leq H+W-2$</li>
+</ul></section>
+<section data-kind="attachment"><ul>
+<li>vision.zip</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2019 &gt; Day 2 5번</p><ul><li>문제를 만든 사람: Danylo Mysak</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

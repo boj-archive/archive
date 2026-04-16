@@ -1,0 +1,167 @@
+<article data-problem-id="7442" data-locale="en">
+<h1 data-kind="title">7442. Rating</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>One of the participants of both regional contests which took place in St. Petersburg decided to determine overall rating for all teams that took part in at least one contest. </p>
+<p>This participant assigned each team a unique team identifier, which was an integer from 1 to 100 inclusively. For each contest team identifiers of the participating teams were written in a column according to their place in that contest. Identifiers of the teams that had equal results were written on the same line. The participant started with the team(s) that was(were) the best in that contest (writing them on the first line) and continued in the order of decreasing results. </p>
+<p>Definition: Let's say that the team has place K in the contest if exactly K −1 teams performed in that contest better. </p>
+<p>Consider the following examples of two contests' results: </p>
+<table>
+<thead>
+<tr>
+<th colspan="2">Contest no. 1</th>
+<th colspan="2">Contest no. 2</th>
+</tr>
+<tr>
+<th>place</th>
+<th>team's id</th>
+<th>place</th>
+<th>team's id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>9</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7 1 4</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5</td>
+<td>3</td>
+<td>1 10</td>
+</tr>
+<tr>
+<td>6</td>
+<td>15 8</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr>
+<td>8</td>
+<td>31 18</td>
+<td>6</td>
+<td>9</td>
+</tr>
+<tr>
+<td>10</td>
+<td>17</td>
+<td>7</td>
+<td>19</td>
+</tr>
+<tr>
+<td colspan="2"> </td>
+<td>8</td>
+<td>4 20</td>
+</tr>
+<tr>
+<td colspan="2"> </td>
+<td>10</td>
+<td>21</td>
+</tr>
+</tbody>
+</table>
+<p>The overall rating for the teams which took part in both contests is defined in the following way: </p>
+<ol>
+<li>If some team performed better in both contests than some other team (or better in one contest and with the same result in the other contest) then the overall rating of the former team is higher than the rating of the latter team. </li>
+<li>If one of the teams in question performed better in one contest and the other team performed better in another contest then their overall rating depends on the difference of their places in both contests. So, in our example team 1 is better than team 5 in the first contest with a difference of 3 places and worse in the second contest with a difference of only 1 place, therefore the overall rating of team 1 is higher than team 5's one. If the difference of the places is the same for both contests then that teams have the equal overall ratings. The latter is also true for the teams that performed equally in both contests. </li>
+</ol>
+<p>In our example only teams 1, 4, 5, and 9 participated twice. Team 1 has the highest rating, teams 5 and 9 with the equal rating follow, and team 4 has the lowest rating. </p>
+<p>For the teams that participated in one contest only the overall rating and their position in the resulting list cannot be always determined. They are included in the overall list (where the teams which participated twice already placed according to the rules above) if one of the following takes place: </p>
+<ol>
+<li>If there is a team that participated in both contests and shared the place in one of the contests with the team in question then the latter team shares the overall rating with this team too (if there is more than one such team, then they all should have the same overall rating, otherwise the overall rating of the team in question cannot be determined). </li>
+<li>If there is a position in the overall list (either at the beginning of the list, at the end of the list, or between some lines), such that before this position only the teams are located which performed better in the same contest as the team in question and after this position only the teams are located which performed worse in the same contest as the team in question, then the team in question occupies this position in the overall list. If more than one team claim to have the same position in the overall list, then their mutual order is defined by their places in their contests (look at the example below for details). </li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Teams that participated in both contests</th>
+<th>Teams that participated in one contest only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> </td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>10</td>
+</tr>
+<tr>
+<td>9 5</td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>19</td>
+</tr>
+<tr>
+<td>4</td>
+<td>20</td>
+</tr>
+<tr>
+<td> </td>
+<td>15 8</td>
+</tr>
+<tr>
+<td> </td>
+<td>31 18</td>
+</tr>
+<tr>
+<td> </td>
+<td>17 21</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Team 3 will occupy the first place in the overall list (rule B). </li>
+<li>The positions of teams 6 and 7 cannot be determined. </li>
+<li>Team 10 will share the overall rating with team 1 (rule A). </li>
+<li>Team 20 will share the overall rating with team 4 (rule A). </li>
+<li>Team 19 will occupy the position between teams 9, 5 and team 4 (rule B). </li>
+<li>Teams 8, 15, 17, 18, 21, and 31 will finish the overall list (rule B). But the first of them will be teams 15 and 8 (that took 6th place) followed by teams 31 and 18 (that took 8th place) and teams 17 and 21 (that took 10th place). </li>
+</ul>
+<p>Your task is to write a program that will create the overall rating list using the result tables of two contests and the given rules. </p></section>
+<section data-kind="input"><p>The input file contains a description of the two contests, which are separated by an empty line. Each description starts with a line containing the single integer N (1 ≤ N ≤ 100) that indicates how many lines of the contest result table follow. Each line of the contest result table consists of one or more team identifiers separated by spaces. </p>
+<p>Every team identifier occurs at most once in the description of each contest. </p></section>
+<section data-kind="output"><p>Write to the output file one or more lines with the team identifiers (separated by spaces) that represent the overall rating list. The order of the teams that share the same rating (thus written on the same line) is unimportant. The teams for which the overall rating is not determined should be absent in the output file. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+9
+7 1 4
+5
+15 8
+31 18
+17
+
+8
+3
+5
+1 10
+6
+9
+19
+4 20
+21
+</pre>
+<pre data-kind="sample-output">3
+1 10
+5 9
+19
+4 20
+15 8
+31 18
+17 21
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 1998 B번</p></section>
+</article>

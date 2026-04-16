@@ -1,0 +1,57 @@
+<article data-problem-id="14644" data-locale="en">
+<h1 data-kind="title">14644. Visual Python++</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In the recently proposed Visual Python++ programming language, a block of statements is represented as a rectangle of characters with top-left corner in row r<sub>1</sub> and column c<sub>1</sub>, and bottom-right corner in row r<sub>2</sub> and column c<sub>2</sub>. All characters at locations (r, c) with r<sub>1</sub> ≤ r ≤ r<sub>2</sub> and c<sub>1</sub> ≤ c ≤ c<sub>2</sub> are then considered to belong to that block. Among these locations, the ones with r = r<sub>1</sub> or r = r<sub>2</sub> or c = c<sub>1</sub> or c = c<sub>2</sub> are called a border.</p>
+<p>Statement blocks can be nested (rectangles contained in other rectangles) to an arbitrary level. In a syntactically correct program, every two statement blocks are either nested (one contained in the other) or disjoint (not overlapping). In both cases, their borders may not overlap.</p>
+<p>Programmers are not expected to draw the many rectangles contained in a typical program – this takes too long, and Visual Python++ would not have a chance to become the next ICPC programming language. So a programmer only has to put one character ‘p’ in the top-left corner of the rectangle and one character ‘y’ in the bottom-right corner. The parser will automatically match up the appropriate corners to obtain the nesting structure of the program.</p>
+<p>Your team has just been awarded a five-hour contract to develop this part of the parser.</p></section>
+<section data-kind="input"><p>The first line of the input contains an integer n (1 ≤ n ≤ 10<sup>5</sup>), the number of corner pairs. Each of the next n lines contains two integers r and c (1 ≤ r, c ≤ 10<sup>9</sup>), specifying that there is a top-left corner in row r and column c of the program you are parsing. Following that are n lines specifying the bottom-right corners in the same way. All corner locations are distinct.</p></section>
+<section data-kind="output"><p>Display n lines, each containing one integer. A number j in line i means that the i<sup>th</sup> top-left corner and the j<sup>th</sup> bottom-right corner form one rectangle. Top-left and bottom-right corners are each numbered from 1 to n in the order they appear in the input. The output must be a permutation of the numbers from 1 to n such that the matching results in properly nested rectangles. If there is more than one valid matching, any one will be accepted. If no such matching exists, display syntax error.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+4 7
+9 8
+14 17
+19 18
+</pre>
+<pre data-kind="sample-output">2
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+4 7
+14 17
+9 8
+19 18
+</pre>
+<pre data-kind="sample-output">1
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2
+4 8
+9 7
+14 18
+19 17
+</pre>
+<pre data-kind="sample-output">syntax error
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3
+1 1
+4 8
+8 4
+10 6
+6 10
+10 10
+</pre>
+<pre data-kind="sample-output">syntax error
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; World Finals &gt; ACM-ICPC World Finals 2017 L번</p></section>
+</article>

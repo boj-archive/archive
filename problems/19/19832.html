@@ -1,0 +1,46 @@
+<article data-problem-id="19832" data-locale="en">
+<h1 data-kind="title">19832. Configuration file</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Vadim develops a parser for configuration files of his project. A configuration file consists of blocks delimited with braces: "<code>{</code>" marks the beginning of the block, and "}" marks the end of the block. Blocks can be nested. One block can contains several other blocks.</p>
+<p>There are variables in the configuration file. Each variable has a name that consists of at most ten lowercase English letters. Each variable has an integer value, initially all variables are set to $0$. </p>
+<p>New values can be assigned to variables. Assigning a constant value to a variable is specified as "<code>&lt;variable&gt;=&lt;number&gt;</code>", here <code>&lt;variable&gt;</code> is the variable's name, and <code>&lt;number&gt;</code> is an integer, its absolute value doesn't exceed $10^9$. The parser reads the file line after line. As it reads the assignment operation, it assigns the new value to the variable. This value is used until the end of the current block, after that the previous value is restored. If the current block has some nested blocks following the assignment, the new value of the variable is used inside those blocks.</p>
+<p>A variable can also be assigned the value of another variable. Such operation is specified as "<code>&lt;variable1&gt;=&lt;variable2&gt;</code>". When the parser reads such line, it assigns the current value of <code>variable2</code> to <code>variable1</code>. Similarly to the case of a constant value assignment, the new value is used until the end of the current block. After the end of the current block, the value that the variable had at the beginning of the block is restored.</p>
+<p>For debugging purpose Vadim wants to print all values that are assigned when processing lines of the form "<code>&lt;variable1&gt;=&lt;variable2&gt;</code>". Help him to debug the parser.</p></section>
+<section data-kind="input"><p>Input data contains at least $1$ and at most $10^5$ lines. Each line has one of four types:</p>
+<ul>
+<li><code>{</code> --- beginning of the block;</li>
+<li>} --- end of block;</li>
+<li><code>&lt;variable&gt;=&lt;number&gt;</code> --- assigning a constant value to a variable;</li>
+<li><code>&lt;variable1&gt;=&lt;variable2&gt;</code> --- assigning one variable to another, here <code>&lt;variable1&gt;</code> and <code>&lt;variable2&gt;</code> can be the same.</li>
+</ul>
+<p>It is guaranteed that the input is correct and corresponds to the statement. Input doesn't contain spaces.</p></section>
+<section data-kind="output"><p>For each line that has the form "<code>&lt;variable1&gt;=&lt;variable2&gt;</code>" print the value that is assigned.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">a=b
+b=123
+var=b
+b=-34
+{
+c=b
+b=1000000000
+d=b
+{
+a=b
+e=var
+}
+}
+b=b
+</pre>
+<pre data-kind="sample-output">0
+123
+-34
+1000000000
+1000000000
+123
+-34
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia Team High School Programming Contest &gt; Russia Team High School Programming Contest 2017 C번</p></section>
+</article>

@@ -1,0 +1,63 @@
+<article data-problem-id="28561" data-locale="en">
+<h1 data-kind="title">28561. Быстрый исполнитель</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Студент первого курса ИТМО Миша изучает новый примитивный язык программирования. В этом языке все операции производятся над массивами целых неотрицательных чисел длины $n$.</p>
+<p>Миша успел создать массив $a$ и равный ему массив $b$. Также он успел реализовать четыре функции:</p>
+<ol>
+<li><code>shift</code> --- делает циклический сдвиг массива $a$ влево на $d$, то есть при $a = [a_0, a_1, \ldots, a_{n-1}]$ выполняет присваивание $$a \gets [a_d, \ldots, a_{n-1}, a_0, \ldots, a_{d-1}] \text{;}$$</li>
+<li><code>xor</code> --- присваивает в массив $b$ его поэлементный <code>xor</code> (побитовое исключающее &lt;&lt;или&gt;&gt;) с массивом $a$, то есть $$b \gets [a_0 \oplus b_0, a_1 \oplus b_1, \ldots, a_{n-1} \oplus b_{n-1}] \text{;}$$</li>
+<li><code>and</code> --- присваивает в массив $b$ его поэлементный <code>and</code> (побитовое &lt;&lt;и&gt;&gt;) с массивом $a$;</li>
+<li><code>or</code> --- присваивает в массив $b$ его поэлементный <code>or</code> (побитовое &lt;&lt;или&gt;&gt;) с массивом $a$.</li>
+</ol>
+<p>Используя эти функции, Миша написал программу, задаваемую последовательностью операций <code>xor</code>, <code>and</code> и <code>or</code> длины $m$. Программа в цикле $p$ раз выполняет следующие действия: для каждой операции из последовательности сначала вызывается <code>shift</code>, а затем соответствующая этой операции функция. Так, для последовательности операций $[\mathtt{or}, \mathtt{xor}, \mathtt{and}]$ и $p = 5$ программа будет выглядеть как</p>
+<pre>
+b = a = [...]
+repeat 5 times {
+    shift
+    or
+    shift
+    xor
+    shift
+    and
+}</pre>
+<p>К сожалению, язык еще новый, и его интерпретатор не справляется с выполнением такой программы. Помогите Мише определить, чему будет равно конечное состояние массива $b$ после выполнения заданной программы.</p></section>
+<section data-kind="input"><p>В первой строке ввода перечислены четыре целых числа $n$, $m$, $d$ и $p$ --- длина массива, количество операций в последовательности, величина сдвига и количество повторений ($0 \le d &lt; n \le 2 \cdot 10^5$; $1 \le m \le 10$; $1 \le p \le 10^9$).</p>
+<p>Во второй строке перечислены $n$ целых чисел $a_i$ --- элементы массива $a$, они же --- изначальные значения элементов массива $b$ ($0 \le a_i \le 10^9$).</p>
+<p>В третьей строке через пробел перечисены $m$ слов, каждое из которых равно &lt;&lt;<code>xor</code>&gt;&gt;, &lt;&lt;<code>and</code>&gt;&gt; или &lt;&lt;<code>or</code>&gt;&gt; --- последовательность применяемых на каждой итерации цикла операций.</p></section>
+<section data-kind="output"><p>Выведите $n$ целых чисел --- элементы массива $b$ после выполнения описанной программы.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 3 2 2
+1 0 1 0 1
+or and or
+</pre>
+<pre data-kind="sample-output">1 0 1 1 1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6 3 2 3
+1 2 3 4 5 6
+xor and or
+</pre>
+<pre data-kind="sample-output">1 6 3 6 5 6
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">8 4 3 10
+17 26 4 12 25 11 43 1
+and or xor and
+</pre>
+<pre data-kind="sample-output">0 2 0 8 17 1 9 1
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">10 4 8 10
+9 4 4 5 13 2 2 11 0 12
+or xor xor xor
+</pre>
+<pre data-kind="sample-output">2 8 9 0 6 1 13 6 0 11
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2022-2023 Season &gt; March 26, 2023 E번</p></section>
+</article>

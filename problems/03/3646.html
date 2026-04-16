@@ -1,0 +1,76 @@
+<article data-problem-id="3646" data-locale="ko">
+<h1 data-kind="title">3646. 경비원</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>창영 왕국의 왕 김상근은 왕국의 위대함을 널리 알리기 위해서 거대한 성을 건축하려고 한다. 성은 빌딩이 서로 연결된 형태이고, 빌딩은 홀과 홀을 연결하는 복도로 이루어져 있다.</p>
+<p>처음에 성은 빌딩 하나로만 이루어져 있다. 이 빌딩은 메인 빌딩이라고 한다. 왕국의 인구가 증가할 때마다, 성은 다음과 같은 과정으로 확장된다.</p>
+<p>새로운 부속 빌딩이 지어지면, 그 건물은 기존에 있던 빌딩과 연결된다. 새로 지어진 빌딩도 다른 빌딩과 마찬가지로 홀과 복도로 이루어져 있다. 또, 기존 건물의 홀과 새 건물의 홀을 연결하기 위해 새로운 복도를 만들어야 한다. 이 복도는 새 건물로 가는 유일한 통로이다.</p>
+<p>한 빌딩에 있을 수 있는 홀의 최대 개수는 10개이다.</p>
+<p><img alt="" src="./assets/3646/34211d30-56ae-42d8-876a-7d2dbe58e13d.png"/></p>
+<p>그림 1. 예제로 주어지는 성을 그림으로 나타낸 것.</p>
+<p>요즘 상근이를 암살하려는 세력이 점점 커지고 있다. 상근이는 모든 홀에 전략적으로 경비원을 배치해서 모든 복도를 감시하게 하려고 한다. 상근이는 개인 경호원을 최대한 많이 데리고 있기를 원하기 때문에, 홀에 배치하는 경비원의 수는 최소로 하려고 한다. 얼마전에 성에 발생한 불로 인해서, 모든 홀과 복도 사이에는 문이 없다. 따라서, 경비원은 홀과 연결된 모든 복도를 감시할 수 있다.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 모든 홀는 1부터 10000까지의 숫자중 하나로 구분할 수 있다. 각 성은 재귀적으로 정의되어 있으며, 메인 빌딩부터 입력으로 주어진다.</p>
+<p>테스트 케이스의 첫째 줄에는 메인 빌딩을 구성하고 있는 홀의 수 n (2 ≤ n ≤ 10), 복도의 수 m (1 ≤ m ≤ 45), 빌딩과 연결된 빌딩의 수 w (0 ≤ w ≤ 10)가 주어진다.</p>
+<p>다음 줄부터 m개 줄에는 복도의 정보가 주어지며, 복도가 연결하는 홀의 번호가 주어진다. 두 홀은 항상 같은 빌딩안에 있다.</p>
+<p>다음 w개 줄에는 다른 빌딩과 연결하는 복도의 정보가 주어진다. 복도의 정보는 두 숫자로 이루어져 있고, 현재 빌딩의 홀의 번호와 연결된 빌딩의 홀의 번호가 주어진다. 각 복도의 정보가 주어진 다음에는 연결된 빌딩의 정보가 메인 빌딩의 정보와 같은 형식으로 주어진다. (재귀적으로 주어지는 것이다. 빌딩의 정보가 주어진 후에는 다음에 연결된 빌딩의 정보가 주어지는 것이다. 마찬가지로, 연결된 빌딩의 정보가 주어지다가, 다시 그 건물과 연결된 빌딩의 정보가 주어지는 것이다. 즉, 성은 트리 구조라고 생각하면 된다)</p>
+<p>성은 항상 모두 연결되어 있다. 즉, 각 홀은 다른 홀과 직접 또는 다른 홀을 통해서 연결되어져 있다. 같은 홀을 연결하는 복도(연결하는 홀의 번호가 같은 복도)는 존재하지 않으며, 두 홀 사이에 있을 수 있는 복도의 수는 최대 한 개이다.</p></section>
+<section data-kind="output"><p>각각의 테스트 케이스에 대해서, 모든 복도를 감시하는데 필요한 경비원의 수의 최솟값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 8 2
+1 2
+2 4
+3 4
+1 3
+1 5
+2 5
+3 5
+4 5
+1 6
+3 3 0
+6 7
+7 8
+8 6
+5 10
+3 2 2
+10 11
+10 12
+11 13
+2 1 0
+13 9
+11 14
+3 2 0
+14 15
+14 16
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2012 G번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: arine</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Guards</h1>
+<section data-kind="description"><p>The royal castles in Molvania follow the design of king Sane, ﬁrst of his dynasty. He ruled by divide and conquer. Therefore, all castles are built according to a hierarchical pattern based on interconnected buildings. A building consists of halls and corridors that connect halls.</p>
+<p>Initially, a castle consists of only one building (the main building). When its population grows, the castle is extended as follows: A new peripheral building is constructed, attached to one of the existing buildings. Like any other building, the new building also consists of halls and corridors. An additional corridor is created to connect a hall in the existing building to a hall in the new building. That corridor is the only way to access the new building.</p>
+<p>The number of halls in a building is at most 10.</p>
+<p><img alt="" src="./assets/3646/34211d30-56ae-42d8-876a-7d2dbe58e13d.png"/></p>
+<p>Figure 1: The castle layout of the example provided below.</p>
+<p>In times of turmoil, the king monitors all corridors by strategically placing guards in halls. He asks you to determine the least number of guards required to monitor all corridors in the castle (as he wants to keep his personal guard as large as possible). Note that since the last ﬁre, there are no doors in the castle, so we can safely assume that a guard placed in a hall can monitor all connecting corridors.</p></section>
+<section data-kind="input"><p>The input contains a number of castle descriptions. Within a castle, each hall is identiﬁed by a unique number between 1 and 10000. Each castle is recursively deﬁned, starting with a description of the main building:</p>
+<ol>
+<li>A line containing three integers, representing the number of halls in this building (2 ≤ n ≤ 10), the number of corridors in this building (1 ≤ m ≤ 45), and the number of peripheral buildings that were later attached to this building (0 ≤ w ≤ 10).</li>
+<li>For each of the m corridors:
+	<ul>
+<li>A line containing two integers (each ≤ 10000), representing the two halls connected by this corridor. Both halls are located inside the current building.</li>
+</ul>
+</li>
+<li>For each of the w peripheral buildings:
+	<ul>
+<li>A line containing two integers, describing the corridor that leads to this peripheral building. The ﬁrst integer represents a hall in the current building, while the second integer represents a hall in the peripheral building.</li>
+<li>The structure of the peripheral building and any newer buildings that were later attached to it, described by repeating rules 1 to 3.</li>
+</ul>
+</li>
+</ol>
+<p>The castle is fully connected: any hall is directly or indirectly reachable from any other hall. Corridors with the same start and end hall do not exist, and for every two halls there is at most one corridor between them.</p></section>
+<section data-kind="output"><p>For each castle, print a single line containing a positive integer: the minimum number of guards to place in halls such that all corridors in the castle are monitored.</p></section>
+</section>
+</article>

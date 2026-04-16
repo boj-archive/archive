@@ -1,0 +1,35 @@
+<article data-problem-id="35137" data-locale="en">
+<h1 data-kind="title">35137. Mex XOR</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You initially have an empty set $S$, and an integer $K$. You will then have to process $Q$ queries, each giving you an integer $X$, meaning that you will have to <strong>insert</strong> $X$ into $S$ if $X \notin S$, or <strong>remove</strong> $X$ from $S$ if $X \in S$.</p>
+<p>After each query, you would like to know the following. Find the minimum of $\text{MEX}(\{s \oplus i : s \in S \})$ for all $0 \le i \le K$.</p>
+<p>The operator $\oplus$ is the bitwise XOR operation, while $\text{MEX}$ is a function that returns the smallest non-negative integer that does not appear in the set. In particular, the $\text{MEX}$ of an empty set is $0$.</p></section>
+<section data-kind="input"><p>The first line contains two integer $Q$ and $K$ ($1 \le Q \le 200000$; $0 \le K &lt; 2^{30}$).</p>
+<p>Each of the next $Q$ lines contains an integer $X$ ($0 \le X &lt; 2^{30}$).</p></section>
+<section data-kind="output"><p>Output $Q$ lines, representing the minimum $\text{MEX}$ value after each query. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 2
+1
+0
+2
+1
+</pre>
+<pre data-kind="sample-output">0
+0
+1
+0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><em>Explanation of Sample 1:</em> After the first query, the set $S$ is $\{1\}$. We can see that $\text{MEX}(\{1 \oplus 0\}) = 0$, and this is the minimum possible value.</p>
+<p>After the third query, the set $S$ is $\{0, 1, 2\}$. The values to consider are as follows:</p>
+<ul>
+<li>$\text{MEX}(\{0 \oplus 0, 1 \oplus 0, 2 \oplus 0\}) = \text{MEX}(\{0, 1, 2\}) = 3$.</li>
+<li>$\text{MEX}(\{0 \oplus 1, 1 \oplus 1, 2 \oplus 1\}) = \text{MEX}(\{1, 0, 3\}) = 2$.</li>
+<li>$\text{MEX}(\{0 \oplus 2, 1 \oplus 2, 2 \oplus 2\}) = \text{MEX}(\{2, 3, 0\}) = 1$.</li>
+</ul>
+<p>The minimum among them is $1$.</p>
+<p>After the fourth query, the set $S$ is $\{0, 2\}$ and $\text{MEX}(\{0 \oplus 1, 2 \oplus 1\}) = 0$.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Indonesia National Contest &gt; INC 2025 G번</p></section>
+</article>

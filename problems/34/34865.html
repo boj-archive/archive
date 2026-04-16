@@ -1,0 +1,48 @@
+<article data-problem-id="34865" data-locale="en">
+<h1 data-kind="title">34865. CPEquivalence</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Given an integer array $x$ consisting of integers (namely, each item of $x$ is an integer), the Closest Position array (CP-array) $\text{CP}(x)$ is an array of length $|x|$ defined to be</p>
+<p>$\text{CP}(x)[i] = \max(\{j ∣ j &lt; i; x[j] ≥ x[i]\} ∪ \{−1\})$ for all $0 ≤ i &lt; |x|$,</p>
+<p>where $x[i]$ denotes the $i$-th integer in $x$, and the length $|x|$ is the number of integers in $x$. In other words, $\text{CP}(x)[i]$ is the greatest index of $x$ that is smaller than $i$ and whose item at that index is greater than or equal to $x[i]$. For example, when $x = [64, 2, 5, 100, 100]$, its CP-array is $\text{CP}(x) = [−1, 0, 0, −1, 3]$, and $|x| = 5$.</p>
+<p>We say that two integer arrays $x$ and $y$ are CP-equivalent if $\text{CP}(x) = \text{CP}(y)$. It is obvious that two CP-equivalent integer arrays $x$ and $y$ have the same length. For example, two arrays $x = [64, 2, 5, 100, 100]$ and $y = [3, 1, 2, 4, 1]$ are CP-equivalent because their CP-arrays are the same as $[−1, 0, 0, −1, 3]$.</p>
+<p>For an integer array $x$, an integer $a$ and a non-negative integer $i &lt; |x|$, a substitution operation on $x$ at position $i$ into $a$ returns the array $[x[0], x[1], \cdots , x[i − 1], a, x[i + 1], \cdots , x[|x| − 1]]$. For an integer array $x$ and a nonnegative integer $i &lt; |x|$, a deletion operation on $x$ at position $i$ returns the array $[x[0], x[1], \cdots , x[i − 1], x[i + 1], \cdots , x[|x| − 1]]$. Finally, for an integer array $x$, an integer $a$ and a non-negative integer $i ≤ |x|$, an insertion operation on $x$ at position $i$ returns the array $[x[0], x[1], \cdots , x[i − 1], a, x[i], \cdots , x[|x| − 1]]$. An edit operation on $x$ is one of an insertion, a deletion or a substitution at a single position.</p>
+<p>Given two integer arrays $x$ and $y$, compute the minimum number of edit operations on $y$ to obtain an array $y'$ satisfying $\text{CP}(x) = \text{CP}(y')$.</p>
+<p>For example, let $x = [64, 2, 5, 100, 100]$ and $y = [−5, −5, −5, −5]$. Consider the array $y' = [−5, −6, −5, −4, −5]$. Then, we have $\text{CP}(y') = [−1, 0, 0, −1, 3]$ and therefore $x$ and $y'$ are CP-equivalent. Then, we can obtain the integer array $y'$ applying two edit operations on $y$ and it is minimum.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of three lines. The first line consists of two integers $n$ and $m$ ($1 ≤ n ≤ 40$; $1 ≤ m ≤ 40$) that indicate the length of $x$ and $y$, respectively. The second line consists of $n$ integers between $−1\,000\,000$ and $1\,000\,000$ (both inclusive), representing the array $x$. The third line consists of $m$ integers between $−1\,000\,000$ and $1\,000\,000$ (both inclusive), representing the array $y$.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line containing the minimum number of edit operations on $y$ to obtain an integer array $y'$ satisfying $\text{CP}(x) = \text{CP}(y')$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5
+64 2 5 100 100
+3 1 2 4 1
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 4
+64 2 5 100 100
+-5 -5 -5 -5
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 5
+1 2 3 4 5 6
+2 5 3 4 5
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">6 3
+1 3 5 2 5 2
+5 5 6
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; 2025 ICPC Asia Seoul Regional F번</p></section>
+</article>

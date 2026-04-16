@@ -1,0 +1,105 @@
+<article data-problem-id="24278" data-locale="en">
+<h1 data-kind="title">24278. Infestation</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Lora’s mansion is being invaded by rats. Luckily we can describe the rooms in Lora’s mansion as a rooted tree with N nodes, numbered from 1 to N, with node 1 being the root.</p>
+<p>Initially, no node is infested. Various events happen consecutively, each being one of the following 4 types:</p>
+<ul>
+<li>“1 X” – Node becomes infested</li>
+<li>“2 X” – Lora wants to eliminate the rats in nodes on the path from node 1 to node X (inclusive) by using ultrasound in all of them simultaneously. If ultrasound is used in an infested node, the rats in it scatter around and each of its direct neighbours, in which no ultrasound is currently used, becomes infested. The nodes in which we use ultrasound themselves stop being infested. After the rats have moved, the ultrasound is stopped, i.e. the cleared nodes may become infested again in future events.</li>
+<li>“3 X” – Lora hires professionals to clear node X and its children. After this event, node X and all of its direct successors stop being infested.</li>
+<li>“4 X” – Lora would like to know the total number of infested nodes in the subtree of node X.</li>
+</ul>
+<p>The subtree of node X is defined as the set of nodes that contains X as well as any of its direct or indirect successors (see the sample test for better understanding).</p>
+<p>Help Lora by writing a program that processes each of the events and correctly computes the answers to all events of type 4.</p></section>
+<section data-kind="input"><p>The first line of the standard input contains a single integer N – the number of nodes in the tree. The second line contains N - 1 numbers, the i-th of which is p<sub>i+1</sub> – the father of node i + 1. The third line contains the number of events Q. Each of the following Q lines contains two integers, describing an event in one of the aforementioned formats.</p></section>
+<section data-kind="output"><p>For every event of type 4 output a single line containing one integer – the number of infested nodes in the subtree.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ N, Q ≤ 3∙10<sup>5</sup></li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+1 1 3 3
+8
+1 3
+2 5
+4 1
+1 1
+2 1
+4 3
+3 1
+4 3
+</pre>
+<pre data-kind="sample-output">1
+2
+1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The events have the following effect:</p>
+<ul>
+<li>“1 3” – Node 3 is infested</li>
+<li>“2 5” – Lora uses ultrasound on nodes along the path from node 1 to 5. Those are nodes 1, 3 and 5. Node 3 is infested and its only neighbour without ultrasound is node 4. Thus, node 3 stops being infested and 4 becomes infested.</li>
+<li>“4 1” – The subtree of node 1 consists of all nodes in the tree. The only infested node is 4.</li>
+<li>“1 1” – Node 1 is infested</li>
+<li>“2 1” – Lora uses ultrasounds in node 1. Nodes 2 and 3 become infested, while node 1 stops being infested.</li>
+<li>“4 3” – The subtree of node 3 consists of nodes 3, 4 and 5. Among them, 3 and 4 are infested.</li>
+<li>“3 1” – Node 1 and its children, i.e. nodes 1, 2 and 3, are stop being infested.</li>
+<li>“4 3” – Among nodes 3, 4 and 5, only node 4 is infested.</li>
+</ul></section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (7 Points)</h3>
+<ul>
+<li>1 ≤ N, Q ≤ 2∙10<sup>3</sup></li>
+<li>Types of events = 1, 2, 3, 4</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (8 Points)</h3>
+<ul>
+<li>1 ≤ N, Q ≤ 3∙10<sup>5</sup></li>
+<li>Types of events = 1, 4</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3 (10 Points)</h3>
+<ul>
+<li>1 ≤ N, Q ≤ 3∙10<sup>5</sup></li>
+<li>Types of events = 1, 2, 3, 4</li>
+<li>The tree is generated randomly. To generate a random tree for each node i we generate its father (i.e. p<sub>i</sub>) as a random integer in the interval [1, i-1]</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>Subtask 4 (9 Points)</h3>
+<ul>
+<li>1 ≤ N, Q ≤ 3∙10<sup>5</sup></li>
+<li>Types of events = 1, 3, 4</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="5">
+<h3>Subtask 5 (23 Points)</h3>
+<ul>
+<li>1 ≤ N, Q ≤ 3∙10<sup>5</sup></li>
+<li>Types of events = 1, 2, 3, 4</li>
+<li>Each node has at most 4 children.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="6">
+<h3>Subtask 6 (17 Points)</h3>
+<ul>
+<li>1 ≤ N, Q ≤ 10<sup>5</sup></li>
+<li>Types of events = 1, 2, 3, 4</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="7">
+<h3>Subtask 7 (26 Points)</h3>
+<ul>
+<li>1 ≤ N, Q ≤ 3∙10<sup>5</sup></li>
+<li>Types of events = 1, 2, 3, 4</li>
+</ul>
+</section>
+<section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2019 &gt; Group A (Seniors) 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,45 @@
+<article data-problem-id="6231" data-locale="en">
+<h1 data-kind="title">6231. Gold Balanced Lineup</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer John's N cows (1 &lt;= N &lt;= 100,000) share many similarities. In fact, FJ has been able to narrow down the list of features shared by his cows to a list of only K different features (1 &lt;= K &lt;= 30). For example, cows exhibiting feature #1 might have spots, cows exhibiting feature #2 might prefer C to Pascal, and so on.</p>
+<p>FJ has even devised a concise way to describe each cow in terms of its "feature ID", a single K-bit integer whose binary representation tells us the set of features exhibited by the cow. As an example, suppose a cow has feature ID = 13. Since 13 written in binary is 1101, this means our cow exhibits features 1, 3, and 4 (reading right to left), but not feature 2. More generally, we find a 1 in the 2^(i-1) place if a cow exhibits feature i.</p>
+<p>Always the sensitive fellow, FJ lined up cows 1..N in a long row and noticed that certain ranges of cows are somewhat "balanced" in terms of the features the exhibit. A contiguous range of cows i..j is balanced if each of the K possible features is exhibited by the same number of cows in the range. FJ is curious as to the size of the largest balanced range of cows. See if you can determine it.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: Two space-separated integers, N and K.</li>
+<li>Lines 2..N+1: Line i+1 contains a single K-bit integer specifying the features present in cow i.  The least-significant bit of this integer is 1 if the cow exhibits feature #1, and the most-significant bit is 1 if the cow exhibits feature #K.</li>
+</ul>
+<p> </p></section>
+<section data-kind="output"><ul>
+<li>Line 1: A single integer giving the size of the largest contiguous balanced group of cows.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 3
+7
+6
+7
+2
+1
+4
+2
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The line has 7 cows with 3 features; the table below summarizes the correspondence:</p>
+<pre>
+             Feature 3:   1   1   1   0   0   1   0
+             Feature 2:   1   1   1   1   0   0   1
+             Feature 1:   1   0   1   0   1   0   0
+             Key:         7   6   7   2   1   4   2
+             Cow #:       1   2   3   4   5   6   7</pre>
+<p>In the range from cow #3 to cow #6 (of size 4), each feature appears in exactly 2 cows in this range:</p>
+<pre>
+             Feature 3:     1   0   0   1  -&gt; two total
+             Feature 2:     1   1   0   0  -&gt; two total
+             Feature 1:     1   0   1   0  -&gt; two total
+             Key:           7   2   1   4
+             Cow #:         3   4   5   6</pre></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2006-2007 Season &gt; USACO March 2007 Contest &gt; Gold 1번</p></section>
+</article>

@@ -1,0 +1,51 @@
+<article data-problem-id="1597" data-locale="ko">
+<h1 data-kind="title">1597. 아스키 아트</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>아스키 아트란, 아스키 코드에 포함되는 문자, 기호를 사용한 그림을 말한다. 이 문제에서는 이를 좀 더 단순화한 경우를 생각해 보기로 한다.</p>
+<p>직사각형 형태의 격자가 있다. 왼쪽 아래 꼭짓점의 좌표는 (0, 0)이고, 오른쪽 위 꼭짓점의 좌표는 (w, h)이다. 각 픽셀이란 (x, y) - (x+1, y+1) 로 이루어지는 한 변의 길이가 1인 정사각형을 말한다. (물론 여기서 0 ≤ x &lt; w , 0 ≤ y &lt; h이다.)</p>
+<p>이러한 직사각형 격자 위에 다각형이 그려져 있다. 볼록 다각형은 아니지만, 자기 자신과 교차하거나 만나지 않는 단순 다각형이다. 이러한 다각형을 그리면 각 픽셀은 적절한 부분만 다각형 내부에 포함되게 된다. 예를 들어 아래 그림을 보자.</p>
+<p><img alt="" src="./assets/1597/9dabaff8-c929-4a32-a8b7-efda5dcb12b6.png"/></p>
+<p>이제 우리는 각 픽셀을 하나의 아스키 코드 문자로 표현할 것이다. 단순히, 다각형 내부에 포함되어 있는 부분의 비율로만 판단하여, 다음과 같이 각각의 아스키 코드로 표현하기로 한다.</p>
+<ul>
+<li>0%이상 25%미만 . (아스키 코드 번호 46)</li>
+<li>25%이상 50%미만 + (아스키 코드 번호 43)</li>
+<li>50%이상 75%미만 o (아스키 코드 번호 111)</li>
+<li>75%이상 100%미만 \$ (아스키 코드 번호 36)</li>
+<li>100% # (아스키 코드 번호 35)</li>
+</ul>
+<p>문제에서 주어진 규칙에 따라 다각형의 아스키 아트를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 n, w, h가 빈 칸을 사이에 두고 주어진다. n은 다각형의 꼭짓점의 개수이며 w와 h는 격자의 폭과 높이이다. 이어서 n개의 줄에는 다각형을 이루는 꼭짓점이 시계방향으로 주어진다. 정수 좌표 x<sub>i</sub>와 y<sub>i</sub>로 주어진다. (0 ≤ x<sub>i</sub> ≤ w, 0 ≤ y<sub>i</sub> ≤ h) 주어지는 n, w, h는 모두 100 이하의 자연수이다.</p></section>
+<section data-kind="output"><p>h개 줄에 걸쳐 아스키 아트를 표현하는 w개의 문자를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 8 7
+7 6
+1 0
+1 7
+5 5
+2 4
+2 3
+</pre>
+<pre data-kind="sample-output">.$+.....
+.##$+...
+.#$oo+..
+.#+$o...
+.##o....
+.#o.....
+.o......
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 2006 A번</p><ul><li>문제를 번역한 사람: author5</li><li>문제의 오타를 찾은 사람: 7020kjs</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">ASCII Art</h1>
+<section data-kind="description"><p>ASCII art is an art of creating pictures with a grid of ASCII characters. There are many styles of ASCII art, but we are interested in the most primitive one, where just an overall character density is used to represent diﬀerently shaded areas of the picture.</p>
+<p>You should write a proof-of-concept program that renders a filled closed polygon with a rectangular grid of ASCII characters. The whole process is explained in detail below.</p>
+<p>Let OXY be a Cartesian coordinate system with OX pointing to the right and OY pointing up. Drawing canvas is bounded with (0; 0) – (w; h) rectangle. Pixels on the canvas are (x; y) – (x + 1; y + 1) squares where x and y are integers such that 0 · x &lt; w and 0 · y &lt; h. A filled closed polygon without selfintersections and self-touchings (but not necessarily convex) is drawn on the canvas. Pixels of the canvas become partially filled during the process. Each pixel is represented by an ASCII character depending on the percentage of its filled area according to the following table:</p>
+<p><img alt="" src="./assets/1597/c3565b1a-b797-4dfc-b0eb-4db0d3a19fbb.png"/></p>
+<p>The resulting ASCII characters for all pixels are printed top-to-bottom and left-to-right to get a visual representation of the drawing.</p>
+<p><img alt="" src="./assets/1597/9dabaff8-c929-4a32-a8b7-efda5dcb12b6.png"/></p></section>
+<section data-kind="input"><p>The first line of the input file contains integers n, w, and h (3 ≤ n ≤ 100, 1 ≤ w, h ≤ 100) — number of vertices in the polygon, width and height of the canvas respectively. The following n lines contain coordinates of the polygon vertices in clockwise order. Point i is described by two integers x<sub>i</sub> and y<sub>i</sub> (0 ≤ xi ≤ w, 0 ≤ y<sub>i</sub> ≤ h).</p></section>
+<section data-kind="output"><p>Write to the output file h lines with w ASCII characters each that represent ASCII art drawing of the given polygon.</p></section>
+</section>
+</article>

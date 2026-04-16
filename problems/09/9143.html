@@ -1,0 +1,56 @@
+<article data-problem-id="9143" data-locale="en">
+<h1 data-kind="title">9143. Zpětné inženýrství</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Policistům se nedávno podařilo zachytit fragment zdrojového kódu, který si mezi sebou předávaly anarchistické skupiny <em>MCA</em> a <em>MBI</em>. Tento fragment můžete vidět níže, pro přehlednost je kromě původního jazyka (anarchisté používají zásadně <em>C</em>) uveden také přepis do jazyka <em>Pascal</em>.</p>
+<pre>
+int main()
+{ int u,v,k,t ;
+  scanf("%d %d",&amp;u,&amp;v) ;
+  for (k=0;!(u%2)&amp;&amp;!(v%2);k++)
+    { u/=2 ; v/=2 ; }
+  if (u%2) t=-v ; 
+  else t=u/2 ;
+  while(t) {
+    while(!(t%2)) t/=2 ;
+    if (t&gt;0) u=t ; else v=-t ;
+    t=u-v ; 
+  }
+  while(k--&gt;0) u*=2 ; 
+  printf("%d\n",u) ;
+  return 0 ;
+}
+</pre>
+<pre>
+program zahada;
+var u,v,k,t:integer;
+begin
+  readln(u,v); k:=0;
+  while(u mod 2=0)and(v mod 2=0) do
+    begin u:=u div 2; v:=v div 2; k:=k+1; end;
+  if(u mod 2&lt;&gt;0) then t:=-v
+  else t:=u div 2;
+  while(t&lt;&gt;0) do begin
+    while(t mod 2=0) do t:=t div 2;
+    if(t&gt;0) then u:=t else v:=-t;
+    t:=u-v;
+  end;
+  while(k&gt;0) do begin u:=u*2; k:=k-1; end;
+  writeln(u:1);
+end.
+</pre>
+<p>Na první pohled je zřejmé, že program čte ze vstupu dvě čísla, pro která spočítá nějaký výsledek. Bohužel se však dosud nepodařilo proniknout do tajů výpočetního procesu, a tak nevíme přesně, jaká je souvislost mezi vstupem a výstupem. Pro přehlednost si však realizovanou funkci označíme jako f. Definičním oborem této funkce bude množina celých kladných čísel. Nechť f(a,b) je hodnota, kterou program vypíše, pokud na jeho vstup zadáme celá čísla a a b. Jestliže program neskončí nebo skončí s chybou, není hodnota f(a,b) pro příslušný vstup definována. Abychom mohli chování funkce lépe sledovat, je třeba vytvořit funkci inverzní, tedy nalézt taková čísla a a b, pro která je f(a,b) rovno předem dané hodnotě.</p></section>
+<section data-kind="input"><p>První řádek vstupního souboru obsahuje celé kladné číslo Z, za kterým následuje postupně Zzadání. Každé zadání je tvořeno jediným řádkem obsahujícím dvě celá čísla N a M, 0 &lt; N,M&lt;= 1000000. Čísla jsou oddělena mezerou.</p></section>
+<section data-kind="output"><p>Pro každé zadání vypíše program na výstup jediný řádek se dvěma čísly U a V oddělenými mezerou. Tato čísla musí splňovat podmínku 1 &lt;= V &lt; U &lt; N. Jestliže existuje více dvojic vyhovujících zadání, vypište ten případ, kdy je U maximální. Pokud existuje více řešení se stejným maximálním U, vypište to, kdy je maximální V. Jestliže neexistuje žádná dvojice čísel, která by zadání vyhověla, vypište na řádek větu "<code>Reseni neexistuje.</code>".</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+11 2
+2 10
+</pre>
+<pre data-kind="sample-output">10 8
+Reseni neexistuje.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2000 D번</p></section>
+</article>

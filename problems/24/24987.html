@@ -1,0 +1,47 @@
+<article data-problem-id="24987" data-locale="en">
+<h1 data-kind="title">24987. Expedition Plans</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The International Company of Pipes and Cables runs an internet cable across the Pacific. However, it has stopped working! But wait, no need to panic, this is not unexpected, being sometimes caused by shark attacks. The cable is composed of a sequence of N + 1 segments, with a repeater between each pair of consecutive segments. Repeaters are identified by distinct integers from 1 to N, from left to right, according to their positions within the cable.</p>
+<p>A signal is transmitted from left to right along the cable. A repeater is said to be <em>offline</em> if no signal reaches the repeater; this indicates that there is a faulty segment <em>before</em> the repeater. On the contrary, a repeater is said to be <em>online</em> if the repeater receives data; this indicates that there is a failing segment <em>after</em> the repeater. The technical staff has determined that there is a single faulty segment. To locate and fix it, an expedition is required.</p>
+<p>An expedition starts at repeater 1 and repeats the following three steps until the faulty segment is located: sail to some repeater, dive to that repeater, and diagnose whether the signal is reaching that repeater or not. The failing segment is located if the signal is reaching its first endpoint but not its second endpoint. Once the faulty segment is recognized, it is repaired.</p>
+<p><img alt="" src="./assets/24987/36e63c11-60a7-4a71-8b8d-e9ac5580dad2"/></p>
+<p>An expedition plan defines how the trip will happen based on the diagnoses that are made along the way. The picture above shows a possible scenario with N = 3 repeaters (that is, N + 1 = 4 segments). Five possible expedition plans for this case follow:</p>
+<ol>
+<li>Diagnose repeater 2. If it’s offline, then diagnose repeater 1 to decide which of the first two segments is the faulty segment. On the contrary, if repeater 2 is online, then diagnose repeater 3 to decide which of the last two segments is failing.</li>
+<li>Diagnose in order repeaters 1, 2, and 3, stopping early when the failing segment is found.</li>
+<li>Diagnose in order repeaters 1, 3, and 2, stopping early when the failing segment is found.</li>
+<li>Diagnose in order repeaters 3, 1, and 2, stopping early when the failing segment is found.</li>
+<li>Diagnose in order repeaters 3, 2, and 1, stopping early when the failing segment is found.</li>
+</ol>
+<p>The total cost of an expedition is composed of sailing cost, diving cost, and fixing cost. The sailing cost is proportional to the distance sailed. The diving cost for each dive is proportional to the depth of the repeater. The fixing cost for the failing segment depends on the terrain it is laid across. In our example, the costs of the first-mentioned expedition plan would be as follows:</p>
+<ul>
+<li>If the first segment is failing, the expedition sails to repeater 2, dives, sails back to repeater 1, dives, and repairs the segment. So the sailing cost is 1 + 1 = 2, the diving cost is 8 + 3 = 11, and the fixing cost is 7, for a total of 2 + 11 + 7 = 20.</li>
+<li>If the second segment is failing, the total cost is (1 + 1) + (8 + 3) + (1) = 14.</li>
+<li>If the third segment is failing, the total cost is (1 + 1) + (8 + 2) + (2) = 14.</li>
+<li>If the fourth segment is failing, the total cost is (1 + 1) + (8 + 2) + (12) = 24.</li>
+</ul>
+<p>Due to the high affinity between network disruptions and Murphy’s Law, the most accurate cost estimation for an expedition plan is the maximum it can reach. That is, we should consider that the failing segment is always the one that makes the expedition have maximum cost. Thus, the estimated cost of the first expedition plan is 24. Your task is to find the minimum estimated cost among all expedition plans. In our example, the expedition plan that diagnoses in order repeaters 1, 3 and 2 would have total costs of 10, 17, 18, or 19, depending on the failing segment. This means its estimated cost is 19, which is the minimum among all expedition plans.</p></section>
+<section data-kind="input"><p>The first line contains an integer N (2 ≤ N ≤ 3000) indicating the number of repeaters. The second line contains N −1 integers S<sub>1</sub>, S<sub>2</sub>, . . . , S<sub>N−1</sub> (0 ≤ S<sub>i</sub> ≤ 10<sup>9</sup> for i = 1, 2, . . . , N − 1), where S<sub>i</sub> is the cost of sailing between repeaters i and i + 1. The third line contains N integers D<sub>1</sub>, D<sub>2</sub>, . . . , D<sub>N</sub> (0 ≤ D<sub>i</sub> ≤ 10<sup>9</sup> for i = 1, 2, . . . , N), such that D<sub>i</sub> is the cost of diving to repeater i. The last line contains N + 1 integers F<sub>1</sub>, F<sub>2</sub>, . . . , F<sub>N+1</sub> (0 ≤ F<sub>i</sub> ≤ 10<sup>9</sup> for i = 1, 2, . . . , N + 1), where F<sub>i</sub> is the cost of fixing the i-th segment.</p></section>
+<section data-kind="output"><p>Output a single line with an integer indicating the minimum estimated cost among all expedition plans.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 1
+3 8 2
+7 1 2 12
+</pre>
+<pre data-kind="sample-output">19
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+2
+5 1
+1 2 6
+</pre>
+<pre data-kind="sample-output">12
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Latin America Regional Contests &gt; Latin America Regional Contests 2021 E번</p><ul><li>문제를 만든 사람: Daniel Bossle</li></ul></section>
+</article>

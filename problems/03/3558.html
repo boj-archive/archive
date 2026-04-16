@@ -1,0 +1,49 @@
+<article data-problem-id="3558" data-locale="en">
+<h1 data-kind="title">3558. Image Recognition</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Irene works for <em>Novel Efforts in Effective Recognition of Characters</em> (<em>NEERC</em>). Her new project concerns image recognition using robots.</p>
+<p>Since the approach is quite innovative, Irene starts with a very simple model first. She fixed $d$ images which are called digits $0$ to $d - 1$. Each image is a $w \times h$ rectangle filled with white and black unit squares (call them pixels). All images are distinct (that is, each two images differ in at least one pixel).</p>
+<p>The robot is placed in the upper left pixel of one of the images. It starts executing a program written in a specific programming language described below. The task of the robot is to recognize which of the $d$ images it was placed onto.</p>
+<p>The programming language for the robot consists of the following commands:</p>
+<ul>
+<li>'<code>U</code>', '<code>D</code>', '<code>L</code>', '<code>R</code>' --- movement commands. The robot moves one pixel up, down, left, or right respectively. If a movement command moves robot outside the image, the task is failed.</li>
+<li>'<code>(</code>' $\langle subprogram_w \rangle$ '<code>:</code>' $\langle subprogram_b \rangle$ '<code>)</code>' --- conditional operator. The robot checks the color of the pixel underneath itself. If it is white then $\langle subprogram_w \rangle$ is executed, otherwise $\langle subprogram_b \rangle$ is executed.</li>
+<li>'<code>0</code>', '<code>1</code>', ..., '<code>9</code>' --- recognized image commands. The robot must execute one of these commands when it knows which image it was placed onto. After such command, the program terminates.</li>
+</ul>
+<p>Each movement command takes one time unit to execute. The execution of conditional operator and image recognized commands is instantaneous.</p>
+<p>Irene is interested in the program that always works correctly. That is, if a robot is placed onto the image corresponding to the digit $i$, then the execution of the program must end with the command '<code>i</code>'.</p>
+<p>Given the set of images, design a correct program for the robot, such that its execution time in the worst case is minimal.</p></section>
+<section data-kind="input"><p>The first line contains three integers $d$, $h$, and $w$ ($1 \le d \le 10$; $1 \le h, w \le 10$) --- the number of considered images, the height and the width of each image.</p>
+<p>The rest if the input file contains $d$ descriptions of images. Each description consists of $h$ lines of length $w$. All characters are either <code>B</code> or <code>W</code>, representing a black or a white pixel respectively.</p>
+<p>Image descriptions are given in the order from $0$ to $d - 1$. Descriptions are separated by an empty line.</p></section>
+<section data-kind="output"><p>Return a correct program for the robot with minimal possible worst-case execution time. If there are multiple possible programs, output any of them.</p>
+<p>All whitespace is ignored when parsing a program.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 5 4
+WBBW
+BWWB
+BWWB
+BWWB
+WBBW
+
+WWBW
+WBBW
+BWBW
+WWBW
+WWBW
+
+WBBW
+BWWB
+WWBW
+WBWW
+BBBB
+</pre>
+<pre data-kind="sample-output">D(1:D(2:0))
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/3558/68a23030-9f52-492e-8f87-9a6905dff062"/></p>
+<p>The robot has to distinguish between these three images in the example.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2009 I번</p></section>
+</article>

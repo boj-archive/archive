@@ -1,0 +1,55 @@
+<article data-problem-id="29046" data-locale="en">
+<h1 data-kind="title">29046. Задачка о строке</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Джонатан знает много забавных вещей из большого мира. Сегодня он задал Мэйвис следующую задачку (наверное, он знает ее с какой-нибудь олимпиады по информатике, а может и еще откуда-нибудь):</p>
+<p>Есть строка, а также указатель, который изначально указывает на первый символ строки. Доступны две операции:</p>
+<ol>
+<li>Дописать символ на текущей позиции в конец ответа, если раньше символ с этой позиции не был взят (при этом старый символ остается на этой позиции).</li>
+<li>Передвинуть указатель вправо на один символ. Если текущий символ последний, то указатель передвигается на первый символ строки.</li>
+</ol>
+<p>После выполнения некоторого количества операций все символы должны быть взяты, а символы в строке ответа должны быть упорядочены по неубыванию.</p>
+<p>Например, если у нас есть строка hello, то мы можем выполнить следующие операции:</p>
+<ol>
+<li>Вторая операция. Сдвигаем указатель на символ &lt;&lt;e&gt;&gt;.</li>
+<li>Первая операция. Берем символ &lt;&lt;e&gt;&gt;.</li>
+<li>Вторая операция. Указываем на символ &lt;&lt;l&gt;&gt;.</li>
+<li>Вторая операция. Указываем на символ &lt;&lt;l&gt;&gt;.</li>
+<li>Вторая операция. Указываем на символ &lt;&lt;o&gt;&gt;.</li>
+<li>Вторая операция. Теперь мы указываем на первый символ строки --- &lt;&lt;h&gt;&gt;.</li>
+<li>Первая операция. Берем &lt;&lt;h&gt;&gt;, теперь строка ответа равна &lt;&lt;eh&gt;&gt;.</li>
+<li>Вторая операция. Мы указываем на уже взятый символ &lt;&lt;e&gt;&gt;.</li>
+<li>Вторая операция.</li>
+<li>Первая операция. Ответ &lt;&lt;ehl&gt;&gt;.</li>
+<li>Вторая операция.</li>
+<li>Первая операция. Ответ &lt;&lt;ehll&gt;&gt;.</li>
+<li>Вторая операция.</li>
+<li>Первая операция. Ответ &lt;&lt;ehllo&gt;&gt;.</li>
+</ol>
+<p>Итого, мы выполнили $5$ операций первого типа и $9$ операций второго типа.</p>
+<p>Вам предстоит решить немного модифицированную версию этой задачи в общем случае.</p></section>
+<section data-kind="input"><p>В первой строке содержится строка $s$  ($1 \le |s| \le 10^5$)  --- строка состоящая из строчных латинских букв. Во второй строке находится число $m$ ($1 \le m \le 10^5$) --- количество запросов. В каждой из следующих $m$ строк находится по два числа $l_i$ и $r_i$ --- границы очередного запроса.</p></section>
+<section data-kind="output"><p>Для каждого запроса выведите количество операций второго типа, которые необходимо выполнить, чтобы решить задачу на подстроке $s$ с $l_i$-й позиции до $r_i$-й включительно.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">hello
+3
+1 5
+1 2
+2 5
+</pre>
+<pre data-kind="sample-output">9
+2
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">fedcba
+1
+1 6
+</pre>
+<pre data-kind="sample-output">30
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2015-2016 Season &gt; November 7, 2015 &gt; Basic F번</p><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2015-2016 Season &gt; November 7, 2015 &gt; Advanced H번</p></section>
+</article>

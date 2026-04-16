@@ -1,0 +1,122 @@
+<article data-problem-id="9167" data-locale="ko">
+<h1 data-kind="title">9167. 도발 봇</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>중세 기사 시대에, 사악한 조롱에 대항하는 정신력, 즉 '멘탈'은 아주 중요한 것이었다.</p>
+<p>킹 현우는 자신의 노예들이 약한 멘탈을 갖기를 바라지 않았다. 그래서 자신의 엄청난 코딩 능력으로 트레이닝용 도발 봇을 만들어냈다.</p>
+<p>하지만 현우는 아직 인공지능 수업을 듣지 않았고, 아는 것이라곤 오토마타 1단원 뿐이었기 때문에 같은 상태에서 같은 입력을 받는다면 항상 같은 행동을 하는 것이 보장되는 봇 하나를 짜는 것이 고작이었다.</p>
+<p>현우가 만든 도발 봇은 아래의 테이블과, 이어 설명할 몇 가지 규칙에 따라 행동한다.</p>
+<pre>
+&lt;taunt&gt; ::= &lt;sentence&gt; | &lt;taunt&gt; &lt;sentence&gt; | &lt;noun&gt;! | &lt;sentence&gt;
+&lt;sentence&gt; ::= &lt;past-rel&gt; &lt;noun-phrase&gt; | &lt;present-rel&gt; &lt;noun-phrase&gt; | &lt;past-rel&gt; &lt;article&gt; &lt;noun&gt; 
+&lt;noun-phrase&gt; ::= &lt;article&gt; &lt;modified-noun&gt;
+&lt;modified-noun&gt; ::= &lt;noun&gt; | &lt;modifier&gt; &lt;noun&gt;
+&lt;modifier&gt; ::= &lt;adjective&gt; | &lt;adverb&gt; &lt;adjective&gt;
+&lt;present-rel&gt; ::= your &lt;present-person&gt; &lt;present-verb&gt;
+&lt;past-rel&gt; ::= your &lt;past-person&gt; &lt;past-verb&gt;
+&lt;present-person&gt; ::= steed | king | first-born
+&lt;past-person&gt; ::= mother | father | grandmother | grandfather | godfather
+&lt;noun&gt; ::= hamster | coconut | duck | herring | newt | peril | chicken | vole | parrot | mouse | twit 
+&lt;present-verb&gt; ::= is | “masquerades as”
+&lt;past-verb&gt; ::= was | personified
+&lt;article&gt; ::= a
+&lt;adjective&gt; ::= silly | wicked | sordid | naughty | repulsive | malodorous | ill-tempered
+&lt;adverb&gt; ::= conspicuously | categorically | positively | cruelly | incontrovertibly</pre>
+<p>쌍따옴표 안에 있는 문구는 항상 하나의 단어로 취급된다.</p>
+<p>위의 표를 읽는 법을 모른다면 이 링크를 참고하자.</p>
+<p>봇은 위의 테이블을 참조하여, 아래와 같은 규칙으로 도발을 한다.</p>
+<ul>
+<li>'단어'란, 최소 한 개의 영어 알파벳을 포함하고 있으며, 다른 단어와 최소 한 개 이상의 공백 문자로 구분되어 있는 연속된 문자열을 의미한다.</li>
+<li>봇은 우선 상대의 말을 모두 듣는다. 그 이후, 상대의 말에 몇 개의 단어가 있는지에 따라 도발의 수가 결정된다. 상대가 3개의 단어를 말할 때마다 한 개의 도발을 하며, 만일 상대가 말한 단어의 수가 3으로 나누어 떨어지지 않는다면 한 번의 도발을 더 한다.</li>
+<li>기본적으로 봇이 하는 도발은 위의 테이블에서 &lt;taunt&gt; 하나로 시작하여 재귀적으로 계속 확장하게 된다. 이때, 자세히 보면 &lt;taunt&gt;가 다시 &lt;taunt&gt;를 만들게 되어 한 문장에 도발이 두 번 들어가는 경우가 있는데, 이런 경우엔 도발을 두 번 한 것으로 세야 한다. 만일 상대가 말한 문장이 4개의 단어로 이루어져 있고, 봇이 한 문장에 도발을 두 번 하게 된다면, 그대로 봇은 임무를 다한 것이다.</li>
+<li>어떤 기호에 대한 표현식이 총 N가지이고, 이 기호를 지금 K번째로 만났으면 ((K-1) mod N) + 1 번째 선택지를 택한다. 이 선택은 모든 기호에 대해 독립적이다. 예를 들어, 첫 번째 도발은<br/>
+	&lt;taunt&gt;<br/>
+	=&gt; &lt;sentence&gt;<br/>
+	=&gt; &lt;past-rel&gt; &lt;noun-phrase&gt;<br/>
+	=&gt; your &lt;past-person&gt; &lt;past-verb&gt; &lt;article&gt; &lt;modified-noun&gt;<br/>
+	=&gt; your mother was a &lt;noun&gt;<br/>
+	=&gt; your mother was a hamster<br/>
+	가 되며, 두 번째 도발의 첫 확장 부분은<br/>
+	&lt;taunt&gt;<br/>
+	=&gt; &lt;taunt&gt; &lt;sentence&gt;<br/>
+	=&gt; &lt;noun&gt;! &lt;present-rel&gt; &lt;noun-phrase&gt;<br/>
+	=&gt; ...<br/>
+	이 될 것이다.</li>
+<li>이외에 항상 적용되는 특별한 예외 규칙으로, 상대가 말한 문장에 t-h-e-h-o-l-y-g-r-a-i-l (대소문자 구분 없음) 의 12글자가 순서대로 (비연속적이어도 상관 없음) 등장한다면, 봇이 처음으로 만드는 도발은 "(A childish hand gesture)." 가 되어야 한다. 이 도발은 선택지를 거치지 않기 때문에 각 기호들의 선택 상태에 아무 영향을 미치지 않으며, 한 개의 도발로 카운트된다.</li>
+</ul>
+<p>킹 현우는 이 복잡한 봇을 통해 노예들을 훈련시킬 것이다.</p>
+<p>킹 현우의 도발 봇이 어떻게 행동하게 될 지 시뮬레이션해 보자.</p></section>
+<section data-kind="input"><p>입력은 임의의 여러 줄로 구성된다.</p>
+<p>각 줄은 봇의 상대가 말한 내용으로 구성되어 있으며, 항상 알파벳 대소문자, 숫자, ",.-!?", 공백으로만 이루어져 있다.</p>
+<p>모든 라인은 최소 1개, 최대 72개의 문자로 이루어져 있으며, 단어는 항상 하나 이상의 공백으로 구분되어져 있다.</p>
+<p>모든 라인에 대해, 단어가 0개인 경우는 없다.</p></section>
+<section data-kind="output"><p>각 입력에 대해, 아래와 같이 출력한다.</p>
+<ul>
+<li>"Knight:", 스페이스(아스키 코드 32), 입력된 문장을 순서대로 출력한다. 이때, 입력에 만일 1개 이상의 공백 문자(스페이스, 탭)가 있다면 모두 단 하나의 스페이스(아스키 코드 32)로 대체되어야 한다.</li>
+<li>"Taunter:", 스페이스(아스키 코드 32) , 입력에 맞는 도발, 마침표 하나를 필요한 도발 수만큼 순서대로 출력한다. 각 단어는 항상 하나의 스페이스(아스키 코드 32)로 구분되어야 한다.</li>
+<li>위의 두 출력단이 끝나면, 빈 줄 하나를 추가로 출력한다.</li>
+</ul>
+<p>모든 도발은 대문자로 시작해야 하며, 추가적인 공백 문자가 있어서는 안 된다.</p>
+<p>쌍따옴표 안에 있는 문구는 항상 하나의 단어로 취급되며, 쌍따옴표는 도발에 포함되지 않는다. 도발을 출력할 때, 도발 앞과 뒤에 위에서 설명한 공백 문자 이외에 다른 공백 문자가 있어서는 안 된다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">Hello! 
+Are you feeling alright? 
+Is there someone else I could talk to? 
+Anyone at    all? 
+We seek the holy grail . . .
+</pre>
+<pre data-kind="sample-output">Knight: Hello! 
+Taunter: Your mother was a hamster. 
+
+Knight: Are you feeling alright? 
+Taunter: Coconut! Your steed is a silly duck. 
+
+Knight: Is there someone else I could talk to? 
+Taunter: Your father personified a herring. 
+Taunter: Your grandmother was a newt. 
+Taunter: Peril! Your king masquerades as a conspicuously wicked chicken. 
+
+Knight: Anyone at all? 
+Taunter: Your grandfather personified a vole. 
+
+Knight: We seek the holy grail . . . 
+Taunter: (A childish hand gesture). 
+Taunter: Your godfather was a parrot.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Pacific Northwest Regional &gt; 2006 Pacific Northwest Region Programming Contest I번</p><ul><li>문제를 번역한 사람: portableangel</li><li>빠진 조건을 찾은 사람: mjhmjh1104</li><li>잘못된 번역을 찾은 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Taunt Generation Simulator</h1>
+<section data-kind="description"><p>In all the annals of knighthood, no personality trait has been in more dire need than the fortitude to withstand the diplomatically deleterious effects of a vicious, relentless taunting. Tasked with strengthening the mental endurance of Camelot’s knights, King Arthur's court decided that instructional taunting must be applied, yet it could not be delivered by the chivalrous administration. Thus, Sir Lancelot commanded a local anarcho-syndicalist peasant to write a program that generates taunts (a.k.a. mudslinging) thereby producing a script to test the patience of knights in a training environment. To prevent unbridled creativity in taunting from spoiling the otherwise stately proceedings of a nobleman’s education, the following rules designed by committee (The Round Table) must be adhered to:</p>
+<pre>
+&lt;taunt&gt; ::= &lt;sentence&gt; | &lt;taunt&gt; &lt;sentence&gt; | &lt;noun&gt;! | &lt;sentence&gt;
+&lt;sentence&gt; ::= &lt;past-rel&gt; &lt;noun-phrase&gt; | &lt;present-rel&gt; &lt;noun-phrase&gt; | &lt;past-rel&gt; &lt;article&gt; &lt;noun&gt; 
+&lt;noun-phrase&gt; ::= &lt;article&gt; &lt;modified-noun&gt;
+&lt;modified-noun&gt; ::= &lt;noun&gt; | &lt;modifier&gt; &lt;noun&gt;
+&lt;modifier&gt; ::= &lt;adjective&gt; | &lt;adverb&gt; &lt;adjective&gt;
+&lt;present-rel&gt; ::= your &lt;present-person&gt; &lt;present-verb&gt;
+&lt;past-rel&gt; ::= your &lt;past-person&gt; &lt;past-verb&gt;
+&lt;present-person&gt; ::= steed | king | first-born
+&lt;past-person&gt; ::= mother | father | grandmother | grandfather | godfather
+&lt;noun&gt; ::= hamster | coconut | duck | herring | newt | peril | chicken | vole | parrot | mouse | twit 
+&lt;present-verb&gt; ::= is | “masquerades as”
+&lt;past-verb&gt; ::= was | personified
+&lt;article&gt; ::= a
+&lt;adjective&gt; ::= silly | wicked | sordid | naughty | repulsive | malodorous | ill-tempered
+&lt;adverb&gt; ::= conspicuously | categorically | positively | cruelly | incontrovertibly</pre>
+<p>Note that all phrases in double quotes are to be treated as one word for taunt simulation output.</p>
+<p>The number of taunts elicited at any given time is derived from the number of words spoken by the knight. For every three words (or fraction thereof) delivered by the knight, the generator produces one or more taunts in a theater-style script format. In the event that 2 taunts must be produced on a single line, they will be counted as 2 taunts towards the total required. By a mandate from the masses, a word will always contain at least one alphabetic character, and will be separated from other words by at least 1 space.</p>
+<p>In exception to the above rules, whenever the program finds the holy grail, which is to say, the letters t-h-e-h-o-l-y-g-r-a-i-l (case insensitive) in that order in a line of input, then the first taunt generated will be displayed by the program as “(A childish hand gesture)”.</p>
+<p>To ensure all royal quality assurance criteria are met, the program must be demonstrated by a simulation showing the taunts produced from a series of inputs. Each taunt is generated by applying the taunt generation rules until all of the &lt;...&gt; have been replaced with appropriate words. In most cases, you will face a choice of alternate rules for expanding a phrase name. In these cases, you should make a choice as follows: Suppose that this is the k<sup>th</sup> such choice that you have faced for that rule since the start of program execution, and that you must choose one of n rules for expanding a given kind of phrase. Let the rules for that phrase be numbered from 1...n in the order of appearance above, and then choose rule number ((k-1) mod n) + 1.</p>
+<p>Well, get on with it!</p></section>
+<section data-kind="input"><p>The input will consist of an unspecified number of lines. Each line will contain a statement uttered by a knight consisting of letters, digits, the characters ",.-!?" and whitespace. Each line of input will be more than 1 character and less than 72 characters in length. All words will be separated by whitespace. Each statement will contain at least one word.</p></section>
+<section data-kind="output"><p>For every line of input, print a block of output containing the following:</p>
+<ul>
+<li>A single line containing "Knight:", a space, and the input. Any appearance of whitespace inside the input will be replaced by a single space.</li>
+<li>All taunts (as explained in the above rules) prefaced by "Taunter:" and a space, the taunt, and a period. Each word should be separated from neighboring words by a single space.</li>
+<li>A blank line </li>
+</ul>
+<p>Each taunt should begin with a capital letter, and no extra characters should be added.</p></section>
+</section>
+</article>

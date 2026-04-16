@@ -1,0 +1,60 @@
+<article data-problem-id="13897" data-locale="en">
+<h1 data-kind="title">13897. Printing Press</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A book publisher needs to print N books in X days. Though normally books can be published in parallel, but for some reason the publisher imposes restriction on some books i.e. you cannot start publishing on Harry Potter 2 before publishing Harry Potter 1. There are M restrictions in (u, v) format, which means the printing process of the vth book can start after the uth book is published. It takes Ai days to publish the i th book and the cost of this publishing is C<sub>i</sub>. But if the publisher provides the printing presses additional resources like printing machine then the publication time of the i th book can be reduced by R<sub>i</sub> days, but the total time must not be less than Bi days (A<sub>i</sub> - R<sub>i</sub> ≥ B<sub>i</sub>), that means the book will take A<sub>i</sub> - R<sub>i</sub> days to publish instead of A<sub>i</sub> days. But to reduce a single day the publisher has to pay extra D<sub>i</sub> amount of money.</p>
+<p>For the 3rd sample test case: In normal scenario, it will take 8 days to publish all the three books. But if we reduce 2 days for Book 2 and 1 day for Book 3 then, all of the three books can be published within 5 days.</p>
+<p><img alt="" src="./assets/13897/8ac73bfa-95ec-425b-9c43-5c0000a4bbb6.png"/></p>
+<p>You have to calculate the minimum amount of money the publisher has to spend to print all the N books within X days.</p></section>
+<section data-kind="input"><p>First line of the input contains an integer T (T ≤ 300), denoting the number of test cases to follow. Each test case will maintain the following format:</p>
+<pre>
+N X 
+A1 A2 … AN 
+B1 B2 … BN 
+C1 C2 … CN 
+D1 D2 … DN 
+M 
+u1 v1 
+… 
+uM vM</pre>
+<p>Where A<sub>i</sub> (1 ≤ A<sub>i</sub> ≤ 1 000 000), B<sub>i</sub> (1 ≤ B<sub>i</sub> ≤ A<sub>i</sub>), C<sub>i</sub> (1 ≤ C<sub>i</sub> ≤ 1 000 000), D<sub>i</sub> (0 ≤ D<sub>i</sub> ≤ 100) has been described above. M (0 ≤ M ≤ N*(N-1)/2) is the number of restrictions and integers u<sub>i </sub>and v<sub>i</sub> (1 ≤ u<sub>i</sub>, v<sub>i</sub> ≤ N) denote that the publishing of v<sub>i</sub>th book cannot start before u<sub>i</sub>th book has been published. There will be no cyclic restriction in the input.</p>
+<p>Constraint on N:</p>
+<ul>
+<li>85% test cases: N ≤ 30</li>
+<li>3 test cases: N = 200</li>
+<li>Rest of the test cases: 30 ≤ N ≤ 100</li>
+</ul></section>
+<section data-kind="output"><p>First line of each test case will contain the test case number and “Impossible”, if it is not possible to print all the N books within X days. Otherwise output will contain 2×N + 1 integers, first of them is the minimum cost to publish all the N books within X days and next N pairs of integers are S<sub>i</sub> and R<sub>i</sub> (0 ≤ S<sub>i</sub>, R<sub>i</sub> ≤ 10 000 000), where S<sub>i</sub> is the starting day of publishing of ith book and R<sub>i</sub> is the number of days reduced to print the ith book. If there are more than one possible answers print any one of them.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+2 6
+5 3
+3 2
+1 2
+1 1
+1
+1 2
+2 5
+5 3
+4 2
+1 2
+1 1
+1
+1 2
+3 5
+5 4 4
+5 2 2
+1 1 1
+0 1 2
+1
+2 3
+</pre>
+<pre data-kind="sample-output">Case 1: 5 0 1 4 1
+Case 2: Impossible
+Case 3: 7 0 0 0 2 2 1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first test case, without any extra resources, it will take 5 + 3 = 8 days to complete both the books. But the publisher needs to print the books within 6 days. With additional resources, first book will start on 0th day and continue till 0 + 4 – 1 = 3rd day and the second book will start on 4th day and continue till 4 + 2 – 1 = 5th day and it will cost 1×1 + 1×1 = 2 unit extra and the total cost is initial cost + extra cost = 3 + 2 = 5.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; 2016 ACM-ICPC Asia-Bangkok Regional Contest J번</p></section>
+</article>

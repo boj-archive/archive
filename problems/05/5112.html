@@ -1,0 +1,89 @@
+<article data-problem-id="5112" data-locale="en">
+<h1 data-kind="title">5112. Functional Programming Counts</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The formal methods team at your place of work has decided to experiment with very small functional language. They have, of course, specified it. The bad news is that you have to implement it. The good news is that you can do so in a programming language of your choice and a formal proof of the correctness of your implementation is not required. In the grand tradition of Lisp your implementation will take the form of an interpreter which accepts expressions, assignments and function definitions from the console. Function definitions are remembered and the functions may be used in subsequent expressions. Expressions are immediately evaluated, and the result is displayed at the console.</p></section>
+<section data-kind="input"><p>The input consists of a series of input lines, each holding an input action. No line has more than 100 characters. Actions can be of the following kinds:</p>
+<ol>
+<li>&lt;expression&gt;
+	<ul>
+<li>The expression should be evaluated (to give an integer result) and the result should be displayed.</li>
+</ul>
+</li>
+<li>set &lt;identifier&gt; = &lt;expression&gt;
+	<ul>
+<li>An assignment statement: The identifier represents a variable. If it has not been seen before, create a new variable and give it the value of the expression, otherwise just update an existing variable.</li>
+</ul>
+</li>
+<li>def &lt;identifier&gt; ( &lt;parameter&gt; ) = &lt;expression&gt;
+	<ul>
+<li>A function definition line, that wholly or partially defines a function with name &lt;identifier&gt; and one integer parameter. &lt;parameter&gt; can be a &lt;number&gt; or an &lt;identifier&gt;. If it is a &lt;number&gt; then it defines the function when the parameter takes that value. The order of definition lines is important. All definitions for a function are kept, and function calls check them in order of input for the first parameter match. (This makes it impossible to change the definition of a function.)</li>
+</ul>
+</li>
+<li>profile
+	<ul>
+<li>The software should report the number of function calls made on each definition line for each defined function, since the last profile request (or the start of the program). See sample output.</li>
+</ul>
+</li>
+<li>exit
+	<ul>
+<li>The end of input.</li>
+</ul>
+</li>
+</ol>
+<p>Input should be processed, one line at a time, performing the requested action immediately, until the line with ‘exit’ is reached. The only data type processed by the language is integer. Values lie in the range -1,000,000 to 1,000,000 at all times. (The range is inclusive). The syntax for expressions is as follows. Operator precedence applies in the normal manner – evaluate factors, then terms and finally expressions.</p>
+<ul>
+<li>&lt;expression&gt; is a sum(+) or difference(-) of &lt;term&gt;s to be evaluated from left to right (eg: a + b – 3 + 4 – c)</li>
+<li>&lt;term&gt; is a product ‘*’, quotient ‘/’ or remainder ‘%’ of &lt;factor&gt;s, to be evaluated left to right. Remainder should never be used with negative numbers. Division is integer division. (eg: 3 * 4 / 5 % x).</li>
+<li>&lt;factor&gt; can be a &lt;number&gt;; an &lt;identifier&gt; being a variable, or the parameter of the current function; a function call of the form &lt;identifier&gt;(&lt;expression&gt;); or an expression in parenthesis (&lt;expression&gt;).</li>
+<li>&lt;number&gt; is a string of digits, being a decimal value in the range 0 to 1,000,000 (inclusive)</li>
+<li>&lt;identifier&gt; is a string of upper and lower case letters – case is significant, eg: ‘A’ and ‘a’ are different variables. The following are reserved words and should not be used as identifiers: ‘def’, ‘set’, ‘profile’, ‘exit’.</li>
+</ul>
+<p>White space should be ignored on all input lines, except in so far as it separates words. You can assume that all input is syntactically correct, that all function calls return (terminate), and that all expressions produce results in the permitted range. The total number of calls profiled on any one function line will never exceed 1,000,000. </p></section>
+<section data-kind="output"><p>Expression results should be reported on a line of their own, prefixed by ‘&gt;&gt; ‘ (two greater than signs and a single space).</p>
+<p>Profile results should be reported with one line per function of the form ‘&lt;identifier&gt; calls: n1 n2 n3 … =&gt; nt ’ where ni is the number of calls for definition line i in order input, and nt is the total number of calls to the function (single spaced).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+2 + 5 / 2 * 2
+2 - 5 % 2
+def fib(1) = 1
+def fib(2) = 1
+def fib(p) = fib(p-1) + fib(p-2)
+fib(1)
+profile
+fib(2)
+profile
+fib(3)
+profile
+fib(5)
+profile
+set x = 6
+x * 4 + fib(x)
+def test(1) = 1
+def test(2) = 1
+def test(p) = (test(p-1) + test(p-2) + 23) % 1000
+def test(2) = 10
+test(3)
+profile
+exit
+</pre>
+<pre data-kind="sample-output">&gt;&gt; 2
+&gt;&gt; 6
+&gt;&gt; 1
+&gt;&gt; 1
+fib calls: 1 0 0 =&gt; 1
+&gt;&gt; 1
+fib calls: 0 1 0 =&gt; 1
+&gt;&gt; 2
+fib calls: 1 1 1 =&gt; 3
+&gt;&gt; 5
+fib calls: 2 3 4 =&gt; 9
+&gt;&gt; 32
+&gt;&gt; 25
+fib calls: 3 5 7 =&gt; 15
+test calls: 1 1 1 0 =&gt; 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; New Zealand Programming Contest &gt; NZPC 2010 N번</p></section>
+</article>

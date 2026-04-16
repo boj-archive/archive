@@ -1,0 +1,57 @@
+<article data-problem-id="14550" data-locale="ko">
+<h1 data-kind="title">14550. 마리오 파티</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/14550/f5fb6266-0c52-4a72-9541-aed6d82a86a9.png"/></p>
+<p> </p>
+<p>일렬로 된 보드가 있다. 맨 왼쪽은 시작점이고, 맨 오른쪽에는 별이 있다. 매 턴마다 플레이어는 1부터 S까지의 자연수가 균일한 확률로 나오는 주사위를 굴린 뒤 나온 수만큼 앞으로 이동한다. 플레이어가 멈춘 칸에는 숫자가 쓰여 있는데, 거기에 쓰인 만큼 (양수일 때) 코인을 얻거나 (음수일 때) 잃는다. T턴이 지나면 게임이 종료된다.</p>
+<p> </p>
+<p>예를 들어 보드가 위와 같고, S=4, T=5라고 하자. 주사위를 굴려서 2, 3, 4, 1, 1이 나오면 총 수익은 170코인이 된다. 반면 주사위를 굴려서 1, 3, 2, 4, 1이 나오면 총 수익은 220코인이 된다. 꼭 별이 있는 칸에 정확히 멈출 필요는 없다. 별이 있는 칸을 지나가면 별을 얻을 수 있기 때문이다.</p>
+<p>보드가 안 좋아서 총 수익이 음수가 되어야만 별을 얻을 수도 있다. 아래 보드 (S=4, T=5)의 경우 별을 얻을 때의 최대 수익은 -100코인이다. 하지만 별을 많이 얻는 것이 중요하기 때문에, 플레이어는 코인을 잃는 한이 있어도 별을 얻고 싶어한다.</p>
+<p> </p>
+<p><img alt="" src="./assets/14550/47e64360-99a7-475a-945c-bfb7360af0b6.png"/></p>
+<p><br/>
+T턴 이내에 별을 얻고자 할 때, 최대 수익은 얼마일까?</p></section>
+<section data-kind="input"><p>입력은 20개 이하의 테스트케이스로 구성되어 있고, 맨 끝에 0이 온다. 각 테스트케이스의 첫 줄에는 N (출발점과 별 사이의 칸 수), S, T가 주어진다. 2 ≤ N ≤ 200, 2 ≤ S ≤ 10, N + 1 ≤ ST, T ≤ N + 1이다. 따라서 T턴 이내에 별을 먹는 방법이 꼭 존재한다.</p>
+<p>첫 줄 다음에는 여러 줄에 걸쳐 N개의 정수가 주어진다. 각 칸에 도착할 때 얻거나 잃는 코인의 수를 나타낸다. 이 값의 절댓값은 10000보다 작다.</p></section>
+<section data-kind="output"><p>각 테스트케이스에 대해 T턴 이내에 별을 얻을 때의 최대 수익을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 4 5
+100 50 -20 60 30
+-10 -30 -50 20 70
+9 3 4
+150 100 -200
+-100 -300 -100
+-200 100 150
+0
+</pre>
+<pre data-kind="sample-output">220
+-100
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; South Africa Regional Contest &gt; Beninese Collegiate Programming Contest &gt; The 2016 Beninese Collegiate Programming Contest H번</p><ul><li>문제를 번역한 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">RIPOFF</h1>
+<section data-kind="description"><p>Business has been slow at Gleamin’ Lemon Used Auto Sales. In an effort to bring in new customers, management has created the Rebate Incentive Program Of Fabulous Fun (or RIPOFF). This is a simple game which allows customers to try and win a rebate on an automobile purchase. The RIPOFF game is a board game where each square is labeled with a rebate amount. The customer advances through the board by spinning a spinner. Each square he lands on adds to his total rebate amount. When he reaches the end of the board he is rewarded with the total rebate amount.</p>
+<p>Of course, given the company involved, it should come as no surprise that there are a couple of catches written in the fine print. The first is that there is a limit to the number of turns the customer has to finish the game; if he doesn’t reach the end within the allotted number of turns then he loses his rebate. The second is that some of the squares actually have a negative amount which subtract from the rebate instead of adding to it. A particularly unlucky customer might even come out of the game with a negative rebate.</p>
+<p>Even with these catches, the management of Gleamin’ Lemon is concerned that someone might win a particularly large rebate—something they would like to avoid at all costs. Your job is to take a particular configuration for the RIPOFF game and decide the maximum rebate a customer could possibly obtain.</p>
+<p>Consider, for example, the game board below. Assume we have 5 turns to finish the game, and each turn we can move between 1 and 4 spaces depending on what we spin. Notice that we must start just before the board begins, so spinning a 1 causes us to land on the first square. Also notice we must end by landing past the end of the last square. It does not have to be exact; any number that gets us off of the board will work.</p>
+<p><img alt="" src="./assets/14550/f5fb6266-0c52-4a72-9541-aed6d82a86a9.png"/></p>
+<p>Figure 1</p>
+<p>The illustration shows two different possible ways the game might go. Following the arrows on the top, if we spin a 2, 3, 4, 1, and 1 respectively, we will win a total rebate of 50 + 30 + 20 + 70 = $170. However, the best possible rebate we could win would be $220. We would win this amount if we spun a 1, 3, 2, 4, and 1 respectively, as shown by the lower path. Notice that we did not land on every square with a positive number; if we had we wouldn’t have been able to make it to the end of the board before the 5 turns was up.</p>
+<p><img alt="" src="./assets/14550/47e64360-99a7-475a-945c-bfb7360af0b6.png"/></p>
+<p>Figure 2</p>
+<p>The illustration in Figure 2 shows a game where we have 4 turns to finish the game, and can move up to 3 spaces each turn. Again, two different paths are shown, the one on top earning a rebate of -$150, and the one on bottom earning a rebate of -$100. In fact, -$100 is the highest possible rebate we could earn for this game (a fact that would no doubt please the management of Gleamin’ Lemon). Of course, there also might be a sequence of moves in which we do not reach the end before the turn limit—e.g. spinning a 1 every time. Although not finishing would actually be preferable to finishing with a negative rebate, in this problem we are only going to consider sequences of moves which allow us to reach the end before the turn limit.</p></section>
+<section data-kind="input"><p>The input consists of one to twenty data sets, followed by a line containing only 0. The first line of a data set contains three space separated integers N S T, where</p>
+<ul>
+<li>N is the total number of squares on the board, 2 ≤ N ≤ 200.</li>
+<li>S is the maximum number of spaces you may advance in each turn, 2 ≤ S ≤ 10.</li>
+<li>T is the maximum number of turns allowed, where N + 1 ≤ ST and T ≤ N + 1.</li>
+</ul>
+<p>The data set ends with one or more lines containing a total of N integers, the numbers on the board. Each number has magnitude less than 10000.</p></section>
+<section data-kind="output"><p>The output for each data set is one line containing only the maximum possible rebate that can be earned by completing the game.</p>
+<p>To complete the game you must advance a total of N + 1 spaces in at most T turns, each turn advancing from 1 to S spaces inclusive. It will always be possible to complete a game. However, there may be a very large number of different turn sequences that will finish, so you will need to be careful in choosing your algorithm.</p>
+<p>The sample input data corresponds to the games in the Figures.</p></section>
+</section>
+</article>

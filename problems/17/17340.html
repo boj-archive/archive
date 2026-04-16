@@ -1,0 +1,111 @@
+<article data-problem-id="17340" data-locale="en">
+<h1 data-kind="title">17340. Cash Exchange</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Little Y has recently been working at a currency exchange center. The currency exchange center only offers two types of vouchers to be exchanged: commemorative voucher A (henceforth known as voucher A) and commemorative voucher B (henceforth known as voucher B). All voucher-holding customers possess their very own account. The quantity of vouchers a customer has may be a real number.</p>
+<p>Rising and falling daily with the waves of the market, the two types of vouchers each has their own values at any given time, and each unit of a voucher can be traded that day for some amount of cash. We note that on day K, the values of voucher A and voucher B are respectively A<sub>K</sub> and B<sub>K</sub> (dollars/unit voucher).</p>
+<p>To make it more convenient for customers, the exchange center offers a very easy system to make transactions: the ratio exchange method. There are two different aspects to the ratio exchange method:</p>
+<ol>
+<li>Selling vouchers: the customer provides a real number OP in the range [0, 100] as the selling ratio. This means that OP% of voucher A and OP% of voucher B are exchanged for cash with the rate at that point in time.</li>
+<li>Buying vouchers: the customer pays IP dollars, and the exchange center takes this money to exchange it for vouchers. Furthermore, the ratio between the amount of voucher A and voucher B on day K just happens to be Rate<sub>K</sub>.</li>
+</ol>
+<p>For example, let's assume for the next 3 three days the following changes in the values of A<sub>K</sub>, B<sub>K</sub>, and Rate<sub>K</sub>:</p>
+<table>
+<tbody>
+<tr>
+<th>Time</th>
+<th>A<sub>K</sub></th>
+<th>B<sub>K</sub></th>
+<th>Rate<sub>K</sub></th>
+</tr>
+<tr>
+<td>Day 1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Day 2</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Day 3</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Let's say that on one day, a customer has 100 dollars but no vouchers of any kind. The customer carry out the following transactions:</p>
+<table>
+<tbody>
+<tr>
+<th>Time</th>
+<th>Transaction</th>
+<th>Cash (Dollars)</th>
+<th>Voucher A</th>
+<th>Voucher B</th>
+</tr>
+<tr>
+<td>Initial</td>
+<td>None</td>
+<td>100</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Day 1</td>
+<td>Buy – 100 dollars</td>
+<td>0</td>
+<td>50</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Day 2</td>
+<td>Sell – 50%</td>
+<td>75</td>
+<td>25</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Day 2</td>
+<td>Buy – 60 dollars</td>
+<td>15</td>
+<td>55</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Day 3</td>
+<td>Sell – 100%</td>
+<td>205</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Note that there may be multiple transactions on a single day.</p>
+<p>Little Y is a very economically-minded worker. After a relatively long time conducting operations and market estimates, he already knows within the future N days what the values of vouchers A and B, as well as rate will be. He wishes to calculate, if one starts with S dollars, what is the maximum amount of cash (in dollars) that can be obtained after N days.</p></section>
+<section data-kind="input"><p>The first line contains two positive integers N and S, representing the number of days that little Y's can foresee and the starting amount of cash respectively.</p>
+<p>Within the next N lines, the K-th line contains three real numbers A<sub>K</sub>, B<sub>K</sub>, and Rate<sub>K</sub>.</p></section>
+<section data-kind="output"><p>Output a single real number MaxProfit, indicating the maximum amount of cash in dollars that can be obtained after all operations on the N-th day has finished, accurate to 3 decimal places. Your answer will be considered correct if its absolute difference with the correct answer is no larger than 0.001.</p></section>
+<section data-kind="constraint"><ul>
+<li>N ≤ 100 000</li>
+<li>0 &lt; A<sub>K</sub> ≤ 10;</li>
+<li>0 &lt; B<sub>K</sub> ≤ 10;</li>
+<li>0 &lt; Rate<sub>K</sub> ≤ 100;</li>
+<li>MaxProfit ≤ 10<sup>9</sup>.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 100
+1 1 1
+1 2 2
+2 2 3
+</pre>
+<pre data-kind="sample-output">225.000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2007 2번</p></section>
+</article>

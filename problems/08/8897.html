@@ -1,0 +1,49 @@
+<article data-problem-id="8897" data-locale="en">
+<h1 data-kind="title">8897. Slicing Tree</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>VLSI circuits are too complex to design without CAD tools since the complexity of many VLSI circuits is in the order of millions of transistors today. In order to reduce the complexity of the design process for a VLSI circuit, the whole process is broken into several intermediate phases. Among them is a physical design phase. In the physical design phase, the basic components of the circuit are usually thought of as rectangular modules. The physical design phase itself consists of several steps. One of the steps, which is most crucial for the performance of the circuit, is a floorplan/placement step. Actual floorplan/placement problem in the VLSI circuit design is very complex. However, here, you are asked to deal with a simple version of the problem, in which each component of a VLSI circuit can be viewed as a rectangle in the plane.</p>
+<p>A simple version of the floorplan/placement problem is to place n rectangles in the plane in axis-parallel orientation such that some given constraints are satisfied. Information about relative locations among rectangles is given as constraints. Relative location means that rectangle R<sub>i</sub> (1 ≤ i ≤ n), should be placed either below (or above) rectangle R<sub>j</sub> (1 ≤ j ≤ n), or to the left (or right) hand side of rectangle R<sub>j</sub>. For each rectangle R<sub>i</sub>, the coordinates of its lower left corner and its upper right corner are represented as (x<sub>i</sub><sup>ll</sup>, y<sub>i</sub><sup>ll</sup>) and (x<sub>i</sub><sup>ur</sup>, y<sub>i</sub><sup>ur</sup>), respectively. That rectangle R<sub>i</sub> is located below rectangle R<sub>j</sub> means y<sub>i</sub><sup>ur</sup> ≤ y<sub>j</sub><sup>ll</sup>. Similarly, that rectangle R<sub>i</sub> is to the left of rectangle R<sub>j</sub> means x<sub>i</sub><sup>ur</sup> ≤ x<sub>j</sub><sup>ll</sup>. Notice that each rectangle can be placed rotated by 90°. Figure 1 shows two example cases in which rectangle R<sub>1</sub> is below rectangle R<sub>2</sub>.</p>
+<p><img alt="" src="./assets/8897/87345932-2a4f-43e5-98b6-9b72faedb053.png"/></p>
+<p>Figure 1. Two example cases to illustrate R<sub>1</sub> is below R<sub>2</sub></p>
+<p>The constraints regarding relative locations among the rectangles are represented as a binary tree called ‘slicing tree.’ A slicing tree represents how the plane is partitioned and which rectangle should be placed in each sub-region. Each internal node of the slicing tree is labeled as either Ⓗ or Ⓥ. Each external node of the slicing tree is labeled with a rectangle identification number i (1 ≤ i ≤ n). The label Ⓗ or Ⓥ for an internal node means that the sub-region on the plane is partitioned either by a horizontal line or by a vertical line. For example, if the slicing tree is as shown in Figure 2, it means that the plane is partitioned by a horizontal line and that rectangle R<sub>1</sub> should be placed below rectangle R<sub>2</sub>. Notice that both of the placements shown in Figure 1 meet the constraint shown in Figure 2.</p>
+<p><img alt="" src="./assets/8897/c94dfcd3-e7f9-418b-b7f6-d41a1cd75d8c.png"/></p>
+<p>Figure 2. An example of slicing tree for 2 rectangles</p>
+<p>On the other hand, if the slicing tree is as shown in Figure 3, it means that the plane is partitioned by a vertical line and that rectangle R<sub>1</sub> should be placed to the left hand of rectangle R<sub>2</sub>.</p>
+<p><img alt="" src="./assets/8897/f0d6cb41-7d4e-42a0-94b0-7c9bf256fbd1.png"/></p>
+<p>Figure 3. Another example of slicing tree for 2 rectangles</p>
+<p>If any internal node N<sub>k</sub> in the slicing tree is labeled as Ⓗ, all the rectangles belonging to the left sub-tree rooted at N<sub>k</sub> should be placed below any rectangles belonging to the right sub-tree rooted at N<sub>k</sub>. Similarly, if any internal node N<sub>k</sub> in the slicing tree is labeled as Ⓥ, all the rectangles belonging to the left sub-tree rooted at N<sub>k</sub> should be placed to the left of any rectangle belonging to the right sub-tree rooted at N<sub>k</sub>. For example, Figure 4 shows a slicing tree and two different corresponding placements.</p>
+<p><img alt="" src="./assets/8897/72c2eaad-d97f-4466-a4db-bf97121e89c3.png"/></p>
+<p>Figure 4. A slicing tree and its two different corresponding placements</p>
+<p>Let \(\boxed { R } \) denote the minimum rectangle which encloses all the rectangles when a placement is determined. Such enclosing rectangles corresponding to the placements shown in Figure 4 are shown in Figure 5 with dotted lines.</p>
+<p><img alt="" src="./assets/8897/b06594ce-b679-4e4d-8858-079ed1399b1c.png"/></p>
+<p>Figure 5. Minimum enclosing rectangles</p>
+<p>Given information regarding a slicing tree and the rectangles’ dimensions, your program should determine the location for each rectangle such that the placement meets the given constraints and such that the area of the enclosing rectangle \(\boxed { R } \) is as small as possible. Notice that the area of the enclosing rectangle \(\boxed { R } \) can be affected by the orientation of each rectangle.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case starts with a line containing an integer n (1 ≤ n ≤ 1,000), where n is the number of rectangles. In the following n lines, dimensions of n rectangles are given, each line for each rectangle. The i–th (1 ≤ i ≤ n) line contains two integers, w and h (1 ≤ w,h ≤ 500), w for width and h for height of rectangle i. In the next line the information regarding a slicing tree is given. The information is represented as a list consisting of 2n - 1 items separated by spaces, which is obtained by traversing the slicing tree in post-order. Each item of the list is either a label for an internal node or for an external node. The label for an internal node is either H or V. The label for an external node is an integer i (1 ≤ i ≤ n), which is the rectangle identification number.</p>
+<p> </p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case. For each test case, find a placement such that the given constraints regarding relative locations among rectangles are satisfied and the area of the enclosing rectangle \(\boxed { R } \) is as small as possible. Then print the area of the rectangle \(\boxed { R } \) for each test case. You can assume that the resulting area of \(\boxed { R } \) is less 10<sup>9</sup> than for each test case.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+5
+1 5
+4 2
+3 3
+1 3
+5 4
+2 1 V 3 5 H 4 V H
+6
+4 2
+5 7
+7 2
+4 4
+1 4
+5 3
+2 3 H 1 5 V 6 4 H V V
+</pre>
+<pre data-kind="sample-output">65
+105
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2012 J번</p><ul><li>데이터를 만든 사람: myungwoo</li></ul></section>
+</article>

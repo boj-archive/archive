@@ -1,0 +1,32 @@
+<article data-problem-id="4063" data-locale="en">
+<h1 data-kind="title">4063. Lemmings, Lemmings Everywhere. But Not For Long.</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>On an n × m board there is a lemming on each square. Every second, the lemmings try to move either north, south, east or west, according to rules which are explained below. To determine which direction to move in, each lemming has an agenda, which is an ordering of the four possible directions (for example, one possible agenda might be NWES). The rules for lemming movement are the following:</p>
+<ol>
+<li>Initially each lemming sets its direction of movement D to the first direction in its agenda.</li>
+<li>At each time step, each lemming tries to move in its direction D. Three things can happen to lemming L:
+	<ol>
+<li>If L’s current direction D causes it to move off the board, then the world has one less lemming in it. Otherwise, L’s target destination will be to another square.</li>
+<li>If L’s target square is empty or about to become empty as a result of another lemming leaving it, and no other lemming wants to move to the same square, then L moves into its target square. In this case, the lemming will use the same direction D in the next time step.</li>
+<li>Otherwise, if another lemming is trying to move into L’s target square, or if the target square contains a lemming which cannot move, then L stays put. In this case, it will update its D by going to the next direction in its agenda (wrapping around to the beginning if necessary).</li>
+</ol>
+</li>
+</ol>
+<p>Two lemmings which want to exchange squares can do so, unless of course some other lemming is trying to move into one of their two squares (in which case all three of the lemmings would stay in their current squares). Lemmings being lemmings, they continue to move until all of them have moved off the board. Your job is to determine how long that takes.</p></section>
+<section data-kind="input"><p>Input will consist of multiple test cases. Each test case will consist of multiple lines. The first line will contain two positive integers n m, specifying the number of rows and columns in the board. The maximum value for each of these is 100. The board is situated so that square (0, 0) is in the southwest corner, and square (0,m − 1) is in the southeast corner. Following this will be several rows containing the agendas for the nm lemmings. Each agenda will be a permutation of the string NESW. There will be 16 agendas on each line (except perhaps the last), with a single space between each. The agendas are assigned row-wise to the lemmings, so that the first agenda is associated with the lemming on square (0, 0), the second with the lemming on square (0, 1), and so on. The last case will be followed by the line 0 0 which will terminate input.</p></section>
+<section data-kind="output"><p>For each test case, output a single line containing the case number (using the format shown below) followed by the number of steps it takes until the last lemming(s) falls off the board. Use only single spaces to separate items on a line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 2
+ENWS WSNE NESW WENS
+2 2
+ENWS WSNE NESW SWEN
+0 0
+</pre>
+<pre data-kind="sample-output">Case 1: 2
+Case 2: 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; East Central North America Regional &gt; 2007 East Central Regional Contest D번</p></section>
+</article>

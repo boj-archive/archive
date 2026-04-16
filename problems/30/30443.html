@@ -1,0 +1,38 @@
+<article data-problem-id="30443" data-locale="en">
+<h1 data-kind="title">30443. Gourmet Tour</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Minsu, who is attending university in Seoul, is planning a gourmet trip to Busan by train for the summer vacation. After researching all the restaurants along the way from Seoul to Busan, he finds that most of them are located in cities with stations on the Gyeongbu(GB) train line, and there are occasionally restaurants in cities a bit far from the GB train line stations. Minsu decides to visit the restaurants by getting off at the cities with stations while traveling from Seoul to Busan on the GB train line. In the case that a restaurant is in a city a bit far from a station on the GB train line, he plans to get off at the station, takes a taxi to the restaurant, visits it, and then returns to the station to catch the train again. Note that each city has one restaurant where he wants to visit. After successfully completing the trip, Minsu ranks the restaurants he has visited and discovers a curious fact. When he collects the values of the differences in the rankings of the restaurants that are in adjacent cities on his travel route, all the difference values are different. What can have been the rankings of the restaurants that Minsu gives?</p>
+<p>Let us represent Minsu’s travel route in the form of a graph. The cities with stations on the GB train line or a bit far from that line where he visits restaurants are represented as nodes. Two nodes corresponding to consecutive cities on the GB train line are connected as an edge and two nodes corresponding to a city $X$ on the GB train line and a city $Y$ a bit far from $X$ are also connected as an edge. When the total number of cities where Minsu visits restaurants is $n$, the graph has $n$ nodes and $n - 1$ edges. Nodes are numbered as distinct integers between $1$ and $n$. For example, the figure below represents Minsu's travel route in the form of an undirected graph with $10$ nodes ($10$ restaurants in $10$ cities).</p>
+<p><img alt="" src="./assets/30443/e538ee1c-8b0c-4f4c-8061-7c21f77739fb"/></p>
+<p>The rankings of restaurants assigned by Minsu are integers from $1$ to $n$ without duplication. It can be considered as an assignment of rankings to nodes in the graph. The curious fact that Minsu discovers is that the differences of rankings assigned to any two adjacent nodes are all different. For example, the figure below represents the assigned rankings (blue numbers) and the differences (red numbers) of rankings between adjacent nodes. Note that the differences of rankings are integers from $1$ to $n - 1$ without duplication.</p>
+<p>Given a travel route graph for $n$ cities, write a program to compute the rankings of $n$ restaurants in the cities satisfying the condition explained above.</p>
+<p><img alt="" src="./assets/30443/ac09d3b3-987a-450a-8439-621efbd5e174"/></p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The first line of input contains the integer $n$ ($3 ≤ n ≤ 50\,000$), representing the total number of nodes corresponding to the cities (restaurants) to be visited in the travel route graph. The nodes are numbered as $1$ to $n$. Each of the following $n - 1$ lines contains two integers $u$ and $v$ ($1 ≤ u \ne v ≤ n$), separated by a space, representing an edge connecting two nodes $u$ and $v$ of the travel route graph.</p></section>
+<section data-kind="output"><p>The first line should contain $n$ integers $a_1, a_2, \dots , a_n$, separated by spaces, where $a_i$ represents the ranking of city $i$ and must satisfy the condition mentioned above. Note that $a_i$ is an integer between $1$ and $n$ and there is no duplication among $a_i$’s. If there are multiple combinations of rankings that satisfy the condition, output any of them.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 2
+1 3
+</pre>
+<pre data-kind="sample-output">1 3 2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10
+1 3
+3 6
+6 7
+6 4
+6 5
+6 9
+9 8
+9 10
+9 2
+</pre>
+<pre data-kind="sample-output">3 7 4 8 9 2 6 5 10 1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Seoul Nationalwide Internet Competition 2023 A번</p></section>
+</article>

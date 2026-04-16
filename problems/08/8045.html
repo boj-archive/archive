@@ -1,0 +1,44 @@
+<article data-problem-id="8045" data-locale="en">
+<h1 data-kind="title">8045. Signatures</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are clerks and commanders employed in Byteland Security Agency (BSA). The records of all the clerks can be found in the BSA archives. In each folder there is a signature of the clerk and signatures of workers (clerks or commanders), who vouche for his/her loyalty. Every newly engaged clerk has to obtain at least one guarantee. In the course of time, list of guarantors can increase. BSA has found out lately, that the circle of commanders has been infiltrated by a spy from hostile Microsoftland. Next spies were employed in BSA on clerks positions thanks to the guarantee of a spy-commander and/or other employed spies. Such spies have guarantees exclusively from workers being spies.</p>
+<p>Reliability of a clerk can be questioned, if he has not indirectly got guarantees from any commander, who is not a spy, i.e. there is no such sequence of BSA workers p<sub>1</sub>,p<sub>2</sub>,…,p<sub>k</sub>, that p<sub>1</sub> is commander not being a spy, p<sub>k</sub> is given clerk and (for i=1,…,k-1) p<sub>i</sub> vouches for p<sub>i+1</sub>.</p>
+<p>If an assumption that a commander is a spy, caused that reliability of a clerk became questioned, this clerk would be suspected of spying. The command of BSA would want to see the list of these clerks, as soon as possible!</p>
+<p>Write a program which:</p>
+<ul>
+<li>reads from the standard input number of commanders and clerks in BSA and informations about guarantees,</li>
+<li>determines a list of clerks suspected of spying,</li>
+<li>writes the result to the standard output.</li>
+</ul></section>
+<section data-kind="input"><p>The first line of the standard input consists of exactly one positive integer n, (1 ≤ n ≤ 500), standing for the number of workers of BSA. The employees are numbered from 1 to n. The next n lines contain descriptions of guarantees. In the (i+1)-th line of the file there is the description of guarantees given to the i-th worker. It is a sequence of integers separated by single spaces. The first number in this sequence 0 ≤ m<sub>i</sub>, equals to the number of guarantees given to the i-th worker. The next m<sub>i</sub> integers are the numbers of workers, who have guaranteed the truthfullness of the -th worker. (Thus the number of elements in the sequence in the (i+1)-th line equals m<sub>i</sub>+1). Commanders are those workers, who have not been vouched for by anybody.</p></section>
+<section data-kind="output"><p>Your program should:</p>
+<ul>
+<li>write in the consecutive lines of the standard output sequence of positive integers being numbers of clerks suspected of spying - if such clerks exist. These numbers should be written in increasing order, exactly one in each line,</li>
+<li>write in the first and the only line of the standard output exactly one word BRAK - if such clerks do not exist.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">9
+0
+1 1
+1 2
+2 2 3
+2 1 7
+1 5
+0
+2 7 9
+2 7 8
+</pre>
+<pre data-kind="sample-output">2
+3
+4
+8
+9
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Commanders: Alice, Gregor</p>
+<p>Clerks: Bob (vouched for by Alice), Charlie (vouched for by Bob), David (vouched for by Bob and by Charlie), Eve (vouched for by Alice and Gregor), Frank (vouched for by Eve), Henry (vouched for by Gregor and Isabelle), Isabelle (vouched for by Gregor and Henry).</p>
+<p>Suspected: Bob, Charlie, David, Henry, Isabelle.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 1999/2000 &gt; Stage 2 1번</p></section>
+</article>

@@ -1,0 +1,53 @@
+<article data-problem-id="4926" data-locale="en">
+<h1 data-kind="title">4926. A-to-Z</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A-to-Z is a game usually played by kids in elementary schools to help them improve their spelling skills and to enrich their vocabulary. The game comes with a set of words, each word written on a piece of plastic. Children challenge each other by picking two letters (let’s call them C<sub>1</sub> and C<sub>2</sub>) and then trying to connect these letters by finding a sequence of one or more words (we’ll refer to them as W<sub>1</sub>, W<sub>2</sub>, . . . , W<sub>n</sub>) where the first word W<sub>1 </sub>starts with C<sub>1</sub> and the last word W<sub>n</sub> ends with C<sub>2</sub>. Each two consecutive words in the sequence (W<sub>i</sub>, W<sub>i+1</sub>) must overlap with at least two letters. Word X overlaps by k letters with word Y if the last k letters of X are the same as the first k letters of Y . Take for example the figure on the right, where ’a’ was connected to ’s’ using the two-word sequence "against" and "students".</p>
+<p><img alt="" src="./assets/4926/74048921-4586-4b4a-a63c-3ca11ec90d70.png"/></p>
+<p>To determine the winner of the game, each sequence is assigned a penalty which is equal to the number of letters in the sequence (but overlapping letters are counted only once.) The player with the least penalty wins. Going back to the figure, the first sequence "against students" has a penalty of 13, while the second sequence "about outside ideas" has a penalty of 11. You can think of the penalty as the width taken when the sequence is laid out as in the figure. The winning sequence is the one with the smallest width.</p>
+<p>Write a program that takes a dictionary of words and determines the winning sequence connecting two given letters.</p></section>
+<section data-kind="input"><p>Your program will be tested on one or more test cases. Each test case specifies a dictionary of words, and a list of one or more character pairs (called queries,) to connect using the dictionary.</p>
+<p>The first line of a test case is a positive number w which denotes the number of words in the dictionary. The words are listed starting at the second line: One word per line. Words are made of lowercase letters only. No word is longer than 64 characters. A dictionary has at most 50,000 words.</p>
+<p>Following the dictionary, q queries are specified using q+1 lines. The first line specifies the number of queries, q. Each query is specified on a separate line. Each query specifies two lowercase letters C<sub>1</sub> and C<sub>2</sub>.</p>
+<p>The end of the test cases is identified with an input line that contains a single integer w = 0 (which is not part of the test cases.)</p></section>
+<section data-kind="output"><p>For each query, write the result on a separate line. If there is no sequence connecting the two letters, your program should print:</p>
+<p>a.b␣0</p>
+<p>where a is the test case number (starting at 1,) and b is the query number within this test case (again starting at 1.)</p>
+<p>If, however, there is a sequence, your program should print the following:</p>
+<p>a.b␣p␣word-1␣word-2␣...␣word-n</p>
+<p>Where a, b are as described previously, p is the penalty of the sequence. word-1, word-2, . . . word-n is the sequence, where word-1 starts with C<sub>1</sub>, word-n ends with C<sub>2</sub>, and each two consecutive words overlap with at least two characters. Remember, we’re interested in the sequence with the minimum possible penalty in the given dictionary.</p>
+<p>(If there are more than one solution for a query, print any of them.)</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">9
+ones
+against
+students
+about
+outside
+other
+ideas
+added
+education
+3
+a s
+o s
+o t
+3
+aaabb
+aabbbb
+bbbbz
+2
+a z
+z a
+0
+</pre>
+<pre data-kind="sample-output">1.1 11 about outside ideas
+1.2 4 ones
+1.3 0
+2.1 7 aabbbb bbbbz
+2.2 0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2006 Arab Collegiate Programming Contest H번</p></section>
+</article>

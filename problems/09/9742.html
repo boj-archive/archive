@@ -1,0 +1,105 @@
+<article data-problem-id="9742" data-locale="ko">
+<h1 data-kind="title">9742. 순열</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>집합의 순열이란 집합의 서로 다른 원소를 모두 사용해 만들 수 있는 순서이다. 예를 들어, {2,3,5}의 순열은 다음과 같다.</p>
+<ol>
+<li>2 3 5</li>
+<li>2 5 3</li>
+<li>3 2 5</li>
+<li>3 5 2</li>
+<li>5 2 3</li>
+<li>5 3 2</li>
+</ol>
+<p>각각의 순열은 숫자로 나타낼 수 있다. 위의 순열은 사전순으로 쓰여져 있으며, 등장하는 순서를 이용해 나타낸다. 즉, 3 5 2는 위치 4에 있고, 5 3 2는 마지막 위치인 6에 있다.</p>
+<p>{b,e,i,n}으로 만들 수 있는 순열은 다음과 같다.</p>
+<ol>
+<li>b e i n</li>
+<li>b e n i</li>
+<li>b i e n</li>
+<li>b i n e</li>
+<li>b n e i</li>
+<li>b n i e</li>
+<li>e b i n</li>
+<li>e b n i</li>
+<li>e i b n</li>
+<li>e i n b</li>
+<li>e n b i </li>
+<li>e n i b</li>
+<li>i b e n</li>
+<li>i b n e</li>
+<li>i e b n</li>
+<li>i e n b</li>
+<li>i n b e</li>
+<li>i n e b</li>
+<li>n b e i</li>
+<li>n b i e</li>
+<li>n e b i</li>
+<li>n e i b</li>
+<li>n i b e</li>
+<li>n i e b</li>
+</ol>
+<p>서로 다른 숫자와 문자로 이루어진 집합과 위치가 주어졌을 때, 그 집합의 순열 중 주어진 위치의 순열을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 한 줄로 이루어져 있다. 첫 번째 문자열은 서로 다른 숫자와 알파벳으로 이루어져 있으며, 길이는 최대 10이다. 또한, 사전순 순서대로 주어진다. 문자열 다음에는 찾아야 하는 위치가 주어지며, 이 값은 3,628,800보다 작거나 같은 자연수이다.</p></section>
+<section data-kind="output"><p>각각의 테스트 케이스마다, 입력으로 주어진 위치에 해당하는 순열을 공백없이 출력한다. 만약, 해당하는 순열이 없는 경우에는 "No permutation"을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">235 4
+bein 20
+123456 700
+mnpqr 130
+tuvwxyz 4000
+</pre>
+<pre data-kind="sample-output">235 4 = 352
+bein 20 = nbie
+123456 700 = 651342
+mnpqr 130 = No permutation
+tuvwxyz 4000 = ywuxvzt
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Philippines &gt; Philippines Multi-Provincial Programming Contest &gt; Philippines Multi-Provincial Programming Contest 2013 J번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>빠진 조건을 찾은 사람: doju</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Permutations</h1>
+<section data-kind="description"><p>A permutation of a set is just an arrangement of all the distinct elements of the set. For example, all the permutations of the set { 2, 3, 5} are given below.</p>
+<ol>
+<li>2 3 5</li>
+<li>2 5 3</li>
+<li>3 2 5</li>
+<li>3 5 2</li>
+<li>5 2 3</li>
+<li>5 3 2</li>
+</ol>
+<p>If each permutation is regarded as a number, the permutations in the above list are arranged in increasing magnitude. The permutations are said to be listed in lexicographic order. Note that the permutation in position 4 is 3 5 2 while the permutation in the last position, which is 6, is 5 3 2. </p>
+<p>For another example, all the permutations of the set { b, e, i, n } are listed in tabular form below.</p>
+<ol>
+<li>b e i n</li>
+<li>b e n i</li>
+<li>b i e n</li>
+<li>b i n e</li>
+<li>b n e i</li>
+<li>b n i e</li>
+<li>e b i n</li>
+<li>e b n i</li>
+<li>e i b n</li>
+<li>e i n b</li>
+<li>e n b i </li>
+<li>e n i b</li>
+<li>i b e n</li>
+<li>i b n e</li>
+<li>i e b n</li>
+<li>i e n b</li>
+<li>i n b e</li>
+<li>i n e b</li>
+<li>n b e i</li>
+<li>n b i e</li>
+<li>n e b i</li>
+<li>n e i b</li>
+<li>n i b e</li>
+<li>n i e b</li>
+</ol>
+<p>The permutations here are listed in dictionary order, which is just another way of describing lexicographic order. Note that the permutation in position 4 is b i n e while the permutation in position 20 is n b i e.</p>
+<p>Given a set of distinct digits or letters, your task is to determine the permutation of the set in a given position when the permutations are assumed to be listed in lexicographic order.</p></section>
+<section data-kind="input"><p>The input consists of one or more input lines. Each input line consists of a string that is composed either entirely of distinct letters or entirely of distinct digits. The letters or digits are already arranged in order. The length of the string is at most 10 and is followed by a space and a number that gives the position of the required permutation.</p></section>
+<section data-kind="output"><p>The output consists of one or more lines. Each output line consists of the given input followed by the equal sign and followed by the permutation in the required position. If the given position is beyond the total number of permutations, then the output should indicate “No permutation”.</p></section>
+</section>
+</article>

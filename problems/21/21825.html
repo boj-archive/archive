@@ -1,0 +1,49 @@
+<article data-problem-id="21825" data-locale="en">
+<h1 data-kind="title">21825. Through Another Maze Darkly</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="8" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There is a maze that is formed by connecting N rooms via N − 1 corridors. The rooms are numbered 1 to N and each room has the shape of a circle. The corridors have the following constraints:</p>
+<ul>
+<li>Each corridor forms a connection between two distinct rooms.</li>
+<li>Every pair of rooms is connected by exactly one path of connected corridors.</li>
+</ul>
+<p>One difficulty in navigating through this maze is that the lights are all out, so you cannot see where you are. To help with navigation, each room contains a laser pointer that initially points to a corridor. Consider the following strategy:</p>
+<ul>
+<li>Rotate the room’s laser pointer clockwise until it points to another corridor.</li>
+<li>Follow the room’s laser pointer and traverse the corridor.</li>
+<li>Repeat the previous two steps indefinitely.</li>
+</ul>
+<p>You created Q queries to investigate this strategy. For each query, you are given an integer K and you start at room 1. Determine the final room after traversing exactly K corridors. All laser pointers will reset to their original orientation after each query.</p></section>
+<section data-kind="input"><p>The first line contains the integers N and Q (2 ≤ N ≤ 800 000, 1 ≤ Q ≤ 800 000).</p>
+<p>The next N lines describe the layout of the maze, with the i<sup>th</sup> of these lines describing room i. Specifically, it contains an integer k, the number of corridors connecting to room i, followed by k integers, c<sub>1</sub> c<sub>2</sub> . . . c<sub>k</sub>, indicating the rooms that these k corridors lead to, in clockwise order. Lastly, room i’s laser pointer initially points to the corridor leading to room c<sub>1</sub>.</p>
+<p>The final Q lines describe a query, with each line containing an integer K (1 ≤ K ≤ 10<sup>15</sup>).</p></section>
+<section data-kind="output"><p>Output Q lines answering the queries in order.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 6
+1 2
+3 3 1 4
+1 2
+2 5 2
+1 4
+1
+2
+3
+4
+5
+6
+</pre>
+<pre data-kind="sample-output">2
+1
+2
+4
+2
+3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>This is the initial state of the maze.</p>
+<p><img alt="" src="./assets/21825/dd7bd227-808a-482a-bf4f-a4771770bfbd"/></p>
+<p>The strategy will visit these rooms in order:</p>
+<p>1, 2, 1, 2, 4, 2, 3, . . .</p></section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2021 &gt; CCO 2021 3번</p></section>
+</article>

@@ -1,0 +1,49 @@
+<article data-problem-id="24489" data-locale="en">
+<h1 data-kind="title">24489. Farm Updates</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer John operates a collection of $N$ farms ($1\le N\le 10^5$), conveniently numbered $1\ldots N$. Initially, there are no roads connecting these farms to each-other, and each farm is actively producing milk.</p>
+<p>Due to the dynamic nature of the economy, Farmer John needs to make changes to his farms according to a series of $Q$ update operations ($0\le Q\le 2\cdot 10^5$). Update operations come in three possible forms:</p>
+<ul>
+<li>(D x) Deactivate an active farm $x$, so it no longer produces milk.</li>
+<li>(A x y) Add a road between two active farms $x$ and $y$.</li>
+<li>(R e) Remove the $e$th road that was previously added ($e = 1$ is the first road that was added).</li>
+</ul>
+<p>A farm $x$ that is actively producing milk, or that can reach another active farm via a series of roads, is called a "relevant" farm. For each farm $x$, please calculate the maximum $i$ ($0\le i\le Q$) such that $x$ is relevant after the $i$-th update.</p></section>
+<section data-kind="input"><p>The first line of input contains $N$ and $Q$. The next $Q$ lines each contain an update of one of the following forms:</p>
+<pre>
+D x
+A x y
+R e
+</pre>
+<p>It is guaranteed that for updates of type R, $e$ is at most the number of roads that have been added so far, and no two updates of type R have the same value of $e$.</p></section>
+<section data-kind="output"><p>Please output $N$ lines, each containing an integer in the range $0\ldots Q$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 9
+A 1 2
+A 2 3
+D 1
+D 3
+A 2 4
+D 2
+R 2
+R 1
+R 3
+</pre>
+<pre data-kind="sample-output">7
+8
+6
+9
+9
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In this example, roads are removed in the order $(2,3), (1,2), (2,4)$.</p>
+<ul>
+<li>Farm $1$ is relevant just before $(1,2)$ is removed.</li>
+<li>Farm $2$ is relevant just before $(2,4)$ is removed.</li>
+<li>Farm $3$ is relevant just before $(2,3)$ is removed.</li>
+<li>Farms $4$ and $5$ are still active after all queries. Therefore they both stay relevant, and the output for both should be $Q$.</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2021-2022 Season &gt; USACO 2022 January Contest &gt; Gold 2번</p></section>
+</article>

@@ -1,0 +1,61 @@
+<article data-problem-id="33142" data-locale="en">
+<h1 data-kind="title">33142. Heraclosures</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5.5" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Prometheus is a programmer. He wrote a large program in Heraclosures, a programming language invented by his friend Heracles. The program contains $N$ functions, each identified uniquely by an integer from $1$ to $N$. Each function is made up of many instructions, some of which are call instructions that invoke other functions.</p>
+<p>When a call instruction in function $i$ calls a target function $j$, the full code of function $j$ is executed before continuing with the execution of function $i$. Each function may contain multiple call instructions, and it is possible for a function to call another function several times. Some functions, however, may have no call instructions at all. Following advice from his friend Sisyphus, Prometheus ensured that there are no cycles among the function calls, avoiding endless call loops.</p>
+<p>Each function $i$ has a base execution time $B_i$, which is its execution time excluding any functions it calls. Execution times are measured in processor cycles, so $B_i$ is always a non-negative integer. The total execution time of function $i$, denoted as $T(i)$, includes both its base execution time and the total execution time of all functions it directly calls. Formally,</p>
+<p>$$T(i) = B_i + \sum_{j \in C(i)}{T(j)}\text{,}$$</p>
+<p>where $B_i$ is the base execution time we already defined, and $C(i)$ is the multiset of functions that function $i$ directly calls. If function $i$ calls function $j$ multiple times, then $T(j)$ appears multiple times in this sum. If function $i$ has no call instructions, then $C(i)$ is empty, and so $T(i) = B_i$.</p>
+<p>Prometheus wants to assess the impact of several code adjustments on the performance of his program. Tired of programming, he has hired you to implement a tool that accepts a list of events, where each event is either an update or a query.</p>
+<ul>
+<li>An update sets $B_i$ to a given value $V$. Notice that while this event may modify the base execution time of function $i$, the multiset $C(i)$ of its called functions remains the same.</li>
+<li>A query calculates the current total execution time $T(i)$ of function $i$, taking into account all updates that have occurred up to that point in the event list.</li>
+</ul>
+<p>As a first approach, Prometheus does not want the result of each query but a single summary result. Suppose there are $q$ queries, numbered sequentially from $1$ to $q$ in the list of events. Then, the summary result is calculated as:</p>
+<p>$$\left( \sum_{k=1}^{q}{k \cdot T(i_k)} \right) \pmod {10^9+7} \text{,}$$</p>
+<p>where $T(i_k)$ is the total execution time of the function specified in the $k$-th query, taking into account all updates up to that query.</p></section>
+<section data-kind="input"><p>The first line contains an integer $N$ ($1 ≤ N ≤ 8000$) indicating the number of functions. Each function is identified by a distinct integer from $1$ to $N$.</p>
+<p>The next line contains $N$ integers $B_1, B_2, \dots , B_N$ ($0 ≤ B_i ≤ 10^9 $), representing that the base execution time of function $i$ is $B_i$.</p>
+<p>The next line contains an integer $M$ ($1 ≤ M ≤ 8000$) denoting the number of call instructions among all the functions.</p>
+<p>Each of the next $M$ lines describes a call instruction with two integers $F$ and $G$ ($1 ≤ F, G ≤ N$ and $F \ne G$), indicating that function $F$ contains a call instruction to function $G$.</p>
+<p>The next line contains an integer $E$ ($1 ≤ E ≤ 10^6$) representing the number of events in the list that your tool must accept.</p>
+<p>Each of the next $E$ lines describes an event, in the order they appear in the list.</p>
+<p>If the event is an update, the line contains the uppercase letter “<code>U</code>” followed by two integers $I$ ($1 ≤ I ≤ N$) and $V$ ($0 ≤ V ≤ 10^9$), denoting that the base execution time of function $I$ must be set to $V$.</p>
+<p>If the event is a query, the line contains the uppercase letter “<code>Q</code>” followed by an integer $J$ ($1 ≤ J ≤ N$), indicating that the total execution time of function $J$ must be determined, taking into account all previous updates that appear in the list.</p>
+<p>It is guaranteed that there are no cycles among the function calls, and there is at least one query in the list of events.</p></section>
+<section data-kind="output"><p>Output a single line with an integer indicating the summary result of all the queries.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+10 20 100
+3
+1 2
+2 3
+1 3
+3
+Q 1
+Q 2
+Q 3
+</pre>
+<pre data-kind="sample-output">770
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+42 10
+2
+2 1
+2 1
+5
+Q 2
+Q 1
+U 2 0
+Q 1
+Q 2
+</pre>
+<pre data-kind="sample-output">640
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Latin America Regional Contests &gt; Latin America Regional Contests 2024 H번</p></section>
+</article>

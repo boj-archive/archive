@@ -1,0 +1,41 @@
+<article data-problem-id="5389" data-locale="ko">
+<h1 data-kind="title">5389. 제곱근 작도</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>보통 작도는 눈금없는 자와 컴퍼스를 사용한다.</p>
+<p>컴퍼스가 있기 때문에 기준 길이(길이 1)의 임의의 정수배는 손쉽게 작도할 수 있다.</p>
+<p>그리고 더 나아가 자연수의 제곱근을 작도할 수 있다. 예를 들어 √33의 길이를 가지는 선분을 작도한다고 해보자. 먼저 수평선 위에 한 점 X를 잡고 X를 끝으로 하는 길이 4의 수평선과 수직한 선분을 작도한다. 이 선분의 끝 점을 H라고 하자. H를 중심으로 하는 길이 7의 원을 작도 한 뒤 수평선과 만나 생기는 교점 중 하나를 Y라고 하면 피타고라스 정리에 의해 선분 XY의 길이는 √33이 된다.</p>
+<p><img alt="" src="./assets/5389/17c7e613-3358-4fc9-bbe8-79e8c3465928.png"/></p>
+<p> </p>
+<p>예시로 든 방법을 사용해서 √N을 작도하려고 한다. 필요한 원의 반지름과 선분의 길이를 구하자. 쓸 수 있는 길이가 여러 가지가 있다면 그들 중 최솟값을 사용한다.</p>
+<p>(길이는 0이 되어도 된다.)</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 테스트 케이스의 개수가 주어진다. 다음 줄부터 각각의 테스트 케이스에 대해 정수 1 ≤ N ≤ 10<sup>9</sup> 이 한 줄마다 주어진다.</p></section>
+<section data-kind="output"><p>각각의 테스트 케이스에 대해 한 줄에 두 개의 음이 아닌 정수를 출력해야 한다.</p>
+<p>두 정수는 각각 선분의 길이와 원의 반지름을 나타낸다. 답이 여러 가지면 최솟값을 출력한다. 답이 존재하지 않는 경우 "IMPOSSIBLE"을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+33
+16
+50
+101
+</pre>
+<pre data-kind="sample-output">4 7
+0 4
+IMPOSSIBLE
+50 51
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2011 J번</p><ul><li>문제를 번역한 사람: ZZangZZang</li><li>문제의 오타를 찾은 사람: adh0463</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Treasure Map</h1>
+<section data-kind="description"><p><img alt="" src="./assets/5389/b49059b9-91a8-4466-ad9d-bbb61d9e7124.png"/>“Take 147 steps due north, turn 63 degrees clockwise, take 82 steps, ...”. Most people don’t realize how important accuracy is when following the directions on a pirate’s treasure map. If you’re even a tiny bit off at the start, you’ll end up far away from the correct location at the end. Pirates therefore use very exact definitions. One step, for instance, has been defined by the 1670 Pirate Convention to be exactly two times the size of the wooden leg of Long John Silver, or 1.183 m in metric units.</p>
+<p>Captain Borbassa was thus not at all worried when he set sail to the treasure island, having a rope with knots in it, exactly one step apart, for accurately measuring distances. Of course he also brought his good old geotriangle, once given to him by his father when he was six years old. However, on closer inspection of the map, he got an unpleasant surprise. The map was made by the famous captain Jack Magpie, who was notorious for including little gems into his directions. In this case, there were distances listed such as √33 steps. How do you measure that accurately? Fortunately, his first mate Pythagor came to the rescue. After puzzling for a few hours, he came up with the following solution: let pirate A go 4 steps into the perpendicular direction, and hold one end of the measuring rope there. Then pirate B goes into the desired direction while letting the rope slide through his fingers, until he is exactly 7 steps away from pirate A. Pythagor worked out a formula that states that pirate B has then traveled exactly √33 steps.</p>
+<p>Captain Borbassa was impressed, but he revealed that there were more such distances on the map. Paranoid as he is, he refuses to let Pythagor see the map, or even tell him what other distances there are on it. They are all square roots of integers, that’s all he gets to know. Only on the island itself will the captain reveal the numbers, and then he expects Pyhtagor to quickly work out the smallest two integer numbers of steps that can combine to create the desired distance, using the method described above.</p>
+<p>Pythagor knows this is not easy, so he has asked your help. Can you help him by writing a program that can determine these two integers quickly? By the way, he did ask the captain how large the numbers inside the square root could get, and the captain replied “one billion”. He was probably exaggerating, but you’d better make sure the program works. If you can successfully help the pirates, you’ll get a share of the treasure. It might be gold, it might be silver, or it might even be... a treasure map!</p></section>
+<section data-kind="input"><p>The first line of the input contains a single number: the number of test cases to follow. Each test case has the following format:</p>
+<p>One line with one integer N, satisfying 1 ≤ N ≤ 10<sup>9</sup>.</p></section>
+<section data-kind="output"><p>For every test case in the input, the output should contain two nonnegative integers, separated by a space, on a single line: the distance pirate A needs to head in the perpendicular direction, and the final distance between pirate A and B, such that pirate B has traveled √N steps. If there are multiple solutions, give the one with the smallest numbers. If there are no solutions, the output should be “IMPOSSIBLE” (without the quotation marks) on a single line.</p>
+<p> </p></section>
+</section>
+</article>

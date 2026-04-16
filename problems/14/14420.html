@@ -1,0 +1,137 @@
+<article data-problem-id="14420" data-locale="en">
+<h1 data-kind="title">14420. Semiexpress</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The JOI Railways is the only railway company in the Kingdom of JOI. There are N stations numbered from 1 to N along a railway. Currently, two kinds of trains are operated; one is express and the other one is local.</p>
+<p>A local train stops at every station. For each i (1 ≤  i &lt; N), by a local train, it takes A minutes from the station i to the station (i + 1).</p>
+<p>An express train stops only at the stations S<sub>1</sub>, S<sub>2</sub>, ..., S<sub>M</sub> (1 = S<sub>1</sub> &lt; S<sub>2</sub> &lt; ... &lt; S<sub>M </sub>= N). For each i (1 ≤ i &lt; N), by an express train, it takes B minutes from the station i to the station (i + 1).</p>
+<p>The JOI Railways plans to operate another kind of trains called “semiexpress.” For each i (1 i &lt; N), by a semiexpress train, it takes C minutes from the station i to the station (i + 1). The stops of semiexpress trains are not yet determined. But they must satisfy the following conditions:</p>
+<ul>
+<li>Semiexpress trains must stop at every station where express trains stop.</li>
+<li>Semiexpress trains must stop at K stations exactly.</li>
+</ul>
+<p>The JOI Railways wants to maximize the number of stations (except for the station 1) to which we can travel from the station 1 within T minutes. The JOI Railways plans to determine the stops of semiexpress trains so that this number is maximized. We do not count the standing time of trains.</p>
+<p>When we travel from the station 1 to another station, we can take trains only to the direction where the numbers of stations increase. If several kinds of trains stop at the station i (2 ≦ i ≦ N - 1), you can transfer between any trains which stop at that station.</p>
+<p>When the stops of semiexpress trains are determined appropriately, what is the maximum number of stations (except for the station 1) to which we can travel from the station 1 within T minutes?</p>
+<p>Given the number of stations of the JOI Railways, the stops of express trains, the speeds of the trains, and maximum travel time, write a program which calculates the maximum number of stations which satisfy the condition on the travel time.</p></section>
+<section data-kind="input"><p>Read the following data from the standard input.</p>
+<ul>
+<li>The first line of input contains three space separated integers N, M, K. This means there are N stations of the JOI Railways, an express train stops at M stations, and a semiexpress train stops at K stations,</li>
+<li>The second line of input contains three space separated integers A, B, C. This means it takes A, B, C minutes by a local, express, semiexpress train to travel from a station to the next station, respectively.</li>
+<li>The third line of input contains an integer T. This means the JOI Railways wants to maximize the number of stations (except for the station 1) to which we can travel from the station 1 within T minutes.</li>
+<li>The i-th line (1 ≦ i ≦ M) of the following M lines contains an integer S<sub>i</sub>. This means an express train stops<br/>
+	at the station S<sub>i</sub>.</li>
+</ul></section>
+<section data-kind="output"><p>Write one line to the standard output. The output contains the maximum number of stations satisfying the condition on the travel time.</p></section>
+<section data-kind="constraint"><p>All input data satisfy the following conditions.</p>
+<ul>
+<li>2  ≤ N ≤ 1 000 000 000.</li>
+<li>2 ≤ M ≤ K ≤ 3 000.</li>
+<li>K ≤ N.</li>
+<li>1 ≤ B &lt; C &lt; A ≤ 1 000 000 000.</li>
+<li>1 ≤ T ≤ 10<sup>18</sup>.</li>
+<li>1 = S<sub>1</sub> &lt; S<sub>2</sub> &lt; ... &lt; S<sub>M </sub>= N.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 3 5
+10 3 5
+30
+1
+6
+10
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10 3 5
+10 3 5
+25
+1
+6
+10
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">90 10 12
+100000 1000 10000
+10000
+1
+10
+20
+30
+40
+50
+60
+70
+80
+90
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">12 3 4
+10 1 2
+30
+1
+11
+12
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">300 8 16
+345678901 123456789 234567890
+12345678901
+1
+10
+77
+82
+137
+210
+297
+300
+</pre>
+<pre data-kind="sample-output">72
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">1000000000 2 3000
+1000000000 1 2
+1000000000
+1
+1000000000
+</pre>
+<pre data-kind="sample-output">3000
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>서브태스크 1 (18점)</h3>
+<ul>
+<li>N ≤ 300.</li>
+<li>K − M = 2.</li>
+<li>A ≤ 1 000 000.</li>
+<li>T ≤ 1 000 000 000.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>서브태스크 2 (30점)</h3>
+<ul>
+<li>N ≤ 300.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>서브태스크 3 (52점)</h3>
+<p>There are no additional constraints.</p>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2016/2017 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,48 @@
+<article data-problem-id="15111" data-locale="en">
+<h1 data-kind="title">15111. Avoiding Airports</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>David is looking to book some travel all over the world. There are n countries that he can visit, and m flights that are available. The ith flight goes from country a<sub>i</sub> to country b<sub>i</sub>. It departs at time s<sub>i</sub>, and lands at time e<sub>i</sub>.</p>
+<p>David is currently in the airport in country 1, and the current time is 0, and he would like to travel to country n. He does not care about the total amount of time needed to travel, but he really hates waiting in the airport. If he waits t time units in an airport, he gains t<sup>2</sup> units of frustration. Help him find an itinerary that minimizes the total frustration.</p></section>
+<section data-kind="input"><p>The first line of input contains two space-separated integers n and m (2 ≤ n ≤ 200,000; 1 ≤ m ≤ 200,000).</p>
+<p>Each of the next m lines contains four space-separated integers a<sub>i</sub>, b<sub>i</sub>, s<sub>i</sub>, and e<sub>i</sub> (1 ≤ a<sub>i</sub>, b<sub>i</sub> ≤ n; 0 ≤ s<sub>i</sub> ≤ e<sub>i</sub> ≤ 10<sup>6</sup>). This describes a flight from country a<sub>i</sub> to country b<sub>i</sub> that departs at time s<sub>i</sub> and arrives at time e<sub>i</sub>.</p>
+<p>A flight might have the same departure and arrival country.</p>
+<p>No two flights will have the same arrival time, or have the same departure time. In addition, no flight will have the same arrival time as the departure time of another flight. Finally, it is guaranteed that there will always be a way for David to arrive at his destination.</p></section>
+<section data-kind="output"><p>Print, on a single line, the minimum total frustration.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 8
+1 2 1 10
+2 4 11 16
+2 1 9 12
+3 5 28 100
+1 2 3 8
+4 3 20 21
+1 3 13 27
+3 5 23 24
+</pre>
+<pre data-kind="sample-output">12
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 5
+1 1 10 20
+1 2 30 40
+1 2 50 60
+1 2 70 80
+2 3 90 95
+</pre>
+<pre data-kind="sample-output">1900
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first sample, it is optimal to take this sequence of flights:</p>
+<ul>
+<li>Flight 5. Goes from airport 1 to airport 2, departing at time 3, arriving at time 8.</li>
+<li>Flight 3. Goes from airport 2 to airport 1, departing at time 9, arriving at time 12.</li>
+<li>Flight 7. Goes from airport 1 to airport 3, departing at time 13, arriving at time 27.</li>
+<li>Flight 8. Goes from airport 3 to airport 5, deparing at time 28, arriving at time 100.</li>
+</ul>
+<p>The frustration for each wait is 3<sup>2</sup>, 1<sup>2</sup>, 1<sup>2</sup>, and 1<sup>2</sup>, respectively. Thus, the total frustration is 12.</p>
+<p>Note that there is an itinerary that gets David to his destination faster. However, that itinerary has a higher total frustration.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Pacific Northwest Regional &gt; 2017 Pacific Northwest Region Programming Contest &gt; Division 1 H번</p><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Atlantic Regional &gt; 2017 Mid-Atlantic USA Regional Contest D번</p></section>
+</article>

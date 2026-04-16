@@ -1,0 +1,46 @@
+<article data-problem-id="2681" data-locale="ko">
+<h1 data-kind="title">2681. 목장 주인 백승환의 선물</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	목장 주인 백승환은 볼록 사변형 모양의 땅을 가지고 있다. 승환이는 이 땅을 자신의 아들 백원, 백조, 백수, 백숙와 딸 백미에게 물려주려고 한다. 아들들은 이 땅을 물려받은 후에 가업을 이어 목장으로 운영하려고 하고, 딸 백미는 물려받은 땅에서 채소를 재배하려고 한다.</p>
+<p>
+	승환이는 누구에게 어디를 물려줄까 고민하면서 땅을 둘러본 후에, 가운데가 채소를 재배하기에 가장 적합하다고 판단했다. 따라서 다음과 같이 땅을 나누려고 한다.</p>
+<p>
+	사변형의 꼭짓점 (반시계 방향으로 A, B, C, D)에서 반대쪽 변의 중심 (A', B', C', D')으로 선을 긋는다. 모든 아들은 삼각형 땅을 받게 되고, 딸은 가운데 사변형 땅을 받게 된다.</p>
+<p>
+	아래 그림을 보면, 백원은 변AB, 변AA', 변BB'로 나눠진 땅을 받게 되고, 백조는 변BC, 변BB', 변CC'로 나눠진 땅을 받게 된다. 나머지 아들도 이와 같은 방법으로 땅을 받게 된다.</p>
+<p>
+<img alt="" src="./assets/2681/d129fcfe-2754-48dd-a86b-59b7e32050a2.png"/></p>
+<p>
+	자 이제 승환이는 자신의 자식들이 받게될 땅의 넓이와 백미의 채소밭 둘레를 구하려고 한다. 백미의 채소밭 둘레를 구하는 이유는 채소밭에 울타리를 만들어, 아들들의 소가 채소밭을 망가뜨리는 것을 막기 위해서이다.</p>
+<p>
+	이 문제에서  A는 항상 (0, 0)이고, B는 항상 (x, 0)이다.</p></section>
+<section data-kind="input"><p>
+	첫째 줄에 테스트 케이스의 개수 T (1 &lt;= T &lt;= 1,000)이 주어진다. 각 테스트 케이스는 5개의 수로 이루어져있으며, 소수점일수도 있다. 이 값은 순서대로 B의 x좌표, C의 x좌표, C의 y좌표, D의 x좌표, D의 y좌표이다. 입력되는 사변형은 항상 볼록 사변형이다.</p></section>
+<section data-kind="output"><p>
+	각 테스트 케이스에 대해 백원, 백조, 백수, 백숙, 백미가 물려받는 땅의 넓이와 백미의 울타리 길이를 출력한다. 땅의 넓이는 소수점 셋째자리까지 출력하고, 울타리 길이는 올림해서 정수로 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+200 250 150 -50 200
+200 200 100 0 100
+201.5 157.3 115.71 -44.2 115.71</pre>
+<pre data-kind="sample-output">5600.000 8661.765 12075.000 8666.667 8746.569 387
+4000.000 4000.000 4000.000 4000.000 4000.000 279
+4663.113 4663.113 4663.113 4663.113 4663.113 300</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2011 Greater New York Programming Contest G번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Rancher's Gift</h1>
+<section data-kind="description"><p>Rancher Joel has a tract of land in the shape of a convex quadrilateral that he wants to divide among his sons Al, Bob, Chas and Dave, who wish to continue ranching on their portions, and his daughter Emily, who wishes to grow vegetables on her portion.</p>
+<p>The center of the tract is most suitable for vegetable farming so Joel decides to divide the land by drawing lines from each corner (A, B, C, D in counter clockwise order) to the center of an opposing side (respectively A', B', C' and D' ). Each son would receive one of the triangular sections and Emily would receive the central quadrilateral section. As shown in the figure, Al's tract is to be bounded by the line from A to B, the line from A to the midpoint of BC and the line from B to the midpoint of CD; Bob's tract is to be bounded by the line from B to C, the line from B to the midpoint of CD and the line from C to the midpoint of DA, and so on.</p>
+<p><img alt="" src="./assets/2681/b0beb57d-77b3-4b45-8205-013b48a6cef5.png"/></p>
+<p>Your job is to write a program that will help Rancher Joel determine the area of each child's tract and the length of the fence he will have to put around Emily's parcel to keep her brothers' cows out of her crops.</p>
+<p>For this problem, A will always be at (0, 0) and B will always be at (x, 0). Coordinates will be in rods (a rod is 16.5 feet). The returned areas should be in acres to 3 decimal places (an acre is 160 square rods) and the length of the fence should be in feet, rounded up to the next foot.</p></section>
+<section data-kind="input"><p>The first line of input contains a single integer P, (1 ≤ P ≤ 1000), which is the number of data sets that follow. Each data set is a single line that contains of a decimal integer followed by five (5) space separated floating-point values. The first (integer) value is the data set number, N. The floating-point values are B.x, C.x, C.y, D.x and D.y in that order (where V.x indicates the x coordinate of V and V.y indicates the y coordinate of V). Recall that the y coordinate of B is always zero (0).</p>
+<p>The supplied coordinates will always specify a valid convex quadrilateral.</p></section>
+<section data-kind="output"><p>For each data set there is a single line of output. It contains the data set number, N, followed by a single space followed by five (5) space separated Itoating point values to three (3) decimal place accuracy, followed by a single space and a decimal integer. The floating-point values are the areas in acres of the properties of Al, Bob, Chas, Dave, and Emily respectively. The final integer is the length of fence in feet required to fence in Emily's property (rounded up to the next foot).</p></section>
+</section>
+</article>

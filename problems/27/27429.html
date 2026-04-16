@@ -1,0 +1,48 @@
+<article data-problem-id="27429" data-locale="en">
+<h1 data-kind="title">27429. Walls</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are N rectangular walls in the plane, placed one after another, from left to right. All the walls have a common base and there is a 1 unit distance between every two consecutive walls. Each wall i has a height Hi and a width Wi and is composed of W*H unit squares (i.e. 1x1 squares). The lower left corner of the first wall i consists of the cell numbered (1,1).</p>
+<p>The enemy wants to destroy as many walls as possible, by using a cannon which fires cannon balls. The cannon has an adjustable position and is capable of firing a cannon ball from any point which is not contained within a cell belonging to some wall. The cannon ball travels horizontally, from right to left, until it hits the cell of a wall. The hit cell and the cannon ball are destroyed as a result of the collision.</p>
+<p>If all the cells from the same level of a wall are destroyed, then that level and all the levels above it are destroyed and they disappear. Only the cells located behind that level will still be part of the wall.</p>
+<p>Knowing that the enemy fires the cannon M times, compute for each firing which cell is hit (if any) and if the cell’s destruction also causes the destruction of its whole level (and of those above it).</p></section>
+<section data-kind="input"><p>The standard input will contain on the first line the number N. Then, N lines with the pairs Wi and Hi follow (in ascending order of i). The next line contains the number M, followed by M lines with the cannon’s coordinates at each firing.</p></section>
+<section data-kind="output"><p>You must print to the standard output one line for each cannon ball. If the cannon ball did not hit anything, then print the string MISS. If the cannon ball hit a cell, then the line has the following structure:</p>
+<pre>
+HIT x_cell wall fallen</pre>
+<ul>
+<li><code>x_celll</code> = the x coordinate of the hit cell</li>
+<li><code>wall</code> = the wall hit by the cannon ball</li>
+<li><code>fallen</code> = <code>YES</code> if the whole level containing the hit cell was destroyed or <code>NO</code>, otherwise; you should also print <code>YES</code> even if the hit cell is the last cell of the highest level of the wall</li>
+</ul></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ N, M ≤ 100,000</li>
+<li>1 ≤ W, H ≤ 2,000,000,000</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+2 4
+2 6
+2 4
+2 2
+7
+10 3
+11 3
+3 4
+3 4
+12 9
+13 4
+14 4
+</pre>
+<pre data-kind="sample-output">HIT 8 3 NO
+HIT 7 3 YES
+HIT 2 1 NO
+HIT 1 1 YES
+MISS
+HIT 5 2 NO
+HIT 4 2 YES
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Romanian Master of Informatics &gt; Romanian Master of Informatics 2011 3번</p></section>
+</article>

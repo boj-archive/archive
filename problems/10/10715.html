@@ -1,0 +1,100 @@
+<article data-problem-id="10715" data-locale="ko">
+<h1 data-kind="title">10715. JOI 공원</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>20XX년에 IOI나라에서 열리는 올림픽 준비의 일환으로 IOI나라에 있는 JOI공원을 정비하기로 했다. JOI공원에는 N개의 광장이 있고, 1부터 N까지 번호가 붙어 있다. 또, 공원에는 광장을 연결하는 M개의 도로가 있고, 1부터 M까지 번호가 붙어있다. 도로 i (1 ≦ i ≦ M)는 광장 Ai와 광장 Bi를 쌍방향으로 연결하며 그 길이는 Di이다. 어떤 광장에서도 한 개 이상의 도로를 통해서 다른 광장으로 가는 것이 가능하다.</p>
+<p>정비계획은 다음과 같다. 지하도 설치에 관한 변수 C가 주어진다. 먼저, 0 이상의 정수 X를 고르고 광장 1로부터 거리가 X이하인 광장(광장 1을 포함해서) 모두를 지하도로 연결한다. 단, 광장 i와 광장 j의 거리는 광장 i로부터 광장 j까지 가는 데 걸리는 도로의 길이의 최소로 정의한다. 지하도를 설치하는 데에 드는 전체 비용은 C × X이다.</p>
+<p>다음으로, 지하도로 연결된 광장들을 잇는 도로를 전부 철거한다. 도로를 철거하는 데에 비용은 들지 않는다.</p>
+<p>마지막으로, 철거되지 않고 남은 도로를 전부 보수한다. 길이 d의 도로를 보수하는데에 드는 비용은 d이다.</p>
+<p>정비계획을 실시하기 전, JOI공원에 지하도는 없다. JOI공원에 있는 광장의 정보와 지하도 설치 비용이 주어질 때, JOI공원을 정비하는 데에 드는 비용의 최솟값을 구하는 프로그램을 작성하여라.</p></section>
+<section data-kind="input"><p>표준입력으로 다음의 정보가 주어진다.</p>
+<ul>
+<li>첫 번째 줄에는 정수 N, M, C가 공백을 두고 주어진다. 이것은 광장이 N개, 도로가 M개 있고, 지하도 설치에 관한 변수가 C라는 것을 의미한다.</li>
+<li>다음 M개 행에서는 정수 A<sub>i</sub>, B<sub>i</sub>, D<sub>i</sub> (1 ≦ i ≦ M) 가 공백을 두고 한 줄씩 주어진다. 이것은 도로 i가 광장 A<sub>i</sub>와 B<sub>i</sub>를 잇고, 그 길이가 D<sub>i</sub>라는 것을 의미한다.</li>
+</ul></section>
+<section data-kind="output"><p>JOI공원 정비에 드는 비용의 최솟값을 1줄로 출력한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≦ N ≦ 100 000.</li>
+<li>1 ≦ M ≦ 200 000.</li>
+<li>1 ≦ C ≦ 100 000.</li>
+<li>1 ≦ A<sub>i</sub> ≦ N (1 ≦ i ≦ M).</li>
+<li>1 ≦ B<sub>i</sub> ≦ N (1 ≦ i ≦ M).</li>
+<li>A<sub>i</sub> ≠ B<sub>i</sub> (1 ≦ i ≦ M).</li>
+<li>(A<sub>i</sub>, B<sub>i</sub>) ≠ (A<sub>j</sub>, B<sub>j</sub>) 및 (A<sub>i</sub>, B<sub>i</sub>) ≠ (B<sub>j</sub>, A<sub>j</sub>) (1 ≦ i &lt; j ≦ M).</li>
+<li>1 ≦ D<sub>i</sub> ≦ 100 000 (1 ≦ i ≦ M).</li>
+<li>어떤 광장에서도 한 개 이상의 도로를 통해서 다른 광장으로 갈 수 있다.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5 2
+2 3 1
+3 1 2
+2 4 3
+1 2 4
+2 5 5
+</pre>
+<pre data-kind="sample-output">14
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 4 10
+1 2 3
+2 3 4
+3 4 3
+4 5 5
+</pre>
+<pre data-kind="sample-output">15
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 5 2
+1 2 2
+1 3 4
+1 4 3
+1 5 1
+1 6 5
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>서브태스크 1 (15점)</h3>
+<ul>
+<li>N ≦ 100.</li>
+<li>M ≦ 200.</li>
+<li>C ≦ 100.</li>
+<li>D<sub>i</sub> ≦ 10 (1 ≦ i ≦ M).</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>서브태스크 2 (45점)</h3>
+<ul>
+<li>N ≦ 100.</li>
+<li>M ≦ 4 000.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>서브태스크 3 (40점)</h3>
+<p>추가적인 제약 조건이 없다.</p>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2014/2015 3번</p><ul><li>문제를 번역한 사람: pinebananais</li><li>잘못된 번역을 찾은 사람: cokcjswo</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">JOI 公園 (JOI Park)</h1>
+<section data-kind="description"><p>20XX 年に IOI 国で行われるオリンピックに備え，IOI 国にある JOI 公園を整備することになった．JOI公園には N 個の広場があり，広場には 1 から N の番号がついている．広場を繋ぐ M 本の道があり，道には 1 から M の番号がついている．道 i (1 ≦ i ≦ M) は広場 Ai と広場 Bi を双方向に繋いでおり，長さは Di である．どの広場からどの広場へもいくつかの道を辿って行くことができる．</p>
+<p>整備計画では，まず，0 以上の整数 X を選び，広場 1 からの距離が X 以下であるような広場 (広場 1 を含む) どうしをすべて相互に地下道で結ぶ．ただし，広場 i と広場 j の距離とは，広場 i から広場 j に行くときに通る道の長さの和の最小値である．整備計画では地下道の整備コストに関する整数 C が定まっている．地下道の整備にかかるコストは C × X である．</p>
+<p>次に，地下道で結ばれた広場どうしを結ぶ道をすべて撤去する．道の撤去にコストはかからない．</p>
+<p>最後に，撤去されずに残った道をすべて補修する．長さ d の道を補修するためにかかるコストは d である．</p>
+<p>整備計画実施前の JOI 公園には地下道はない．JOI 公園の整備にかかるコストの和の最小値を求めよ．</p>
+<p>JOI 公園の広場の情報と，地下道の整備コストに関する整数が与えられたとき，JOI 公園の整備にかかるコストの和の最小値を求めるプログラムを作成せよ．'</p></section>
+<section data-kind="input"><p>標準入力から以下のデータを読み込め．</p>
+<ul>
+<li>1 行目には，整数 N, M,C が空白を区切りとして書かれている．これは，広場が N 個，道が M 本あり，地下道の整備コストに関する整数が C であることを表す．</li>
+<li>続く M 行のうちの i 行目 (1 ≦ i ≦ M) には，整数 A<sub>i</sub>, B<sub>i</sub>, D<sub>i</sub> が空白を区切りとして書かれている．これは，道 i が広場 A<sub>i</sub> と広場 B<sub>i</sub> を繋ぎ，長さが D<sub>i</sub> であることを表す．</li>
+</ul></section>
+<section data-kind="output"><p>標準出力に，JOI 公園の整備にかかるコストの和の最小値を表す整数を 1 行で出力せよ．</p></section>
+</section>
+</article>

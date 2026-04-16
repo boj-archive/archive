@@ -1,0 +1,101 @@
+<article data-problem-id="19660" data-locale="en">
+<h1 data-kind="title">19660. Progression</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Damian is making a video game! It consists of N missions with the i<sup>th</sup> mission initially having a difficulty of D<sub>i</sub>. Featuring state-of-the-art game design, the game can be played both forwards and backwards. Of course, it is also important that players feel a sense of progression — there should be a constant increase in difficulty. As such, Damian carries out a series of operations.</p>
+<p>There are two types of operations that he does. The first type of operation is a <em>patch</em> operation defined by four integers L, R, S and C, meaning that mission i where L ≤ i ≤ R will have its difficulty D<sub>i</sub> increased by S + (i − L) × C.</p>
+<p>The second type of operation is a <em>rewrite</em> operation defined by four integers L, R, S and C, meaning that mission i where L ≤ i ≤ R will have its difficulty D<sub>i</sub> set to S + (i − L) × C.</p>
+<p>Damian decides that a contiguous subsequence of missions forms a <em>playable segment</em> if and only if their difficulties <strong>change</strong> at a constant rate (after all, players can always play the game backwards instead)! In other words, missions a to b where 1 ≤ a ≤ b ≤ N form a playable segment if and only if D<sub>i+1</sub> − D<sub>i</sub> = k for all a ≤ i &lt; b where k is some integer (possibly k ≤ 0). A single mission on its own forms a playable segment of length 1.</p>
+<p>Occasionally, Damian will run an <em>evaluate</em> query defined by two integers L and R, meaning that he wants to find the length of the longest playable segment between missions L and R at that point in time.</p>
+<p>Alas, Damian’s operations do not necessarily improve the gaming experience. As such, he needs your help to answer the queries so that he can develop the best game possible.</p></section>
+<section data-kind="input"><p>Your program must read from standard input.</p>
+<p>The first line contains two integers, N and Q, representing the number of missions, and the total number of operations and queries.</p>
+<p>The second line contains N space-separated integers, D<sub>1</sub>, . . . , D<sub>N</sub>, defined above.</p>
+<p>Q lines will follow, each representing either an operation or a query.</p>
+<p>If the line begins with the integer 1, the next 4 integers are L, R, S and C, representing a <em>patch</em> operation.</p>
+<p>If the line begins with the integer 2, the next 4 integers are L, R, S and C, representing a <em>rewrite</em> operation.</p>
+<p>If the line begins with the integer 3, the next 2 integers are L and R, representing an <em>evaluate</em> query.</p></section>
+<section data-kind="output"><p>Your program must print to standard output.</p>
+<p>The output should consist of a single integer on a single line for each <em>evaluate</em> query, the length of the longest playable segment between missions L and R at that point in time.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ N, Q ≤ 3 × 10<sup>5</sup></li>
+<li>−10<sup>6</sup> ≤ D<sub>i</sub>, S, C ≤ 10<sup>6</sup></li>
+<li>1 ≤ L ≤ R ≤ N</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 6
+1 2 3 4 1 2 3 4 5 5
+3 1 10
+1 1 4 -1 -1
+3 1 10
+3 9 10
+2 5 10 -2 -2
+3 1 10
+</pre>
+<pre data-kind="sample-output">5
+6
+2
+7
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10 5
+1 2 3 4 1 2 3 4 5 5
+3 1 10
+1 1 10 1 2
+3 1 10
+2 1 10 3 4
+3 1 10
+</pre>
+<pre data-kind="sample-output">5
+5
+10
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10 5
+1 2 3 4 1 2 3 4 5 5
+3 1 4
+3 4 5
+3 2 4
+3 5 9
+3 10 10
+</pre>
+<pre data-kind="sample-output">4
+2
+3
+5
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">10 5
+1 2 3 4 1 2 3 4 5 5
+2 10 10 6 1
+3 5 10
+1 5 5 4 1
+3 1 5
+3 1 6
+</pre>
+<pre data-kind="sample-output">6
+5
+5
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">10 5
+1 2 3 4 1 2 3 4 5 5
+1 1 4 -1 -1
+3 1 5
+3 4 5
+1 5 10 -1 -1
+3 1 10
+</pre>
+<pre data-kind="sample-output">4
+2
+9
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (Singapore) &gt; NOI 2020 3번</p></section>
+</article>

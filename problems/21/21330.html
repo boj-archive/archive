@@ -1,0 +1,83 @@
+<article data-problem-id="21330" data-locale="en">
+<h1 data-kind="title">21330. Solitaire chess</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="interactive"></span></header>
+<section data-kind="description"><p>Mårten is good at chess. A little too good, according to some. For instance Johan. Mårten often challenges Johan at chess, leading to Johan losing. Instead of admitting defeat Johan does what he always does when he loses at something; he changes the rules.</p>
+<p>This time he has invented a new sort of single-player chess which he calles <em>Solitaire chess</em>. The game is played on a $6 \times 6$ board with pieces. The pieces are in three different colors -- bronze, silver, gold -- and eight different types: 1, 2, 3, 4, torn (en: rook), lopare (bishop), dam (queen) and springare (knight). Initially the board is entirely filled with bronze-colored pieces.</p>
+<p>Each move of the game consists of Johan removing one piece from the board. If the piece which has been removed is a bronze piece, it is replaced by a new silver piece of random type. If it is a silver piece, it is replaced by a random bronze piece. If the piece Johan removes is a gold piece, its tile is left empty. The basic goal of the game is to perform as many moves as possible.</p>
+<p>In the first move, Johan gets to choose freely which piece to remove. For every other move the pieces that can be removed is limited by a number of rules, which depend on the type and position of the last removed piece. Johan may continue making moves as long as he wishes and is able.</p>
+<p>Let $(r, c)$ be the row and column of the piece that was last removed, and $(r', c')$ row and column of a piece you want to remove next. The rows and columns are 1-indexed. Whether this move is allowed is determined by the rule below that matches the type of the last removed piece:</p>
+<ol>
+<li><code>1</code> the next piece must be exactly 1 step away (horizontally, vertically or diagonally) from this piece. More formally one of the following must hold: $$|r - r'| = 1, |c - c'| = 0$$ $$|r - r'| = 0, |c - c'| = 1$$ $$|r - r'| = 1, |c - c'| = 1$$</li>
+<li><code>2</code> the next piece must be exactly 2 step away (horizontally, vertically or diagonally) from this piece. More formally one of the following must hold: $$|r - r'| = 2, |c - c'| = 0$$ $$|r - r'| = 0, |c - c'| = 2$$ $$|r - r'| = 2, |c - c'| = 2$$</li>
+<li><code>3</code> the next piece must be exactly 3 step away (horizontally, vertically or diagonally) from this piece. More formally one of the following must hold: $$|r - r'| = 3, |c - c'| = 0$$ $$|r - r'| = 0, |c - c'| = 3$$ $$|r - r'| = 3, |c - c'| = 3$$</li>
+<li><code>4</code> the next piece must be exactly 4 step away (horizontally, vertically or diagonally) from this piece. More formally one of the following must hold: $$|r - r'| = 4, |c - c'| = 0$$ $$|r - r'| = 0, |c - c'| = 4$$ $$|r - r'| = 4, |c - c'| = 4$$</li>
+<li><code>torn</code> the next piece must be either straight up, down, to the left or to the right of this piece, moved away all the way to the edge. More formally one of the following must hold: $$r' \in \{1, 6\}, |c - c'| = 0$$ $$|r - r'| = 0, c' \in \{1, 6\}$$</li>
+<li><code>lopare</code> the next piece must be along the sides of the board, on the same diagonal as this piece. More formally one of the following must hold: $$|r - r'| = |c - c'|, r' \in \{1, 6\}$$ $$|r - r'| = |c - c'|, c' \in \{1, 6\}$$</li>
+<li><code>dam</code> the next piece must be places as if this piece was either a <code>torn</code> or a <code>lopare</code>. More formally one of the following must hold: $$r' \in \{1, 6\}, |c - c'| = 0$$ $$|r - r'| = 0, c' \in \{1, 6\}$$ $$|r - r'| = |c - c'|, r' \in \{1, 6\}$$ $$|r - r'| = |c - c'|, c' \in \{1, 6\}$$</li>
+<li><code>springare</code> the next piece must be placed either on the row above/below and two columns to the left/right, or on the column to the left/right and two rows above/below. More formally one of the following must hold: $$|r - r'| = 2, |c - c'| = 1$$ $$|r - r'| = 1, |c - c'| = 2$$</li>
+</ol>
+<p>It is not allowed to have $(r', c') = (r, c)$ (in either of the cases).</p>
+<p>The scoring is as follows. For each tile when the game is over, you get the following score depending on tile:</p>
+<ul>
+<li><strong>bronze</strong> 0 points</li>
+<li><strong>silver</strong> 1 point</li>
+<li><strong>gold</strong> 2 points</li>
+<li><strong>empty</strong> 3 points</li>
+</ul>
+<p>You can also get bonus points during the game. The following bonuses exist:</p>
+<ul>
+<li>If you remove $N \ge 2$ pieces in a row of the same type you get $2N$ points.</li>
+<li>If you remove the pieces $1, 2, 3, 4$ in a row in order or reverse order you get 12 points.</li>
+<li>If you remove the pieces $1, 2, 3, 4$ in a row in some other order you get 8 points.</li>
+<li>If you remove the pieces $torn, lopare, dam, springare$ in a row in some order you get 8 points.</li>
+<li>Removing the numbers $1, 2, 3, 4$ in some order is called a <em>number set</em>. Removing the pieces $torn, lopare, dam, springare$ in some order is called a <em>piece set</em>.</li>
+<li>If you remove $K \ge 2$ number sets and piece sets in <em>alternating order</em>, i.e. either number set - piece set - number set - ... or piece set - number set - piece set - ..., you get an additional $8K$ points.</li>
+</ul>
+<p>Bonuses of the same sort cannot overlap, and are given greedily. For instance, the sequence of removed pieces <code>4 1 2 3 4 dam torn springare lopare</code> would give $8 + 8 = 16$ bonus points: 8 for the sequence <code>4 1 2 3</code>, none for the sequence <code>1 2 3 4</code> because it overlaps with the earlier one, and 8 for the sequence <code>dam torn springare lopare</code>. No additional points for alternative piece sets are given, because we have not been given points for the sequence <code>1 2 3 4</code>. The sequence <code>1 1 2 3 4</code> gives $4 + 12 = 16$ points: <code>1 1</code> and <code>1 2 3 4</code> are different types of bonuses, so it is okay for the to overlap.</p>
+<p>It turns out to be harder than expected to get a good score in Solitaire chess than beating Mårten at regular chess... Help Johan get as good score as possible in Solitaire chess!</p></section>
+<section data-kind="input"><p>Input starts with 6 lines, each of which contains 6 white-space separated strings. This denote what the original bronze pieces are.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 1 1 1 1 1
+1 1 1 1 1 1
+1 1 2 1 1 torn
+1 1 3 4 1 dam
+1 1 1 1 1 1
+1 1 1 1 1 1
+
+dam
+
+springare
+
+torn
+
+lopare
+
+</pre>
+<pre data-kind="sample-output">
+
+
+
+
+
+
+6 6
+
+5 6
+
+6 6
+
+1 1
+
+0 0
+</pre>
+</div>
+</section>
+<section data-kind="scoring"><p>Say that on a test case worth $P$ points your program gets $X$ points, and the best program $Y$ points. Then you get $P \times \frac X Y$ points.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2016 &gt; Final G번</p><ul><li>문제를 만든 사람: Johan Sannemo</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>100점 이상을 획득해야 <span></span>를 받는다.</li>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

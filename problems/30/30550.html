@@ -1,0 +1,58 @@
+<article data-problem-id="30550" data-locale="en">
+<h1 data-kind="title">30550. Scientific Grading</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You recently started working as a TA (teaching assistant) for your university's <em>Scientific Computing</em> class.</p>
+<p>Today, Professor introduced the <em>scientific notation</em>, where numbers are written in the form $m \times 10^n$ with a real number $m$ (the <em>significand</em>) and an integer $n$ (the <em>exponent</em>).</p>
+<p>At the end of class, she gave students the following assignment.</p>
+<p><em>Given two numbers $x$, $y$ in scientific notation, perform the following four arithmetic operations:</em></p>
+<ul>
+<li>$x + y$</li>
+<li>$x - y$</li>
+<li>$x \times y$</li>
+<li>$x / y$</li>
+</ul>
+<p>As a strict grader, you decided to write a program to grade students' answers.</p>
+<p>You mark a solution correct if and only if <em>both</em> relative and absolute errors are <em>less than</em> $10^{-9}$ (not including $10^{-9}$).</p>
+<p>If the correct answer is $0$, then $0$ is the only acceptable answer.</p>
+<p>Otherwise, a student's answer $z$ will be compared to the correct answer $\tilde{z}$, and the relative and absolute errors are computed as $\frac{|z - \tilde{z}|}{|\tilde{z}|}$ and $|z - \tilde{z}|$, respectively.</p></section>
+<section data-kind="input"><p>The first line of input contains the value of $x$, and the second line contains the value of $y$.</p>
+<p>The next four lines contain a student's answer to $x+y$, $x-y$, $x \times y$, and $x/y$.</p>
+<p>All numbers are in the form of <code>&lt;SIGNIFICAND&gt;e&lt;EXPONENT&gt;</code>. The significand $m$ starts with a sign (<code>+</code> or <code>-</code>), followed by one digit, a period (<code>.</code>), and <em>exactly</em> nine digits.</p>
+<p>The exponent $n$ also starts with a sign (<code>+</code> or <code>-</code>) and is followed by an integer between $0$ and $10^9$, inclusively.</p>
+<p>The value is computed by $m \times 10^n$.</p>
+<p>The value $0$ is always represented as <code>+0.000000000e+0</code>, and for any nonzero values the first digit of their significand is not $0$.</p>
+<p>It is guaranteed that $x$ and $y$ are both nonzero.</p></section>
+<section data-kind="output"><p>For each student solution, output <code>Correct</code> if it is considered correct and <code>Incorrect</code> otherwise. The first line of output indicates if the student's solution to $x+y$ is correct, the second line indicates if their solution to $x-y$ is correct, the third line indicates if their solution to $x \times y$ is correct, and the fourth line indicates if their solution to $x/y$ is correct.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">+2.000000000e+1
++3.000000000e+2
++3.200000000e+2
+-2.800000000e+2
++6.000000000e+3
++6.666666667e-2
+</pre>
+<pre data-kind="sample-output">Correct
+Correct
+Correct
+Correct
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">+1.000000000e-1
++1.000000000e-1
++2.000000003e-1
++1.000000000e-18
++1.000000002e-2
++1.000000001e+0
+</pre>
+<pre data-kind="sample-output">Incorrect
+Incorrect
+Incorrect
+Incorrect
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; North Central North America Regional &gt; 2023 North Central NA Regional Contest K번</p><p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2023 Rocky Mountain Regional Contest H번</p><ul><li>문제를 만든 사람: Yosuke Mizutani</li></ul></section>
+</article>

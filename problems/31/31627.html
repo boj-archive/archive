@@ -1,0 +1,222 @@
+<article data-problem-id="31627" data-locale="en">
+<h1 data-kind="title">31627. Road Service 2</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In JOI city, there is a grid-shaped road network consisting of $H$ infinitely long east-west roads and $W$ infinitely long north-south roads. Intersection $(i, j)$ ($1 ≤ i ≤ H$, $1 ≤ j ≤ W$) is the intersection where the $i$-th northernmost east-west road and the $j$-th westernmost north-south road cross.</p>
+<p>Currently, part of the roads is closed due to poor road conditions. Specifically, the status of the roads is as follows:</p>
+<ul>
+<li>The segment in the $i$-th northernmost east-west road ($1 ≤ i ≤ H$) connecting intersection $(i, j)$ and intersection $(i, j + 1)$ ($1 ≤ j ≤ W - 1$) is closed if $A_{i, j} = 0$ and passable if $A_{i, j} = 1$.</li>
+<li>The segment in the $j$-th westernmost north-south road ($1 ≤ j ≤ W$) connecting intersection $(i, j)$ and intersection $(i + 1, j)$ ($1 ≤ i ≤ H - 1$) is closed if $B_{i, j} = 0$ and passable if $B_{i, j} = 1$.</li>
+<li>The other part of the roads (the part of roads outside the $H \times W$ intersections) is closed.</li>
+</ul>
+<p>President K, the mayor of JOI city, decided to make a <strong>repair plan</strong> of the road network. A repair plan consists of zero or more <strong>repairs</strong>. A repair is done by choosing an integer $i$ satisfying $1 ≤ i ≤ H$ and doing the following:</p>
+<blockquote>
+<p>For <strong>every</strong> integer $j$ satisfying $1 ≤ j ≤ W - 1$, make the segment in the $i$-th northernmost east-west road connecting intersection $(i, j)$ and intersection $(i, j + 1)$ passable (if it is closed).</p>
+<p>The repair takes $C_i$ days. Note that $C_i$ is either $1$ or $2$.</p>
+</blockquote>
+<p>Since no two repairs in a repair plan can be done in parallel, the <strong>period</strong> of a repair plan is equal to the sum of the time taken by repairs consisting the repair plan.</p>
+<p>President K thinks that securing the route between city facilities is important and asks you $Q$ questions. The $k$-th questions ($1 ≤ k ≤ Q$) is as follows:</p>
+<blockquote>
+<p>Is there a repair plan that makes $T_k$ intersections $(X_{k,1}, Y_{k,1}), (X_{k,2}, Y_{k,2}), \dots , (X_{k,T_k}, Y_{k,T_k})$ mutually reachable? If so, what is the minimum possible period of such a repair plan?</p>
+</blockquote>
+<p>Write a program which, given the status of the road network, the days taken by repairing each east-west road and the details of the questions by President K, answers all the questions.</p></section>
+<section data-kind="input"><p>Read the following data from the standard input.</p>
+<blockquote>
+<p>$H$ $W$ $Q$</p>
+<p>$A_{1,1}A_{1,2} \cdots A_{1,W-1}$</p>
+<p>$A_{2,1}A_{2,2} \cdots A_{2,W-1}$</p>
+<p>$\vdots$</p>
+<p>$A_{H,1}A_{H,2} \cdots A_{H,W-1}$</p>
+<p>$B_{1,1}B_{1,2} \cdots B_{1,W}$</p>
+<p>$B_{2,1}B_{2,2} \cdots B_{2,W}$</p>
+<p>$\vdots$</p>
+<p>$B_{H-1,1}B_{H-1,2} \cdots B_{H-1,W}$</p>
+<p>$C_1$ $C_2$ $\cdots$ $C_H$</p>
+<p>$Query_1$</p>
+<p>$Query_2$</p>
+<p>$\vdots$</p>
+<p>$Query_Q$</p>
+</blockquote>
+<p>Here, $Query_k$ ($1 ≤ k ≤ Q$) is as follows:</p>
+<blockquote>
+<p>$T_k$</p>
+<p>$X_{k,1}$ $Y_{k,1}$</p>
+<p>$X_{k,2}$ $Y_{k,2}$</p>
+<p>$\vdots$</p>
+<p>$X_{k,T_k}$ $Y_{k,T_k}$</p>
+</blockquote></section>
+<section data-kind="output"><p>Write $Q$ lines to the standard output. In the $k$-th line ($1 ≤ k ≤ Q$), output the minimum possible period, in days, of a repair plan that makes $T_k$ intersections $(X_{k,1}, Y_{k,1}), (X_{k,2}, Y_{k,2}), \dots , (X_{k,T_k}, Y_{k,T_k})$ mutually reachable if such a repair plan exists. Otherwise, output <code>-1</code>.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 ≤ H$.</li>
+<li>$2 ≤ W$.</li>
+<li>$H \times W ≤ 1\, 000\, 000$.</li>
+<li>$1 ≤ Q ≤ 100\, 000$.</li>
+<li>$A_{i, j}$ is either $0$ or $1$ ($1 ≤ i ≤ H$, $1 ≤ j ≤ W - 1$).</li>
+<li>$B_{i, j}$ is either $0$ or $1$ ($1 ≤ i ≤ H - 1$, $1 ≤ j ≤ W$).</li>
+<li>$C_i$ is either $1$ or $2$ ($1 ≤ i ≤ H$).</li>
+<li>$2 ≤ T_k$ ($1 ≤ k ≤ Q$).</li>
+<li>$T1 + T2 + \cdots + T_Q ≤ 200\, 000$.</li>
+<li>$1 ≤ X_{k,l} ≤ H$ ($1 ≤ k ≤ Q$, $1 ≤ l ≤ T_k$).</li>
+<li>$1 ≤ Y_{k,l} ≤ W$ ($1 ≤ k ≤ Q$, $1 ≤ l ≤ T_k$).</li>
+<li>$(X_{k,1}, Y_{k,1}), (X_{k,2}, Y_{k,2}), \dots , (X_{k,T_k}, Y_{k,T_k})$ are distinct ($1 ≤ k ≤ Q$).</li>
+<li>Given values are all integers.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 3 4
+00
+00
+00
+00
+100
+001
+000
+1 1 1 1
+2
+1 1
+3 3
+2
+3 1
+1 2
+2
+2 3
+3 3
+2
+4 2
+3 2
+</pre>
+<pre data-kind="sample-output">1
+3
+0
+-1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 4 4
+100
+110
+011
+010
+0010
+1001
+0101
+1 1 1 1
+2
+1 2
+3 1
+2
+1 4
+4 1
+2
+3 2
+1 2
+2
+4 3
+1 1
+</pre>
+<pre data-kind="sample-output">1
+3
+2
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7 3 3
+10
+00
+00
+10
+00
+01
+00
+110
+101
+011
+001
+110
+100
+1 1 1 1 1 1 1
+3
+7 2
+3 1
+3 2
+3
+3 1
+6 3
+2 3
+7
+2 2
+1 3
+7 3
+5 2
+1 2
+7 2
+3 1
+</pre>
+<pre data-kind="sample-output">3
+2
+4
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4 3 3
+00
+00
+10
+00
+110
+011
+001
+1 2 2 2
+2
+1 1
+3 1
+2
+4 3
+2 1
+2
+4 1
+1 3
+</pre>
+<pre data-kind="sample-output">1
+2
+5
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">7 3 2
+01
+00
+00
+00
+00
+10
+01
+100
+110
+011
+001
+101
+001
+1 1 2 1 1 2 2
+3
+7 2
+1 3
+5 1
+5
+1 1
+2 2
+3 1
+2 3
+4 2
+</pre>
+<pre data-kind="sample-output">4
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2023/2024 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

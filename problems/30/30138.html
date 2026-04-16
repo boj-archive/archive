@@ -1,0 +1,37 @@
+<article data-problem-id="30138" data-locale="en">
+<h1 data-kind="title">30138. Playing Field</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>My kid's school cleared a large field on their property recently to convert it into a playing area. The field is polygonal. The school administration decided to separate the field into two areas by building a straight picket fence between the area for the older kids and the area for the younger kids. The fence would go between two non-adjacent vertices of the polygonal field, and given the shape of the field, all such possible fences would lie strictly and entirely within the field.</p>
+<p>Naturally, the smaller of the two areas would go to the younger kids. So can you help the school determine what the area of the smaller play-area would be for different fence positions?</p>
+<p><img alt="" src="./assets/30138/d4aeea80-7768-4421-88d1-c84075edc07d"/></p></section>
+<section data-kind="input"><p>The first line contains 2 numbers N denoting the number of points in the convex polygon and Q denoting the number of possible locations of straight line fences.</p>
+<p>The next N lines contain 2 integers each. The ith line contains the integers x<sub>i</sub> y<sub>i</sub> denoting the coordinates of the ith point of the polygon. The points are given in clockwise order.</p>
+<p>The next Q lines contain 2 integers a b denoting that a straight line fence is to be drawn connecting a and b.</p></section>
+<section data-kind="output"><p>Output Q lines one corresponding to each query. For each query, output the area of the smaller region for the corresponding query rounded to 1 decimal place. Always have 1 digit after the decimal place, so if the answer is 1, output it as 1.0 instead. Always have at least one digit before the decimal point also.</p></section>
+<section data-kind="constraint"><ul>
+<li>4 ≤ N ≤ 50000</li>
+<li>1 ≤ Q ≤ 50000</li>
+<li>-20,000,000 ≤ x,y ≤ 20,000,000</li>
+<li>0 ≤ a &lt; b-1</li>
+<li>b &lt; N</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 2
+0 0
+0 1
+1 2
+1 0
+1 3
+0 2
+</pre>
+<pre data-kind="sample-output">0.5
+0.5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The polygon is given by the points (0,0) (0,1) (1,2) (1,0).</p>
+<p>In the first query, we join the points (0,1) and (1,0) which leads to the 2 areas given by (0,0) (0,1) (1,0) and (0,1) (1,2) (1,0). The first triangle has an area of 0.5 and the second triangle has an area of 1. The minimum of these 2 is 0.5.</p>
+<p>In the second query, we join the points (0,0) and (1,2) which leads to the 2 areas given by (0,0) (0,1) (1,2) and (0,0) (1,2) (1,0). The first triangle has an area of 0.5 and the second triangle has an area of 1. The minimum of these 2 is 0.5.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; India &gt; The 2010 ACM-ICPC Asia Amritapuri Regional Contest A번</p></section>
+</article>

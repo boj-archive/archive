@@ -1,0 +1,80 @@
+<article data-problem-id="9434" data-locale="en">
+<h1 data-kind="title">9434. Zombdar</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are reading data from a zombie sensor. The sensor scans the area to obtain the number of zombies in the immediate area. The zombie sensor normally writes log entries in the form of "Zombies: &lt;integer&gt;;" or "No Zombies;" to its buffer as it performs scans, but it may also write "RUN;" when the sensor is overloaded. These are the only values that will be written to the buffer.</p>
+<p>The zombie sensor's serial port emits a line containing whatever data is in its buffer every second, regardless of whether the buffer contains a complete log entry, or even multiple entries.</p>
+<p>A valid sequence of log entries may be:</p>
+<pre>
+Zombies: 5;
+Zombies: 1;
+No Zombies;
+Zombies: 70;
+RUN;
+RUN;
+RUN;</pre>
+<p>But the sensor's serial port may emit:</p>
+<pre>
+Zom
+bies:
+ 5;Zombies: 1
+;
+No Zombies;
+Zombies 70;
+RUN;
+RUN;RUN;Zo</pre>
+<p>It is imperative to process the serial port data correctly if you are to survive.</p></section>
+<section data-kind="input"><p>The first line of input contains the number of data sets, N (1 &lt;= N &lt;= 50). For each data set, the input contains the raw data emitted by the zombie sensor's serial port (see above for details) followed by a line containing only the string "END OF CASE". Since data is emitted by the zombie sensor's serial port once per second, the first line of input is read after 1 second, the 2nd line after 2 seconds, and so on.</p></section>
+<section data-kind="output"><p>For each complete log entry, you should output a line containing "timestamp: log_entry", where timestamp is the number of seconds elapsed between the start of the data set and the time at which the entry was completely parsed.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+Zom
+bies:
+ 5;Zombies: 1
+;
+No Zombies;
+Zombies: 70;
+RUN;
+RUN;RUN;RU
+END OF CASE
+No
+ Zombies;
+No
+ Zombies;
+Zombies: 4;Z
+ombies
+: 14;
+Zombies
+: 60;
+Zombies:
+ 100;
+
+Zom
+bies: 15;
+RUN;
+RUN;RUN;
+R
+END OF CASE
+</pre>
+<pre data-kind="sample-output">3: Zombies: 5;
+4: Zombies: 1;
+5: No Zombies;
+6: Zombies: 70;
+7: RUN;
+8: RUN;
+8: RUN;
+2: No Zombies;
+4: No Zombies;
+5: Zombies: 4;
+7: Zombies: 14;
+9: Zombies: 60;
+11: Zombies: 100;
+14: Zombies: 15;
+15: RUN;
+16: RUN;
+16: RUN;
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2013 South Central USA Regional Programming Contest 8번</p></section>
+</article>

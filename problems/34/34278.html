@@ -1,0 +1,64 @@
+<article data-problem-id="34278" data-locale="en">
+<h1 data-kind="title">34278. Hack!</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>It has been an hour into a Codeforces contest, when you notice that another contestant in your room has solved a problem using an <code>unordered_set</code>. Time to hack!</p>
+<p>You know that <code>unordered_set</code> uses a hash table with $n$ buckets, which are numbered from $0$ to $n − 1$. Unfortunately, you do not know the value of $n$ and wish to recover it.</p>
+<p>When you insert an integer $x$ into the hash table, it is inserted to the ($x \bmod n$)-th bucket. If there are $b$ elements in this bucket prior to the insertion, this will cause $b$ hash collisions to occur.</p>
+<p>By giving $k$ distinct integers $x[0],x[1], \dots ,x[k − 1]$ to the interactor, you can find out the total number of hash collisions that had occurred while creating an <code>unordered_set</code> containing the numbers. However, feeding this interactor $k$ integers in one query will incur a cost of $k$.</p>
+<p>For example, if $n = 5$, feeding the interactor with $x = [2, 15, 7, 27, 8, 30]$ would cause $4$ collisions in total:</p>
+<table>
+<tbody>
+<tr>
+<th>Operation</th>
+<th>New collisions</th>
+<th>Buckets</th>
+</tr>
+<tr>
+<td><em>initially</em></td>
+<td>$-$</td>
+<td>$[],[],[],[],[]$</td>
+</tr>
+<tr>
+<td>insert $x[0] = 2$</td>
+<td>$0$</td>
+<td>$[],[],[2],[],[]$</td>
+</tr>
+<tr>
+<td>insert $x[1] = 15$</td>
+<td>$0$</td>
+<td>$[15],[],[2],[],[]$</td>
+</tr>
+<tr>
+<td>insert $x[2] = 7$</td>
+<td>$1$</td>
+<td>$[15],[],[2, 7],[],[]$</td>
+</tr>
+<tr>
+<td>insert $x[3] = 27$</td>
+<td>$2$</td>
+<td>$[15],[],[2, 7, 27],[],[]$</td>
+</tr>
+<tr>
+<td>insert $x[4] = 8$</td>
+<td>$0$</td>
+<td>$[15],[],[2, 7, 27],[8],[]$</td>
+</tr>
+<tr>
+<td>insert $x[5] = 30$</td>
+<td>$1$</td>
+<td>$[15, 30],[],[2, 7, 27],[8],[]$</td>
+</tr>
+</tbody>
+</table>
+<p>Note that the interactor creates the hash table by inserting the elements in order into an initially empty <code>unordered_set</code>, and a new empty <code>unordered_set</code> will be created for each query. In other words, all queries are independent.</p>
+<p>Your task is to find the number of buckets $n$ using total cost of at most $1\, 000\, 000$.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 ≤ t ≤ 10$, where $t$ is the number of multitests.</li>
+<li>$2 ≤ n ≤ 10^9$</li>
+<li>$1 ≤ x[i] ≤ 10^{18}$ for each call to <code>collisions()</code>.</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2025 A번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

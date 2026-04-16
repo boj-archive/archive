@@ -1,0 +1,31 @@
+<article data-problem-id="5254" data-locale="en">
+<h1 data-kind="title">5254. Balls</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There is one standard coordinate system with n balls and n holes in it: balls are located at positions (1, h), (2, h), …, (n, h), for some h &gt; 0, and holes are located at (1, 0), (2, 0), …, (n, 0). At a given moment, all balls start falling down (along the y-axis, in the negative direction). For each ball that falls into the i-th hole, we get ci points. Of course, in order to avoid trivial c<sub>1</sub> + c<sub>2</sub> + … + c<sub>n</sub> score, it is allowed to put an obstacle.</p>
+<p>A left obstacle is a segment (x<sub>1</sub>, y<sub>1</sub>) - (x<sub>2</sub>, y<sub>2</sub>) with properties: x<sub>1</sub>, x<sub>2</sub> ∈ N, 1 ≤ x<sub>1</sub> &lt; x<sub>2</sub> ≤ n and 0 &lt; y<sub>1</sub> &lt; y<sub>2</sub> &lt; h (i.e. obstacle is tilted to the left). A right obstacle is a segment (x<sub>1</sub>, y<sub>1</sub>) - (x<sub>2</sub>, y<sub>2</sub>) with properties: x<sub>1</sub>, x<sub>2</sub> ∈ N, 1 ≤ x<sub>1</sub> &lt; x<sub>2</sub> ≤ n and h &gt; y<sub>1</sub> &gt; y<sub>2</sub> &gt; 0 (i.e. obstacle is tilted to the right). If a ball, during its fall, hits an obstacle (segment), the ball temporarily stops, then slides to the obstacle’s lower end and, finally, falls directly into the hole under the obstacle’s lower end.</p>
+<p>The left image shows trajectories of balls when the left obstacle is set, while on the right image we can see ball’s trajectories when a right obstacle is set. Notice that when an obstacle is set, there are holes with multiple balls in them and holes with no balls in them; however, every ball falls into one of the holes.</p>
+<p><img alt="" src="./assets/5254/e26b5f07-681b-449f-8919-55dae0d14490"/></p>
+<p>The value of each hole is known. Your task is to answer the following two questions:</p>
+<ul>
+<li>What is the highest possible score you can achieve if you must set exactly one right obstacle?</li>
+<li>What is the highest possible score you can achieve if you must set exactly one left obstacle?</li>
+</ul></section>
+<section data-kind="input"><p>The first line of input contains one integer n - the number of balls and holes. The second line of input contains n integers c<sub>i</sub> delimited by spaces - the values of the holes, ordered from left to right.</p></section>
+<section data-kind="output"><p>In the first line of output write a single integer – the answer to the first question. In the second line of output write a single integer – the answer to the second question. You should use a 64-bit integer data type.</p></section>
+<section data-kind="constraint"><ul>
+<li>3 ≤ n ≤ 300 000.</li>
+<li>-10<sup>9</sup> ≤ c<sub>i</sub> ≤ 10<sup>9</sup>.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+6 10 -7 2 5 -12
+</pre>
+<pre data-kind="sample-output">19
+56
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The optimal setting of right / left obstacles is shown in the images. By setting the right obstacle as shown in the right image, balls 3, 4 and 5 will fall down into hole number 5 and the score will be 6 + 10 + 5 + 5 + 5 + (-12) = 19 points. Analogously, by setting left obstacle as on the left image, we get 6 + 10 + 10 + 10 + 10 + 10 = 56 points. It is not possible to score more points with any different obstacle setting.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Balkan Olympiad in Informatics &gt; BOI 2012 6번</p><ul><li>데이터를 추가한 사람: cgiosy</li></ul></section>
+</article>

@@ -1,0 +1,50 @@
+<article data-problem-id="9548" data-locale="ko">
+<h1 data-kind="title">9548. 무제</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>그냥 단순히 문자열 조작 연산을 구현하는 문제이다. 문제 이름은 딱히 필요가 없어서 짓지 않았다.</p></section>
+<section data-kind="input"><p>첫 줄에 테스트 케이스의 수 T가 주어진다. ( 1 ≤ T ≤ 100 )</p>
+<p>각 테스트 케이스의 첫 줄엔 문자열 S가 주어진다. ( 1 ≤ |S| ≤ 1,000,000 )</p>
+<p>이어서 한 줄 이상의 연산 내용이 주어진다. 문제에서 말하는 인덱스는 0부터 시작한다.</p>
+<ul>
+<li>I R X : 문자열 S의 인덱스 X (0 ≤ X ≤ |S|) 에 문자열 R을 삽입한다. X=|S|인 경우엔 문자열 S의 뒤에 문자열 R을 이어붙인다. 예를 들어 문자열 S=abc일 때, I xy 1의 결과는 axybc, I xy 3의 결과는 abcxy, I xy 0의 결과는 xyabc가 된다.</li>
+<li>P X Y : 문자열 S의 인덱스 X부터 Y까지의 문자를 출력한다. (0 ≤ X ≤ Y &lt; |S|). 예를 들어 문자열 S=abc일 때, P 0 2의 출력은 abc, P 1 1의 출력은 b가 된다.</li>
+<li>END : 테스트 케이스의 종료를 의미한다.</li>
+</ul>
+<div>S와 R은 항상 알파벳 소문자로만 구성되어 있으며, 연산의 결과로 S의 길이가 100만을 넘어가는 경우는 없다. 또한, 출력되는 문자의 개수의 합은 모든 테스트 케이스에서 100만을 초과하지 않는다.</div>
+<div> </div>
+<div>입력과 출력의 양이 방대하므로 빠른 입출력 함수 사용을 권장한다.</div></section>
+<section data-kind="output"><p>P X Y 연산이 등장할 때마다 대응하는 부분 문자열을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+acm
+I ac 3
+P 0 3
+I x 3
+I xxxx 6
+I pc 6
+P 0 11
+END
+</pre>
+<pre data-kind="sample-output">acma
+acmxacpcxxxx
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2012 Arab Collegiate Programming Contest B번</p><ul><li>문제를 번역한 사람: portableangel</li><li>데이터를 추가한 사람: mjhmjh1104</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">No Name</h1>
+<section data-kind="description"><p>This is the most direct problem ever, you are required to implement some basic string operations like insert and substring.</p>
+<p>In this problem |S| means the length of the string S.</p>
+<p>Note: We didn't find a good name for this problem.</p></section>
+<section data-kind="input"><p>Your program will be tested on one or more test cases. The first line of the input will be a single integer T, the number of test cases (1 ≤ T ≤ 100). Followed by the test cases, each test case starts with a line containing a string S (1 ≤ |S| ≤ 1,000,000), followed by one or more lines each describing one of the following operations to perform on S (all indices are zero based, and the quotes are for clarity):</p>
+<ol>
+<li>"I R X" means insert the string R (1 ≤ |R| ≤ 1,000,000) in S at index X (0 ≤ X ≤ |S|), when X equals |S| this means append R at the end of S. For example, the result of inserting "xy" in "abc" at position 1 will be "axybc", and the result of inserting "xy" in "abc" at position 3 will be "abcxy", and the result of inserting "xy" in "abc" at position 0 will be "xyabc".</li>
+<li>"P X Y" means print the substring of S from X to Y, inclusive (0 ≤ X ≤ Y &lt; |S|). For example the substring from 0 to 2 of "abc" is "abc", and the string from 1 to 1 of "abc" is "b".</li>
+<li>"END" Indicates the end of operations for the test case.</li>
+</ol>
+<p>Strings S and R will consist of lower case English letters only ('a' to 'z'), and |S| will never get greater than 1,000,000 as a result of the operations for any test case. Also, the total number of characters to be printed for any test case will not exceed 1,000,000.</p>
+<p>Note: Make sure to use fast IO operations, because the input and output files are very large</p></section>
+<section data-kind="output"><p>For every "P X Y" operation in the input, print one line with the corresponding substring.</p></section>
+</section>
+</article>

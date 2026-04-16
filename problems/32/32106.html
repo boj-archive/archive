@@ -1,0 +1,53 @@
+<article data-problem-id="32106" data-locale="en">
+<h1 data-kind="title">32106. Five</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.7" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><em>Due to unforeseen circumstances this task is not fifth.</em></p>
+<p>A recent survey by polling agency "<code>Ko &amp; co</code>" found that no one likes the numbers from $1$ to $4$. So we will focus on the next number, $5$, and hope it does not follow the unfortunate fate of its predecessors.</p>
+<p>Consider the following sequence in the positive and negative indices:</p>
+<ul>
+<li>$x_0 = 0$</li>
+<li>$x_1 = 1$</li>
+<li>$x_2 = 2$</li>
+<li>$x_3 = 3$</li>
+<li>$x_4 = 4$</li>
+<li>$x_{k+5} = 5 \times x_{k+4} + 4 \times x_{k+3} + 3 \times x_{k+2} + 2 \times x_{k+1} + 1 \times x_k$ for each integer $k$.</li>
+</ul>
+<p>Note that equality uniquely defines both the positive and the negative indices (e.g. $x_5 = 40$, $x_6 = 230$, $\dots$ and $x_{-1} = -22$, $x_{-2} = 33$, $\dots$)</p>
+<p>You are given an array of $n$ numbers $a_1, a_2 , \dots, a_n$. Write a program five that supports $2$ types of events:</p>
+<ul>
+<li><strong>Query</strong> with parameters $l$, $r$. We want to find the value $x_{a_l} + x_{a_{l+1}} + \dots + x_{a_r} = \sum_{i=l}^r{x_{a_i}}$. Since it can get very large, print the answer modulo $M = 10^8 + 543$.</li>
+<li><strong>Update</strong> with parameters $l$, $r$, $value$ Then the new value of $a_i$ becomes equal to $a_i + value$ for every $l ≤ i ≤ r$.</li>
+</ul></section>
+<section data-kind="input"><p>The first line of the standard input contains the numbers $n$ and $q$. The next line contains $n$ integers $a_1, a_2 ,\dots , a_n$. Each of the following $q$ lines contains $3$ natural numbers $type$, $l$, $r$.</p>
+<ul>
+<li>If $type = 1$, then the line is a <strong>Query</strong>.</li>
+<li>If $type = 2$, then the line is an <strong>Update</strong> and contains a further integer $value$.</li>
+</ul></section>
+<section data-kind="output"><p>For each <strong>Query</strong>, print on a new line the answer for that query.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 ≤ n ≤ 100\,000$</li>
+<li>$1 ≤ q ≤ 200\,000$</li>
+<li>$1 ≤ l ≤ r ≤ n$</li>
+<li>$-M &lt; a_i , value &lt; M$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 5
+1
+1 1 1
+2 1 1 -2
+1 1 1
+2 1 1 8
+1 1 1
+</pre>
+<pre data-kind="sample-output">1
+100000521
+1330
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2024 &gt; Senior 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

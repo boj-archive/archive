@@ -1,0 +1,45 @@
+<article data-problem-id="8060" data-locale="en">
+<h1 data-kind="title">8060. Sleepwalker</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>here is a building with flat square roof of size 3<sup>k</sup> x 3<sup>k</sup> and sides parallel to north-south and east-west directions. The roof is covered with square tiles of size 1 (with a side of length 1), but one of the tiles has been removed and there is a hole in the roof (big enough to fall in). The tiles form a rectangular mesh on the roof, so their positions may be specified with coordinates. The tile at the southwestern corner has coordinates (1,1). The first coordinate increases while going eastwards, and the second while going northwards.</p>
+<p>Sleepwalker wanders across the roof, in each step moving from the tile he is standing on to the adjacent one on the east (E), west (W), south (S), or north(N). The sleepwalker roof ramble starts from the southwestern corner tile. The description of the path is a word d<sub>k</sub> built of the letters N, S, E, W denoting respectively a step to the north, south, east and west. For k=1 the word describing the path of sleepwalker is</p>
+<p>d<sub>1</sub> = EENNWSWN.</p>
+<p>For k=2 the word describing the path of sleepwalker is</p>
+<p>d<sub>2</sub> =  NNEESWSEENNEESWSEEEENNWSWNNEENNWSW -<br/>
+NNEENNWSWNWWWSSENESSSSWWNENWWSSW -<br/>
+WNENWNEENNWSWN.</p>
+<p>(See the picture that shows how the sleepwalker would go across a roof of dimension 3 x 3 or 9 x 9) Generally, if k ≥ 1, the description of a sleepwalker's path on the roof of dimension 3<sup>k+1</sup> x 3<sup>k+1</sup> is a word:</p>
+<p>    d<sub>k+1</sub> = a(d<sub>k</sub>) E a(d<sub>k</sub>) E d<sub>k</sub> N d<sub>k</sub> N d<sub>k</sub> W c(d<sub>k</sub>) S b(d<sub>k</sub>) W b(d<sub>k</sub>) N d<sub>k</sub></p>
+<p>where functions a, b and c denote the following permutations of letters specifying directions:</p>
+<ul>
+<li>a: E-&gt;N W-&gt;S N-&gt;E S-&gt;W</li>
+<li>b: E-&gt;S W-&gt;N N-&gt;W S-&gt;E</li>
+<li>c: E-&gt;W W-&gt;E N-&gt;S S-&gt;N</li>
+</ul>
+<p>E.g. a(SEN)=WNE, b(SEN)=ESW, c(SEN)=NWS.</p>
+<p>We start observing sleepwalker at the time he stands on the tile of coordinates (u<sub>1</sub>,u<sub>2</sub>). After how many steps will sleepwalker fall into the hole made after removing the tile of coordinates (v<sub>1</sub>,v<sub>2</sub>)?</p>
+<p><br/>
+Example : <br/>
+There are sleepwalker's paths on roofs of dimension 3 x 3 and 9 x 9 on the picture below. In the second case, the point at which the observation starts and the hole have been marked. The sleepwalker has exactly 20 steps to the hole (from the moment the observation starts).<br/>
+<img alt="" src="./assets/8060/a5589efb-063d-4591-b0df-b6ff6235966c.gif"/><img alt="" src="./assets/8060/b19a900a-d53e-4936-94a5-2d86b0bcb5a2.gif"/></p>
+<p>
+Write a program which:</p>
+<ul>
+<li>reads from the standard input integer k denoting the size of the roof (3<sup>k</sup> x 3<sup>k</sup>), the position of the sleepwalker at the moment the observation starts and the position of the hole,</li>
+<li>computes the number of steps that the sleepwalker will make before he falls into the hole,</li>
+<li>writes the result to the standard output.</li>
+</ul></section>
+<section data-kind="input"><p>In the first line of the standard input one integer k, 1 ≤ k ≤ 60, denoting the size of the roof (3<sup>k</sup> x 3<sup>k</sup>) is written. In each of the following two lines of the input two natural numbers x, y separated with a space are written, 1 ≤ x ≤ 3<sup>k</sup>, 1 ≤ y ≤ 3<sup>k</sup>. The numbers in the second line are the coordinates of the tile the sleepwalker is standing on. The numbers in the third line are the coordinates of the hole. You may assume, that with these data the sleepwalker will eventually fall into the hole after some number of steps.</p></section>
+<section data-kind="output"><p>The only line of standard output should contain the number of steps on the sleepwalker's path to the hole.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3 2
+7 2
+</pre>
+<pre data-kind="sample-output">20
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 1998/1999 &gt; Stage 2 3번</p></section>
+</article>

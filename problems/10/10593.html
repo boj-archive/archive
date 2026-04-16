@@ -1,0 +1,31 @@
+<article data-problem-id="10593" data-locale="en">
+<h1 data-kind="title">10593. Epic Win!</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A game of rock-paper-scissors is played by two players who simultaneously show out their moves: Rock, Paper , or Scissors. If their moves are the same, it’s a draw. Otherwise, Rock beats Scissors, Paper beats Rock, and Scissors beat Paper .</p>
+<p>The described procedure can be repeated many times. In this problem, two Finite State Machines (FSMs) will compete in a series of rounds. (Formally speaking, by FSMs we mean Moore machines in this problem.)</p>
+<p>An FSM for playing rock-paper-scissors has finitely many states. Each state is described by the following: what move the FSM will make in the upcoming round, and what will be the new state in case of its opponent playing Rock, Paper , and Scissors.</p>
+<p><img alt="" src="./assets/10593/d94b853b-20a3-4ed3-b2cd-9d4dd26ad26a.png"/></p>
+<p>Fortunately, you know your opponent FSM — the entire scheme except for one thing: you do not know the initial state of that FSM.</p>
+<p>Your task is to design your own FSM to fight the given one. Your FSM must beat the opponent in at least 99% of the first 1 billion rounds. That’s what we call an epic win!</p></section>
+<section data-kind="input"><p>The input file contains a description of the opponent FSM in the following format.</p>
+<p>The first line contains an integer n (1 ≤ n ≤ 100) — the number of states in the FSM. States are numbered from 1 to n. Each of the following n lines contains a description of the state: a character c<sub>i</sub> denoting the move made by FSM and integers r<sub>i</sub>, p<sub>i</sub>, s<sub>i</sub> denoting the next state in case of seeing Rock, Paper, or Scissors respectively (c<sub>i</sub> can be ”R”, ”P”, or ”S”; 1 ≤ r<sub>i</sub>, p<sub>i</sub>, s<sub>i</sub> ≤ n</p></section>
+<section data-kind="output"><p>Write to the output the description of your FSM in the same format.</p>
+<p>The initial state of your FSM is the first state.</p>
+<p>The number of states may not exceed 50 000.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+R 1 1 2
+P 2 2 1
+</pre>
+<pre data-kind="sample-output">2
+P 1 2 1
+S 1 1 1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The picture in the problem statement illustrates the opponent FSM given in the above sample input and a possible solution of yours given in the sample output.</p>
+<p>Opponent FSM keeps playing Rock or Paper (depending on its initial state) until it sees Scissors — seeing Scissors triggers a change in its behaviour.</p>
+<p>One way to beat such FSM is to play Paper . If your opponent keeps playing Rock, just continue playing Paper and thus win. If the opponent FSM is playing Paper , trigger it to playing Rock by playing Scissors once, and then it’ll keep playing Rock and you’ll keep beating it with your Paper .</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 2014 E번</p></section>
+</article>

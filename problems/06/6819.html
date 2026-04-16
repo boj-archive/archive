@@ -1,0 +1,30 @@
+<article data-problem-id="6819" data-locale="en">
+<h1 data-kind="title">6819. Invasion of the Boxes</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Oh no! You are under attack by a swarm of boxes. The N (0 ≤ N ≤ 1000) boxes are all rectangular with sides perpendicular to the axes. To help you defend against these menacing boxes, you have a giant laser at your disposal.</p>
+<p>The laser is located at the origin and shoots a single beam in some fixed specified direction. The beam, upon encountering a box, will destroy and reflect off of that box.</p>
+<p>Beams are reflected so that if its first intersection point with a box is a horizontal segment of a box, the vertical component of the beam’s direction is reversed. Similarly, the horizontal component is reversed when the beam hits a vertical segment. If the beam reflects off a corner of a box, both the horizontal and vertical components of its direction are reversed.</p>
+<p>Output the indices of the destroyed boxes in the order that they are destroyed.</p>
+<p>It is guaranteed that no two boxes will have a common point and that no box contains the origin in its interior or boundary.</p></section>
+<section data-kind="input"><p>The first line contains N, the number of boxes.</p>
+<p>The second line contains two integers d<sub>x</sub> and d<sub>y</sub> (−1000 ≤ d<sub>x</sub>, d<sub>y</sub> ≤ 1000, not both zero), giving the direction in which the laser is pointed so that an unhindered beam fired from the origin will pass through (d<sub>x</sub>, d<sub>y</sub>).</p>
+<p>The next N lines each contain 4 integers: x<sub>i</sub> y<sub>i</sub> w<sub>i</sub> and h<sub>i</sub> (where −1000 ≤ x<sub>i</sub>, y<sub>i</sub> ≤ 1000 and 1 ≤ w<sub>i</sub>, h<sub>i</sub> ≤ 1000) giving the description of the ith box which has lower left corner (x<sub>i</sub>, y<sub>i</sub>) and upper right corner (x<sub>i</sub> + w<sub>i</sub>, y<sub>i</sub> + h<sub>i</sub>).</p></section>
+<section data-kind="output"><p>Suppose there are k (k ≥ 0) boxes that are destroyed. The output contains one number per line, with the ith line (i ≤ k) containing the index of the box destroyed on the ith bounce. Notice that there is no output if k = 0.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 -1
+1 0 90 20
+1 -22 90 20
+1 -44 90 20
+</pre>
+<pre data-kind="sample-output">2
+1
+3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Three boxes: box 1 covering (1, 0) to (91, 20), box 2 covering (1, −22) to (91, −2) and box 3 covering (1, −44) to (91, −24). The laser points south-east.</p>
+<p>The beam bounces off the middle one (box 2), then into the top one (box 1) and finally destroying the bottom one (box 3).</p></section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2009 &gt; CCO 2009 1번</p></section>
+</article>

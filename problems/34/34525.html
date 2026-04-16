@@ -1,0 +1,50 @@
+<article data-problem-id="34525" data-locale="en">
+<h1 data-kind="title">34525. Balanced Integer</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="30" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Since the CCO often uses integers, Alice needs to learn about the integers! A positive integer $n$ can be written in base $b$ as the sequence $d_{m−1}d_{m−2} \dots d_1d_0$ if the following hold:</p>
+<ul>
+<li>Each digit $d_i$ is between $0$ and $b − 1$, inclusive.</li>
+<li>$d_{m−1} &gt; 0$.</li>
+<li>$n = d_{m−1} \times b^{m−1} + d_{m−2} \times b^{m−2} + \cdots + d_1 \times b^1 + d_0 \times b^0$.</li>
+</ul>
+<p>For example, the integer $2025$ in base $19$ is the sequence $(5, 11, 11)$ because $2025 = 5 \times 19^2 + 11 \times 19^1 + 11 \times 19^0$.</p>
+<p>An integer $n$ is $b$-balanced if, when $n$ is written in base $b$, the average of the digits is $\frac{b − 1}{ 2}$.</p>
+<p>For example, $2025$ is $19$-balanced because $\frac{5 + 11 + 11}{ 3} = 9 = \frac{19 − 1}{ 2}$.</p>
+<p>Alice can easily find integers that are $19$-balanced. However, she has trouble finding integers that are balanced in multiple ways. Given $B$ and $N$, please help Alice find the minimum integer $x$ such that:</p>
+<ul>
+<li>$x$ is $b$-balanced, for all $2 ≤ b ≤ B$.</li>
+<li>$x ≥ N$.</li>
+</ul></section>
+<section data-kind="input"><p>The first line of input contains two space-separated integers $B$ and $N$ ($N ≥ 1$).</p>
+<p>It is guaranteed that the answer does not exceed $10^{18}$.</p></section>
+<section data-kind="output"><p>Output the minimum integer $x$ from the problem statement.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 100
+</pre>
+<pre data-kind="sample-output">141
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7 10000000000
+</pre>
+<pre data-kind="sample-output">16926961207710
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Feel free to use these code snippets as part of your solution.</p>
+<pre>
+// Important: If x is 0, the result is undefined.
+int base_2_length(unsigned long long x) {
+    return 64-__builtin_clzll(x);
+}
+
+int base_2_sum(unsigned long long x) {
+    return __builtin_popcountll(x);
+}</pre></section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2025 &gt; CCO 2025 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

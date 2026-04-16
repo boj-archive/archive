@@ -1,0 +1,59 @@
+<article data-problem-id="20242" data-locale="en">
+<h1 data-kind="title">20242. Keys and Locks Boolean Logic</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Karen and her friends play in a music band in Karen's garage. She has complicated thoughts on which subsets of the band should be allowed to enter the garage. She designed a boolean formula $F$ in which each variable denotes the presence of a certain band member. She wants a group of people to be able to enter the garage if and only if $F$ is true.</p>
+<p>You are asked to create a system of wires and locks that will fulfill the formula $F$. Each band member will receive a key that opens all the locks that are denoted by their letter.</p>
+<p>For example, suppose that $F = a \lor (b \land c)$ and band members $a$ and $b$ are present. Then they should be able to enter the garage with their keys because $true \lor (true \land false) = true$.</p>
+<p>A band member doesn't have to use their key to open all the locks possible. For example, suppose that $F = a \oplus b$. Then band member $a$ alone should be able to enter the garage because $true \oplus false = true$. But if both $a$ and $b$ come to the garage, they can just disregard $b$'s key and open the garage using $a$'s one. However, $true \oplus true = false$, so this formula $F$ is not fulfillable.</p>
+<p>The system must be a rectangular grid of size at most $50 \times 50$ containing horizontal wires '<code>-</code>', vertical wires '<code>|</code>', wire connections '<code>+</code>', and locks. The upper leftmost and the upper rightmost cells of the grid must contain wire connections that will be attached to the doors of the garage. The garage doors stay closed as long as there is a path between these two connections via wires and locked locks.</p>
+<p>You are to design such a system corresponding to the given formula $F$, or to state that there is no such system.</p></section>
+<section data-kind="input"><p>The input contains a non-empty boolean formula $F$.</p>
+<p>The formula can contain letters <code>a</code>, ..., <code>h</code> denoting the presence of band members, operators "<code>and</code>", "<code>or</code>", "<code>not</code>", and parentheses. The length of the formula does not exceed 2020. The "<code>not</code>" operator has the highest priority. The "<code>and</code>" operator has higher priority than the "<code>or</code>" operator. There are single spaces around each "<code>and</code>", around each "<code>or</code>", and after each "<code>not</code>". There are no spaces other than those.</p></section>
+<section data-kind="output"><p>If it is impossible to design the desired system, print one line "<code>IMPOSSIBLE</code>".</p>
+<p>Otherwise, output a rectangular grid of characters --- the system corresponding to formula $F$. The system can only contain spaces, '<code>-</code>', '<code>|</code>', '<code>+</code>', and letters corresponding to the band members that are mentioned in the input.</p>
+<p>The upper leftmost and the upper rightmost cells should be wire connections. The width of the grid should be between 2 and 50, inclusive, the height of the grid should be between 1 and 50, inclusive.</p>
+<p>Character '<code>-</code>' must be used for a wire if and only if it connects something on the left and something on the right with empty cells below and above. Similarly, '<code>|</code>' must be used for a wire if and only if it connects something below and something above with empty cells on the left and on the right.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">a or (b and c)
+</pre>
+<pre data-kind="sample-output">+-+ +b-+
+| | |  |
++-a-+-c+
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">(a or f) and ((a and g) or (a and h))
+</pre>
+<pre data-kind="sample-output">+a-f+
+|   |
++g+h+
+a | a
++-+-+
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">a and not b or not a and b
+</pre>
+<pre data-kind="sample-output">IMPOSSIBLE
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">b or not b
+</pre>
+<pre data-kind="sample-output">+ +
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">d and not d
+</pre>
+<pre data-kind="sample-output">+  +---+  +---+--+---+
+|  |      |   |  |    
++--+      +---+  |    
+|  |      |      |    
++  +------+      +---+
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; ICPC 2020-2021 North-Western Russia Regional Contest K번</p></section>
+</article>

@@ -1,0 +1,52 @@
+<article data-problem-id="20227" data-locale="en">
+<h1 data-kind="title">20227. Icpcan Alphabet</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/20227/62e2573d-4952-47f7-bdcd-2ae315a662b3"/></p>
+<p>Figure D-1 A picture of two expressions engraved on a stone wall.</p>
+<p>Research on the civilization of old kingdom of Icpca has been carried out at the Investigation Center for Prehistoric Civilization (ICPC). Their recent excavation found two expressions engraved on a stone wall at the ruins of Icpca. The expressions are composed of <i>n</i> distinct Icpca letters <i>a</i><sub>1</sub>, ..., <i>a<sub>n</sub></i>, symbols corresponding to inequality signs ('&lt;' and '&gt;') and parentheses ('<code>(</code>' and '<code>)</code>'). In what follows, they are represented by capital Roman letters and ordinary symbols for description ease. Expressions conform to the following grammar rules with the start symbol <code>E</code>.</p>
+<pre>
+  E ::= F | '(' E '&lt;' E ')' | '(' E '&gt;' E ')'
+  F ::= a<sub>1</sub> | a<sub>2</sub> | … | a<sub>n</sub>
+</pre>
+<p>Analyses unifying multifarious knowledge on the old kingdom and its civilization revealed the following evaluation rules.</p>
+<ul>
+<li>A total order relation is defined on the set of letters <i>a</i><sub>1</sub>, ..., <i>a<sub>n</sub></i>.</li>
+<li>When an expression consists only of a single letter, the value of the expression is that very letter.</li>
+<li>For two expressions <i>P</i> and <i>Q</i> with values <i>a<sub>i</sub></i> and <i>a<sub>j</sub></i>, respectively, the value of the expression <code>(</code><i>P</i>&lt;<i>Q</i><code>)</code> is one of the letters <i>a<sub>i</sub></i> or <i>a<sub>j</sub></i> that precedes in the total order. If the two letters are the same, the value is that letter.</li>
+<li>Similarly, for two expressions <i>P</i> and <i>Q</i> with values <i>a<sub>i</sub></i> and <i>a<sub>j</sub></i>, respectively, the value of the expression <code>(</code><i>P</i>&gt;<i>Q</i><code>)</code> is one of the letters <i>a<sub>i</sub></i> or <i>a<sub>j</sub></i> that comes later in the total order. If the two letters are the same, the value is that letter.</li>
+</ul>
+<p>It was also found that the values of the two expressions discovered must be equal. How many different total orders, among <i>n</i>! possible total orders, make the values of the two expressions equal?</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, each in the following format.</p>
+<blockquote><i>n</i> <i>a</i><sub>1</sub><i>a</i><sub>2</sub>...<i>a<sub>n</sub></i> <i>S</i> <i>T</i></blockquote>
+<p>Each dataset consists of four lines. The first line contains <i>n</i> (1 ≤ <i>n</i> ≤ 16), the number of different capital Roman letters corresponding to Icpcan characters. The second line contains <i>n</i> distinct capital Roman letters without any spaces. The third and the fourth lines contain two discovered expressions <i>S</i> and <i>T</i>, respectively. Both <i>S</i> and <i>T</i> conform to the grammar given above and neither of them has more than 100 characters.</p>
+<p>The end of the input is indicated by a line containing a zero. The number of datasets does not exceed 50.</p></section>
+<section data-kind="output"><p>For each dataset, output a single line containing the number of different total orders making the values of the two expressions equal.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+CIP
+((I&lt;C)&gt;(P&lt;C))
+(P&gt;C)
+2
+AB
+(A&lt;B)
+(A&gt;B)
+3
+ANY
+((A&lt;N)&lt;Y)
+((N&lt;Y)&lt;((A&lt;A)&lt;N))
+6
+ANSWER
+A
+((E&gt;(A&gt;((E&lt;W)&gt;(N&lt;S))))&gt;(A&lt;W))
+0
+</pre>
+<pre data-kind="sample-output">1
+0
+6
+300
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2020 Japan Domestic Contest D번</p></section>
+</article>

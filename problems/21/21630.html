@@ -1,0 +1,50 @@
+<article data-problem-id="21630" data-locale="en">
+<h1 data-kind="title">21630. Boring Lesson</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Ildar is attending a boring online lesson. In order to do something, he transforms strings. Initially, he has a string $s$. Ildar wants to get a string $t$ from the string $s$ in minimum number of steps. In one step he can:</p>
+<ul>
+<li>Remove a character from any position.</li>
+<li>Insert any character to any position. I.e. before the first character, between two adjacent characters, or after the last character.</li>
+<li>Replace character at any position with any other character.</li>
+</ul>
+<p>The minimum number of such steps needed to transform string $s$ into string $t$ is also known as <em>edit distance</em> between $s$ and $t$.</p>
+<p>Ildar has $n$ favorite strings $w_i$. Consider sequence of strings that would occur during the transformation: $s = x_1$, $x_2$, \dots, $x_{m - 1}$, $x_m = t$. Ildar wants as many of $w_i$ as possible to appear in the set $\{x_1, x_2, \dots, x_m\}$. Help Ildar to find out what is the minimum number of steps needed to transform $s$ to $t$, and what is the maximum number of $w_i$ that can appear during this process, also print these strings.</p></section>
+<section data-kind="input"><p>The first line of input contains the string $s$.</p>
+<p>The second line of input contains the string $t$.</p>
+<p>The third line contains a single integer $n$ ($0 \le n \le 1\,000$). The following $n$ lines contain strings $w_i$.</p>
+<p>All strings consist of lowercase English letters, are non-empty, their lengths don't exceed $10\,000$. The total length of all strings doesn't exceed $10\,000$. All strings are distinct, including $s \neq t$, $s \neq w_i$ and $t \neq w_i$.</p></section>
+<section data-kind="output"><p>Output two integers at the first line of output --- the minimum number of steps, needed to transform $s$ into $t$, and the maximum number of strings $w_i$ that can appear in the process of transformation.</p>
+<p>After that, output strings $w_i$ that can appear during the transformation, in the same order they would appear. If there are multiple correct answers, you can output any of them.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">cat
+dog
+4
+dot
+pot
+rat
+oat
+</pre>
+<pre data-kind="sample-output">3 1
+dot
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">longlong
+double
+3
+doublon
+longleng
+dongle
+</pre>
+<pre data-kind="sample-output">6 2
+longleng
+dongle
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the second example one of correct transformations is the following:</p>
+<p>"longlong" $\rightarrow$ "<strong>longleng</strong>" $\rightarrow$ "dongleng" $\rightarrow$ "dongleg" $\rightarrow$ "<strong>dongle</strong>" $\rightarrow$ "donble" $\rightarrow$ "double"</p>
+<p>Ildar's favorite strings are highlighted.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia High School Programming Contest &gt; Russia High School Programming Contest 2020 J번</p></section>
+</article>

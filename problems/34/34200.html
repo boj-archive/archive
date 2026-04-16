@@ -1,0 +1,74 @@
+<article data-problem-id="34200" data-locale="ko">
+<h1 data-kind="title">34200. 장애물</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span></header>
+<section data-kind="description"><p>당신은 친구들과 함께 운동장에서 장애물 뛰기 놀이를 하고 있다. 놀이는 수직선 위의 위치 $0$에서 시작하며, 각 장애물은 왼쪽부터 차례로 $X_1 &lt; X_2 &lt; \dots &lt; X_N$ 에 놓여 있다. $X_1 ≥ 1$이다.</p>
+<p>당신의 목표는 수직선 위에 놓인 $N$개의 장애물을 모두 뛰어넘는 것이다. 이를 위해 당신은 다음과 같은 두 가지 행동을 할 수 있다:</p>
+<ul>
+<li>오른쪽으로 $1$만큼 걸어간다. 즉, 위치 $x$에서 시작했다면 $x + 1$에 도착한다.</li>
+<li>오른쪽으로 $2$만큼 점프한다. 즉, 위치 $x$에서 시작했다면 $x + 2$에 도착한다.</li>
+</ul>
+<p>장애물을 뛰어넘었다는 것은, 장애물을 점프로 넘어갔다는 것을 뜻한다. 다시 말해, 위치 $X_i$ 에 있는 장애물을 뛰어넘으려면 반드시 위치 $X_i − 1$에서 오른쪽으로 $2$만큼 점프해서 위치 $X_i + 1$에 도착해야 한다.</p>
+<p>예를 들어, 아래 그림과 같이 수직선 위의 위치 $2$, $5$, $11$에 장애물이 놓여 있다고 가정하자.</p>
+<p><img alt="" src="./assets/34200/fd528b66-d97e-4757-a83a-fab485f0d11a"/></p>
+<p>다음과 같은 방법들로 장애물을 모두 넘어갈 수 있다. 아래에서 $→$는 걷기, $⟹$는 점프를 의미한다.</p>
+<ul>
+<li>방법 $1$: $0 → 1 ⟹ 3 → 4 ⟹ 6 → 7 ⟹ 9 → 10 ⟹ 12$ ($8$회 이동, 장애물 $3$개 넘음)</li>
+</ul>
+<p><img alt="" src="./assets/34200/7a853c9b-d958-4882-b676-cd3153031d23"/></p>
+<ul>
+<li>방법 $2$: $0 → 1 ⟹ 3 → 4 ⟹ 6 ⟹ 8 ⟹ 10 ⟹ 12$ ($7$회 이동, 장애물 $3$개 넘음)</li>
+</ul>
+<p><img alt="" src="./assets/34200/c01fe5be-91fb-44f9-abac-b92fdde5ee7a"/></p>
+<p>하지만, 다음과 같은 방법들은 장애물을 모두 넘어갈 수 없다.</p>
+<ul>
+<li>방법 $3$: $0 ⟹ 2 ⟹ 4 ⟹ 6 ⟹ 8 ⟹ 10 ⟹ 12$ ($6$회 이동, 장애물 $2$개 넘음)</li>
+</ul>
+<p><img alt="" src="./assets/34200/43270cca-0c13-4198-8192-824e995c8832"/></p>
+<ul>
+<li>방법 $4$: $0 → 1 ⟹ 3 ⟹ 5 ⟹ 7 ⟹ 9 → 10 ⟹ 12$ ($7$회 이동, 장애물 $2$개 넘음)</li>
+</ul>
+<p><img alt="" src="./assets/34200/7277ac98-e343-4544-bce7-30dab0f13952"/></p>
+<ul>
+<li>방법 $5$: $0 → 1 ⟹ 3 → 4 → 5 ⟹ 7$ ($5$회 이동, 장애물 $1$개 넘음)</li>
+</ul>
+<p><img alt="" src="./assets/34200/76916cdb-8d01-4a1f-8bf6-cfe0a44872cb"/></p>
+<p>각 예시에서, <strong>이동 횟수</strong>는 걸어간 횟수와 점프한 횟수의 합이다. 이 예시에서, 방법 $2$가 최소 이동 횟수로 장애물을 모두 넘어갈 수 있는 최적의 방법이다.</p>
+<p>당신은 <strong>이동 횟수</strong>를 최소화하여 모든 장애물을 넘어가는 최적의 방법을 찾고자 한다. 단, 주어진 두 행동만으로 모든 장애물을 넘어가는 것이 불가능한 경우도 있다.</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 $N$이 주어진다.</p>
+<p>두 번째 줄에는 $N$개의 정수 $X_1 , X_2 , \cdots , X_N$이 공백을 사이에 두고 차례대로 주어진다.</p></section>
+<section data-kind="output"><p>모든 장애물을 넘어갈 수 없다면, <code>-1</code>을 출력한다.</p>
+<p>모든 장애물을 넘어갈 수 있다면, 모든 장애물을 넘기 위해 필요한 최소 이동 횟수를 출력한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>주어지는 모든 수는 정수이다.</li>
+<li>$1 ≤ N ≤ 250\, 000$</li>
+<li>$1 ≤ X_1 &lt; X_2 &lt; \dots &lt; X_N ≤ 250\, 000$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+2 5 11
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+7 20 25
+</pre>
+<pre data-kind="sample-output">14
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+1 4 5 8
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; 한국정보올림피아드 &gt; KOI 2025 2차대회 &gt; 초등부 1번</p><ul><li>문제를 만든 사람: kyo20111</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

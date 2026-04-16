@@ -1,0 +1,150 @@
+<article data-problem-id="10921" data-locale="ko">
+<h1 data-kind="title">10921. 팀들</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>0번 부터 N-1번까지 번호가 매겨진 학생 N명이 있다. 선생님은 학생들을 위해 날마다 하나 이상의 프로젝트들을 준비한다. 각 프로젝트는 정해진 날에 학생들끼리 모인 팀에 의해 해결되어야한다. 물론 프로젝트들은 서로 다른 난이도를 가질 수 있다. 선생님은 각 프로젝트 별로 난이도에 따라 맡을 팀의 크기를 정해놓았다.</p>
+<p>학생들마다 서로 들어갈 수 있는 팀의 크기가 다를 수 있다. 자세히 말하자면 i번 학생은 자신이 속하는 팀의 크기가 A[i]이상 B[i]이하가 되어야 한다. 각 날 별로 한 학생은 최대 하나의 팀에만 속할 수 있으며, 어떤 팀에도 속하지 않은 학생이 나올 수도 있다. 그리고 구성된 하나의 팀은 하나의 프로젝트만 맡는다.</p>
+<p>선생님은 이미 다음 Q일 동안의 프로젝트들을 계획해놓았다. 선생님의 계획이 성사되도록 학생들이 팀을 구성할 수 있을지 판단하는 프로그램을 작성하시오.</p>
+<p>N = 4명의 학생이 있고, Q = 2일 동안의 계획이 잡혀있다. 그리고 학생들이 속하는 팀 크기의 제한은 아래 표와 같다.</p>
+<table>
+<thead>
+<tr>
+<th>학생</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>A</th>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<th>B</th>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>첫째 날에는 M = 2개의 프로젝트가 계획 되어있다. 그리고 프로젝트를 해결하기 위해 정해놓은 팀의 크기는 K[0] = 1, K[1] = 3이다. 이 계획은 0번 학생이 팀의 크기가 1인 프로젝트에 참여 하고, 나머지 학생들이 팀의 크기가 3인 프로젝트에 참여하면 성사될 수 있다.</p>
+<p>둘째 날에도 M = 2개의 프로젝트가 계획되어 있으며, 프로젝트를 해결하기 위해 정해놓은 팀의 크기는 K[0] = 1, K[1] = 1이다. 크기가 1인 팀에 들어갈 수 있는 학생이 한 명 밖에 없으므로이 경우에는 계획이 성사될 수 없다.</p>
+<p>모든 학생에 대한 정보가 주어진다: N, A, B와 총 Q개의 날에 해당하는 정보가 주어지는데, 하루 에 하나씩이다. 각 정보는 그날 주어진 프로젝트의 수 M과 길이 M인 수열 K로 이루어지는데, K는 각 프로젝트에 필요한 팀의 크기를 저장하고 있다. 각각의 날마다, 여러분의 프로그램은 모든 팀을 구성할 수 있는지 여부를 리턴해야 한다.</p>
+<p>다음 함수 init 와 can을 구현해야 한다:</p>
+<ul>
+<li>init(N, A, B) — 그레이더는 맨 처음 이 함수를 정확히 한 번만 호출한다.
+	<ul>
+<li>N: 학생의 수.</li>
+<li>A: 길이가 N인 배열: A[i]는 학생 i가 들어갈 수 있는 최소의 팀 크기이다.</li>
+<li>B: 길이가 N인 배열: B[i]는 학생 i가 들어갈 수 있는 최대의 팀 크기이다.</li>
+<li>이 함수는 리턴 값이 없다.</li>
+<li>각 i = 0, ..., N-1 인 경우에 대하여 1 ≤ A[i] ≤ B[i] ≤ N이 만족된다.</li>
+</ul>
+</li>
+<li>can(M, K) — init을 일단 호출한 뒤, 그레이더는 이 함수를 차례로 Q번 연속으로 호출하는데, 각 날짜에 대해서 한번씩 호출한다.
+	<ul>
+<li>M: 이날 잡혀 있는 프로젝트의 수.</li>
+<li>K: 길이 M인 배열로, 각각의 프로젝트에 정해진 팀 크기.</li>
+<li>이 함수의 리턴값은 만약 모든 팀을 구성할 수 있다면 1이고, 그렇지 못하면 0이다.</li>
+<li>1 ≤ M ≤ N 을 만족하며, 각각 i = 0, ..., M-1에 대하여 1 ≤ K[i] ≤ N 이다. 모든 K[i] 값들의 총합은 N을 넘을 수 있다.</li>
+</ul>
+</li>
+</ul></section>
+<section data-kind="input"><ul>
+<li>1번 줄: N</li>
+<li>2번 ~ N+1번 줄: A[i] B[i]</li>
+<li>N+2번 줄: Q</li>
+<li>N+3 ~ N+Q+2번 줄: M K[0] K[1] … K[M - 1]</li>
+</ul></section>
+<section data-kind="output"><p>각 날짜에 대해서 can의 리턴값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+2 4
+1 2
+2 3
+2 3
+2
+2 1 3
+2 1 1
+</pre>
+<pre data-kind="sample-output">1
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2015 &gt; Day 1 3번</p><ul><li>문제의 오타를 찾은 사람: chan4928, onjo0127, yclock</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Teams</h1>
+<section data-kind="description"><p>There is a class of N students, numbered 0 through N-1. Every day the teacher of the class has some projects for the students. Each project has to be completed by a team of students within the same day. The projects may have various difficulty. For each project, the teacher knows the exact size of a team that should work on it.</p>
+<p>Different students may prefer different team sizes. More precisely, student can only be assigned to a team of size between A[i] and B[i] inclusive. On each day, a student may be assigned to at most one team. Some students might not be assigned to any teams. Each team will work on a single project.</p>
+<p>The teacher has already chosen the projects for each of the next Q days. For each of these days, determine whether it is possible to assign students to teams so that there is one team working on each project.</p>
+<p>Suppose there are N = 4 students and Q = 2 days. The students’ constraints on team sizes are given in the table below.</p>
+<table>
+<thead>
+<tr>
+<th>Student</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>A</th>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<th>B</th>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>On the first day there are M = 2 projects. The required team sizes are K[0] = 1 and K[1] = 3. These two teams can be formed by assigning student 0 to a team of size 1 and the remaining three students to a team of size 3.</p>
+<p>On the second day there are M = 2 projects again, but this time the required team sizes are K[0] = 1 and K[1] = 1. In this case it is not possible to form the teams, as there is only one student who can be in a team of size 1.</p>
+<p>You are given the description of allstudents: N, A, and B, as well as a sequence of Q questions — one about each day. Each question consists of the number M of projects on that day and a sequence K of length M containing the required team sizes. For each question, your program must return whether it is possible to form all the teams.</p>
+<p>You need to implement the functions init and can:</p>
+<ul>
+<li>init(N, A, B) — The grader will call this function first and exactly once.
+	<ul>
+<li>N: the number of students.</li>
+<li>A: an array of length N: A[i] is the minimum team size for student i.</li>
+<li>B: an array of length N: B[i] is the maximum team size for student i.</li>
+<li>The function has no return value.</li>
+<li>You may assume that 1 ≤ A[i] ≤ B[i] ≤ N for each i = 0, ..., N-1.</li>
+</ul>
+</li>
+<li>can(M, K) — After calling init once, the grader will call this function Q times in a row, once for each day.
+	<ul>
+<li>M: the number of projects for this day.</li>
+<li>K: an array of length M containing the required team size for each of these projects.</li>
+<li>The function should return 1 if it is possible to form all the required teams and 0 otherwise.</li>
+<li>You may assume that 1 ≤ M ≤ N, and that for each i = 0, ..., M-1 we have 1 ≤ K[i] ≤ N. Note that the sum of all K[i] may exceed N.</li>
+</ul>
+</li>
+</ul></section>
+<section data-kind="input"><ul>
+<li>line 1: N</li>
+<li>lines 2, …, N + 1: A[i] B[i]</li>
+<li>line N + 2: Q</li>
+<li>lines N + 3, …, N + Q + 2: M K[0] K[1] … K[M - 1]</li>
+</ul></section>
+<section data-kind="output"><p>For each question, prints the return value of can.</p></section>
+</section>
+</article>

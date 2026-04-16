@@ -1,0 +1,47 @@
+<article data-problem-id="1986" data-locale="ko">
+<h1 data-kind="title">1986. 체스</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>n×m 크기의 체스 판과, 상대팀의 Queen, Knight, Pawn의 위치가 주어져 있을 때, 안전한 칸이 몇 칸인지 세는 프로그램을 작성하시오. (안전한 칸이란 말은 그 곳에 자신의 말이 있어도 잡힐 가능성이 없다는 것이다.)</p>
+<p>참고로 Queen은 가로, 세로, 대각선으로 갈 수 있는 만큼 최대한 많이 이동을 할 수 있는데 만약 그 중간에 장애물이 있다면 이동을 할 수 없다. 그리고 Knight는 2×3 직사각형을 그렸을 때, 반대쪽 꼭짓점으로 이동을 할 수 있다. 아래 그림과 같은 8칸이 이에 해당한다.</p>
+<p><img alt="" src="./assets/1986/aa3e462e-61dc-4ae5-9df3-aceca800ee4c.png"/></p>
+<p>이때 Knight는 중간에 장애물이 있더라도 이동을 할 수 있다. 그리고 Pawn은 상대팀의 말은 잡을 수 없다고 하자(즉, 장애물의 역할만 한다는 것이다).</p>
+<p>예를 들어 다음과 같이 말이 배치가 되어 있다면 진하게 표시된 부분이 안전한 칸이 될 것이다. (K : Knight, Q : Queen, P : Pawn)</p>
+<p><img alt="" src="./assets/1986/498b09b9-1bae-41b5-b4f7-834fe5f08038.png"/></p></section>
+<section data-kind="input"><p>첫째 줄에는 체스 판의 크기 n과 m이 주어진다. (1 ≤ n, m ≤ 1000) 그리고 둘째 줄에는 Queen의 개수와 그 개수만큼의 Queen의 위치가 입력된다. 그리고 마찬가지로 셋째 줄에는 Knight의 개수와 위치, 넷째 줄에는 Pawn의 개수와 위치가 입력된다. 즉 둘째 줄, 셋째 줄, 넷째 줄은  k, r<sub>1</sub>, c<sub>1</sub>, r<sub>2</sub>, c<sub>2</sub>, ..., r<sub>k</sub>, c<sub>k</sub> 이 빈 칸을 사이에 두고 주어진다는 것이다. 여기서 r<sub>i</sub>는 i번째 말의 행 위치, c<sub>i</sub>는 i번째 말의 열 위치를 의미한다. 한 칸에는 하나의 말만 놓인다고 가정한다. Knight, Queen, Pawn의 개수는 각각 100을 넘지 않는 음이 아닌 정수이다.</p></section>
+<section data-kind="output"><p>첫째 줄에 n×m 체스판에 안전한 칸이 몇 칸인지 출력하시오.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 4
+2 1 4 2 4
+1 1 2
+1 2 3
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 3
+1 1 2
+1 1 1
+0
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; East Central North America Regional &gt; 2005 East Central Regional Contest D번</p><ul><li>빠진 조건을 찾은 사람: yukariko</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Queens, Knights and Pawns</h1>
+<section data-kind="description"><p>You all are familiar with the famous 8-queens problem which asks you to place 8 queens on a chess board so no two attack each other. In this problem, you will be given locations of queens and knights and pawns and asked to ﬁnd how many of the unoccupied squares on the board are not under attack from either a queen or a knight (or both). We’ll call such squares “safe” squares. Here, pawns will only serve as blockers and have no capturing ability. The board below has 6 safe squares. (The shaded squares are safe.)</p>
+<p><img alt="" src="./assets/1986/6af1f685-cdf9-4ab6-a865-786f5d67293a.png"/></p>
+<p>Recall that a knight moves to any unoccupied square that is on the opposite corner of a 2x3 rectangle from its current position; a queen moves to any square that is visible in any of the eight horizontal, vertical, and diagonal directions from the current position. Note that the movement of a queen can be blocked by another piece, while a knight’s movement can not.</p></section>
+<section data-kind="input"><p>There will be multiple test cases. Each test case will consist of 4 lines. The first line will contain two integers n and m, indicating the dimensions of the board, giving rows and columns, respectively. Neither integer will exceed 1000. The next three lines will each be of the form</p>
+<pre>
+k r<sub>1</sub> c<sub>1</sub> r<sub>2</sub> c<sub>2</sub> · · · r<sub>k</sub> c<sub>k</sub></pre>
+<p>indicating the location of the queens, knights and pawns, respectively. The numbering of the rows and columns will start at one. There will be no more than 100 of any one piece. Values of n = m = 0 indicate end of input.</p></section>
+<section data-kind="output"><p>Each test case should generate one line of the form</p>
+<pre>
+Board b has s safe squares.</pre>
+<p>where b is the number of the board (starting at one) and you supply the correct value for s</p></section>
+</section>
+</article>

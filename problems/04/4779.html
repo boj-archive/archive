@@ -1,0 +1,76 @@
+<article data-problem-id="4779" data-locale="ko">
+<h1 data-kind="title">4779. 칸토어 집합</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	칸토어 집합은 0과 1사이의 실수로 이루어진 집합으로, 구간 [0, 1]에서 시작해서 각 구간을 3등분하여 가운데 구간을 반복적으로 제외하는 방식으로 만든다.</p>
+<p>
+	전체 집합이 유한이라고 가정하고, 다음과 같은 과정을 통해서 칸토어 집합의 근사를 만들어보자.</p>
+<p>
+	1. -가 3<sup>N</sup>개 있는 문자열에서 시작한다.</p>
+<p>
+	2. 문자열을 3등분 한 뒤, 가운데 문자열을 공백으로 바꾼다. 이렇게 하면, 선(문자열) 2개가 남는다.</p>
+<p>
+	3. 이제 각 선(문자열)을 3등분 하고, 가운데 문자열을 공백으로 바꾼다. 이 과정은 모든 선의 길이가 1일때 까지 계속 한다.</p>
+<p>
+	예를 들어, N=3인 경우, 길이가 27인 문자열로 시작한다.</p>
+<pre>
+---------------------------</pre>
+<p>
+	여기서 가운데 문자열을 공백으로 바꾼다.</p>
+<pre>
+---------         ---------</pre>
+<p>
+	남은 두 선의 가운데 문자열을 공백으로 바꾼다.</p>
+<pre>
+---   ---         ---   ---</pre>
+<p>
+	한번 더</p>
+<pre>
+- -   - -         - -   - -</pre>
+<p>
+	모든 선의 길이가 1이면 멈춘다. N이 주어졌을 때, 마지막 과정이 끝난 후 결과를 출력하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>
+	입력을 여러 줄로 이루어져 있다. 각 줄에 N이 주어진다. 파일의 끝에서 입력을 멈춘다. N은 0보다 크거나 같고, 12보다 작거나 같은 정수이다.</p></section>
+<section data-kind="output"><p>
+	입력으로 주어진 N에 대해서, 해당하는 칸토어 집합의 근사를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">0
+1
+3
+2
+</pre>
+<pre data-kind="sample-output">-
+- -
+- -   - -         - -   - -
+- -   - -
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Atlantic Regional &gt; 2002 Mid-Atlantic Regional Programming Contest G번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Cantoring Along</h1>
+<section data-kind="description"><p>The Cantor set was discovered by Georg Cantor. It is one of the simpler fractals. It is the result of an infinite process, so for this program, printing an approximation of the whole set is enough.</p>
+<p>The following steps describe one way of obtaining the desired output for a given order Cantor set:</p>
+<ol>
+<li>Start with a string of dashes, with length 3<sup>order</sup></li>
+<li>Replace the middle third of the line of dashes with spaces. You are left with two lines of dashes at each end of the original string.</li>
+<li>Replace the middle third of each line of dashes with spaces. Repeat until the lines consist of a single dash.</li>
+</ol>
+<p>For example, if the order of approximation is 3, start with a string of 27 dashes:</p>
+<pre>
+---------------------------</pre>
+<p>Remove the middle third of the string:</p>
+<pre>
+---------         ---------</pre>
+<p>and remove the middle third of each piece:</p>
+<pre>
+---   ---         ---   ---</pre>
+<p>and again:</p>
+<pre>
+- -   - -         - -   - -</pre>
+<p>The process stops here, when the groups of dashes are all of length 1. You should not print the intermediate steps in your program. Only the ﬁnal result, given by the last line above, should be displayed.</p></section>
+<section data-kind="input"><p>Each line of input will be a single number between 0 and 12, inclusive, indicating the order of the approximation. The input stops when end-of-ﬁle is reached.</p></section>
+<section data-kind="output"><p>You must output the approximation of the Cantor set, followed by a newline. There is no whitespace before or after your Cantor set approximation. The only characters that should appear on your line are ‘-’ and ‘ ’. Each set is followed by a newline, but there should be no extra newlines in your output.</p></section>
+</section>
+</article>

@@ -1,0 +1,70 @@
+<article data-problem-id="30632" data-locale="en">
+<h1 data-kind="title">30632. Ещё одна $n$-мерная шоколадка</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Мама купила мальчику Васе $n$-мерную шоколадку, представляющую собой $n$-мерный куб, у которого длина каждой стороны равна $1$. У шоколадки намечено разделение на дольки. По $i$-му измерению ее можно разделить гиперплоскостями на $a_i$ равных частей. Таким образом, шоколадка делится суммарно на $a_1 \cdot a_2 \cdot a_3 \cdot \ldots \cdot a_n$ долек, у каждой дольки длина по $i$-му измерению равна $\frac{1}{a_i}$, соответственно объём каждой дольки равен $\frac{1}{a_1 a_2 \cdots a_n}$.</p>
+<p>Вася с друзьями хочет разрезать шоколадку, чтобы получилось хотя бы $k$ кусочков, при этом Вася хочет максимизировать объем наименьшего из них. Резать шоколадку можно только по местам соединения долек, причём каждый разрез должен проходить через всю шоколадку вдоль некоторой гиперплоскости, участвующей в образовании долек. Только сделав все разрезы, Вася разбирает шоколадку на кусочки.</p>
+<p>Более формально, Вася хочет выбрать числа $b_1, b_2, \dots, b_n$ ($1 \le b_i \le a_i$) --- количество частей на которые Вася разрежет шоколадку вдоль каждого измерения. Должно выполняться условие $b_1 \cdot b_2 \cdot \ldots \cdot b_n \ge k$, чтобы получить не менее $k$ кусочков после всех разрезаний. Можно заметить, что при оптимальном разрезании с такими параметрами, минимальный кусочек будет содержать $\lfloor \frac{a_1}{b_1} \rfloor \dotsm \lfloor \frac{a_n}{b_n} \rfloor$ долек, а его объём будет равен $\lfloor \frac{a_1}{b_1} \rfloor \dotsm \lfloor \frac{a_n}{b_n} \rfloor \cdot \frac{1}{a_1 a_2 \cdots a_n}$.</p>
+<p>Вася хочет получить максимальное возможное значение объема минимального кусочка, умноженного на $k$, то есть он хочет максимизировать число $\lfloor \frac{a_1}{b_1} \rfloor \dotsm \lfloor \frac{a_n}{b_n} \rfloor \cdot \frac{1}{a_1 a_2 \cdots a_n} \cdot k$. Помогите ему в этом.</p></section>
+<section data-kind="input"><p>В первой строке даны два целых числа $n$ и $k$ $(1 \le n \le 100$, $1 \le k \le 10^7)$ --- размерность шоколадки, и на сколько частей её нужно поделить.</p>
+<p>Во второй строке даны $n$ целых чисел $a_1,\ a_2,\ \dots,\ a_n$ $(1 \le a_i \le 10^7)$ --- количество кусочков, на которое размечена шоколадка вдоль каждого из измерений.</p></section>
+<section data-kind="output"><p>Выведите одно число --- максимальный возможный объём наименьшего из полученных кусочков, умноженный на $k$, с абсолютной или относительной погрешностью не более $10^{-9}$.</p>
+<p>Если при заданных ограничениях разрезать шоколадку хотя бы на $k$ кусочков невозможно, выведите $0$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 2
+5
+</pre>
+<pre data-kind="sample-output">0.8
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 6
+5 10
+</pre>
+<pre data-kind="sample-output">0.72
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 7
+4 4
+</pre>
+<pre data-kind="sample-output">0.875
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">2 3
+4 5
+</pre>
+<pre data-kind="sample-output">0.75
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">4 444
+57 179 239 2
+</pre>
+<pre data-kind="sample-output">0.97557326850704739751
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">2 5
+2 2
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>В первом примере одномерную шоколадку можно разделить так:</p>
+<p><img alt="" src="./assets/30632/5a9022ef-85c1-4f51-9c9c-506c8c125f67"/></p>
+<p>Тогда ответ будет $\frac{2}{5} \cdot 2 = 0.8$</p>
+<p>Во втором примере шоколадку можно разрезать следующим образом:</p>
+<p><img alt="" src="./assets/30632/079674be-f399-4aec-acd3-5368e2815c03"/></p>
+<p>Тогда ответ будет $\frac{2}{5} \cdot \frac{3}{10} \cdot 6 = 0.72$</p>
+<p>В третьем примере шоколадку можно разрезать следующим образом:</p>
+<p><img alt="" src="./assets/30632/1f510609-ba25-45db-8b9a-a018bab72a01"/></p>
+<p>Тогда ответ будет $\frac{2}{4} \cdot \frac{1}{4} \cdot 7 = 0.875$</p></section>
+<section data-kind="source"><p>Olympiad &gt; Moscow Open Olympiad in Informatics &gt; Moscow Open Olympiad in Informatics 2022-23 &gt; Day 1 Tetris번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

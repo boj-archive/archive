@@ -1,0 +1,47 @@
+<article data-problem-id="3599" data-locale="en">
+<h1 data-kind="title">3599. Formula</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="64" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Nick is a mathematician and his speciality is Boolean logic, especially repetition-free functions. The Boolean function is repetition-free if it can be represented as a repetition-free formula. Formula is repetition-free if each variable occurs in the formula only once.</p>
+<p>Let us fix the syntax of considered logical formulae:</p>
+<ul>
+<li>Variables — letters from ‘<code>a</code>’ to ‘<code>k</code>’;</li>
+<li>Parentheses — if <em>E</em> is a formula, then (<em>E</em>) is another;</li>
+<li>Negation — ¬<em>E</em> is a formula for any formula E;</li>
+<li>Conjunction — <em>E</em><sub>1</sub> ∧ <em>E</em><sub>2</sub> ∧ · · · ∧ <em>E<sub>n</sub></em>.</li>
+<li>Disjunction — <em>E</em><sub>1</sub> ∨ <em>E</em><sub>2</sub> ∨ · · · ∨ <em>E<sub>n</sub></em>.</li>
+</ul>
+<p>The operations are listed from the highest priority to the lowest.</p>
+<p>The problem is to represent given Boolean function by a repetition-free formula.</p></section>
+<section data-kind="input"><p>The only line of input contains the Boolean function represented as a string consisting of characters ‘<code>a</code>’..‘<code>k</code>’, ‘<code>(</code>’, ‘<code>)</code>’, ‘<code> </code>’, ‘<code>&amp;</code>’ and ‘<code>|</code>’. The last three tokens stand for ¬, ∧ and ∨ respectively. Tokens can be separated by an arbitrary number of spaces. The line contains 1 000 characters at most. The formula in the file is syntactically correct.</p></section>
+<section data-kind="output"><p>The first line of the output file must contain “Yes” if function is repetition-free and “No” otherwise.</p>
+<p>In the former case the following line must contain the repetition-free formula for given Boolean function in the same format as in the input file. The line must contain no more than 1 000 characters.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">(a | b) &amp; (a | c)
+</pre>
+<pre data-kind="sample-output">Yes
+a | b &amp; c
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">d&amp;~d
+</pre>
+<pre data-kind="sample-output">No
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">d &amp; ~d | ~((a|~b) &amp; (a|c))
+</pre>
+<pre data-kind="sample-output">Yes
+~a&amp;(b|~c)
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">a &amp; b | ~ a &amp; ~b
+</pre>
+<pre data-kind="sample-output">No
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2007 F번</p></section>
+</article>

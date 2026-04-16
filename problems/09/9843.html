@@ -1,0 +1,77 @@
+<article data-problem-id="9843" data-locale="en">
+<h1 data-kind="title">9843. LVM</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are designing a virtual machine for a new programming language called Lombok. The Lombok Virtual Machine (LVM) runs an assembler-like machine code. It operates on a stack and a single register.</p>
+<p>In detail, the instructions work as follows:</p>
+<p><code><strong>PUSH x</strong></code>: This instruction pushes a given integer onto the stack. If the stack for example looks like this</p>
+<p><img alt="" src="./assets/9843/807b04d7-5112-49bb-b115-5ad2ad60873e"/></p>
+<p>and the machine executes the instruction <code>PUSH -11</code>, the stack looks like this afterwards:</p>
+<p><img alt="" src="./assets/9843/5b771af6-b666-477d-a9be-0267e6581c06"/></p>
+<p><strong><code>STORE</code></strong>: This instruction takes the topmost integer from the stack and stores it in the register. If the stack for example looks like this</p>
+<p><img alt="" src="./assets/9843/2e1194bb-e0cb-47b6-94ee-be221f80a006"/></p>
+<p>the register contains any integer, and the machine executes the instruction <code>STORE</code>, the stack looks like this afterwards:</p>
+<p><img alt="" src="./assets/9843/ee9f32c9-c87f-4599-82b7-084b5255ba96"/></p>
+<p>and the register contains the integer 3.</p>
+<p><code><strong>LOAD</strong></code>: This instruction copies the content of the register and pushes it onto the stack. If the register for example contains the integer 6, the stack looks like this</p>
+<p><img alt="" src="./assets/9843/6182cdcb-bf34-4a67-9c91-bca634e5703d"/></p>
+<p>and the machine executes the instruction <code>LOAD</code>, the stack looks like this afterwards</p>
+<p><img alt="" src="./assets/9843/fa833ca7-5ff7-4de8-b7aa-d1d341a652e8"/></p>
+<p>and the register still contains the integer 6.</p>
+<p><code><strong>PLUS</strong></code>: This instruction takes the two topmost integers from the stack, adds them, and pushes the resulting integer back onto the stack. If the stack for example looks like this</p>
+<p><img alt="" src="./assets/9843/cc19fa67-84b3-4439-a09e-95f543c0d715"/></p>
+<p>and the machine executes the instruction <code>PLUS</code>, the stack looks like this afterwards:</p>
+<p><img alt="" src="./assets/9843/04d36828-b42e-4a50-b878-af0eb67f97c1"/></p>
+<p><code><strong>TIMES</strong></code>: This instruction takes the two topmost integers from the stack, multiplies them, and pushes the resulting integer back onto the stack. If the stack for example looks like this</p>
+<p><img alt="" src="./assets/9843/ec1d7b6a-020b-4122-af5f-7ecfe652dab3"/></p>
+<p>and the machine executes the instruction <code>TIMES</code>, the stack looks like this afterwards:</p>
+<p><img alt="" src="./assets/9843/1f83d7ee-1f37-44d1-9dec-3660dbd47afe"/></p>
+<p><code><strong>IFZERO n</strong></code>: This instruction removes the topmost integer from the stack, and checks if it is equal to 0. If that is the case, it jumps to the n<sup>th</sup> instruction (start counting at 0). If not, the machine continues as usual with the next instruction. See example below.</p>
+<p><code><strong>DONE</strong></code>: Finally, the <code>DONE</code> instruction prints out the integer on top of the stack, and terminates the program regardless of the following instructions.</p>
+<p>Computation starts with the first instruction. Initially, the stack is empty and the register contains the number 0.</p></section>
+<section data-kind="input"><p>The first line of the input contains an integer n between 2 and 1000, indicating the number of instructions of the program. The following n lines contain the program instructions. Arguments are separated by a space character from the preceding instruction.</p></section>
+<section data-kind="output"><p>The output consists of a single integer, which is the result of the first DONE instruction encountered during execution.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">14
+PUSH 5
+STORE
+LOAD
+LOAD
+PUSH -1
+PLUS
+STORE
+LOAD
+IFZERO 13
+LOAD
+TIMES
+PUSH 0
+IFZERO 3
+DONE
+</pre>
+<pre data-kind="sample-output">120
+</pre>
+</div>
+</section>
+<section data-kind="hint"><pre>
+0: PUSH 5
+1: STORE
+2: LOAD
+3: LOAD
+4: PUSH -1
+5: PLUS
+6: STORE
+7: LOAD
+8: IFZERO 13
+9: LOAD
+10: TIMES
+11: PUSH 0
+12: IFZERO 3
+13: DONE</pre>
+<p>Note that the line numbers are added for illustration; they are not part of the program. After executing the first 8 instructions, the stack looks like this:</p>
+<p><img alt="" src="./assets/9843/68637669-1b7e-44e8-b304-7e3d9d71975e"/></p>
+<p>and the register contains the integer 4. The next instruction <code>IFZERO 12</code> removes the integer 4 from the stack. Since 4 is not equal to 0, the instructions <code>LOAD</code>, <code>TIMES</code> and <code>PUSH 0</code> are executed next, resulting in the stack:</p>
+<p><img alt="" src="./assets/9843/998d2b5b-900c-49c6-8cd8-e85102ba4992"/></p>
+<p>The next instruction <code>IFZERO 3</code> removes 0 from the stack and jumps to second <code>LOAD</code> instruction (address 3), since 0 is equal to 0. Eventually, this program computes 5 × 4 × 3 × 2 × 1 and prints out the resulting integer 120.</p>
+<p>You can assume that the given program is correct; there will be no infinite loops, and the program will never attempt to remove an integer from an empty stack. You can assume that the stack does not grow bigger than 100, that the argument of <code>PUSH</code> is an integer not smaller than −10000 and not larger than 10000, and that the argument of <code>ISZERO</code> is an integer not smaller than 0 and not larger than 1000.</p></section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (Singapore) &gt; NOI 2008 2번</p></section>
+</article>

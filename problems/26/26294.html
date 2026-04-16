@@ -1,0 +1,41 @@
+<article data-problem-id="26294" data-locale="pl">
+<h1 data-kind="title">26294. Brutalna Birtija</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="9" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Fakultet elektrotehnike i računarstva (lat. <em>Facultas electrotechnicae et rei computatoriae</em>), jedan je od najcjenjenijih i najorganiziranijih fakulteta Sveučilišta u Zagrebu. Prostire se kroz više od 38 000 četvornih metara, a čine ga zgrada A koju krase prostrane učionice opremeljene <s>modernim</s> računalima, zgrada B u kojoj su skriptarnica i aparati za kavu, zgrada C koju rijetki mogu savladati bez korištenja dizala, zgrada D koju krase predivni auditoriji te bijela i siva vijećnica, i konačno zgrada E koju krase birtije.</p>
+<p>Mladi Vito novopečeni je FER-ovac. Odgovorno dolazi na svako predavanje, ruku diže vješto i zna se da postat će nešto. Međutim, primijetio je da dobar dio njegovih kolega ipak ne razmišlja na taj način, te da većinu dana vise po birtijama. Dok on glavu razbija integralima, njegovi kolege nikako da se odluče u koju će birtiju otići. Toliko ih je puta u nevjerici promatrao da je uspio matematički modelirati njihovo ponašanje.</p>
+<p><strong>Vitina slutnja</strong>: Razgovor skupa studenata čiji je konačan cilj odabir lokacije za ispijanje alkoholnih pića možemo modelirati na sljedeći način:</p>
+<ul>
+<li>Najprije će barem jedan student snažno izraziti mišljenje oblika: “Buraz, birtija X je brutalna, ajmo tamo!”. Odnosno, neprazan podskup (dominantnih) studenata efektivno će uložti po jedan glas da se ide u specifičnu birtiju. Pritom, više od jednog studenta može uložiti glas za odlazak u istu birtiju. Zanimljivo je da će svaka birtija dobiti barem jedan glas.</li>
+<li>Preostali će studenti, jedan po jedan, svoje mišljenje izraziti u obliku: “Ma meni ti je buraz u pravilu svejedno, al ak baš moram glasat, glasat ću za X.”. Pritom, svaki je od ovih studenata pod pritiskom okoline, a način na koji glasa možemo modelirati probabilistički. Preciznije, student će za neku birtiju glasati s vjerojatnošću koja je jednaka broju dosadašnjih glasova za tu birtiju podijeljenom ukupnim brojem dosadašnjih glasova.</li>
+<li>Konačno, nakon što su svi studenti izrazili svoje mišljenje, grupa će posjetiti onu birtiju koja je dobila najviše glasova. Ako ima više takvih, odabrat će neku od njih s jednakom vjerojatnošću.</li>
+</ul>
+<p>Da bi se uvjerio u ispravnost svog modela, Vito je odlučio napisati program koji će na temelju broja studenata u grupi, broja birtija u E zgradi te glasova dominantnih studenata, odrediti za svaku birtiju koja je vjerojatnost da će grupa tamo završiti.</p>
+<p>Budući da je tek upisao FER, još se hrva s osnovama programiranja i zapeo je na učitavanju brojeva. Možete li mu pomoći?</p></section>
+<section data-kind="input"><p>U prvom je retku prirodan broj T (1 ≤ T ≤ 120), broj scenarija koje vaš program treba obraditi.</p>
+<p>Svaki je scenarij opisan dvama retcima.</p>
+<p>U prvom su retku scenarija prirodni brojevi n (1 ≤ n ≤ 5) i k (n ≤ k ≤ 50), koji redom predstavljaju broj birtija u E zgradi i ukupan broj studenata u grupi.</p>
+<p>U drugom retku scenarija je n prirodnih brojeva, pri čemu i-ti broj označava broj dominantnih studenata koji su glasali za i-tu birtiju. Suma svih brojeva u ovom retku bit će manja ili jednaka k.</p></section>
+<section data-kind="output"><p>Za svaki scenarij potrebno je ispisati n redaka koji sadrže vjerojatnost da će grupa otići u i-tu birtiju.</p>
+<p>Svaki redak potrebno je ispisati u obliku <code>birtija x: p %</code>, gdje je x redni broj birtije iz ulaza, a p decimalan broj zaokružen na <strong>točno</strong> dvije decimale nakon decimalne točke. Primijetite da se između broja p i znaka za postotak nalazi jedan znak razmaka.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+4 4
+1 1 1 1
+3 6
+3 1 1
+</pre>
+<pre data-kind="sample-output">birtija 1: 25.00 %
+birtija 2: 25.00 %
+birtija 3: 25.00 %
+birtija 4: 25.00 %
+birtija 1: 100.00 %
+birtija 2: 0.00 %
+birtija 3: 0.00 %
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>U prvom scenariju svaka je birtija dobila točno po jedan glas te su svi studenti u grupi dominantni. Dakle, grupa će u svaku od birtija otići s jednakom vjerojatnošću od 25%.</p>
+<p>U drugom scenariju će jedini student koji nije dominantan odabrati prvu birtiju s vjerojatnošću 3/5, dok če drugu, odnosno treću birtiju odabrati s vjerojatnošću 1/5. Ipak, neovisno o tome što taj student odabere, birtija pod brojem 1 će na kraju imati najveći broj glasova.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; The Croatian Programming Contest &gt; CPC 2022 B번</p></section>
+</article>

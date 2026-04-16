@@ -1,0 +1,109 @@
+<article data-problem-id="3991" data-locale="ko">
+<h1 data-kind="title">3991. 한번 쏘면 멈출 수 없어</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>은기는 모바일 게임 개발자이다. 이번에 은기가 만드는 게임은 Chain Shot! 게임 (SameGame, Jawbreaker, Bubble Shot, ... 으로도 알려져 있다)을 응용한 "한번 쏘면 멈출 수 없어" 이다.</p>
+<p>게임은 직사각형 게임판에서 진행되며, 각 칸에는 색칠된 구슬이 채워져 있다. 플레이어는 각 턴마다 같은 색으로 이루어진 인접한 구슬 그룹을 선택한다. 선택한 구슬은 모두 게임판에서 제거된다. 구슬이 떠있는 경우에는 모두 바닥으로 떨어지게 되고, 빈 열은 제거된다.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/3991/ec300a1d-0596-4f96-9f0d-498eaba0c2b4"/></td>
+<td><img alt="" src="./assets/3991/a6b273c6-d016-4e94-a2ba-299bcf85ccd9"/></td>
+<td><img alt="" src="./assets/3991/c473b55d-498d-45e4-a270-f206cb82eed8"/></td>
+<td><img alt="" src="./assets/3991/212ac9aa-8a84-4e05-96c3-1e850b31ff3c"/></td>
+</tr>
+</tbody>
+
+<tr>
+<th>선택한 그룹</th>
+<th>바닥으로 떨어지는 구슬</th>
+<th>빈 열</th>
+<th>최종 상태</th>
+</tr>
+
+</table>
+<p>각 턴마다 플레이어가 얻는 점수는 그룹을 구성하는 구슬 개수의 제곱이다. 예를 들어, 위의 그림에서 플레이어는 49점을 받게 된다.</p>
+<p>게임판에 구슬이 모두 없어지면 게임은 끝나게 되고, 플레이어의 점수는 각 턴마다 얻은 점수의 합이 된다.</p>
+<p>레벨의 설계도는 게임판의 크기와 각 구슬 색상의 수로 이루어져 있다.</p>
+<p>레벨의 설계도가 주어졌을 때, 설계도로 만들 수 있는 레벨 중 얻을 수 있는 점수가 가장 높은 것을 구하는 프로그램을 작성하시오. </p></section>
+<section data-kind="input"><p>입력으로 레벨의 설계도가 주어진다.</p>
+<p>첫째 줄에는 게임판의 행의 수 h와 열의 수 w, 색상의 수 c가 주어진다. (1 ≤ h, w ≤ 10, 1 ≤ c ≤ 9)</p>
+<p>둘째 줄에는 c개의 양의 정수가 주어지며, 각 정수는 그 색상 구슬의 개수이다. 구슬 개수의 합은 h·w가 된다.</p></section>
+<section data-kind="output"><p>만든 게임판을 출력한다. 첫 번째 색상은 1, 두 번째 색상은 2, ... 로 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 5 3
+4 4 7
+</pre>
+<pre data-kind="sample-output">31233
+12211
+33233
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>최대 81점을 얻을 수 있다. </p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/3991/cf3b5970-1d9b-4585-944c-1911b9cfc9e8"/></td>
+<td><img alt="" src="./assets/3991/431a2d61-ed30-48c7-abf2-20e40ebfc0ae"/></td>
+<td><img alt="" src="./assets/3991/371d7a8c-18f1-4124-a965-a75bdeff11d5"/></td>
+</tr>
+</tbody>
+
+<tr>
+<th>16점</th>
+<th>16점</th>
+<th>49점</th>
+</tr>
+
+</table></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 2012 A번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Addictive Bubbles</h1>
+<section data-kind="description"><p>Alice is a mobile game developer. She writes a new port of the Chain Shot! game (also known as SameGame, Jawbreaker, Bubble Shot, etc) called Addictive Bubbles.</p>
+<p>The game is played on a rectangular board ﬁlled with color bubbles. On each turn player selects a group of adjacent bubbles of the same color. Selected bubbles are removed from the board. Bubbles that are no longer supported fall down. If there are empty columns, they are removed.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/3991/ec300a1d-0596-4f96-9f0d-498eaba0c2b4"/></td>
+<td><img alt="" src="./assets/3991/a6b273c6-d016-4e94-a2ba-299bcf85ccd9"/></td>
+<td><img alt="" src="./assets/3991/c473b55d-498d-45e4-a270-f206cb82eed8"/></td>
+<td><img alt="" src="./assets/3991/212ac9aa-8a84-4e05-96c3-1e850b31ff3c"/></td>
+</tr>
+</tbody>
+
+<tr>
+<th>Selected group</th>
+<th>Not supported bubbles</th>
+<th>Empty columns</th>
+<th>Final state</th>
+</tr>
+
+</table>
+<p>The number of points scored by the move is a square of the number of bubbles in the selected group. For the sample turn shown on the ﬁgure, 49 points are scored.</p>
+<p>Turns are repeated until the board is empty. The total number of points is the sum of points scored on each turn.</p>
+<p>The blueprint of the level consists of board dimensions and the number of bubbles of each color.</p>
+<p>Your task is to help Alice write a bonus level generator. Given the blueprint, generator must produce a level that allows a skillful player to score the maximum possible number of points compared to all levels with the same blueprint.</p></section>
+<section data-kind="input"><p>The input ﬁle contains the blueprint.</p>
+<p>The ﬁrst line of the input ﬁle contains three positive integers h, w and c — number of rows and columns of the board, and the number of colors (1 ≤ h, w ≤ 10; 1 ≤ c ≤ 9).</p>
+<p>The second line of the input ﬁle contains c positive integer numbers — the number of bubbles of each color. The total number of bubbles is h · w.</p></section>
+<section data-kind="output"><p>Output the designed level — a h×w matrix of characters. The bubbles of the ﬁrst color must be denoted by ‘1’, the second color — by ‘2’, etc.</p></section>
+<section data-kind="hint"><p>A sequence of turns, yielding the maximum possible number of points — 81:</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/3991/cf3b5970-1d9b-4585-944c-1911b9cfc9e8"/></td>
+<td><img alt="" src="./assets/3991/431a2d61-ed30-48c7-abf2-20e40ebfc0ae"/></td>
+<td><img alt="" src="./assets/3991/371d7a8c-18f1-4124-a965-a75bdeff11d5"/></td>
+</tr>
+</tbody>
+
+<tr>
+<th>16 points</th>
+<th>16 points</th>
+<th>49 points</th>
+</tr>
+
+</table></section>
+</section>
+</article>

@@ -1,0 +1,52 @@
+<article data-problem-id="10252" data-locale="ko">
+<h1 data-kind="title">10252. 그리드 그래프</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>m × n 직사각 그리드(rectangular grid)는, x-좌표의 범위가 0부터 n-1까지인 정수이고 y-좌표의 범위가 0부터 m-1까지 정수인 평면상의 점들에 대응하는 정점들을 가지고, 두 정점에 대응하는 두 점 사이의 거리가 1 일 때에만 그 둘을 잇는 에지가 있는 그래프다. 예를 들어, 4 × 6 직사각 그리드가 그림 1 에 있다. 이 그리드는 m개 행 각각에 n개의 정점이 있고, n개 열 각각에 m 개의 정점이 있다. 행 i와 열 j에 있는 정점을 (i,j)라고 나타낸다. 여기서 0 ≤ i ≤ m-1이고 0 ≤ j ≤ n-1이다.</p>
+<p>m × n 직사각 그리드의 모든 행 i ∈ {0, … , m-1}에 대하여 두 정점 (i, 0)과 (i, n-1)을 잇는 에지를 추가하고, 또한 모든 열 j ∈ {0, … , n-1} 에 대하여 두 정점 (0, j) 와 (m-1, j) 을 잇는 에지를 추가하면, 그림 2 에 보인 것과 같이 각 행은 길이 n인 사이클을 이루고 각 열은 길이 m인 사이클을 이루게 된다. 이렇게 만들어진 그래프를 종종 m × n 토로이드 그리드(toroidal grid) 라고 부르는데, 왜냐하면 이 그래프를 토러스(torus)에 에지가 교차하지 않도록 그릴 수 있기 때문이다.</p>
+<p><img alt="" src="./assets/10252/c15668fd-0f10-43c8-904a-841b9011022b.png"/></p>
+<p>주어진 m × n 토로이드 그리드에 대하여, 모든 정점을 정확히 한번씩 지나는 사이클을 찾는 프로그램을 작성하시오. 문제에서 요구하는 사이클은 그래프에 있는 서로 다른 mn개 정점들의 열 (v<sub>1</sub>, v<sub>2</sub>, … , v<sub>mn</sub>)로 나타낼 수 있는데, 이때 모든 k ∈ {1, … , mn-1}에 대하여 v<sub>k</sub>와 v<sub>k+1</sub>은 인접하며 또한 v<sub>mn</sub>과 v<sub>1</sub>도 인접하여야 한다.</p></section>
+<section data-kind="input"><p>표준입력에서 데이터를 읽는다. 입력은 T개의 의 테스트 데이터로 구성되어 있다. 입력의 첫째 줄에 입력 데이터의 개수를 나타내는 정수 T가 주어진다. 각 테스트 데이터는 두 정수 m과 n을 포함하는 한 줄로 구성되어 있는데, 입력 그래프가 m × n 토로이드 그리드임을 가리킨다. 여기서 3 ≤ m, n ≤ 100이다.</p></section>
+<section data-kind="output"><p>표준출력으로 데이터를 출력한다. 각 테스트 데이터에 대해, 출력의 첫째 줄에는 조건을 만족하는 해가 존재하는지 아닌지를 나타내는 정수를 출력해야 한다. 만약 해가 존재하면, 그 정수는 1 이어야 한다; 그렇지 않으면 -1 이다. 첫째 줄이 1 일 경우에만 추가로 문제에서 요구한 사이클의 정점 열(sequence)을 mn 개의 줄에 출력한다. 복수의 해가 가능하면, 그 중 임의의 하나를 출력하면 된다. 어떤 줄에도 공백 문자(빈칸이나 탭)는 허용되지 않는다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3 4
+3 3
+</pre>
+<pre data-kind="sample-output">1
+(0,0)
+(0,1)
+(1,1)
+(1,2)
+(0,2)
+(0,3)
+(1,3)
+(2,3)
+(2,2)
+(2,1)
+(2,0)
+(1,0)
+1
+(2,2)
+(2,0)
+(1,0)
+(0,0)
+(0,1)
+(0,2)
+(1,2)
+(1,1)
+(2,1)
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Daejeon Nationalwide Internet Competition 2014 C번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Grid Graphs</h1>
+<section data-kind="description"><p>The m × n rectangular grid is a graph whose vertices correspond to the points in the plane with x-coordinates being integers in the range 0, … , n-1 and y-coordinates being integers in the range 0, … , m-1, and two vertices are joined by an edge whenever the corresponding points are at unit distance apart. For example, a 4 × 6 rectangular grid is shown in Figure 1. The grid has n vertices appearing in each of m rows and m vertices in each of n columns. The vertex in row i and column j is denoted by (i, j), where 0 ≤ i ≤ m - 1 and 0 ≤ j ≤ n - 1.</p>
+<p>If we add an edge joining two vertices (i, 0) and (i, n-1) of the m × n rectangular grid for every row i ∈ {0, … , m-1} and moreover, add an edge between two vertices (0, j) and (m-1, j) for every column j ∈ {0, … , n-1}, then each row forms a cycle of length n and each column forms a cycle of length m, as illustrated in Figure 2. The resulting graph is often called an m × n toroidal grid, because it can be drawn on a torus without edge crossings.</p>
+<p><img alt="" src="./assets/10252/3a5b86b8-3027-4669-9b77-2f61218ec5e3.png"/></p>
+<p>Given an m × n toroidal grid, you are to write a program to find a cycle that visits every vertex exactly once. Here, the required cycle may be represented as a sequence, (v<sub>1</sub>, v<sub>2</sub>, … , v<sub>mn</sub>), of mn distinct vertices of the graph such that v<sub>k</sub> and v<sub>k+1</sub> are adjacent for all k ∈ {1, … , mn-1} and moreover, v<sub>mn</sub> and v<sub>1</sub> are adjacent.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case consists of a single line containing two integers, m and n, where 3 ≤ m, n ≤ 100, indicating that the input graph is an m × n toroidal grid.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. For each test case, the first line of the results must contain an integer indicating whether there exists a feasible solution. If yes, the integer must be 1; otherwise -1. If the first line is 1 and only 1, then it must be followed by mn lines, describing a sequence of vertices of the required cycle. In case multiple solutions are possible, just output any one of them. No whitespace characters (blanks and/or tabs) are allowed inside a line.</p></section>
+</section>
+</article>

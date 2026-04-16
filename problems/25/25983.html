@@ -1,0 +1,78 @@
+<article data-problem-id="25983" data-locale="en">
+<h1 data-kind="title">25983. Dimensional Debugging</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>After struggling with this <em>one</em> problem for <em>days</em>, you have had enough! You are determined to find the bug in your algorithm once and for all! To do so, you will start all over. From scratch. At least you are sure you know the correct answer in the most trivial case: the answer in $(0,0, \dots, 0)$ is $0$.</p>
+<p>You will re-solve the problem, which takes $k$ parameters, using $n$ simpler but slower algorithms. Each algorithm has two bounds for every parameter $i$ ($L_i$ and $H_i$). An algorithm is only fast enough to run on inputs $(x_1, \dots, x_k)$ where $x_i \leq H_i$ for all parameters $i$. You are confident the implementation of an algorithm is correct if you can verify its correctness at least once on an input $(x_1, \dots, x_k)$ where $x_i \geq L_i$ for all parameters $i$. To do so, you will need another algorithm that you already proved to be correct and can handle such large inputs, or your knowledge of the answer for $(0,0, \dots, 0)$.</p>
+<p>Given a list of algorithms and their bounds, find the number of algorithms you are sure are correctly implemented.</p>
+<p>As an example, consider the first sample case shown in Figure D.1 on the left. The first algorithm (red, bottom left) can be used to verify the correctness of the second (yellow, top left) and third (blue, bottom right) algorithms. No algorithm can be used to verify the correctness of the fourth algorithm (grey, top right).</p>
+<p><img alt="" src="./assets/25983/71afd59f-c3c9-4b08-99c4-6ae3de2362bf"/> <img alt="" src="./assets/25983/7d5d5c74-252a-4def-b8c5-b03f19959883"/></p>
+<p>Figure D.1: The algorithms to be tested in samples 1 and 2, respectively. The boxes indicate the parameters where an algorithm must be tested, while the lighter background indicates the region where an algorithm can be used to verify other algorithms.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with two integers $n$ and $k$ ($1\leq n\leq 1000$, $1\leq k\leq 10$), the number of algorithms to test and the number of parameters.</li>
+<li>Then follow $n$ pairs of lines:
+	<ul>
+<li>One line with $k$ integers $L_i, \dots, L_k$ ($0\leq L_i \leq 10^9$ for all $i$).</li>
+<li>One line with $k$ integers $H_1, \dots, H_k$ ($0\leq H_i \leq 10^9$ for all $i$).</li>
+</ul>
+</li>
+<li>It is guaranteed that $L_i \leq H_i$ for all $1 \leq i\leq k$.</li>
+</ul></section>
+<section data-kind="output"><p>Output the number of algorithms of which you can verify the correctness.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 2
+0 0
+4 3
+1 2
+4 6
+3 1
+7 2
+6 4
+8 5
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 2
+0 0
+4 3
+0 2
+5 5
+7 1
+8 2
+5 5
+8 6
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 1
+1
+10
+10
+100
+0
+1
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3 3
+0 0 1
+2 2 1
+1 0 0
+2 3 4
+0 1 0
+3 4 5
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2022 Preliminaries D번</p><ul><li>문제를 만든 사람: Ragnar Groot Koerkamp</li></ul></section>
+</article>

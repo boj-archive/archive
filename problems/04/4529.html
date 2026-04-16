@@ -1,0 +1,100 @@
+<article data-problem-id="4529" data-locale="en">
+<h1 data-kind="title">4529. Tribute (Editor)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>This problem is not about the greatest editor in the world; it is just a tribute.</p>
+<p>The Tenacious eDitor is an attempt to clone to power of a certain modal editor. However, it is notoriously bug-ridden. You've been asked to replace Kyle (who quit the devteam) and help with fixing some of the bugs.</p>
+<p>The main problem with the current release of td, as it is commonly referred to, is that it cannot differentiate between text on a line and commands. Whenever a user wants to type an x, the editor interprets it as a command to delete the last character. This is problematic. Thankfully, commands are case-sensitive, and each letter is at most a single command (sometimes uppercase, sometimes lowercase), so one can manage to write any given line of text as long as it's allowed to look like something written by a fourteen-year-old hacker wannabe.</p>
+<p>Editing occurs in an edit buffer, which starts out empty. The cursor in td rests in gaps, locations surrounding each printed character. When a non-command character is entered, the character is inserted to the right of the cursor's current location and the cursor moves to the gap to the right of the new character. (This is the standard behavior of most editors.) A line with no characters has a single gap. A line with a single printable character has two (one before and one after), a line with two printable characters has three, and so on.</p>
+<p>The currently-implemented commands are:</p>
+<table>
+<thead>
+<tr>
+<th>Command keys</th>
+<th>Result</th>
+<th>Cursor location after operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x</code></td>
+<td>Delete the character immediately to the left of the cursor</td>
+<td>One gap to the left</td>
+</tr>
+<tr>
+<td><code>K</code></td>
+<td>Delete all non-spaces to the left of the cursor, stopping at the first space encountered or the beginning of the line; if the previous character is a space, delete nothing</td>
+<td>The gap to the right of the "stop" character</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>Duplicate the character to the left of the cursor, inserting it to the right of the cursor</td>
+<td>The gap to the right of the duplicate character (one right)</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>Duplicate all non-spaces to the left of the cursor, stopping at the first space encountered or the beginning of the line and inserting them to the right of the cursor; if the previous character is a space, duplicate nothing</td>
+<td>The gap to the right of the rightmost duplicate character</td>
+</tr>
+<tr>
+<td><code>R</code></td>
+<td>Reverse all non-spaces to the left of the cursor, stopping at the first space encountered or the beginning of the line; if the previous character is a space, reverse nothing</td>
+<td>No change</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>Delete all characters to the left of the cursor</td>
+<td>Leftmost gap</td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td>Delete all characters to the right of the cursor</td>
+<td>No change</td>
+</tr>
+<tr>
+<td><code>h</code></td>
+<td>Move the cursor one gap to the left</td>
+<td>One gap to the left</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td>Move the cursor one gap to the right</td>
+<td>One gap to the right</td>
+</tr>
+<tr>
+<td><code>f</code></td>
+<td>Move the cursor to the first gap on the line</td>
+<td>Leftmost gap</td>
+</tr>
+<tr>
+<td><code>G</code></td>
+<td>Move the cursor to the last gap on the line</td>
+<td>Rightmost gap</td>
+</tr>
+<tr>
+<td>any non-command character</td>
+<td>Insert the character into the edit buffer to the right of the cursor</td>
+<td>One gap to the right</td>
+</tr>
+</tbody>
+</table>
+<p>For the purposes of this problem, the only characters are uppercase and lowercase characters, digits, and spaces.</p>
+<p>When a character is added internally to a line of text, all subsequent characters shift to the right (as in "insert mode"); when characters are deleted from anywhere other than the end of a line, all subsequent characters shift to the left.</p>
+<p>Any commands which cannot properly do anything (attempting to move past the first or last gap, deleting characters when none exist, and so on) do nothing. They do not show up as printed characters.</p>
+<p>Each line represents a different session of td; at the beginning of a new session, the edit buffer is empty.</p>
+<p>Given a series of keystrokes by a user, can you determine what text actually results if it were entered in the current version of td?</p></section>
+<section data-kind="input"><p>Input to this problem will begin with a line containing a single integer N (1 ≤ N ≤ 100) indicating the number of data sets.</p>
+<p>Each data set consists of a single line of characters, as defined above, with no leading or trailing whitespace. There are no less than 1 and no more than 100 characters per line. They represent the series of keystrokes entered by a user for a particular session of td.</p></section>
+<section data-kind="output"><p>For each data set, print the final state of the edit buffer from the sequence of characters entered, with a carat (^) at the location of the cursor.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+Deletex bigdeleteKduPc bigduPD esreverR midinhhdleGxx midelletehhhxGfmoo
+THis ratHer obnoXious line oF CHaraCters surPrisingly triggers no Commands
+</pre>
+<pre data-kind="sample-output">moo^elet duPP bigduPbigduP reverse middle midelete
+THis ratHer obnoXious line oF CHaraCters surPrisingly triggers no Commands^
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2008 South Central USA  Regional Programming Contest 9번</p></section>
+</article>

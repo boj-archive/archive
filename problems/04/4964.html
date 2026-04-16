@@ -1,0 +1,210 @@
+<article data-problem-id="4964" data-locale="ko">
+<h1 data-kind="title">4964. 단어 덧셈</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="40" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>단어 덧셈이란 905 + 125 = 1030과 같은 덧셈의 각 숫자를 알파벳으로 바꾼 것이다.</p>
+<p>9를 A로, 0을 C로, 5를 M으로, 1을 I로, 2를 B로, 0을 C로, 3을 P로 바꾸면 다음과 같이 된다.</p>
+<p>ACM + IBM = ICPC</p>
+<p>이렇게 905 + 125 = 1030의 경우에는 바꾸는 방법이 총 4가지가 있다.</p>
+<table>
+<thead>
+<tr>
+<th>방법</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>I</th>
+<th>M</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>방법 1</td>
+<td>9</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>방법 2</td>
+<td>9</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>방법 2</td>
+<td>9</td>
+<td>6</td>
+<td>0</td>
+<td>1</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr>
+<td>방법 2</td>
+<td>9</td>
+<td>7</td>
+<td>0</td>
+<td>1</td>
+<td>5</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p>단어 덧셈이 주어졌을 때, 이 단어 덧셈을 푸는 방법의 수를 구하는 프로그램을 작성하시오. 단, 다음 조건을 만족해야 한다.</p>
+<p>1. 덧셈의 각 항은 숫자 '0'-'9'로 이루어져 있다. 모든 숫자는 알파벳 'A'-Z'로 바뀌어져 있다.</p>
+<p>2. 한 알파벳은 하나의 숫자만을 나타낼 수 있다. 또, 어떤 숫자에 해당하는 알파벳은 반드시 하나 이어야 한다.</p>
+<p>3. 0을 제외한 숫자는 0으로 시작할 수 없다. 즉, 00이나 0123과 같은 경우는 허용하지 않는다.</p>
+<p> </p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 테스트 케이스의 마지막 줄에는 0이 주어진다.</p>
+<p>각 테스트 케이스는 첫째 줄에 단어의 개수 N이 주어지고, 그 다음 줄에는 단어 N개가 주어진다. 단어는 알파벳 'A'-'Z'로만 이루어져 있다.</p>
+<p>각 단어는 다음과 같은 방정식을 나타낸다.</p>
+<p>단어<sub>1</sub>+단어<sub>2</sub>+...+단어<sub>N-1</sub> = 단어<sub>N</sub></p>
+<p>N은 2보다 크고, 13보다 작다. 단어의 길이는 0보다 크고, 9보다 작다. 단어에 등장하는 서로 다른 알파벳의 개수는 0보다 크고, 11보다 작다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 단어 덧셈을 풀 수 있는 방법의 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+ACM
+IBM
+ICPC
+3
+GAME
+BEST
+GAMER
+4
+A
+B
+C
+AB
+3
+A
+B
+CD
+3
+ONE
+TWO
+THREE
+3
+TWO
+THREE
+FIVE
+3
+MOV
+POP
+DIV
+9
+A
+B
+C
+D
+E
+F
+G
+H
+IJ
+0
+</pre>
+<pre data-kind="sample-output">4
+1
+8
+30
+0
+0
+0
+40320
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2009 Japan Domestic Contest C번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: kazel</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Verbal Arithmetic</h1>
+<section data-kind="description"><p>Let's think about verbal arithmetic.</p>
+<p>The material of this puzzle is a summation of non-negative integers represented in a decimal format, for example, as follows.</p>
+<pre>
+    905 +  125 = 1030</pre>
+<p>In verbal arithmetic, every digit appearing in the equation is masked with an alphabetic character. A problem which has the above equation as one of its answers, for example, is the following.</p>
+<pre>
+    ACM + IBM = ICPC</pre>
+<p>Solving this puzzle means finding possible digit assignments to the alphabetic characters in the verbal equation.</p>
+<p>The rules of this puzzle are the following.</p>
+<ul>
+<li>Each integer in the equation is expressed in terms of one or more digits '0'-'9', but all the digits are masked with some alphabetic characters 'A'-'Z'.</li>
+<li>The same alphabetic character appearing in multiple places of the equation masks the same digit. Moreover, all appearances of the same digit are masked with a single alphabetic character. That is, different alphabetic characters mean different digits.</li>
+<li>The most significant digit must not be '0', except when a zero is expressed as a single digit '0'. That is, expressing numbers as "00" or "0123" is not permitted.</li>
+</ul>
+<p>There are 4 different digit assignments for the verbal equation above as shown in the following table.</p>
+<table>
+<thead>
+<tr>
+<th>Mask</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>I</th>
+<th>M</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case 1</td>
+<td>9</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Case 2</td>
+<td>9</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Case 2</td>
+<td>9</td>
+<td>6</td>
+<td>0</td>
+<td>1</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Case 2</td>
+<td>9</td>
+<td>7</td>
+<td>0</td>
+<td>1</td>
+<td>5</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>Your job is to write a program which solves this puzzle.</p></section>
+<section data-kind="input"><p>The input consists of a number of datasets. The end of the input is indicated by a line containing a zero.</p>
+<p>The number of datasets is no more than 100. Each dataset is formatted as follows.</p>
+<pre>N 
+STRING 1 
+STRING 2 
+... 
+STRING N 
+</pre>
+<p>The first line of a dataset contains an integer N which is the number of integers appearing in the equation. Each of the following N lines contains a string composed of uppercase alphabetic characters 'A'-'Z' which mean masked digits.</p>
+<p>Each dataset expresses the following equation.</p>
+<pre>STRING 1 + STRING 2 + ... + STRING N -1 = STRING N</pre>
+<p>The integer N is greater than 2 and less than 13. The length of STRING i is greater than 0 and less than 9. The number of different alphabetic characters appearing in each dataset is greater than 0 and less than 11.</p></section>
+<section data-kind="output"><p>For each dataset, output a single line containing the number of different digit assignments that satisfy the equation.</p>
+<p>The output must not contain any superfluous characters.</p></section>
+</section>
+</article>

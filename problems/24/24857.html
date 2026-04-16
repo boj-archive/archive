@@ -1,0 +1,65 @@
+<article data-problem-id="24857" data-locale="en">
+<h1 data-kind="title">24857. How Many Strings Are Less</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are given a set $D$ of $n$ strings and a string $s$. You need to find the number of strings in the set $D$ that are lexicographically less than $s$.</p>
+<p>The given string $s$ is modified $q$ times. Each modification is defined by a pair of an integer $k_i$ and a character $c_i$. Modification $(k_i, c_i)$ means that all characters of the string $s$, starting from $k_i$ and up to the end of the string, are replaced by the character $c_i$.</p>
+<p>For example, let the initial string $s$ be "<code>anatoly</code>", then the queries $(5, \mathtt{o})$, $(3,  \mathtt{b})$, $(7, \mathtt{x})$  change the string as follows:</p>
+<p>"<code>anatoly</code>" $\to$ "<code>anatooo</code>" $\to$ "<code>anbbbbb</code>" $\to$ "<code>anbbbbx</code>"</p>
+<p>After each modification of the string $s$, you need to output the number of strings of the set $D$ that are lexicographically less than $s$.</p></section>
+<section data-kind="input"><p>The first line contains two integers $n$ and $q$ --- the number of strings of the set $D$ and the number of modifications ($1 \le n, q \le 10^6$). </p>
+<p>The second line contains a string $s$ consisting of no more than $10^6$ lowercase Latin letters.</p>
+<p>The following $n$ lines contain the strings of the set $D$. Each string consists of lowercase Latin letters. The total length of the strings in $D$ does not exceed $10^6$.</p>
+<p>The following $q$ lines contain descriptions of modifications. The description consists of the integer $k_i$ and the lowercase letter of the English alphabet $c_i$, separated by a space ($1 \le k_i \le |s|$). </p></section>
+<section data-kind="output"><p>The first line of output must contain the number of strings of the set $D$ that are lexicographically less than the initial string $s$.</p>
+<p>Then output $q$ lines. In the $i$-th line, print the answer after the $i$-th modification.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 3
+anatoly
+boris
+anatooo
+anbbbbu
+anba
+5 o
+3 b
+7 x
+</pre>
+<pre data-kind="sample-output">0
+0
+2
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 5
+abcde
+buz
+ababa
+build
+a
+aba
+1 b
+3 z
+2 u
+4 z
+1 a
+</pre>
+<pre data-kind="sample-output">3
+3
+3
+4
+4
+1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first sample test, the string changes as follows:</p>
+<p>"<code>anatoly</code>" $\to$ "<code>anatooo</code>" $\to$ "<code>anbbbbb</code>" $\to$ "<code>anbbbbx</code>".</p>
+<ul>
+<li>Initial string "<code>anatoly</code>" is lexicographically less than all the strings of the set, so the answer to the problem is $0$.</li>
+<li>After the first modification, the string becomes "<code>anatooo</code>" and there is an equal string in the set, but the answer to the problem is still $0$, since it is not less than the current one.</li>
+<li>Then the string becomes  "<code>anbbbbb</code>", which is lexicographically greater than "<code>anatooo</code>" and "<code>anba</code>", but less than  "<code>anbbbbu</code>" and "<code>boris</code>", so the answer is $2$.</li>
+<li>After the last modification, the line will become "<code>anbbbbx</code>", which is lexicographically greater than "<code>anatooo</code>", "<code>anba</code>" and "<code>anbbbbu</code>", the answer is $3$.</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia Team High School Programming Contest &gt; Russia Team High School Programming Contest 2021 C번</p></section>
+</article>

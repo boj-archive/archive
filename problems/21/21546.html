@@ -1,0 +1,66 @@
+<article data-problem-id="21546" data-locale="en">
+<h1 data-kind="title">21546. Родные просторы</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Вы играете на смартфоне в игру &lt;&lt;Родные просторы&gt;&gt;, в которой управляющий Остап помогает помещику восстановить отцовский дом. Игра происходит следующим образом. </p>
+<p>Дана последовательность из $n$ кристаллов, расположенных в один ряд слева направо. Каждый кристалл относится к одному из $k$ видов, обозначенных первыми $k$ английскими буквами. Таким образом, последовательность кристаллов записывается строкой английских букв.</p>
+<p>За один ход игры можно удалить из последовательности один кристалл. Цель игрока --- получить в результате применения разрешенных видов удалений лексикографически минимально возможную строку.</p>
+<p>Разрешённые виды удаления кристаллов заданы таблицей $A$ размера $k\times k$ из нулей и единиц. Если $A_{ij}=1$, то разрешается удалить кристалл вида $j$, если непосредственно слева от него находится кристалл вида $i$. Данные действия можно выполнять в любом порядке.</p>
+<p>Напомним, что строка $x$ лексикографически меньше строки $y$, если выполнено одно из двух условий:</p>
+<ul>
+<li>существует такая позиция символа $m$, присутствующая в обеих строках, что до $m$-го символа строки совпадают, а $m$-й символ строки $x$ меньше $m$-го символа $y$,</li>
+<li>строка $x$ является строгим префиксом $y$ (то есть получается отбрасыванием одного или больше символов с конца строки $y$).</li>
+</ul></section>
+<section data-kind="input"><p>В первой строке даны два целых числа $k$ и $n$ ($1 \le k \le 26$, $1 \le n \le 500\,000$) --- количество видов кристаллов и длина исходной последовательности кристаллов.</p>
+<p>В следующих $k$ строках задана таблица $A$, $i$-я строка содержит ровно $k$ символов $0$ или $1$. Символ в $i$-й строке на $j$-й позиции равен $A_{ij}$.</p>
+<p>В последней строке записаны $n$ строчных английских букв, задающие исходную последовательность кристаллов. Гарантируется, что в строке встречаются только первые $k$ букв английского алфавита, $i$-я по счёту буква английского алфавита обозначает $i$-й вид кристаллов.</p></section>
+<section data-kind="output"><p>Выведите лексикографически минимальную строку, которую можно получить из исходной строки разрешёнными действиям.</p></section>
+<section data-kind="constraint"><ul>
+<li>$n \le 500\,000$</li>
+<li>$k \le 26$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 7
+010
+001
+100
+abacaba
+</pre>
+<pre data-kind="sample-output">aac
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 5
+010
+001
+100
+bcacb
+</pre>
+<pre data-kind="sample-output">bacb
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>В примерах из условия разрешены следующие виды удалений (удаляемый символ зачёркнут, символ непосредственно перед ним подчёркнут): <u><code>a</code></u><s><code>b</code></s>, <u><code>b</code></u><s><code>c</code></s>, <code><u>c</u><s>a</s></code>.</p>
+<p>Возможная последовательность удалений в первом примере:</p>
+<ul>
+<li><code>abacaba</code></li>
+<li><code>abac<u>a</u><s>b</s>a</code></li>
+<li><code>abacaa</code></li>
+<li><code>aba<u>c</u><s>a</s>a</code></li>
+<li><code>abaca</code></li>
+<li><code>aba<u>c</u><s>a</s></code></li>
+<li><code>abac</code></li>
+<li><code><u>a</u><s>b</s>ac</code></li>
+<li><code>aac</code></li>
+</ul>
+<p>Возможная последовательность удалений во втором примере:</p>
+<ul>
+<li><code>bcacb</code></li>
+<li><code><u>b</u><s>c</s>acb</code></li>
+<li><code>bacb</code></li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russian Olympiad in Informatics 2021 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

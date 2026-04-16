@@ -1,0 +1,82 @@
+<article data-problem-id="20965" data-locale="en">
+<h1 data-kind="title">20965. Minimum Cost Paths</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer John's pasture can be regarded as an $N\times M$ ($2\le N\le 10^9$, $2\le M\le 2\cdot 10^5$) 2D grid of square "cells" (picture a huge chessboard). The cell at the $x$-th row from the top and $y$-th column from the right is denoted by $(x,y)$ for each $x\in [1,N], y\in [1,M]$. Furthermore, for each $y\in [1,M]$, the $y$-th column is associated with the cost $c_y$ ($1\le c_y\le 10^9$).</p>
+<p>Bessie starts at the cell $(1,1)$. If she is currently located at the cell $(x,y)$, then she may perform one of the following actions:</p>
+<ul>
+<li>If $y&lt;M$, Bessie may move to the next column (increasing $y$ by one) for a cost of $x^2$.</li>
+<li>If $x&lt;N$, Bessie may move to the next row (increasing $x$ by one) for a cost of $c_y$.</li>
+</ul>
+<p>Given $Q$ ($1\le Q\le 2\cdot 10^5$) independent queries each of the form $(x_i,y_i)$ ($x_i\in [1,N], y_i\in [1,M]$), compute the minimum possible total cost for Bessie to move from $(1,1)$ to $(x_i,y_i)$.</p></section>
+<section data-kind="input"><p>The first line contains $N$ and $M$.</p>
+<p>The second line contains $M$ space-separated integers $c_1,c_2,\ldots,c_M$.</p>
+<p>The third line contains $Q$.</p>
+<p>The last $Q$ lines each contain two space-separated integers $x_i$ and $y_i$.</p></section>
+<section data-kind="output"><p>$Q$ lines, containing the answers for each query.</p>
+<p>Note that the large size of integers involved in this problem may require the use of 64-bit integer data types (e.g., a "long long" in C/C++).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 4
+1 100 100 20
+20
+1 1
+2 1
+3 1
+4 1
+5 1
+1 2
+2 2
+3 2
+4 2
+5 2
+1 3
+2 3
+3 3
+4 3
+5 3
+1 4
+2 4
+3 4
+4 4
+5 4
+</pre>
+<pre data-kind="sample-output">0
+1
+2
+3
+4
+1
+5
+11
+19
+29
+2
+9
+20
+35
+54
+3
+13
+29
+49
+69
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The output in grid format:</p>
+<pre>
+    1  2  3  4
+  *--*--*--*--*
+1 | 0| 1| 2| 3|
+  *--*--*--*--*
+2 | 1| 5| 9|13|
+  *--*--*--*--*
+3 | 2|11|20|29|
+  *--*--*--*--*
+4 | 3|19|35|49|
+  *--*--*--*--*
+5 | 4|29|54|69|
+  *--*--*--*--*
+</pre></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2020-2021 Season &gt; USACO 2021 January Contest &gt; Platinum 2번</p></section>
+</article>

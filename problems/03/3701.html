@@ -1,0 +1,88 @@
+<article data-problem-id="3701" data-locale="ko">
+<h1 data-kind="title">3701. 스도쿠 변형</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 매일 아침 신문에 나와있는 스도쿠 퍼즐을 풀면서 희망찬 아침을 시작한다. 어느 날, 퍼즐을 풀다보니 무엇인가 이상한 점을 눈치챘다. 풀고있는 퍼즐이 어제 풀었던 퍼즐을 90도 회전시킨 퍼즐이었기 때문이다. 상근이는 엄청난 배신감을 느꼈다. 물론 퍼즐을 풀기 시작할 때는 이 퍼즐이 어제 풀었던 퍼즐인지 알 수가 없다. 하지만, 점점 숫자를 채우다 보니 알게된 것이었다.</p>
+<p><img alt="" src="./assets/3701/768ed727-e5c1-41a7-841b-337d8bad7de9.png"/></p>
+<p>스도쿠 보드는 9×9개의 칸으로 이루어져 있다. 또, 3×3개의 칸은 3×3개의 구역(region)으로 묶여있다. 칸의 일부는 1과 9사이의 숫자로 채워져 있으며, 나머지 칸은 모두 비어있다. 퍼즐의 목표는 비어있는 칸을 1부터 9까지의 숫자로 채워서, 모든 행, 열, 구역에 1부터 9까지 숫자가 딱 한 번씩만 등장하게 하는 것이다. 올바른 스도쿠 퍼즐은 비어있는 칸을 채우는 방법이 항상 한 가지이다.</p>
+<p>상근이는 매우 분노해 매일 밤을 술로 지새웠다. 상근이는 더 이상 신문사의 횡포에 당할 수 없다고 생각했다. 그는 오늘 퍼즐이 어제 퍼즐을 간단한 연산을 통해 만든 것인지 아닌지를 확인해보려고 한다.</p>
+<p>허용되는 간단한 연산은 아래와 같다.</p>
+<ol>
+<li>퍼즐 전체를 시계방향이나 반시계방향으로 회전시킨다.</li>
+<li>3×9 크기의 열 세그먼트를 교환한다.</li>
+<li>9×3 크기의 행 세그먼트를 교환한다.</li>
+<li>행 또는 열 전체를 교환한다.    </li>
+<li>1부터 9까지 숫자로 이루어진 순열 f를 모든 칸에 적용한다. (즉, 모든 칸의 x를 f(x)로 바꾸는 것)</li>
+</ol>
+<p>위의 모든 연산은 스도쿠의 정답에 적용하며, 변환 전에 풀 수 있었던 스도쿠는 변환 후에도 풀 수 있다.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 N이 주어진다. (0 ≤ N ≤ 50)</p>
+<p>테스트 케이스의 처음 9개 줄은 어제 퍼즐의 정답이며, 다음 9개 줄은 오늘 퍼즐이다. 비어있는 칸은 0으로 주어진다.</p>
+<p>각 테스트 케이스의 사이에는 빈 줄이 하나씩 주어진다. 어제 퍼즐은 항상 올바른 스도쿠이며, 오늘 퍼즐의 정답도 항상 한 가지이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 오늘 퍼즐이 어제 퍼즐의 변형이면 Yes를 아니면 No를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+963174258
+178325649
+254689731
+821437596
+496852317
+735961824
+589713462
+317246985
+642598173
+060104050
+200000001
+008305600
+800407006
+006000300
+700901004
+500000002
+040508070
+007206900
+
+534678912
+672195348
+198342567
+859761423
+426853791
+713924856
+961537284
+287419635
+345286179
+010900605
+025060070
+870000902
+702050043
+000204000
+490010508
+107000056
+040080210
+208001090
+</pre>
+<pre data-kind="sample-output">Yes
+No
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2006 A번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Sudoku</h1>
+<section data-kind="description"><p><img alt="" src="./assets/3701/768ed727-e5c1-41a7-841b-337d8bad7de9.png"/>Oh no! Bill just realized that the sudoku puzzle he had spent the last ten minutes trying to solve essentially was last week’s puzzle, only rotated counterclockwise. How cheap! Couldn’t the magazine afford to make a new one every week? Of course, he had no way of knowing about this before he started to solve it, as the holes to fill with digits were other than last week. Nevertheless, realizing that this week’s puzzle was a simple derivative of last week’s certainly took the fun out of solving the rest of it.</p>
+<p>The sudoku board consists of 9×9 cells. These can be grouped into 3×3 regions of 3×3 cells each. Some of the cells are filled with a digit 1 through 9 while the rest of them are left empty. The aim of the game is to fill each empty cell with a digit 1 ... 9 so that every row, every column and every region contains each of the numbers 1 ... 9 exactly once. A proper sudoku puzzle always has exactly one solution.</p>
+<p>Help Bill avoid unpleasant surprises by creating a program that checks whether an unsolved sudoku puzzle is in fact derived from an earlier puzzle by simple operations.</p>
+<p>The allowed operations are:</p>
+<ol>
+<li>Rotating the entire puzzle clockwise or counterclockwise.</li>
+<li>Swapping two columns within a 3×9 column segment.</li>
+<li>Swapping two rows within a 9×3 row segment.</li>
+<li>Swapping entire row or column segments.</li>
+<li>Applying a permutation f of the digits 1 ... 9 to every cell (i.e. replace x by f(x) in every cell).</li>
+</ol>
+<p>An operation is considered being performed on the sudoku solution (rather than on the unsolved puzzle) and always guarantees that if the board before the transformation was a solution to a sudoku puzzle, it still is afterwards.</p></section>
+<section data-kind="input"><p>The input starts with the number of test cases 0 ≤ N ≤ 50 on a single line.</p>
+<p>Then for every test case follow nine lines describing last week’s puzzle solution, from top to bottom. Each line corresponds to a row in the puzzle and consists of nine digits (1 ... 9), describing the contents of the cell from left to right.</p>
+<p>Last week’s solution is followed by nine lines describing this week’s unsolved puzzle. Here, also, every line corresponds to a puzzle row and every digit (0 ... 9) describes the contents of a cell. 0 indicates that the cell is empty. The rows are presented ordered from top to bottom, and within each row, the cells are ordered from left to right.</p>
+<p>After every test case except the last one follows a blank line. Every unsolved puzzle is guaranteed to be uniquely solvable and last week’s solution is always a proper sudoku solution.</p></section>
+<section data-kind="output"><p>For every test case, output Yes if the sudoku puzzle can be derived from the given solved puzzle using the allowed operations, or No if this is not possible.</p></section>
+</section>
+</article>

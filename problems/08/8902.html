@@ -1,0 +1,169 @@
+<article data-problem-id="8902" data-locale="ko">
+<h1 data-kind="title">8902. 색상의 길이</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>자동차 여러 대가 그림 1과 같이 한 줄로 이동하고 있다. 각 자동차의 색상은 한 글자로 나타내며, 인접한 두 차 사이의 거리는 1이다. 그림 1에는 각 차의 위치도 적혀져 있다.</p>
+<p><img alt="" src="./assets/8902/d72070f4-0c2c-4592-98a3-84339060c9db.png"/></p>
+<p>그림 1. 도로를 이동하는 여러 가지 색상의 자동차</p>
+<p>각각의 색상 c에 대해서, location(c)는 색상 c로 색칠된 모든 차의 위치의 집합을 나타낸다. 색상의 길이 L(c)는 다음과 같이 정의한다.</p>
+<p>\(L(c) = max \left\{location(c)\right\} - min \left\{location(c)\right\}\)</p>
+<p>예를 들어, 그림 1에서 location(G) = {1,5,6}, location(Y) = {2,7}, location(B) = {3}, location(R) = {4,8}이 되고, 각 색상의 길이와 모든 길이의 합은 아래와 같다.</p>
+<table>
+<thead>
+<tr>
+<th>색상</th>
+<th>G</th>
+<th>Y</th>
+<th>B</th>
+<th>R</th>
+<th>합계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>L(c)</th>
+<td>5</td>
+<td>5</td>
+<td>0</td>
+<td>4</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<p>경주시의 거의 모든 도로는 적어도 500년 전에 건설되었다. 비가 온 이후에는 도로에 물 웅덩이가 많이 생기고, 여행객은 도로 상황이 좋지 않음을 오랜 기간 항의했다. 경주시는 문화재 보호에 더 집중하고 있기 때문에, 이번에 도로 하나만 수리를 하려고 한다. 이번에 고칠 도로는 4차선 도로이고, 각 방향으로 2차선 도로이다.</p>
+<p>수리를 하는 도중에 도로를 완전히 통제하면, 시민들의 불편은 매우 심해지게 된다. 따라서, 각 방향으로 한 차선씩 먼저 통제하고 수리를 하려고 한다. 수리되는 구간에서 도로는 1차선으로 좁아지게 되고, 2차선으로 이동하던 자동차는 1차선으로 합쳐져야 한다.</p>
+<p>예를 들어, 그림 2와 같이 두 차선이 그림 3과 같이 한 차선으로 합쳐지는 경우를 생각해보자. 같은 색 자동차를 구분하기 위해, 각 차에 숫자를 붙였다.</p>
+<p><img alt="" src="./assets/8902/9e2da338-ed1b-4a4e-b77d-815559093715.png"/></p>
+<p>그림 2. 차선이 합쳐지기 전에 두 차선을 이동하는 자동차</p>
+<p>그림 3은 한 차선으로 합쳐지는 두 시나리오를 나타낸다. 그림 3에서 볼 수 있듯이, 한 차선의 모든 차가 진입한 이후에 다른 차선의 차가 진입할 필요는 없다. 서로 번갈아가면서 한 차선으로 진입할 수 있다. 합쳐진 이후에도 자동차 사이의 거리는 1이다.</p>
+<p>합쳐진 이후 (시나리오 1):</p>
+<p><img alt="" src="./assets/8902/09f1acb4-1acb-4661-b773-1e1d8eced4b2.png"/></p>
+<p>합쳐진 이후 (시나리오 2):</p>
+<p><img alt="" src="./assets/8902/dca99b06-e335-4f7f-bdcf-2f121a521111.png"/></p>
+<p>그림 3. 한 차선으로 합쳐진 이후의 도로 상황 (두 가지)</p>
+<p>그림 3에 나온 각각의 시나리오에 대해서, 색상의 길이와 합을 구해보면 아래와 같다.</p>
+<table>
+<thead>
+<tr>
+<th>색상</th>
+<th>G</th>
+<th>Y</th>
+<th>B</th>
+<th>R</th>
+<th>합계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>L(c): 시나리오 1</th>
+<td>7</td>
+<td>3</td>
+<td>7</td>
+<td>2</td>
+<td>19</td>
+</tr>
+<tr>
+<th>L(c): 시나리오 2</th>
+<td>1</td>
+<td>7</td>
+<td>3</td>
+<td>1</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p>그림 3에 나와있는 방법 말고도 차선을 합치는 방법은 여러 가지가 있다.</p>
+<p>합쳐지기 전, 두 차선의 자동차 색상 정보가 주어진다. 이때, 색상의 길이의 합이 가장 최소가 되게 차선을 합치는 방법을 찾는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 T개의 테스트 케이스로 이루어져 있다. 첫째 줄에 테스트 케이스의 수 T가 주어진다. 각 테스트 케이스는 두 줄로 이루어져 있다. 첫째 줄에는 한 차선의 자동차 색상 정보가 주어지며, 둘째 줄에는 다른 차선의 자동차 색상 정보가 주어진다. 각 색상은 알파벳 대문자로 나타낸다. 즉, 색상의 개수는 26개이다. 한 차선에 있는 자동차의 수는 1보다 크거나 같으며, 5,000을 넘지 않는다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스 마다, 한 차선으로 합쳐진 이후의 색상 길이의 합의 최솟값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+AAABBCY
+ABBBCDEEY
+GBBY
+YRRGB
+</pre>
+<pre data-kind="sample-output">10
+12
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2011 C번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: shgmldbs</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Color Length</h1>
+<section data-kind="description"><p>Cars painted in different colors are moving in a row on the road as shown in Figure 1. The color of each car is represented by a single character and the distance of two adjacent cars is assumed to be 1. Figure 1 shows an example of such cars on the road. For convenience, the numbers in Figure 1 represent the locations of each car. </p>
+<p><img alt="" src="./assets/8902/d72070f4-0c2c-4592-98a3-84339060c9db.png"/></p>
+<p>Figure 1. Cars in different colors on the road </p>
+<p>For any color c, location(c) represents set of the locations of the cars painted in color c and color length L(c) is defined as follows: </p>
+<p>\(L(c) = max \left\{location(c)\right\} - min \left\{location(c)\right\}\)</p>
+<p>For example, according to Figure 1, location(G) = {1,5,6}, location(Y) = {2,7}, location(B) = {3}, and location(R) ={4, 8}. Hence the color length of each color and the sum of the color lengths are as follows. </p>
+<table>
+<thead>
+<tr>
+<th>Color</th>
+<th>G</th>
+<th>Y</th>
+<th>B</th>
+<th>R</th>
+<th>Sum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>L(c)</th>
+<td>5</td>
+<td>5</td>
+<td>0</td>
+<td>4</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<p>In Gyeongju City, almost all the roads including the main street of the city were constructed more than 500 years ago. The roads are so old that there are a lot of puddles after rain. Visitors have complained about the bad condition of the roads for many years. Due to the limited budget, the mayor of the city decided to repair firstly the main street of the city, which is a four-lane road, two lanes for each direction. </p>
+<p>However, since the main street is a backbone of the city, it should not be blocked completely while it is under repair, or it is expected that serious traffic jams will occur on almost all the other roads in the city. To allow cars to use the main street during the repair period, the city decided to block only two lanes, one lane for each direction. Hence, the cars in the two lanes for each direction should merge into a single lane before the blocked zone. </p>
+<p>For instance, as shown in Figure 2, cars in the two lanes merge into a single lane as shown in Figure 3. To differentiate the cars in the same color, a unique identifier is assigned to each car. </p>
+<p><img alt="" src="./assets/8902/9e2da338-ed1b-4a4e-b77d-815559093715.png"/></p>
+<p>Figure 2. Cars moving in two lanes before merging </p>
+<p>Figure 3 shows two different merging scenarios after merging the cars from the two lanes. As shown in Figure 3, cars in the two lanes do not necessarily merge one by one from each lane. The distance between two adjacent cars after merging is also assumed 1. </p>
+<p>After merging (Scenario 1): </p>
+<p><img alt="" src="./assets/8902/09f1acb4-1acb-4661-b773-1e1d8eced4b2.png"/></p>
+<p>After merging (Scenario 2): </p>
+<p><img alt="" src="./assets/8902/dca99b06-e335-4f7f-bdcf-2f121a521111.png"/></p>
+<p>Figure 3. Two different merging scenarios </p>
+<p>For each merging scenario shown in Figure 3, the color length for each color and the sum of the color lengths are as follows: </p>
+<table>
+<thead>
+<tr>
+<th>Color</th>
+<th>G</th>
+<th>Y</th>
+<th>B</th>
+<th>R</th>
+<th>Sum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>L(c): Scenario 1</th>
+<td>7</td>
+<td>3</td>
+<td>7</td>
+<td>2</td>
+<td>19</td>
+</tr>
+<tr>
+<th>L(c): Scenario 2</th>
+<td>1</td>
+<td>7</td>
+<td>3</td>
+<td>1</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p>As you can imagine, there are many different ways of merging other than the two examples shown in Figure 3. </p>
+<p>Given two character strings which represent the color information of the cars in the two lanes before merging, write a program to find the sum of color lengths obtained from the character string, which is the color information of cars after merging, such that the sum of color lengths is minimized. </p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case consists of two lines. In the first line, a character string of length n (1 ≤ n ≤ 5,000) that is the color information of the cars in one lane before merging is given. In the second line, a character string of length m (1 ≤ m ≤ 5,000) that is the color information of the cars in the other lane is given. Every color is represented as an uppercase letter in English, hence the number of colors is less than or equal to 26. </p></section>
+<section data-kind="output"><p>Your program is to read from standard input. Print exactly one line for each test case. The line should contain the sum of color lengths after merging the cars in the two lanes optimally as described above.</p></section>
+</section>
+</article>

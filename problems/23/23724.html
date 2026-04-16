@@ -1,0 +1,50 @@
+<article data-problem-id="23724" data-locale="en">
+<h1 data-kind="title">23724. Tree Transformation Puzzle</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Let's get started with a puzzle!</p>
+<p>First, you are given an arithmetic expression, which solely consists of integers, operator symbols <code>+</code> and <code>−</code>, and parentheses. <code>(4−1)−(2+3)−(5+6)</code> is an example of such an expression. As is well known, the structure of an arithmetic expression is naturally represented as a <em>tree</em>. For instance, the tree in Figure C-1 represents <code>(4−1)−(2+3)−(5+6)</code>.</p>
+<p><img alt="" src="./assets/23724/43a1c80f-8eb6-48da-965f-c8b9a74ab2fb"/></p>
+<p>Figure C-1: A tree representation of <code>(4−1)−(2+3)−(5+6)</code></p>
+<p>In the tree of the figure, each box is a leaf node labeled with an integer, and each circle is a non-leaf node labeled with an operator symbol <code>+</code> or <code>−</code>. The value of a leaf node labeled with an integer is that integer. The value of a node with an operator symbol <code>+</code> is the sum of the values of all of its child nodes. The value of a node with an operator symbol <code>−</code> is the value of its leftmost child node subtracted with the values of all the other child nodes. The value of the root node calculated in this manner is equal to the value of the given expression calculated with the usual rules of arithmetic, of course.</p>
+<p>For any trees representing arithmetic expressions given for this puzzle, the root nodes have three child nodes, and all the other non-leaf nodes have one parent and two child nodes. Therefore, every non-leaf node is directly connected to exactly three nodes.</p>
+<p>Let us think of transformation of the tree structure corresponding to the given arithmetic expression by applying either of the following operations on the entire tree or any of its subtrees arbitrarily many times.</p>
+<ul>
+<li>Swapping two child nodes of a non-leaf node.</li>
+<li>For the leftmost (or the rightmost) child node of the root, if it is a non-leaf, making it the new root of the tree and the old root node the rightmost (or the leftmost, respectively) child node of the new root.</li>
+</ul>
+<p>Unless explicitly stated above, these operations change neither the parent-child relationship between two nodes nor the left-to-right order among child nodes sharing the same parent.</p>
+<p>The new tree resulted from such operations represents a possibly different arithmetic expression having a possibly different value. The goal of this puzzle is to find the maximum possible value of such an expression through the operations described above applied arbitrarily many times.</p>
+<p>For example, by swapping the two child nodes of the leftmost non-leaf node in Figure C-1, which has an operator symbol <code>−</code>, you will have the tree in Figure C-2.</p>
+<p><img alt="" src="./assets/23724/f3b7b9c5-1b86-465c-9a18-485f7a28b064"/></p>
+<p>Figure C-2: The result of swapping the two leftmost leaf nodes</p>
+<p>And then by swapping the leftmost and the rightmost child nodes of the root in Figure C-2, you will have the tree in Figure C-3. The value of the original arithmetic expression <code>(4−1)−(2+3)−(5+6)</code> is −13, and those of the expressions represented by the two trees in Figures C-2 and C-3 are −19 and 9, respectively.</p>
+<p><img alt="" src="./assets/23724/d09e4db9-9852-4a14-a63b-9ec9b38a72a6"/></p>
+<p>Figure C-3: The result of swapping the leftmost and the rightmost nodes of the root</p>
+<p>In addition, by making the leftmost child node of the root in Figure C-3 the new root, and the original root the rightmost child node of the new root, you will have the tree in Figure C-4. The expression represented by this tree is <code>5+6+((2+3)−(1−4))</code> and its value is 19, which is the maximum value that can be taken in this case.</p>
+<p><img alt="" src="./assets/23724/4150dde1-63e9-45c2-91da-c76516043317"/></p>
+<p>Figure C-4: The result of making the leftmost non-leaf node the new root</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, each being a line containing a <em>root-expression</em> defined in the following.</p>
+<ul>
+<li>A root-expression is a character string that consists of three occurrences of <em>non-root-expression</em>s and either two plus (<code>+</code>) or two minus (<code>−</code>) signs delimiting the non-root-expressions.</li>
+<li>A non-root-expression is a single digit, denoting a single digit integer, or a character string consisting of two occurrences of non-root-expressions, a plus or minus sign delimiting them, and an open and a close parentheses enclosing them.</li>
+</ul>
+<p>Each dataset has at lease five characters (i.e. three digits and two signs). The total number of the characters in all the datasets in the input is at most 500,000. The depths of nested parentheses are no greater than 100.</p>
+<p>The end of the input is indicated by a line containing a minus one (−1).</p></section>
+<section data-kind="output"><p>For each dataset, output one line containing the answer of the puzzle.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2+3+4
+2-3-4
+((5-1)-1)-7-9
+(3+2)-(4-1)-(5+6)
+-1
+</pre>
+<pre data-kind="sample-output">9
+-1
+7
+19
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2021 Japan Domestic Contest C번</p></section>
+</article>

@@ -1,0 +1,89 @@
+<article data-problem-id="10756" data-locale="ko">
+<h1 data-kind="title">10756. 편식</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>병찬이는 친구 공찬이를 위해 맛있는 피자를 시켰다. 하지만 공찬이는 올리브를 싫어해서 피자를 잘라서 먹으려고 한다.</p>
+<p>병찬이가 갖고 온 피자는 볼록다각형 모양을 하고 있으며, 올리브는 피자 안에 박혀있다. 공찬이는 피자를 보다 편하게 자르기 위해 인접하지 않은 두 꼭짓점을 선택하여 그 두 꼭짓점을 잇는 직선을 따라 피자를 자른다. 공찬이는 잘린 피자의 두 조각 중 올리브가 없는 쪽을 선택해서 먹을 것이다. 다만, 공찬이가 자르는 직선 위에 올리브가 있는 경우 올리브가 두 갈래로 잘리므로 두 조각 모두 먹지 못한다.</p>
+<p><img alt="" src="./assets/10756/7603a4bb-cc8f-4407-b400-7b58fe311639.png"/></p>
+<p>이 그림은 첫 번째 예제의 피자 모양이다. 공찬이가 자른 흔적이 점선으로 남아있다.</p>
+<p>병찬이는 피자를 많이 먹지 않기 때문에 공찬이는 자신이 먹을 부분이 최대한 크게 피자를 자르려고 한다. 공찬이를 도와 얼마나 피자를 크게 자를 수 있는지 구하는 프로그램을 작성하여라.</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 피자의 꼭짓점의 수 N이 주어진다.</p>
+<p>두 번째 줄부터 N개의 줄에는 피자의 각 꼭짓점의 좌표 X<sub>i</sub>, Y<sub>i</sub>가 주어진다. 피자의 꼭짓점은 시계 반대 방향으로 주어진다. 피자에서 만들어지는 N개의 각들은 전부 180도보다 작다.</p>
+<p>N+2번째 줄에는 올리브의 수 M이 주어진다.</p>
+<p>N+3번째 줄부터 M개의 줄에는 올리브의 좌표 Xi, Yi가 주어진다. 올리브가 피자의 변 위에 있거나 피자 밖에 있는 경우는 존재하지 않으며, 올리브는 매우 작아서 점으로 간주해도 상관없다.</p></section>
+<section data-kind="output"><p>만약 공찬이가 피자를 어떻게 자르더라도 두 조각 모두 올리브가 있는 경우 0을 출력한다.</p>
+<p>그렇지 않은 경우 공찬이가 먹을 수 있는 피자의 최대 넓이를 2로 곱한 값을 출력한다. 잘 생각해보면, 답은 항상 정수임을 알 수 있다.</p></section>
+<section data-kind="constraint"><p>In all subtasks, the coordinates will be from the interval [-10<sup>9</sup>, 10<sup>9</sup>].</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+0 1
+3 0
+4 2
+2 3
+0 3
+3
+2 1
+3 1
+3 2
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6
+-3 3
+-3 -4
+-2 -5
+2 -5
+3 -4
+3 3
+7
+1 0
+0 -1
+0 -3
+2 0
+0 0
+0 2
+-1 0
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6
+0 3
+-1 2
+-1 -2
+0 -3
+1 -2
+1 2
+1
+0 0
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>예제 2 설명: 공찬이는 피자의 2번 점과 5번 점을 잇는 직선을 따라 피자를 자르면 된다.</p>
+<p>예제 3 설명: 공찬이는 피자의 1번 점과 3번 점을 잇는 직선을 따라 피자를 자르면 된다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2015 &gt; Croatian Olympiad in Informatics 2015 4번</p><ul><li>문제를 번역한 사람: functionx</li><li>문제의 오타를 찾은 사람: leehosu01, onjo0127</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">SIR</h1>
+<section data-kind="description"><p>Krešo has bought some delicious cheese with peppers, but Stjepan doesn’t really like peppers so he’s trying to cut a piece that doesn’t contain any peppers.</p>
+<p>Krešo’s cheese has the shape of a convex polygon, and each pepper is one point on the inside of the polygon. Stjepan cuts the cheese exactly once in such a way that he chooses two vertices of the polygon that are not adjacent and cuts along the line segment connecting them. Stjepan then takes the freshly cut part without any peppers (on the inside nor on the edges).</p>
+<p><img alt="" src="./assets/10756/7603a4bb-cc8f-4407-b400-7b58fe311639.png"/></p>
+<p>The image corresponds to the first sample test. The dotted line marks Stjepan’s cut.</p>
+<p>Write a programme that will determine whether Stjepan can cut a piece of cheese without any peppers. If he can, determine the maximum possible area of the piece of cheese without peppers that Stjepan can cut.</p></section>
+<section data-kind="input"><p>The first line of input contains the integer N – the number of vertices of the convex polygon representing the cheese.</p>
+<p>Each of the following N lines contains two integers X<sub>i</sub> and Y<sub>i</sub> – coordinates of the i<sup>th</sup> polygon vertex. The following line contains the integer M – the number of peppers. Each of the following M lines contains two integers X<sub>i</sub> and Y<sub>i</sub> – coordinates of the i<sup>th</sup> peppers.</p>
+<p>The polygon vertices are given in counter-clockwise order and form a convex polygon. None two adjacent edges are parallel.</p>
+<p>All peppers are located in different coordinates in the inside of the polygon (they will not be located on the edge or outside of the polygon).</p></section>
+<section data-kind="output"><p>The first and only line of output must contain an integer – twice the maximum possible area (the double area is always going to be an integer).</p>
+<p>If it isn’t possible to cut a piece of cheese without peppers in one move, output 0.</p></section>
+<section data-kind="hint"><p>Clarification of the second example: Stjepan cuts from vertex 2 to vertex 5.</p>
+<p>Clarification of the third example: Stjepan cuts from vertex 1 to vertex 3.</p></section>
+</section>
+</article>

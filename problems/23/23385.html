@@ -1,0 +1,57 @@
+<article data-problem-id="23385" data-locale="en">
+<h1 data-kind="title">23385. Kinking Cables</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You need to lay a cable to connect two computers with each other. This cable however has a very specific length and you need to use exactly the full length of the cable. Moreover, the cable cannot intersect itself and one part of the cable cannot be too close to another part. Can you connect the two computers with each other using the full length of the cable?</p>
+<p>The two computers are standing in an $n \times m$ rectangular two-dimensional room. Computer 1 is always positioned at $(0,0)$ (the upper left corner) and Computer 2 at $(n,m)$ (the lower right corner). The cable is specified by a sequence of marked points $p_1, p_2, \dots, p_s$. The path of the cable is then obtained by connecting the consecutive points of this sequence with (straight) line segments. The cable path should satisfy the following constraints:</p>
+<ul>
+<li>None of the line segments within the cable path should intersect.</li>
+<li>The marked points of the path should not be too close to each other: given a point $p_{i}$ there should be no other marked points strictly within a radius of 1 of $p_{i}$, except possibly $p_{i-1}$ and $p_{i+1}$ (the two consecutive points).</li>
+<li>The path should always start at $(0,0)$ and end at $(n,m)$.</li>
+<li>All points should lie somewhere in the $n \times m$ room.</li>
+</ul></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with two integers $n$ and $m$ ($2\leq n,m \leq 100$), the width and height of the room.</li>
+<li>One line with a floating-point number $\ell$ ($\sqrt{n^2 + m^2} \le \ell \le n\cdot m$), the length that the cable should have.</li>
+</ul></section>
+<section data-kind="output"><p>Output the number of points $k$ ($2 \le k \le 500$) that the cable path contains, followed by the $k$ points of the path, in their respective order. Each point consists of two floating-point numbers $x$ and $y$ $(0 \le x, y \le 100)$, the $x$- and $y$-coordinates of this point in the path.</p>
+<p>The total length of the path should be exactly $\ell$, up to a relative or absolute error of $10^{-6}$.</p>
+<p>If there are multiple valid solutions, you may output any one of them.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4
+5.0
+</pre>
+<pre data-kind="sample-output">2
+0 0
+3 4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 4
+7.0
+</pre>
+<pre data-kind="sample-output">3
+0 0
+3 0
+3 4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 5
+11.5
+</pre>
+<pre data-kind="sample-output">7
+0 0
+2 0
+2 1.75
+4 1.75
+4 1
+5 1
+5 5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2021 K번</p><p>Camp &gt; Petrozavodsk Programming Camp &gt; Winter 2022 &gt; Day 4: NCPC+BAPC+CTU 2021 Selection K번</p><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; The UK &amp; Ireland Programming Contest &gt; UKIEPC 2021 K번</p><ul><li>문제를 만든 사람: Boas Kluiving</li></ul></section>
+</article>

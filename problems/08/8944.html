@@ -1,0 +1,53 @@
+<article data-problem-id="8944" data-locale="ko">
+<h1 data-kind="title">8944. 이진 검색 트리 2</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>이진 검색 트리는 이진 트리이다. 트리는 비어있을 수도 있다. 비어있지 않은 경우에는 다음과 같은 특징을 가진다.</p>
+<ol>
+<li>모든 노드는 키를 가지고 있다. 두 노드가 같은 키를 가질 수 없다.</li>
+<li>비어있지 않은 왼쪽 서브 트리에 있는 모든 키는 그 서브 트리의 루트의 키보다 작다.</li>
+<li>비어있지 않은 오른쪽 서브 트리에 있는 모든 키는 그 서브 트리의 루트에 있는 키보다 크다.</li>
+<li>왼쪽 서브 트리와 오른쪽 서브 트리도 이진 검색 트리이다.</li>
+</ol>
+<p>아래 그림은 이진 검색 트리의 예이다.</p>
+<p><img alt="" src="./assets/8944/4d33d213-015c-415f-ac1f-14a6af285f8d.png"/></p>
+<p>이진 검색 트리 T에서 k가 키인 노드를 찾으려면, 먼저 루트에서 시작해야 한다. T가 비어있다면, T는 키를 가지고 있지 않기 때문에 검색은 실패한다. 비어있지 않은 경우에는 루트의 키와 k를 비교한다. 만약, k가 루트의 키와 같다면, 검색은 성공적으로 종료된다. k가 루트의 키보다 작은 경우에는 왼쪽 서브트리의 루트에서 검색을 시작한다. k가 루트의 키보드 큰 경우에는 오른쪽 서브 트리의 루트에서 검색을 시작한다. 같은 과정으로 T의 왼쪽 또는 오른쪽 서브 트리에서 검색을 수행한다.</p>
+<p>이진 검색 트리 T에 T에 존재하지 않는 새로운 키 k를 삽입하려면, 먼저 T에서 k를 찾아야 한다. T에는 k가 없기 때문에, 검색은 실패로 끝날 것이고, 실패로 끝난 그 위치에 새로운 키 k를 삽입한다. 예를 들어, 위의 그림 (a)에 80을 삽입하는 경우를 살펴보자. 먼저, 트리에서 80을 찾아야 한다. 검색은 실패로 끝나고, 마지막으로 검사한 키는 40이다. 80을 그 노드의 오른쪽 자식으로 삽입하면, 이진 검색트리는 (b)와 같아진다.</p>
+<p>이 문제에서는 1, 2, ..., N 총 N개의 키를 가지고 있는 이진 검색 트리를 이용한다. {1, 2, ..., N}의 순열 a<sub>1</sub>, a<sub>2</sub>, ..., a<sub>N</sub>에 대해서, a<sub>1</sub>, a<sub>2</sub>, ..., a<sub>N</sub>을 순서대로 비어있는 이진 검색 트리에 삽입한다면, 이진 검색 트리를 만들 수 있다. 예를 들어, 순열 2 1 4 3 5는 그림 (c)를 만들 수 있다. 또, 2 4 3 1 5도 같은 트리를 만든다. {1, 2, 3, 4, 5}의 순열 중에서 그림 (c)와 같은 이진 검색 트리를 만드는 순열의 개수는 8개이다.</p>
+<p>N과 순열 P가 주어졌을 때, 그 순열과 같은 이진 검색 트리를 만드는 순열의 개수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T (≤ 100)가 주어진다. 각 테스트 케이스의 첫째 줄에는 키의 수 N이 주어진다. (1 ≤ N ≤ 20) 다음 줄에는 길이가 N인 순열이 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 입력으로 주어진 순열과 같은 트리를 만드는 순열의 개수를 9,999,991로 나눈 나머지를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+5
+2 1 4 3 5
+4
+2 4 1 3
+12
+1 2 3 4 5 6 7 8 9 10 11 12
+</pre>
+<pre data-kind="sample-output">8
+3
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2010 E번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Binary Search Tree</h1>
+<section data-kind="description"><p>A binary search tree is a binary tree. It may be empty. If it is not empty, it satisfies the following properties:</p>
+<p>Every node has a key, and no two nodes have the same key.<br/>
+The keys in a nonempty left subtree must be smaller than the key in the root of the subtree.<br/>
+The keys in a nonempty right subtree must be larger than the key in the root of the subtree.<br/>
+The left and right subtrees are also binary search trees.</p>
+<p>Sample binary search trees are shown in Figure 1.</p>
+<p><img alt="" src="./assets/8944/4d33d213-015c-415f-ac1f-14a6af285f8d.png"/></p>
+<p>Figure 1. binary search trees</p>
+<p>To search for a node with a key k in a binary search tree T , we begin at the root. If T is empty, T contains no keys and the search is unsuccessful. Otherwise, we compare k with the key in root. If k equals root’s key, then the search terminates successfully. If k is less than root’s key, we search the left subtree of the root. If kis larger than root’s key, we search the right subtree of the root. In the same way, we can proceed the search in the left or right subree of T . </p>
+<p>To insert a new key k into a binary search tree T where k is different from those of existing keys in T , we first search the tree T . The search will be unsuccessful, then we insert the key at the point the search terminated. For instance, to insert a key 80 into the Figure 1(a), we first search the tree for 80. This search terminates unsuccessfully, and the last node examined has key 40. We insert a new node containing 80 as the right child of the node. The resulting search tree is shown in Figure 1(b).</p>
+<p>In this problem, we consider binary search trees with N keys 1, 2, ... , N . For a permutation a<sub>1</sub> a<sub>2</sub> ... a<sub>N</sub> of {1, 2, ... , N }, inserting a<sub>1</sub> a<sub>2</sub> ... a<sub>N</sub> successively into an initially empty binary search tree will produce a binary search tree. For instance, the permutation 2 1 4 3 5 will produce the tree in Figure 1(c). Also, 2 4 3 1 5 will produce the same tree. Actually, 8 permutations among all possible permutations of {1, 2, 3, 4, 5} will produce the same tree to the tree in Figure 1(c). </p>
+<p>We are interested in finding the number of permutations of {1, 2, … , N } such that all those permutations produce a binary search tree identical to the tree produced by a given permutation P . Given N and P , you are to write a program that calculates the number of permutations satisfying the above condition.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line. Each test case starts with a line containing an integer N representing the number of keys, 1 ≤ N ≤ 20 . In the next line, a permutation of length N is given. There is a single space between the integers representing keys in the permutation</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case as follows: Let B be the number of permutations that produce the binary search tree identical to the tree produced by the input permutation. Print B mod 9,999,991 for each test case. For example, if B = 20,000,000 , the output should be 18 for that test case.</p></section>
+</section>
+</article>

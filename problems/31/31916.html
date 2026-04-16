@@ -1,0 +1,41 @@
+<article data-problem-id="31916" data-locale="en">
+<h1 data-kind="title">31916. Meow</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In the CS club there's a new Pokemon, Meow2. Being passionate about trees, Meow2 has a rooted tree with $N$ nodes, labeled from $0$ to $N-1$. Node $0$ is the root of the tree, and every for every other node $i$ its father has a label smaller than $i$. Each node has an associated <em>value</em>, an integer between $1$ and $L$.</p>
+<p>Meow2 also has an array $S=[1,2,\dots ,L]$ of length $L$. He wants to know the number of occurrences of $S$ in the tree. More exactly, he wants to count the number of sequences $A_1,A_2,\dots ,A_L$​ such that the value associated with node $A_i=i$, and for each $1≤i&lt;L$ node $A_i$ is an ancestor of node $A_{i+1}$.</p>
+<p>Being an ever evolving Pokemon, Meow2 keeps changing the initial tree. He has a magical array of changes, $P$, of length $Q$. At each step $i$, $0≤i&lt;Q$, he changes the value of node $i\%N$ to $P_i$, $1≤P_i≤L$.</p>
+<p>Meow2 would like to know after each change the number of occurrences of $S$ in the tree, as defined above. If we denote by $ans_i$ the number of occurrences of $S$ after the $i$th change, you should find:</p>
+<ul>
+<li>$O=1 \times ans_0+2 \times ans_i+\dots +Q \times ans_{Q-1}$</li>
+</ul></section>
+<section data-kind="input"><p>The first line contains $3$ integers $N$, $L$ and $Q$.</p>
+<p>The second line contains an array $F$ of length $N-1$, where $F_i$ is the father of node $i$.</p>
+<p>The third line contains an array of length $N$, representing the initial values of the nodes.</p>
+<p>The next $Q$ lines contains an integer each, representing the changes made on the tree.</p></section>
+<section data-kind="output"><p>Output a single integer $O$ modulo $10^9+7$.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1≤N≤10^5$</li>
+<li>$1≤L≤N$</li>
+<li>$1≤Q≤2 \times 10^5$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 2 6
+0 1 0 3 0
+1 2 1 2 1 2
+2
+1
+2
+1
+2
+1
+</pre>
+<pre data-kind="sample-output">29
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The individual answers are: $0,0,1,1,2,2$</p>
+<p>Below you can see the tree after the first update</p>
+<p><img alt="" src="./assets/31916/8d0c1c18-cd52-4788-8564-5b17d87dcd7e"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Romanian IOI Selection &gt; Romanian IOI 2017 Selection #2 1번</p></section>
+</article>

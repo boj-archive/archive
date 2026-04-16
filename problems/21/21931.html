@@ -1,0 +1,56 @@
+<article data-problem-id="21931" data-locale="en">
+<h1 data-kind="title">21931. Solar Car</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Alice and Bob are playing a game of baggage delivery using a toy solar car. A number of poles are placed here and there in the game field.</p>
+<p>At the start of a game, the solar car is placed right next to a pole, and the same or another pole is marked as the destination. Bob chooses one of the poles and places the baggage there. Then, Alice plans a route of the car to pick up the baggage and deliver it to the marked destination. Alice chooses the shortest possible route and Bob should choose a pole to maximize the route length.</p>
+<p>The solar car can drive arbitrary routes but, as it has no battery cells, it would stop as soon as it gets into shadows. In this game, a point light source is located on the surface of the field, and thus the poles cast infinitely long shadows in the directions opposite to the light source location. The drive route should avoid any of these shadows.</p>
+<p>When the initial positions of the solar car and the destination are given, assuming that both players make the best choices, the length of the drive route is uniquely determined.</p>
+<p>Let us think of all the possible game configurations with given two sets of poles, one for the start positions of the solar car and the other for the destinations. When both the initial car position and the destination are to be chosen uniformly at random from the corresponding sets, what is the expected route length?</p>
+<p>Your task is to compute the expected value of the route length, given the set of the initial positions of the car and that of the destinations.</p></section>
+<section data-kind="input"><p>The input consists of a single test case of the following format.</p>
+<pre>
+n
+x<sub>1</sub> y<sub>1</sub>
+.
+.
+.
+x<sub>n</sub> y<sub>n</sub>
+p
+a<sub>1</sub> b<sub>1</sub> c<sub>1</sub> d<sub>1</sub>
+.
+.
+.
+a<sub>p</sub> b<sub>p</sub> c<sub>p</sub> d<sub>p</sub></pre>
+<p>Here, n is the number of poles (3 ≤ n ≤ 2000). The poles are numbered 1 through n and the i-th pole is placed at integer coordinates (x<sub>i</sub>, y<sub>i</sub>) (−1000 ≤ x<sub>i</sub> ≤ 1000, −1000 ≤ y<sub>i</sub> ≤ 1000). The point light is at (0, 0). Poles are not placed at (0, 0) nor in a shadow of another pole, and no two poles are placed at the same coordinates.</p>
+<p>p is the number of pairs of sets (1 ≤ p ≤ 10<sup>5</sup>). The i-th pair of sets is specified by four integers (a<sub>i</sub>, b<sub>i</sub>, c<sub>i</sub>, d<sub>i</sub>) (1 ≤ a<sub>i</sub> ≤ b<sub>i</sub> ≤ n, 1 ≤ c<sub>i</sub> ≤ d<sub>i</sub> ≤ n). Specifically, the solar car is initially placed at the j-th pole, with j chosen uniformly at random from {a<sub>i</sub>, . . . , b<sub>i</sub>}, and the destination pole is also chosen uniformly at random from {c<sub>i</sub>, . . . , d<sub>i</sub>}.</p></section>
+<section data-kind="output"><p>Output the answer for each pair of sets. Absolute or relative errors less than 10<sup>−7</sup> are permissible.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+7 0
+3 3
+0 7
+-3 3
+-7 0
+6
+1 1 3 3
+3 3 4 4
+1 1 5 5
+5 5 2 2
+2 2 4 4
+1 5 1 5
+</pre>
+<pre data-kind="sample-output">24.000000000000
+20.440306508911
+20.000000000000
+19.000000000000
+15.440306508911
+21.606571644990
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>For the first set pair of this test case, the solar car is placed at (7, 0) and the flag is placed at (0, 7). Then, Bob places the baggage at (−7, 0). The length of the shortest route from (−7, 0) to (0, 7) is 10, because the straight path from (−7, 0) to (0, 7) crosses the shadow of pole 4. The length of the shortest route from (7, 0) to (−7, 0) is 14, so the total length is 24.</p>
+<p><img alt="" src="./assets/21931/940603c9-1747-4f02-af2e-cff0d80d9093"/></p>
+<p>Figure F.1. Shortest routes for the first five set pairs of Sample Input 1. Black dots are the positions of the poles and gray lines are their shadows. The yellowish brown dots are the positions of the point lights. For each figure, the red lines indicate the shortest route from the initial car position to the destination.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; ICPC 2020 Asia Yokohama Regional F번</p></section>
+</article>

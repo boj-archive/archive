@@ -1,0 +1,55 @@
+<article data-problem-id="28750" data-locale="en">
+<h1 data-kind="title">28750. Похожие заказы</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Как известно, Сэм Портер является своего рода постапокалиптическим курьером. От этой работы он далеко не в восторге, поэтому для её облегчения, он тщательно изучает заказы.</p>
+<p>Сегодня Сэму выдали на доставку заказ, состоящий из $n$ коробок, у каждой из которых есть есть артикул, заданный строчной буквой латинского алфавита. Сэм сложил все коробки в одну стопку в некотором порядке, а затем выписал буквы артикулов в строку от верхней коробки к нижней, получив строку $s$. Теперь ему стало интересно, можно ли преобразовать эту строку таким образом, чтобы она стала совпадать со строкой $t$, которая описывала предыдущий заказ, состоявший тоже из $n$ коробок.</p>
+<p>Сэм может один раз применить к строке $s$ следующее преобразование:</p>
+<ul>
+<li>Ко всем артикулам применяется шифр Цезаря. То есть все буквы сдвигаются циклически на фиксированный шаг $d$ назад. Например, при $d = 4$, буква &lt;&lt;<code>e</code>&gt;&gt; превращается в &lt;&lt;<code>a</code>&gt;&gt;, а &lt;&lt;<code>c</code>&gt;&gt; --- в &lt;&lt;<code>y</code>&gt;&gt;.</li>
+<li>Сэм берет $k$ ($0 \le k &lt; n$) верхних коробок из стопки, ставит их пол, и ставит на них оставшуюся часть стопки сверху. Это соответствует циклическому сдвигу строки $s$ на $k$ позиций.</li>
+</ul>
+<p>Помогите Сэму узнать есть ли такое преобразование, которое переведёт строку $s$ в строку $t$.</p></section>
+<section data-kind="input"><p>В первой строке дано одно целое число $n$ --- количество коробок в заказе ($1 \le n \le 200\,000$).</p>
+<p>Во второй строке дана строка $t$, состоящая из $n$ строчных латинских символов --- описание предыдущего заказа.</p>
+<p>В третьей строке содержится строка $s$, состоящая из $n$ строчных латинских символов --- описание текущего заказа.</p></section>
+<section data-kind="output"><p>Если не существует преобразования, которое переведёт строку $s$ в строку $t$, выведите &lt;&lt;<code>Impossible</code>&gt;&gt;.</p>
+<p>Иначе, выведите &lt;&lt;<code>Success</code>&gt;&gt;, а во второй строке выведите два числа $k$ и $d$, описывающие преобразование переводящее строку $s$ в строку $t$ ($0 \le k &lt; n$, $-26 &lt; d &lt; 26$). Если различных подходящих ответов несколько, вы можете вывести любой из них.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+abc
+fde
+</pre>
+<pre data-kind="sample-output">Success
+1 3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+abc
+aba
+</pre>
+<pre data-kind="sample-output">Impossible
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">1
+z
+a
+</pre>
+<pre data-kind="sample-output">Success
+0 -25
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">5
+abcde
+cdeab
+</pre>
+<pre data-kind="sample-output">Success
+3 0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2019-2020 Season &gt; November 23, 2019 &gt; Basic C번</p><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2019-2020 Season &gt; November 23, 2019 &gt; Advanced E번</p></section>
+</article>

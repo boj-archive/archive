@@ -1,0 +1,97 @@
+<article data-problem-id="5638" data-locale="ko">
+<h1 data-kind="title">5638. 수문</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>댐은 n개의 수문을 가지고 있다. 각각의 수문은 자체 용량과 물길을 가지고 있고, 하류에 영향을 줄 수 있다. </p>
+<p>수문이 열렸을 때, 영향을 받는 지역은 홍수의 위험이 있다. 수문에 의한 예상 피해액은 지역의 인구의 수와 면적으로 계산할 수 있다.</p>
+<p>수문 G<sub>i</sub>의 유량이 F<sub>i</sub> m<sup>3</sup>/hour 이고, 피해 비용이 C<sub>i</sub>라고 하자. 댐에는 물이 Vm<sup>3</sup> 만큼 저장되어 있고, 이 물을 T시간 이내에 모두 비워내야 하는 상황이다. 이때, 수문을 어떻게 열어야 피해 비용이 최소가 되는지를 구하는 프로그램을 작성하시오.</p>
+<p>예를 들어, 댐에 수문이 4개가 있고, 각 수문의 유량과 피해 비용이 아래와 같다고 하자.</p>
+<table>
+<thead>
+<tr>
+<th>수문</th>
+<th>G<sub>1</sub></th>
+<th>G<sub>2</sub></th>
+<th>G<sub>3</sub></th>
+<th>G<sub>4</sub></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>유량 (m<sup>3</sup>/hour)</td>
+<td>720,000</td>
+<td>50,000</td>
+<td>130,000</td>
+<td>1,200,000</td>
+</tr>
+<tr>
+<td>비용</td>
+<td>120,000</td>
+<td>60,000</td>
+<td>50,000</td>
+<td>150,000</td>
+</tr>
+</tbody>
+</table>
+<p>물 5백만 m<sup>3</sup>을 7시간 안에 비워내야 하는 경우에, G<sub>1</sub>을 7시간동안 열어 놓으면 되고, 비용은 120,000이 된다. </p>
+<p>물 5백만 m<sup>3</sup>을 30시간 안에 비워내야 하는 경우에는 G<sub>2</sub>를 29시간, G<sub>3</sub>를 28시간 동안 열어 놓으면 된다. 이때의 비용은 110,000이 된다.</p>
+<p>모든 수문은 항상 독립적으로 동작하며, 수문은 항상 1시간 단위만큼 열 수 있다.</p></section>
+<section data-kind="input"><p>첫째 줄에 수문의 개수 n이 주어진다. (1 ≤ n ≤ 20) 다음 n개 줄에는 각 수문 G<sub>i</sub>의 유량 (m<sup>3</sup>/hour) F<sub>i</sub>와 피해 비용 C<sub>i</sub>가 주어진다. 다음 줄에는 테스트 케이스의 수 m (1 ≤ m ≤ 50)이 주어진다. 다음 m개 줄에는 V와 T가 주어지며, 물 V m<sup>3</sup>을 T시간 이내에 비워내야 한다는 뜻이다. (1 ≤ F<sub>i</sub>, V, C<sub>i</sub> ≤ 10<sup>9</sup>, 1 ≤ T ≤ 1000)</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다, 최소 비용을 예제 출력과 같이 출력한다. 만약 물 V를 T시간 이내에 비워낼 수 없으면 "IMPOSSIBLE"을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+720000 120000
+50000 60000
+130000 50000
+1200000 150000
+3
+5000000 7
+5000000 30
+63000000 24
+</pre>
+<pre data-kind="sample-output">Case 1: 120000
+Case 2: 110000
+Case 3: IMPOSSIBLE
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; 2011 ACM-ICPC Asia Phuket Regional Programming Contest A번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Water Gate Management</h1>
+<section data-kind="description"><p>A dam has n water gates to let out water when necessary. Each water gate has its own capacity, water path and affected areas in the downstream. The affected areas may have a risk of flood when the water gate is open. The cost of potential damage caused by a water gate is measured in number calculated from the number of people and areas estimated to get affected. </p>
+<p>Suppose a water gate G<sub>i</sub> has the volumetric flow rate of F<sub>i</sub> m<sup>3</sup>/hour and the damage cost of C<sub>i</sub>. In a certain situation, the dam has the volume V m<sup>3</sup> of water to flush out within T hours. Your task is to manage the opening of the water gates in order to get rid of at least the specified volume of water within a limited time in condition that the damage cost is minimized. </p>
+<p>For example, a dam has 4 water gates and their properties are shown in the following table.</p>
+<table>
+<thead>
+<tr>
+<th>Water Gate</th>
+<th>G<sub>1</sub></th>
+<th>G<sub>2</sub></th>
+<th>G<sub>3</sub></th>
+<th>G<sub>4</sub></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flow rate (m<sup>3</sup>/hour)</td>
+<td>720,000</td>
+<td>50,000</td>
+<td>130,000</td>
+<td>1,200,000</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>120,000</td>
+<td>60,000</td>
+<td>50,000</td>
+<td>150,000</td>
+</tr>
+</tbody>
+</table>
+<p>Case 1: You have to flush out the water 5 million m<sup>3</sup> within 7 hours. The minimum cost will be 120,000 by letting the water gate G<sub>1</sub> open for 7 hours. </p>
+<p>Case 2: You have to flush out the water 5 million m<sup>3</sup> within 30 hours. The minimum cost will be 110,000 by letting the water gates G<sub>2</sub> and G<sub>3</sub> open, for example, G<sub>2</sub> is open for 29 hours and G<sub>3</sub> is open for 28 hours. </p>
+<p>Note that each water gate is independent and it can be open only in a unit of whole hour (no fraction of hour). </p></section>
+<section data-kind="input"><p>The first line includes an integer n indicating number of water gates (1 ≤ n ≤ 20). Then the next n lines contain, in each line, two integers: F<sub>i</sub> and C<sub>i</sub> corresponding to the flow rate (m<sup>3</sup>/hour) and the damage cost of the water gate G<sub>i</sub> respectively. The next line contains the number m which is the number of test cases (1 ≤ m ≤ 50). The following m lines contain, in each line, two integers: V and T corresponding to the volume (m<sup>3</sup>) of water to let out within T hours. 1 ≤ F<sub>i</sub> ,V, C<sub>i</sub> ≤ 10<sup>9</sup> , 1 ≤ T ≤ 1000) </p></section>
+<section data-kind="output"><p>For each test case, print out the minimum cost in the exact format shown in the sample output below. If it is not possible to let out the water of volume V in T hours from the dam, print out “IMPOSSIBLE” (without quotation marks). </p></section>
+</section>
+</article>

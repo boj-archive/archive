@@ -1,0 +1,39 @@
+<article data-problem-id="30956" data-locale="en">
+<h1 data-kind="title">30956. Labelled Paths</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="15" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>We are given a directed acyclic graph with $n$ vertices and $m$ edges. Each edge has a <em>label</em> (a string of lowercase letters; possibly even an empty string). We can now extend the concept of labels from edges to paths by defining the <em>label of a path</em> as the concatenation of the labels of the edges that constitute this path (in the same order in which they appear in the path). The <em>smallest path</em> from a start vertex $s$ to a destination vertex $t$ is the path (from $s$ to $t$) whose label is lexicographically smallest (i.e. the earliest in lexicographical order) amongst all the paths from $s$ to $t$. Write a program that, for a given $s$, outputs the smallest paths from $s$ to $t$ for all vertices $t$ of the graph.</p></section>
+<section data-kind="input"><p>The first line contains four space-separated integers: $n$ (the number of vertices), $m$ (the number of edges), $d$ (the length of the string $A$, on which see below) and $s$ (the number of the start vertex). The vertices are numbered by integers from 1 to $n$.</p>
+<p>The second line contains a string $A$, which is exactly $d$ characters long; all these characters are lowercase letters of the English alphabet. All the edge labels in our graph are substrings of the string $A$.</p>
+<p>The remaining $m$ lines describe the edges of the graph. The $i$-th of these lines describes the $i$-th edge and contains four space-separated integers: $u_i$ (the start vertex of this edge), $v_i$ (the end vertex of this edge), $p_i$ and $\ell_i$. The last two of these integers indicate that the label of this edge is the substring of $A$ that begins with the $p_i$-th character of $A$ and is $\ell_i$ characters long. For this purpose we consider the characters of $A$ to be indexed by integers from 1 to $d$.</p></section>
+<section data-kind="output"><p>Output $n$ lines, where the $t$-th line (for $t = 1, \ldots, n$) describes the smallest path from $s$ to $t$. If there is no path from $s$ to $t$, the line should contain only the integer <code>0</code> and nothing else. Otherwise the line should start with the number of vertices on the path (including vertices $s$ and $t$), followed by the list of those vertices, separated by spaces. If there are several possible solutions, you may output any of them.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 \le s \le n \le 600$</li>
+<li>$1 \le m \le 2\,000$</li>
+<li>$1 \le d \le 10^6$</li>
+<li>$1 \le u_i \le n$, $1 \le v_i \le n$, $u_i \not= v_i$ (for all $i = 1, \ldots, m$)</li>
+<li>$1 \le p_i$, $0 \le \ell_i$, $p_i + \ell_i - 1 \le d$ (for all $i = 1, \ldots, m$)</li>
+<li>The graph is acyclic and has no parallel edges (i.e. from $i \not= j$ it follows that $u_i \not= u_j$ and/or $v_i \not= v_j$).</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 7 6 3
+abcbca
+3 2 1 1
+2 1 5 1
+2 5 4 2
+3 1 1 2
+3 4 3 2
+1 4 6 1
+5 4 5 2
+</pre>
+<pre data-kind="sample-output">2 3 1
+2 3 2
+1 3
+3 3 1 4
+3 3 2 5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In this example, the edge $3 \to 1$ has the label <code>ab</code>; the edge $1 \to 4$ has the label <code>a</code>; the smallest path from $3$ to $4$ is $3 \to 1 \to 4$, whose label is <code>aba</code>.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2023 L번</p></section>
+</article>

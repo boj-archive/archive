@@ -1,0 +1,78 @@
+<article data-problem-id="30949" data-locale="en">
+<h1 data-kind="title">30949. Equal Schedules</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are one of the people on-call for a high-availability service that offers users to solve programming tasks. As an organized team, you have an on-call schedule specifying who is responsible for the service at which time. A colleague sends you a new schedule, and you want to make sure that everyone has the same amount of on-call time as before, or print any differences.</p>
+<p>The on-call schedule is specified with lines of form $s_ie_it_i$, where $s_i$ and $e_i$ represent the start and end offsets of the on-call shift for a teammate $t_i$ from some start hour.</p>
+<p>Given a sample schedule</p>
+<pre>
+<code>0 7 jan
+7 14 tomaz
+14 20 jure
+20 24 jan
+24 25 tomaz
+25 26 jure
+</code></pre>
+<p>we can see that <code>jan</code> is on-call for the first 7 hours (hour 0, 1, 2, 3, 4, 5, and 6), <code>tomaz</code> for next 7, ... In total, <code>jan</code> is on-call for 11 hours, <code>tomaz</code> for 8 and <code>jure</code> for 7.</p></section>
+<section data-kind="input"><p>The input contains two schedules separated by a horizontal line <code>------</code>. Each schedule contains one or more lines of form $s_ie_i t_i$, where integers $s_i$ and $e_i$ specify that teammate $t_i$ is on-call for hours from $s_i$ up to and excluding $e_i$. A final line <code>======</code> is printed after the second schedule.</p></section>
+<section data-kind="output"><p>Output the differences between two schedules, in form $t_i \pm\! d_i$, where $d_i$ is the difference between the second and the first schedule for the teammate $t_i$. The output should be sorted alphabetically by teammates' names and teammates with no differences should be omitted, otherwise the difference should be printed with a <code>+</code> or a <code>-</code> sign. If no differences are found, print "<code>No differences found.</code>" (without the quotes).</p></section>
+<section data-kind="constraint"><p>For each schedule, the following holds:</p>
+<ul>
+<li>$s_1 = 0$</li>
+<li>$s_i &lt; e_i$</li>
+<li>$s_{i+1} = e_i$</li>
+<li>$e_i \leq 1000$</li>
+<li>Name $t_i$ will consist of lowercase letters from the English alphabet.</li>
+<li>$3 \leq |t_i| \leq 20$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">0 7 jan
+7 14 tomaz
+14 20 jure
+20 24 jan
+24 25 tomaz
+25 26 jure
+------
+0 9 tomaz
+9 20 jan
+20 26 jure
+======
+</pre>
+<pre data-kind="sample-output">jure -1
+tomaz +1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">0 7 nino
+7 14 bgs
+14 21 ines
+------
+0 7 ines
+7 14 nino
+14 21 bgs
+======
+</pre>
+<pre data-kind="sample-output">No differences found.
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">0 3 vid
+3 6 maks
+6 9 janez
+------
+0 1 vid
+1 2 vid
+2 3 vid
+3 4 maks
+4 5 maks
+5 6 maks
+6 7 janez
+7 8 janez
+======
+</pre>
+<pre data-kind="sample-output">janez -1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2023 E번</p></section>
+</article>

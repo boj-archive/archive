@@ -1,0 +1,55 @@
+<article data-problem-id="31755" data-locale="en">
+<h1 data-kind="title">31755. Expanding STACKS!</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Tired of always waiting in lines, you invented a revolutionary restaurant concept: “STACKS! Where the last customer is served first”.</p>
+<p>The restaurant operates as follows:</p>
+<ul>
+<li>There is a single line inside the restaurant.</li>
+<li>When a customer enters, they immediately join the back of the line.</li>
+<li>Whenever a stack of glazed pancakes (the only dish at STACKS!) is ready, it’s served to the person at the back of the line, who then immediately devours the pancakes and leaves the restaurant.</li>
+</ul>
+<p>This business model has been incredibly successful, so much so that STACKS! is beginning to expand.</p>
+<p>In fact, you just opened the very first STACKS!+, offering two types of pancakes: glazed and savory. The new restaurant works as follows:</p>
+<ul>
+<li>There are two lines, one for each type of pancake. Each customer joins the back of the line corresponding to the type of pancake they want.</li>
+<li>Whenever a stack of glazed pancakes is ready, it is served to the customer at the back of the glazed pancake line, who immediately devours it and leaves the restaurant.</li>
+<li>Whenever a stack of savory pancakes is ready, it is served to the customer at the back of the savory pancake line, who instantly gobbles it and leaves the restaurant.</li>
+</ul>
+<p>As the boss, you want to ensure your employees follow the concept and maintain your vision. Given the order in which customers come in and out of the restaurant, you need to determine whether there is an assignment of customers to lines such that the STACKS!+ concept is followed.</p>
+<p>You can assume that whenever a customer enters the restaurant, they immediately join the back of a line, and that they leave as soon as they are served. Also, each customer visits the restaurant exactly once.</p></section>
+<section data-kind="input"><p>The first line contains an integer $N$ ($1 ≤ N ≤ 1000$) indicating the number of customers who visited STACKS!+. Each customer is identified by a distinct integer from $1$ to $N$.</p>
+<p>The second line contains $2N$ signed integers $X_1, X_2, \dots , X_{2N}$ ($1 ≤ |X_i | ≤ N$ for $i = 1, 2, \dots , 2N$) indicating, in chronological order, the entrance and departure of the customers. The value $X_i = +c$ denotes the entrance of customer $c$ into the restaurant, while $X_i = -c$ represents their departure. It is guaranteed that each customer enters and leaves the restaurant exactly once, and that they do not leave before entering.</p></section>
+<section data-kind="output"><p>Output a single line with a string of length $N$ if there is an assignment of customers to lines such that the STACKS!+ concept can be honored. In this case the $i$-th character of the string must be the uppercase letter “<code>G</code>” if customer $i$ is assigned to the glazed pancake line, and the uppercase letter “<code>S</code>” if they are assigned to the savory line. If there are multiple solutions, output any of them.</p>
+<p>If the STACKS!+ concept cannot be honored with the given input, output the character “<code>*</code>” (asterisk) instead.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
++2 +1 -1 -2
+</pre>
+<pre data-kind="sample-output">GG
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
++1 +2 -1 -2
+</pre>
+<pre data-kind="sample-output">GS
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2
++1 +2 -1 -2
+</pre>
+<pre data-kind="sample-output">SG
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3
++1 +2 +3 -1 -2 -3
+</pre>
+<pre data-kind="sample-output">*
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Latin America Championship &gt; The 2024 ICPC Latin America Championship E번</p></section>
+</article>

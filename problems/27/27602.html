@@ -1,0 +1,71 @@
+<article data-problem-id="27602" data-locale="en">
+<h1 data-kind="title">27602. Italian Data Centers</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>An <em>Italian data center</em> consists of a set of servers, each colored green, white, or red, and a set of wires connecting them. Each wire connects two distinct servers and two servers are connected by at most one wire. Additionally, the data center is connected, i.e. there is a way to transmit information between any two servers through a sequence of wires.</p>
+<p>To judge all of the contestant submissions, SWERC has an Italian data center. Since every year the number of contestants doubles, the data center needs to grow to adapt to the extra load. To address this, SWERC builds a new data center based on the previous year’s one by following these steps:</p>
+<ul>
+<li>For each server $s$ in the old data center, the new data center contains two servers $s_1$ and $s_2$ of the same color as $s$. A wire is placed connecting the two servers $s_1$ and $s_2$.</li>
+<li>For each wire connecting servers $s$ and $t$ in the old data center: if $s$ and $t$ have the same color, then a wire is placed in the new data center connecting $s_1$ and $t_1$ and another wire connecting $s_2$ and $t_2$; otherwise, a wire is placed in the new data center connecting $s_1$ and $t_2$ and another one connecting $s_2$ and $t_1$.</li>
+</ul>
+<p>One can show that if the old data center is connected than the new data center is also connected.</p>
+<p>You are given the Italian data center that SWERC currently has, which contains $n$ servers (indexed by $1, 2, \dots , n$) and $m$ wires connecting them. The organization wants to know how good their data center will be after $k$ years, so you should determine the <em>diameter</em> of the data center SWERC will have in $k$ years. The diameter of the data center is the largest distance between any two servers, i.e. the shortest number of wires that have to be used to transmit something between the two servers.</p></section>
+<section data-kind="input"><p>The first line contains three integers $n$, $m$ and $k$ ($2 ≤ n ≤ 100$, $n-1 ≤ m ≤ n(n-1)/2$, $0 ≤ k ≤ 100$) — the number of servers, the number of wires, and the number of years to consider.</p>
+<p>The second line contains $n$ integers $c_1, c_2, \dots , c_n$ ($1 ≤ c_i ≤ 3$) — $c_i$ is the color of server $i$ (where $1$ stands for <em>green</em>, $2$ for <em>white</em> and $3$ for <em>red</em>).</p>
+<p>Each of the next $m$ lines contains two integers $s_i$ and $t_i$ ($1 ≤ s_i , t_i ≤ n$) — the two servers the $i$-th wire connects.</p>
+<p>It is guaranteed that the data center is connected, the endpoints of each wire are distinct, and that there are no repeated wires.</p></section>
+<section data-kind="output"><p>Print the diameter of SWERC’s data center after $k$ years.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3 0
+1 2 3
+1 2
+2 3
+3 1
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 3 1
+1 2 3
+1 2
+2 3
+3 1
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 3 2
+1 2 1
+1 2
+2 3
+3 1
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">8 14 100
+3 3 2 2 1 2 2 1
+2 7
+1 5
+7 8
+4 6
+2 8
+1 8
+2 6
+6 7
+1 6
+1 4
+3 5
+1 3
+4 5
+5 7
+</pre>
+<pre data-kind="sample-output">53
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2022-2023 J번</p></section>
+</article>

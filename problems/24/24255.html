@@ -1,0 +1,104 @@
+<article data-problem-id="24255" data-locale="en">
+<h1 data-kind="title">24255. Rabbit</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.05" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The Mad Hatter just lost his favorite rabbit (The White Rabbit, of course) somewhere in a sequence of $N$ cells and is trying to find it. The cells are numbered with the integers $1$ to $N$. In the beginning the rabbit is in a single unknown cell in the sequence and every second of The Hatter’s search proceeds as follows:</p>
+<ol>
+<li>First, he chooses a single cell from the sequence and checks it. We’ll call this cell <strong>the checked cell</strong>. If the rabbit is there, the search ends.</li>
+<li>Afterwards, the rabbit chooses to either stay in the same cell, or to hop to a neighbouring cell (i.e. one cell leftwards or one cell rightwards). <strong>Note that it is possible for the rabbit to hop in the checked cell, if it’s a neighbouring one; that does not end the search!</strong></li>
+</ol>
+<p>The decisions of the rabbit are deterministic given its mood. In particular, the rabbit has the following two moods:</p>
+<ol>
+<li><em><strong>Scared</strong></em> mood – when the rabbit is in this mood, it moves <strong>further away from the checked cell</strong>. If it cannot move further away (i.e. it is in cell $1$ or $N$), it stays in the same cell.</li>
+<li><em><strong>Curious</strong></em> mood – when the rabbit is in this mood, it moves <strong>closer to the checked cell</strong>. Note that it is always possible for the rabbit to move closer.</li>
+</ol>
+<p>Note that the rabbit only acts according to the last checked cell and does not care about previous checked cells.</p>
+<p>Since this is The Hatter’s favorite rabbit, he knows its mood very well. In particular, he knows that the rabbit alternates between exactly $S$ seconds of <em>scared mood</em> and $C$ seconds of <em>curious mood</em>. For example, if $S = 2$ and $C = 1$, the mood of the rabbit would be the sequence [<em>scared</em>, <em>scared</em>, <em>curious</em>, <em>scared</em>, <em>scared</em>, <em>curious</em> … ].</p>
+<p>The Hatter is very worried about his rabbit and asks you to write a program that computes a sequence of cells to check, such that the rabbit, regardless of its initial position, is guaranteed to be found.</p></section>
+<section data-kind="input"><p>From the first line of the standard input, your program should read three integers: $N$, $S$ and $C$, describing the number of cells and the behavior of the rabbit.</p></section>
+<section data-kind="output"><p>On the first line of the standard output your program should print $K$, the number of seconds your search sequence takes. On the second line your program should print $K$ integers in the range [$1$, $N$], listing the cells checked in each second. Note that this sequence is allowed to have repeats.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 ≤ N ≤ 10^4$</li>
+<li>$0 ≤ S, C ≤ 50$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">12 2 1
+</pre>
+<pre data-kind="sample-output">14
+2 5 3 2 6 1 2 11 12 12 8 10 12 6
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>One can test that regardless of the starting position, this sequence always finds the rabbit. For example, consider the case where the rabbit starts in cell $8$. The search would proceed as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Second</th>
+<th>Checked Cell</th>
+<th>Rabbit Mood (Before Moving)</th>
+<th>Rabbit Move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>Scared</td>
+<td>8 → 9</td>
+</tr>
+<tr>
+<td>2 </td>
+<td>5</td>
+<td>Scared</td>
+<td>9 → 10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>Curious</td>
+<td>10 → 9</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>Scared</td>
+<td>10 → 11</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>Scared</td>
+<td>11 → 12</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1</td>
+<td>Curious</td>
+<td>12 → 11</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2</td>
+<td>Scared</td>
+<td>11 → 12</td>
+</tr>
+<tr>
+<td>8</td>
+<td>11</td>
+<td>Scared</td>
+<td>12 → 12</td>
+</tr>
+<tr>
+<td>9</td>
+<td>12</td>
+<td>Curious</td>
+<td>Found</td>
+</tr>
+</tbody>
+</table>
+<p>For this solution we have $K &gt; T$, since $K = 14$ and $T = 12$. Thus, the part of the points received for this test is $p ≈ 0.22$.</p></section>
+<section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2021 &gt; Group A (Seniors) 6번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

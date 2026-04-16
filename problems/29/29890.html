@@ -1,0 +1,49 @@
+<article data-problem-id="29890" data-locale="en">
+<h1 data-kind="title">29890. Magical BF 5</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span></header>
+<section data-kind="description"><p>John learned at school that in many East Asian languages texts can be written from left to right as well as from top to bottom. He got especially curious whether it's possible to write a text such that it can simultaneously be read both ways. John kept puzzling in programming class as well and now wants to write code such that it would solve the tasks when read by rows (top to bottom and left to right), as well as when read by columns (left to right and top to bottom). Naturally, he needed a suitable language for this and John chose a language called BF for experimenting.</p>
+<p>The memory of a BF program is an infinite array $M$ with cells numbered from left to right ($M_0$, $M_1$, \ldots). Each cell contains a nonnegative integer that can be arbitrarily large. Additionally there is a data pointer that in the beginning of execution points to the leftmost cell ($M_0$).</p>
+<p>The execution of a program starts from its first command and in general after the execution of each command the program moves on to the next command in the sequence. Altogether there are six commands in the language, each one denoted by one character:</p>
+<table>
+<tbody>
+<tr>
+<th>Command</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>Moves the data pointer to the right by one cell.</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Moves the data pointer to the left by one cell if the data pointer does not point to the leftmost cell; otherwise does nothing.</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>Increases the cell at the data pointer by one.</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Decreases the cell at the data pointer by one if the cell is currently positive; otherwise does nothing.</td>
+</tr>
+<tr>
+<td><code>[</code></td>
+<td>If the cell at the data pointer is zero, then jumps forward to the corresponding '<code>]</code>' symbol; otherwise does nothing.</td>
+</tr>
+<tr>
+<td><code>]</code></td>
+<td>If the cell at the data pointer is nonzero, then jumps back to the corresponding '<code>[</code>' symbol; otherwise does nothing.</td>
+</tr>
+</tbody>
+</table>
+<p>Help John write magical BF programs for solving the five tasks listed below.</p>
+<p>As a solution to each task submit an $N \times N$ grid of BF program code (where $1 \le N \le 1000$). The code does not have to be the same when read by rows and by columns, but must solve the task correctly in both cases. The solution text can only contain the characters '<code>&gt;</code>', '<code>&lt;</code>', '<code>+</code>', '<code>-</code>', '<code>[</code>' and '<code>]</code>' and must completely fill the grid. For any allowed input, the code must not execute more than $10$ million commands.</p>
+<p>Task: The cell $M_0$ contains a zero, one or several consecutive cells after it contain positive integers and the rest of the cells all contain zeros again. Find the greatest integer that is contained in the array at the start of the execution and write the value of this integer into the cell $M_0$. You can assume that the answer does not exceed $50$ and there are no more than $100$ cells with nonzero contents in the input array. By the end of the execution all cells other than $M_0$ may contain any numbers.</p>
+<p>Input example: <img alt="" src="./assets/29890/4bde1c01-073e-4b87-b56d-bd024d970aaa"/></p>
+<p>Output example: <img alt="" src="./assets/29890/ec2b235d-594e-48ee-9d7d-3f8bbdf4d2d3"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2020-21 &gt; Open Competition 6-5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>9점 이하를 획득해야 <span></span>를 받는다.</li>
+<li>Solved의 정렬 기준은 점수의 오름차순이다.</li>
+</ul></section>
+</article>

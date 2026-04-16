@@ -1,0 +1,44 @@
+<article data-problem-id="9033" data-locale="en">
+<h1 data-kind="title">9033. Sewerage Planning</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>ICPC City is a newly emerging and developing city. Recently, its population has been unexpectedly increased so that it’s now on the situation that several city-managed facilities should be improved, extended, or renovated. Among such facilities must be the sewerage system; a recent report on the sewerage system in ICPC City says that a new sewerage backbone pipeline needs to be constructed through the city. Although the recent sewerage systems are proven to be clean and well-managed by automated control system, people living in ICPC City still want to keep as far as possible from the sewerage backbone pipeline to be placed through the city.</p>
+<p>ICPC City is a modern and well-planned city, so is of a perfectly rectangular shape with four vertices (L, B), (L, T), (R, T), and (R, B) for some L &lt; R and B &lt; T. The sewerage backbone pipeline should be a straight line crossing ICPC City since it should connect neighboring regions of ICPC City. Further, we want to place the sewerage pipeline as far as possible from ‘everyone’ in the city because nobody likes to keep it close. The population in the city is given as a set of N points P<sub>i</sub> = (X<sub>i</sub> , Y<sub>i</sub>) with L ≤ X<sub>i</sub> ≤ R and B ≤ Y<sub>i</sub> ≤ T.</p>
+<p>In order to precisely determine the optimal planning of the sewerage backbone, we define the following objective function: for any line l through the city area,</p>
+<p>δ(l) := min<sub>i=1,...,N</sub> d(P<sub>i</sub> , l),</p>
+<p>where d(P<sub>i</sub> , l) denotes the Euclidean (perpendicular) distance from point Pi to line l. In other words, δ(l) takes the minimum over distances from all P<sub>i</sub> to line l for i =1,...,N.</p>
+<p><img alt="" src="./assets/9033/2464220f-b5ef-44b1-92b9-f3fa30cf348c.png"/><br/>
+Figure 1. How to find δ(l) for a given line l through the city area</p>
+<p>Figure 1 shows an example of the city area bounded by the rectangle and how to calculate the value of δ(l) for a given line l. An optimal planning of the sewerage backbone is defined to be a line l* that maximizes δ(l) over all lines l intersecting the city area, represented by the rectangle with vertices (L, B), (L, T), (R, T), and (R, B). See Figure 2 below, illustrating three basic cases of an optimal planning of the sewerage backbone l*.</p>
+<p><img alt="" src="./assets/9033/25fb4ee2-1d5a-4b24-a051-c0bb8c6c2f78.png"/><br/>
+Figure 2. Three basic examples</p>
+<p>Your task is to write a program that finds an optimal planning l* of the sewerage pipeline and the value δ(l*), for given as input: L, R, B, T, and N points P<sub>i</sub> representing the population in ICPC City.</p></section>
+<section data-kind="input"><p>Your program is to read the input from standard input. The input consists of K (1 ≤ K ≤ 20) test cases. The number of test cases K is given in the first line of the input. Each test case is given as four numbers L, R, B, T (-1,000 ≤ L &lt; R ≤ 1,000; -1,000 ≤ B &lt; T ≤ 1,000) defining ICPC City area, the number N (1 ≤ N ≤ 500) of points and the N points themselves; L, R, B, and T are given in one line as real numbers with precision of exactly 3 digits below after decimal point. In the succeeding line, N is given as an integer, and then N points P<sub>i</sub> representing the population are given by two real numbers X<sub>i</sub> , Y<sub>i</sub> with precision of exactly 3 digits below after decimal point, representing X- and Y-coordinates of P<sub>i </sub>, respectively, line by line.</p>
+<p>Note that two neighboring numbers in a line is separated by a single space.<br/>
+(See the sample input below. Each test case corresponds to that illustrated in Figure 2(1)~(3).)</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case. The line should contain the value of δ(l*) for an optimal planning l* of the sewerage pipeline. The output must have a precision of exactly 3 digits after decimal point. You may round to the 3 digits after decimal point or round off at the 3rd digit after decimal point.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+0.000 10.000 0.000 10.000
+2
+0.000 0.000
+0.000 10.000
+0.000 10.000 0.000 10.000
+4
+0.000 0.000
+0.000 10.000
+10.000 0.000
+10.000 10.000
+0.000 3.000 0.000 4.000
+2
+0.000 0.000
+3.000 4.000
+</pre>
+<pre data-kind="sample-output">10.000
+5.000
+2.500
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Daejeon Nationalwide Internet Competition 2010 H번</p></section>
+</article>

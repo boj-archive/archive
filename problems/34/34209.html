@@ -1,0 +1,128 @@
+<article data-problem-id="34209" data-locale="ko">
+<h1 data-kind="title">34209. 축제</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1.5" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span></header>
+<section data-kind="description"><p>KOI 나라는 $N$개의 도시로 이루어져 있으며, 각 도시는 $1, 2, \dots , N$의 번호가 매겨져 있다. $1$번 도시는 KOI 나라의 수도이다.</p>
+<p>KOI 나라에는 $N − 1$개의 양방향 도로가 있으며, $2 ≤ i ≤ N$인 모든 $i$에 대해, $i$번 도시는 $P_i$번 도시와 양방향 도로로 연결되어 있다. 이 때, $P_i &lt; i$를 만족하며, $i$번 도시와 $P_i$번 도시를 잇는 도로의 일일 이용량은 $W_i$이다.</p>
+<p>$1$번 도시(수도)에서 $v$번 도시를 잇는 단순 경로 위에 $u$번 도시가 있다면, 우리는 $u$번 도시가 $v$번 도시를 <strong>통제</strong>한다고 정의한다. $i$번 도시의 <strong>관리 구역</strong>은, $i$번 도시가 통제하는 모든 도시의 집합으로 정의된다. 이에 따라, $1$번 도시의 관리 구역은 모든 도시이며, $1 ≤ i ≤ N$인 모든 $i$에 대해 i번 도시는 $i$번 도시의 관리 구역에 속한다. KOI 나라의 도로망을 $1$번 도시를 루트로 한 트리 구조로 보았을 때, $i$번 도시의 관리 구역은 $i$번 도시의 서브트리와 일치한다.</p>
+<p>KOI 나라의 각 도시에서 축제를 열려고 한다. 평소에는 모든 도로의 통행료가 무료이지만, 축제가 열릴 때에는 축제를 여는 비용을 충당하기 위해 일부 도로에서 통행료를 걷으려고 한다.</p>
+<p>$i$번 도시에서 축제가 열린다면, 도로 중 일부를 선택하여 통행료를 걷을 수 있다. 일일 통행료 수익은 통행료를 걷는 도로들의 일일 이용량의 합이다. 단, 사람들의 불만을 줄이기 위해 선택하는 도로들은 다음 두 조건을 만족해야 한다:</p>
+<ul>
+<li>KOI 나라의 임의의 두 도시를 잇는 단순 경로 위에는, 통행료를 걷는 도로가 $K$개 이하로 존재해야 한다.</li>
+<li>통행료를 걷는 도로가 잇는 두 도시가 모두 $i$번 도시의 관리 구역에 있어야 한다.</li>
+</ul>
+<p>$1 ≤ i ≤ N$인 모든 $i$에 대해, $i$번 도시에서 축제가 열린다고 가정할 때 일일 통행료 수익의 최댓값을 구하는 프로그램을 작성하라.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 $N$와 $K$가 공백을 사이에 두고 주어진다.</p>
+<p>이후 $N − 1$개의 줄이 주어진다. $i − 1$ ($2 ≤ i ≤ N$)번째 줄에는 $P_i$와 $W_i$가 공백을 사이에 두고 주어진다.</p></section>
+<section data-kind="output"><p>총 $N$개의 줄을 출력한다. $i$ ($1 ≤ i ≤ N$)번째 줄에는 $i$번 도시에서 축제가 열릴 때 일일 통행료 수익의 최댓값을 출력한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>주어지는 모든 수는 정수이다.</li>
+<li>$1 ≤ K &lt; N ≤ 300\, 000$</li>
+<li>$2 ≤ i ≤ N$인 모든 $i$에 대해 $1 ≤ P_i &lt; i$</li>
+<li>$2 ≤ i ≤ N$인 모든 $i$에 대해 $0 ≤ W_i ≤ 10^9$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 2
+1 5
+1 5
+2 2
+2 2
+3 2
+3 2
+</pre>
+<pre data-kind="sample-output">10
+4
+4
+0
+0
+0
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7 3
+1 5
+1 5
+2 2
+2 2
+3 2
+3 2
+</pre>
+<pre data-kind="sample-output">14
+4
+4
+0
+0
+0
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7 3
+1 5
+1 5
+2 3
+2 3
+3 3
+3 3
+</pre>
+<pre data-kind="sample-output">17
+6
+6
+0
+0
+0
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">20 4
+1 1
+1 2
+2 4
+3 0
+4 7
+6 2
+4 10
+2 9
+4 2
+2 5
+8 1
+6 1
+11 5
+5 9
+1 1
+16 6
+7 10
+6 3
+8 7
+</pre>
+<pre data-kind="sample-output">78
+60
+9
+41
+9
+16
+10
+8
+0
+0
+5
+0
+0
+0
+0
+6
+0
+0
+0
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; 한국정보올림피아드 &gt; KOI 2025 2차대회 &gt; 고등부 4번</p><ul><li>문제를 만든 사람: 이종영</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

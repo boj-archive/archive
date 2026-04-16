@@ -1,0 +1,69 @@
+<article data-problem-id="2701" data-locale="ko">
+<h1 data-kind="title">2701. 육각 퍼즐</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	육각 퍼즐이란 정육각형의 꼭짓점과 중심에 원이 그려져 있는 퍼즐이고, 아래 그림과 같이 원이 연결되어 있다. 또, A, B, C, D, E, F로 글자가 새겨져 있는 동전이 아래 그림과 같이 원 위에 놓여 있다. 퍼즐에서 한 번 움직일 때, 동전을 연결된 빈 칸으로 움직일 수 있다.</p>
+<p>
+	처음 동전이 섞인 상태로 주어졌을 때, 동전을 아래 그림과 같이 맞추는 최소 이동 회수를 구하는 프로그램을 작성하시오. 처음 상태에서 가운데 칸은 비어있다.</p>
+<p>
+<img alt="" src="./assets/2701/fee7e192-2bd1-4a2b-876b-22e4d0bafa37.png"/></p>
+<p>
+	처음 중심 정점은 비어있고 바깥쪽 정점 6 개가 A부터 F의 주어진 순열이 주어졌을 때 원래 ABCDEF 순서로 돌아가게 퍼즐을 푸려고 한다.</p>
+<p>
+	퍼즐의 상태는 위의 그림의 A 위치에 있는 동전부터 F까지 차례대로 주어진다. 퍼즐을 움직인 방법을 출력할 때는, 움직인 동전을 출력하면 된다.</p>
+<p>
+	예를 들어, FACDBE 퍼즐을 풀 때는 BEFAB로 움직이면 풀 수 있다.</p>
+<p>
+<img alt="" src="./assets/2701/ab066e65-8f8a-43fc-aaed-870a0f95fc59.png"/></p>
+<p>
+	퍼즐의 초기 상태가 주어졌을 때, 이 퍼즐을 푸는 방법을 출력하는 프로그램을 작성하시오. 이때, 움직인 동전의 수를 최소로 해야 한다.</p></section>
+<section data-kind="input"><p>
+	첫째 줄에 테스트 케이스의 개수 T(1 ≤ T ≤ 1000)가 주어진다. 각 테스트 케이스는 한 줄로 이루어져 있고, 퍼즐의 초기 상태가 주어진다.</p></section>
+<section data-kind="output"><p>
+	각 테스트 케이스에 대해서 최소 회수를 출력하고 공백을 출력한 뒤, 푸는 방법을 출력한다. 만약, 풀 수 없는 퍼즐이라면 -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">12
+FACDBE
+ABCDEF
+ADCEFB
+ADCEBF
+FEDCBA
+FEDCAB
+ECBFAD
+ECBFDA
+DCEBFA
+DCEBAF
+CBEADF
+BDEAFC
+</pre>
+<pre data-kind="sample-output">5 BEFAB
+0 
+19 DABFECABFEDBACDEFAB
+-1
+29 EDCBEDFAEDFAEDBCAFBDEFACDEFAB
+-1
+19 CBFACBFACDEFACDEFAB
+-1
+13 CDAFBEDCBEDCB
+-1
+21 DAEBDAEBDCFEBDCABEFAB
+16 FAEDBCAFBCAFEDCB
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2009 Greater New York Programming Contest I번</p><ul><li>문제를 번역한 사람: baekjoon, Nada</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Theta Puzzle</h1>
+<section data-kind="description"><p>The Theta Puzzle consists of a base with 6 positions at the vertices of a regular hexagon and another position at the center, connected as shown in the figure below. There are six tokens labeled A, B, C, D, E and F. A single move of the puzzle is to move a token to an adjacent empty position (along an allowed connection – the line segments in the diagram below). The idea of the puzzle is to start with an initial arrangement of tokens with the center empty and, by a sequence of moves, get to the configuration in the figure below.</p>
+<p><img alt="" src="./assets/2701/fee7e192-2bd1-4a2b-876b-22e4d0bafa37.png"/></p>
+<p>An initial position for the puzzle is given by a permutation of the letters A through F. The first letter starts at A in the figure, the next at B and so on. </p>
+<p>A sequence of moves is specified by listing the labels of tokens to be moved, in the order they are to be moved. </p>
+<p>For example, to solve the puzzle FACDBE, use the moves BEFAB.</p>
+<p><img alt="" src="./assets/2701/ab066e65-8f8a-43fc-aaed-870a0f95fc59.png"/></p>
+<p>Note: Not all starting permutations can be solved. </p>
+<p>Write a program which, given an initial permutation, either finds the shortest sequence of moves to solve the puzzle or determines that there is no solution. </p></section>
+<section data-kind="input"><p>The first line of input contains a single integer P, (1 ≤ P ≤ 1000), which is the number of data sets that follow. Each data set is a single line that contains a permutation of the letters A through F giving the initial puzzle position.</p></section>
+<section data-kind="output"><p>For each data set there is a single line of output. If there is no solution, the line contains the string NO SOLUTION. If there is a solution, the line contains a decimal integer giving the number of moves in the solution, followed by a single space, followed by the solution as a string of the letters A through F. If the number of moves is zero (0), you should still output the space after the 0, even though there is no string of letters. </p></section>
+</section>
+</article>

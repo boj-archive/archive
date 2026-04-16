@@ -1,0 +1,39 @@
+<article data-problem-id="2704" data-locale="ko">
+<h1 data-kind="title">2704. 이진법 시계</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>이진법 시계는 60초-60분-1시간 체계의 일반적인 시간을 이진수로 표시해주는 시계이다. 일반적으로는 3행 혹은 3열의 LED에 0 또는 1을 표시하여 시간을 표시하는 방식이 주로 쓰인다.</p>
+<p><img alt="" src="./assets/2704/89f5d4fc-8ca7-451a-9b5a-ddf12cef0a48.png"/></p>
+<p>3열 방식은 위 왼쪽 그림과 같이 6행 3열로 이루어져 있다. 각 열은 왼쪽부터 차례대로 시간, 분, 초를 나타낸다. 각 행은 첫 행의 수는 2 <sup>5</sup>를 나타내고 그 아래 수는 2<sup>4</sup>를, 그렇게 6행은 1까지의 값을 갖는다.</p>
+<p>3행 방식은 위의 오른쪽 그림처럼 3행 6열로 이루어져 있다. 3열 방식과는 반대로 3개의 행이 각각 시간, 분, 초를 나타내며, 각 열은 1열이 2 <sup>5</sup>, 2열이 2<sup>4</sup>, ... , 6열이 1을 나타낸다.</p>
+<p>위의 시계는 두 경우 모두 10시 37분 49초이다.</p>
+<p>시계를 읽는 방식은 두 경우 모두 행우선 좌-&gt;우로 읽는다.</p>
+<p>예를 들어 10시 37분 49초를 나타내는 이진법 시계의 3열 방식은(위의 예제) 011001100010100011로 읽으며, 3행 방식은 001010100101110001로 읽는다.</p>
+<p>문제에서는 1시간-60분-60초 형태에 맞는 올바른 시각 하나가 주어진다.</p>
+<p>이제 이 시간을 이진법 시계에서의 방식으로 나타내고, 3열 방식과 3행 방식으로 읽는 프로그램을 작성하면 된다.</p></section>
+<section data-kind="input"><p>첫 줄에 테스트 케이스의 수 N이 주어진다. (1&lt;=N&lt;=1000)</p>
+<p>각 케이스마다 10진법에서의 시간, 분, 초로 나타낸 시각이 한 줄에 예제의 형식과 같이 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다, 3열 방식으로 읽은 이진법 시계의 시각과 3행 방식으로 읽은 이진법 시계의 시각을 공백으로 구분하여 출력한다. 각각 18개의 비트를 가져야 한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+10:37:49
+00:00:01</pre>
+<pre data-kind="sample-output">011001100010100011 001010100101110001
+000000000000000001 000000000000000001</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2008 Greater New York Programming Contest C번</p><ul><li>문제를 번역한 사람: portableangel</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Binary Clock</h1>
+<section data-kind="description"><p>A binary clock is a clock which displays traditional sexagesimal time (military format) in a binaryformat. The most common binary clock uses three columns or three rows of LEDs to represent zeros and ones. Each column (or row) represents a time-unit value.</p>
+<p>When three columns are used (vertically), the bottom row in each column represents 1 (or 20), with each row above representing higher powers of two, up to 25 (or 32). To read each individual unit (hours, minutes or seconds) in the time, the user adds the values that each illuminated LEDrepresents, and then reads the time from left to right. The first column represents the hour, the next column represents the minute, and the last column represents the second.</p>
+<p>When three rows are used (horizontally), the right column in each row represents 1 (or 20), with each column left representing higher powers of two, up to 25 (or 32). To read each individual unit (hours, minutes or seconds) in the time, the user adds the values that each illuminated LED represents, and then reads the time from top to bottom. The top row represents the hour, the next row represents the minute, and the bottom row represents the second.</p>
+<p>For example:</p>
+<p><img alt="" src="./assets/2704/89f5d4fc-8ca7-451a-9b5a-ddf12cef0a48.png"/></p>
+<p>Time is: 10 : 37 : 49</p>
+<p>For this problem you will read a time in sexagesimal time format, and output both the vertical and horizontal binary clock values. The output will be formed by concatenating together the bits in each column (or row) to form two 18 character strings of 1’s and 0’s as shown below.</p>
+<p>10:37:49 would be written vertically as 011001100010100011 and horizontally as 001010100101110001.</p></section>
+<section data-kind="input"><p>The first line of input contains a single integer N, (1 £ N £ 1000) which is the number of data sets that follow. Each data set consists of a single line of input containing the time in sexagesimal format.</p></section>
+<section data-kind="output"><p>For each data set, you should generate one line of output with the following values: The binary time in vertical format (18 binary digits), a space and the binary time in horizontal format (18 binary digits).</p></section>
+</section>
+</article>

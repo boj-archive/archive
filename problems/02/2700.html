@@ -1,0 +1,103 @@
+<article data-problem-id="2700" data-locale="ko">
+<h1 data-kind="title">2700. 볼록 격자 다각형의 내부점</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>격자점은 좌표가 정수인 점을 뜻한다.격자 다각형은 모든 꼭짓점이 격자점인 다각형이다.</p>
+<p><img alt="" src="./assets/2700/519be77f-7ad8-4a47-953d-12a702de076b.png"/></p>
+<p>다각형의 경계에 있는 격자점을 경계점이라 한다. (위 그림에서 열린 점) 또한 다각형 위에 있지 않은 내부의 격자점을 내부점이라 한다. (위 그림에서 닫힌 점)</p>
+<p>다각형의 내부에 있는 어떠한 두 점을 골라 만든 선분이 모두 다각형의 내부 또는 경계에 있다면 그 다각형을 볼록하다고 한다. 즉, 내각의 크기가 모두 180도보다 작다. 다각형 내부(경계 위의 점은 제외한다)에 있는 두 점 사이의 모든 선분도 다각형의 내부에 완벽하게 들어간다.</p>
+<p>볼록 격자 다각형의 내부점 중 수평선 상의 점에는 가장 왼쪽 점과 가장 오른쪽 점이 존재한다. (가장 왼쪽 점과 가장 오른쪽 점이 같을 수 있다) 아래 그림 A처럼 내부점이 없거나, B처럼 하나뿐인 경우가 있을 수도 있다. 그림 C의 경우 아래 그림과 같다.</p>
+<p><img alt="" src="./assets/2700/dd0c7267-49e8-4114-aa58-92af3ff9acef.png"/></p>
+<p>볼록 격자 다각형을 아래와 같은 순서로 입력 받아, 수평선을 이루는 내부점을 모두 출력하는 프로그램을 작성하시오.</p>
+<p>1. 첫 번째 점은 y값이 가장 큰 점이다. 만약 y값이 같은 점이 있다면 x값이 작은 순으로 주어진다.</p>
+<p>2. 점은 시계방향으로 주어진다.</p></section>
+<section data-kind="input"><p>입력의 첫 줄에는 테스트의 개수 P(1 ≤ P ≤ 1000)가 주어진다.</p>
+<p>각각의 테스트 첫 줄에는 다각형 점의 개수를 나타내는 정수 N(3 ≤ N ≤ 50)이 주어진다. 나머지 줄에는 위에 설명된 순서대로 점의 x좌표와 y좌표를 나타내는 정수 두 개가 공백을 사이에 두고 주어진다. 입력으로 주어지는 좌표는 -30보다 크거나 같고, 30보다 작거나 같은 정수이다.</p></section>
+<section data-kind="output"><p>첫 줄에는 수평선의 개수를 출력한다. 만약, 수평선이 하나 이상 있다면, 수평선의 y 좌표 값을 한 줄에 하나씩 출력한다. 이때 y좌표 내림차순으로 출력한다. 각각의 y좌표 값 뒤에 공백을 사이에 두고 가장 왼쪽 x좌표와 가장 오른쪽 x좌표를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+8
+5 10
+8 9
+11 6
+10 2
+6 0
+1 1
+0 4
+2 8
+4
+3 10
+13 7
+10 -3
+0 0
+3
+1 3
+3 1
+1 1
+3
+1 4
+4 1
+1 1
+4
+0 6
+2 3
+3 0
+1 3
+6
+1 3
+3 3
+4 2
+3 1
+1 1
+0 2
+</pre>
+<pre data-kind="sample-output">9
+9 4 7
+8 3 8
+7 2 9
+6 2 10
+5 1 10
+4 1 10
+3 1 10
+2 1 9
+1 2 7
+12
+9 3 6
+8 3 9
+7 3 12
+6 2 12
+5 2 12
+4 2 12
+3 1 11
+2 1 11
+1 1 11
+0 1 10
+-1 4 10
+-2 7 10
+0
+1
+2 2 2
+2
+4 1 1
+2 2 2
+1
+2 1 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2009 Greater New York Programming Contest H번</p><ul><li>문제를 번역한 사람: arine, baekjoon</li><li>데이터를 추가한 사람: chansol</li><li>빠진 조건을 찾은 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Interior Points of Lattice Polygons</h1>
+<section data-kind="description"><p>A lattice point is a point with integer coordinates. A lattice polygon is a polygon with all vertices lattice points. </p>
+<p><img alt="" src="./assets/2700/519be77f-7ad8-4a47-953d-12a702de076b.png"/></p>
+<p>The lattice points on the boundary of the polygon are boundary points (open dots in the figure above) and the points inside and not on the polygon are interior points (filled in dots in the figure above). </p>
+<p>A polygon is convex if any line segment between two points of the polygon is inside (or on the boundary of) the polygon. Equivalently, the interior angle at each polygon vertex is less than 180 degrees. Note that any line between two points inside (and not on the boundary of) the polygon is entirely inside (and not on the boundary of) the polygon.</p>
+<p>The interior points of a convex lattice polygon on any horizontal line form a single segment from a leftmost point to a rightmost point (which may be the same). Note that there may be no interior points (A), or only one (B), or isolated points (C) as shown in the figures below. </p>
+<p><img alt="" src="./assets/2700/dd0c7267-49e8-4114-aa58-92af3ff9acef.png"/></p>
+<p>Write a program that reads the vertices of a convex lattice polygon in standard order and outputs the interior points as a list of horizontal line segments. The vertices of a lattice polygon are in standard order if: </p>
+<p>The first vertex is the one with the largest y value. If two vertices have the same y value, the one with the smaller x value is the first. <br/>
+Vertices are given in clockwise order around the polygon.</p></section>
+<section data-kind="input"><p>The first line of input contains a single integer P, (1 ≤ P ≤ 1000), which is the number of data sets that follow. The first line of each data set contains a decimal integer giving the number vertices N, (3 ≤ N ≤ 50), of the polygon. The remaining lines in the data set contain the vertices, one per line in standard order. Each line contains the decimal integer x coordinate, a space and the decimal integer y coordinate.</p></section>
+<section data-kind="output"><p>For each data set there are multiple lines of output. The first line contains a decimal integer giving the number of horizontal lines which contain interior points (this may be zero (0) or more). The lines of interior points, if any, follow, one per line in order of decreasing y value. Each line contains the decimal integer y coordinate, a single space and the decimal integer x coordinate of the left most point, a single space and the decimal integer x coordinate of the right most point.</p></section>
+</section>
+</article>

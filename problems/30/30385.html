@@ -1,0 +1,202 @@
+<article data-problem-id="30385" data-locale="en">
+<h1 data-kind="title">30385. Count</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="6" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>THIS IS AN INTERACTIVE PROBLEM</p>
+<p>Given a quintuple $(T, I, S_{V} , S_{E}, \iota)$ where:</p>
+<ul>
+<li>
+<p>$T$ is a rooted tree of n points $T = (V, E)$, where $V$ is the set of points of $T$ and $E$ is the edge set of $T$. The nodes of the tree are numbered $1, 2, \ldots , n$, where the root node is numbered $1$.</p>
+</li>
+<li>
+<p>$I$ is a set, and the elements in the set are called information. There are two different special elements: the UNIT element $\epsilon$ and the ILLEGAL element $\perp$.</p>
+</li>
+</ul>
+<p>For general information, it has two attributes: VERTEX SET and EDGE SET. For the special case of the identity element, it only has edge set attribute, while for the illegal information, it does not have either of these two attributes.</p>
+<ul>
+<li>
+<p>For information $o \in I \setminus \{\epsilon, \perp\}$ (the difference $A \ B$ of two sets A, B is defined as $A \ B = \{ x \in A \mid x \notin B\}$), the VERTEX SET of $o$ is a size two subset of V, denoted $S_{V}(o)$. That is, $SV(o) \subseteq V$ and $|SV(o) |=2$.</p>
+</li>
+<li>
+<p>For information $o \in I \setminus \{\perp\}$, the EDGE SET o is a subset of E, denoted $S_{E}(o)$, such that $S_{E}(o) \subseteq E$. Define the edge set of the identity element is empty, that is, $S_E(\epsilon ) = \emptyset$.</p>
+</li>
+<li>
+<p>For any edge $e \in E$ in the tree, denote $e = (u, v)$, there is an information about $e$, $\iota(e) \in I$, which takes its endpoints its VERTEX SET and the edge itself as its EDGE SET, that is, $S_{V}(\iota(e)) = {u, v}$, and $S_{E}(\iota(e)) = {e}$.</p>
+</li>
+</ul>
+<p>There are two ways that information get combined. Denote them as R and C. They have the following properties</p>
+<p>For all $a, b \in I$, shorthand $r = R(a, b)$, $c = C(a, b)$, such that $r, c \in I$.</p>
+<ul>
+<li>
+<p>Combining UNIT with any general information gives the other. That is if $a = \epsilon$, then $r = c = b$; If $b = \epsilon$, then $r = c = a$.</p>
+</li>
+<li>
+<p>Combining ILLEGAL with ANY information results in illegal information. That is, if $a = \perp$ or If $b = \perp$, then $r = c = \perp$.</p>
+</li>
+<li>
+<p>For the remaining cases, if the intersection of the EDGE SET of the two information is non-empty, or the intersection of the POINT SET of the two information has size that's not 1, the combine results in ILLEGAL. That is, if $S_E(a) \cap S_E(b) \neq \emptyset$ or $|S_V (a) \cap S_V (b)| \neq 1$, then $r = c = \perp$.</p>
+</li>
+<li>
+<p>Otherwise, the operations are specified as</p>
+<ul>
+<li>$S_{E}(r) = S_{E}(c) = S_{E}(a) \cup S_{E}(b)$,</li>
+<li>$S_{V}(r) = S_{V}(a)$,</li>
+<li>$S_{V}(c) = S_V(a) \oplus S_V(b)$.</li>
+</ul>
+</li>
+</ul>
+<p>where $\oplus$ represents the symmetric difference operation of sets, that is, $A \oplus B = (A \cup B) \setminus (A \cap B)$.</p>
+<p>Define the on-tree distance of two points in $T$ as the number of edges on the tree that a unique simple path traversed by two points as endpoints.</p>
+<p>Given the scoring parameter $M$ and $q$ queries, each query consisting a vertex $u$ of the tree and a non-negative integer $d$. Denote $X$ to be the set of all vertices in $T$ whose distances to $u$ in the tree does not exceed $d$, and $Y = \{ (a, b) \in E \mid a, b \in X\}$ to be the set of edges inside $X$.</p>
+<p>It can be shown that starting from $\epsilon$ and all $L(e)$ ($e \in E$), a finite number of R, C calls produces an information $o$ such that $o \neq \perp$ and $S_{E}(o) = Y$. In particular, if $d = 0$, you the output should be the UNIT element $\epsilon$.</p>
+<p>In each set of queries, you need to construct an information $o$ that satisfies this requirement, subject to the limit that the sum of the calls to $R$ and $C$ does not exceed $M$.</p></section>
+<section data-kind="constraint"><p>For all test cases, $1 \leq n \leq 2 \times 10^5$, $1 \leq q \leq 10^6$, for each query, $1 \leq u \leq n$, $1 \leq d \leq n-1$.</p>
+<table>
+<thead>
+<tr>
+<th>TestCase</th>
+<th>$n=$</th>
+<th>$q=$</th>
+<th>Property</th>
+<th>$M=$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$1$</td>
+<td>$1000$</td>
+<td>$10^4$</td>
+<td> </td>
+<td>$500$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$2000$</td>
+<td>$10^4$</td>
+<td> </td>
+<td>$500$</td>
+</tr>
+<tr>
+<td>$3,4$</td>
+<td>$10^5$</td>
+<td>$10^6$</td>
+<td>A</td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$5,6$</td>
+<td>$6 \times 10^4$</td>
+<td>$6\times 10^4$</td>
+<td>B</td>
+<td>$50$</td>
+</tr>
+<tr>
+<td>$7$</td>
+<td>$6 \times 10^4$</td>
+<td>$6 \times 10^4$</td>
+<td>B</td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$8$</td>
+<td>$10^5$</td>
+<td>$10^5$</td>
+<td>B</td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$9$</td>
+<td>$7500$</td>
+<td>$5 \times 10^4$</td>
+<td>C</td>
+<td>$500$</td>
+</tr>
+<tr>
+<td>$10$</td>
+<td>$10^4$</td>
+<td>$5 \times 10^4$</td>
+<td> </td>
+<td>$500$</td>
+</tr>
+<tr>
+<td>$11$</td>
+<td>$1.5 \times 10^4$</td>
+<td>$5 \times 10^4$</td>
+<td> </td>
+<td>$500$</td>
+</tr>
+<tr>
+<td>$12$</td>
+<td>$2 \times 10^4$</td>
+<td>$5 \times 10^4$</td>
+<td> </td>
+<td>$50$</td>
+</tr>
+<tr>
+<td>$13$</td>
+<td>$2.5 \times 10^4$</td>
+<td>$5 \times 10^4$</td>
+<td> </td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$14$</td>
+<td>$3 \times 10^4$</td>
+<td>$10^5$</td>
+<td> </td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$15$</td>
+<td>$6 \times 10^4$</td>
+<td>$10^6$</td>
+<td>D</td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$16$</td>
+<td>$6 \times 10^4$</td>
+<td>$10^6$</td>
+<td> </td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$17$</td>
+<td>$8 \times 10^4$</td>
+<td>$10^6$</td>
+<td> </td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$18$</td>
+<td>$10^5$</td>
+<td>$10^6$</td>
+<td> </td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$19$</td>
+<td>$1.5 \times 10^5$</td>
+<td>$10^6$</td>
+<td> </td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$20$</td>
+<td>$2 \times 10^5$</td>
+<td>$10^6$</td>
+<td> </td>
+<td>$1$</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Property A: For all $i = 1,2,...,n-1$, the parent of $(i+1)$ is $i$.</li>
+<li>Property B: For all queries, $u = 1$.</li>
+<li>Property C: For all queries, $d &lt;= 100$.</li>
+<li>Property D: For all queries, $d &gt;= 1000$.</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2022 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

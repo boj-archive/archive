@@ -1,0 +1,84 @@
+<article data-problem-id="33737" data-locale="en">
+<h1 data-kind="title">33737. Printing Sequences</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Bessie is learning to code using a simple programming language. She first defines a valid program, then executes it to produce some output sequence.</p>
+<p><strong>Defining:</strong></p>
+<ul>
+<li>A <em>program</em> is a nonempty sequence of <em>statements</em>.</li>
+<li>A statement is either of the form "PRINT $c$" where $c$ is an integer, or "REP $o$", followed by a program, followed by "END," where $o$ is an integer that is at least 1.</li>
+</ul>
+<p><strong>Executing:</strong></p>
+<ul>
+<li>Executing a program executes its statements in sequence.</li>
+<li>Executing the statement "PRINT $c$" appends $c$ to the output sequence.</li>
+<li>Executing a statement starting with "REP $o$" executes the inner program a total of $o$ times in sequence.</li>
+</ul>
+<p>An example of a program that Bessie knows how to write is as follows.</p>
+<pre>
+REP 3
+    PRINT 1
+    REP 2
+        PRINT 2
+    END
+END
+</pre>
+<p>The program outputs the sequence $[1,2,2,1,2,2,1,2,2]$.</p>
+<p>Bessie wants to output a sequence of $N$ ($1 \le N \le 100$) positive integers. Elsie challenges her to use no more than $K$ ($1 \le K \le 3$) "PRINT" statements. Note that Bessie can use as many "REP" statements as she wants. Also note that each positive integer in the sequence is no greater than $K$.</p>
+<p>For each of $T$ ($1 \le T \le 100$) independent test cases, determine whether Bessie can write a program that outputs some given sequence using at most $K$ "PRINT" statements.</p></section>
+<section data-kind="input"><p>The first line contains $T$.</p>
+<p>The first line of each test case contains two space-separated integers, $N$ and $K$.</p>
+<p>The second line of each test case contains a sequence of $N$ space-separated positive integers, each at most $K$, which is the sequence that Bessie wants to produce.</p></section>
+<section data-kind="output"><p>For each test case, output "YES" or "NO" (case sensitive) on a separate line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+1 1
+1
+4 1
+1 1 1 1
+</pre>
+<pre data-kind="sample-output">YES
+YES
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">11
+4 2
+1 2 2 2
+4 2
+1 1 2 1
+4 2
+1 1 2 2
+6 2
+1 1 2 2 1 1
+10 2
+1 1 1 2 2 1 1 1 2 2
+8 3
+3 3 1 2 2 1 2 2
+9 3
+1 1 2 2 2 3 3 3 3
+16 3
+2 2 3 2 2 3 1 1 2 2 3 2 2 3 1 1
+24 3
+1 1 2 2 3 3 3 2 2 3 3 3 1 1 2 2 3 3 3 2 2 3 3 3
+9 3
+1 2 2 1 3 3 1 2 2
+6 3
+1 2 1 2 2 3
+</pre>
+<pre data-kind="sample-output">YES
+NO
+YES
+NO
+YES
+YES
+YES
+YES
+YES
+NO
+NO
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2024-2025 Season &gt; USACO 2025 February Contest &gt; Bronze 3번</p></section>
+</article>

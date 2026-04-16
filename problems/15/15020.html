@@ -1,0 +1,36 @@
+<article data-problem-id="15020" data-locale="en">
+<h1 data-kind="title">15020. Emptying the Baltic</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Gunnar dislikes forces of nature and always comes up with innovative plans to decrease their influence over him. Even though his previous plan of a giant dome over Stockholm to protect from too much sunlight (as well as rain and snow) has not yet been realized, he is now focusing on preempting the possible effects climate change might have on the Baltic Sea, by the elegant solution of simply removing the Baltic from the equation.</p>
+<p>First, Gunnar wants to build a floodbank connecting Denmark and Norway to separate the Baltic from the Atlantic Ocean. The floodbank will also help protect Nordic countries from rising sea levels in the ocean. Next, Gunnar installs a device that can drain the Baltic from the seafloor. The device will drain as much water as needed to the Earth’s core where it will disappear forever (because that is how physics works, at least as far as Gunnar is concerned). However, depending on the placement of the device, the entire Baltic might not be completely drained – some pockets of water may remain.</p>
+<p>To simplify the problem, Gunnar is approximating the map of the Baltic using a 2-dimensional grid with 1 meter squares. For each square on the grid, he computes the average altitude. Squares with negative altitude are covered by water, squares with non-negative altitude are dry. Altitude is given in meters above the sea level, so the sea level has altitude of exactly 0. He disregards lakes and dry land below the sea level, as these would not change the estimate much anyway.</p>
+<p>Water from a square on the grid can flow to any of its 8 neighbours, even if the two squares only share a corner. The map is surrounded by dry land, so water never flows outside of the map. Water respects gravity, so it can only flow closer to the Earth’s core – either via the drainage device or to a neighbouring square with a lower water level.</p>
+<p>Gunnar is more of an idea person than a programmer, so he has asked for your help to evaluate how much water would be drained for a given placement of the device.</p></section>
+<section data-kind="input"><p>The first line contains two integers h and w, 1 ≤ h, w ≤ 500, denoting the height and width of the map.</p>
+<p>Then follow h lines, each containing w integers. The first line represents the northernmost row of Gunnar’s map. Each integer represents the altitude of a square on the map grid. The altitude is given in meters and it is at least −10<sup>6</sup> and at most 10<sup>6</sup>.</p>
+<p>The last line contains two integers i and j, 1 ≤ i ≤ h, 1 ≤ j ≤ w, indicating that the draining device is placed in the cell corresponding to the j’th column of the i’th row. You may assume that position (i, j) has negative altitude (i.e., the draining device is not placed on land).</p></section>
+<section data-kind="output"><p>Output one line with one integer – the total volume of sea water drained, in cubic meters.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+-5 2 -5
+-1 -2 -1
+5 4 -5
+2 2
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 3
+-2 -3 -4
+-3 -2 -3
+2 1
+</pre>
+<pre data-kind="sample-output">16
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Nordic Collegiate Programming Contest &gt; NCPC 2017 E번</p><ul><li>문제를 만든 사람: Lukáš Poláček</li></ul></section>
+</article>

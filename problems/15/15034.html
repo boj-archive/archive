@@ -1,0 +1,64 @@
+<article data-problem-id="15034" data-locale="en">
+<h1 data-kind="title">15034. Hiker Safety</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Times are hard at the Association of Chartered Mountaineers.</p>
+<p>The growth of their pedestrian sport has slowed to a crawl. Instead of taking up mountaineering, younger potentials are gravitating towards warmer indoor activities such as snooker, musical chairs, and programming contests.</p>
+<p>To win over more members, the Association is going to organise a series of new time trial orienteering events next year. The route for the first race will be a short run through the Cairngorms, with every contestant following the same route designated by marker points but all starting at different times.</p>
+<p>Because hiking can be dangerous, and many of the contestants will be inexperienced, the competition committee drew up two rules:</p>
+<ul>
+<li>Every contestant needs to keep a specific maximum distance away from the next-closest contestant, in either direction, at all times.</li>
+<li>Every contestant should be given personal space. If a contestant needs a personal space of D metres, nobody else should ever come closer than that at any time. This distance varies according to level of experience.</li>
+</ul>
+<p>The hardest part of orienteering is the pathfinding; once a contestant knows where to go next, they can get there in almost no time (for the purposes of this problem, instantaneously).</p>
+<p>In fact, while the inaugural ACM "Icy-Cold Peak Contest" is already underway, pathfinding is turning out to be a problem: nobody is sure whether they can move next without breaking any of the conditions on minimum and maximum distance.</p>
+<p>Help the runners reach the end of their route by computing a list of who should move to the next goal point, and at what time.</p></section>
+<section data-kind="input"><ul>
+<li>One line containing an integer B (1 ≤ B ≤ 50000), the maximum separation allowed between any two runners.</li>
+<li>One line containing an integer P (3 ≤ P ≤ 1000), the number of marker points along the route.</li>
+<li>One line containing P unique space-separated integers d<sub>1</sub> . . . d<sub>P</sub> (0 ≤ d<sub>P</sub> ≤ 10<sup>6</sup>), with di being the distance of the i-th vertex from the starting point d<sub>1</sub> = 0.</li>
+<li>One line containing an integer K (2 ≤ K ≤ 1000), the number of hikers on the landscape.</li>
+<li>K further lines, each containing the pair of space-separated integers A<sub>i</sub> and V<sub>i</sub> (1 ≤ A<sub>i</sub> ≤ 10<sup>6</sup>; 1 ≤ V<sub>i</sub> ≤ P), the minimum separation distance and current marker position respectively for the i-th person.</li>
+</ul>
+<p>The initial configuration of hikers will be legal according to the minimum and maximum distance rules. The hikers will be given in increasing order of distance from the start.</p></section>
+<section data-kind="output"><p>If it is not possible to get everyone to the end of the route without breaking minimum or maximum distance requirements, output impossible.</p>
+<p>Otherwise, output a space-separated list of moves on one line, each describing which person should make the next move.</p>
+<p>If anyone falls off the landscape, your answer will not be judged as correct. However, once someone has arrived at the end of their journey they cease to count towards any rule violations.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+8
+0 1 2 3 4 5 6 7
+2
+2 1
+2 4
+</pre>
+<pre data-kind="sample-output">1 2 1 2 1 2 1 2 1 1 1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10
+10
+0 1 3 6 10 14 17 19 20 21
+3
+3 1
+1 3
+3 5
+</pre>
+<pre data-kind="sample-output">2 1 1 3 2 1 3 2 1 3 3 2 1 3 2 2 1 2 1 1 1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+5
+0 2 5 9 14
+2
+2 1
+2 2
+</pre>
+<pre data-kind="sample-output">impossible
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; The UK &amp; Ireland Programming Contest &gt; UKIEPC 2017 H번</p><ul><li>문제를 만든 사람: Robin Lee</li></ul></section>
+</article>

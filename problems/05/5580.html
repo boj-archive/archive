@@ -1,0 +1,58 @@
+<article data-problem-id="5580" data-locale="ko">
+<h1 data-kind="title">5580. 빙고 게임</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>어떤 프로그래밍 대회에서는 경기를 끝마치고 나면 뒤풀이로 빙고 게임을 하는 이상한 관습이 있다고 합니다. 하지만 이 빙고 게임에서 사용되는 "빙고 표"는 보통 빙고 게임과 다르게 밑에 있는 조건에 따라 빈 칸을 채워야 합니다.</p>
+<ul>
+<li>빙고 표는 N 행 N열의 숫자 칸으로 나눠져있으며 각 숫자 칸에는 정수 1개가 적혀 있습니다. 적힌 정수는 모두 달라야 합니다.</li>
+<li>숫자 칸에 적혀 있는 정수는 1 이상 M 이하입니다.</li>
+<li>빙고 표에 적혀 있는 N × N개의 정수의 합은 S입니다.</li>
+<li>모든 줄에서 위에서 아래로 보면 숫자들이 오름차순으로 정렬되어 있어야 합니다.</li>
+<li>숫자 칸에 적혀있는 정수는 자신의 왼쪽 방향 줄에 있는 모든 정수보다 큰 값이어야 합니다.</li>
+</ul>
+<p>아래 그림은 N = 5, M = 50, S = 685일 때 빙고 표 배치로 나올 수 있는 예입니다.</p>
+<p><img alt="" src="./assets/5580/c12dfb57-a535-4841-aefd-c638b820608b.png"/></p>
+<p>뒤풀이에 참석하고 싶어하는 사람이 많기 때문에 될 수 있는 한 많은 빙고 표를 만들려고 합니다. 하지만 모든 사람들은 자신만의 빙고 표를 갖고 싶어합니다. 그러므로 같은 빙고 표를 2개 이상 만들어선 안 됩니다. 만들 수 있는 빙고 표 개수의 최댓값을 100,000으로 나눈 값을 출력하는 프로그램을 작성하세요.</p></section>
+<section data-kind="input"><p>입력은 1줄입니다. 그 줄에는 각각 빙고 표의 크기 N(1 ≤ N ≤ 7)과 숫자 칸에 적혀 있는 정수들의 최댓값 M(1 ≤ M ≤ 2000), 빙고 표에 적혀 있는 정수의 합계인 S(1 ≤ S ≤ 3000)을 나타내는 3개의 정수가 공백으로 구분되어 주어집니다.</p>
+<p>주어지는 모든 입력 데이터에 대해서, 조건을 만족하는 빙고 표를 적어도 1개 이상 만드는 것이 가능합니다.</p></section>
+<section data-kind="output"><p>만들 수 있는 빙고 표 개수의 최댓값을 100,000으로 나눈 값을 출력하세요.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 9 45
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 100 50
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 50 685
+</pre>
+<pre data-kind="sample-output">74501
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>예제 입력 3을 예로 들면 만들 수 있는 빙고 표의 최대 개수는 642499974501개이고, 이를 100,000으로 나누면 74501이 됩니다.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2008/2009 예선 6번</p><ul><li>문제를 번역한 사람: gallopsys</li><li>잘못된 번역을 찾은 사람: ghkxntpdl97</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">ビンゴ</h1>
+<section data-kind="description"><p>あるプログラミングコンテストでは， 競技後の懇親会でビンゴゲームをする習わしがある． しかし， このビンゴゲームで使うビンゴカードは少々特殊で， 以下の条件に従って作成される．</p>
+<ul>
+<li>ビンゴカードは N 行 N 列のマス目に区切られており， 各マス目には正整数が１つずつ書かれている． それらの整数は全て異なる．</li>
+<li>マス目に書かれている整数は 1 以上 M 以下である．</li>
+<li>ビンゴカードに書かれているN×N個の整数の合計は S である．</li>
+<li>どの列を見たときも， 上から下に向かって整数は昇順に並んでいる．</li>
+<li>どのマス目の整数も， そのマス目より左の列のどの整数よりも大きい．</li>
+</ul>
+<p>以下は， N = 5, M = 50, S = 685 のときのビンゴカードの例である． </p>
+<p><img alt="" src="./assets/5580/6299e4f7-a1c5-4e20-9b6a-46b61737356b.png"/></p>
+<p>懇親会のために上の条件を満たすビンゴカードをできるだけたくさん作りたい． ただし， 同一のカードを2枚以上作ってはならない． 作ることができるビンゴカードの枚数の最大値を 100000 で割った余りを出力するプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は1行からなり， その行にはビンゴカードのサイズ N (1≦N≦7) ， マス目に書かれている整数の上限 M (1≦M≦2000) ， ビンゴカードに書かれている整数の合計 S (1≦S≦3000) を表す3つの正整数が空白区切りで書かれている． ただし， 与えられるどの入力データにおいても， 条件を満たすビンゴカードを1枚以上作ることができる．</p></section>
+<section data-kind="output"><p>作ることができるビンゴカードの枚数の最大値を 100000 で割った余りを出力せよ．</p></section>
+<section data-kind="hint"><p>入力例3に対して， 作ることができるビンゴカードの枚数の最大値は 642499974501 であるので， 100000 で割った余りの 74501 を出力する．</p></section>
+</section>
+</article>

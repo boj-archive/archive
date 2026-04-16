@@ -1,0 +1,34 @@
+<article data-problem-id="14973" data-locale="en">
+<h1 data-kind="title">14973. Boolean Expression Compressor</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are asked to build a compressor for Boolean expressions that transforms expressions to the shortest form keeping their meaning.</p>
+<p>The grammar of the Boolean expressions has terminals <code>0</code> <code>1</code> <code>a</code> <code>b</code> <code>c</code> <code>d</code> <code>-</code> <code>^</code> <code>*</code> <code>(</code> <code>)</code>, start symbol &lt;E&gt; and the following production rule:</p>
+<blockquote>&lt;E&gt;  ::=  <code>0</code>  |  <code>1</code>  |  <code>a</code>  |  <code>b</code>  |  <code>c</code>  |  <code>d</code>  |  <code>-</code>&lt;E&gt;  |  <code>(</code>&lt;E&gt;<code>^</code>&lt;E&gt;<code>)</code>  |  <code>(</code>&lt;E&gt;<code>*</code>&lt;E&gt;<code>)</code></blockquote>
+<p>Letters <code>a</code>, <code>b</code>, <code>c</code> and <code>d</code> represent Boolean variables that have values of either <code>0</code> or <code>1</code>. Operators are evaluated as shown in the Table below. In other words, <code>-</code> means negation (NOT), <code>^</code> means exclusive disjunction (XOR), and <code>*</code> means logical conjunction (AND).</p>
+<p><img alt="" src="./assets/14973/dcf7616f-f170-4016-ba07-1bf5c6682ae3.png"/></p>
+<p>Table: Evaluations of operators</p>
+<p>Write a program that calculates the length of the shortest expression that evaluates equal to the given expression with whatever values of the four variables.</p>
+<p>For example, <code>0</code>, that is the first expression in the sample input, cannot be shortened further. Therefore the shortest length for this expression is 1.</p>
+<p>For another example, <code>(a*(1*b))</code>, the second in the sample input, always evaluates equal to <code>(a*b)</code> and <code>(b*a)</code>, which are the shortest. The output for this expression, thus, should be <code>5</code>.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets. A dataset consists of one line, containing an expression conforming to the grammar described above. The length of the expression is less than or equal to 16 characters.</p>
+<p>The end of the input is indicated by a line containing one ‘<code>.</code>’ (period). The number of datasets in the input is at most 200.</p></section>
+<section data-kind="output"><p>For each dataset, output a single line containing an integer which is the length of the shortest expression that has the same value as the given expression for all combinations of values in the variables.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">0
+(a*(1*b))
+(1^a)
+(-(-a*-b)*a)
+(a^(b^(c^d)))
+.
+</pre>
+<pre data-kind="sample-output">1
+5
+2
+1
+13
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2017 Japan Domestic Contest E번</p></section>
+</article>

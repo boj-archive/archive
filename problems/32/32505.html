@@ -1,0 +1,52 @@
+<article data-problem-id="32505" data-locale="en">
+<h1 data-kind="title">32505. Menger Sponge</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The Menger sponge is a simple 3D fractal. Its level-$L$ approximation can be constructed with the following algorithm:</p>
+<ul>
+<li>Start with a single solid $1 \times 1 \times 1$ cube with opposite corners at $(0,0,0)$ and $(1,1,1)$.</li>
+<li>For each iteration $i=1, \dots ,L$:
+	<ul>
+<li>For each cube:
+		<ul>
+<li>Cut the cube into a regular $3 \times 3 \times 3$ grid of $27$ subcubes.</li>
+<li>Delete the seven subcubes that don’t touch an edge of the parent cube (see illustration).</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>The points in the level-$L$ Menger sponge are those that remain after running the above algorithm. Points exactly on the boundary of cubes that remain in the sponge <b>are</b> part of the sponge.</p>
+<p>The picture below shows the result for $L=0$ through $L=3$:</p>
+<p><img alt="" src="./assets/32505/738f6c49-c975-4375-9830-2b814ebac5c8"/></p>
+<p>Given a level $L$ and a point in space given by three rational coordinates, determine if the point is in the level-$L$ Menger sponge.</p></section>
+<section data-kind="input"><p>The single line of input contains seven integers $L$, $x_{\text{num}}$, $x_{\text{denom}}$, $y_{\text{num}}$, $y_{\text{denom}}$, $z_{\text{num}}$, $z_{\text{denom}}$:</p>
+<ul>
+<li>$0≤L≤10^5$</li>
+<li>$0&lt;x_{\text{num}}&lt;x_{\text{denom}}≤10^6$</li>
+<li>$0&lt;y_{\text{num}}&lt;y_{\text{denom}}≤10^6$</li>
+<li>$0&lt;z_{\text{num}}&lt;z_{\text{denom}}≤10^6$</li>
+</ul>
+<p>where $L$ is the level of the Menger Sponge and the point in question is $\displaystyle\left(\frac{x_{\text{num}}}{x_{\text{denom}}}, \frac{y_{\text{num}}}{y_{\text{denom}}}, \frac{z_{\text{num}}}{z_{\text{denom}}}\right)$.</p></section>
+<section data-kind="output"><p>Output a single integer, which is $1$ if the point is in the level-$L$ Menger Sponge, or $0$ if not.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1000 1 3 1 3 1 3
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 49 81 5 6 20 81
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 49 81 5 6 20 81
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; North America Qualification Contest &gt; ICPC North America Qualifier 2024 J번</p></section>
+</article>

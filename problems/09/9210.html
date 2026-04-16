@@ -1,0 +1,47 @@
+<article data-problem-id="9210" data-locale="ko">
+<h1 data-kind="title">9210. 복권 표</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>본 조비 2013 투어를 기획하는 현우는 표를 복권처럼 팔기로 결정했다. 규칙은 매우 간단하다. 팬은 온라인으로 표를 구매하고, 구매하면 고유한 예약 번호를 받게 된다. 모든 공연의 예약 번호는 0부터 예약한 순서대로 주어진다. 구매한 표가 당첨이 되면 콘서트에 갈 수 있는 것이고, 아니면 콘서트에 갈 수 없는 것이다.</p>
+<p>현우는 당첨 표의 번호를 랜덤으로 뽑는다. 하지만 현우가 사용하는 난수 생성기는 매우 느리다. 따라서, 생성기를 호출하는 횟수를 최소로 하기 위해서, 현우는 이상하지만 공정하게 당첨표를 뽑는 방법을 만들었다.</p>
+<p>공연의 예약이 완료되면, 현우는 예약 횟수를 M으로 두고, {0, ..., M-1}에서 랜덤 정수 Z를 하나 고른다. 이렇게 하면 생성기를 한 번만 호출해도 된다. 이제 현우는 당첨표에 직접 영향을 주는 정수 r &gt; 0을 고른다.</p>
+<p>Z와 r을 이용해서 당첨표를 뽑는 방법은 다음과 같다.</p>
+<p>먼저, 예약 번호 0, ..., M-1과 Z를 길이가 n인 10진수로 바꾼다. n은 M-1의 앞에 0을 붙이지 않았을 때 그 길이이다. 길이가 n보다 작은 수는 앞에 0을 붙여 길이를 모두 같게 만든다.</p>
+<p>a<sub>1</sub>...a<sub>n</sub>이 예약 변호 A이고, z<sub>1</sub>...z<sub>n</sub>이 Z일 때, A가 당첨표가 되려면, z<sub>1</sub>...z<sub>n</sub>과 a<sub>1</sub>...a<sub>n</sub>에 시작 위치가 같으면서 길이가 r 이상인 공통 부분 문자열이 존재해야 한다. 즉, 1 ≤ i ≤ n-r+1이고 z<sub>i</sub>...z<sub>i+r-1</sub> = a<sub>i</sub>...a<sub>i+r-1</sub>인 i가 존재해야 한다. 예를 들어 Z = 56743이고 r = 3인 경우에, 06740은 당첨표이지만, 56143은 당첨이 아니다.</p>
+<p>M, Z, r이 주어졌을 때, 당첨표의 개수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 공연의 수 C가 주어진다. (1 ≤ C ≤ 5,000) 다음 C개 줄에 대해서, 각 공연의 M, Z, r이 주어진다. (0 &lt; M ≤ 10<sup>18</sup>, 0 ≤ Z ≤ M-1, r ≥ 1) r은 항상 M-1의 길이보다 작거나 같다.</p></section>
+<section data-kind="output"><p>각 공연에 대해서, 당첨표의 개수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8
+89 32 1
+67 49 1
+67 45 2
+1000 23 1
+1000 401 2
+1000 54 2
+3571 2 3
+3571 976 3
+</pre>
+<pre data-kind="sample-output">18
+15
+1
+271
+19
+19
+13
+12
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; German Collegiate Programming Contest &gt; GCPC 2013 I번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>어색한 표현을 찾은 사람: bupjae</li><li>문제를 다시 작성한 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Ticket Draw</h1>
+<section data-kind="description"><p>The concert promoters of the Bon Jovi Tour 2013 have decided to sell tickets for the concerts in lotteries. The rules are quite simple. For every concert, fans can apply online for tickets. In response they receive unique reservation numbers. It is important that for each concert the numbers distributed online are consecutive nonnegative integers starting with 0. Unfortunately, as the organizers tried to draw reservation numbers randomly, they discovered that the pseudo random generator they used is extremely slow. To minimize the number of calls to the generator, they invented a peculiar but fair enough way to distribute tickets.</p>
+<p>As soon as the reservation for a concert is finished, the organizers ascertain the number of submissions M and draw one random integer Z from {0, ... M-1} (remember, fans get integers from 0 to M-1). Integer Z is the only object the organizers have to draw randomly! Finally, to complete the selection rules the organizers determine an integer r &gt; 0 which has a direct impact on the number of selected tickets.</p>
+<p>Now, using Z and r, tickets are selected deterministically as follows. For the reservation numbers 0, ..., M-1 and the number Z, their decimal representations of length n are considered, where n is the length of the representation of M-1 without leading zeros. Thus, the decimal representations of the remaining numbers are padded on the left with leading zeros, if needed. If z<sub>1</sub> ... z<sub>n</sub> denotes such a representation for Z, then the holder of a number a1 ... an gets the ticket if and only if the strings z<sub>1</sub> ... z<sub>n</sub> and a<sub>1</sub> ... a<sub>n</sub> have a common contiguous substring of length r or more which starts at the same position. Speaking formally, he or she gets the ticket if there exists an index i, with 1 ≤ i ≤ n-r+1, such that z<sub>i</sub> ... z<sub>i+r-1</sub> = a<sub>i</sub> ... a<sub>i+r-1</sub>. For example, if Z = 56743 and r = 3 then a fan with a reservation number 06740 gets a ticket, but a fan having 56143 does not.</p>
+<p>Your task is to help the organizers to estimate, for given numbers M, Z and r, the exact number of tickets selected in such a way</p></section>
+<section data-kind="input"><p>The first line contains the number of concerts C, with 1 ≤ C ≤ 5000. Then follow C lines, each containing three integers M, Z, and r, with 0 &lt; M ≤ 10<sup>18</sup>, 0 ≤ Z ≤ M-1 and r ≥ 1. You may safely assume that r is smaller or equal to the length of the decimal representation of M-1.</p></section>
+<section data-kind="output"><p>For each concert, print one line containing the number of tickets selected during the ticket draw.</p></section>
+</section>
+</article>

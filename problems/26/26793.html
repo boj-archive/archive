@@ -1,0 +1,34 @@
+<article data-problem-id="26793" data-locale="pl">
+<h1 data-kind="title">26793. Bomberman</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="8" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Bajtazar gra w bajtocką wersję gry Bomberman. Gracz porusza się postacią na planszy o wymiarach n × n pól. Każde pole jest albo puste, albo znajduje się na nim przeszkoda w postaci muru z cegieł lub litej skały. Na pola z przeszkodami nie można wchodzić.</p>
+<p>Celem gry jest jak najszybsze przejście z pola początkowego do pola końcowego. Można przechodzić z jednego pola na drugie, tylko jeśli mają one wspólny bok. Takie przejście na sąsiednie pole zajmuje jedną sekundę.</p>
+<p>Na początku gry gracz umieszcza bombę na dowolnym polu planszy, które nie zawiera litej skały. W szczególności może to być pole z murem z cegieł, pole startowe, końcowe lub puste. Taka bomba wybucha, niszcząc wszystkie mury z cegieł znajdujące się w tym samym wierszu lub w tej samej kolumnie co bomba, o ile pomiędzy nie znajduje się żadne pole z litą skałą. Innymi słowy, jeśli pole z murem z cegieł znajduje się w tej samej kolumnie lub tym samym wierszu co bomba oraz pomiędzy tym polem a bombą nie ma żadnego pola z litą skałą, to zostanie ono zmienione na pole puste, przez które można przejść.</p>
+<p>Bomba detonowana jest jeszcze przed umieszczeniem gracza na planszy, zatem nie zostanie on w żaden sposób skrzywdzony niezależnie od umieszczenia ładunku.</p>
+<p>Bajtazar chce znaleźć najlepsze rozwiązania dla różnych plansz gry. Napisz program, który pomoże mu w tym.</p></section>
+<section data-kind="input"><p>W pierwszym wierszu wejścia znajduje się liczba całkowita n (2 ≤ n ≤ 1000) oznaczająca rozmiar planszy.</p>
+<p>W kolejnych n wierszach znajduje się opis kolejnych wierszy planszy; każdy z nich składa się z n-literowego słowa opisującego kolejne pola w wierszu, składającego się ze znaków <code>.</code> (pole puste), <code>#</code> (pole z murem z cegieł), <code>X</code> (pole z litą skałą), <code>P</code> (pole początkowe) i <code>K</code> (pole końcowe).</p>
+<p>W opisie pojawi się dokładnie jedno pole początkowe i dokładnie jedno końcowe. Przyjmujemy, że pola te są puste.</p></section>
+<section data-kind="output"><p>W pierwszym wierszu wyjścia Twój program powinien wypisać liczbę całkowitą T oznaczającą minimalny czas przejścia (w sekundach) z pola początkowego do pola końcowego przy optymalnym wyborze umiejscowienia bomby. W drugim wierszu wyjścia powinny się znaleźć dwie liczby całkowite W oraz K oznaczające odpowiednio numer wiersza oraz numer kolumny, w których należy umieścić bombę. Wiersze jak i kolumny numerujemy liczbami od 1 do n (z góry na dół i od lewej do prawej). W trzecim (i ostatnim) wierszu powinien znaleźć się ciąg liter długości T opisujący sekwencję ruchów pozwalającą na przejście z pola początkowego do pola końcowego. Ciąg ten powinien składać się z liter <code>L</code>, <code>P</code>, <code>G</code> lub <code>D</code> oznaczających kolejno ruchy w lewo, prawo, górę lub dół.</p>
+<p>Jeśli nie jest możliwe przejście z pola początkowego do pola końcowego niezależnie od umieszczenia bomby, zamiast tego należy wypisać jeden wiersz zawierający jedno słowo <code>NIE</code>.</p>
+<p>Jeżeli istnieje wiele poprawnych rozwiązań, Twój program powinien wypisać dowolne z nich.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+......
+.X.##.
+..#.X.
+..X.#K
+.P#.X#
+.X....
+</pre>
+<pre data-kind="sample-output">9
+2 3
+GGPPGPPDD
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Wyjaśnienie przykładu: Minimalny czas przejścia bez użycia bomby wynosi 13 sekund. Bomba umieszczona na przecięciu drugiego wiersza i trzeciej kolumny zniszczy trzy mury z cegieł, umożliwiając przejście w ciągu 9 sekund.</p>
+<p><img alt="" src="./assets/26793/bdf25200-c3c8-4dcf-8209-d5da534a559d"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 2021/2022 &gt; Stage 2 3번</p></section>
+</article>

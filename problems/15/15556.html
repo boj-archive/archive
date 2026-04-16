@@ -1,0 +1,124 @@
+<article data-problem-id="15556" data-locale="en">
+<h1 data-kind="title">15556. Commuter Pass</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOI-kun is living in a city with N stations. The stations are numbered from 1 to N. There are M railways numbered from 1 to M. The railway i (1 ≤ i ≤ M) connects the station A<sub>i</sub> and the station B<sub>i</sub> in both directions, and the fare is C<sub>i</sub> yen.</p>
+<p>JOI-kun is living near the station S, and goes to the IOI high school near the station T. He is planning to buy a commuter pass connecting these two stations. When he buys a commuter pass, he needs to choose a route between the station S and the station T with minimum cost. Using this commuter pass, he can take any railways contained in a chosen route in any directions without additional costs.</p>
+<p>JOI-kun often goes to bookstores near the station U and the station V. Therefore, he wants to buy a commuter pass so that the cost from the station U to the station V is minimized.</p>
+<p>When he moves from the station U to the station V, he first choose a route from the station U to the station V. Then the fare he has to pay is</p>
+<ul>
+<li>0 yen if the railway i is contained in a route chosen when he buys a commuter pass, or</li>
+<li>C<sub>i</sub> yen if the railway i is not contained in a route chosen when he buys a commuter pass.</li>
+</ul>
+<p>The sum of the above fare is the cost from the station U to the station V.</p>
+<p>He wants to know the minimum cost from the station U to the station V if he chooses a route appropriately when he buys a commuter pass.</p>
+<p>Write a program which calculates the minimum cost from the station U to the station V if he chooses a route appropriately when he buys a commuter pass.</p></section>
+<section data-kind="input"><p>Read the following data from the standard input.</p>
+<ul>
+<li>The first line of input contains two space separated integers N, M. This means the city JOI-kun lives in has N stations and M railways.</li>
+<li>The second line contains two space separated integers S, T. This means JOI-kun is planning to buy a commuter pass from the station S to the station T.</li>
+<li>The third line contains two space separated integers U, V. This means JOI-kun wants to minimize the cost from the station U to the station V.</li>
+<li>The i-th line (1 ≤ i ≤ M) of the following M lines contains three space separated integers A<sub>i</sub>, B<sub>i</sub>, C<sub>i</sub>. The railway i connects the station A<sub>i</sub> and the station B<sub>i</sub> in both directions, and the fare is C<sub>i</sub> yen.</li>
+</ul></section>
+<section data-kind="output"><p>Write one line to the standard output. The output should contain the minimum cost from the station U to the station V if he chooses a route appropriately when he buys a commuter pass.</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≤ N ≤ 100 000.</li>
+<li>1 ≤ M ≤ 200 000.</li>
+<li>1 ≤ S ≤ N.</li>
+<li>1 ≤ T ≤ N.</li>
+<li>1 ≤ U ≤ N.</li>
+<li>1 ≤ V ≤ N.</li>
+<li>S ≠ T.</li>
+<li>U ≠ V.</li>
+<li>S ≠ U or T ≠ V.</li>
+<li>JOI-kun can move from any stations to any other stations taking railways.</li>
+<li>1 ≤ A<sub>i</sub> &lt; B<sub>i</sub> ≤ N (1 ≤ i ≤ M).</li>
+<li>For every 1 ≤ i &lt; j ≤ M, either A<sub>i</sub> ≠ A<sub>j</sub> or B<sub>i</sub> ≠ B<sub>j</sub>.</li>
+<li>1 ≤ C<sub>i</sub> ≤ 1 000 000 000 (1 ≤ i ≤ M).</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 6
+1 6
+1 4
+1 2 1
+2 3 1
+3 5 1
+2 4 3
+4 5 2
+5 6 1
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6 5
+1 2
+3 6
+1 2 1000000000
+2 3 1000000000
+3 4 1000000000
+4 5 1000000000
+5 6 1000000000
+</pre>
+<pre data-kind="sample-output">3000000000
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">8 8
+5 7
+6 8
+1 2 2
+2 3 3
+3 4 4
+1 4 1
+1 5 5
+2 6 6
+3 7 7
+4 8 8
+</pre>
+<pre data-kind="sample-output">15
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">5 5
+1 5
+2 3
+1 2 1
+2 3 10
+2 4 10
+3 5 10
+4 5 10
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">10 15
+6 8
+7 9
+2 7 12
+8 10 17
+1 3 1
+3 8 14
+5 7 15
+2 3 7
+1 10 14
+3 6 12
+1 5 10
+8 9 1
+2 9 7
+1 4 1
+1 8 1
+2 4 7
+5 6 16
+</pre>
+<pre data-kind="sample-output">19
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2017/2018 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

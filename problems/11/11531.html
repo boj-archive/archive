@@ -1,0 +1,99 @@
+<article data-problem-id="11531" data-locale="ko">
+<h1 data-kind="title">11531. ACM 대회 채점</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>이 대회의 채점 프로그램은 각 팀별로 시간 순서대로 쌓인 제출 로그를 분석하여 결과를 낸다. 각각의 로그는 제출 시각, 문제 이름, 제출 결과(통과, 실패)를 포함하고 있다. 예를 들어, 어떤 팀의 가상 제출 로그가 아래와 같다고 하자.</p>
+<pre>
+3 E right
+10 A wrong
+30 C wrong
+50 B wrong
+100 A wrong
+200 A right
+250 C wrong
+300 D right</pre>
+<p>팀의 순위를 산정하기 위한 점수는 푼 문제 수를 우선으로, 푼 문제 수가 같다면 페널티를 기준으로 매겨진다. 페널티는 푼 문제에 대해서만 매겨지며, 문제를 맞힌 시각 + 틀린 횟수*20으로 정해진다. 만일 아무 문제도 풀지 못했다면 페널티는 0이다.</p>
+<p>위의 예제에서, 우리는 이 팀이 세 개의 문제를 해결했음을 알 수가 있다. 대회 시각 3분째에 첫 제출로 문제 E를 해결했으며, 문제 A에 대해서는 세 번을 제출하여 200분째에 정답을 받았고, 문제 D는 300분째에 한 번의 제출로 해결하였다. 위 로그를 기반으로 산정한 페널티는 543이 되는데, 이는 E를 해결한 시각 3과 A를 해결한 시각 200, A를 두 번 틀린 페널티 40, D를 해결한 시각 300을 더한 값이다. 문제 B와 C에 대해서도 제출 기록은 있지만, 해결하지 못했으므로 페널티에는 영향을 주지 않았다.</p>
+<p>대회 룰에 따르면, 만일 팀이 어떤 문제를 해결했다면 그 문제에 대한 추가적인 제출은 모두 무시된다(따라서 로그에도 남지 않는다). 제출 시각이 연속적으로 기록되지 않고 이산화되어있기 때문에, 같은 시각에 여러 제출이 있을 수도 있다. 하지만 제출 자체는 시간 순으로 이루어졌으므로, 같은 시각에 같은 문제를 제출한 로그가 남아 있다면 마지막 제출을 제외한 모든 제출은 오답이었을 것이다.</p>
+<p>두 번째 예시로, 아래의 제출 로그를 보자.</p>
+<pre>
+7 H right
+15 B wrong
+30 E wrong
+35 E right
+80 B wrong
+80 B right
+100 D wrong
+100 C wrong
+300 C right
+300 D wrong</pre>
+<p>위 팀은 4개의 문제를 해결했으며, 총 페널티는 502가 된다. 이는 H번에 대해 7, E번에 대해 35+20, B번에 대해 80+40, C번에 대해 300+20을 합산한 값이다.</p></section>
+<section data-kind="input"><p>로그가 n줄에 걸쳐 주어진다. (0 ≤ n ≤ 100)</p>
+<p>각 로그는 공백으로 구분된 세 파트로 이루어지며, 정수 m, 문제 이름, 결과를 의미한다. (0 ≤ m ≤ 300, 문제 이름은 알파벳 대문자, 결과는 "right" 또는 "wrong")</p>
+<p>로그는 제출 시각이 감소하지 않는 순서로 주어지며, 동일한 시각에 제출된 로그가 여러 개일 수도 있다.</p>
+<p>모든 로그가 주어진 뒤 마지막 줄엔 정수 -1 하나가 주어진다.</p></section>
+<section data-kind="output"><p>푼 문제 수와 총 걸린 시간(페널티 포함)을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 E right
+10 A wrong
+30 C wrong
+50 B wrong
+100 A wrong
+200 A right
+250 C wrong
+300 D right
+-1
+</pre>
+<pre data-kind="sample-output">3 543
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7 H right
+15 B wrong
+30 E wrong
+35 E right
+80 B wrong
+80 B right
+100 D wrong
+100 C wrong
+300 C right
+300 D wrong
+-1
+</pre>
+<pre data-kind="sample-output">4 502
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2015 Mid-Central Regional Programming Contest A번</p><ul><li>문제를 번역한 사람: portableangel</li><li>문제의 오타를 찾은 사람: dreammusic23</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">ACM Contest Scoring</h1>
+<section data-kind="description"><p>Our new contest submission system keeps a chronological log of all submissions made by each team during the contest. With each entry, it records the number of minutes into the competition at which the submission was received, the letter that identifies the relevant contest problem, and the result of testing the submission (designated for the sake of this problem simply as right or wrong). As an example, the following is a hypothetical log for a particular team:</p>
+<pre>
+3 E right
+10 A wrong
+30 C wrong
+50 B wrong
+100 A wrong
+200 A right
+250 C wrong
+300 D right</pre>
+<p>The rank of a team relative to others is determined by a primary and secondary scoring measure calculated from the submission data. The primary measure is the number of problems that were solved. The secondary measure is based on a combination of time and penalties. Specifically, a team’s time score is equal to the sum of those submission times that resulted in right answers, plus a 20-minute penalty for each wrong submission of a problem that is ultimately solved. If no problems are solved, the time measure is 0.</p>
+<p>In the above example, we see that this team successfully completed three problems: E on their first attempt (3 minutes into the contest); A on their third attempt at that problem (200 minutes into the contest); and D on their first attempt at that problem (300 minutes into the contest). This team’s time score (including penalties) is 543. This is computed to include 3 minutes for solving E, 200 minutes for solving A with an additional 40 penalty minutes for two earlier mistakes on that problem, and finally 300 minutes for solving D. Note that the team also attempted problems B and C, but were never successful in solving those problems, and thus received no penalties for those attempts.</p>
+<p>According to contest rules, after a team solves a particular problem, any further submissions of the same problem are ignored (and thus omitted from the log). Because times are discretized to whole minutes, there may be more than one submission showing the same number of minutes. In particular there could be more than one submission of the same problem in the same minute, but they are chronological, so only the last entry could possibly be correct. As a second example, consider the following submission log:</p>
+<pre>
+7 H right
+15 B wrong
+30 E wrong
+35 E right
+80 B wrong
+80 B right
+100 D wrong
+100 C wrong
+300 C right
+300 D wrong</pre>
+<p>This team solved 4 problems, and their total time score (including penalties) is 502, with 7 minutes for H, 35 + 20 for E, 80 + 40 for B, and 300 + 20 for C.</p></section>
+<section data-kind="input"><p>The input contains n lines for 0 ≤ n ≤ 100, with each line describing a particular log entry. A log entry has three parts: an integer m, with 1 ≤ m ≤ 300, designating the number of minutes at which a submission was received, an uppercase letter designating the problem, and either the word right or wrong. The integers will be in nondecreasing order and may contain repeats. After all the log entries is a line containing just the number −1.</p></section>
+<section data-kind="output"><p>Output two integers on a single line: the number of problems solved and the total time measure (including penalties).</p></section>
+</section>
+</article>

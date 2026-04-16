@@ -1,0 +1,37 @@
+<article data-problem-id="16347" data-locale="en">
+<h1 data-kind="title">16347. Alloc</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Napišite program koji će simulirati izvršavanje naredbi za rezerviranje i oslobadanje memorije. Memorija računala je niz od 100 000 uzastopnih memorijskih lokacija, redom označenih adresama od 1 do 100 000. Na početku su sve lokacije slobodne. Naredbe koje se mogu pojaviti su:</p>
+<ul>
+<li><code>var=malloc(s);</code> Ova naredba pronalazi prvi niz od <code>s</code> uzastopnih slobodnih memorijskih lokacija i rezervira ih. Funkcija vraća adresu prve rezervirane lokacije. Ako ne postoji niz od <code>s</code> uzastopnih slobodnih memorijskih lokacija, onda funkcija ništa ne rezervira te vraća vrijednost 0.</li>
+<li><code>free(var);</code> Ova naredba oslobada memorijske lokacije dodijeljene varijabli var (prethodnim pozivom funkcije <code>malloc</code>) i postavlja vrijednost varijable <code>var</code> na 0. Ako je vrijednost varijable <code>var</code> već jednaka 0 prije poziva funkcije, onda funkcija ne radi ništa.</li>
+<li><code>print(var);</code> Ova naredba ispisuje vrijednost varijable <code>var</code>.</li>
+</ul>
+<p>Svaka naredba završava znakom “<code>;</code>” (točkazarez). Varijable su nizovi sastavljeni od točno 4 mala slova engleske abecede. Sve varijable su na početku inicijalizirane na vrijednost 0.</p></section>
+<section data-kind="input"><p>U prvom redu se nalazi cijeli broj n (1 ≤ n ≤ 100 000) – broj naredbi. U j-tom od sljedećih n redova se nalazi j-ta naredba, formatirana točno kao u tekstu zadatka bez viška praznih znakova. Ukupni broj različitih varijabli će biti manji ili jednak od 1000. Barem jedna od naredbi će biti naredba <code>print</code>. U svakoj naredbi <code>malloc</code> vrijedi 100 ≤ s ≤ 100 000.</p></section>
+<section data-kind="output"><p>U j-ti red ispišite rezultat j-te po redu naredbe <code>print</code>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+mama=malloc(140);
+tata=malloc(120);
+print(tata);
+</pre>
+<pre data-kind="sample-output">141
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+aabb=malloc(50001);
+bbaa=malloc(50000);
+print(aabb);
+free(aabb);
+print(bbaa);
+</pre>
+<pre data-kind="sample-output">1
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; The Croatian Programming Contest &gt; CPC 2018 A번</p></section>
+</article>

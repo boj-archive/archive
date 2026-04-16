@@ -1,0 +1,42 @@
+<article data-problem-id="10604" data-locale="en">
+<h1 data-kind="title">10604. Working Hours</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Ali works in a small software company in which the waging method is based on the useful working hours of people (not just their presence). This information is provided by the employees themselves based on a mutual trust. Ali is a rigorous person on such issues. So, during the day, he records all the information needed to calculate the total useful working hours of that day. During months of his work, he has evolved a special format for his recordings. The recording consists of several terms. Each term is a positive or negative time (with separate hours and minutes parts), e.g. -8:30 or +09:20. Ali found that he can express all he needs to record using such terms. For example:</p>
+<ul>
+<li>To show a 90 minute working chunk, he can add either of the terms +0:90 or +1:30.</li>
+<li>If he started a work at 9:00 AM and finished it at 1:30 PM, he can write it with terms -9:00 and +13:30.</li>
+<li>To show a 15 minute break during his job, he can just add a -0:15 term.</li>
+<li>If he has paused his work at 13:15 and resumed it at 14:05, he can write the break with terms +13:15 and -14:05.</li>
+</ul>
+<p>Obviously, the order of the terms does not affect the final result. As a programmer, Ali knows summing up the terms is a boring and error-prone task – something which could be done by computers. Your task is to write a program that does all these summations for Ali. But, entering the recorded terms in the above format was still annoying for Ali. So he tweaked the format a little bit in order to speed up the data entry process:</p>
+<ol>
+<li>The hour and minute parts are non-negative, but there is no constraint on their maximum value. So, all of the terms +25:30, +24:90, and +23:150 are valid and have the same meaning.</li>
+<li>Typing leading zeros are not necessary. So, +8:5 is the same as +08:05.</li>
+<li>Typing zero parts are not necessary. So, +8: = +8:0 and -:5 = -0:05.</li>
+<li>Typing the : character in each term halves the speed of data entry, because it is the only character which is not available in the number-pad (on the right side of the keyboard) and it also needs the shift key! Thus, from now on, the ‘.’ character has the same meaning as the ‘:’ character. So, the term +8.5 means +8:05, not +8:30!</li>
+</ol></section>
+<section data-kind="input"><p>There are several test cases in the input. Each test case, consists of several lines (at most 1000 lines) each containing a single term. Test cases are separated with a line containing \$\$\$, and a line containing ### follows the last test case.</p></section>
+<section data-kind="output"><p>For each test case, output a line containing the sum of the terms. It is guaranteed that the answer is positive. The answer should be written in the H:MM format. So, the minutes part (MM) is always a two digit number in range [00..59], and the hours part (H) is a non-negative integer with no leading zeros.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">-11.45
+-:5
+-1:10
+-.30
+-.5
++21.55
+$$$
+-8.
+-1.
+-:3
++12.
++.10
+###
+</pre>
+<pre data-kind="sample-output">8:20
+3:07
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; Iran &gt; Tehran Site 2014 F번</p></section>
+</article>

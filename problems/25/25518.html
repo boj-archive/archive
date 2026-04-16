@@ -1,0 +1,424 @@
+<article data-problem-id="25518" data-locale="pl">
+<h1 data-kind="title">25518. OPK</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Popularni pub kvizovi, kao i većina drugih društvenih događanja, morat će iz stvarnosti prijeći u virtualni svijet. Tko zna, možda će neki organizator preuzeti model online pub kviza (OPK) koji ćemo sada predstaviti.</p>
+<p>Na jednom OPK-u sudjelovalo je $N$ timova označenih brojevima od jedan do $N$. Svaki tim ima <strong>četiri</strong> člana koji su označeni brojevima od jedan do četiri. Igrač s oznakom jedan je kapetan tima. Tijekom OPK-a timovi su odgovarali na $K$ pitanja na način da je svaki igrač u timu, sam za sebe, odabrao jedan od četiri ponuđena odgovora na $i$-to postavljeno pitanje (odgovori: a, b, c ili d).</p>
+<p>Kao odgovor tima na $i$-to postavljeno pitanje smatrao se onaj odgovor kojeg je odabralo <strong>najviše</strong> članova tima. Ako nije bilo moguće jednoznačno odrediti odgovor tima, tada se uzimao odgovor koji je odabrao kapetan momčadi. Ako je odgovor tima isti kao točan odgovor, tim dobije jedan bod za to pitanje.</p>
+<p><strong>Podzadatak 1.</strong></p>
+<p>Odredi i ispiši koliko je ukupno bodova osvojio svaki od $N$ timova.</p>
+<p><strong>Podzadatak 2.</strong></p>
+<p>Odredi i ispiši oznaku <strong>najslabije karike</strong> svakog od $N$ timova. Najslabija karika je onaj igrač u timu koji je najviše puta odabrao pogrešan odgovor na postavljeno pitanje, a njegov je tim, usprkos tome, dobio bod na način opisan u tekstu zadatka. Ako je više igrača kandidat za najslabiju kariku, najslabijom karikom se smatra onaj od njih koji ima najmanju oznaku. Ako uopće nema kandidata za najslabiju kariku, tad se najslabijom karikom smatra kapetan tima.</p>
+<p><strong>Podzadatak 3.</strong></p>
+<p>Po završetku OPK-a najslabija karika tima s oznakom $X$ je primijetila da su njeni odgovori na postavljena pitanja bili linearno pomaknuti u desno za $Y$ ($1 ≤ Y ≤ K-1$) mjesta u odnosu na originalni odabir odgovora. Npr. igrač je redom na postavljena pitanja odabirao odgovore <em>abbcac</em>, a prilikom vrednovanja su njegovi odgovori pomaknuti za tri mjesta udesno u oblik <em>cacabb</em>. Kako organizator ne zna točnu vrijednost pomaka $Y$, najslabija karika može sama odabrati tu vrijednost. Karika će odabrati onaj $Y$ za koji bi njegov tim ukupno osvojio najviše bodova. Ako ima više kandidata za $Y$, bira se onaj najmanji među njima. Odredi i ispiši tu vrijednost $Y$.</p></section>
+<section data-kind="input"><p>U prvom je retku prirodan broj $N$ ($1 ≤ N ≤ 100$), broj iz teksta zadatka.</p>
+<p>U drugom je retku prirodan broj $K$ ($2 ≤ K ≤ 100$), broj iz teksta zadatka.</p>
+<p>U trećem je retku prirodan broj $X$ ($1 ≤ X ≤ N$), broj iz teksta zadatka.</p>
+<p>U četvrtom je retku string od $K$ znakova (a, b, c, d), redom točni odgovori na postavljena pitanja.</p>
+<p>Slijedi $N$ puta po četiri stringa s po $K$ znakova (a, b, c, d), odabrani odgovori igrača na postavljena pitanja, redom po oznakama igrača i oznakama timova od manjeg prema većem.</p></section>
+<section data-kind="output"><p>U prvi redak ispiši niz od $N$ cijelih brojeva, osvojeni broj bodova po timovima iz prvog podzadatka.</p>
+<p>U drugi redak ispiši niz od $N$ cijelih brojeva, oznake najslabijih karika iz drugog podzadatka.</p>
+<p>U treći redak ispiši prirodan broj $Y$ iz trećeg podzadatka.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+5
+2
+abccd
+baabd
+cbdca
+abbca
+ccdcb
+acbcd
+dbaba
+cbcda
+acacd
+adbaa
+aaaba
+adccc
+abcdd
+</pre>
+<pre data-kind="sample-output">2 3 2
+1 2 1
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+5
+3
+dcdcc
+ddaac
+dcaad
+cdcdb
+ccabb
+bbbdc
+bbabb
+adbac
+ccccc
+dcdba
+dacdd
+bdaaa
+ddabb
+</pre>
+<pre data-kind="sample-output">1 1 1
+3 2 3
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+7
+4
+ababbba
+ababbaa
+bbbabbb
+abbaabb
+abbbbab
+abaabba
+abbbbaa
+abbabbb
+abaabbb
+aababba
+babaaab
+bbbaaaa
+aaaabbb
+bbbbbaa
+abbbaba
+aabbabb
+abbbbbb
+abababb
+bbbaaba
+bbbaabb
+abbbbaa
+</pre>
+<pre data-kind="sample-output">4 6 4 6 4
+2 2 2 3 2
+3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Opis prvog probnog primjera: Točni odgovori na postavljena pitanja su redom: abccd.</p>
+<table>
+<thead>
+<tr>
+<th>Oznaka tima</th>
+<th>Član tima</th>
+<th>Pitanje #1</th>
+<th>Pitanje #2</th>
+<th>Pitanje #3</th>
+<th>Pitanje #4</th>
+<th>Pitanje #5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="4">1</td>
+<td>1</td>
+<td>b</td>
+<td>a</td>
+<td>a</td>
+<td>b</td>
+<td>d</td>
+</tr>
+<tr>
+<td>2</td>
+<td>c</td>
+<td>b</td>
+<td>d</td>
+<td>c</td>
+<td>a</td>
+</tr>
+<tr>
+<td>3</td>
+<td>a</td>
+<td>b</td>
+<td>b</td>
+<td>c</td>
+<td>a</td>
+</tr>
+<tr>
+<td>4</td>
+<td>c</td>
+<td>c</td>
+<td>d</td>
+<td>c</td>
+<td>b</td>
+</tr>
+<tr>
+<td colspan="2">Odgovor tima</td>
+<td>c</td>
+<td>b</td>
+<td>d</td>
+<td>c</td>
+<td>a</td>
+</tr>
+<tr>
+<td rowspan="4">2</td>
+<td>1</td>
+<td>a</td>
+<td>c</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+</tr>
+<tr>
+<td>2</td>
+<td>d</td>
+<td>b</td>
+<td>a</td>
+<td>b</td>
+<td>a</td>
+</tr>
+<tr>
+<td>3</td>
+<td>c</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+<td>a</td>
+</tr>
+<tr>
+<td>4</td>
+<td>a</td>
+<td>c</td>
+<td>a</td>
+<td>c</td>
+<td>d</td>
+</tr>
+<tr>
+<td colspan="2">Odgovor tima</td>
+<td>a</td>
+<td>c</td>
+<td>a</td>
+<td>c</td>
+<td>d</td>
+</tr>
+<tr>
+<td rowspan="4">3</td>
+<td>1</td>
+<td>a</td>
+<td>d</td>
+<td>b</td>
+<td>a</td>
+<td>a</td>
+</tr>
+<tr>
+<td>2</td>
+<td>a</td>
+<td>a</td>
+<td>a</td>
+<td>b</td>
+<td>a</td>
+</tr>
+<tr>
+<td>3</td>
+<td>a</td>
+<td>d</td>
+<td>c</td>
+<td>c</td>
+<td>c</td>
+</tr>
+<tr>
+<td>4</td>
+<td>a</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+<td>d</td>
+</tr>
+<tr>
+<td colspan="2">Odgovor tima</td>
+<td>a</td>
+<td>d</td>
+<td>c</td>
+<td>a</td>
+<td>a</td>
+</tr>
+</tbody>
+</table>
+<p>Y = 1, točni odgovori: abccd</p>
+<table>
+<tbody>
+<tr>
+<td rowspan="4">2</td>
+<td>1</td>
+<td>a</td>
+<td>c</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+</tr>
+<tr>
+<td>2</td>
+<td>a</td>
+<td>d</td>
+<td>b</td>
+<td>a</td>
+<td>b</td>
+</tr>
+<tr>
+<td>3</td>
+<td>c</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+<td>a</td>
+</tr>
+<tr>
+<td>4</td>
+<td>a</td>
+<td>c</td>
+<td>a</td>
+<td>c</td>
+<td>d</td>
+</tr>
+<tr>
+<td colspan="2">Odgovor tima</td>
+<td>a</td>
+<td>c</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+</tr>
+</tbody>
+</table>
+<p>Y = 2, točni odgovori: abccd</p>
+<table>
+<tbody>
+<tr>
+<td rowspan="4">2</td>
+<td>1</td>
+<td>a</td>
+<td>c</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+</tr>
+<tr>
+<td>2</td>
+<td>b</td>
+<td>a</td>
+<td>d</td>
+<td>b</td>
+<td>a</td>
+</tr>
+<tr>
+<td>3</td>
+<td>c</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+<td>a</td>
+</tr>
+<tr>
+<td>4</td>
+<td>a</td>
+<td>c</td>
+<td>a</td>
+<td>c</td>
+<td>d</td>
+</tr>
+<tr>
+<td colspan="2">Odgovor tima</td>
+<td>a</td>
+<td>c</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+</tr>
+</tbody>
+</table>
+<p>Y = 3, točni odgovori: abccd</p>
+<table>
+<tbody>
+<tr>
+<td rowspan="4">2</td>
+<td>1</td>
+<td>a</td>
+<td>c</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+</tr>
+<tr>
+<td>2</td>
+<td>a</td>
+<td>b</td>
+<td>a</td>
+<td>d</td>
+<td>b</td>
+</tr>
+<tr>
+<td>3</td>
+<td>c</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+<td>a</td>
+</tr>
+<tr>
+<td>4</td>
+<td>a</td>
+<td>c</td>
+<td>a</td>
+<td>c</td>
+<td>d</td>
+</tr>
+<tr>
+<td colspan="2">Odgovor tima</td>
+<td>a</td>
+<td>c</td>
+<td>a</td>
+<td>c</td>
+<td>d</td>
+</tr>
+</tbody>
+</table>
+<p>Y = 4, točni odgovori: abccd</p>
+<table>
+<tbody>
+<tr>
+<td rowspan="4">2</td>
+<td>1</td>
+<td>a</td>
+<td>c</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+</tr>
+<tr>
+<td>2</td>
+<td>b</td>
+<td>a</td>
+<td>b</td>
+<td>a</td>
+<td>d</td>
+</tr>
+<tr>
+<td>3</td>
+<td>c</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+<td>a</td>
+</tr>
+<tr>
+<td>4</td>
+<td>a</td>
+<td>c</td>
+<td>a</td>
+<td>c</td>
+<td>d</td>
+</tr>
+<tr>
+<td colspan="2">Odgovor tima</td>
+<td>a</td>
+<td>c</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2020 &gt; Junior Final Exam #1 1번</p></section>
+</article>

@@ -1,0 +1,87 @@
+<article data-problem-id="9367" data-locale="ko">
+<h1 data-kind="title">9367. 관리 난항</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>적절한 자동차는 첩보원의 필수품이다. BAPC로 알려진 한 렌트카 회사에서는 첩보원에게 어울릴 만한 자동차들을 방대하게 구비해두고 있으며, 사후처리까지 담당하고 있다. 첩보원으로부터 반납받은 자동차를 관리하는 것은 분명 돈이 드는 일이다. 가솔린을 보충하거나, (대개의 경우에) 파손된 차를 수리하게 된다.</p>
+<p>매 연말에, 회사를 이용한 모든 첩보원들은 이번 해에 이용한 차에 대해 비용을 지불하게 된다. 그러나 바로 지난주에 관리 시스템에 치명적인 손상이 생겨 더 이상 사용할 수 없게 되었다. 겨우 복구된 자료는 자동차의 정보와 지난 해에 일어난 사건들의 기록 일부 뿐이었다. 이 정보들을 이용해 회사에서는 각 첩보원들에게 렌탈한 자동차에 대한 비용을 수동으로 청구하려 한다.</p>
+<p>모든 자동차는 원가와 함께 등록되어 있으며, 거기에 초기 대여 비용과 운행 거리 1킬로미터당의 추가 요금이 함께 등록되어 있다. 사건 기록은 자동차의 대여, 반납, 그리고 자동차에 발생했던 사고, 이렇게 총 세 가지로 이루어져 있다. 만약 차를 대여한다면 첩보원은 그에 대한 초기 대여 비용을 지불해야 하고, 반납 시점까지의 주행 거리에 비례한 추가 요금을 지불해야 한다. 만일 대여 도중 사고로 인해 차가 파손되었다면 그에 대한 비용 또한 청구된다. 모든 사고 기록은 자동차의 파손율로 기록되어 있다. 자동차의 수리에 대한 비용은 그 자동차의 원가에 파손율을 곱한 값으로 청구된다. 만일 소수점 이하의 어떤 비용이 발생한다면 그 비용은 청구서에 올라가기 전 올림하여 합산된다.</p>
+<p>다행히도 자동차의 목록은 완전히 복구되었다. 하지만 시스템 손상의 여파로 인해 사건 기록은 손상되어 있다. 첩보원들에게 일관성 없는 청구서를 보내는 것은 회사의 신뢰도에 크나큰 손실을 입힐 것이기 때문에, 당신은 존재하는 사건 기록이 일관성 있는지의 여부를 판정할 프로그램을 작성하고자 한다. 일관성 있는 기록의 조건은 다음과 같다. </p>
+<ul>
+<li>첩보원은 차를 반납하기 전에 대여를 먼저 한다.</li>
+<li>대여된 차는 반드시 반납된다.</li>
+<li>한 명의 첩보원은 최대 하나의 차만을 동시에 대여할 수 있다.</li>
+<li>사고는 첩보원이 차를 사용하던 기간에만 발생한다.</li>
+</ul></section>
+<section data-kind="input"><p>입력의 첫 줄엔 테스트 케이스가 주어지며, 이 값은 100을 넘지 않는다.</p>
+<p>각각의 테스트 케이스는 다음과 같이 구성되어 있다.</p>
+<ul>
+<li>공백으로 구분된 두 개의 정수 n, m (0 ≤ n ≤ 500 , 0 ≤ m ≤ 10000) : 자동차 종류의 수, 사건 기록의 로그 수</li>
+<li>n줄에 걸쳐 문자열 N과 공백으로 구분된 세 개의 정수 p, q, k (1 ≤ p ≤ 100 000; 1 ≤ q ≤ 1 000; 1 ≤ k ≤ 100) : 자동차의 이름, 원가, 초기 대여 비용, 주행 거리 1 킬로미터당 추가되는 비용</li>
+<li>m줄에 걸쳐, 사건의 발생 시각을 의미하는 정수 t (0 ≤ t ≤ 100000), 사건과 연관된 첩보원의 이름을 의미하는 문자열 S, 사건의 종류를 나타내는 한 개의 알파벳 e, </li>
+</ul>
+<ol>
+<li>e='p' (pick-up) 일 경우, 뒤이어 문자열 C : 대여된 차의 이름</li>
+<li>e='r' (return) 일 경우, 정수 d : 주행 거리(단위는 킬로미터)</li>
+<li>e='a' (accident) 일 경우, 정수 s (0 ≤ s ≤ 100) : 차의 파손율</li>
+</ol>
+<p>차의 이름과 첩보원의 이름은 1글자 이상 40글자 이하인 알파벳 소문자로만 이루어져 있다. 각각의 테스트 케이스에 대해 첩보원의 수는 최대 500명이며, 사건은 발생한 순서대로 주어진다.</p></section>
+<section data-kind="output"><p>테스트 케이스당 다음을 출력한다.</p>
+<ul>
+<li>각 줄에 첩보원의 이름, 총 청구 비용을 공백으로 구분하여 출력</li>
+<li>만약 어떤 첩보원에 대한 사건 기록이 일관성이 없다면, 총 비용 대신 문자열 "INCONSISTENT" 를 출력.</li>
+<li>출력은 첩보원의 이름을 사전순으로 정렬한 형태로 한다.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+2 8
+bmw 5000 150 10
+jaguar 7000 200 25
+10 mallory p bmw
+15 jb p jaguar
+20 jb r 500
+35 badluckbrian a 100
+50 mallory a 10
+55 silva p jaguar
+60 mallory r 100
+110 silva a 30
+</pre>
+<pre data-kind="sample-output">badluckbrian INCONSISTENT
+jb 12700
+mallory 1650
+silva INCONSISTENT
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2013 A번</p><ul><li>문제를 번역한 사람: portableangel</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Administrative Difficulties</h1>
+<section data-kind="description"><p>It is difﬁcult for a spy to do his job without a decent car. The Bureau of Administrative Personnel for Cars (BAPC) spy-car rental company has a large collection of cars that spies can use and handles the resulting administration. Using cars obviously costs money: they require gasoline to operate and repairs are needed quite often, because spies tend to cause accidents a little more often than other drivers.</p>
+<p>At the end of the year, all spies need to be billed for the usage of cars in the past year. Last week, there was a major crash in the billing system, rendering it unusable. All that could be recovered was a list of all available types of cars and a log of events for the past year. Using this information, the spy-car rental company wants to obtain a list of the costs for car usage for every spy on record. This list can then be used to send out the bills manually.</p>
+<p>Every type of car is registered with a catalog price, the cost to pick up the car and the cost of driving that car per kilometer. The event list contains three types of events: pick-ups, returns and accidents. When a spy picks up a car, he or she must pay the pick-up cost for that car. Once the car is returned, the number of kilometers driven in the car is recorded and the spy must pay for these kilometers. If an accident occurred when the spy was using the car, repairs need to be paid for. Every accident is rated with a severity as a percentage. To repair the car, this percentage of the catalog price is billed to the spy who caused the accident. If any billed cost is fractional, it is rounded up before being added to the bill.</p>
+<p>The list of all available types of cars is complete. However, because of the crash, some events in the recovered event log might be missing. The spy-car rental company does not want to present spies with an inconsistent bill, so you should detect inconsistencies in the log entries for each spy. The following conditions hold for a consistent event log:</p>
+<ul>
+<li>A spy will pick up a car before returning it.</li>
+<li>A spy will always return a car they picked up.</li>
+<li>A spy can use at most one car at a time.</li>
+<li>Accidents can only happen when a spy is using a car</li>
+</ul></section>
+<section data-kind="input"><p>On the ﬁrst line one positive number: the number of test cases, at most 100. After that per test case:</p>
+<ul>
+<li>one line with two space-separated integers n and m (0 ≤ n ≤ 500 and 0 ≤ m ≤ 10 000): the number of types of cars, and the number of events, respectively.</li>
+<li>n lines with a string N and three integers p, q and k (1 ≤ p ≤ 100 000; 1 ≤ q ≤ 1 000; 1 ≤ k ≤ 100), all separated by a space: for each type of car, its unique name, its catalog price, its pick-up cost, and its cost per kilometer driven, respectively.</li>
+<li>m lines starting with one integer t (0 ≤ t ≤ 100 000), a string S and one character e, all separated by a space: the time of the event, the name of the involved spy, and the type of event, followed by:
+	<ul>
+<li>if e = ‘p’ (pick-up): a string C: the name of the type of car picked up.</li>
+<li>if e = ‘r’ (return): an integer d (0 ≤ d ≤ 1 000): the distance covered in the car last picked up by spy S, in kilometers.</li>
+<li>if e = ‘a’ (accident): an integer s (0 ≤ s ≤ 100): the severity of the accident, in percents.</li>
+</ul>
+</li>
+</ul>
+<p>All names of cars and spies consist of at least 1 and at most 40 lowercase letters. There will be at most 500 unique spy names in each test case. The events are given in chronological order.</p></section>
+<section data-kind="output"><p>Per test case:</p>
+<ul>
+<li>one line for every spy referenced in any of the events, containing a string and one integer, separated by a space: the name of the spy and his total car cost. If the event log for the spy is inconsistent, the total cost should be replaced by the string “INCONSISTENT”. The lines should be sorted alphabetically by the name of the spy.</li>
+</ul></section>
+</section>
+</article>

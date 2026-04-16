@@ -1,0 +1,46 @@
+<article data-problem-id="10777" data-locale="ko">
+<h1 data-kind="title">10777. 허니버터칩</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>GSHS 앞에 있는 모 편의점에서 허니버터칩을 무료로 나눠주는 행사를 진행하고 있다! 재현이는 이 기회를 놓칠 수 없어서 무단외출을 감수하고 편의점으로 달려갔다.</p>
+<p>편의점에는 N봉지의 허니버터칩이 좌에서 우로 나열되어 있으며, 이 중 i번째 봉지는 A<sub>i</sub>개의 과자를 가지고 있다. 추가적으로 M개의 봉지가 더 제공되며, 이 중 i번째 봉지는 B<sub>i</sub>개의 과자를 가지고 있다. (봉지가 다 비슷해보이지만 실제 안에 들어 있는 과자의 개수는 천차만별이다)</p>
+<p>재현이는 먼저 좌에서 우로 나열되어 있는 N봉지의 허니버터칩 사이에 M개의 봉지를 아무 곳에나 (시작점, 끝점, 봉지 사이) 끼워 넣을 수 있다. 이렇게 되면 N+M 개의 봉지가 좌에서 우로 나열되며 초기의 N 봉지는 상대적 순서를 유지하는 형태가 될 것이다.</p>
+<p>재현이는 이렇게 만들어 놓은 리스트를 좌에서 우로 순서대로 걸어가면서 뽑아간다. 재현이는 리스트에 있는 과자를 고를 수도 있고, 안 고를 수도 있지만, 재현이의 걸음이 빠른 편이기 때문에 만약에 과자 한봉지를 가져갔다면 그 다음 과자는 절대 가져갈 수 없다. 다른 말로 하면, 리스트에서 연속된 과자를 고를 수 없다.</p>
+<p>재현이가 허니버터칩을 가장 많이 가져갈 수 있도록, 재현이를 도와주자!</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 N이 주어진다. 이후 N개의 줄에 A<sub>i</sub>가 주어진다. (1 ≤ N ≤ 3,000, 1 ≤ A<sub>i</sub> ≤ 100,000)</p>
+<p>N+2번째 줄에는 M이 주어진다. 이후 M개의 줄에 B<sub>i</sub>가 주어진다. (0 ≤ M ≤ 100, 1 ≤ B<sub>i</sub> ≤ 100,000)</p></section>
+<section data-kind="output"><p>재현이가 최대로 가져갈 수 있는 허니버터칩의 개수를 출력하라.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+10
+12
+6
+14
+7
+3
+1
+8
+2
+</pre>
+<pre data-kind="sample-output">44
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>10, 1, 12, 2, 8, 6, 14, 7의 순서가 최적이다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2015 &gt; CCC 2015 Senior Division 5번</p><ul><li>문제를 번역한 사람: koosaga</li><li>잘못된 조건을 찾은 사람: topology</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Greedy For Pies</h1>
+<section data-kind="description"><p>The local pie shop is offering a promotion - all-you-can-eat pies! Obviously, you can’t pass up this offer.</p>
+<p>The shop lines up N pies from left to right - the ith pie contains Ai grams of sugar. Additionally, another M pies are provided - the ith of these contains Bi grams of sugar.</p>
+<p>You are first allowed to insert each of the M pies from the second group anywhere into the first list of N pies, such as at its start or end, or in between any two pies already in the list. The result will be a list of N + M pies with the constraint that the initial N pies are still in their original relative order.</p>
+<p>Following this, you are allowed to take one walk along the new line of pies from left to right, to pick up your selection of all-you-can-eat pies! When you arrive at a pie, you may choose to add it to your pile, or skip it. However, because you’re required to keep moving, if you pick up a certain pie, you will not be able to also pick up the pie immediately after it (if any). In other words, you cannot eat consecutive pies in this combined list.</p>
+<p>Being a pie connoisseur, your goal is to maximize the total amount of sugar in the pies you pick up from the line. How many grams can you get?</p></section>
+<section data-kind="input"><p>The first line of input contains the integer N (1 ≤ N ≤ 3000). The next N lines contain one integer A<sub>i</sub> (1 ≤ A<sub>i</sub> ≤ 10<sup>5</sup>), describing the integer number of grams of sugar in pie i in the group of N pies.</p>
+<p>The next line contains M (0 ≤ M ≤ 100), the number of pies in the second list. The next M lines contain one integer B<sub>i</sub> (1 ≤ B<sub>i</sub> ≤ 10<sup>5</sup>), describing the integer number of grams of sugar in pie i in the group of M pies.</p>
+<p>For 20% of the marks for this question, M = 0. For another 20% of the marks for this question M = 1. For another 20% of the marks for this question M ≤ 10.</p></section>
+<section data-kind="output"><p>Output the maximum number of grams of sugar in all the pies that you are able to pick up.</p></section>
+<section data-kind="hint"><p>Place the pies in the order</p>
+<p>10, 1, 12, 2, 8, 6, 14, 7</p>
+<p>(that is, insert the pie with 1 gram of sugar between 10 and 12, and insert pies with 2 and 8 grams of sugar, in that order, between pies 12 and 6). Then, we can grab 10 + 12 + 8 + 14 = 44 grams of sugar, which is maximal.</p></section>
+</section>
+</article>

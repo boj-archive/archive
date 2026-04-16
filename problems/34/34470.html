@@ -1,0 +1,48 @@
+<article data-problem-id="34470" data-locale="en">
+<h1 data-kind="title">34470. To-Do List</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Wow, your to-do list is empty...but not for long! Over the next few seconds, you’ll have to handle $Q$ updates to your to-do list.</p>
+<p>For the first type of update, you will have to add a new homework assignment to your to-do list. This assignment will be released at the beginning of second $s$, and will take $t$ seconds to complete ($1 ≤ s, t ≤ 10^6$). For the second type of update, you will have to remove the $i$-th homework assignment that was added to your to-do list.</p>
+<p>After each update, you wonder: what’s the earliest time you can finish all of the homework assignments in your to-do list? You can only work on one assignment at a time, and you must finish a homework assignment once you start it without switching to another assignment.</p></section>
+<section data-kind="input"><p>The first line of input contains an integer $Q$ ($1 ≤ Q ≤ 10^6$).</p>
+<p>The next $Q$ lines each contain a line starting with a character <code>A</code> or <code>D</code>. A line starting with A represents the first type of update and ends with two space-separated <strong>encrypted<sup>∗</sup></strong> integers $s'$ and $t'$. A line starting with <code>D</code> represents the second type of update and ends with an encrypted integer $i'$. It is guaranteed that there have been at least $i$ assignments added and that the $i$-th assignment to be added has not been removed yet.</p>
+<p>It is guaranteed that there is at least one homework assignment on your to-do list after every update.</p>
+<hr/>
+<p><sup>∗</sup>Note that the input for this problem is encrypted. To decrypt and obtain the actual values of $s$, $t$, and $i$, you may use the following formulas:</p>
+<ul>
+<li>$s = (s' + ans) \bmod (10^6 + 3)$</li>
+<li>$t = (t' + ans) \bmod (10^6 + 3)$</li>
+<li>$i = (i' + ans) \bmod (10^6 + 3)$</li>
+</ul>
+<p>Here, $ans$ represents the answer after the previous update and is initially $0$ before any updates. It may also be useful to note that mod corresponds to the % operator in most programming languages, indicating the remainder after division. For example, $5 \bmod 3 = 2$ and $17 \bmod 4 = 1$.</p></section>
+<section data-kind="output"><p>Output $Q$ lines, where the $i$-th line contains the earliest time (in seconds) you can finish all of the homework assignments in your to-do list after the $i$-th update.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+A 3 3
+A 2 0
+A 999996 999995
+D 999991
+A 1000000 999994
+D 999992
+</pre>
+<pre data-kind="sample-output">5
+11
+13
+11
+13
+9
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+A 1000000 1000000
+A 4 4
+</pre>
+<pre data-kind="sample-output">1999999
+2999999
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2025 &gt; CCC 2025 Senior Division 5번</p></section>
+</article>

@@ -1,0 +1,44 @@
+<article data-problem-id="17648" data-locale="en">
+<h1 data-kind="title">17648. Majorant</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Majorant of a multiset is an element which occurs more frequently than all other elements combined. Some multisets do not have majorant.</p>
+<p>Given is an array containing n positive integers a[1], a[2], ..., a[n]. A subarray of array a is the sequence a[l], a[l+1] … a[r], where 1 ≤ l ≤ r ≤ n.</p>
+<p>We consider m queries of two types:</p>
+<ol>
+<li>Update p q. At this query а[p] becomes equal to q</li>
+<li>Query p q, where p ≤ q. Let b[1]=a[p], b[2]=a[p+1] … b[q-p+1]=a[q]. At this query, you have to calculate by modulo 998244353 the sum, composed of summands of the form: i*(number of subarrays of b for which i is the majorant) for all different values of i, each i is a majorant for a subarray of b</li>
+</ol></section>
+<section data-kind="input"><p>First line of the standard input contains the number n. The second line of the standard input contains n integers – the element of the given array. The third line of the standard input contains the number m. From each of the next m lines read 3 numbers: l, r and t - the query in an encrypted form.</p>
+<p>To decrypt the query: Let last_output be the last number on the standard output produced by your program (or 0, if there are no such)</p>
+<p>Compute type=((t+last_output) mod 2) +1</p>
+<p>If type=1 the query is "Update" with p=((l+last_output) mod n)+1, q=((r+last_output) mod 100 000 000)+1</p>
+<p>If type=2, the query is "Query" with p=((l+last_output) mod n)+1, q=((r+last_output) mod n)+1</p></section>
+<section data-kind="output"><p>For every query of type 2, output on a separate line the answer to the query.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ n ≤ 200 000</li>
+<li>For every number x of the array a, 1 ≤ x ≤ 100 000 000</li>
+<li>1 ≤ m ≤ 100</li>
+<li>1 ≤ l, r, t ≤ 100 000 000</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+1 2 2 1
+3
+4 3 1
+2 99999990 2
+4 2 1
+</pre>
+<pre data-kind="sample-output">12
+6
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>After decrypting, the first query becomes “query, p=1, q=4”. There are 2 subarrays with majorant 1 and 5 with majorant 2 so the answer is 2*1+5*2=12.</p>
+<p>The second query becomes “update, p=3, q=3”. After that, the array becomes: 1, 2, 3, 1.</p>
+<p>The third query is: “query, p=1, q=3”. There is 1 subarray with majorant 1, 1 with majorant 2 and 1 with majorant 3.</p></section>
+<section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2018 &gt; Group B (Juniors) 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

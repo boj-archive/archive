@@ -1,0 +1,67 @@
+<article data-problem-id="21851" data-locale="ko">
+<h1 data-kind="title">21851. 육각형 영역</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>육각형 타일로 이루어진 칸들이 무한하게 놓여 있고, 재현이는 이 중 "시작 칸"이라고 부르는 칸 위에 서 있다. 두 칸은 모서리를 공유하면 이웃하고 있다고 하자. 재현이는 매번 다음 그림과 같이, 1부터 6까지 번호가 붙은 방향 을 따라서 이웃한 칸 중 하나로 이동할 수 있다.</p>
+<p><img alt="" src="./assets/21851/d63bc532-e12d-4391-b7c1-02b92790a2bf"/></p>
+<p>재현이가 총 $N$번 움직였을 때 만드는 칸들로 이루어지는 경로는 영역을 형성한다. $i$번째 움직일 때는 $D[i]$ 방향으로 $L[i]$ 칸을 이동한다. 이 경로는 다음과 같은 특징이 있다.</p>
+<ul>
+<li>이 경로는 <em>닫혀있는데</em>, 마지막에 도착하는 칸은 시작 칸과 동일하다는 뜻이다.</li>
+<li>이 경로는 <em>단순한데</em>, 맨 처음 시작한 칸만 빼고 모든 칸은 최대 한 번 방문한다는 뜻이다. 맨 처음 시작한 칸은 맨 마지막까지 합쳐서 정확하게 두 번 방문한다.</li>
+<li>이 경로는 <em>드러나 있는데</em>, 경로에 포함되는 모든 칸은 최소한 한 개의 경로에 포함되지 않으면서 <em>내부</em>에 있지 않는 칸과 이웃한다.
+	<ul>
+<li>만약 어떤 칸이 경로에 포함되지 않으면서, 경로에 포함되는 칸을 지나지 않고 방문할 수 있는 칸의 개수가 유한하다면 이 칸은 <em>내부</em>에 있다고 한다.</li>
+</ul>
+</li>
+</ul>
+<p>다음은 재현이가 갈 수 있는 경로 중 하나의 예이다.</p>
+<ul>
+<li>1번 칸 (핑크색)이 시작 (그리고 마지막) 칸이다.</li>
+<li>옅은 파란색 칸들은 경로에 포함되는 칸들이며, 방문 순서가 칸 안에 쓰여 있다.</li>
+<li>x표시가 되어 있는 짙은 파란색 칸들은 내부에 있는 칸들이다.</li>
+</ul>
+<p><img alt="" src="./assets/21851/a22da172-ab3f-4b17-a144-329943df4541"/></p>
+<p>형성된 영역은 경로에 포함되거나, 내부에 있는 모든 칸들로 이루어진다. 영역 안의 칸 $c$의 거리는 영역 안의 칸들 만 방문해서 시작 칸부터 칸 $c$에 도착할 때까지 필요한 움직임의 최소값이다. 영역 안의 칸에 대한 점수는 $A + d \times B$인데, $A$와 $B$ 는 재현이가 미리 정한 상수값이며, $d$는 이 칸의 거리이다. 다음은 위 예제의 경로에 의 해 형성된 영역 안의 각 칸들의 거리를 보여준다.</p>
+<p><img alt="" src="./assets/21851/15bfc78a-14e3-4028-b5b3-217c79c2fd49"/></p>
+<p>재현이가 $N$번 움직일 때 만드는 칸들로 이루어진 경로에 의해 형성된 영역의 모든 칸의 점수의 총합을 구하는 프로그램을 작성하시오. 점수의 총합은 매우 큰 값일 수 있으므로, 이 값을 $10^9 + 7$으로 나눈 나머지를 구하시오.</p></section>
+<section data-kind="constraint"><ul>
+<li>$3 \le N \le 200\,000$</li>
+<li>$0 \le A, B \le 10^9$</li>
+<li>$1 \le D[i] \le 6$ (for all $0 \le i \le N - 1$)</li>
+<li>$1 \le L[i]$ (for all $0 \le i \le N - 1$)</li>
+<li>The sum of all elements of $L$ does not exceed $10^9$.</li>
+<li>The path is closed, simple, and exposed.</li>
+</ul></section>
+<section data-kind="attachment"><ul>
+<li>hexagon.zip</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2021 A번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Hexagonal Territory</h1>
+<section data-kind="description"><p>Pak Dengklek is standing at a cell, called the initial cell, on an infinite hexagonal tiling. Two cells in a hexagonal tiling are said to be neighbouring if they share a common side. In one step, Pak Dengklek can move from one cell to one of its neighbours by moving towards one of the six possible directions, numbered from 1 to 6, as illustrated by the following figure.</p>
+<p><img alt="" src="./assets/21851/d63bc532-e12d-4391-b7c1-02b92790a2bf"/></p>
+<p>Pak Dengklek will form a territory by following a path that consists of a sequence of cells that are visited by a sequence of $N$ moves. The $i$-th move is made by choosing a direction $D[i]$, then performing $L[i]$ steps in the chosen direction. The path has the following properties:</p>
+<ul>
+<li>The path is <em>closed</em>, meaning that the cell at the end of the sequence is the same as the cell at the beginning of the sequence.</li>
+<li>The path is <em>simple</em>, meaning that every cell can be visited at most once, except for the initial cell, which is visited exactly twice (at the beginning and at the end).</li>
+<li>The path is <em>exposed</em>, meaning that each cell in the path is neighbouring with at least one cell that is not in the path and is not <em>inside</em>.
+	<ul>
+<li>A cell is said to be <em>inside</em> if it is not in the path and you can only visit a finite number of cells using any sequence of steps without visiting any cell in the path.</li>
+</ul>
+</li>
+</ul>
+<p>The following is an example of a path that can be followed by Pak Dengklek.</p>
+<ul>
+<li>The cell numbered $1$ (shaded pink) is the initial (and final) cell.</li>
+<li>Cells that are numbered (shaded light blue) are cells in the path, numbered in the order they are visited.</li>
+<li>Cells that are crossed (shaded dark blue) are cells that are inside.</li>
+</ul>
+<p><img alt="" src="./assets/21851/a22da172-ab3f-4b17-a144-329943df4541"/></p>
+<p>The formed territory will consist of all cells that are in the path or are inside. The distance of a cell $c$ in the territory is the minimum number of steps needed to move from the initial cell to the cell $c$ by visiting only cells in the territory. The score of a cell in the territory is defined as $A + d \times B$, where $A$ and $B$ are constants predetermined by Pak Dengklek, and $d$ is the distance of the cell in the territory. The following is the illustration of the distance of each cell in the territory formed using the path from the example above.</p>
+<p><img alt="" src="./assets/21851/15bfc78a-14e3-4028-b5b3-217c79c2fd49"/></p>
+<p>Help Pak Dengklek to calculate the total score of all cells in the territory formed by the $N$ moves that he will make. As the total score can be large, calculate it modulo $10^9 + 7$.</p></section>
+</section>
+</article>

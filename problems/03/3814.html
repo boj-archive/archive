@@ -1,0 +1,59 @@
+<article data-problem-id="3814" data-locale="en">
+<h1 data-kind="title">3814. Countdown</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>The Countdown TV show has a part that consists of obtaining a number by combining six dierent numbers using the basic mathematical operations: addition, subtraction, product and division. The basic rules for the game are:</p>
+<ul>
+<li>The contestant selects six of twenty-four shued tiles. The tiles are arranged into two groups: four "large numbers" (25, 50, 75 and 100) and the remainder "small numbers", which comprise two each of the numbers 1 to 10. Hence the tiles have the values {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 25, 50, 75, 100}.</li>
+<li>The contestant chooses how many large numbers are in the selection; anywhere from none.</li>
+<li>The contestants then have thirty seconds to get a number as close to the target as possible by combining the six selected numbers using addition, subtraction, multiplication and division.</li>
+<li>Not all numbers need to be used.</li>
+<li>A number can be used as many times as it appears.</li>
+<li>Fractions are not allowed, only positive integers may be used at any stage of the calculation.</li>
+</ul>
+<p>Example:</p>
+<ul>
+<li>Contestant requests two large numbers and four small numbers.</li>
+<li>Selection is: 75 50 2 3 8 7</li>
+<li>Randomly generated target is: 812</li>
+<li>Contestant declares result: 813</li>
+<li>Contestant gives details: 75 + 50 = 125; 125 - 8 = 117; 117 × 7 = 819; 3 × 2 = 6; 819 - 6 = 813</li>
+<li>Expert notes: 50 + 8 = 58; 7 × 2 = 14; 14 × 58 = 812</li>
+</ul>
+<p>Your task is to write a program that calculates the best sequence of operations that lead to the target number T. If there is no way to get T, give the closest solution.</p></section>
+<section data-kind="input"><p>The input consists of several cases, one per line. The rst line indicates the number of cases C to process (1 ≤ C ≤ 50). Each of the following C lines contains six natural numbers from the set {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 25, 50, 75, 100} and another natural number T (1 ≤ T ≤ 999) that indicates the target.</p></section>
+<section data-kind="output"><p>The output for each case will be a set of lines with the following format:</p>
+<ul>
+<li>First line: Target: number T</li>
+<li>n lines: sequence of operations, the format is operand2 operator operand2 = result</li>
+<li>Last line: Best approx: number obtained</li>
+<li>Blank line</li>
+</ul>
+<p>If there is more than one best approximation, all of them will be considered valid. The sequence of operations should be valid, you should never use a value before you obtain it. It is OK to print more operations than needed as long as they are valid. Note that all the numbers and operators must be separated by at least one space.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 75 100 5 3 25 25
+100 100 100 100 100 75 345
+1 3 1 10 100 75 345
+</pre>
+<pre data-kind="sample-output">Target: 25
+Best approx: 25
+
+Target: 345
+100 + 100 = 200
+75 + 100 = 175
+200 * 175 = 35000
+35000 - 100 = 34900
+34900 / 100 = 349
+Best approx: 349
+
+Target: 345
+100 - 10 = 90
+3 * 90 = 270
+270 + 75 = 345
+Best approx: 345
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2012 J번</p></section>
+</article>

@@ -1,0 +1,98 @@
+<article data-problem-id="6254" data-locale="en">
+<h1 data-kind="title">6254. Computerizing a Stockroom</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>Jobs is a stock clerk who has been working in a computer manufacturing company since its establishment time. He is responsible for any transaction done in the stockroom where computer parts are stored. Jobs is an old-fashioned employee who yet insists to register any transaction in his booklet and resists to make transaction registration computerized. He did not believe in modern technologies till today when his boss asked him to provide a summary report on the current state of the stockroom, including the computers given out to employees, and working and nonworking computer parts remaining in the stockroom. He is so nervous as the report is due tonight. He does not have enough time to manually prepare a report from many transactions in his booklet. Now, he believes in modern technologies and asks you to write a program which gets all transactions as input, and outputs the report soon.</p>
+<p>Each transaction written on his booklet starts with a date-time, and is followed by one of the following templates:</p>
+<ul>
+<li>Bought &lt;NUM&gt; &lt;PIECE&gt;.</li>
+<li>Assembled a computer for &lt;PERSON&gt; using &lt;PIECES&gt;.</li>
+<li>Got the computer of &lt;PERSON&gt; back and disassembled it.</li>
+<li>Found that &lt;A&gt; &lt;PIECE&gt; is not working.</li>
+<li>&lt;A&gt; &lt;PIECE&gt; is repaired and now can be used again.</li>
+</ul>
+<p>The placeholders used above are defined as below (the first letter is capitalized in the case of appearing at the beginning of a sentence):</p>
+<ul>
+<li>&lt;A&gt;: it is either “a” or “an” depending on its successive word.</li>
+<li>&lt;NUM&gt;: it is either &lt;A&gt; (which means 1), or “ܺ items of” where ܺ is an integer greater than 1.</li>
+<li>&lt;PERSON&gt;: it represents the full name of an employee, containing a number of space-separated words all starting with capital letters.</li>
+<li>&lt;PIECES&gt;: it is a list of “&lt;NUM&gt; &lt;PIECE&gt;”, separated with commas. There are always at least 2 entries in the list, and an extra “and” will follow the last comma (before the last entry).</li>
+<li>&lt;PIECE&gt;: it is a phrase including a computer-part name (like RAM or CPU) and possibly some extra data which may represent the model, speed, capacity, etc.</li>
+</ul>
+<p>You can assume that each entity (computer-part type or employee name) is always referenced with a unique case-sensitive phrase, and that no two different entities are referenced with the same phrase, even case-insensitively. All computer parts that are bought are initially working; only working computer parts are used for assembling a computer. Each employee has at most one computer at any time and all transactions are logically valid at the time of writing.</p></section>
+<section data-kind="input"><p>There are multiple test cases in the input. Each test case starts with a line containing the integer n (1 ≤ n ≤ 500), the number of transactions. A transaction is given on each of the next n lines. The date-time format is “year-month-day hour” where parameters year, month, day, and hour are in the ranges [2000, 2012], [1, 12], [1, 31], and [0, 23] respectively and may be padded with a “0” in the case of being less than 10. The date-times are unique within each test case. The date-time is separated from the transaction sentence with the string “ - ”. All numbers used in &lt;NUM&gt; are less than 10<sup>5</sup>. For your convenience, each two consecutive words in the input are separated with a single space, and employee names and computer-part types are wrapped with quotation marks and all characters appearing in the input are alphanumeric. Refer to the sample input for the details. The input terminates with a line containing a single “0” which should not be processed as a test case.</p></section>
+<section data-kind="output"><p>For each test case, write several lines of information. On the first line, write ܺ, the number of employees who currently have a computer in the following format:</p>
+<ul>
+<li>If X &gt; 1, write “There are X employees who currently have a computer:”.</li>
+<li>If X = 1, write “There is one employee who currently has a computer:”.</li>
+<li>If X = 0, write “No computer is currently given out to the employees.”.</li>
+</ul>
+<p>Then, print X lines, each with the full name of one of those employees. These X lines must be sorted in the lexicographic order.</p>
+<p>On the next lines, print some sentences about the current state of all computer-part types written in the booklet. There must be exactly one line for each type. The lines must be sorted in the lexicographic order based on the piece phrases. For each piece phrase &lt;PIECE&gt;, its corresponding line must be in one of the following forms:</p>
+<ul>
+<li>If there is no item of the part type currently remaining in the stockroom, then write<br/>
+	“There is no "&lt;PIECE&gt;" left in the stockroom.”.</li>
+<li>If there is only one item of the part type remaining in the stockroom, and it is working, then write<br/>
+	“There is one "&lt;PIECE&gt;" left in the stockroom which is working.”.</li>
+<li>If there is only one item of the part type remaining in the stockroom, and it is not working, then write<br/>
+	“There is one "&lt;PIECE&gt;" left in the stockroom which is not working.”.</li>
+<li>If there are X (X &gt; 1) items of the part type left in the stockroom, and all of them are working, then write<br/>
+	“There are ܺ items of "&lt;PIECE&gt;" left in the stockroom, all working.”.</li>
+<li>If there are X (X &gt; 1) items of the part type left in the stockroom, and all of them are not working, then write<br/>
+	“There are ܺ items of "&lt;PIECE&gt;" left in the stockroom, all not working.”.</li>
+<li>If there are X (X &gt; 1) items of the part type left in the stockroom, and Y number of them are working and Z number of them are not working (Y,Z &gt; 0), then write<br/>
+	“There are X items of "&lt;PIECE&gt;" left in the stockroom, Y working and Z not working.”.</li>
+</ul>
+<p>Print a line containing “###” between every two consecutive test cases. Note that when you compare two multi-word phrases, you first compare the first words of the two phrases. If they are equal, you must continue with the second words of the two phrases and so on in the case of equality of the second words. If all words of the shorter phrase match the corresponding words of the longer phrase, the shorter phrase comes first. In lexicographic comparison of the words, digits have a higher priority than letters, and the letters are compared case-insensitively. So, “A AB” &lt; “A10” &lt; “A2” &lt; “aa” = “AA” &lt; “AA B”.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+2011-3-18 12 - Bought 3 items of &quot;CPU Pentium IV 2GHz&quot;.
+2011-11-1 10 - Found that a &quot;1GB RAM&quot; is not working.
+2012-1-20 11 - Bought an &quot;optical mouse&quot;.
+2011-11-21 15 - A &quot;CPU Pentium IV 2GHz&quot; is repaired and now can be used again.
+2011-03-18 9 - Bought 2 items of &quot;1GB RAM&quot;.
+2011-10-18 14 - Found that a &quot;CPU Pentium IV 2GHz&quot; is not working.
+16
+2012-2-1 08 - Bought 3 items of &quot;motherboard&quot;.
+2012-2-1 09 - Bought 3 items of &quot;Green case&quot;.
+2012-2-1 10 - Bought 3 items of &quot;dual core CPU&quot;.
+2012-2-1 11 - Bought 3 items of &quot;keyboard&quot;.
+2012-2-1 12 - Bought 2 items of &quot;optical mouse&quot;.
+2012-2-1 13 - Bought 4 items of &quot;2GB DDR3 RAM&quot;.
+2012-2-1 14 - Bought 4 items of &quot;500GB Hard&quot;.
+2012-2-1 15 - Bought a &quot;DVD Drive&quot;.
+2012-2-2 09 - Assembled a computer for &quot;Abbaas&quot; using a &quot;motherboard&quot;, and a &quot;Green case&quot;.
+2012-2-2 10 - Assembled a computer for &quot;Dehghaan Fadaakaar&quot; using a &quot;motherboard&quot;, a &quot;Green 
+case&quot;, a &quot;dual core CPU&quot;, a &quot;keyboard&quot;, an &quot;optical mouse&quot;, 2 items of &quot;2GB DDR3 RAM&quot;, a 
+&quot;DVD Drive&quot;, and a &quot;500GB Hard&quot;.
+2012-2-2 11 - Assembled a computer for &quot;Kokab Khaanum&quot; using a &quot;motherboard&quot;, a &quot;Green 
+case&quot;, a &quot;dual core CPU&quot;, a &quot;keyboard&quot;, an &quot;optical mouse&quot;, 2 items of &quot;2GB DDR3 RAM&quot;, 
+and a &quot;500GB Hard&quot;.
+2012-2-3 10 - Got the computer of &quot;Kokab Khaanum&quot; back and disassembled it.
+2012-2-4 10 - Found that a &quot;motherboard&quot; is not working.
+2012-2-4 11 - Found that a &quot;2GB DDR3 RAM&quot; is not working.
+2012-2-4 12 - Found that a &quot;2GB DDR3 RAM&quot; is not working.
+2012-2-4 13 - Found that a &quot;500GB Hard&quot; is not working.
+0
+</pre>
+<pre data-kind="sample-output">No computer is currently given out to the employees.
+There are 2 items of &quot;1GB RAM&quot; left in the stockroom, 1 working and 1 not working.
+There are 3 items of &quot;CPU Pentium IV 2GHz&quot; left in the stockroom, all working.
+There is one &quot;optical mouse&quot; left in the stockroom which is working.
+###
+There are 2 employees who currently have a computer:
+Abbaas
+Dehghaan Fadaakaar
+There are 2 items of &quot;2GB DDR3 RAM&quot; left in the stockroom, all not working.
+There are 3 items of &quot;500GB Hard&quot; left in the stockroom, 2 working and 1 not working.
+There are 2 items of &quot;dual core CPU&quot; left in the stockroom, all working.
+There is no &quot;DVD Drive&quot; left in the stockroom.
+There is one &quot;Green case&quot; left in the stockroom which is working.
+There are 2 items of &quot;keyboard&quot; left in the stockroom, all working.
+There is one &quot;motherboard&quot; left in the stockroom which is not working.
+There is one &quot;optical mouse&quot; left in the stockroom which is working.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; Iran &gt; Tehran Site 2012 F번</p></section>
+</article>

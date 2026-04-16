@@ -1,0 +1,63 @@
+<article data-problem-id="20834" data-locale="en">
+<h1 data-kind="title">20834. Studschiffret</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Fretchif har hittat på ett revolutionärt chiffer som ingen kommer kunna lösa! Så här går det till: Man väljer en sträng att kryptera och två heltal $N$ och $M$. Sedan ritar man upp ett rutnät med $N$ rader och $M$ kolumner. Därefter börjar man skriva ut strängen man krypterar en bokstav i taget snett nedåt till höger från översta vänstra hörnet. Om vi numrerar kolumnerna från vänster till höger $1$ till $M$, och raderna uppifrån och ned $1$ till $N$ så hamnar första bokstaven hamnar på position $(1,1)$, andra på $(2,2)$, tredje på $(3,3)$ och så vidare. När man kommer till en av rutnätets väggar, så låter man ”bokstavsstrålen” studsa på väggen (se exempelförklaringen). Ifall man vid något tillfälle hamnar på en ruta som det redan står en bokstav i, så tar bokstaven man skulle skrivit och skriver den i nästa lediga ruta man kommer till istället. När alla bokstäver i strängen som krypteras är slut så läser man av rutnätet rad för rad, och det blir det krypterade meddelandet. </p>
+<p>Givet ett meddelande som Fretchif krypterat med studschiffret, och givet storleken på rutnätet som användes, skriv ut orginalmeddelandet.</p>
+<p>Notera att vissa meddelanden inte går att kryptera med vissa storlekar på rutnät, då det är möjligt att man aldrig kommer till någon ny ledig ruta men fortfarande har bokstäver kvar att placera ut. Här är det dock garanterat att det inte hände när Fretchif krypterade strängen.</p></section>
+<section data-kind="input"><p>På första raden står två heltal $2 \leq N \leq 20$ och $2 \leq M \leq 20$, antalet rader och kolumner i rutnätet. På andra raden står en sträng med $K$ bokstäver ($1 \leq K \leq 30$), det krypterade meddelandet. Meddelandet består endast av bokstäverna <code>A</code> till <code>Z</code> och alla bokstäver är stora. Det är garanterat att det finns en möjlig ursprungssträng som ger denna chiffertext.</p></section>
+<section data-kind="output"><p>Programmet ska skriva ut en rad med en sträng: orginalmeddelandet, så som det såg ut innan det krypterades.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 20
+PORMEIGRGAMRN
+</pre>
+<pre data-kind="sample-output">PROGRAMMERING
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6 13
+ATKBSJLCRIMDHNEGQOFP
+</pre>
+<pre data-kind="sample-output">ABCDEFGHIJKLMNOPQRST
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 7
+SLUIMPEGEHTR
+</pre>
+<pre data-kind="sample-output">SUPERHEMLIGT
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">15 19
+DALIGREKTANGEL
+</pre>
+<pre data-kind="sample-output">DALIGREKTANGEL
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Säg att strängen vi ska kryptera är <code>ABCDEFGHIKLMNOPQRST</code>, och att rutnätet har storlek $6 \times 13$. Så här ser rutnätet ut vid olika tidspunkter i krypteringen:</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/20834/ad168a8b-94c8-40d7-b5ee-422384dd29ac"/></td>
+<td><img alt="" src="./assets/20834/d1daa41b-e8a7-4f47-8d95-8ee25a543507"/></td>
+</tr>
+<tr>
+<td>Efter 6 bokstäver är skrivna</td>
+<td>Efter 8 bokstäver är skrivna, vi har nu studsat en gång i bottenväggen</td>
+</tr>
+<tr>
+<td><img alt="" src="./assets/20834/9d4286fd-ea58-49e5-a25b-db6bd63ef0fa"/></td>
+<td><img alt="" src="./assets/20834/af98cc1b-c227-40b3-862d-9108d9881fd1"/></td>
+</tr>
+<tr>
+<td>Efter 14 bostäver är skrivna, vi har nu även studsat i övre och högra väggen</td>
+<td>Efter alla 20 bokstäver är skrivna, notera att vi inte skrev över <code>H</code>:et med ett <code>R</code>, utan vi skrev <code>R</code>:et på nästa lediga plats</td>
+</tr>
+</tbody>
+</table>
+<p>I det här exemplet blir alltså det krypterade meddelandet <code>ATKBSJLCRIMDHNEGQOFP</code>. Exempel 2 är att avkoda <code>ATKBSJLCRIMDHNEGQOFP</code>, vilket då avkodas till <code>ABCDEFGHIKLMNOPQRST</code>.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2019 &gt; Qualification 2번</p><ul><li>문제를 만든 사람: Fredrik Ekholm</li></ul></section>
+</article>

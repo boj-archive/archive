@@ -1,0 +1,104 @@
+<article data-problem-id="11949" data-locale="ko">
+<h1 data-kind="title">11949. 번호표 교환</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>교실에는 N명의 학생들이 한 줄로 서 있다. 각 학생들은 번호표를 하나씩 가지고 있다. i번째 학생의 번호표에 적힌 수는 A<sub>i</sub>이다.</p>
+<p>그리고 M개의 카드가 있다. 이 카드는 1부터 M까지의 값을 가진다. 각 카드는 반드시 1부터 사용하며, k (2 ≤ k ≤ M) 번 카드는 k-1번 카드를 쓴 다음에 쓴다.</p>
+<p>게임의 규칙은 다음과 같다.</p>
+<ul>
+<li>선생님이 1번 학생에게 i번 카드를 준다. (1 ≤ i ≤ M)</li>
+<li>카드를 받은 j번 학생은 j+1번 학생에게 카드를 넘긴다.</li>
+<li>A<sub>j</sub> % i의 값이 A<sub>j+1</sub>%i 의 값보다 크면 두 학생의 번호표를 서로 교환한다.</li>
+<li>마지막 학생이 카드를 받으면 그 카드는 버린다.</li>
+</ul>
+<p>이 과정은 마지막 M번 카드까지 버리면 끝난다.</p>
+<p><span>이 과정을 모두 마친 후의 각 학생들이 가진 번호표를 순서대로 출력하는 프로그램을 작성하시오.</span></p></section>
+<section data-kind="input"><p>첫 번째 줄에 학생의 수와 카드의 수를 나타내는 정수 N, M (1 ≤ N ≤ 100, 1 ≤ M ≤ 100) 이 공백으로 구분되어 입력된다.</p>
+<p>두 번째 줄부터 N줄에 걸쳐서 각 학생이 가지는 번호표의 값 A<sub>i</sub> (1 ≤ A<sub>i</sub> ≤ 1000) 가 주어진다.</p></section>
+<section data-kind="output"><p>게임이 종료된 후에 각 학생이 가지는 번호표의 값을 한 줄에 하나씩 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 4
+3
+2
+8
+3
+1
+5
+</pre>
+<pre data-kind="sample-output">2
+3
+1
+8
+5
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10 6
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre>
+<pre data-kind="sample-output">6
+1
+2
+3
+10
+4
+8
+7
+9
+5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>1번 예제에서</p>
+<ul>
+<li>1번 카드를 사용한 후의 학생들의 번호표 : 3 2 8 3 1 5</li>
+<li>2번 카드를 사용한 후의 학생들의 번호표 : 2 8 3 3 1 5</li>
+<li>3번 카드를 사용한 후의 학생들의 번호표 : 2 3 3 1 8 5</li>
+<li>4번 카드를 사용한 후의 학생들의 번호표 : 2 3 1 8 5 3</li>
+</ul>
+<p>따라서 2 3 1 8 5 3 이 된다.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2015/2016 예선 2번</p><ul><li>문제를 번역한 사람: sutekine</li><li>문제의 오타를 찾은 사람: eric00513, lakshimi</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">ゼッケンの交換 (Swapping Bibs)</h1>
+<section data-kind="description"><p>JOI 高校の N 人の生徒が東西に一列に並んでいる．列の西の端から i 番目の生徒が生徒 i である．それぞれの生徒は整数が 1 つ書かれたゼッケンを付けている．最初，生徒 i のゼッケンには整数 A<sub>i</sub> が書かれている．</p>
+<p>バトンが M 個あり，バトンには 1 から M までの番号が付けられている．k = 1, 2, ..., M に対し，以下の操作を行う．バトン k (2 ≦ k ≦ M) に関する操作は，バトン k - 1 に関する操作が終わってから行う．</p>
+<ol>
+<li>先生がバトン k を生徒 1 に渡す．</li>
+<li>バトンを受け取った生徒は，以下のルールに従ってバトンを渡す．
+	<ul>
+<li>ルール：生徒 i がバトン k を受け取ったとする．
+		<ul>
+<li>1 ≦ i ≦ N - 1 のとき: 生徒 i のゼッケンの整数を k で割った余りが，生徒 i + 1 のゼッケンの整数を k で割った余りよりも大きいとき，生徒 i と生徒 i + 1 がゼッケンを交換し，生徒 i は生徒 i + 1 にバトンを渡す．そうでないときは，ゼッケンを交換せずに，生徒 i は生徒 i + 1 にバトンを渡す．</li>
+<li>i = N のとき: 生徒 N はバトンを先生に渡す．</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>先生が生徒 N からバトン k を受け取ったら，バトン k に関する操作は終わりである．</li>
+</ol>
+<p>生徒のゼッケンに最初に書かれていた整数とバトンの個数 M が与えられたとき，先生が生徒 N からバトン M を受け取った後の，それぞれの生徒のゼッケンの整数を求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は 1 + N 行からなる．</p>
+<p>1 行目には整数 N, M (1 ≦ N ≦ 100, 1 ≦ M ≦ 100) が空白を区切りとして書かれており，それぞれ生徒の人数とバトンの個数を表す．</p>
+<p>続く N 行のうちの i 行目 (1 ≦ i ≦ N) には整数 A<sub>i</sub> (1 ≦ A<sub>i</sub> ≦ 1000) が書かれており，生徒 i のゼッケンに最初に書かれている整数 A<sub>i</sub> を表す．</p></section>
+<section data-kind="output"><p>出力は N 行からなる．i 行目 (1 ≦ i ≦ N) には，先生が生徒 N からバトン M を受け取った後の，生徒 i のゼッケンの整数を出力せよ．</p></section>
+<section data-kind="hint"><p>入出力例 1 では 6 人の生徒がいる．最初，生徒のゼッケンは順に 3， 2， 8， 3， 1， 5 である．バトンは 4 個ある．</p>
+<ul>
+<li>バトン 1 に関する操作が終了した時点での生徒のゼッケンは順に 3， 2， 8， 3， 1， 5 である．</li>
+<li>バトン 2 に関する操作が終了した時点での生徒のゼッケンは順に 2， 8， 3， 3， 1， 5 である．</li>
+<li>バトン 3 に関する操作が終了した時点での生徒のゼッケンは順に 2， 3， 3， 1， 8， 5 である．</li>
+<li>バトン 4 に関する操作が終了した時点での生徒のゼッケンは順に 2， 3， 1， 8， 5， 3 である．</li>
+</ul>
+<p>※各入出力例のデータは，右クリック等によりファイルに保存して利用可能です．</p></section>
+</section>
+</article>

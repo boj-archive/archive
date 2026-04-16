@@ -1,0 +1,165 @@
+<article data-problem-id="14052" data-locale="en">
+<h1 data-kind="title">14052. Legends</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The country of Canadia consists of a network of cities and roads. Each road can be traversed in both directions. It is possible to get from any city to any other city using the roads.</p>
+<p>Suzie studies the creation myths of the Canadiaan people. She is particularly interested in five myths (which correspond to the five subtasks of this problem). The myths are very similar. Each myth has the following form:</p>
+<p>In the beginning, Canadia’s road network had a particular structure. As time went on, the network was modified to meet the needs of Canadia’s growing population. Each modification had one of the following forms:</p>
+<ul>
+<li>A road was built between two cities that did not yet have a road going directly between them.</li>
+<li>A new city was built. Cities built in this way were not initially connected to any existing cities.</li>
+<li>A city u grows too large and is split into two cities v and w. The cities originally joined directly to u by a road are partitioned into sets A and B. A road is built from each city in A to v, from each city in B to w and from v to w. For example,<br/>
+<img alt="" src="./assets/14052/19cd11fa-f5bb-4769-b78b-7d9832741d62"/> becomes <img alt="" src="./assets/14052/9311b147-e047-41c0-b871-c889cccaa777"/></li>
+</ul>
+<p>The five myths only differ in the structure that they believe Canadia began with. Here are the original structures, according to each myth:</p>
+<table>
+<tbody>
+<tr>
+<th>Subtask 1 [The Myth of the Flask]</th>
+<th>Subtask 2 [The Myth of the Moon]</th>
+</tr>
+<tr>
+<td><img alt="" src="./assets/14052/91a50245-549d-433b-82d3-ac24b63831d8"/></td>
+<td><img alt="" src="./assets/14052/2b65f54b-1ba3-4aa5-a6ce-6d5941dc9528"/></td>
+</tr>
+<tr>
+<th>Subtask 3 [The Myth of the Sun]</th>
+<th>Subtask 4 [The Myth of the Eagle’s Talon]</th>
+</tr>
+<tr>
+<td><img alt="" src="./assets/14052/50a67f33-bad8-4715-9a24-502c61d40721"/></td>
+<td><img alt="" src="./assets/14052/e11f201e-a5ef-4d2a-a5e9-b41dab0de683"/></td>
+</tr>
+<tr>
+<th colspan="2">Subtask 5 [The Myth of the Fox]</th>
+</tr>
+<tr>
+<td colspan="2"><img alt="" src="./assets/14052/f5f5d24c-8a41-4e79-bb7a-1a720eed692c"/></td>
+</tr>
+</tbody>
+</table>
+<p>For each subtask, you must take the layout of Canadia as input and determine whether the myth might be correct.</p></section>
+<section data-kind="input"><p>The first line contains a single integer S (1 ≤ S ≤ 5) representing the subtask which you must solve. The second line contains an integer T (1 ≤ T) representing the number of test cases. Each test case consists of a blank line, followed by two integers N and M (2 ≤ N, 1 ≤ M) representing the number of cities and roads, respectively. The cities are numbered from 1 to N. Then M lines follow, each containing two integers a and b (1 ≤ a, b ≤ N) representing two cities connected by a road. No road connects a city to itself. No two roads connect the same pair of cities. It is possible to get from any city to any other city using the roads.</p>
+<p>In subtask 3, you may assume that the sum of N over all test cases is at most 105 . In all other subtasks, the sum of N over all test cases is at most 1000.</p>
+<p>The same condition holds for M. In particular, in subtask 3, you may assume that the sum of M over all test cases is at most 105 . In all other subtasks, the sum of M over all test cases is at most 1000.</p></section>
+<section data-kind="output"><p>For each test case, output a single line containing the string YES or the string NO.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+2
+
+4 5
+1 2
+2 3
+3 4
+1 3
+2 4
+
+7 8
+1 2
+2 3
+3 4
+4 1
+4 5
+5 6
+6 7
+7 4
+</pre>
+<pre data-kind="sample-output">YES
+NO
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+2
+
+2 1
+1 2
+
+5 6
+1 3
+5 1
+2 3
+4 5
+1 2
+3 5
+</pre>
+<pre data-kind="sample-output">NO
+YES
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3
+2
+
+7 8
+1 2
+2 3
+3 4
+4 1
+4 5
+5 6
+6 7
+7 4
+
+8 8
+1 2
+2 3
+3 4
+4 5
+5 6
+6 1
+7 3
+8 7
+</pre>
+<pre data-kind="sample-output">YES
+YES
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4
+2
+
+4 4
+1 2
+2 3
+3 4
+4 1
+
+6 6
+1 2
+2 3
+1 4
+4 5
+2 4
+1 6
+</pre>
+<pre data-kind="sample-output">NO
+YES
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">5
+2
+
+5 5
+1 2
+2 3
+2 4
+4 5
+3 5
+
+6 6
+1 2
+2 3
+1 4
+4 5
+2 4
+1 6
+</pre>
+<pre data-kind="sample-output">NO
+YES
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2016 &gt; CCO 2016 3번</p></section>
+</article>

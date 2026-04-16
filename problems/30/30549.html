@@ -1,0 +1,82 @@
+<article data-problem-id="30549" data-locale="en">
+<h1 data-kind="title">30549. Ribbon Road</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Christie is an ant that likes to crawl on a closed ribbon (i.e., it forms a polygon with start and end points attached). Her owner, Cindy would place a sugar cube on the ribbon for her to enjoy. Cindy always puts the sugar cube on the exterior side of the ribbon, so Christie wants to crawl on the exterior side in order to expect a sugar cube somewhere down the ribbon road. However, because Christie is so tiny, she usually has trouble finding out if she is crawling on the inside or on the outside of the ribbon.  If she is on the inside, then she would need to crawl to the outside carefully.</p>
+<p>Fortunately, Christie's antenna can emit a signal, which is a ray. The rays emitted by Christie travel from her location to some other point $(x,y)$, and the ray may pass through the ribbon. The rays she emits span $[0^\circ, 180^\circ]$ with the line segment she is current on---the direction parallel to the line segment she stands on pointing forward being $0^\circ$, the span of the ray goes above her, and direction parallel to herself pointing away from her being $180^\circ$. The ribbon does not twist (i.e., the ribbon does not rotate about itself), so that the ribbon is not a M\"obius band. Therefore, whether Christie is on the inside or the outside is always the same as she walks along the ribbon.</p>
+<p>The ray can be used to determine if Christie is crawling on the inside or the outside of the ribbon.  Note that if the ray happens to be parallel to the line segment she stands, then she will not be able to determine if she is inside or outside.  Also, if she stands on a vertex of the polygon, then she <em>might</em> not be to determine the answer either.  Please help Christie find out if she is on the inside of the ribbon road.</p>
+<p><img alt="" src="./assets/30549/d101e234-480d-4eb0-98f9-8a5a708abfe5"/></p>
+<p>An illustration of Christie's antenna range, from which you can see if antenna is emanating $0^\circ$ or $180^\circ$, then Christie would not be able to tell she is inside or outside.</p></section>
+<section data-kind="input"><p>The first line of input contains a single integer $N$ ($3 \leq N \leq 10^5$), which is the number of vertices in the polygon. The next $N$ lines each contains a pair of integers $(x_i, y_i)$, indicating the $i$th vertex of the polygon in order ($1 \leq i \leq N$).  The ribbon road is a closed simple polygon so the last vertex is connected back to the first vertex.  No three consecutive vertices are colinear.  The final line contains four integers $(x_c, y_c)$ and $(x,y)$, denoting the location of Christie and a point that Christie's signal passes through, respectively.  Christie always stays on the ribbon in a direction parallel to the ribbon, but the location of $(x, y)$ has no restrictions. If Christie stays on a vertex of the ribbon, then Christie can be parallel to either edge adjacent to that vertex. It is guaranteed that $(x_c, y_c) \neq (x,y)$.</p>
+<p>All coordinates satisfy $-10^6 \leq x_i, y_i, x_c, y_c, x, y \leq 10^6$.</p></section>
+<section data-kind="output"><p>Output on a single line <code>inside</code> if Christie is inside, <code>outside</code> if Christie is outside of the ribbon road, or <code>?</code> if it cannot be determined.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+0 0
+2 0
+2 2
+0 2
+1 0 1 1
+</pre>
+<pre data-kind="sample-output">inside
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+0 0
+0 2
+2 2
+2 0
+1 0 -1 0
+</pre>
+<pre data-kind="sample-output">?
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+0 0
+5 0
+5 5
+0 5
+4 0 1 0
+</pre>
+<pre data-kind="sample-output">?
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4
+0 0
+2 0
+2 2
+0 2
+0 0 1 1
+</pre>
+<pre data-kind="sample-output">inside
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">4
+0 0
+2 0
+2 2
+0 2
+0 0 -1 -1
+</pre>
+<pre data-kind="sample-output">outside
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">4
+0 0
+1 0
+1 1
+0 1
+0 0 1 -1
+</pre>
+<pre data-kind="sample-output">?
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; North Central North America Regional &gt; 2023 North Central NA Regional Contest J번</p><p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2023 Rocky Mountain Regional Contest L번</p><ul><li>문제를 만든 사람: Yingying Wu</li></ul></section>
+</article>

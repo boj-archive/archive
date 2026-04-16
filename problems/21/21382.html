@@ -1,0 +1,36 @@
+<article data-problem-id="21382" data-locale="en">
+<h1 data-kind="title">21382. Decompression</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Consider the following scheme: for permuting a string of letters: first we create all different rotations of the string, then we sort them in lexicographical order, and finally we take the last letter of each rotation and concatenate them to form a new string.</p>
+<p>For the string "<code>LEIDEN.</code>", for example, the seven rotation in lexicographical order are(where the period '<code>.</code>' comes before any letter):</p>
+<pre>
+.LEIDEN
+DEN.LEI
+EIDEN.L
+EN.LEID
+IDEN.LE
+LEIDEN.
+N.LEIDE</pre>
+<p>so this results in the string "<code>NILDE.E</code>"</p>
+<p>At first glance this permutation doesn't seem useful at all but it has an interesting property. If there are a lot of equal substrings in the original string (which might happen in case of a real language), the a lot of equal consecutive letters occur after the permutation. Therefor the resulting string is very suitable for block compression. where blocks of equals letters are replaced by that letter followed by a number which specifies how often that letter occurs. If the letter only occurs once, no number is added. For example the string "<code>AAABCC</code>" would be replaced by "<code>A3BC2</code>".</p>
+<p>Your task is now to decompress this final string to the original string. Note however, that permuting the string it not entirely reversible: you can only obtain the original string up to a rotation (i.e.: each rotation would lead to same permuted string). To overcome this, the original string will consist of uppercase letters followed by a single period('<code>.</code>'), this will define the initial rotation.</p></section>
+<section data-kind="input"><p>The first line of the input contains a single number: the number of test cases to follow. Each test case has the following format:</p>
+<ul>
+<li>One line with the compressed string. This string will consist of uppercase letters, numbers and a single period, and will be a valid block compressed string. The length of the original string that resulted in the compressed one will be no more than 1,000,000 characters.</li>
+</ul></section>
+<section data-kind="output"><p>For every test case in the input, the output should contain a single line with the decompressed string.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+NILDE.E
+N13.E13
+LRSGORTNOMOMAIOSROC2.GAPTE2NS
+</pre>
+<pre data-kind="sample-output">LEIDEN.
+ENENENENENENENENENENENENEN.
+PROGRAMMINGCONTESTSARESOCOOL.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2006 G번</p></section>
+</article>

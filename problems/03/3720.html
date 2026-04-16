@@ -1,0 +1,29 @@
+<article data-problem-id="3720" data-locale="en">
+<h1 data-kind="title">3720. Choosing a camera</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mr. Strange is choosing a compact digital photo camera. He looks at various shops offers and sometimes makes temporary choices. At each temporary choice, he knows about all offers he already saw, but doesn’t know about those he will see in the future.</p>
+<p>According to Mr. Strange, any digital camera is fully described by two properties: the number of pixels and the optical zoom ratio. For each property, he thinks that the more is the better. Mr. Strange is afraid to buy an outdated camera, so he never chooses a camera, if he knows about another camera, which is strictly better by any one property and not worse by another. Among all cameras Mr. Strange does not consider outdated, he chooses the cheapest one; if there are different non-outdated cameras with equal minimal cost, he chooses among them the oldest offer.</p></section>
+<section data-kind="input"><p>The first line of input contains the number of the test cases. The first line of each test case contains total number n (1 ≤ n ≤ 10<sup>5</sup>) of actions. Each action can be either a new camera offer or a temporary choice. Each offer is denoted by big letter P, then camera’s number of pixels, zoom ratio and cost. Each temporary choice is denoted by big letter С. Each action is denoted in separate line, data inside lines are separated by single spaces.</p>
+<p>Numbers of pixels are integers in the range 10<sup>3</sup> ≤ pi ≤ 10<sup>9</sup>. Zoom ration is a floating-point number in the range 1 ≤ z<sub>i</sub> ≤ 100, with no more than 6 digits after decimal point. Costs are integers in the range 1 ≤ c<sub>i</sub> ≤ 10<sup>6</sup>. Size of the input is less than 16 Mb.</p></section>
+<section data-kind="output"><p>For each temporary choice action, your program should output the number of the action when the currently chosen camera was offered. If no choice can be done according to the rules, the query result should be –1. All results inside each test case should be written in the same line and separated by single spaces. Results for consecutive test cases should be in consecutive lines.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+1
+P 9600000 7 72
+7
+P 1200000 1 40
+P 7200000 5 100
+C
+P 9600000 3 200
+C
+P 7200000 12 220
+C
+</pre>
+<pre data-kind="sample-output">2 2 4
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The first line of the output is empty, because first test case contain no C actions. At the first choosing in second test case, offer 1 (1200000 1 40) is outdated, so 2 (7200000 5 100) is the best because the only. At the 2nd, the same choice, because it’s cheaper than 4 (9600000 3 200). At the 3rd, 6 (7200000 12 220) makes 2 (7200000 5 100) outdated, so 4 (9600000 3 200) becomes the cheapest among non-outdated.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southeastern European Regional Contest &gt; SEERC 2011 G번</p></section>
+</article>

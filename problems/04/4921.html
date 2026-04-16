@@ -1,0 +1,58 @@
+<article data-problem-id="4921" data-locale="ko">
+<h1 data-kind="title">4921. 나무 블록</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>블록은 아래와 같은 나무 조각 8개를 이용해서 하는 게임이다.</p>
+<p><img alt="" src="./assets/4921/4d6b0fd8-feab-4e73-8b13-4b5973fe407b.png"/></p>
+<p>이 게임의 목표는 아래와 같은 조건을 지키면서 주어진 나무 조각을 이용해 가장 넓은 직사각형을 만드는 것이다.</p>
+<ol>
+<li>가장 왼쪽 조각은 1번 조각, 가장 오른쪽 조각은 2번 조각이어야 한다.</li>
+<li>인접한 조각은 서로 맞물려야 한다. 예를 들어, 4번 조각과 5번 조각은 항상 1번 조각의 오른쪽에 있어야 한다. 또, 4번 조각은 1번이나 3번조각의 오른쪽에 있을 수 있다.</li>
+<li>1번 조각의 왼쪽과 2번 조각의 오른쪽에 맞물리는 조각은 없다.</li>
+<li>각각의 1번 조각에 대해서, 대응하는 2번 조각이 있어야 하고, 5번 조각에 대해서도 대응하는 6번 조각이 있어야 한다.</li>
+</ol>
+<p>예를 들어, 아래 2가지는 올바른 배치이다.</p>
+<p><img alt="" src="./assets/4921/8a75664a-3993-44bc-b8ce-387f1bb493a9.png"/></p>
+<p>하지만, 아래 세 가지는 올바르지 않다.</p>
+<p><img alt="" src="./assets/4921/c849f29f-849c-4488-87e2-c8d171ae4f8c.png"/></p>
+<p>세희는 이 게임을 앱으로 만들고 있다. 지금 구현할 부분은 사용자가 맞춘 블록이 문제의 조건에 올바른지 아닌지 판별하는 것이다.</p>
+<p>한 사용자가 맞춘 블록 게임의 결과가 주어졌을 때, 올바른지 아닌지 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 한 줄에 하나씩 주어진다. 각 조각은 문제의 그림에 나와있는 숫자로 주어진다. 숫자는 공백없이 주어진다. 적어도 1개의 조각이 주어지며, 조각 10,000개를 넘기는 경우는 없다.</p>
+<p>입력의 마지막 줄에는 0이 하나 주어진다.</p></section>
+<section data-kind="output"><p>각각의 테스트 케이스에 대해서, 테스트 케이스 번호(1부터 시작)를 출력하고, 입력으로 주어진 배치가 올바르면 "VALID", 아니면 "NOT"을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">142
+1587862
+132
+143
+0
+</pre>
+<pre data-kind="sample-output">1. VALID
+2. VALID
+3. NOT
+4. NOT
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2006 Arab Collegiate Programming Contest C번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>잘못된 데이터를 찾은 사람: doju</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Wooden Blocks</h1>
+<section data-kind="description"><p>Blocks is a game where you’re given wooden pieces that come in eight shapes as shown below:</p>
+<p><img alt="" src="./assets/4921/4d6b0fd8-feab-4e73-8b13-4b5973fe407b.png"/></p>
+<p>The objective of the game is to assemble the widest rectangle that can be made of a subset of the given pieces with the following conditions:</p>
+<p>The rectangle must have smooth edges. In other words, the left-most piece must be piece #1 and the right-most piece must be piece #2.<br/>
+Adjacent pieces must interlock properly. For example, either piece #4 or piece #5 must appear to the right of piece #1. Similarly, piece #4 can appear to the right of piece #1 or piece #3.<br/>
+No piece interlocks to the left of piece #1. No piece interlocks to the right of piece #2.<br/>
+For each piece #1, the rectangle must have a matching piece #2. Similarly, for each piece #5, there must be a matching piece #6.</p>
+<p>For example, the following two examples are valid arrangements:</p>
+<p><img alt="" src="./assets/4921/8a75664a-3993-44bc-b8ce-387f1bb493a9.png"/></p>
+<p>Whereas the following three are not:</p>
+<p><img alt="" src="./assets/4921/c849f29f-849c-4488-87e2-c8d171ae4f8c.png"/></p>
+<p>A computer company is interested in building a Blocks video game and has hired you to write a program that determines if a given pieces’ arrangement is valid according to the rules above, or not.</p></section>
+<section data-kind="input"><p>Your program will be tested on one or more test cases. Each test case is speciﬁed on a separate input line. Each piece is speciﬁed using the digit associated with it as in the previous ﬁgure. An arrangement is speciﬁed by listing its digits with no spaces between the digits. Each arrangement will have at least one piece, but no more than 10,000 pieces.</p>
+<p>The last line in the input ﬁle will have a single 0. That line is not part of the test cases.</p></section>
+<section data-kind="output"><p>For each test case, output the result on a single line using the following format:</p>
+<pre>k. result</pre>
+<p>Where k is the test case number (starting at 1,) and result is "VALID" if the arrangement is valid, or "NOT" if it’s not.</p></section>
+</section>
+</article>

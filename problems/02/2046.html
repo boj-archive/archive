@@ -1,0 +1,54 @@
+<article data-problem-id="2046" data-locale="ko">
+<h1 data-kind="title">2046. 이어달리기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>이어달리기 경기가 서울에서 열린다. 경기 규칙은 다음과 같다.</p>
+<ol>
+<li>각 팀은 정확히 N 명의 선수로 이루어진다.</li>
+<li>D 일 동안 가장 긴 거리를 달린 팀이 우승한다.</li>
+<li>날마다 각 팀에서 한 명씩 달린다.</li>
+<li>주자 교체는 하루가 시작될 때에만 가능하다.</li>
+<li>각 팀에 소속된 선수는 최소 1일, 최대 3일을 달려야 한다.</li>
+<li>한 번 교체된 선수는 다시 참가할 수 없다.</li>
+</ol>
+<p>'칙칙폭폭' 팀이 이어달리기에 참가하기로 했다. '칙칙폭폭' 팀의 감독은 N 명의 선수가 D일 동안 경기에 나설 순서는 정했지만, 누가 정확히 며칠씩 달릴지는 아직 정하지 못했다. 감독은 각 선수의 기록을 보고서 누가 며칠씩 달릴지를 결정하고자 한다. 각 선수의 기록은 세 숫자로 이루어진다. i(i=1,2,3) 번째 숫자는 각 주자가 i 일 연속해서 달릴 때 갈 수 있는 거리를 나타낸다. (단위는 킬로미터.) 예를 들어 어느 선수의 기록이 (4,7,9)라면, 이 선수는 하루 달리면 4 킬로미터, 이틀 달리면 7 킬로미터, 사흘 달리면 9 킬로미터를 갈 수 있다. 모든 기록 (a,b,c)는 부등식 a ≤ b ≤ c을 만족한다.</p>
+<p>감독은 '칙칙폭폭' 팀이 D일 동안 갈 수 있는 최장 거리를 알고 싶다. 예를 들어, N=3, D=4이고 세 선수의 기록이 (4,7,8), (2,4,6), (4,5,6)이라고 하자. 그렇다면 이 팀이 4일 동안 갈 수 있는 최장 거리는 13킬로미터이다. 첫 선수가 이틀 동안 (1,2 일차) 7 킬로미터, 둘째 선수가 하루 동안 (3 일차) 2 킬로미터, 셋째 선수가 하루동안 (4 일차) 4 킬로미터를 가면 된다.</p>
+<p>'칙칙폭폭' 팀이 D 일 동안 갈 수 있는 최장거리를 알려주는 프로그램을 작성하라.</p></section>
+<section data-kind="input"><p>입력은 T 개의 테스트 케이스로 구성된다. 입력 첫 줄에 테스트 케이스의 개수 T가 입력된다. 각 테스트 케이스는 N+2줄로 구성된다. 테스트 케이스의 첫 줄에는 '칙칙폭폭' 팀의 선수의 숫자를 나타내는 정수 N (1≤ N ≤ 50)이 주어진다. (단위는 명) 둘째 줄에는 이어달리기 대회가 진행되는 기간을 나타내는 정수 D (1≤ D ≤150)이 주어진다. (단위는 일) 이어서 N 줄 동안 각 선수의 기록이 주어진다. 선수의 기록이 주어지는 순서는 선수가 경기에 출전하는 순서이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 한 줄씩 출력한다. 각 줄에는 D 일 동안 달릴 수 있는 거리를 나타내는 정수 하나가 출력되어야 한다. 기록에 오류가 있거나, 대회 규칙에 따라 선수를 편성하는 것이 불가능 할 경우에는 -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3
+4
+4 7 8
+2 4 6
+4 5 6
+2
+7
+2 3 5
+3 6 8
+</pre>
+<pre data-kind="sample-output">13
+-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Seoul 2003 E번</p><ul><li>문제를 번역한 사람: thebarbershop</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Marathon</h1>
+<section data-kind="description"><p>A team marathon (relay race) is held in Seoul. The team marathon rules are as follows:</p>
+<ol>
+<li>Each team consists of exactly N runners.</li>
+<li>The winner is the team that runs the longest distance for D days.</li>
+<li>For each day, exactly one runner from each team should run.</li>
+<li>If a team member runs on a particular day, that team member should run for the entire day. That is, runner exchanges are only possible at the beginning of each day.</li>
+<li>Each of the N runners on a team should run for at least one day, but at most three days.</li>
+<li>If a runner participates in running for a day or for a sequence of days, and then, is switched with another runner, he/she cannot participate in the marathon again.</li>
+</ol>
+<p>A team, called chic-chic-pok-pok, joins the team marathon. The coach of the team has already determined the order in which his N runners will run in D days, but has not yet decided the exact number of days each runner should run. Now, he will make that determination by examining each runner’s prior running record. The running record of each runner contains a list of three numbers. The i-th (i=1,2,3) number indicates the distance (in kilometers) he/she can run for a period of i consecutive day(s). For example, if the running record of a runner is (4,7,9), the coach assumes that the runner can run distances of 4 kilometers in one day, 7 kilometers in two days, and 9 kilometers in three days. Note that if (a,b,c) is the running record of a runner, it should satisfy that a ≤ b ≤ c .</p>
+<p>Now, the coach wants to know the longest distance his team can run for D days. For example, suppose N=3, D=4, and the running records of the first, second, and third runners on team chic-chic-pok-pok are (4,7,8), (2,4,6), and (4,5,6), respectively. Then, the longest distance the team can run in 4 days is 13 kilometers; The first runner runs 7 km in two days (i.e., the first and the second days), the second runs 2 km in a single day (i.e., the third day), and the third runs 4 km in a single day (i.e., the fourth day).</p>
+<p>Write a program that returns the longest distance the team can run in D days. </p></section>
+<section data-kind="input"><p>The input consists of T test cases. The number of test cases (T ) is given on the first line of the input file. Each test case starts with a line containing an integer N , the number of runners on team-chic-chic-pok-pok, 1≤ N ≤ 50 . The next line contains an integer D , the number of days in the marathon, 1≤ D ≤150 . The next N lines contain the runners' running records, one for each runner, from the first runner to the last runner. </p></section>
+<section data-kind="output"><p>Print exactly one line for each test case. The line is to contain the integer that is the longest distance the team can run in D days. If it is impossible to calculate the distance due to a lack of or an inconsistency in the running records, or if there is a violation of the marathon rules, the line is to contain -1. The following shows sample input and output for two test cases. </p></section>
+</section>
+</article>

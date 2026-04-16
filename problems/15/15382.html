@@ -1,0 +1,193 @@
+<article data-problem-id="15382" data-locale="en">
+<h1 data-kind="title">15382. Balloon Distribution</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="6" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are M contestants in a certain contest. The ith contestant garnered P<sub>i</sub> points, for i = 1,2,...,M.</p>
+<p>The organizers have N balloons which shall be awarded to the contestants in the following manner:</p>
+<ol>
+<li>The ratios P<sub>i</sub>/j are computed for each contestants i = 1,2,...,M with divisors j = 1,2,3,... and so on.</li>
+<li>These computed ratios are listed linearly and ranked from the highest value down to the lowest value. If two ratios are equal, they are ranked the same. To be more precise, the rank of a ratio is equal to one plus the number of ratios bigger than it.</li>
+<li>A contestant shall receive one balloon for each of his or her computed ratios with rank that is less than or equal to N. In case there are ties in the last rank, all contestants tied in that rank will be awarded balloons. This means that more than N balloons may potentially be awarded.</li>
+</ol>
+<p>The problem is to find the number of balloons that are awarded to each contestant.</p>
+<p>Here’s an example. Consider the case with M = 5 contestants having the following points:</p>
+<ul>
+<li>P<sub>1</sub> = 274,771</li>
+<li>P<sub>2</sub> = 344,854</li>
+<li>P<sub>3</sub> = 773,780</li>
+<li>P<sub>4</sub> = 627,629</li>
+<li>P<sub>5</sub> = 386,890</li>
+</ul>
+<p>Suppose there are N = 10 balloons. Then the allocation is (approximately) given as follows:</p>
+<table>
+<thead>
+<tr>
+<th> </th>
+<th>j = 1</th>
+<th>j = 2</th>
+<th>j = 3</th>
+<th>j = 4</th>
+<th>j = 5</th>
+<th>j = 6</th>
+<th>j = 7</th>
+<th>...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>#1</th>
+<td>274771.00</td>
+<td>137385.50</td>
+<td>91590.33</td>
+<td>68692.75</td>
+<td>54954.20</td>
+<td>45795.17</td>
+<td>39253.00</td>
+<td>...</td>
+</tr>
+<tr>
+<th>#2</th>
+<td>344854.00</td>
+<td>172427.00</td>
+<td>114951.33</td>
+<td>86213.50</td>
+<td>68970.80</td>
+<td>57475.67</td>
+<td>49264.86</td>
+<td>...</td>
+</tr>
+<tr>
+<th>#3</th>
+<td>773780.00</td>
+<td>386890.00</td>
+<td>257926.67</td>
+<td>193445.00</td>
+<td>154756.00</td>
+<td>128963.33</td>
+<td>110540.00</td>
+<td>...</td>
+</tr>
+<tr>
+<th>#4</th>
+<td>627629.00</td>
+<td>313814.50</td>
+<td>209209.67</td>
+<td>156907.25</td>
+<td>125525.80</td>
+<td>104604.83</td>
+<td>89661.29</td>
+<td>...</td>
+</tr>
+<tr>
+<th>#5</th>
+<td>386890.00</td>
+<td>193445.00</td>
+<td>128963.33</td>
+<td>96722.50</td>
+<td>77378.00</td>
+<td>64481.67</td>
+<td>55270.00</td>
+<td>...</td>
+</tr>
+</tbody>
+</table>
+<p>The ranks of each of these ratios near 10 are given as follows:</p>
+<table>
+<thead>
+<tr>
+<th> </th>
+<th>j = 1</th>
+<th>j = 2</th>
+<th>j = 3</th>
+<th>j = 4</th>
+<th>j = 5</th>
+<th>j = 6</th>
+<th>j = 7</th>
+<th>...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>#1</th>
+<td><strong>7</strong></td>
+<td>15</td>
+<td>*</td>
+<td>*</td>
+<td>*</td>
+<td>*</td>
+<td>*</td>
+<td>...</td>
+</tr>
+<tr>
+<th>#2</th>
+<td><strong>5</strong></td>
+<td>12</td>
+<td>19</td>
+<td>*</td>
+<td>*</td>
+<td>*</td>
+<td>*</td>
+<td>...</td>
+</tr>
+<tr>
+<th>#3</th>
+<td><strong>1</strong></td>
+<td><strong>3</strong></td>
+<td><strong>8</strong></td>
+<td><strong>10</strong></td>
+<td>14</td>
+<td>16</td>
+<td>*</td>
+<td>...</td>
+</tr>
+<tr>
+<th>#4</th>
+<td><strong>2</strong></td>
+<td><strong>6</strong></td>
+<td><strong>9</strong></td>
+<td>13</td>
+<td>18</td>
+<td>*</td>
+<td>*</td>
+<td>...</td>
+</tr>
+<tr>
+<th>#5</th>
+<td><strong>3</strong></td>
+<td><strong>10</strong></td>
+<td>16</td>
+<td>*</td>
+<td>*</td>
+<td>*</td>
+<td>*</td>
+<td>...</td>
+</tr>
+</tbody>
+</table>
+<p>Therefore, the number of balloons given to each of the 5 contestants is 1, 1, 4, 3 and 2, respectively.</p>
+<p>Notice also that 11 balloons are awarded in total. This is because two ratios tied at rank 10.</p></section>
+<section data-kind="input"><p>The first line of input contains T, the number of test cases.</p>
+<p>The first line of each test case contains two integers, M and N, separated by a space. The second line contains M space-separated integers P<sub>1</sub>, P<sub>2</sub>, ..., P<sub>M</sub>.</p>
+<p>Constraints</p>
+<ul>
+<li>1 ≤ T ≤ 3000</li>
+<li>1 ≤ M ≤ 10<sup>5</sup></li>
+<li>The sum of the Ms is ≤ 4 · 10<sup>5</sup></li>
+<li>1 ≤ N ≤ 10<sup>9</sup></li>
+<li>1 ≤ P<sub>i</sub> ≤ 10<sup>9</sup></li>
+</ul></section>
+<section data-kind="output"><p>For each test case, output M integers separated by single spaces, the i th of which denotes the number of balloons the i th contestant receives.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+5 10
+274771 344854 773780 627629 348561
+5 10
+274771 344854 773780 627629 386890
+</pre>
+<pre data-kind="sample-output">1 1 4 3 1
+1 1 4 3 2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Philippines &gt; 2016 ACM-ICPC Asia-Manila Regional Programming Contest B번</p></section>
+</article>

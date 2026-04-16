@@ -1,0 +1,60 @@
+<article data-problem-id="5803" data-locale="en">
+<h1 data-kind="title">5803. Difficult Routes</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In preparation for the coming Olympics, you have been asked to propose bicycle training routes for your country's team. The training committee wants to identify routes for traveling between pairs of locations in multiple sites around the country. Each route must have a desired level of difficulty based on the steepness of its hills.</p>
+<p>You will be given a road map with the elevation data superimposed upon it. Each intersection, where two or more roads meet, is identified by its x- , y- , and z-coordinates. Each road starts and ends at an intersection, is straight, and does not contain bridges over or tunnels under other roads. The difficulty level, d, of cycling a road is 0 if the road is level or travelled in the downhill direction. The difficulty of a non-level road when travelled in the uphill direction is ⌊100*rise / run⌋. Here rise is the absolute value of change in elevation and run is the distance between its two intersection points in its horizontal projection to the 2D-plane at elevation zero. Note that the level of difficulty for cycling a descending road is zero.</p>
+<p>A route, which is a sequence of roads such that a successor road continues from the same intersection where its predecessor road finishes, has a level of difficulty d if the maximum level of difficulty for cycling among all its roads equals d. The committee is also interested in the chosen route between two selected locations, if such a route with the desired difficulty level exists, being the one with the shortest possible distance to travel.</p>
+<p>Reminder: The floor function ⌊X⌋ means X truncated to an integer.</p>
+<p>The figure shows a road map with three intersections for the three sample inputs.</p>
+<p><img alt="" src="./assets/5803/72951fe9-5517-4ea1-9f0d-1f6bf005486e.png"/></p>
+<p>The edge labels of the darker shaded surface give the level of difficulty of going up hill. The lighter shaded surface is the horizontal projection to the 2D-plane at elevation zero.</p></section>
+<section data-kind="input"><p>Input consists of many road maps. Each map description begins with two non-negative integers N and M, separated by a space on a line by themselves, that represent the number of intersections and the number of roads, respectively. 0 &lt; N, M ≤ 10000. A value of both N and M equal to zero denotes the end of input data.</p>
+<p>Each of the next N lines contains three integers, separated by single spaces, which represent the x-, y- and z-coordinates of an intersection. The integers have values between 0 and 10000, inclusive. Intersections are numbered in order of their appearance starting with the value one. Each of the following M lines contains two integers that represent start and end intersections of a road.</p>
+<p>Finally, three integers s, t and d that represents the desired starting intersection number s, the finishing intersection number t and the level of difficulty d for a training route are given on line by themselves. A valid training route must have at least one road with a difficulty level of d, and no road with a difficulty level greater than d. 0 ≤ d ≤ 10. If the training route is meant to form a closed circuit, then s and t are the same intersection numbers. </p></section>
+<section data-kind="output"><p>For each road map and desired route, the output consists of a single line that contains:</p>
+<ol>
+<li>number denoting the shortest length of a training route rounded to three decimal places (where trailing zeros may be omitted), or</li>
+<li>the single word “None” if no feasible route exists.</li>
+</ol></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+0 0 0
+100 100 6
+200 0 7
+1 2
+2 3
+3 1
+1 2 3
+3 3
+0 0 0
+100 100 6
+200 0 7
+1 2
+2 3
+3 1
+1 1 4
+3 3
+0 0 0
+100 100 6
+200 0 7
+1 2
+2 3
+3 1
+2 1 5
+0 0
+</pre>
+<pre data-kind="sample-output">341.547
+283.097
+None
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Reminder: Rounding a positive number R.xxxy to three decimal places</p>
+<ul>
+<li>If the fourth decimal place is less than 5, then the rounded value is R.xxx</li>
+<li>Otherwise, the rounded value is R.xxx + 0.001</li>
+</ul>
+<p>Examples are: for the value of 10.3463 the output should be 10.346, and for the value of 10.3695 the output is either 10.37 or 10.370</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; 2011 ACM South Pacific Programming Contest D번</p></section>
+</article>

@@ -1,0 +1,147 @@
+<article data-problem-id="1262" data-locale="ko">
+<h1 data-kind="title">1262. 알파벳 다이아몬드</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>알파벳 다이아몬드는 정수 길이의 마름모가 여러 개 누적되는 모양이다. 각각의 마름모는 하나의 알파벳 소문자로 그리며, a로 시작해서 z로 끝난다. (가운데에서부터) 그리고, z 이후에는 다시 a로 시작한다.</p>
+<p>알파벳 다이아몬드는 다음과 같이 생겼다.</p>
+<table>
+<tbody>
+<tr>
+<td>
+<pre>
+a</pre>
+</td>
+<td>
+<pre>
+.b.
+bab
+.b.</pre>
+</td>
+<td>
+<pre>
+..c..
+.cbc.
+cbabc
+.cbc.
+..c..</pre>
+</td>
+<td>
+<pre>
+...d...
+..dcd..
+.dcbcd.
+dcbabcd
+.dcbcd.
+..dcd..
+...d...</pre>
+</td>
+<td>
+<pre>
+....e....
+...ede...
+..edcde..
+.edcbcde.
+edcbabcde
+.edcbcde.
+..edcde..
+...ede...
+....e....</pre>
+</td>
+<td>
+<pre>
+.....f.....
+....fef....
+...fedef...
+..fedcdef..
+.fedcbcdef.
+fedcbabcdef
+.fedcbcdef.
+..fedcdef..
+...fedef...
+....fef....
+.....f.....</pre>
+</td>
+<td>
+<pre>
+......g......
+.....gfg.....
+....gfefg....
+...gfedefg...
+..gfedcdefg..
+.gfedcbcdefg.
+gfedcbabcdefg
+.gfedcbcdefg.
+..gfedcdefg..
+...gfedefg...
+....gfefg....
+.....gfg.....
+......g......</pre>
+</td>
+</tr>
+<tr>
+<td>N = 1</td>
+<td>N = 2</td>
+<td>N = 3</td>
+<td>N = 4</td>
+<td>N = 5</td>
+<td>N = 6</td>
+<td>N = 7</td>
+</tr>
+</tbody>
+</table>
+<p>동호는 이런 알파벳 다이아몬드를 타일로 만들어서, 방 바닥을 타일로 모두 채웠다. 예를 들어, N = 5인 아스키 다이아몬드를 세로 크기가 17, 가로 크기가 46인 방에 채운다면 다음과 같은 모양이 된다.</p>
+<pre>
+....e........e........e........e........e.....
+...ede......ede......ede......ede......ede....
+..edcde....edcde....edcde....edcde....edcde...
+.edcbcde..edcbcde..edcbcde..edcbcde..edcbcde..
+edcbabcdeedcbabcdeedcbabcdeedcbabcdeedcbabcdee
+.edcbcde..edcbcde..edcbcde..edcbcde..edcbcde..
+..edcde....edcde....edcde....edcde....edcde...
+...ede......ede......ede......ede......ede....
+....e........e........e........e........e.....
+....e........e........e........e........e.....
+...ede......ede......ede......ede......ede....
+..edcde....edcde....edcde....edcde....edcde...
+.edcbcde..edcbcde..edcbcde..edcbcde..edcbcde..
+edcbabcdeedcbabcdeedcbabcdeedcbabcdeedcbabcdee
+.edcbcde..edcbcde..edcbcde..edcbcde..edcbcde..
+..edcde....edcde....edcde....edcde....edcde...
+...ede......ede......ede......ede......ede....</pre>
+<p>타일 하나위 위치는 행과 열을 이용해 표현한다. 행은 위에서부터 0행, 1행 이고, 열은 왼쪽부터 0열, 1열이다.</p>
+<p>동호는 자신의 방의 어떤 부분 직사각형에 쓰여 있는 알파벳이 궁금해졌다. N이 주어지고, 동호가 알고 싶어하는 직사각형의 왼쪽 위 좌표 (R<sub>1</sub>, C<sub>1</sub>)와 오른쪽 아래 좌표 (R<sub>2</sub>, C<sub>2</sub>)가 주어질 때, 그 직사각형에 쓰여 있는 알파벳을 출력하는 프로그램을 작성하시오. 동호의 방의 크기는 무한하다. (x, y)는 x행 y열을 의미한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 5개의 정수 N, R<sub>1</sub>, C<sub>1</sub>, R<sub>2</sub>, C<sub>2</sub>가 주어진다.</p></section>
+<section data-kind="output"><p>(R<sub>2</sub> - R<sub>1</sub> + 1)줄에 (C<sub>2</sub> - C<sub>1</sub> + 1)개의 문자를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 3 18 10 46
+</pre>
+<pre data-kind="sample-output">.edcbcde..edcbcde..edcbcde..e
+edcbabcdeedcbabcdeedcbabcdeed
+.edcbcde..edcbcde..edcbcde..e
+..edcde....edcde....edcde....
+...ede......ede......ede.....
+....e........e........e......
+....e........e........e......
+...ede......ede......ede.....
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Malaysia &gt; Asia Regional 2008 - Kuala Lumpur A번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">ASCII Diamondi</h1>
+<section data-kind="description"><p>ASCII diamonds can be drawn with integer side lengths. Each layer of this diamond is drawn with a single ASCII alphabet, starting with ‘a’ and ending with ‘z’ (starting from the center) and continues in cyclic order.</p>
+<p><img alt="" src="./assets/1262/1db7cbc9-017f-4f31-9480-9c11c1f1a5b6.jpg"/></p>
+<p>Figure 1: ASCII diamond for different side lengths.</p>
+<p>Any one of these ASCII diamonds can be used to draw an infinite plane by using this as a tile. For example ASCII diamond of length 5 can be used to draw such an infinite grid. Only first 20 row and 60 columns are shown below:</p>
+<p><img alt="" src="./assets/1262/f0edc7a7-7096-49a1-81dd-357d89700f8d.jpg"/></p>
+<p>Here rows and columns are numbered starting from zero. By specifying the topmost row (row1), leftmost column (col1), bottommost row (row2) and rightmost column (col2) we can specify a portion of such an infinite grid (also shown in figure above).<br/>
+ <br/>
+Given the side length of the tile to be used, the topmost row (row1), leftmost column (col1), bottommost row (row2) and rightmost column (col2) you have to print the pattern within these four boundaries (inclusive).</p></section>
+<section data-kind="input"><p>Input contains at most 125 sets of inputs. But not all cases are extreme.<br/>
+ <br/>
+Each set of input contains five integers: N (0 &lt; N ≤ 20000), row1, col1, row2, col2 (0 ≤ row1 ≤ row2 ≤ 20000, 0 ≤ col1 ≤ col2 ≤ 20000, 0≤ (row2- row1+1) * (col2- col1+1) ≤ 40000). Here N denotes that the side length of the tiles used to draw the plane should be N. The meaning of row1, col1, row2, col2 are given in the problem statement. The first sample input corresponds to the figure above.<br/>
+ <br/>
+Input is terminated by a line where the first integer is zero.</p></section>
+<section data-kind="output"><p>For each line of input produce (row2- row1+2) lines of output. First line contains serial of output. Each of the next lines contain (col2- col1+1) characters. These lines describe the patterns within the specified rows and columns. Look at the output for sample input for details. The output file size is less than 1 MB.</p></section>
+</section>
+</article>

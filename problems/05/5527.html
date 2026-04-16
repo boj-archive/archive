@@ -1,0 +1,77 @@
+<article data-problem-id="5527" data-locale="ko">
+<h1 data-kind="title">5527. 전구 장식</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>서강대학교의 축제 기간에 상근이는 매년 AS관 복도에 화려한 장식을 꾸민다. 장식은 전구 N개로 이루어져 있고, 전구는 왼쪽에서 오른쪽으로 일렬로 배열되어 있다. 각 전구는 불이 켜있을 수 있고, 꺼져있을 수도 있다.</p>
+<p>상근이는 이 전구를 조작하기 위해서, 집에서 전구를 조작하는 기계를 가지고 왔다. 이 기계는 어떤 구간의 전구를 지정하면, 불이 켜있는 전구의 불을 끄고, 꺼져있는 전구의 불을 켜는 기능이 있다. 하지만, 이 기계는 상당히 오래된 기계로, 한 번 사용하면 다음 해까지 더 이상 사용할 수 없다.</p>
+<p>서강대학교 학생들은 불이 켜있는 전구와 꺼져있는 전구가 번갈아가면서 나타나는 패턴을 좋아한다. 이러한 패턴을 교대 패턴이라고 한다. 따라서, 상근이는 이 기계를 1번만 사용해서 가장 긴 교대 패턴을 만들기로 했다.</p>
+<p>예를 들어, 전구가 아래와 같이 배열되어 있다고 하자. (○는 불이 들어와 있는 전구, ●는 꺼져있는 전구)</p>
+<p>○ ○ ● ● ○ ● ○ ○ ○ ●</p>
+<p>4번째부터 7번째까지 4개 전구에 기계를 사용하면 아래와 같이 된다.</p>
+<p>○ ○ ● ○ ● ○ ● ○ ○ ●</p>
+<p>위의 경우에는 2번째부터 8번째까지 전구가 길이가 7인 교대 패턴을 이룬다.</p>
+<p>또, 8번째 전구에만 기계를 조작하면 아래와 같이 된다.</p>
+<p>○ ○ ● ● ○ ● ○ ● ○ ●</p>
+<p>이렇게 되면, 4번째부터 10번째까지 전구가 길이가 7인 교대 패턴을 만든다.</p>
+<p>즉, 기계를 최대 한 번만 사용해서 길이가 8 이상인 교대 패턴을 만들 수 없다.</p>
+<p>전구의 정보가 주어졌을 때, 기계를 최대 한 번 사용해서 얻을 수 있는 가장 긴 교대 패턴의 길이를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 전구의 개수 N이 주어진다. (2 ≤ N ≤ 100,000)</p>
+<p>두 번째 줄에는 전구의 상태가 왼쪽 전구부터 순서대로 주어진다. 전구의 상태는 1 또는 0이며, 1은 불이 켜져있는 상태, 0은 불이 꺼져있는 상태이다.</p></section>
+<section data-kind="output"><p>첫째 줄에 상근이가 기계를 최대 한 번 사용해서 얻을 수 있는 가장 긴 교대 패턴의 길이를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10
+1 1 0 0 1 0 1 1 1 0
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10
+1 0 0 0 0 1 0 1 0 1
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+1 1 0 1 1
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3
+0 1 0
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2012/2013 1번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: jhnah917, zych1751</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">電飾 (Illumination)</h1>
+<section data-kind="description"><p>JOI 高校の文化祭では毎年廊下に電飾が飾られる．電飾は N 個の電球で構成されており，電球は廊下の西側から東側に一列に並んでいる．各電球は明かりがついているか，ついていないかのいずれかの状態である．</p>
+<p>JOI 高校の倉庫には電球を操作する機械が眠っている．この機械は電飾内で連続した電球を指定すると，指定された電球のうち，明かりがついている電球全てを明かりがついていない状態にし，明かりがついていない電球全てを明かりがついている状態にする．ただし，機械は老朽化のため，1 回しか使用できない．</p>
+<p>JOI 高校の生徒達は明かりがついている電球とついていない電球が交互に並んだ列（このような電球の列を交互列と呼ぶ）が好きである．そこで，この機械を必要ならば 1 回だけ使って，できるだけ長い交互列を含む電飾を作ることにした．</p>
+<p>例えば，電飾の配置が西から東に向かって</p>
+<p>○ ○ ● ● ○ ● ○ ○ ○ ●</p>
+<p>となっていたとする（○は明かりがついている電球を，●は明かりがついていない電球を表す）．このとき，4 番目から 7 番目までの 4 個の電球に対して機械を操作すると，</p>
+<p>○ ○ ● <u>○ ● ○ ●</u> ○ ○ ●</p>
+<p>となり，2 番目から 8 番目までの電球が長さ 7 の交互列をなす．</p>
+<p>○ <u>○ ● ○ ● ○ ● ○</u> ○ ●</p>
+<p>また，8 番目の電球のみに対して機械を操作すると，</p>
+<p>○ ○ ● ● ○ ● ○ <u>●</u> ○ ●</p>
+<p>となり，4 番目から 10 番目までの電球が長さ 7 の交互列をなす．</p>
+<p>○ ○ ● <u>● ○ ● ○ ● ○ ●</u></p>
+<p>機械を最大 1 回使用することで，長さが 8 以上の交互列を作ることはできない．</p>
+<p>電飾の情報が与えられたとき，機械を最大 1 回使用することで得られる電球の配列に含まれる交互列の長さとして考えられるものの最大値を求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>標準入力から以下のデータを読み込め．</p>
+<ul>
+<li>1 行目には整数 N が書かれている．</li>
+<li>2 行目には N 個の 0 または 1 が空白を区切りとして書かれている．各整数は機械を操作する前における電球の情報を表している．左から i ( 1 ≤ i ≤ N ) 番目の整数は西側から i 番目の電球の情報を表しており，整数が 1 ならば電球の明かりがついていて，0 ならば明かりがついていないことを表す．</li>
+</ul>
+<p>2 ≤ N ≤ 100 000 電飾を構成する電球の個数</p></section>
+<section data-kind="output"><p>標準出力に，作成可能な電球の列に含まれる交互列の長さの最大値を表す整数を 1 行で出力せよ.</p></section>
+</section>
+</article>

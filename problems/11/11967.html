@@ -1,0 +1,36 @@
+<article data-problem-id="11967" data-locale="ko">
+<h1 data-kind="title">11967. 불켜기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>농부 존은 최근에 N × N개의 방이 있는 거대한 헛간을 새로 지었다. 각 방은 (1, 1)부터 (N,N)까지 번호가 매겨져있다(2 ≤ N ≤ 100). 어둠을 무서워하는 암소 베시는 최대한 많은 방에 불을 밝히고 싶어한다.</p>
+<p>베시는 유일하게 불이 켜져있는 방인 (1, 1)방에서 출발한다. 어떤 방에는 다른 방의 불을 끄고 켤 수 있는 스위치가 달려있다. 예를 들어, (1, 1)방에 있는 스위치로 (1, 2)방의 불을 끄고 켤 수 있다. 베시는 불이 켜져있는 방으로만 들어갈 수 있고, 각 방에서는 상하좌우에 인접한 방으로 움직일 수 있다. </p>
+<p>베시가 불을 켤 수 있는 방의 최대 개수를 구하시오.</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 N(2 ≤ N ≤ 100)과, M(1 ≤ M ≤ 20,000)이 정수로 주어진다.</p>
+<p>다음 M줄에는 네 개의 정수 x, y, a, b가 주어진다. (x, y)방에서 (a, b)방의 불을 켜고 끌 수 있다는 의미이다. 한 방에 여러개의 스위치가 있을 수 있고, 하나의 불을 조절하는 스위치 역시 여러개 있을 수 있다. </p></section>
+<section data-kind="output"><p>베시가 불을 켤 수 있는 방의 최대 개수를 출력하시오.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 6
+1 1 1 2
+2 1 2 2
+1 1 1 3
+2 3 3 1
+1 3 1 2
+1 3 2 1
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>(1, 1)방에 있는 스위치로 (1, 2)방과 (1, 3)방의 불을 켤 수 있다. 그리고 (1, 3)으로 걸어가서 (2, 1)방의 불을 켤 수 있다. (2, 1)방에서는 다시 (2, 2)방의 불을 켤 수 있다. (2, 3)방은 어두워서 갈 수 없으므로, (2, 3)위치에 있는 스위치는 누를 수 없다. 그러므로 불을 밝힐 수 있는 방의 최대 개수는 5이다. </p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2015-2016 Season &gt; USACO December 2015 Contest &gt; Silver 1번</p><ul><li>문제를 번역한 사람: sheong_2</li><li>데이터를 추가한 사람: BaaaaaaaaaaarkingDog, bjh3502</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Switching on the Lights</h1>
+<section data-kind="description"><p>Farmer John has recently built an enormous barn consisting of an \(N \times N\) grid of rooms (\(2 \leq N \leq 100\)), numbered from \((1,1)\) up to \((N,N)\). Being somewhat afraid of the dark, Bessie the cow wants to turn on the lights in as many rooms as possible.</p>
+<p>Bessie starts in room \((1,1)\), the only room that is initially lit. In some rooms, she will find light switches that she can use to toggle the lights in other rooms; for example there might be a switch in room \((1,1)\) that toggles the lights in room \((1,2)\). Bessie can only travel through lit rooms, and she can only move from a room \((x,y)\) to its four adjacent neighbors \((x-1,y)\), \((x+1,y)\), \((x,y-1)\) and \((x,y+1)\) (or possibly fewer neighbors if this room is on the boundary of the grid).</p>
+<p>Please determine the maximum number of rooms Bessie can illuminate.</p></section>
+<section data-kind="input"><p>The first line of input contains integers \(N\) and \(M\) (\(1 \leq M \leq 20,000\)).</p>
+<p>The next \(M\) lines each describe a single light switch with four integers \(x\), \(y\), \(a\), \(b\), that a switch in room \((x,y)\) can be used to toggle the lights in room \((a,b)\). Multiple switches may exist in any room, and multiple switches may toggle the lights of any room.</p></section>
+<section data-kind="output"><p>A single line giving the maximum number of rooms Bessie can illuminate.</p></section>
+<section data-kind="hint"><p>Here, Bessie can use the switch in \((1,1)\) to turn on lights in \((1,2)\) and \((1,3)\). She can then walk to \((1,3)\) and turn on the lights in \((2,1)\), from which she can turn on the lights in \((2,2)\). The switch in \((2,3)\) is inaccessible to her, being in an unlit room. She can therefore illuminate at most 5 rooms.</p></section>
+</section>
+</article>

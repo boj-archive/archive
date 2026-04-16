@@ -1,0 +1,53 @@
+<article data-problem-id="25532" data-locale="en">
+<h1 data-kind="title">25532. Trim It Step by Step</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The intelligence agency of the Kingdom uses a unique encryption method; a nonempty message consisting only of lowercase letters is encrypted into an expression &lt;expr&gt; complying with the grammar described by the following BNF.</p>
+<blockquote>
+<table>
+<tbody>
+<tr>
+<td>&lt;expr&gt;</td>
+<td>::=</td>
+<td>&lt;char&gt; | &lt;expr&gt;&lt;expr&gt; | <code>?(</code>&lt;expr&gt;<code>)</code></td>
+</tr>
+<tr>
+<td>&lt;char&gt;</td>
+<td>::=</td>
+<td><code>a</code> | <code>b</code> | <code>c</code> | <code>d</code> | <code>e</code> | <code>f</code> | <code>g</code> | <code>h</code> | <code>i</code> | <code>j</code> | <code>k</code> | <code>l</code> | <code>m</code> | <code>n</code> | <code>o</code> | <code>p</code> | <code>q</code> | <code>r</code> | <code>s</code> | <code>t</code> | <code>u</code> | <code>v</code> | <code>w</code> | <code>x</code> | <code>y</code> | <code>z</code></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<p>The original message before encryption is the string appearing first in the lexicographic order among the possible results of applying the procedure described below to the encrypted message.</p>
+<p><b>Procedure:</b> Repeat the following operation while <code>?</code> remains in the expression.</p>
+<ol>
+<li>Choose any occurrence of a contiguous substring of the form <code>?(</code><i>s</i><code>)</code> (possibly the whole expression) such that <i>s</i> does not contain any symbols <code>?</code>, <code>(</code>, or <code>)</code>.</li>
+<li>If <i>s</i> is empty, simply remove the chosen occurrence of <code>?()</code>.</li>
+<li>Otherwise, replace the chosen occurrence of <code>?(</code><i>s</i><code>)</code> with the string obtained from <i>s</i> by deleting either the first or the last character.</li>
+</ol>
+<p>For example, consider the expression <code>?(?(icp)c)</code>. Then, <code>?(icp)</code> is the only occurrence that can be chosen, and this part is replaced with either <code>cp</code> or <code>ic</code>. Thus, the whole expression becomes either <code>?(cpc)</code> or <code>?(icc)</code>. After that, by choosing the whole expressions and replace them, there are four possible results, <code>pc</code>, <code>cp</code>, <code>cc</code>, and <code>ic</code>. The original message is <code>cc</code>, which appears first in the lexicographic order among them.</p>
+<p>You, an intelligence agent of the Republic, hostile to the Kingdom, have succeeded in obtaining an encrypted message, that is, an expression described above. Find the original message.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets. The first line of the input consists only of the number <i>n</i> of the datasets, where <i>n</i> does not exceed 50. The following <i>n</i> lines give the datasets, one in each line.</p>
+<p>Each dataset is given in a single line consisting only of an expression &lt;expr&gt; complying with the grammar described by the BNF in the problem statement, and the expression consists of at most 1000 characters including symbols.</p></section>
+<section data-kind="output"><p>For each dataset, output in a line the string appearing first in the lexicographic order among the possible results of applying to it the procedure in the problem statement. It is guaranteed that the correct output is never an empty string.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+?(icpc)
+?(?(icpc))
+?(ic)?(pc)
+?(?(icp)c)
+?(i?(?(c))pc)
+?(bca)?(?(bca))
+</pre>
+<pre data-kind="sample-output">cpc
+cp
+cc
+cc
+ip
+bca
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2022 Japan Domestic Contest F번</p></section>
+</article>

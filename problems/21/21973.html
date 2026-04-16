@@ -1,0 +1,104 @@
+<article data-problem-id="21973" data-locale="ko">
+<h1 data-kind="title">21973. 남극 탐험</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="30" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="interactive"></span></header>
+<section data-kind="description"><p>상근이는 "얼음을 꿈꾸다" 여행사의 사장이다. 이 여행사는 남극 근처의 섬 N개를 구매해 당일치기 여행을 제공하고 있다. 관광객들에게 가장 인기 있는 동물은 황제 펭귄으로 섬에서 쉽게 찾을 수 있다.</p>
+<p>여행사는 점점 인기를 얻게 되었고, 이제 보트를 이용하는 것이 효율적이지 않은 상황까지 이르렀다. 상근이는 섬 사이에 다리를 건설해 관광객을 버스로 이동시키려고 한다. 상근이는 컴퓨터 프로그램을 이용해서 다리를 건설하는 과정을 관리하려고 한다.</p>
+<p>섬은 1번부터 N번까지 번호가 매겨져 있다. 가장 처음에는 아무 다리도 없으며, 각 섬에 펭귄이 몇 마리 살고있는지는 모두 알고있다. 펭귄의 수는 변할 수 있다. 하지만, 항상 0보다 크거나 같고, 1000보다 작거나 같다.</p>
+<p>상근이의 프로그램은 다음과 같은 세 가지 명령을 수행할 수 있어야 한다.</p>
+<ul>
+<li>"bridge A B" - 섬 A와 B사이에 다리를 건설하는 명령이다. (A와 B는 다르다) 이전까지 지어진 다리를 이용해서 이동할 수 없는 경우에만 다리를 지어야 한다. 다리를 지어야 하면 "yes", 지을 필요가 없이 이미 이동할 수 있으면 "no"를 출력한다.</li>
+<li>"penguins A X" - 섬 A에 살고있는 펭귄의 수를 다시 세보니 X마리가 되었다는 명령이다. 아무것도 출력할 필요가 없다.</li>
+<li>"excursion A B" - 관광객들이 섬 A에서 시작해 B에서 끝나는 여행 경로를 이용하는 명령이다. A에서 B로 갈 수 있는 경우에는 이동하는 섬에 있는 모든 펭귄의 수를 구해 출력한다. (A와 B 포함) 이동할 수 없는 경우에는 "impossible"를 출력한다.</li>
+</ul>
+<p>상근이의 프로그램을 작성하시오.</p>
+<p>"bridge", "excursion" 명령에 대한 답을 출력하기 전에는 이후 명령이 주어지지 않는다. 따라서, 출력한 후에는 표준 출력 버퍼를 flush 해주어야 한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 섬의 수 N (1 ≤ N ≤ 30,000)이 주어진다.</p>
+<p>둘째 줄에는 각 섬에 있는 펭귄의 수가 주어진다.</p>
+<p>셋째 줄에는 명령의 개수 Q (1 ≤ Q ≤ 300,000)가 주어진다.</p>
+<p>다음 Q개 줄에는 문제에서 주어진 명령 중 하나가 주어진다.</p></section>
+<section data-kind="output"><p>"bridge"나 "excursion" 명령이 주어질 때 마다 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+4 2 4 5 6
+10
+excursion 1 1
+excursion 1 2
+bridge 1 2
+excursion 1 2
+bridge 3 4
+bridge 3 5
+excursion 4 5
+bridge 1 3
+excursion 2 4
+excursion 2 5
+</pre>
+<pre data-kind="sample-output">4
+impossible
+yes
+6
+yes
+yes
+15
+yes
+15
+16
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6
+1 2 3 4 5 6
+10
+bridge 1 2
+bridge 2 3
+bridge 4 5
+excursion 1 3
+excursion 1 5
+bridge 3 4
+excursion 1 5
+penguins 3 10
+excursion 1 3
+bridge 1 5
+</pre>
+<pre data-kind="sample-output">yes
+yes
+yes
+6
+impossible
+yes
+15
+13
+no
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2009 &gt; Croatian Olympiad in Informatics 2009 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 3이다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">OTOCI</h1>
+<section data-kind="description"><p>Some time ago Mirko founded a new tourist agency named "Dreams of Ice". The agency purchased N icy islands near the South Pole and now offers excursions. Especially popular are the emperor penguins, which can be found in large numbers on the islands. </p>
+<p>Mirko's agency has become a huge hit; so big that it is no longer cost-effective to use boats for the excursions. The agency will build bridges between islands and transport tourists by buses. Mirko wants to introduce a computer program to manage the bridge building process so that fewer mistakes are made. </p>
+<p>The islands are numbered 1 through N. No two islands are initially connected by bridges. The initial number of penguins on each island is known. That number may change, but will always be between 0 and 1000 (inclusive). </p>
+<p>Your program must handle the following three types of commands: </p>
+<ul>
+<li>"bridge A B" – an offer was received to build a bridge between islands A and B (A and B will be different). To limit costs, your program must accept the offer only if there isn't already a way to get from one island to the other using previously built bridges. If the offer is accepted, the program should output "yes", after which the bridge is built. If the offer is rejected, the program should output "no". </li>
+<li>"penguins A X" – the penguins on island A have been recounted and there are now X of them. This is an informative command and your program does not need to respond. </li>
+<li>"excursion A B" – a group of tourists wants an excursion from island A to island B. If the excursion is possible (it is possible to get from island A to B), the program should output the total number of penguins the tourists would see on the excursion (including islands A and B). Otherwise, your program should output "impossible". </li>
+</ul>
+<p>Important note: your program must output responses to commands "bridge" and "excursion" immediately after they are received. The server program will not send the next command until your program responds to the previous one.</p>
+<p>Another important note: for the server program to be able to read your program's responses, your program must flush the standard output after every response it outputs.</p>
+<ul>
+<li>In C++, use the command <code>cout &lt;&lt; flush;</code></li>
+<li>In C, use <code>fflush(stdout);</code></li>
+<li>In pascal, use <code>flush(output);</code></li>
+</ul></section>
+<section data-kind="input"><p>The first line contains the integer N (1 ≤ N ≤ 30 000), the number of islands. </p>
+<p>The second line contains N integers between 0 and 1000, the initial number of penguins on each of the islands. </p>
+<p>The third line contains an integer Q (1 ≤ Q ≤ 300 000), the number of commands. </p>
+<p>Q commands follow, each on its own line. As noted above, after receiving a command "bridge" or "excursion", your program will not receive another command until it has responded to the previous one.</p></section>
+<section data-kind="output"><p>Output the responses to commands "bridge" and "excursion", each on its own line. </p></section>
+</section>
+</article>

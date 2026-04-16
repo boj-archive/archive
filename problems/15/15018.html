@@ -1,0 +1,37 @@
+<article data-problem-id="15018" data-locale="en">
+<h1 data-kind="title">15018. Compass Card Sales</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="6" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Katla has recently stopped playing the collectible card game Compass. As you might remember, Compass is a game where each card has a red, a green and a blue angle, each one between 0 and 359, as well as an ID. Since she has stopped playing, Katla has decided to sell all her cards. However, she wants to keep her deck as unique as possible while selling off the cards. Can you help her figure out the order in which she should sell the cards?</p>
+<p>To decide how unique a card is in the deck, she proceeds as follows. For each of the three colors she finds the closest other card in both directions, and then computes the angle between these two other cards. For instance if she has three cards with red angles 42, 90 and 110, then the uniqueness values of their red angles are 340, 68, and 312, respectively. If two cards A and B have the same angle, B is considered the closest to A in both directions so that the uniqueness value of A (and B) for that color is 0.</p>
+<p>By summing the uniqueness values over the three colours, Katla finds how unique each card is. When selling a card, Katla sells the currently least unique card (smallest uniqueness value). If two cards have the same uniqueness value, she will sell the one with the higher ID first. After each card is sold, the uniqueness values of the remaining cards are updated before selling the next card.</p></section>
+<section data-kind="input"><p>The first line of input contains an integer n, the number of cards (1 ≤ n ≤ 10<sup>5</sup>). Then follows n lines. Each of these n lines contains 4 integers r, g, b, id (0 ≤ r, g, b &lt; 360, 0 ≤ id &lt; 2<sup>31</sup>), giving the red, green and blue angles as well as the ID of a card. No two cards have the same ID.</p></section>
+<section data-kind="output"><p>Output n lines, containing the IDs of the cards in the order they are to be sold, from first (least unique) to last (most unique).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+42 1 1 1
+90 1 1 2
+110 1 1 3
+</pre>
+<pre data-kind="sample-output">2
+3
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+0 0 0 0
+120 120 120 120
+240 240 240 240
+0 120 240 2017
+</pre>
+<pre data-kind="sample-output">2017
+240
+120
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Nordic Collegiate Programming Contest &gt; NCPC 2017 C번</p><ul><li>문제를 만든 사람: Pehr Söderman</li></ul></section>
+</article>

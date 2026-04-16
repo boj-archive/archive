@@ -1,0 +1,44 @@
+<article data-problem-id="7390" data-locale="en">
+<h1 data-kind="title">7390. Easy Trading</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Frank is a professional stock trader for <em>Advanced Commercial Markets Limited</em> (<em>ACM Ltd</em>). He likes "easy trading" --- using a straightforward strategy to decide when to buy stock and when to sell it.</p>
+<p>Frank has a database of historical stock prices for each day. He uses two integer numbers $m$ and $n$ ($1 \le m &lt; n \le 100$) as parameters of his trading strategy. Every day he computes two numbers: $P(m)$ --- an average stock price for the previous $m$ days, and $P(n)$ --- an average stock price for the previous $n$ days. $P(m) &gt; P(n)$ is an indicator of the upward trend (traders call it <em>bullish</em> trend), and $P(m) &lt; P(n)$ is an indicator of the downward trend (traders call it <em>bearish</em> trend). In practice the values for $P(m)$ and $P(n)$ are never equal.</p>
+<p>When a trend reverses from bearish to bullish it is a signal for Frank to buy stock. When a trend reverses from bullish to bearish it is a signal to sell.</p>
+<p><img alt="" src="./assets/7390/bf523bca-5b92-4397-9f18-0a392cff6660"/></p>
+<p>Frank has different values for $m$ and $n$ in mind and he wants to <em>backtest</em> them using historical prices. He takes a set of $k$ ($n &lt; k \le 10\,000$) historical prices $p_i$ ($0 &lt; p_i &lt; 100$ for $1 \le i \le k$). For each $i$ ($n \le i \le k$) he computes $P_i(m)$ and $P_i(n)$ --- an arithmetic average of $p_{i-m+1} \dots p_i$ and $p_{i-n+1} \dots p_i$ respectively.</p>
+<p>Backtesting generates trading signals according to the following rules.</p>
+<ul>
+<li>If $P_i(m) &gt; P_i(n)$ there is a bullish trend for day $i$ and a "<code>BUY ON DAY </code>$i$" signal is generated if $i=n$ or there was a bearish trend on day $i-1$.</li>
+<li>If $P_i(m) &lt; P_i(n)$ there is a bearish tread for day $i$ and a "<code>SELL ON DAY </code>$i$" signal is generated if $i=n$ or there was a bullish trend on day $i-1$.</li>
+</ul>
+<p>Your task is to write a program that backtests a specified strategy for Frank --- you shall print a signal for the first tested day (day $n$) followed by the signals in increasing day numbers.</p></section>
+<section data-kind="input"><p>The first line of the input file contains three integer numbers $m$, $n$, and $k$. It is followed by $k$ lines with stock prices for days 1 to $k$. Each stock price $p_i$ is specified with two digits after decimal point. Prices in the input file are such that $P_i(m) \ne P_i(n)$ for all $i$ ($n \le i \le k$).</p></section>
+<section data-kind="output"><p>Write to the output file a list of signals --- one signal on a line, as described in the problem statement. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 5 17
+8.45
+9.10
+9.40
+10.15
+10.40
+11.08
+11.52
+12.12
+12.51
+12.15
+11.90
+11.25
+11.73
+10.77
+10.80
+10.01
+9.14
+</pre>
+<pre data-kind="sample-output">BUY ON DAY 5
+SELL ON DAY 12
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 2004 E번</p></section>
+</article>

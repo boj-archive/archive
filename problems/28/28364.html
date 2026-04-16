@@ -1,0 +1,85 @@
+<article data-problem-id="28364" data-locale="en">
+<h1 data-kind="title">28364. ChatNOI</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mary is fascinated by the power of large language models. With all the recent hype around chat bots and generative AI, she decided to design her own text generation model called ChatNOI (Chat, but Not Overly Intelligent).</p>
+<p>The model is trained on a large document consisting of $n$ words, where it will learn to recognise patterns in sequences of words. Specifically, for every distinct sequence of $k$ consecutive words appearing in the document, the model will keep track of the frequency of words that occur as the next word following this sequence of $k$ words.</p>
+<p>As an example, if the model is trained with the parameter $k = 2$ on the document</p>
+<pre>
+row row to the fishing rocks
+out in the ocean they go
+a cow is sitting and rowing
+and the sun rises
+and the sun sets
+but the cow and the boat are still there
+</pre>
+<p>it will learn that <code>row row</code> is followed once by the word <code>to</code>, <code>and the</code> is followed twice by the word <code>sun</code> and once by the word <code>boat</code>, <code>the sun</code> is followed once by the word <code>rises</code> and once by the word <code>sets</code>, and so on. We call the frequency of a word following a particular sequence of $k$ words the <em>likelihood</em> of that word following that sequence.</p>
+<p>Mary has figured out how she can use a trained model to rank the quality of a given sentence. She looks at every sequence of $k$ consecutive words in the sentence, and the word that follows that sequence. She then calculates the likelihood of that word following that sequence, as per the above definition. The minimum likeliness that she encounters out of all $k$ consecutive words is the quality of that sentence.</p>
+<p>Continuing with the above example, the sentence <code>cow and the sun rises</code> has a quality of $1$, because <code>cow and</code> is followed by <code>the</code> with a likelihood of $1$, <code>and the</code> is followed by <code>sun</code> with a likelihood of $2$, and <code>the sun</code> is followed by <code>rises</code> with a likelihood of $1$, the minimum of which is $1$. Similarly the sentence <code>and the sun</code> has a quality of $2$ and the sentence <code>row to the boat</code> has a quality of $0$.</p>
+<p>Now that Mary has designed the model and a way to <em>rank</em> the quality of a given sentence, she turns to you for help in using the model to <em>generate</em> sentences. Given the first $k$ words in a sentence and a number $m$, Mary asks you to finish the last $m$ words of that sentence so that it has the maximum quality possible according to the trained model. She is pretty excited so she may even ask you to do this multiple times.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with two integers $n$ and $k$, the number of words in the training document and the training parameter $k$ as described above.</li>
+<li>One line with a sequence of $n$ words $w_1, w_2, \ldots, w_n$, the training document. Each word consists of $1$ to $10$ lowercase characters from the English alphabet.</li>
+<li>One line with an integer $q$, the number of queries to follow.</li>
+<li>$q$ lines, the $i$th of which describes the $i$th query:
+	<ul>
+<li>An integer $m_i$, where $1 \leq m_i \leq 5 \cdot 10^5$, the number of words that should be generated to complete the sentence in the $i$th query, and</li>
+<li>a sequence of $k$ words $u_1, u_2, \ldots, u_k$, the initial part of the sentence in the $i$th query. Each word is guaranteed to have appeared in the training document.</li>
+</ul>
+</li>
+</ul>
+<p>Let $M$ denote the sum of $m_i$ over all queries $i$. It is guaranteed that $M$ is at most $5 \cdot 10^5$.</p></section>
+<section data-kind="output"><p>Output $q$ lines, the $i$th line containing the generated words so that the complete sentence for the $i$th query has the maximum quality possible. You may only use words that appear in the training document. If there are multiple possible solutions for a given query then you may output any one of them.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">13 2
+ullen dullen doff kikke lane koff koffe lane bikke bane ullen dullen doff
+3
+1 ullen dullen
+2 ullen dullen
+3 ullen dullen
+</pre>
+<pre data-kind="sample-output">doff 
+doff kikke 
+doff kikke lane 
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8 1
+buffalo buffalo buffalo buffalo buffalo buffalo buffalo buffalo
+1
+7 buffalo
+</pre>
+<pre data-kind="sample-output">buffalo buffalo buffalo buffalo buffalo buffalo buffalo 
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">16 1
+have you not heard about the bird the bird bird bird the bird is the word
+8
+1 have
+1 you
+1 not
+1 heard
+1 about
+1 the
+1 bird
+1 is
+</pre>
+<pre data-kind="sample-output">you 
+not 
+heard 
+about 
+the 
+bird 
+bird 
+the 
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Nordic Olympiad in Informatics &gt; 2023 C번</p><ul><li>문제를 만든 사람: Bjarki Ágúst Guðmundsson</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

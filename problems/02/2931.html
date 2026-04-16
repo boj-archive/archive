@@ -1,0 +1,114 @@
+<article data-problem-id="2931" data-locale="ko">
+<h1 data-kind="title">2931. 가스관</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>러시아 가스를 크로아티아로 운반하기 위해 자그레브와 모스코바는 파이프라인을 디자인하고 있다. 두 사람은 실제 디자인을 하기 전에 파이프 매니아 게임을 이용해서 설계를 해보려고 한다.</p>
+<p>이 게임에서 유럽은 R행 C열로 나누어져 있다. 각 칸은 비어있거나, 아래 그림과 같은 일곱가지 기본 블록으로 이루어져 있다.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/2931/115ee4dd-a6d3-4827-8eb5-510290074764"/></td>
+<td><img alt="" src="./assets/2931/bc896fa5-f02f-43b6-a1e8-d02bdc0ca0e0"/></td>
+<td><img alt="" src="./assets/2931/2fa4672a-7e7a-4c8d-b7d5-263770d24903"/></td>
+<td><img alt="" src="./assets/2931/c33a1042-57b2-4a7e-ab04-0f44b94463da"/></td>
+<td><img alt="" src="./assets/2931/5d329636-b17f-4700-b010-7a6757eba981"/></td>
+<td><img alt="" src="./assets/2931/41277c29-772b-4bd0-b0fe-31d488b2d3d4"/></td>
+<td><img alt="" src="./assets/2931/47007783-4d86-49fb-9e6b-ad07e7bab1f0"/></td>
+</tr>
+<tr>
+<td>블록 '<code>|</code>'</td>
+<td>블록 '<code>-</code>'</td>
+<td>블록 '<code>+</code>'</td>
+<td>블록 '<code>1</code>'</td>
+<td>블록 '<code>2</code>'</td>
+<td>블록 '<code>3</code>'</td>
+<td>블록 '<code>4</code>'</td>
+</tr>
+</tbody>
+</table>
+<p>가스는 모스크바에서 자그레브로 흐른다. 가스는 블록을 통해 양방향으로 흐를 수 있다. '<code>+</code>'는 특별한 블록으로, 아래 예시처럼 두 방향 (수직, 수평)으로 흘러야 한다.</p>
+<p><img alt="" src="./assets/2931/995753ad-53ff-4692-8968-f0786b5a386d"/></p>
+<p>파이프 라인의 설계를 마친 후 두 사람은 잠시 저녁을 먹으러 갔다. 그 사이 해커가 침임해 블록 하나를 지웠다. 지운 블록은 빈 칸이 되어있다.</p>
+<p>해커가 어떤 칸을 지웠고, 그 칸에는 원래 어떤 블록이 있었는지 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 유럽의 크기 R과 C가 주어진다. (1 ≤ R, C ≤ 25)</p>
+<p>다음 R개 줄에는 C개 글자가 주어지며, 다음과 같은 글자로 이루어져 있다.</p>
+<ul>
+<li>빈칸을 나타내는 '<code>.</code>'</li>
+<li>블록을 나타내는 '<code>|</code>'(아스키 124), '<code>-</code>','<code>+</code>','<code>1</code>','<code>2</code>','<code>3</code>','<code>4</code>'</li>
+<li>모스크바의 위치를 나타내는 '<code>M</code>'과 자그레브를 나타내는 '<code>Z</code>'. 두 글자는 한 번만 주어진다.</li>
+</ul>
+<p>항상 답이 존재하고, 가스의 흐름이 유일한 경우만 입력으로 주어진다, 또, 모스크바와 자그레브가 하나의 블록과 인접해 있는 입력만 주어진다. 또, 불필요한 블록이 존재하지 않는다. 즉, 없어진 블록을 추가하면, 모든 블록에 가스가 흐르게 된다.</p></section>
+<section data-kind="output"><p>지워진 블록의 행과 열 위치를 출력하고, 어떤 블록이었는지를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 7
+.......
+.M-.-Z.
+.......
+</pre>
+<pre data-kind="sample-output">2 4 -
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 5
+..1-M
+1-+..
+Z.23.
+</pre>
+<pre data-kind="sample-output">2 4 4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 10
+Z.1----4..
+|.|....|..
+|..14..M..
+2-+++4....
+..2323....
+..........
+</pre>
+<pre data-kind="sample-output">3 3 |
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2009 &gt; Croatian Regional Competition in Informatics 2009 3번</p><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2009 &gt; Regional Competition - Juniors 2번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: doju</li><li>잘못된 조건을 찾은 사람: isku</li><li>데이터를 추가한 사람: choiking10</li><li>잘못된 번역을 찾은 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">CIJEVI</h1>
+<section data-kind="description"><p>To help design the new gas pipeline which will be used to deliver Russian gas to Croatia, Zagreb and Moscow are using the computer game Pipe Mania. In the game, Europe is divided into R rows and C columns. Each cell can be empty or contain one of the seven basic pipeline building blocks:</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/2931/115ee4dd-a6d3-4827-8eb5-510290074764"/></td>
+<td><img alt="" src="./assets/2931/bc896fa5-f02f-43b6-a1e8-d02bdc0ca0e0"/></td>
+<td><img alt="" src="./assets/2931/2fa4672a-7e7a-4c8d-b7d5-263770d24903"/></td>
+<td><img alt="" src="./assets/2931/c33a1042-57b2-4a7e-ab04-0f44b94463da"/></td>
+<td><img alt="" src="./assets/2931/5d329636-b17f-4700-b010-7a6757eba981"/></td>
+<td><img alt="" src="./assets/2931/41277c29-772b-4bd0-b0fe-31d488b2d3d4"/></td>
+<td><img alt="" src="./assets/2931/47007783-4d86-49fb-9e6b-ad07e7bab1f0"/></td>
+</tr>
+<tr>
+<td>Block '<code>|</code>'</td>
+<td>Block '<code>-</code>'</td>
+<td>Block '<code>+</code>'</td>
+<td>Block '<code>1</code>'</td>
+<td>Block '<code>2</code>'</td>
+<td>Block '<code>3</code>'</td>
+<td>Block '<code>4</code>'</td>
+</tr>
+</tbody>
+</table>
+<p>Gas flows from Moscow to Zagreb. Gas can flow in either direction through the building blocks. Block '<code>+</code>' is special in that gas must flow in two directions (one vertical, one horizontal), as in the following example:</p>
+<p><img alt="" src="./assets/2931/995753ad-53ff-4692-8968-f0786b5a386d"/></p>
+<p>Work on the new pipeline had already started when it was found that malicious hackers got hold of the plan and erased exactly one building block from the plan i.e. replaced it with an empty cell. </p>
+<p>Write a program that determines where the block was erased from and what type it was. </p></section>
+<section data-kind="input"><p>The first line contains two integers R and C, the dimensions of Europe (1 ≤ R, C ≤ 25). </p>
+<p>The following R lines contain the plan, each consisting of exactly C characters. The characters are: </p>
+<ul>
+<li>Period ('<code>.</code>'), representing an empty cell; </li>
+<li>The characters '<code>|</code>' (ASCII 124), '<code>-</code>', '<code>+</code>', '<code>1</code>', '<code>2</code>', '<code>3</code>', '<code>4</code>', representing the building block types; </li>
+<li>The letters '<code>M</code>' and '<code>Z</code>', representing Moscow and Zagreb. Each of these will appear exactly once in the plan. </li>
+</ul>
+<p>The flow of gas will be uniquely determined in the input; exactly one building block will be adjacent to each of Moscow and Zagreb. Additionally, the plan will not have redundant blocks i.e. all blocks in the plan must be used after the missing block is added. </p>
+<p>The input will be such that a solution will exist and it will be unique. </p></section>
+<section data-kind="output"><p>Output the row and column of the erased block, and the type of the block (one of the seven characters as in the input). </p></section>
+</section>
+</article>

@@ -1,0 +1,55 @@
+<article data-problem-id="20870" data-locale="en">
+<h1 data-kind="title">20870. Teleportgång</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Du sitter och programmerar när telefonen plötsligt ringer. Det är din kompis Erik som behöver hjälp med ett problem. Han sitter fast i en grotta med flera rum, där vissa par av rum är sammankopplade med gångar. Det tar en sekund att gå mellan två sammankopplade rum. Erik befinner sig i ett rum och vill veta hur snabbt han kan ta sig till utgången. "Lätt som en plätt" tänker du, och börjar skriva din favorit-kortaste-vägen-algoritm. Men då kommer du ihåg att Erik har en ovanlig förmåga, han kan nämligen teleportera sig.</p>
+<p>Erik befinner sig på nod nummer $s$ i en oriktad graf med $n$ noder och $m$ kanter, och han vill ta sig till utgången vid nod nummer $t$. På en sekund kan han antingen gå till en närliggande nod eller teleportera sig. Om han teleporterar sig hamnar han på en likformigt slumpmässig nod (dvs. sannolikheten är $\frac{1}{n}$ för alla noder). Din uppgift är att räkna ut den minsta möjliga genomsnittliga tid det tar för honom att ta sig till nod nummer $t$. Med andra ord, du ska hitta det minsta <em>väntevärdet</em>.</p>
+<p>Här kommer en kort introduktion till väntevärden. Låt oss säga att Erik har valt en viss strategi, och låt $p_i$ vara sannolikheten att han lyckas ta sig till nod $t$ på exakt $i$ sekunder om han följer strategin. Väntevärdet definieras som $$1\cdot p_1 + 2\cdot p_2 + 3\cdot p_3 + ...$$ Om man väljer en dålig strategi (t.ex. att gå fram och tillbaka mellan två noder och aldrig komma fram) så kan väntevärdet bli oändligt stort. Det är dock alltid möjligt att uppnå ett ändligt väntevärde -- om man exempelvis teleporterar sig om och om igen så blir väntevärdet $n$.</p></section>
+<section data-kind="input"><p>Den första raden innehåller två heltal $n$ och $m$ ($2 \leq n \leq 10^5$ , $0 \leq m \leq 2\cdot 10^5$). Den andra raden innehåller två heltal $s$ och $t$ ($1 \leq s,t \leq n$ , $s \neq t$): startnod och utgång. De följande $m$ raderna innehåller två heltal $u_i$ och $v_i$ ($1 \leq u_i , v_i \leq n$ , $u_i \neq v_i$), vilket betyder att en kant går mellan noderna $u_i$ och $v_i$.</p></section>
+<section data-kind="output"><p>Skriv ut ett tal: det minsta möjliga väntevärdet av tiden det tar att ta sig till utgången. Svaret anses korrekt om det har ett relativt eller absolut fel av högst $10^{-2}$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 6
+2 4
+1 2
+2 3
+3 4
+4 5
+4 6
+7 8
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 0
+1 2
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4 2
+4 2
+1 2
+2 3
+</pre>
+<pre data-kind="sample-output">2.0
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">6 6
+6 2
+1 2
+3 2
+3 1
+3 5
+5 6
+5 4
+</pre>
+<pre data-kind="sample-output">2.5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2018 &gt; Final D번</p><ul><li>문제를 만든 사람: Erik Odenman</li></ul></section>
+</article>

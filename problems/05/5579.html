@@ -1,0 +1,45 @@
+<article data-problem-id="5579" data-locale="ja">
+<h1 data-kind="title">5579. シャッフル</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>1 から n までの番号が書かれた n 枚のカードがある． まず，一番上が番号 1 のカード，上から2枚目が番号 2 のカード，…，一番下が番号 n のカードとなるように順番に重ねて，カードの山を作る． </p>
+<p><img alt="" src="./assets/5579/fcbe3416-d6d4-47a6-9b8e-a8bf0a632c91.png"/></p>
+<p>カードの山に対して， 「シャッフル(x,y)」と呼ばれる次のような操作を行うことで， カードを並び替える（x, y は 1 ≦ x ＜ y ＜ n をみたす整数）．</p>
+<ul>
+<li>シャッフル(x,y)
+	<ul>
+<li>n 枚のカードを， 一番上から x 枚目までのカードからなる山A， x+1 枚目から y 枚目のカードからなる山B， y+1 枚目から n 枚目のカードからなる山C の3つの山に分ける． そして，山Aの上に山Bを重ね，さらにその上に山Cを重ねる．</li>
+</ul>
+</li>
+</ul>
+<p>例えば， 順番に並んでいる9枚のカードに対して「シャッフル(3,5)」を行うと， 9 枚のカードに書かれた番号は, 上から順番に 6, 7, 8, 9, 4, 5, 1, 2, 3 となる． </p>
+<p><img alt="" src="./assets/5579/1fc6ca93-42d6-4214-989c-06e4ca42f09c.png"/></p>
+<p><span>最初の山の状態から m 回のシャッフル「シャッフル(x1, y1)」「シャッフル(x2, y2)」 … 「シャッフル(xm, ym)」を順番に行った後のカードの山において，上から数えて p 枚目から q 枚目のカードの中に番号が r 以下のカードが何枚含まれているかを求めるプログラムを作成せよ．</span></p></section>
+<section data-kind="input"><p>入力は m+3 行からなる． 1 行目にはカードの枚数 n が書かれている（3 ≦ n ≦ 1000000000 = 10<sup>9</sup>）． 2 行目にはシャッフルの回数を表す整数 m が書かれている（1 ≦ m ≦ 5000）． 3 行目には整数 p, q, r が書かれている（1 ≦ p ≦ q ≦ n, 1 ≦ r ≦ n）． i + 3 行目（1 ≦ i ≦ m）には2つの整数 xi, yi (1 ≦ xi ＜ yi ＜ n) が空白を区切りとして書かれている．</p></section>
+<section data-kind="output"><p>m 回のシャッフル後のカードの山において， 上から数えて p 枚目から q 枚目のカードの中に含まれている番号が r 以下のカードの枚数を出力せよ．</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">9
+1
+3 7 4
+3 5
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">12
+3
+3 8 5
+3 8
+2 5
+6 10
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>入力例1の山に対して, 「シャッフル(3,5)」を行うと， カードは上から順番に 6, 7, 8, 9, 4, 5, 1, 2, 3 となる． 上から数えて 3 枚目から 7 枚目に含まれる番号が 4 以下のカードは， 番号 4 と番号 1 の 2 枚である．</p>
+<p>また， 入力例2の山に対して, 「シャッフル(3,8)」「シャッフル(2,5)」「シャッフル(6,10)」を順番に行うと， カードは上から順番に 9, 10, 3, 11, 12, 4, 5, 6, 7, 8, 1, 2 となる． 上から数えて 3 枚目から 8 枚目に含まれる番号が 5 以下のカードは 3 枚である．</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2008/2009 예선 5번</p></section>
+</article>

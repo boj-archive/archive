@@ -1,0 +1,80 @@
+<article data-problem-id="14150" data-locale="pl">
+<h1 data-kind="title">14150. Prekidač</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="64" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer Mirko se počeo baviti uzgojem krava. On posjeduje N štala koje se nalaze na dugoj, ravnoj cesti, označenih brojevima od 1 do N. Svakog jutra sve štale treba otvoriti, a navečer ih treba sve zatvoriti. U Mirkovoj kući nalazi se M prekidača, označenih brojevima od 1 do M. Pritiskom na neki prekidač vrata nekih štala se otvore, nekih zatvore, dok ostala ne mijenjaju svoje stanje.Ukoliko prekidač pokuša otvoriti (odnosno zatvoriti) neka vrata koja su već otvorena (odnosno zatvorena), onda ta vrata takoñer ne mjenjaju stanje.</p>
+<p>Nakon što je stisnuo sve prekidače koje je želio, redosljedom koji je odabrao. Mirko mora pješice obići sve štale koje su zatvorene (odnosno otvorene ako se radi o večeri), ručno ih dovesti u željeno stanje te se, na kraju, vratiti u svoju kuću. Naravno, i ujutro i navečer, Mirko želi propješačiti najmanju potrebnu udaljenost.</p>
+<p>Pozicije štala su zadane udaljenošću od Mirkove kuće u metrima. Pritom, negativna udaljenost označava štalu koja se nalazi lijevo od Mirkove kuće, a pozitivna štalu koja se nalazi desno. Neka je, na primjer, pozicija prve štale je -2, druge je 3, treće je 4, a četvrte je 10. Pretpostavimo da Mirko posjeduje sljedeće prekidače: </p>
+<table>
+<tbody>
+<tr>
+<td> </td>
+<td>1. štala [ -2 ] </td>
+<td>2. štala [ 3 ] </td>
+<td>3. štala [ 4 ] </td>
+<td>4. štala [ 10 ] </td>
+</tr>
+<tr>
+<td>1. prekidač </td>
+<td>otvara</td>
+<td>-</td>
+<td>-</td>
+<td>zatvara</td>
+</tr>
+<tr>
+<td>2. prekidač </td>
+<td>zatvara </td>
+<td>zatvara</td>
+<td>zatvara</td>
+<td>otvara </td>
+</tr>
+<tr>
+<td>3. prekidač </td>
+<td>otvara </td>
+<td>otvara </td>
+<td>otvara </td>
+<td>zatvara</td>
+</tr>
+</tbody>
+</table>
+<p>Ujutro se Mirku najviše isplati pristisnuti 2. prekidač te tako otvoriti 4. štalu i zatim obići sve ostale pješice. Tako ukupna propješačena udaljenost postaje 2 (do 1. štale) + 5 (od 1. do 2.) + 1 (od 2. do 3.) + 4 (od 3. do kuće) = 12 metara. Navečer je najisplativije pritisnuti 2. prekidač, a zatim 1. prekidač, što ostavlja otvorenom samo štalu 1. Da bi i nju zatvorio, Mirko treba propješačiti 2 + 2 = 4 metra.</p>
+<p>Napišite program koji na temelju pozicija štala i informacija o tome koji prekidač otvara/zatvara koju štalu utvrñuje minimalne moguće udaljenosti koje Mirko treba propješačiti ujutro, odnosno navečer. </p></section>
+<section data-kind="input"><p>U prvom redu nalazi se broj štala N (1 ≤ N ≤ 500), te M (1 ≤ M ≤ 20 000) broj prekidača. U sljedećem retku nalazi se N cijelih brojeva Xi (1 ≤ |Xi| ≤ 1 000 000), pozicije štala zadane u uzlaznom poretku.</p>
+<p>U idućem retku nalazi se prirodni broj G (0 ≤ G ≤ 20 000), broj pravila. Jedno pravilo definira akciju na odreñenim vratima kada se pritisne odreñeni prekidač . U sljedećih G redaka zapisana su pravila u obliku „P V T“ (1 ≤ P ≤ M, 1 ≤ V ≤ N), gdje je P redni broj prekidača, V redni broj štale, a T jedna od riječi „otvara“ ili „zatvara“ – akcija koja se izvrši na vratima štale V kada se pritisne prekidač P.</p>
+<p>Napomena: Neće postojati dvije štale na istim pozicijama. Niti jedne dvije različite akcije neće imati isti ureñeni par (P, V). </p></section>
+<section data-kind="output"><p>U prvi redak ispišite minimalnu udaljenost koju Mirko treba pješačiti ujutro, a u drugi redak minimalnu udaljenost koju treba pješačiti navečer. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 3
+-2 3 4 10
+10
+1 1 otvara
+1 4 zatvara
+2 1 zatvara
+2 2 zatvara
+2 3 zatvara
+2 4 otvara
+3 1 otvara
+3 2 otvara
+3 3 otvara
+3 4 zatvara
+</pre>
+<pre data-kind="sample-output">12
+4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 20000
+1 2 3
+3
+1 1 otvara
+1 2 otvara
+1 3 otvara
+</pre>
+<pre data-kind="sample-output">0
+6
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Prvi primjer odgovara tekstu zadatka. </p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; The Croatian Programming Contest &gt; CPC 2008 E번</p></section>
+</article>

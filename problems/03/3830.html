@@ -1,0 +1,68 @@
+<article data-problem-id="3830" data-locale="ko">
+<h1 data-kind="title">3830. 교수님은 기다리지 않는다</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	상근이는 매일 아침 실험실로 출근해서 샘플의 무게를 재는 일을 하고 있다. 상근이는 두 샘플을 고른 뒤, 저울을 이용해서 무게의 차이를 잰다.</p>
+<p>
+	교수님의 마음에 들기 위해서 매일 아침부터 무게를 재고 있지만, 가끔 교수님이 실험실에 들어와서 상근이에게 어떤 두 샘플의 무게의 차이를 물어보기도 한다. 이때, 상근이는 지금까지 잰 결과를 바탕으로 대답을 할 수도 있고, 못 할 수도 있다.</p>
+<p>
+	상근이는 결과를 출근한 첫 날부터 공책에 적어 두었다. 하지만, 엄청난 양의 무게가 적혀있기 때문에, 교수님의 질문에 재빨리 대답할 수가 없었다. 이런 상근이를 위해서 프로그램을 만들려고 한다.</p>
+<p>
+	상근이가 실험실에서 한 일이 순서대로 주어진다. 어떤 두 샘플의 무게의 차이를 구할 수 있는지 없는지를 알아내는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>
+	입력은 여러 개의 테스트 케이스로 이루어져 있다.</p>
+<p>
+	각 테스트 케이스의 첫째 줄에는 샘플의 종류의 개수 N (2 ≤ N ≤ 100,000)과 상근이가 실험실에서 한 일의 수 M (1 ≤ M ≤ 100,000)이 주어진다. 샘플은 1번부터 N번까지 번호가 매겨져 있다. 다음 M개 줄에는 상근이가 실험실에서 한 일이 주어진다.</p>
+<p>
+	상근이가 무게를 쟀다면, ! a b w와 같은 형식으로 주어진다. 이 뜻은 b가 a보다 w그램 무겁다는 뜻이다. (a ≠ b) w는 1,000,000을 넘지 않는 음이 아닌 정수이다. 모든 측정은 정확하고, 일관성을 유지한다.</p>
+<p>
+	교수님의 질문은 ? a b와 같은 형식으로 주어진다. 이 뜻은 b가 a보다 얼마나 무거운지를 출력하라는 뜻이다.</p>
+<p>
+	마지막 줄에는 0이 두 개 주어진다.</p></section>
+<section data-kind="output"><p>
+	교수님의 질문 (? a b)이 입력으로 들어올 때 마다, 지금까지 측정한 결과를 바탕으로 a와 b의 무게 차이를 계산할 수 있다면, b가 a보다 얼마나 무거운지를 출력한다. 무게의 차이의 절댓값이 1,000,000을 넘지 않는다. 만약, 측정한 결과를 바탕으로 무게의 차이를 계산할 수 없다면, "UNKNOWN"을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 2
+! 1 2 1
+? 1 2
+2 2
+! 1 2 1
+? 2 1
+4 7
+! 1 2 100
+? 2 3
+! 2 3 100
+? 2 3
+? 1 3
+! 4 3 150
+? 4 1
+0 0
+</pre>
+<pre data-kind="sample-output">1
+-1
+UNKNOWN
+100
+200
+-50
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2012 in Tokyo F번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Never Wait for Weights</h1>
+<section data-kind="description"><p>In a laboratory, an assistant, Nathan Wada, is measuring weight diﬀerences between sample pieces pair by pair. He is using a balance because it can more precisely measure the weight difference between two samples than a spring scale when the samples have nearly the same weight.</p>
+<p>He is occasionally asked the weight differences between pairs of samples. He can or cannot answer based on measurement results already obtained.</p>
+<p>Since he is accumulating a massive amount of measurement data, it is now not easy for him to promptly tell the weight differences. Nathan asks you to develop a program that records measurement results and automatically tells the weight differences.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets. The fi rst line of a dataset contains two integers N and M. N denotes the number of sample pieces (2 ≤ N ≤ 100, 000). Each sample is assigned a unique number from 1 to N as an identifi er. The rest of the dataset consists of M lines (1 ≤ M ≤ 100, 000), each of which corresponds to either a measurement result or an inquiry. They are given in chronological order.</p>
+<p>A measurement result has the format,</p>
+<pre>! a b w</pre>
+<p>which represents the sample piece numbered b is heavier than one numbered a by w micrograms (a ≠ b). That is, w = w<sub>b</sub> - w<sub>a</sub>, where w<sub>a</sub> and w<sub>b</sub> are the weights of a and b, respectively. Here, w is a non-negative integer not exceeding 1,000,000.</p>
+<p>You may assume that all measurements are exact and consistent.</p>
+<p>An inquiry has the format,</p>
+<pre>? a b</pre>
+<p>which asks the weight difference between the sample pieces numbered a and b (a ≠ b).</p>
+<p>The last dataset is followed by a line consisting of two zeros separated by a space.</p></section>
+<section data-kind="output"><p>For each inquiry, <code>? a b</code>, print the weight difference in micrograms between the sample pieces numbered a and b, w<sub>b</sub> - w<sub>a</sub>, followed by a newline if the weight difference can be computed based on the measurement results prior to the inquiry. The difference can be zero, or negative as well as positive. You can assume that its absolute value is at most 1,000,000. If the difference cannot be computed based on the measurement results prior to the inquiry, print UNKNOWN followed by a newline.</p></section>
+</section>
+</article>

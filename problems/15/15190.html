@@ -1,0 +1,59 @@
+<article data-problem-id="15190" data-locale="en">
+<h1 data-kind="title">15190. Infinite Trees</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Type checking is the process of verifying that a computer program satisfies the typing rules of a programming language. In some languages this is very difficult, and just checking if two types are equal can be tricky!</p>
+<p>For this problem, a type will be represented as a tree made up of nodes. Each node has zero or more child nodes, corresponding to component types. Here is an example of a tree:</p>
+<p><img alt="" src="./assets/15190/40ed71c4-c0fd-412b-ba1f-0d89a5513367.png"/></p>
+<p>Figure 1: A simple finite tree. The root is node 0 and its children are nodes 1 and 2. Node 1 does not have any children, and node 2 has one child (node 3).</p>
+<p>Types are allowed to be recursive. This means that a node can have any node as a child, including its parent and even itself. The result is an infinite tree:</p>
+<p><img alt="" src="./assets/15190/562a2890-c068-47b5-9089-62747d9288e7.png"/></p>
+<p>Figure 2: An infinite tree. Node 0 has node 2 as a child, which has node 0 as a child, which has node 2 as a child, and so on. The tree keeps going forever, and has been truncated to fit on this page.</p>
+<p>Given two possibly infinite trees, your task is to determine whether or not they have the same structure. Two nodes A and B have the same structure if</p>
+<ul>
+<li>They have the same number of children, and</li>
+<li>The i'th child of node A has the same structure as the i'th child of node B, for each child index i.</li>
+</ul>
+<p>Two trees have the same structure if their root nodes have the same structure.</p></section>
+<section data-kind="input"><p>Input will consist of a sequence of problems. The first line for each problem will have two space-separated integers, N and M, the number of nodes in the two trees (1 ≤ N, M ≤ 100,000).</p>
+<p>The following N lines will describe the first tree. The i'th of these lines (counting from 0) will consist of a number of space-separated integers describing node i. The first integer will be c[i], the number of children that node i has (0 ≤ c[i]; sum of c[i]'s ≤ 100,000). The rest of the line will contain c[i] space-separated integers, the children of node i. The following M lines will describe the second tree similarly. The root of each tree is always node 0.</p>
+<p>Each problem will be followed by a blank line. End of input will be denoted by a line with two zeroes (which should not be processed).</p></section>
+<section data-kind="output"><p>For each problem, output "YES" if the two trees have the same structure, or "NO" if they don't.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 4
+2 1 2
+0
+1 3
+0
+2 2 1
+0
+1 3
+0
+
+3 4
+2 1 2
+0
+1 0
+2 1 2
+0
+1 3
+2 1 2
+
+3 1
+2 1 1
+2 2 2
+2 0 0
+2 0 0
+
+0 0
+</pre>
+<pre data-kind="sample-output">NO
+YES
+YES
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>For the first problem, Figure 1 shows the first tree and the other tree is its mirror image. They have different structures, because the order of the children is significant.</p>
+<p>Figure 2 shows the first tree in the second problem. The other tree is represented using more nodes but has the same structure.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; New Zealand Programming Contest &gt; NZPC 2017 M번</p></section>
+</article>

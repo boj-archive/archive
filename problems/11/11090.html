@@ -1,0 +1,33 @@
+<article data-problem-id="11090" data-locale="en">
+<h1 data-kind="title">11090. Cutting Brownies</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/11090/f1797322-87e8-4aeb-8156-7ed92b2f568c.png"/>John Horton Conway (1937-) is a British mathematician with many contributions to mathematics. He is famous for the invention of the cellular automaton, more popularly known as the “Game of Life.” This problem is inspired by a game Conway invented in the 1970s.</p>
+<p>This game is played using a rectangular sheet of brownies fresh out of the oven. The players are Harry Horizontal and Vicky Vertical. Initially, there is a single piece consisting of B × D connected squares (the individual brownies).</p>
+<p>At each turn, a player chooses one of the remaining pieces and if possible, cuts it into two smaller pieces such that both pieces have integer breadth and depth. Harry may make only horizontal cuts, Vicky only vertical cuts. Pieces may not be rotated before or after a cut. If a player cannot cut any of the remaining pieces, that player loses.</p>
+<p>Let’s consider some examples. The simplest game is <img alt="" src="./assets/11090/064bb2bf-805d-4952-bb6e-f67e11fe87e1.png"/>. In this case, neither Harry nor Vicky can make a move, so whoever starts loses. On the other hand, <img alt="" src="./assets/11090/5f18ab26-9018-4bc0-93aa-76fbf12d7575.png"/> is a win for Harry, no matter who starts. Similarly, <img alt="" src="./assets/11090/b92e0ad2-18eb-4778-bd8b-f8b0f801803e.png"/> is a win for Vicky, no matter who starts.</p>
+<p>Consider <img alt="" src="./assets/11090/b393a732-bc46-4c7e-a179-39dcb361e17d.png"/>, which is a loss for whoever starts. For instance, if Vicky starts, her only move leaves  Harry with <img alt="" src="./assets/11090/5f18ab26-9018-4bc0-93aa-76fbf12d7575.png"/>, <img alt="" src="./assets/11090/5f18ab26-9018-4bc0-93aa-76fbf12d7575.png"/> and once he cuts any of the pieces, Vicky is left with <img alt="" src="./assets/11090/064bb2bf-805d-4952-bb6e-f67e11fe87e1.png"/>, <img alt="" src="./assets/11090/064bb2bf-805d-4952-bb6e-f67e11fe87e1.png"/>, <img alt="" src="./assets/11090/5f18ab26-9018-4bc0-93aa-76fbf12d7575.png"/> (in any order) and thus again without moves. For reasons of symmetry, Harry loses if he is made to start.</p>
+<p>Intuition might tell us that Vicky should tend to win if the initial sheet is broader than it is deep (since such sheets yield more opportunities for vertical cuts), but consider <img alt="" src="./assets/11090/d2c48eeb-6353-47ba-b338-287fc0080cea.png"/>. If Harry starts, his only possible move leaves Vicky with <img alt="" src="./assets/11090/fe4447fb-596d-4485-b719-4ff84c5da144.png"/>, <img alt="" src="./assets/11090/fe4447fb-596d-4485-b719-4ff84c5da144.png"/> and a win. But if Vicky starts, any possible move leaves Harry with <img alt="" src="./assets/11090/5f18ab26-9018-4bc0-93aa-76fbf12d7575.png"/>, <img alt="" src="./assets/11090/b393a732-bc46-4c7e-a179-39dcb361e17d.png"/>. Harry responds and leaves Vicky with <img alt="" src="./assets/11090/064bb2bf-805d-4952-bb6e-f67e11fe87e1.png"/>, <img alt="" src="./assets/11090/064bb2bf-805d-4952-bb6e-f67e11fe87e1.png"/>, <img alt="" src="./assets/11090/b393a732-bc46-4c7e-a179-39dcb361e17d.png"/>, which Vicky will eventually lose since there are no moves left in the 2 <img alt="" src="./assets/11090/064bb2bf-805d-4952-bb6e-f67e11fe87e1.png"/> sheets and whoever makes the first move on <img alt="" src="./assets/11090/b393a732-bc46-4c7e-a179-39dcb361e17d.png"/> loses.</p>
+<p>On the other hand, <img alt="" src="./assets/11090/7c1f75a4-f07c-4f37-be09-f5e483a6091e.png"/> is a winner for Vicky, no matter who starts. If Harry starts, he runs out of moves after his first cut. If Vicky starts, her best move is to cut in the center, leaving Harry with <img alt="" src="./assets/11090/b393a732-bc46-4c7e-a179-39dcb361e17d.png"/>, <img alt="" src="./assets/11090/b393a732-bc46-4c7e-a179-39dcb361e17d.png"/>, which he loses because each <img alt="" src="./assets/11090/b393a732-bc46-4c7e-a179-39dcb361e17d.png"/> game is lost by whoever moves first.</p>
+<p>Given the initial size of the sheet, and given who starts the game, write a program that computes if the starting player has a strategy to force a win!</p></section>
+<section data-kind="input"><p>The first line contains an integer 1 ≤ N ≤ 10 denoting the number of test cases that follow. Each test case consists of a single line containing two integers B and D, and a string S. Here B denotes the initial breadth of the sheet (1 ≤ B ≤ 500), D denotes the initial depth of the sheet (1 ≤ D ≤ 500) and S is either Harry or Vicky depending on whether Harry or Vicky moves first.</p></section>
+<section data-kind="output"><p>For each test case, output whether the player who starts can force a win in the game. Output the player’s name followed by can win or cannot win.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+1 1 Harry
+2 2 Vicky
+3 2 Vicky
+4 2 Vicky
+6 8 Harry
+</pre>
+<pre data-kind="sample-output">Harry cannot win
+Vicky cannot win
+Vicky cannot win
+Vicky can win
+Harry can win
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; North America Qualification Contest &gt; ACM-ICPC North America Qualifier 2015 E번</p><ul><li>문제를 만든 사람: Godmar Back</li></ul></section>
+</article>

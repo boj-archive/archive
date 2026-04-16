@@ -1,0 +1,91 @@
+<article data-problem-id="20642" data-locale="en">
+<h1 data-kind="title">20642. Spaceship</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Bessie the cow has been abducted by aliens and is now trapped inside an alien spaceship! The spaceship has $N$ $(1\le N\le 60)$ rooms labeled $1\ldots N$, with one-way doors connecting between some pairs of rooms (due to the strange alien technology at play, it is even possible for a door to lead from a room back to itself!). However, no two doors share the same starting and end room. Additionally, Bessie has a remote with buttons numbered $1\ldots K$ $(1 \le K \le 60)$.</p>
+<p>The aliens will release Bessie if she can complete a strange task. First, they will choose two rooms, $s$ and $t$ $(1 \le s, t \le N)$, and two numbers, $b_s$ and $b_t$ $(1 \le b_s, b_t \le K)$. They will start Bessie in room $s$ and immediately have her press button $b_s$. Bessie will then proceed to navigate the ship while pressing buttons. There are a few rules for what Bessie can do:</p>
+<ul>
+<li>In each room, after pressing exactly one button, she must choose to either exit through a door to another (possibly the same) room or stop.</li>
+<li>Once Bessie presses a button, it is invalid for her to press the same button again unless, in the time between uses, she has pressed a button with a higher number. In other words, pressing button number $x$ will make it unavailable for use, while all buttons with numbers $&lt;x$ will be reset and again available for use.</li>
+<li>If Bessie presses an invalid button, she automatically fails and the aliens will keep her.</li>
+</ul>
+<p>Bessie is released only if she stops in room $t$, the last button she pressed was $b_t$, and no invalid buttons were ever pressed.</p>
+<p>Bessie is worried that she may not be able to complete the task. For $Q$ $(1\le Q\le 60)$ queries, each consisting of what Bessie considers a likely choice of $s, t, b_s$, and $b_t$, Bessie wants to know the number of sequences of rooms and button presses that would lead to her release. Report your answers modulo $10^9 + 7$ as they may be very large.</p></section>
+<section data-kind="input"><p>The first line contains $N,K,Q$.</p>
+<p>The next $N$ lines each contain $N$ bits (each 0 or 1). The $j$-th entry of the $i$-th line is 1 if there exists a door from room $i$ to room $j$, and 0 if no such door exists.</p>
+<p>This is followed by $Q$ lines, each containing four integers $b_s$, $s$, $b_t$, $t$, denoting the starting button, starting room, final button, and final room respectively.</p></section>
+<section data-kind="output"><p>The number of sequences for each of the $Q$ queries modulo $10^9+7$ on separate lines.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 3 8
+010000
+001000
+000100
+000010
+000000
+000001
+1 1 1 1
+3 3 1 1
+1 1 3 3
+1 1 1 5
+2 1 1 5
+1 1 2 5
+3 1 3 5
+2 6 2 6
+</pre>
+<pre data-kind="sample-output">1
+0
+1
+3
+2
+2
+0
+5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6 4 6
+001100
+001110
+101101
+010111
+110111
+000111
+3 2 4 3
+3 1 4 4
+3 4 4 1
+3 3 4 3
+3 6 4 3
+3 1 4 2
+</pre>
+<pre data-kind="sample-output">26
+49
+29
+27
+18
+22
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 10 5
+110101
+011001
+001111
+101111
+111010
+000001
+2 5 2 5
+6 1 5 2
+3 4 8 3
+9 3 3 5
+5 1 3 4
+</pre>
+<pre data-kind="sample-output">713313311
+716721076
+782223918
+335511486
+539247783
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2020-2021 Season &gt; USACO 2020 December Contest &gt; Platinum 2번</p></section>
+</article>

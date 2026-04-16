@@ -1,0 +1,63 @@
+<article data-problem-id="21632" data-locale="en">
+<h1 data-kind="title">21632. Magnets</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You have a $10^9 \times 10^9$ square magnetic board with the origin of the coordinate system in the lower-left corner. There are $n$ magnets on the board, numbered from $1$ to $n$. Each magnet is an $1 \times 1$ square. Initially, the magnets are positioned in such way that the lower right corner of the $i$-th magnet has the coordinates $(i, 0)$.</p>
+<p><img alt="" src="./assets/21632/5ad83cfc-d5e1-472f-b450-fb9fcc5e95b6"/></p>
+<p>Example of the initial state for $n=5$</p>
+<p>You are receiving $q$ queries of two types:</p>
+<ul>
+<li>a query of type $1$ is characterized by two integers $l$ and $r$ ($1 \leq l \leq r \leq n$): take magnets with numbers from $l$ to $r$ inclusive, and rotate them by $90^{\circ}$. If the selected magnets formed a horizontal segment, then the rotation should be performed counterclockwise by $90^{\circ}$, so they will turn into a vertical segment. If the selected magnets formed a vertical segment, then the rotation should be performed clockwise $90^{\circ}$, so they will turn into a horizontal segment. All turns are relative to magnet with the smallest number. In this query, it is guaranteed that magnets with numbers from $l$ to $r$ form a continuous horizontal or vertical segment at the time of query processing.</li>
+<li>a query of type $2$ is characterized by one integer $j$ ($1 \leq j \leq n$): output the coordinates $(x, y)$ of the lower right corner of the magnet with the number $j$.</li>
+</ul>
+<p>Below are the board states for $n=6$ and the series of first type queries $(l_1=2,r_1=5)$, $(l_2=3,r_2=4)$, $(l_3=2,r_3=3)$, $(l_4=6,r_4=6)$.</p>
+<p><img alt="" src="./assets/21632/c38593fa-a01b-4eb1-90cf-822fe1774b10"/></p>
+<p>Initial state for $n=6$.</p>
+<p><img alt="" src="./assets/21632/ed24efec-8424-4f23-8c71-4a5b0fadde08"/></p>
+<p>After processing a query of the first type $(l_1=2,r_1=5)$.</p>
+<p><img alt="" src="./assets/21632/620794e0-5bfc-4e02-a499-9ef880b37073"/></p>
+<p>After processing a query of the first type $(l_2=3,r_2=4)$.</p>
+<p><img alt="" src="./assets/21632/1341add2-f72a-44e1-8158-9885f8c1870e"/></p>
+<p>After processing a query of the first type $(l_3=2,r_3=3)$.</p>
+<p><img alt="" src="./assets/21632/1341add2-f72a-44e1-8158-9885f8c1870e"/></p>
+<p>After processing a query of the first type $(l_4=6,r_4=6)$.</p>
+<p>For each query of type $2$ you should output the coordinates of the lower right corner of the magnet with the corresponding number.</p></section>
+<section data-kind="input"><p>The first line contains two integers $n$ and $q$ ($1 \le n, q \le 2 \cdot 10^5$) --- the number of magnets on the board and the number of queries, respectively.</p>
+<p>Each of the following $q$ lines contains one query of either type $1$ or type $2$. A type $1$ query consists of $3$ integers $1$ $l$ $r$ $(1 \le l \le r \le n)$, a type $2$ query consists of $2$ integers $2$ $j$ $(1 \le j \le n)$.</p></section>
+<section data-kind="output"><p>For each query of the type $2$ output $x$ and $y$ --- coordinates of the lower right corner of the magnet with the number $j$ at the moment of processing the corresponding query.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 8
+1 2 5
+2 5
+1 3 4
+2 4
+1 2 3
+2 6
+1 6 6
+2 1
+</pre>
+<pre data-kind="sample-output">2 3
+3 1
+6 0
+1 0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7 7
+1 3 6
+1 3 4
+1 5 6
+2 3
+2 4
+2 5
+2 6
+</pre>
+<pre data-kind="sample-output">3 0
+4 0
+3 2
+4 2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia High School Programming Contest &gt; Russia High School Programming Contest 2020 L번</p></section>
+</article>

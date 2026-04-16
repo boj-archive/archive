@@ -1,0 +1,87 @@
+<article data-problem-id="3190" data-locale="ko">
+<h1 data-kind="title">3190. 뱀</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p> 'Dummy' 라는 도스게임이 있다. 이 게임에는 뱀이 나와서 기어다니는데, 사과를 먹으면 뱀 길이가 늘어난다. 뱀이 이리저리 기어다니다가 벽 또는 자기자신의 몸과 부딪히면 게임이 끝난다.</p>
+<p>게임은 NxN 정사각 보드위에서 진행되고, 몇몇 칸에는 사과가 놓여져 있다. 보드의 상하좌우 끝에 벽이 있다. 게임이 시작할때 뱀은 맨위 맨좌측에 위치하고 뱀의 길이는 1 이다. 뱀은 처음에 오른쪽을 향한다.</p>
+<p>뱀은 매 초마다 이동을 하는데 다음과 같은 규칙을 따른다.</p>
+<ul>
+<li>먼저 뱀은 몸길이를 늘려 머리를 다음칸에 위치시킨다.</li>
+<li>만약 벽이나 자기자신의 몸과 부딪히면 게임이 끝난다.</li>
+<li>만약 이동한 칸에 사과가 있다면, 그 칸에 있던 사과가 없어지고 꼬리는 움직이지 않는다.</li>
+<li>만약 이동한 칸에 사과가 없다면, 몸길이를 줄여서 꼬리가 위치한 칸을 비워준다. 즉, 몸길이는 변하지 않는다.</li>
+</ul>
+<p>사과의 위치와 뱀의 이동경로가 주어질 때 이 게임이 몇 초에 끝나는지 계산하라.</p></section>
+<section data-kind="input"><p>첫째 줄에 보드의 크기 N이 주어진다. (2 ≤ N ≤ 100) 다음 줄에 사과의 개수 K가 주어진다. (0 ≤ K ≤ 100)</p>
+<p>다음 K개의 줄에는 사과의 위치가 주어지는데, 첫 번째 정수는 행, 두 번째 정수는 열 위치를 의미한다. 사과의 위치는 모두 다르며, 맨 위 맨 좌측 (1행 1열) 에는 사과가 없다.</p>
+<p>다음 줄에는 뱀의 방향 변환 횟수 L 이 주어진다. (1 ≤ L ≤ 100)</p>
+<p>다음 L개의 줄에는 뱀의 방향 변환 정보가 주어지는데,  정수 X와 문자 C로 이루어져 있으며. 게임 시작 시간으로부터 X초가 끝난 뒤에 왼쪽(C가 'L') 또는 오른쪽(C가 'D')로 90도 방향을 회전시킨다는 뜻이다. X는 10,000 이하의 양의 정수이며, 방향 전환 정보는 X가 증가하는 순으로 주어진다.</p></section>
+<section data-kind="output"><p>첫째 줄에 게임이 몇 초에 끝나는지 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+3
+3 4
+2 5
+5 3
+3
+3 D
+15 L
+17 D
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10
+4
+1 2
+1 3
+1 4
+1 5
+4
+8 D
+10 D
+11 D
+13 L
+</pre>
+<pre data-kind="sample-output">21
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10
+5
+1 5
+1 3
+1 2
+1 6
+1 7
+4
+8 D
+10 D
+11 D
+13 L
+</pre>
+<pre data-kind="sample-output">13
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2005 &gt; National Competition #1 - Juniors 2번</p><ul><li>문제를 번역한 사람: sehun</li><li>문제의 오타를 찾은 사람: dlwocks31, hax3</li><li>빠진 조건을 찾은 사람: doju, joonas, zhsks311</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">zmija</h1>
+<section data-kind="description"><p>One of the most popular DOS games is 'Dummy'. The snake is crawling through the board and eating apples that increase its length. The game ends when the snake bumps into itself or into the wall. </p>
+<p>Game board consists of NxN squares arranged in N rows and N columns, and some squares contain apples. Around the board there is a wall. At the beginning of the game, the snake is located in the top-left corner, its length is equal to 1 and its head is directed towards right. </p>
+<p>Snake is crawling by changing its position during each second according to the following rules: </p>
+<ul>
+<li>first, snake extends its length by spreading to the next square in front of the head (i.e. in the direction of the head),</li>
+<li>if there is an apple on that square, tail of the snake does not move (hence, its length is increased by 1 in this step),</li>
+<li>if there is no apple, last square of the tail is erased (hence, its length stays unchanged) </li>
+</ul>
+<p>Positions of the apples and movements of the snake are given. Write a program that will calculate the number of seconds until the game ends. </p></section>
+<section data-kind="input"><p>First line of input contains an integer N, 2 ≤ N ≤ 100. </p>
+<p>Following line contains an integer K, 0 ≤ K ≤ 100, the number of apples on the board. </p>
+<p>Following K lines contain coordinates of apples on the board. First number denotes the row and second number denotes the column of the board where the apple is situated. There will be no apple at the top-left corner of the board. </p>
+<p>Following line contains an integer number L, 1 ≤ L ≤ 100, the number of times the snake makes a turn. </p>
+<p>Each of the following L lines contains the description of one turn. A single turn is described by a number X (positive integer less than or equal to 10,000) and a character C. This means that the snake rotates its head 90 degrees left (if C is 'L') or right (if C is 'D') at the end of the Xth second </p></section>
+<section data-kind="output"><p>First and only line of output should contain number of seconds from the problem statement. </p></section>
+</section>
+</article>

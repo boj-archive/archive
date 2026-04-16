@@ -1,0 +1,40 @@
+<article data-problem-id="3699" data-locale="ko">
+<h1 data-kind="title">3699. 주차 빌딩</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>주차 빌딩의 원리는 간단하다. 차를 주차 타워의 입구에 있는 엘리베이터에 주차시키고 차에서 내린다. 엘리베이터와 컨베이어 벨트는 빈 주차 공간을 찾아 그곳으로 이동시킨다. 차를 찾으러 오기 전까지 차는 계속 그곳에 있는다. 차를 찾으러 오면, 엘리베이터와 컨베이어 벨트는 해당하는 차를 찾아 다시 입구로 가져온다.</p>
+<p>주차 빌딩의 레이아웃은 간단하다. 빌딩에는 중앙 엘리베이터가 있고, 차는 엘리베이터를 이용해서 층 사이를 이동할 수 있다. 각 층에는 거대한 원형 컨베이어 벨트가 있으며, 이 컨베이어 벨트 위에 차가 있다. 벨트는 시계방향, 반시계방향으로 움직일 수 있다. 엘리베이터가 어떤 층에 도착했을 때, 컨베이어 벨트의 일부가 되며, 차는 엘리베이터를 통과해서 이동할 수 있다.</p>
+<p>하루 일과가 끝날 때 쯤이면, 많은 사람들이 차를 다시 찾으러 주차 빌딩으로 온다. 사람들은 온 순서대로 차를 찾을 수 있다. 엘리베이터는 차가 있는 곳으로 이동하고, 컨베이어 벨트는 차를 엘리베이터에 싣고, 다시 아래로 내려가 고객에게 차를 전달해준다. 모든 손님이 차를 찾는데 걸리는 시간을 구하는 프로그램을 작성하시오. 엘리베이터가 층을 이동하는데 걸리는 시간은 10초이고, 컨베이어 벨트가 차 한 대 만큼 시게방향 또는 반시계방향으로 이동하는데 걸리는 시간은 5초이다. </p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수가 주어진다. 테스트 케이스는 최대 100개이다. 각 테스트 케이스의 첫째 줄에는 주차 빌딩의 높이 h와 컨베이어 벨트의 길이 l이 주어진다. (1 ≤ h ≤ 50, 2 ≤ l ≤ 50) 다음 h개 줄에는 l개의 정수가 주어지며, 이 정수는 주차 빌딩에 들어있는 차의 정보이다. i번째 줄의 j번째 숫자는 i번 층의 j번 위치에 있는 차의 정보를 나타낸다. 정수가 -1인 경우에는 그 칸이 비어있는 곳이고, 다른 값인 r인 경우에는 r번째 손님이 찾아가는 차라는 의미이다. 손님이 차를 1층에서 찾아가고, 엘리베이터는 첫 번째 위치에 있다. 엘리베이터는 처음에 항상 비어있다. 주차 빌딩에 차가 항상 존재하는 경우만 입력으로 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 모든 손님이 차를 찾는데 걸리는 시간을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+1 5
+-1 2 1 -1 3
+3 6
+-1 5 6 -1 -1 3
+-1 -1 7 -1 2 9
+-1 10 4 1 8 -1
+</pre>
+<pre data-kind="sample-output">25
+320
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2007 I번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Tower Parking</h1>
+<section data-kind="description"><p>There is a new revolution in the parking lot business: the parking tower. The concept is simple: you drive your car into the elevator at the entrance of the tower, and the elevator and conveyor belts drag the car to an empty parking spot, where the car remains until you pick it up. When you return, the elevator and conveyor belts move your car back to the entrance and you’re done.</p>
+<p>The layout of the tower is simple. There is one central elevator that transports the cars between the different ﬂoors. On each ﬂoor there is one giant circular conveyor belt on which the cars stand. This belt can move in clockwise and counterclockwise direction. When the elevator arrives on a ﬂoor, it becomes part of the belt so that cars can move through it.</p>
+<p>At the end of the day the tower is usually packed with cars and a lot of people come to pick them up. Customers are processed in a ﬁrst come ﬁrst serve order: the elevator is moved to the ﬂoor of the ﬁrst car, the conveyor belt moves the car on the elevator, the elevator is moved down again, and so on. We like to know how long it takes before the last customer gets his car. Moving the elevator one ﬂoor up- or downwards takes 10 seconds and moving a conveyor belt one car in either direction takes 5 seconds.</p></section>
+<section data-kind="input"><p>On the ﬁrst line one positive number: the number of testcases, at most 100. After that per testcase:</p>
+<ul>
+<li>One line with two integers h and l with 1 ≤ h ≤ 50 and 2 ≤ l ≤ 50: the height of the parking tower and the length of the conveyor belts.</li>
+<li>h lines with l integers: the initial placement of the cars. The jth number on the ith line describes the jth position on the ith ﬂoor. This number is −1 if the position is empty, and r if the position is occupied by the rth car to pick up. The positive numbers form a consecutive sequence from 1 to the number of cars. The entrance is on the ﬁrst ﬂoor and the elevator (which is initially empty) is in the ﬁrst position. There is at least one car in the parking tower.</li>
+</ul></section>
+<section data-kind="output"><p>Per testcase:</p>
+<ul>
+<li>One line with the number of seconds before the last customer is served.</li>
+</ul></section>
+</section>
+</article>

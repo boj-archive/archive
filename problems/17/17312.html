@@ -1,0 +1,42 @@
+<article data-problem-id="17312" data-locale="en">
+<h1 data-kind="title">17312. Ticket Purchase</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>This summer, NOI is celebrating her 30th birthday in city SZ. The OIers from n cities across the nation will arrive in city SZ to participate in the celebration.</p>
+<p>The n cities in the nation form a tree rooted at city SZ. Each city is connected to its parent by a road. For the sake of simplicity, we have numbered the n cities with unique integers from 1 to n. City SZ is numbered 1. Outside of city SZ itself, any city v will have a parent denoted by f<sub>v</sub>, connected by a road of length s<sub>v</sub>.</p>
+<p>Traveling from city v to city SZ can be done in the following way: Select an ancestor a of city v, pay the ticket cost, and take the public transit to city a. Then, pick ancestor b of city a, pay the ticket, and travel there. Repeat this process until city SZ is reached.</p>
+<p>For any city v, we place a limit l<sub>v</sub> on the distance of the public transit. For an ancestor a of v, if and only if the total distance of all the roads between a and v does not exceed l<sub>v</sub>, then it's possible to go straight to city a from v by buying one ticket. For each city v, we can also provide two nonnegative integers p<sub>v</sub> and q<sub>v</sub> as the ticket price parameters. If we let the total distance of all roads from v to a equal d, then the ticket cost to travel from v to a is d·p<sub>v</sub> + q<sub>v</sub>.</p>
+<p>OIers from all the cities wish to reach city SZ by themselves with the smallest total cost. Your task is to tell the OIers from each city the minimum possible cost they will need to pay to reach city SZ.</p></section>
+<section data-kind="input"><p>The first line of input contains two nonnegative integers n and t, respectively representing the number of cities and the type of the test case (explained below).</p>
+<p>Lines 2 to n of the input will each describe a city outside of city SZ. Line v will contain five nonnegative integers f<sub>v</sub>, s<sub>v</sub>, p<sub>v</sub>, q<sub>v</sub>, and l<sub>v</sub>, respectively representing the parent of city v, the length of the road to its parent, the ticket price parameters, and the distance limit.</p>
+<p>Note: the input will not contain city SZ which is numbered 1. Line 2 to line n will respectively represents the cities numbered from 2 to n.</p></section>
+<section data-kind="output"><p>Output n − 1 lines, each line containing a single integer. Line v should indicate the minimum total ticket cost if an OIer wanted to travel from city v + 1 to city SZ.</p>
+<p>Note again: the output should not include city SZ which is numbered 1.</p></section>
+<section data-kind="constraint"><p>All of the test cases satisfy 0 ≤ p<sub>v</sub> ≤ 10<sup>6</sup>,  0 ≤ q<sub>v</sub> ≤ 10<sup>12</sup>,  1 ≤ f<sub>v</sub> &lt; v, and 0 &lt; s<sub>v</sub> ≤ l<sub>v</sub> ≤ 2×10<sup>11</sup>. Also, the total distance between any city and city SZ will not exceed 2 × 10<sup>11</sup>.</p>
+<p>The input value t represents the type of test case, 0 ≤ t &lt; 4:</p>
+<ul>
+<li>When t = 0 or 2, each of the input cities v will have f<sub>v</sub> = v − 1. That is, the cities will form a chain with SZ at one end.</li>
+<li>When t = 0 or 1, each of the input cities v will have l<sub>v</sub> = 2×10<sup>11</sup>. That is, there will be no distance limit for traveling between cities – every city will be able to reach every one of its ancestors.</li>
+<li>When t = 3, there will be no special characteristics for the test case.</li>
+</ul>
+<p>1 ≤ n ≤ 200,000 </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 3
+1 2 20 0 3
+1 5 10 100 5
+2 4 10 10 10
+2 9 1 100 10
+3 5 20 100 10
+4 4 20 0 10
+</pre>
+<pre data-kind="sample-output">40
+150
+70
+149
+300
+150
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2014 6번</p></section>
+</article>

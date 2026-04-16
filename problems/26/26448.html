@@ -1,0 +1,87 @@
+<article data-problem-id="26448" data-locale="en">
+<h1 data-kind="title">26448. Board Arrangements for Concentration Games</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>You have to organize a wedding party. The program of the party will include a concentration game played by the bride and groom. The arrangement of the concentration game should be easy since this game will be played to make the party fun.</p>
+<p>We have a 4x4 board and 8 pairs of cards (denoted by 'A' to 'H') for the concentration game:</p>
+<pre>
+   +---+---+---+---+ 
+   |   |   |   |   |   A A B B
+   +---+---+---+---+   C C D D
+   |   |   |   |   |   E E F F
+   +---+---+---+---+   G G H H
+   |   |   |   |   |
+   +---+---+---+---+ 
+   |   |   |   |   |
+   +---+---+---+---+ 
+</pre>
+<p>To start the game, it is necessary to arrange all 16 cards face down on the board. For example:</p>
+<pre>
+   +---+---+---+---+ 
+   | A | B | A | B |
+   +---+---+---+---+
+   | C | D | C | D |
+   +---+---+---+---+
+   | E | F | G | H |
+   +---+---+---+---+ 
+   | G | H | E | F |
+   +---+---+---+---+ 
+</pre>
+<p>The purpose of the concentration game is to expose as many cards as possible by repeatedly performing the following procedure: (1) expose two cards, (2) keep them open if they match or replace them face down if they do not.</p>
+<p>Since the arrangements should be simple, every pair of cards on the board must obey the following condition: the relative position of one card to the other card of the pair must be one of 4 given relative positions. The 4 relative positions are different from one another and they are selected from the following 24 candidates:</p>
+<pre>
+                                      (1, 0), (2, 0), (3, 0),
+   (-3, 1), (-2, 1), (-1, 1), (0, 1), (1, 1), (2, 1), (3, 1),
+   (-3, 2), (-2, 2), (-1, 2), (0, 2), (1, 2), (2, 2), (3, 2),
+   (-3, 3), (-2, 3), (-1, 3), (0, 3), (1, 3), (2, 3), (3, 3).
+</pre>
+<p>Your job in this problem is to write a program that reports the total number of board arrangements which satisfy the given constraint. For example, if relative positions (-2, 1), (-1, 1), (1, 1), (1, 2) are given, the total number of board arrangements is two, where the following two arrangements satisfy the given constraint:</p>
+<pre>
+     X0  X1  X2  X3             X0  X1  X2  X3
+    +---+---+---+---+          +---+---+---+---+ 
+ Y0 | A | B | C | D |       Y0 | A | B | C | D | 
+    +---+---+---+---+          +---+---+---+---+ 
+ Y1 | B | A | D | C |       Y1 | B | D | E | C | 
+    +---+---+---+---+          +---+---+---+---+ 
+ Y2 | E | F | G | H |       Y2 | F | A | G | H | 
+    +---+---+---+---+          +---+---+---+---+ 
+ Y3 | F | E | H | G |       Y3 | G | F | H | E | 
+    +---+---+---+---+          +---+---+---+---+ 
+ the relative positions:    the relative positions:
+    A:(1, 1),  B:(-1, 1)       A:(1, 2),  B:(-1, 1)
+    C:(1, 1),  D:(-1, 1)       C:(1, 1),  D:(-2, 1)
+    E:(1, 1),  F:(-1, 1)       E:(1, 2),  F:( 1, 1)
+    G:(1, 1),  H:(-1, 1)       G:(-2, 1), H:(-1, 1)
+</pre>
+<p>Arrangements of the same pattern should be counted only once. Two board arrangements are said to have the same pattern if they are obtained from each other by repeatedly making any two pairs exchange their positions. For example, the following two arrangements have the same pattern:</p>
+<pre>
+     X0  X1  X2  X3           X0  X1  X2  X3
+    +---+---+---+---+        +---+---+---+---+ 
+ Y0 | H | G | F | E |     Y0 | A | B | C | D | 
+    +---+---+---+---+        +---+---+---+---+ 
+ Y1 | G | E | D | F |     Y1 | B | D | E | C | 
+    +---+---+---+---+        +---+---+---+---+ 
+ Y2 | C | H | B | A |     Y2 | F | A | G | H | 
+    +---+---+---+---+        +---+---+---+---+ 
+ Y3 | B | C | A | D |     Y3 | G | F | H | E | 
+    +---+---+---+---+        +---+---+---+---+ 
+</pre>
+<p>where (1) 'A' and 'H', (2) 'B' and 'G', (3) 'C' and 'F', and (4) 'D' and 'E' exchange their positions respectively.</p></section>
+<section data-kind="input"><p>The input contains multiple data sets, each representing 4 relative positions. A data set is given as a line in the following format.</p>
+<blockquote>x<sub>1</sub> y<sub>1</sub> x<sub>2</sub> y<sub>2</sub> x<sub>3</sub> y<sub>3</sub> x<sub>4</sub> y<sub>4</sub></blockquote>
+<p>The i-th relative position is given by (x<sub>i</sub>, y<sub>i</sub>). You may assume that the given relative positions are different from one another and each of them is one of the 24 candidates.</p>
+<p>The end of input is indicated by the line which contains a single number greater than 4.</p></section>
+<section data-kind="output"><p>For each data set, your program should output the total number of board arrangements (or more precisely, the total number of patterns).</p>
+<p>Each number should be printed in one line. Since your result is checked by an automatic grading program, you should not insert any extra characters nor lines on the output. However, you can insert any number of blanks before or after the number.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">-2 1 -1 1 1 1 1 2
+1 0 2 1 2 2 3 3
+5
+</pre>
+<pre data-kind="sample-output">2
+15
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 1998 Japan Domestic Contest 4번</p></section>
+</article>

@@ -1,0 +1,84 @@
+<article data-problem-id="21504" data-locale="en">
+<h1 data-kind="title">21504. Подводная лодка</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Подводная лодка легла на грунт на мелководье. Для её обнаружения используются данные спутника, который с высокой точностью измеряет отклонение высоты поверхности воды от среднего уровня моря. Снимок, получаемый со спутника, представляет собой массив из $h$ строк по $w$ элементов в каждой строке.</p>
+<p><img alt="" src="./assets/21504/d5b422e7-4535-43a7-a793-951fe4d09a3b"/></p>
+<p>Введём на снимке систему координат с осью абсцисс, направленной вдоль строк снимка слева направо, и осью ординат, направленной вдоль столбцов снимка снизу вверх. Потенциальное изображение подводной лодки представляет собой любое множество элементов массива, состоящее из следующих частей:</p>
+<ul>
+<li>&lt;&lt;корпус&gt;&gt; --- полоса из элементов с координатами от $(x_1, y_1)$ до $(x_2, y_1)$, где $x_1 &lt; x_2$;</li>
+<li>&lt;&lt;рубка&gt;&gt; --- полоса из элементов с координатами от $(x_3, y_1)$ до $(x_3, y_2)$, где $x_1 \leq x_3 &lt; x_2$; $y_1 \leq y_2$;</li>
+<li>&lt;&lt;хвост&gt;&gt; --- полоса из элементов с координатами от $(x_4, y_3)$ до $(x_4, y_4)$, где $x_3 &lt; x_4 \leq x_2$; $y_3 \leq y_1 \leq y_4$.</li>
+</ul>
+<p>Поскольку подводная лодка находится вблизи поверхности в районе с сильным течением, уровень воды над ней немного повышается. Поэтому изображением подводной лодки на снимке будем считать потенциальное изображение с максимально возможной суммой входящих в него элементов массива.</p>
+<p>Требуется написать программу, которая находит на снимке изображение подводной лодки и выводит сумму его элементов.</p></section>
+<section data-kind="input"><p>Для сжатия передаваемых со спутника данных каждый элемент снимка кодируется строчной буквой английского алфавита. Первая строка входных данных содержит число $k$ --- количество использованных для кодирования букв ($k \le 26$). Вторая строка входных данных содержит $k$ целых чисел $c_i$ --- значения отклонений соответствующих каждому кодовому символу по порядку букв в английском алфавите от 1 до $k$-й.</p>
+<p>Третья строка входных данных содержит числа $h$ и $w$ --- размеры снимка. Последующие $h$ строк содержат по $w$ символов --- кодовые значения элементов снимка.</p></section>
+<section data-kind="output"><p>Выходные данные должны содержать единственное целое число --- сумму элементов массива, соответствющих изображению подводной лодки.</p></section>
+<section data-kind="constraint"><ul>
+<li>$5 \le h, w \le 2000$</li>
+<li>$| c_i | \le 2000$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+-10 1
+6 11
+aaaaaaaaaaa
+aaabaaaaaaa
+aaabaaaabaa
+abbbbbbbbba
+aaaaaaaabaa
+aaaaaaaaaaa
+</pre>
+<pre data-kind="sample-output">13
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+-4 -3 4
+5 5
+bbabc
+ccaac
+accba
+baccb
+baaaa
+</pre>
+<pre data-kind="sample-output">16
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3
+-2 4 0
+5 5
+abccb
+cccac
+cbcba
+cccbb
+accba
+</pre>
+<pre data-kind="sample-output">24
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4
+-1 -5 -3 0
+5 5
+bbabc
+ccaac
+acdba
+baccb
+baaaa
+</pre>
+<pre data-kind="sample-output">-2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Для примера ниже приведены несколько потенциальных изображений подводной лодки.</p>
+<p><img alt="" src="./assets/21504/ef57216d-682d-4a7d-9260-d3fe865e8539"/></p>
+<p>Ниже приведены несколько множеств элементов снимка, которые не являются потенциальными изображениями подводной лодки:</p>
+<p><img alt="" src="./assets/21504/bfbee9a5-3d94-41d9-89bb-5f8f692f5171"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russian Olympiad in Informatics 2015 6번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

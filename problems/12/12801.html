@@ -1,0 +1,74 @@
+<article data-problem-id="12801" data-locale="ko">
+<h1 data-kind="title">12801. 중계 신호</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>어떤 섬에 사는 사람들이 있다. 이 사람들은 보통 어업을 생업으로 삼기 때문에 이 섬에 사는 사람들은 중 N개의 가구는 낚싯배를 가지고 있다. 사람들이 한창 일을 하러 나가는 오후에는 N개의 배가 모두 섬을 떠나 바다 위에 떠 있는데, 각 배들은 좌표 평면 위의 한 점으로 나타낼 수 있다. 또, 사람들이 살고 있는 섬은 M개의 점으로 이루어진 볼록 다각형으로 볼 수 있다. (우연히도, 모든 배들과 섬을 이루는 꼭짓점들은 격자점 위에 놓여 있다고 한다.) 다음 그림은 섬과 배의 배치의 예시이다.</p>
+<p><img alt="1.png" src="./assets/12801/46b8d0d7-ed97-4cf7-b67c-b042f69acdc2"/></p>
+<p>(중앙의 주황색 볼록 다각형이 섬, 번호가 매겨진 파란 점들이 낚싯배다.)</p>
+<p>각각의 배에는 라디오 통신 기기가 달려 있는데, 두 배 사이에 장애물이 없다면 이 통신 기기를 통해 두 배가 연락을 주고받을 수 있다. 정확히는, 어떤 두 배를 잇는 선분이 <strong>섬의 내부와 교차하지 않는다</strong>면 두 배는 연락을 주고받을 수 있다. (두 배를 잇는 선분이 볼록 다각형의 꼭짓점이나 변에만 닿는 것은 상관없다.)</p>
+<p>어떤 배 A가 위험한 상황에 빠졌다고 하면, 그 배는 주위의 <strong>신호가 닿는 모든 배들에게</strong> 구조 신호를 전달한다. 그 후, 구조 신호를 수신한 모든 배들은 다시 신호가 닿는 모든 배들에게 A가 위험한 상황에 빠졌다는 <strong>중계 신호</strong>를 전달한다. <strong>중계 신호를 수신한 배들이 다시 신호를 전달하지는 않는다.</strong></p>
+<p>당신은 섬을 이루는 M개의 점과 1~N의 번호가 붙은 N개의 배의 위치를 알고 있고, 1번 배가 위험한 상황에 빠졌다고 할 때 1번 배에게서 <strong>신호를 전달받는 배의</strong> <strong>수</strong>를 구해야 한다. 이때, 신호를 전달받는 배라는 것은 1번 배가 처음에 발신한 <strong>구조 신호</strong>와 구조 신호를 수신한 배들이 발신한 <strong>중계 신호</strong> 중 <strong>하나라도 전달받은 </strong>배를 뜻한다. (1번 배는 신호를 전달받은 배로 치지 않는다.)</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 배의 수 N (1 ≤ N ≤ 100 000)이 주어진다.</p>
+<p>이후의 N개 줄에는 배의 위치에 대한 정보가 주어진다. i번째 줄에는 i번 배의 x좌표와 y좌표가 공백을 사이에 두고 순서대로 주어진다.</p>
+<p>다음 줄에는 섬을 이루는 꼭짓점의 수 M (3 ≤ M ≤ 100 000)이 주어진다.</p>
+<p>이후의 M개 줄에는 각 꼭짓점의 좌표에 대한 정보가 주어진다. i번째 줄에는 섬의 i번째 꼭짓점의 x좌표와 y좌표가 공백을 사이에 두고 순서대로 주어진다.</p>
+<p>주어지는 섬은 볼록 다각형이며, 섬을 이루는 점들은 반시계 방향으로 주어진다.</p>
+<p>섬을 이루는 볼록 다각형의 인접한 두 변은 기울기가 같지 않음이 보장된다.</p>
+<p>모든 배와 섬의 꼭짓점의 x좌표와 y좌표는 -10<sup>9 </sup>이상, 10<sup>9</sup> 이하이다.</p>
+<p>모든 배들의 좌표가 다르고, 어느 배도 섬의 내부나 변 위에 존재하지 않는다.</p></section>
+<section data-kind="output"><p>1번 배가 위험한 상황에 빠졌을 때, 1번 배에게서 <strong>구조 신호</strong>나<strong> 중계 신호</strong>를 전달받을 수 있는 배의 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">9
+9 6
+8 5
+10 8
+8 8
+-2 3
+-1 5
+9 1
+0 1
+-1 2
+7
+1 1
+5 1
+8 3
+7 5
+4 6
+0 5
+-1 3
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+-1 0
+-3 -20
+6 10
+5 10
+4
+3 0
+3 1
+0 10
+0 -10
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2016 &gt; Croatian Olympiad in Informatics 2016 3번</p><ul><li>문제를 번역한 사람: khsoo01</li><li>빠진 조건을 찾은 사람: yclock</li><li>잘못된 번역을 찾은 사람: kks227</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Relay</h1>
+<section data-kind="description"><p>A fleet of fishing boats set sail on the open sea from an Adriatic island. The position of each fishing boat is described with a point in the standard coordinate system, whereas the island is described with a <em>convex polygon</em>. The boats communicate via radio devices, and the island represents an obstacle for the radio waves. More precisely, if boat <em>a</em> transmits a message, then boat <em>b</em> receives the message if and only if the line segment connecting the positions of <em>a</em> and <em>b</em> does not cross the interior of the island (it is allowed to have the line segment touch the sides and vertices of the island).</p>
+<p><img alt="" src="./assets/12801/779c0d28-430e-469d-9ccb-dc90c1ea1380.png"/></p>
+<p>Figure 3: In the first sample test, ships 2, 3, 4 and 7 will receive the original Mayday message, whereas ships 6 and 8 will receive the Relay message.</p>
+<p>When ship <em>a</em> gets in trouble, it transmits the so-called <em>Mayday</em> message asking for help. All ships that receive the Mayday message immediately send the so-called <em>Relay</em> message repeating that ship <em>a</em> needs help. If a ship only receives the Relay message (and not the original Mayday message), then it sends nothing.</p>
+<p>You are given the positions of <em>n</em> ships denoted with integers from 1 to <em>n</em> and the location of the island. Ship number 1 has found itself in trouble and sends the Mayday message. Determine the total number of ships that will receive either the original Mayday message or any of the Relay messages.</p></section>
+<section data-kind="input"><p>The first line of input contains the integer <em>n</em> – the number of ships. The <em>k</em><sup>th</sup> of the following <em>n</em> lines contains two integers <em>x<sub>k</sub></em> and <em>y<sub>k</sub></em> (−10<sup>9</sup> ≤ <em>x<sub>k</sub></em>, <em>y<sub>k</sub></em> ≤ 10<sup>9</sup>) – the coordinates of the <em>k</em><sup>th</sup> ship. All ships are located on different coordinates, not a single ship is located on a side or inside the polygon.</p>
+<p>The following line contains the integer <em>m</em> – the number of vertices of the convex polygon describing the island. The <em>k</em><sup>th</sup> of the following <em>m</em> lines contains two integers <em>x'<sub>k</sub></em> and <em>y'<sub>k</sub></em> (−10<sup>9</sup> ≤ <em>x'<sub>k</sub></em>, <em>y'<sub>k</sub></em> ≤ 10<sup>9</sup>) – the coordinates of the <em>k</em><sup>th</sup> vertex of the polygon. The polygon’s vertices are given in the counter-clockwise direction and form a convex polygon. No two adjacent edges will be parallel.</p></section>
+<section data-kind="output"><p>You must output the required total number of boats that will receive one of the messages.</p></section>
+</section>
+</article>

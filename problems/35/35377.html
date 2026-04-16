@@ -1,0 +1,42 @@
+<article data-problem-id="35377" data-locale="en">
+<h1 data-kind="title">35377. Chess Solitaire</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Chess Solitaire is a version of chess meant to be played by a single person. Okay, you probably figured that out on your own, but the exact rules are as follows: given a board with 2 or more chess pieces, none of which are pawns, find a series of captures which result in a single piece left on the board. Any piece that is moved must capture another piece, so if there are initially $m$ pieces on the board, the solution involves $m-1$ moves. An example puzzle and its solution is shown in Figure 1 (which corresponds to Sample Input 1):</p>
+<p><img alt="" src="./assets/35377/1648fcea-21d0-4694-a87a-440b4aba8209"/></p>
+<p><strong>Figure 1</strong>: Chess solitaire problem and a solution.</p>
+<p>As a reminder, here are how the various chess pieces can capture other pieces:</p>
+<p><img alt="" src="./assets/35377/90ec44a6-ba69-4619-a9cf-91990ada66c8"/></p>
+<p><img alt="" src="./assets/35377/7ac3b1d1-6b7f-4f35-98dd-3db3dab416ee"/></p>
+<p>For this problem, you will be given a chess solitaire puzzle and output a series to solve that puzzle.</p></section>
+<section data-kind="input"><p>The input begins with a line $n$ $m$ where $n$ ($2 \leq n \leq 8$) is the number of rows and columns in the board, and $m$ ($2 \leq m \leq 10$) is the number of pieces in the problem. Following this are $m$ lines of the form $p$ $loc$, where $p$ is one of <code>'N', 'B', 'R', 'Q', 'K'</code> indicating knight, bishop, rook, queen and king, respectively, and $loc$ is a string of length 2 indicating the location of the piece on the board. The first character is an upper case letter indicating the row and the second character is an integer indicating the column (as shown in the figure above). All locations are valid and no two locations will be the same.</p></section>
+<section data-kind="output"><p>Output $m-1$ lines displaying the $m-1$ moves to solve the problem. Each line will be of the form $p$ $loc_1$ <code>-&gt;</code> $loc_2$ indicating a move of piece $p$ from location $loc_1$ to location $loc_2$. If there are multiple solutions, print the one which has a first move with the lexicographic lowest $loc_1$. If there is still a tie, print the one which has a first move with the lexicographic lowest $loc_2$. If there is still a tie, apply these rules to the second move, and so on.</p>
+<p>If there is no possible solution to the puzzle, output <code>No solution</code></p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5
+N E3
+Q C1
+R C2
+B C4
+R A3
+</pre>
+<pre data-kind="sample-output">Q: C1 -&gt; A3
+R: C2 -&gt; C4
+N: E3 -&gt; C4
+N: C4 -&gt; A3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 4
+Q D4
+Q B1
+Q C2
+K A3
+</pre>
+<pre data-kind="sample-output">No solution
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; East Central North America Regional &gt; 2025 East Central NA Regional Contest E번</p><ul><li>문제를 만든 사람: John Bonomo</li></ul></section>
+</article>

@@ -1,0 +1,55 @@
+<article data-problem-id="33131" data-locale="en">
+<h1 data-kind="title">33131. Mirror Maze</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are given a grid of $R$ rows (numbered from $1$ to $R$ from north to south) and $C$ columns (numbered from $1$ to $C$ from west to east). Every cell in this grid is a square of the same size. The cell located at row $r$ and column $c$ is denoted as $(r, c)$. Each cell can either be empty or have a mirror in one of the cell’s diagonals. Each mirror is represented by a line segment. The mirror is type $1$ if it is positioned diagonally from the southwest corner to the northeast corner of the cell, or type $2$ for the other diagonal.</p>
+<p>These mirrors follow the law of reflection, that is, the angle of reflection equals the angle of incidence. Formally, for type $1$ mirror, if a beam of light comes from the north, south, west, or east of the cell, then it will be reflected to the west, east, north, and south of the cell, respectively. Similarly, for type $2$ mirror, if a beam of light comes from the north, south, west, or east of the cell, then it will be reflected to the east, west, south, and north of the cell, respectively.</p>
+<p><img alt="" src="./assets/33131/45df20cd-6af7-4614-a0c6-abbac57a27ee"/></p>
+<p>You want to put a laser from outside the grid such that all mirrors are hit by the laser beam. There are $2 \cdot (R + C)$ possible locations to put the laser:</p>
+<ul>
+<li>from the north side of the grid at column $c$, for $1 ≤ c ≤ C$, shooting a laser beam to the south;</li>
+<li>from the south side of the grid at column $c$, for $1 ≤ c ≤ C$, shooting a laser beam to the north;</li>
+<li>from the east side of the grid at row $r$, for $1 ≤ r ≤ R$, shooting a laser beam to the west; and</li>
+<li>from the west side of the grid at row $r$, for $1 ≤ r ≤ R$, shooting a laser beam to the east.</li>
+</ul>
+<p><img alt="" src="./assets/33131/580bca29-16f8-4f13-88d4-6e193e6de139"/></p>
+<p>Determine all possible locations for the laser such that all mirrors are hit by the laser beam.</p></section>
+<section data-kind="input"><p>The first line consists of two integers $R$ $C$ ($1 ≤ R, C ≤ 200$).</p>
+<p>Each of the next $R$ lines consists of a string $S_r$ of length $C$. The $c$<sup>th</sup> character of string $S_r$ represents cell $(r, c)$. Each character can either be <code>.</code> if the cell is empty, <code>/</code> if the cell has type $1$ mirror, or <code>\</code> if the cell has type $2$ mirror. There is <strong>at least one</strong> mirror in the grid.</p></section>
+<section data-kind="output"><p>Output a single integer representing the number of possible locations for the laser such that all mirrors are hit by the laser beam. Denote this number as $k$.</p>
+<p>If $k &gt; 0$, then output $k$ space-separated strings representing the location of the laser. Each string consists of a character followed <strong>without any space</strong> by an integer. The character represents the side of the grid, which could be <code>N</code>, <code>S</code>, <code>E</code>, or <code>W</code> if you put the laser on the north, south, east, or west side of the grid, respectively. The integer represents the row/column number. You can output the strings in any order.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 4
+.//.
+.\\.
+.\/.
+....
+</pre>
+<pre data-kind="sample-output">2
+N3 W2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 6
+./..\.
+.\...\
+./../\
+......
+</pre>
+<pre data-kind="sample-output">2
+E3 S2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4 4
+....
+./\.
+.\/.
+....
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Jakarta &gt; The 2024 ICPC Asia Jakarta Regional Contest M번</p></section>
+</article>

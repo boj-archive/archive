@@ -1,0 +1,70 @@
+<article data-problem-id="2932" data-locale="ko">
+<h1 data-kind="title">2932. 표 회전</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 N×N 표를 만들었다. 표에는 1부터 N<sup>2</sup>까지의 수가 행 우선 순서(row-major order)에 따라 쓰여져 있다. 표가 수행할 수 있는 연산은 아래와 같이 두 가지이다.</p>
+<ol>
+<li>행을 회전시킨다 - 한 행을 골라 오른쪽으로 한 칸 회전시킨다. 마지막 열에 있던 수가 가장 첫 열에 오게 된다.</li>
+<li>열을 회전시킨다 - 한 열을 골라 아래로 한 칸 회전시킨다. 마지막 행에 있던 수가 갖아 첫 행에 오게 된다.</li>
+</ol>
+<p>상근이는 수 X를 (R,C)로 이동시키려고 한다. 이때, 상근이는 다음과 같은 과정을 거쳐서 수를 찾는다.</p>
+<ul>
+<li>X의 위치가 C열이 될 때 까지, X가 있는 행을 회전 시킨다.</li>
+<li>X의 위치가 R행이 될 때 까지, X가 있는 열을 회전시킨다.</li>
+</ul>
+<p>아래 그림은 6을 (3,4)에 이동시키는 방법이다.</p>
+<p><img alt="" src="./assets/2932/a834829a-0984-4293-9c53-1a2734abbaf6"/></p>
+<p>상근이는 숫자 K개를 이동시키려고 한다. 한 숫자를 이동시키고 난 후에, 바로 그 다음 숫자를 이동시키며, 다음 숫자를 이동시킬 때, 표에 들어있는 수를 처음 상태로 되돌리지 않는다. 숫자 K개를 이동시키는데 필요한 회전의 수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 표의 크기 N(2 ≤ N ≤ 10000)과 이동시키려고 하는 숫자의 수 K(1 ≤ K ≤ 1000)이 주어진다.</p>
+<p>다음 K개 줄에는 이동시키려고 하는 숫자 X와 위치 R, C가 주어진다. (1 ≤ X ≤ N<sup>2</sup>, 1 ≤ R,C ≤ N)</p>
+<p>항상 입력으로 주어진 순서대로 하나씩 이동시켜야 한다.</p></section>
+<section data-kind="output"><p>총 K개 줄에 각각의 숫자를 이동시키는데 필요한 회전의 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 1
+6 3 4
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 2
+6 3 4
+6 2 2
+</pre>
+<pre data-kind="sample-output">3
+5
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 3
+1 2 2
+2 2 2
+12 5 5
+</pre>
+<pre data-kind="sample-output">2
+5
+3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2009 &gt; Croatian Regional Competition in Informatics 2009 4번</p><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2009 &gt; Regional Competition - Seniors 3번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: corea</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">TABLICA</h1>
+<section data-kind="description"><p>Ivo has an N×N table. The table has the integers 1 through N<sup>2</sup> inscribed in row-major order. The following operations can be done on the table: </p>
+<ol>
+<li>Rotate a row – all cells in a single row are rotated right, so that the number in the last column moves to the first. </li>
+<li>Rotate a column – all cells in a single column are rotated down, so that the number in the last row moves to the first. </li>
+</ol>
+<p>Ivo occasionally feels the urge to move a number X to cell (R, C) and proceeds as follows: </p>
+<ul>
+<li>While X is not in column C, rotate the row it is in. </li>
+<li>While X is not in row R, rotate the column it is in. </li>
+</ul>
+<p>Here is an example of how to move number 6 to cell (3, 4), start from the initial configuration:</p>
+<p><img alt="" src="./assets/2932/a834829a-0984-4293-9c53-1a2734abbaf6"/></p>
+<p>Ivo wants to move K numbers one after another. Write a program that calculates the number of rotations needed.</p></section>
+<section data-kind="input"><p>The first line contains two integers N (2 ≤ N ≤ 10 000) and K (1 ≤ K ≤ 1000), the table dimension and the number of moves. </p>
+<p>Each of the following K lines contains three integers X (1 ≤ X ≤ N<sup>2</sup>), R and C (1 ≤ R, C ≤ N), the description of one move Ivo wants to make. Ivo does the moves in the order in which they are given. </p></section>
+<section data-kind="output"><p>Output K lines; for each move, output the number of rotations needed. </p></section>
+</section>
+</article>

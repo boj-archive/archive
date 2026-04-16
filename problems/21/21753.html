@@ -1,0 +1,206 @@
+<article data-problem-id="21753" data-locale="en">
+<h1 data-kind="title">21753. Треугольник Паскаля</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Треугольник Паскаля --- это бесконечный треугольник из чисел, который имеет следующий вид:</p>
+<table>
+<tbody>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td>2</td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td>3</td>
+<td> </td>
+<td>3</td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td>4</td>
+<td> </td>
+<td>6</td>
+<td> </td>
+<td>4</td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td>5</td>
+<td> </td>
+<td>10</td>
+<td> </td>
+<td>10</td>
+<td> </td>
+<td>5</td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td>6</td>
+<td> </td>
+<td>15</td>
+<td> </td>
+<td>20</td>
+<td> </td>
+<td>15</td>
+<td> </td>
+<td>6</td>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>1</td>
+<td> </td>
+<td>7</td>
+<td> </td>
+<td>21</td>
+<td> </td>
+<td>35</td>
+<td> </td>
+<td>35</td>
+<td> </td>
+<td>21</td>
+<td> </td>
+<td>7</td>
+<td> </td>
+<td>1</td>
+<td> </td>
+</tr>
+<tr>
+<td>...</td>
+<td> </td>
+<td>...</td>
+<td> </td>
+<td>...</td>
+<td> </td>
+<td>...</td>
+<td> </td>
+<td>...</td>
+<td> </td>
+<td>...</td>
+<td> </td>
+<td>...</td>
+<td> </td>
+<td>...</td>
+<td> </td>
+<td>...</td>
+</tr>
+</tbody>
+</table>
+<p>Строки треугольника Паскаля нумеруются с нуля, числа в каждой строке также нумеруются с нуля. Нулевая строка содержит единственное число --- единицу, а каждая следующая содержит на одно число больше, чем предыдущая. Нулевое и последнее число в каждой строке равны единице, а каждое из остальных равно сумме двух чисел предыдущей строки, расположенных над ним.</p>
+<p>Таким образом, $i$-ая строка содержит $i + 1$ число.  Если обозначить $j$-ый элемент $i$-ой строки как $a_{i,j}$, то выполняется равенство $a_{i,j} = a_{i - 1,j - 1} + a_{i-1,j}$. Заметим, что это равенство выполняется и для крайних элементов, если положить отсутствующие элементы предыдущей строки (элементы с номерами $-1$ и $i$) равными нулю.</p>
+<p>Коля хочет узнать, сколько нечетных чисел в $n$-ой строке треугольника Паскаля. Он начал рисовать треугольник, но очень скоро тот перестал помещаться на листочек. Тогда Коля решил сделать это с помощью компьютера. Помогите ему.</p></section>
+<section data-kind="input"><p>Во входном файле содержится число $n$ ($0 \le n \le 2 \cdot 10^9$).</p></section>
+<section data-kind="output"><p>Выходной файл должен содержать одно число --- количество нечетных чисел в $n$-ой строке треугольника Паскаля.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">0
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia High School Programming Contest &gt; Russia High School Programming Contest 2004 G번</p></section>
+</article>

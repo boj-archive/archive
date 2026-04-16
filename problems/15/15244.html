@@ -1,0 +1,62 @@
+<article data-problem-id="15244" data-locale="en">
+<h1 data-kind="title">15244. Debug</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Seán is trying to debug a piece of his code. First he creates an array of N integers and fills it with zeros. Then he repeatedly calls the following procedure which he has written in C++:</p>
+<pre>
+void something( int jump ) {
+ int i = 0;
+ while( i &lt; N ) {
+   seq[i] = seq[i] + 1;
+   i = i + jump;
+ }
+}</pre>
+<p>As you can see, this procedure increases by one all elements in the array whose indices are divisible by <code>jump</code>.</p>
+<p>Seán calls the procedure exactly K times, using the sequence X<sub>1</sub> X<sub>2</sub> X<sub>3</sub> ... X<sub>k</sub> as arguments.</p>
+<p>After this, Seán has a list of Q special parts of the array he needs to check to verify that his code is working as it should be. Each of this parts is defined by two numbers, L and R (L ≤ R) the left and right bound of the special part. To check the code, Seán must compute the sum of all elements of seq between and including L and R. In other words seq[L] + seq[L+1] + seq[L+2] + … + seq[R]. Since he needs to know the answer in advance in order to check it, he asked you to help him.</p></section>
+<section data-kind="input"><p>The first line of input contains two integers, N (1 ≤ N ≤ 10<sup>6</sup>), size of the array, and K (1 ≤ K ≤ 10<sup>6</sup>), number of calls to <code>something</code> Seán makes.The second line contains K integers: X<sub>1</sub> X<sub>2</sub> X<sub>3</sub> ... X<sub>k</sub> , arguments passed to the procedure. (1 ≤ X<sub>i</sub> &lt; N).</p>
+<p>Next line contains one integer Q (1 ≤ Q ≤ 10<sup>6</sup>), number of special parts of the array Seán needs to check.</p>
+<p>Next Q lines contain two integers each L<sub>i</sub> and R<sub>i</sub> (0 ≤ L<sub>i</sub> ≤ Ri &lt; N), bounds of each special part.</p></section>
+<section data-kind="output"><p>The output should contain exactly Q lines. The ith line should contain the sum of the elements seq[L<sub>i</sub>] + seq[L<sub>i</sub> +1] + seq[L<sub>i</sub> +2] + … + seq[R<sub>i</sub>].</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 4
+1 1 2 1
+3
+0 9
+2 6
+7 7
+</pre>
+<pre data-kind="sample-output">35
+18
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">11 3
+3 7 10
+3
+0 10
+2 6
+7 7
+</pre>
+<pre data-kind="sample-output">8
+2
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">1000000 6
+12 3 21 436 2 19
+2
+12 16124
+692 29021
+</pre>
+<pre data-kind="sample-output">16422
+28874
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Example 1 description: The procedure is called with arguments 1, 1, 2, 1. After that the array contains values {4, 3, 4, 3, 4, 3, 4, 3, 4, 3}. Sum of indices 2 to 6 (inclusive) is 4+3+4+3+4 = 18.</p>
+<p>Example 2 description: After the procedure calls, the array is {3, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1}.</p></section>
+<section data-kind="source"><p>Olympiad &gt; All-Ireland Programming Olympiad &gt; 2017 AIPO National Finals 7번</p></section>
+</article>

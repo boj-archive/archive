@@ -1,0 +1,48 @@
+<article data-problem-id="13951" data-locale="en">
+<h1 data-kind="title">13951. Geohash Grid</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Geohash is a procedure of coding map coordinates to scalar values for the purpose of efficient storage and querying of geographical data in databases. In this problem, a map is a 2<sup>n</sup> × 2<sup>n</sup> rectangular grid embedded in a standard coordinate system with the x coordinate growing rightwards and the y coordinate growing upwards. A map cell is a unit square aligned with the coordinate axes whose lower-left corner is a point with integer coordinates (x, y) such that 0 ≤ x, y &lt; 2<sup>n</sup> .</p>
+<p>There are a total of 2<sup>2n</sup> cells in a 2<sup>n</sup> × 2<sup>n</sup> map. Given a map cell c, its geohash h(c) is a 2n-bit nonnegative integer constructed bit by bit starting from the most significant bit by setting the viewport to the entire map and repeating the following two steps n times:</p>
+<ol>
+<li>We divide the viewport into two equal areas — the left half and the right half. If the cell c is in the left half, the next bit is 0, otherwise the next bit is 1. The new viewport is the area containing the cell c.</li>
+<li>We divide the viewport into two equal areas — the bottom half and the top half. If the cell c is in the bottom half the next bit is 0, otherwise the next bit is 1. The new viewport is the area containing the cell c.</li>
+</ol>
+<p>A geohash interval [a − b] is a set of cells whose geohash values are between a and b, both inclusive. Often, it is useful to approximate a map region with a set of geohash intervals. Given a set of cells C, and an integer t, an optimal t-approximation of C is a minimal-area region that contains C and can be described as an union of at most t geohash intervals. Formally, it is a set S of at most t geohash intervals such that:</p>
+<ul>
+<li>Each cell of C is contained in at least one interval in S.</li>
+<li>The total number of cells in the union of all intervals in S is minimal possible.</li>
+</ul>
+<p>You are given a map region C described as a set of cells in the interior of a polygon whose sides are aligned with the grid. You are also given q target integers t<sub>1</sub>, t<sub>2</sub>, . . . , t<sub>q</sub>. For each t<sub>k</sub> find the area of an optimal t<sub>k</sub> -approximation of C.</p></section>
+<section data-kind="input"><p>The first line contains an integer n (1 ≤ n ≤ 30) — the binary logarithm of the map dimensions.</p>
+<p>The following line contains an even integer m (4 ≤ m ≤ 200) — the number of vertices of the polygon. The k-th of the following m lines contains two integers x<sub>k</sub> and y<sub>k</sub> (0 ≤ x<sub>k</sub> , y<sub>k</sub> ≤ 2<sup>n</sup> ) — the coordinates of one vertex of the polygon. The vertices are given in the counterclockwise order. Each polygon side is either vertical or horizontal. You may assume that the polygon does not intersect or touch itself, or contains consecutive parallel sides.</p>
+<p>The following line contains an integer q (1 ≤ q ≤ 100 000) — the number of queries. The k-the of the following q lines contains a single integer t<sub>k</sub> (1 ≤ t<sub>k</sub> ≤ 10<sup>9</sup> ) — the k-th query.</p></section>
+<section data-kind="output"><p>The k-th line should contain the size of the optimal t<sub>k</sub> -approximation of the given region.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+8
+1 1
+5 1
+5 4
+3 4
+3 8
+0 8
+0 5
+1 5
+4
+2
+3
+5
+7
+</pre>
+<pre data-kind="sample-output">32
+30
+26
+24
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/13951/f5de1114-4b39-4c32-97ce-6d25e1b14c16.png"/></p>
+<p>In the example above, the intervals [3 − 29], [33 − 33] and [36 − 37] form an optimal 3-approximation of the given region. The total area of the union of the three intervals is 30.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2016 G번</p><p>Contest &gt; Open Cup &gt; 2016/2017 Season &gt; Stage 8: Grand Prix of Europe G번</p></section>
+</article>

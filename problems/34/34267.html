@@ -1,0 +1,102 @@
+<article data-problem-id="34267" data-locale="en">
+<h1 data-kind="title">34267. Entrapment</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="interactive"></span></header>
+<section data-kind="description"><p><em>Entrapment</em> is an asymmetric two-player game that is played on a $3\times 3$ square grid. The two players are called the Runner and the Trapper. The grid squares are numbered from $1$ to $9$ as depicted below:</p>
+<table>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>Before starting the game, the players agree on the number of rounds that the game will last, and on the starting state of the game board. Up to $8$ of the grid squares can be marked as <em>unavailable</em>. The players also choose who will be the Runner and who will be the Trapper. The Runner then secretly chooses a starting square from among those that are available (i.e., are not marked as unavailable) but does not tell the Trapper their choice.</p>
+<p>Each of the game rounds consists of the following steps, in order:</p>
+<ol>
+<li>The Trapper publicly chooses some subset of the available squares (the empty set is allowed) and asks the Runner, "Are you currently in any of these squares?"</li>
+<li>The Runner answers truthfully whether or not they are in any of the chosen squares.</li>
+<li>The Trapper publicly chooses exactly one available square. That square becomes unavailable for the rest of the game. (The Runner might currently reside in that square; if so, nothing special happens.)</li>
+<li>The Runner secretly moves from their current square to an available orthogonally-adjacent square. If no such square exists, the Runner announces that they are trapped and the Trapper wins the game.</li>
+</ol>
+<p>If the Runner has not been trapped by the end of the last round, they prove to the Trapper that they answered all questions truthfully by revealing their choice of starting square and the move that they made during each round. The Runner then wins the game.</p>
+<p>Because the Runner's initial choice of square is secret, as are all of their subsequent moves, the Runner is allowed to "cheat" by not truly committing to a square. At the end of the game, if the Runner can produce a choice of starting square and subsequent moves that do not result in being trapped and are consistent with the answers to the Trapper's questions during each round, that is enough for the Runner to win the game.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 6
+1 2 3 7 8 9
+
+
+
+Yes
+
+Free
+
+No
+
+Trapped
+</pre>
+<pre data-kind="sample-output">
+
+Trapper
+2
+4 5
+
+5
+
+0
+
+6
+
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 0
+
+7
+3 1 2 8 9 4 5
+
+5
+
+4
+4 6 7 8
+
+7
+
+
+</pre>
+<pre data-kind="sample-output">
+Runner
+
+
+Yes
+
+Free
+
+
+Yes
+
+Free
+5 4 1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><strong>Do not forget to flush the output stream after each line that you print</strong> and to cleanly exit after the interaction is done. Please also make sure that you follow the above interaction protocol exactly regarding what information to print on which line of output: for example, if the protocol requires you to print a list of space-separated integers on a single line, the judge <strong>will not</strong> accept each integer on its own line.</p>
+<p>If the judge receives invalid or unexpected input, it will print $-1$ and then immediately exit. Your program must detect this error report and cleanly exit in order to receive a Wrong Answer verdict. If your program blocks waiting for further interaction from the judge, or tries to interpret the $-1$ as a game move, you may receive a different rejected verdict (such as Time Limit Exceeded or Runtime Error) instead of Wrong Answer.</p>
+<p>You have been provided with a command-line tool for local testing. The tool has comments at the top to explain its use.</p></section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; North America Championship &gt; North America Championship 2025 C번</p><ul><li>문제를 만든 사람: Andy Nguyen</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

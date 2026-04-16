@@ -1,0 +1,57 @@
+<article data-problem-id="10068" data-locale="ko">
+<h1 data-kind="title">10068. 구슬이 서말이라도 꿰어야 보배</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>요즘 고려대학교에서 가장 유행하는 게임은 "구슬을 꿰어라" 이다. 게임 이름에서 알 수 있듯이 이 게임은 구슬과 실을 이용해서 한다. 실은 총 두 가지 색상이 있고, 빨간색과 파란색이다. 구슬은 1번부터 n번가지 번호가 매겨져 있다. 게임은 구슬 1개를 가지고 시작한다. 이제 다음과 같은 과정을 통해 새로운 구슬을 실을 이용해 추가할 수 있다.</p>
+<ul>
+<li>Append(w, v): 새로운 구슬 w를 이미 가지고 있는 구슬 v에 빨간 실을 이용해 연결한다.</li>
+<li>Insert(w, u, v): 새로운 구슬 w를 이미 빨간 실로 연결된 구슬 u와 v사이에 파란 실 두 개를 이용해 연결한다. 이때, u와 v를 연결하는 빨간 실은 제거해야 한다. 즉, 이미 존재하는 빨간 실 u - v가 새로운 파란 실 두 개 u - w, w - v로 교체된다.</li>
+</ul>
+<p>모든 실은 특정 길이를 가진다. 게임이 종료되었을 때, 최종 점수는 구슬을 연결하는 파란 실 길이의 합이다.</p>
+<p>게임이 모두 종료된 상태가 주어진다. 상태는 실이 연결하고 있는 두 구슬의 번호와 길이로 이루어져 있으며, 색상은 알 수 없다.</p>
+<p>문제에서 주어진 연결 상태를 만드는 방법은 여러 가지가 있다. 이때, 모든 방법 중에서 가장 큰 최종 점수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 구슬의 수 n이 주어진다. (1 ≤ n ≤ 200000) 구슬은 1번부터 n번가지 번호가 매겨져 있다. 다음 n-1개 줄에는 실의 정보 a<sub>i</sub>, b<sub>i</sub>, c<sub>i</sub>가 주어진다. (1 ≤ a<sub>i</sub> &lt; b<sub>i</sub> ≤ n, 1 ≤ c<sub>i</sub> ≤ 10000) a<sub>i</sub>와 b<sub>i</sub>는 실이 연결하는 구슬의 번호이고, c<sub>i</sub>는 길이이다.</p></section>
+<section data-kind="output"><p>가능한 점수 중에서 가장 큰 최종 점수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+1 2 10
+1 3 40
+1 4 15
+1 5 20
+</pre>
+<pre data-kind="sample-output">60
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>예제의 경우에 아래와 같이 연결하면, 60점을 얻을 수 있다. 시작은 3번 구슬로 시작한다.</p>
+<ul>
+<li>5와 3을 연결한다. (선의 길이는 상관없다)</li>
+<li>1을 3-5 사이에 넣는다. (길이 40, 20 선을 이용)</li>
+<li>2와 1을 길이가 10인 선을 이용해 연결한다.</li>
+<li>4와 1을 길이가 15인 선으로 연결한다.</li>
+</ul>
+<p>연결은 아래와 같아지고, 이 방법보다 더 큰 점수를 얻을 수 있는 방법은 없다.</p>
+<p><img alt="" src="./assets/10068/2e5a9d32-002c-4243-86c8-871e849d50c9.png"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2014 3번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: namnamseo</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Beads and wires</h1>
+<section data-kind="description"><p>A popular child game at the time of Leonardo was called Beads-and-wires. Not surprisingly, it was played with beads and wires. The wires are red or blue. The beads are numbered from 1 to n. The game starts with a single bead. From this moment on, new beads can be added using wires as follows.</p>
+<ul>
+<li>Append(w, v): a new bead w is attached to an existing bead v through a piece of red wire.</li>
+<li>Insert(w, u, v): a new bead w is inserted by substituting an already existing red wire connecting existing beads u and v, with two new blue wires by putting w between u and v; in other words, the existing red wire u − v is replaced by two new blue wires u − w and w − v.</li>
+</ul>
+<p>Every piece of wire (both blue or red) has a certain length. At the end of the game, what counts is the sum of lengths of blue wires only (the length of red wires doesn’t count): this is called the final score. You are given the final configuration reached by a beads-and-wire game, specifying how beads are connected to one another and providing also the length of each piece of wire, but omitting the color of the wires.</p>
+<p>You have to write a program that finds the maximal possible final score for that configuration. More precisely, among all the feasible beads-and-wire games that end with that configuration, you have to find one that has the maximum final score (sum of blue wire length) and you have to output that value.</p></section>
+<section data-kind="input"><p>First line contains positive integer n — number of beads, which are numbered from 1 to n. Next n − 1 lines contains 3 numbers each: a<sub>i</sub>, b<sub>i</sub> (1 ≤ a<sub>i</sub> &lt; b<sub>i</sub> ≤ n) and 1 ≤ c<sub>i</sub> ≤ 10000 — two beads connected by a piece of wire, and the length of that piece.</p></section>
+<section data-kind="output"><p>Output one integer – the maximum final score.</p></section>
+<section data-kind="hint"><p>For the first sample testcase, the final score of 60 can be obtained as follows: start with the single bead 3.</p>
+<ul>
+<li>append 5 to 3 (with a wire of arbitrary length).</li>
+<li>insert 1 on the wire 3 − 5 (using wires of length 40 and 20).</li>
+<li>append 2 to 1 with a wire of length 10.</li>
+<li>append 4 to 1 with a wire of length 15.</li>
+</ul>
+<p>The configuration obtained this way is shown in the first figure. It is possible to see that there is no way to obtain the same configuration (apart for the colors) with a larger final score.</p>
+<p><img alt="" src="./assets/10068/2e5a9d32-002c-4243-86c8-871e849d50c9.png"/></p></section>
+</section>
+</article>

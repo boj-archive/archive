@@ -1,0 +1,33 @@
+<article data-problem-id="2061" data-locale="ko">
+<h1 data-kind="title">2061. 좋은 암호</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span></header>
+<section data-kind="description"><p>암호화 방식 중에는 소수를 이용하는 것들이 많다. 보통은 매우 큰 두 개의 소수를 선택하고, 두 소수를 곱한 값을 암호화에서의 키로 사용하고는 한다. 이러한 방법이 좋은 이유는 일반적으로 매우 큰 수를 소인수분해 하는 것이 어렵기 때문이다.</p>
+<p>소수를 택할 때 큰 수를 택하면, 이 둘을 곱해서 얻어지는 키 값도 커지게 된다. 하지만 그 반대는 성립하지 않을 수도 있다. 즉, 키 값이 매우 큰 경우에도 이를 소인수분해 하는 것은 쉬울 수도 있다.</p>
+<p>따라서 암호문이 크랙되지 않도록 하기 위해서는, 키 값이 적절히 큰 수들의 곱으로 이루어져 있는지를 확인해야 할 필요가 있다. 키 값 K와 정수 L이 주어졌을 때, K를 인수분해 했을 때, 항상 L 이상의 값으로만 이루어져 있는지를 확인하고 싶다. 물론 인수분해 할 때 1로 나누는 경우는 고려하지 않는다.</p>
+<p>예를 들어 K=143인 경우, 이는 11과 13의 곱으로 이루어져 있다. 즉, 이를 인수분해 하는 방법은 11×13, 143의 두 가지 경우뿐이다. 따라서 L이 11일 경우에는 인수분해 했을 때 나온 수들이 모두 L 이상이므로 좋은 경우지만, L이 12이상일 경우에는 좋은 암호가 아니다.</p>
+<p>K와 L이 주어졌을 때, 좋은 암호인지 판단하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 두 정수 K, L이 주어진다.</p></section>
+<section data-kind="output"><p>좋은 암호인 경우에는 GOOD을 출력한다. 나쁜 암호일 경우에는 BAD를 출력하고, K의 가장 작은 (1 아닌) 인수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">143 11
+</pre>
+<pre data-kind="sample-output">GOOD
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">143 12
+</pre>
+<pre data-kind="sample-output">BAD 11
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Nordic Collegiate Programming Contest &gt; NCPC 2005 D번</p><ul><li>빠진 조건을 찾은 사람: vjerksen</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">The Embarrassed Cryptographer</h1>
+<section data-kind="description"><p><img alt="" src="./assets/2061/3b8ef034-94a8-4cdb-b097-3f337f61d6b5.png"/>The young and very promising cryptographer Odd Even has implemented the security module of a large system with thousands of users, which is now in use in his company. The cryptographic keys are created from the product of two primes, and are believed to be secure because there is no known method for factoring such a product effectively.</p>
+<p>What Odd Even did not think of, was that both factors in a key should be large, not just their product. It is now possible that some of the users of the system have weak keys. In a desperate attempt not to be ﬁred, Odd Even secretly goes through all the users keys, to check if they are strong enough. He uses his very poweful Atari, and is especially careful when checking his boss’ key.</p></section>
+<section data-kind="input"><p>The first line contains two integers 4 ≤ K ≤ 10<sup>100</sup> and 2 ≤ L ≤ 10<sup>6</sup>. K is the key itself, a product of two primes. L is the wanted minimum size of the factors in the key.</p></section>
+<section data-kind="output"><p>For number K, if one of its factors are strictly less than the required L, your program should output “BAD p”, where p is the smallest factor in K. Otherwise, it should output “GOOD”.</p></section>
+</section>
+</article>

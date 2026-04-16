@@ -1,0 +1,32 @@
+<article data-problem-id="26735" data-locale="pl">
+<h1 data-kind="title">26735. Rysowanie trójkątów</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>Bajtek postanowił narysować piramidę z trójkątów jak na poniższym rysunku:</p>
+<p><img alt="" src="./assets/26735/3f51d76e-3f1f-431b-beb0-ca9dbed669f2"/></p>
+<p>Piramida, którą chce narysować Bajtek składa się z N pięter. Na najniższym piętrze znajduje się 2N −1 trójkątów umieszczone na przemian czubkiem do góry i czubkiem na dół. Na każdym wyższym piętrze analogicznie umieszczane są trójkąty, ale na każdym poziomie o dwa trójkąty mniej. Powyższy rysunek przedstawia więc sytuację dla N = 3.</p>
+<p>Bajtek ma program, który pozwala mu rysować podobne rysunki na ekranie. W jednym punkcie na ekranie przyłożone jest pióro, które rysuje linie proste pod różnymi kątami. Program Bajtka przyjmuje komendy będące literami <code>A..F</code> – każda litera oznacza przesunięcie pióra w jednym z możliwych kierunków i narysowanie odcinka, zgodnie z poniższym diagramem:</p>
+<p><img alt="" src="./assets/26735/e68a3398-7fd5-4699-8494-b3211f5dd5c7"/></p>
+<p>Na przykład, ciąg komend <code>FBBBFBFBFBFBBBFBFBFB</code> spowoduje narysowanie łamanej takiej jak poniżej:</p>
+<p><img alt="" src="./assets/26735/807f9039-b466-43e6-bfed-e5f643c742ad"/></p>
+<p>Nowa wersja programu Bajtka pozwala przyjmować bardziej złożone komendy: oprócz liter możliwe są też cyfry, które oznaczają wielokrotne powtórzenie pewnego ciągu komend. Dokładniej:</p>
+<ul>
+<li>napis postaci kZ, gdzie k ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9} oraz Z ∈ {<code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, <code>F</code>} oznacza to samo, co ZZ...ZZ (k kopii litery Z);</li>
+<li>napis postaci k[S] gdzie k ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9}, a S jest pewnym napisem, oznacza SS...SS (k kopii napisu S); napis S może przy tym sam zawierać dalsze konstrukcje z cyframi.</li>
+</ul>
+<p>Na przykład <code>3[2A]</code> to <code>AAAAAA</code>, a łamaną z powyższego rysunku można więc osiągnąć również krótszymi napisami takimi jak <code>F3B3[FB]F3B3[FB]</code>, <code>2[F3BFBFBFB]</code> a nawet <code>2[F3B3[FB]]</code>. Zwróć uwagę, że napisy, w których k jest liczbą większą niż 9 (takie jak <code>10A</code> lub <code>58[AB]</code>) nie są dopuszczalne.</p>
+<p>Wróćmy do piramidy Bajtka z pierwszego rysunku. Bajtek chce ją zrealizować za pomocą ciągu komend dla swojego programu. Ma dodatkowy warunek: chciałby, żeby pióro nigdy nie rysowało dwukrotnie po tej samej linii (na skutek drobnego buga w programie linia jest wtedy minimalnie grubsza, co drażni poczucie estetyki Bajtka). Przykładowo, napis <code>2[FBD]</code> narusza tę zasadę – każda linia trójkąta będzie narysowana dwukrotnie. Drugim wymaganiem Bajtka jest, aby program miał nie więcej niż 150 000 znaków.</p>
+<p>Bajtek wynajął Ciebie do skonstruowania odpowiedniego ciągu komend. Napisz program, który dla danego N wypisze ciąg znaków generujący piramidę o wysokości N. Zakładamy, że pióro na początku znajduje się w lewym dolnym rogu piramidy. Jak to czasem bywa w projektach IT, możesz naruszyć wymagania klienta. To znaczy, że Twój program może dwukrotnie przejść po tej samej linii, albo (trochę) przekroczyć limit 150 000 znaków, ale będzie Cię to kosztowało – w tym wypadku, otrzymasz mniej punktów. Dokładne reguły punktacji podane są w sekcji „Ocenianie”.</p></section>
+<section data-kind="input"><p>W pierwszym (jedynym) wierszu wejścia znajduje się jedna liczba naturalna N (1 ≤ N ≤ 6 000), określająca liczbę poziomów piramidy, którą chce narysować Bajtek.</p></section>
+<section data-kind="output"><p>Twój program powinien wypisać na wyjście wejście do programu Bajtka – napis składający się jedynie ze znaków ze zbioru {<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, <code>6</code>, <code>7</code>, <code>8</code>, <code>9</code>, <code>[</code>, <code>]</code>, <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, <code>F</code>}. Po wprowadzeniu napisu do programu Bajtka powinna zostać narysowana piramida o N poziomach, rozpoczynając od lewego dolnego rogu. Długość wypisanego napisu nie może przekraczać 200 000. Aby jednak zdobyć maksymalną liczbę punktów za dany test, długość napisu nie może przekroczyć 150 000 znaków, a każda linia powinna zostać narysowana dokładnie raz.</p>
+<p>Zwróć uwagę, że nie jest konieczne wypisanie najkrótszego możliwego napisu, a jedynie zmieszczenie się w tym limicie. Jeżeli istnieje wiele możliwych rozwiązań, Twój program może wypisać dowolne z nich.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+</pre>
+<pre data-kind="sample-output">3F3BD2E2[AC]DFDBD
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Junior Polish Olympiad in Informatics &gt; JPOI 2022 &gt; Stage 3 5번</p></section>
+</article>

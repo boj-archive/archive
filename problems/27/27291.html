@@ -1,0 +1,105 @@
+<article data-problem-id="27291" data-locale="en">
+<h1 data-kind="title">27291. Grapevine</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Syrup the Turtle waters the huge Grapevine which snakes around town. The layout of the Grapevine can be best described as having $N$ leafy joints, which Syrup has numbered $1$ to $N$, connected by $N - 1$ branches also numbered $1$ to $N - 1$. Each branch $i$ directly connects two joints $A_i$ and $B_i$, and has a length of $W_i$. No two branches directly connect the same pair of joints, and as part of the single Grapevine, every joint is connected to every other either directly or indirectly by branches.</p>
+<p>With his sturdy hose and a little handiwork, Syrup is able to sway the growth of the Grapevine as he deems fit. In particular, he can <strong>soak</strong> a joint of the vine - causing it to immediately sprout a single giant grape if it was empty, or instead dislodging the grape there if one was present.</p>
+<p>He can also <strong>anneal</strong> a branch with water, extending or shortening it to a new length $w_i$ by spraying at the right pressure and angle. To make sure things are on track, Syrup will periodically stand atop an elevated joint and <strong>seek</strong> for the closest grape. The distance from such a joint to a grape is defined by the shortest path starting from said joint, traversing a number of branches (or none at all), and ending at the grape’s own joint.</p>
+<p>Right now, the Grapevine has no grapes attached after the last passing storm. Syrup has his watering agenda of $Q$ actions planned out for the week and is about to begin spraying; but first, he needs to know what distances to expect when he <strong>seeks</strong> for grapes along the way. Given Syrup’s watering plans, your task is to find for each planned <strong>seek</strong> the distance from the specified joint to the nearest grape.</p></section>
+<section data-kind="input"><p>Your program must read from standard input.</p>
+<p>The first line contains two integers, $N$ and $Q$.</p>
+<p>$N - 1$ lines will follow. The $i$<sup>th</sup> line contains three integers, $A_i$, $B_i$, and $W_i$, describing a single branch.</p>
+<p>$Q$ lines will follow, each representing an action by Syrup.</p>
+<ul>
+<li>If the first integer of the line is $1$, it represents a <strong>seek</strong> and $1$ integer $q_i$ will follow. This means that you are to determine the distance between joint $q_i$ and the nearest joint with a grape, and output this distance. If there are no grapes on the Grapevine, output $-1$ instead.</li>
+<li>If the first integer of the line is $2$, it represents a <strong>soak</strong> and $1$ integer $u_i$ will follow. This means that joint $u_i$ is soaked and grows a grape or has its grape dislodged.</li>
+<li>If the first integer of the line is $3$, it represents an <strong>anneal</strong> and $3$ integers $a_i$, $b_i$, and $w_i$ will follow. This means that the length of the branch between joints $a_i$ and $b_i$ has had its length changed to $w_i$. It is guaranteed that a branch between joints $a_i$ and $b_i$ exists.</li>
+</ul></section>
+<section data-kind="output"><p>Your program must print to standard output.</p>
+<p>For each <strong>seek</strong> action, output one line with a single integer, the distance to the closest grape, or $-1$ if no grapes are present.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 ≤ N ≤ 100\,000$</li>
+<li>$1 ≤ Q ≤ 100\,000$</li>
+<li>$1 ≤ A_i \ne B_i ≤ N$</li>
+<li>$0 ≤ W_i ≤ 10^9$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 11
+1 2 2
+2 3 4
+5 6 1
+5 3 6
+3 7 6
+2 4 9
+2 6
+2 4
+2 7
+1 1
+3 2 3 0
+1 1
+3 6 5 0
+1 1
+3 3 5 0
+3 2 4 0
+1 1
+</pre>
+<pre data-kind="sample-output">11
+8
+8
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6 11
+1 2 3
+1 3 4
+2 4 1
+2 5 4
+3 6 6
+2 3
+1 2
+2 4
+3 1 3 2
+1 1
+2 3
+3 2 1 2
+2 4
+1 3
+2 2
+1 3
+</pre>
+<pre data-kind="sample-output">7
+2
+-1
+4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7 8
+1 2 2
+2 3 3
+3 6 2
+4 6 1
+5 6 4
+6 7 3
+2 3
+1 4
+2 3
+2 5
+1 1
+3 6 7 4
+1 5
+1 7
+</pre>
+<pre data-kind="sample-output">3
+11
+0
+8
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (Singapore) &gt; NOI 2022 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

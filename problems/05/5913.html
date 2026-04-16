@@ -1,0 +1,95 @@
+<article data-problem-id="5913" data-locale="ko">
+<h1 data-kind="title">5913. 준규와 사과</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>대학교를 졸업한 준규는 농부의 꿈을 이루기 위해서 가로 5m, 세로 5m 크기의 땅을 구입했다. 준규는 땅을 가로 1m, 세로 1m 크기로 구역을 나누었다. 가장 왼쪽 위 칸은 (1,1)이고 가장 오른쪽 아래 칸은 (5,5)이다. 준규의 땅을 아래 그림과 같이 나타낼 수 있다.</p>
+<pre>
+(1,1) (1,2) (1,3) (1,4) (1,5)
+(2,1) (2,2) (2,3) (2,4) (2,5)
+(3,1) (3,2) (3,3) (3,4) (3,5)
+(4,1) (4,2) (4,3) (4,4) (4,5)
+(5,1) (5,2) (5,3) (5,4) (5,5)</pre>
+<p>구역 K개를 제외한 각각의 구역에는 사과 나무가 하나씩 심어져 있다. K개 구역에는 거대한 돌이 있기 때문에 사과 나무가 심어져 있지 않다.</p>
+<p>사과를 수확하는 일은 매우 귀찮은 일이다. 따라서, 준규는 친구 해빈이와 함께 재밌는 방법으로 수확을 하려고 한다.</p>
+<p>준규는 (1,1)에서 사과를 수확하기 시작하고, 해빈이는 (5,5)에서 시작한다. (1,1)과 (5,5)에는 항상 사과 나무가 심어져 있다.</p>
+<p>사과 나무 하나에 있는 모든 사과를 수확하는데 걸리는 시간은 항상 30분이다. 준규와 해빈이가 현재 있는 칸의 사과 나무에서 사과를 모두 수확하면, 인접한 칸 중 사과 나무가 있는 칸으로 이동한다. 이동하는데 걸리는 시간도 30분이다.</p>
+<p>준규와 해빈이는 준규의 땅에 있는 모든 사과를 수확할 것이고, 마지막에는 같은 칸에서 만나려고 한다. 이때, 이렇게 사과를 수확하는 방법의 수를 구하는 프로그램을 작성하시오.</p>
+<p>두 사람은 항상 사과가 있는 칸으로만 이동하며, 이미 수확을 마친 사과 나무가 있는 칸으로는 이동하지 않는다. 또, 마지막을 제외하고 같은 칸에서 만날 수는 없다.</p></section>
+<section data-kind="input"><p>첫째 줄에 K가 주어진다. 둘째 줄부터 K (0 ≤ K ≤ 22, K는 짝수)개 줄에는 사과 나무가 없는 칸의 위치 (i,j)가 주어진다.</p></section>
+<section data-kind="output"><p>문제에서 주어진 방법대로 사과를 모두 수확하는 방법의 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+3 2
+3 3
+3 4
+3 1
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>입력으로 주어진 상황을 그림으로 그리면 아래와 같다. 점(.)은 사과 나무가 있는 칸, x는 없는 칸을 나타내며, j는 준규의 위치, h는 해빈이의 위치이다.</p>
+<pre>
+j  .  .  .  .
+
+.  .  .  .  .
+
+x  x  x  x  .
+
+.  .  .  .  .
+
+.  .  .  .  h
+</pre>
+<p>문제의 조건을 지키면서 사과를 모두 수확하는 방법은 한가지이며, 아래와 같다.</p>
+<pre>
+j  j--j  j--j
+|  |  |  |  |
+j--j  j--j  j
+            |
+x  x  x  x j/h
+            |
+h--h--h--h--h
+|
+h--h--h--h--h
+</pre></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2011-2012 Season &gt; USACO January 2012 Contest &gt; Bronze 3번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>빠진 조건을 찾은 사람: jamescsi</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Grazing Patterns</h1>
+<section data-kind="description"><p>Due to recent budget cuts, FJ has downsized his farm so that the grazing area for his cows is only a 5 meter by 5 meter square field!  The field is laid out like a 5x5 grid of 1 meter by 1 meter squares, with (1,1) being the location of the upper-left square, and (5,5) being the location of the lower-right square:</p>
+<pre>
+(1,1) (1,2) (1,3) (1,4) (1,5)
+(2,1) (2,2) (2,3) (2,4) (2,5)
+(3,1) (3,2) (3,3) (3,4) (3,5)
+(4,1) (4,2) (4,3) (4,4) (4,5)
+(5,1) (5,2) (5,3) (5,4) (5,5)</pre>
+<p>Every square in this grid is filled with delicious grass, except for K barren squares (0 &lt;= K &lt;= 22, K even), which have no grass.  Bessie the cow starts grazing in square (1,1), which is always filled with grass, and Mildred the cow starts grazing in square (5,5), which also is always filled with grass.  </p>
+<p>Each half-hour, Bessie and Mildred finish eating all the grass in their respective squares and each both move to adjacent grassy squares (north, south, east, or west).  They want to consume all the grassy squares and end up in exactly the same final location.  Please compute the number of different ways this can happen.  Bessie and Mildred always move onto grassy squares, and they never both move onto the same square unless that is the very last grassy square remaining.</p></section>
+<section data-kind="input"><p>* Line 1: The integer K.</p>
+<p>* Lines 2..1+K: Each line contains the location (i,j) of a non-grassy square by listing the two space-separated integers i and j.</p></section>
+<section data-kind="output"><p>* Line 1: The number of different possible ways Bessie and Mildred can walk across the field to eat all the grass and end up in the same final location.</p></section>
+<section data-kind="hint"><p>The initial grid looks like this (where . denotes a grassy square, x denotes a non-grassy square, b indicates the starting location of Bessie, and m indicates the starting location of Mildred):</p>
+<pre>
+j  .  .  .  .
+
+.  .  .  .  .
+
+x  x  x  x  .
+
+.  .  .  .  .
+
+.  .  .  .  h
+</pre>
+<p>There is only one possible solution, with Bessie and Mildred meeting at square (3,5):</p>
+<pre>
+j  j--j  j--j
+|  |  |  |  |
+j--j  j--j  j
+            |
+x  x  x  x j/h
+            |
+h--h--h--h--h
+|
+h--h--h--h--h<span>
+</span></pre></section>
+</section>
+</article>

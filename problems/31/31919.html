@@ -1,0 +1,61 @@
+<article data-problem-id="31919" data-locale="en">
+<h1 data-kind="title">31919. Bfs</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The kids from 402 heard the bell and quickly went outside to play. Seeing a big pole in the middle of the field they thought of the following game. Initially they split in groups of girls and boys (there are mm girls and 𝑛n boys) and then they position themselves somewhere on the field.</p>
+<p>Initially the pole is completely vertical (has tilt $0$). Each player has certain force ($B_i$ is the force of the $i$th boy, $F_i$ is the force of the $i$th girl). The game goes like this: at each step, either the boy or the girl closest to the pole (with the smallest index) throws a ball to the pole, after which he/she leaves the game. A boy's throw tilts the pole to the right, while a girl's throw tilts the pole to the left. The tilt of the pole changes with a value equal to the player's force.</p>
+<p>In order to make sure the game doesn't end disastrously, the pole is not allowed to be tilted (in either direction) more than $S$. The kids are wondering if they can find an order of throws such that this condition is respected.</p>
+<p>To make things more interesting, their teacher chooses $Q$ moments when she swaps the order of two consecutive boys or girls. All the swaps are persistent.</p>
+<p>You should help the kids decide if there is a valid order of throws after each swap.</p></section>
+<section data-kind="input"><p>The first line contains three integers $n$, $m$ and $S$.</p>
+<p>The second line contains $n$ integers representing the force values of the boys.</p>
+<p>The third line contains $m$ integers representing the force values of the girls.</p>
+<p>The fourth line contains a single integer $Q$.</p>
+<p>Each of the next $Q$ lines is of the form $[B|F]\ x\ y$, where $[B|F]$ represents the group of the swap ($B$ stands for the boys' group, $F$ for the girls' group), while $x$ and $y$ are the swapped positions.</p></section>
+<section data-kind="output"><p>Output $Q$ lines, each containing $1$ if the game can be successful, or $0$ otherwise.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1≤n,m,Q≤10^5$</li>
+<li>$1≤S≤10^9$</li>
+<li>$0≤B_i,F_i≤10^9$</li>
+<li>For every swap $|x−y|=1$</li>
+<li><strong>It is guaranteed that before the first swap the game is successful</strong></li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 3 30000
+15000 15000 60000 30000 29805 56555
+60000 60000 57187
+14
+B 2 3
+B 2 3
+B 2 3
+B 2 3
+F 2 3
+F 2 3
+B 2 3
+B 2 3
+B 3 4
+B 3 4
+B 2 3
+B 2 3
+F 2 3
+F 2 3
+</pre>
+<pre data-kind="sample-output">0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Romanian IOI Selection &gt; Romanian IOI 2017 Selection #3 1번</p></section>
+</article>

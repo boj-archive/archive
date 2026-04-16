@@ -1,0 +1,36 @@
+<article data-problem-id="19809" data-locale="en">
+<h1 data-kind="title">19809. Hide-and-Seek for Robots</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mike is creating robots that would play hide-and-seek game. The game of hide-and-seek for robots will take place on a rectangular grid that has the size of $m \times n$, some of its cells are occupied with robots.</p>
+<p>Each robot looks in one of the four directions: upwards, downwards, to the left, or to the right. Each robot has its view area. Consider a robot that looks downwards. His view area contains one cell in the following row, three cells in the row next to the following, five in the next row, etc. The $k$-th row has a segment of $2k - 1$ cells in the robot's view area, its center is in the same column as the robot.</p>
+<p>The view areas of the robots looking to the right, upwards and to the left are defined analogously.</p>
+<p><img alt="" src="./assets/19809/30376e97-070b-4ff8-a690-37c42d4f31b2"/></p>
+<p>The robot $A$ sees the robot $B$ if the cell where the robot $B$ is located at is in the view area of the robot $A$. In order to start the hide-and-seek game for robots there must be no pair of robots on the playfield that both see another one from the pair. That is, for each pair $A$, $B$ of robots at least one of two conditions must be satisfied: $A$ is not in the view area of the robot $B$, or $B$ is not in the view area of the robot $A$.</p>
+<p>In one step Mike can turn any robot 90 degrees clockwise or counterclockwise. This operation changes the direction the robot is looking correspondingly. He would like to start the game as soon as possible, so he wants to make the minimum number of steps to get the configuration that allows to start the game.</p>
+<p>Help him find such configuration. It can be proved that for any initial configuration of robots such configuration exists.</p></section>
+<section data-kind="input"><p>The first line of input contains two integers $m$ and $n$, the number of rows and the number of columns of the grid ($1 \le n, m \le 2\,000$).</p>
+<p>The following $m$ lines contain $n$ characters each, each character is one of '<code>U</code>', '<code>D</code>', '<code>L</code>', '<code>R</code>', or '<code>.</code>'. The character '<code>U</code>' denotes the robot that looks upwards, the character '<code>D</code>' --- the one that looks downwards, the character '<code>L</code>' --- the one that looks to the left, the character '<code>R</code>' --- the one that looks to the right, the character '<code>.</code>' means that this cell doesn't contain a robot.</p></section>
+<section data-kind="output"><p>Output $m$ lines, each must contain $n$ characters  --- the configuration that allows to start the game. The configuration must be obtained from the one given in input by minimum number of steps. If there are several possible answers, you can output any one.</p>
+<p>Note that Mike can only turn robots, he cannot remove them nor add them to the play field. So the robots in the output must be exactly at the same positions as in the input.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3
+RDL
+.U.
+</pre>
+<pre data-kind="sample-output">UDL
+.R.
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 2
+..
+..
+</pre>
+<pre data-kind="sample-output">..
+..
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia Team High School Programming Contest &gt; Russia Team High School Programming Contest 2019 E번</p></section>
+</article>

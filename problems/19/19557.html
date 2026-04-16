@@ -1,0 +1,78 @@
+<article data-problem-id="19557" data-locale="en">
+<h1 data-kind="title">19557. Mixture</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Serge, the chef of the famous restaurant “Salt, Pepper &amp; Garlic” is trying to obtain his first Michelin star. He has been informed that a secret expert plans to visit his restaurant this evening.</p>
+<p>Even though the expert’s name hasn’t been disclosed, Serge is certain he knows which dish from the menu will be ordered as well as what the taste preferences of the expert are. Namely, the expert requires an extremely precise proportion of salt, pepper and garlic powder in his dish.</p>
+<p>Serge keeps a set of bottles with mixtures of salt, pepper and garlic powder on a special shelf in the kitchen. For each bottle, he knows the exact amount of each of the ingredients in kilograms. Serge can combine any number of bottled mixtures (or just use one of them directly) to get a mixture of particular proportions needed for a certain dish.</p>
+<p>Luckily, the absolute amount of a mixture that needs to be added to a dish is so small that you can assume that the amounts in the bottles will always be sufficient. However, the numeric values describing the proportions may be quite large.</p>
+<p>Serge would like to know whether it is possible to obtain the expert’s favourite mixture from the available bottles, and if so—what is the smallest possible number of bottles needed to achieve that.</p>
+<p>Furthermore, the set of bottles on the shelf may change over time as Serge receives new ones or lends his to other chefs. So he would like to answer this question after each such change.</p>
+<p>For example, assume that expert’s favorite mixture is 1 : 1 : 1 and there are three bottles of mixtures on the shelf (Table 1):<span> </span></p>
+<table>
+<thead>
+<tr>
+<th rowspan="2">Mixture</th>
+<th colspan="3">The amount of an ingredient in a bottle, kg</th>
+</tr>
+<tr>
+<th>Salt</th>
+<th>Pepper</th>
+<th>Garlic powder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>10</td>
+<td>20</td>
+<td>30</td>
+</tr>
+<tr>
+<td>2</td>
+<td>300</td>
+<td>200</td>
+<td>100</td>
+</tr>
+<tr>
+<td>3</td>
+<td>12</td>
+<td>15</td>
+<td>27</td>
+</tr>
+</tbody>
+</table>
+<p>Table 1: Bottles on the shelf</p>
+<p>To obtain the desired mixture it is enough to use an equivalent amount of mixtures from bottles 1 and 2. If bottle 2 is removed, then it is no longer possible to obtain it.</p>
+<p>Write a program that helps Serge to solve this task!</p></section>
+<section data-kind="input"><p>The first row contains three non-negative integers S<sub>f</sub>, P<sub>f</sub> and G<sub>f</sub> (0 ≤ S<sub>f</sub>, P<sub>f</sub>, G<sub>f</sub>; 0 &lt; S<sub>f</sub> + P<sub>f</sub> + G<sub>f</sub> ≤ 10<sup>6</sup>) describing the amount of salt, pepper and garlic powder in the expert’s favourite mixture. For any real α &gt; 0, (αS<sub>f</sub>, αP<sub>f</sub>, αG<sub>f</sub>) also is an expert’s favourite mixture. In the second row, there is a positive integer N (number of changes on the shelf, N ≤ 100 000). You should assume that initially the shelf is empty. Each of the next N rows describes a single change on the shelf:</p>
+<ul>
+<li>If a new bottle is added, the row contains capital letter A followed by three non-negative integers S<sub>i</sub>, P<sub>i</sub> and G<sub>i</sub> (0 ≤ S<sub>i</sub>, P<sub>i</sub>, G<sub>i</sub>; 0 &lt; S<sub>i</sub>+P<sub>i</sub>+G<sub>i</sub> ≤ 10<sup>6</sup>) describing the amount of salt, pepper and garlic powder in the added bottle. Added bottles are numbered consecutively by unique integers starting from 1, that is, the i-th bottle corresponds to the i-th added bottle in the input data.</li>
+<li>If a particular bottle is removed from the shelf, the row contains capital letter R followed by the integer — the bottle number r<sub>i</sub>. All values r<sub>i</sub> in the removals are unique, r<sub>i</sub> never exceeds total number of bottles added thus far.</li>
+</ul></section>
+<section data-kind="output"><p>Output N rows. The j-th row (1 ≤ j ≤ N) should contain the number x<sub>j</sub>, the smallest number of bottles needed to prepare a mixture with the expert’s favourite proportions of salt, pepper and garlic powder using the bottles available after the first j changes on the shelf, or 0 if it is not possible.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 2 3
+6
+A 5 6 7
+A 3 10 17
+R 1
+A 15 18 21
+A 5 10 15
+R 3
+</pre>
+<pre data-kind="sample-output">0
+2
+0
+2
+1
+1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Pay attention that bottles 1 and 3 contain the same proportions of salt, pepper and garlic powder.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2020 B번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

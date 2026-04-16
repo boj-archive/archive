@@ -1,0 +1,43 @@
+<article data-problem-id="6613" data-locale="ko">
+<h1 data-kind="title">6613. 버그잡는 꿍</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/6613/ab57d80d-640b-4e61-bc8c-3bd6fa0aea68.png"/> 모든 버그(bug)가 벌레라는 뜻은 아니다. 개발자에게 악몽인 버그도 있다. 이 버그는 바로 여러분이 아는 "니가 짠 프로그램에서 버그 발견됐다 ㅋ" 라고 말할 때 쓰는 버그다. 말 안해도 알겠지만 버그는 없애도 나오고 없애도 나온다. 젠장...</p>
+<p>그래서 최근 "버그잡는 꿍" 이라고 불리는 꽤나 유용한 계획이 나타났다. 이 프로그램은 여러분의 소스에 있는 모든 버그를 찾아서 제거할 수 있다. 그래서 여러분은 소스코드에 나타난 모든 버그를 제거하는 프로그램인 "버그잡는 꿍" 프로그램을 만들어야 한다.</p></section>
+<section data-kind="input"><p>입력은 몇 개의 테스트케이스로 이루어진다. 각 테스트 케이스는 T (0 ≤ T ≤ 100 000)를 포함하는 하나의 정수, 하나의 공백, 그리고 버그를 뜻하는 문자열 B로 시작한다.</p>
+<p>다음 T줄에는 버그를 없애야 할 소스코드가 주어진다. 모든 버그는 대소문자가 구분되는 문자열 B에 의해 나타내어진다.</p>
+<p>입력의 각 줄의 길이는 0~2,000,000 글자이며 버그를 나타내는 문자열 B는 1~1000개의 영어 대문자로 이루어져있다.</p></section>
+<section data-kind="output"><p>소스코드의 각 줄마다, B가 더 이상 등장하지 않을 때까지 맨 처음 등장하는 B를 반복해서 지운 결과를 출력한다.</p>
+<p>출력 결과에는 절대 어떠한 버그도 나타나서는 안되며 그 외의, 공백을 포함한 모든 것들은 반드시 그대로 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 BUG
+print &quot;No bugs here...&quot;
+
+void hello() {
+BUGBUG
+  printfBUG(&quot;Hello, world!\n&quot;);
+}
+
+1 ERR
+wriERRERRtelERRn(&quot;Hello E-R-R&quot;);
+</pre>
+<pre data-kind="sample-output">print &quot;No bugs here...&quot;
+
+void hello() {
+
+  printf(&quot;Hello, world!\n&quot;);
+}
+
+writeln(&quot;Hello E-R-R&quot;);</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2012 B번</p><ul><li>문제를 번역한 사람: seok9311</li><li>잘못된 번역을 찾은 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Software Bugs</h1>
+<section data-kind="description"><p><img alt="" src="./assets/6613/ab57d80d-640b-4e61-bc8c-3bd6fa0aea68.png"/>Not all bugs are insects. There are also certain kinds of bugs that may become a real nightmare for software developers. You definitely know the situation when a user calls to say “Hey, I’ve found a bug in your program.” Once you have located and removed the bug, another one appears immediately. It is a hard and never-ending process.</p>
+<p>Recently, there appeared a promising open-source initiative called the Bug Preprocessor. The preprocessor is a program able to find all bugs in your source code and mark them, so they are relatively easy to remove. Your task is to write a program that will remove all marked bugs from the preprocessed source code.</p></section>
+<section data-kind="input"><p>The input contains several test cases. Each test case starts with a line containing one integer number T (0 ≤ T ≤ 100 000), one space and a string B used by the preprocessor to mark all bugs. The next T lines then contain the preprocessed source code. All bugs are represented by a case-sensitive string B.</p>
+<p>Each line of the input will be between 0 and 2 000 000 characters long. The bug marker B consists of at least 1 and at most 1000 uppercase letters (“A” through “Z”).</p></section>
+<section data-kind="output"><p>Your program must remove all of the bugs and produce the same result as if the first occurrence of B on each line was removed repeatedly, until there is no other existing occurrence of B. Nothing else may be removed, not even spaces.</p></section>
+</section>
+</article>

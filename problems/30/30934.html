@@ -1,0 +1,51 @@
+<article data-problem-id="30934" data-locale="en">
+<h1 data-kind="title">30934. Fortune Telling</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s" data-extra="추가 시간 없음"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Your fortune is to be told by a famous fortune teller. She has a number of tarot cards and a six-sided die. Using the die, she will choose one card as follows and that card shall tell your future.</p>
+<p>Initially, the cards are lined up in a row from left to right. The die is thrown showing up one of the numbers from one through six with equal probability. When $x$ is the number the die shows up, the $x$-th card from the left and every sixth card following it, i.e., the $(x + 6k)$-th cards for $k = 0, 1, 2, \dots$, are removed and then remaining cards are slid left to eliminate the gaps. Note that if the number of cards remaining is less than $x$, no cards are removed. This removing and sliding procedure is repeated until only one card remains.</p>
+<p>Figure G.1 illustrates how cards are removed and slid when the die shows up two.</p>
+<p><img alt="" src="./assets/30934/14de2a73-6189-41b3-8571-80ac83715065"/></p>
+<p>Figure G.1. Removing and sliding cards</p>
+<p>You are given the number of initial tarot cards. For each card initially placed, compute the probability that the card will remain in the end.</p></section>
+<section data-kind="input"><p>The input is a single line containing an integer $n$, indicating the number of tarot cards, which is between $2$ and $3 \times 10^5$, inclusive.</p></section>
+<section data-kind="output"><p>Output $n$ lines, the $i$-th of which should be an integer that is determined, as follows, by the probability of the $i$-th card from the left to remain in the end.</p>
+<p>It can be proved that the probability is represented as an irreducible fraction $a/b$, where $b$ is not divisible by a prime number $998\, 244\, 353 = 2^{23} \times 7 \times 17 + 1$. There exists a unique integer $c$ such that $bc \equiv a \pmod {998\, 244\, 353}$ and $0 ≤ c &lt; 998\, 244\, 353$. What should be output is this integer $c$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+</pre>
+<pre data-kind="sample-output">332748118
+332748118
+332748118
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7
+</pre>
+<pre data-kind="sample-output">305019108
+876236710
+876236710
+876236710
+876236710
+876236710
+305019108
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">8
+</pre>
+<pre data-kind="sample-output">64701023
+112764640
+160828257
+160828257
+160828257
+160828257
+112764640
+64701023
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>For Sample Input 1, the probabilities to remain in the end for all the cards are equal, that are $1/3$.</p>
+<p>For Sample Input 2, let us consider the probability of the leftmost card to remain in the end. To make this happen, the first number the die shows up should not be one. After getting a number other than one, six cards will remain. Each of these six cards will remain in the end with the same probability. From this observation, the probability of the leftmost card to remain in the end is computed as $(5/6) \times (1/6) = 5/36$. The same argument holds for the rightmost card. As for the rest of the cards, the probabilities are equal, and they are $(1 - 2 \times 5/36)/5 = 13/90$.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; ICPC 2023 Asia Yokohama Regional G번</p></section>
+</article>

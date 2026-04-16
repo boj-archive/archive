@@ -1,0 +1,43 @@
+<article data-problem-id="29027" data-locale="en">
+<h1 data-kind="title">29027. Игрек и скобочное дерево</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Все знают, что Игрек самый умный в фиксик в школе. Он, как и мы с вами, любит решать сложные задачки. Недавно он заинтересовался деревьями, а конкретно <em>cкобочными деревьями</em>, но они не так просты, как ему показалось сначала. Вот одна из задачек, которые он не смог решить.</p>
+<p><em>Скобочное дерево</em> --- это такое подвешенное дерево, в каждой вершине которого записана открывающая или закрывающая скобка, дети каждой вершины упорядочены, и каждый ребенок является скобочным деревом.</p>
+<p>Обозначим корень скобочного дерева $T$ как $root_T$. За $a_v$ обозначим скобку, которая записана в вершине $v$.</p>
+<p>Введем также отношение <em>эквивалентности</em> двух <em>скобочных деревьев</em>: два <em>скобочных дерева</em> $A$ и $B$ являются <em>эквивалентными</em>, если скобки, записанные в $root_A$ и $root_B$ равны, количество детей $root_A$ и $root_B$ одинаково и, наконец, $i$-й ребенок $root_A$ <em>эквивалентен</em> $i$-му ребенку $root_B$.</p>
+<p>Введем рекурсивную функцию $f(v)$ от вершины скобочного дерева, которая будет вычисляться следующим образом:</p>
+<ul>
+<li>$f(v)=$
+	<ul>
+<li>$a_v$, если $v$ лист</li>
+<li>$f(c_1) + f(c_2) + \dots + f(c_k) + a_v$, где $c_i$ --- дети вершины $v$ в упорядоченном порядке</li>
+</ul>
+</li>
+</ul>
+<p>Результатом этой функции является строка из открывающих и закрывающих скобок.</p>
+<p>Сколько существует различных <em>скобочных деревьев</em> $T$, таких что $f(root_T)$ является правильной скобочной последовательностью с $n$ открывающими скобками?</p>
+<p>А вы сможете помочь Игреку с этой задачкой?</p></section>
+<section data-kind="input"><p>В первой строке дано натуральное число $n$ ($1 \le n \le 10^5$) --- количество открывающих скобок в скобочной последовательности, полученной в результате применения функции $f$.</p></section>
+<section data-kind="output"><p>В единственной строке выведите ответ на задачу по модулю $10^9+7$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3
+</pre>
+<pre data-kind="sample-output">210
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2015-2016 Season &gt; October 17, 2015 &gt; Advanced B번</p></section>
+</article>

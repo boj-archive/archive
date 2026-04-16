@@ -1,0 +1,57 @@
+<article data-problem-id="9551" data-locale="ko">
+<h1 data-kind="title">9551. 바꾸기 놀이</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>동일이는 어느 날 혼자서 할 수 있는 재미있는 놀이 하나를 생각해냈다.</p>
+<p>이 놀이는 N개의 알파벳 소문자로 이루어진 문자열 하나로 시작된다.</p>
+<p>동일이는 이 문자열의 임의의 두 글자를 서로 바꿀 수 있다. 이 행동은 0번 혹은 그 이상 원하는 할 수 있다.</p>
+<p>목표는 사전순으로 가장 앞선 문자열을 만드는 것이다.</p>
+<p>하지만 몇 번 게임을 하던 동일이는 아무래도 게임이 너무 쉽다고 생각하여 규칙 하나를 추가했다.</p>
+<p>결과물이 될 문자열의 각 위치마다, 그 위치에 올 수 있는 문자를 정해 둔다.</p>
+<p>예시는 다음과 같다.</p>
+<ul>
+<li>첫 글자는 a 또는 b가 되어야 한다.</li>
+<li>두 번째 글자는 b 또는 c가 되어야 한다.</li>
+</ul>
+<p>이 규칙은 최종 결과물이 될 문자열에만 성립하며, 놀이 도중 만들어지는 문자열은 위의 규칙을 따르지 않아도 상관없다.</p>
+<p>위의 규칙을 추가하자 놀이가 너무 어려워졌다.</p>
+<p>동일이를 도와 규칙을 잘 지키면서 사전순으로 가장 앞서는 문자열이 무엇인지 찾아주도록 하자.</p></section>
+<section data-kind="input"><p>첫 줄에 테스트 케이스의 수 T가 주어진다. ( 1 ≤ T ≤ 100 )</p>
+<p>각 테스트 케이스의 첫 줄엔 놀이에 사용할 초기 문자열 S가 주어진다.</p>
+<p>문자열은 N개의 알파벳 소문자로 이루어져 있다. ( 1 ≤ N ≤ 100 )</p>
+<p>이어 N줄에 걸쳐 문자열 C<sub>i</sub>가 주어진다. C<sub>i</sub>는 L<sub>i</sub>개의 문자를 포함하며, 결과물의 i번째 글자에 올 수 있는 문자들의 목록이다. ( 1 ≤ L<sub>i</sub> ≤ 5 )</p>
+<p>C<sub>i</sub>에 등장하는 모든 문자는 초기 문자열 S에 최소한 한 번 이상 등장한다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다, 규칙을 지키며 만들 수 있는 사전순으로 가장 앞선 문자열을 출력한다. 만약 규칙대로 만들 수 있는 문자열이 존재하지 않는다면 NO SOLUTION을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+abcde
+abcde
+a
+abcde
+abcde
+abcde
+abcde
+ab
+ab
+ab
+abcde
+abcde
+</pre>
+<pre data-kind="sample-output">bacde
+NO SOLUTION
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2012 Arab Collegiate Programming Contest E번</p><ul><li>문제를 번역한 사람: portableangel</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">The Swapping Game</h1>
+<section data-kind="description"><p>Last year you invented a game which can be played using a board and a die (singular of dice), this year you invented another new game which can be played using a single string of some letters.</p>
+<p>The game starts with a string of N lower case English letters (‘a’ to ‘z’), and you can only swap two different characters in this string, and you can make this step zero or more times. Your goal is to reach the lexicographically smallest string after doing zero or more moves.</p>
+<p>But there are some constraints on the final string. For each position, it must be a letter of some given letters (the given letters are not necessary the same for each position). For example, the first letter must be ‘a’ or ‘b’, the second letter must be ‘b’ or ‘c’, and so on.</p>
+<p>Note that these constraints are on the final string only, which means you can make moves which cause invalid strings to reach a valid string after some more moves.</p>
+<p>Given the initial string and the constraints on each position, your task is to write a program to find the lexicographically smallest valid string after making zero or more moves.</p>
+<p>Note: When comparing two different strings of the same length, the lexicographically smaller one is the one with a smaller letter on the first place where they differ.</p></section>
+<section data-kind="input"><p>Your program will be tested on one or more test cases. The first line of the input will be a single integer T, the number of test cases (1 ≤ T ≤ 100). Followed by the test cases, each test case starts with a line containing the initial string S which consists of N lower case English letters (1 ≤ N ≤ 100). Followed by N lines each line contains a string C<sub>i</sub> which consists of L<sub>i</sub> distinct lower case English letters (1 ≤ L<sub>i</sub> ≤ 5) which are the valid letters for the i-th position in the final string. Each letter in each C<sub>i</sub> will appear at least once in S.</p></section>
+<section data-kind="output"><p>For each test case, print on a single line the lexicographically smallest valid string you can get after zero or more moves. If there is no such valid string print ‘NO SOLUTION’ (without the quotes).</p></section>
+</section>
+</article>

@@ -1,0 +1,57 @@
+<article data-problem-id="11493" data-locale="ko">
+<h1 data-kind="title">11493. 동전 교환</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="8" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>V의 집합과 간선 E의 집합으로 이루어진 양방향 그래프 G = ( V, E )가 주어진다. 이 그래프는 연결 그래프이다. 즉, 모든 정점쌍 간에 적어도 하나 이상의 경로가 존재한다. 각각의 정점들은 검정색 또는 흰색이다. 동전은 정점들 위에 하나씩 놓여 있는데 이 동전도 검정색 또는 흰색이다. 이 그래프에서 '동전 교환' 연산을 통해 인접한 정점 위에 있는 동전 2개의 위치를 서로 맞바꿀 수 있다. 아래 그림을 보면 이해 할 수 있을 것이다. (그림 1에서 네모의 색은 동전의 색깔이다.)</p>
+<p><img alt="" src="./assets/11493/69c0cf11-9e06-4a8c-97c0-a6e560b736a3.png"/></p>
+<p>그림 1. '동전 교환' 연산의 예 (2 &lt;&gt; 5, 5 &lt;&gt; 6, 1 &lt;&gt; 5)</p>
+<p>우리가 구하고자 하는 것은 <span>모든 검정색 동전을</span><span> 검정색 정점 위로, 모든 흰색 동전을</span><span> 흰색 정점 위로</span><span> 올리기 위해 필요한 '동전 교환' 연산의 최소 횟수이다.</span></p></section>
+<section data-kind="input"><p>입력의 첫줄에는 테스트 케이스의 수 T가 주어진다. 각 테스트 케이스의 첫줄에는 정수 n과 m (1 ≤ n ≤ 500, n-1 ≤ m ≤ n(n-1)/2 )이 주어진다. 여기서 n은 정점의 개수, m은 간선의 개수를 나타낸다. 정점은 1 ~ n의 번호를 가진다. n, m의 다음줄부터 m 줄에 걸쳐서 인접한 두 정점 x, y (1 ≤ x &lt; y ≤ n)이 주어진다. 그 다음 줄에는 0 또는 1의 값을 가지는 n개의 정수가 주어진다. 여기서 i (1 ≤ i ≤ n)번째 정수는 정점 i의 색깔이다. 0은 검정색 1은 흰색이다. 그 다음 줄에도 0 또는 1의 값을 가지는 n개의 정수가 주어지고 여기서 i (1 ≤ i ≤ n)번째 정수는 정점 i위에 있는 동전의 색깔을 의미한다.</p></section>
+<section data-kind="output"><p>한 테스트케이스당 한 줄에 걸쳐 모든 동전과 정점의 색깔을 일치시키기 위해 필요한 최소 '동전 교환' 연산의 횟수를 출력하라.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+4 4
+1 2
+1 3
+2 4
+3 4
+0 1 1 0
+0 1 0 1
+6 7
+1 2
+1 5
+1 4
+2 3
+2 5
+4 5
+5 6
+1 1 0 0 0 0
+0 0 0 0 1 1
+6 5
+1 2
+2 3
+3 4
+4 5
+5 6
+1 0 1 1 0 0
+0 0 1 1 0 1
+</pre>
+<pre data-kind="sample-output">1
+3
+5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2015 A번</p><ul><li>문제를 번역한 사람: algoshipda</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Coin Swap</h1>
+<section data-kind="description"><p>A graph G = (V, E) has a set V of vertices and a set E of edges, and it is connected, that is, there is a path between every pair of vertices in G. Each vertex in G has a color which is either black or white. A coin is placed on each vertex in G and each coin also has a black or white color. A pair of adjacent vertices can swap their current coins, which is called a swap operation.</p>
+<p>A swap operation is carried out in such a way that one edge in G is selected and the end vertices of the edge exchange their coins. Through these swap operations, black coins and white ones should be placed on black vertices and white ones, respectively, which is the goal of the problem. It is assumed that the number of black (and white) coins lying on the vertices is equal to the number of the black (and white, resp.,) vertices. That is, we can always achieve the goal of the problem.</p>
+<p>Given a graph G, colors of the vertices of G, and colors of coins initially placed on the vertices, your program is to find the minimum number of the swap operations achieving the goal.</p>
+<p>For example, in Figure 1, the colors of vertices 1 and 2 are black and the others are white. The coins placed on the vertices are drawn as rectangles with their colors. Then after three swap operations as shown in Figure 1, the colors of coins and vertices agree at each vertex.</p>
+<p><img alt="" src="./assets/11493/69c0cf11-9e06-4a8c-97c0-a6e560b736a3.png"/></p>
+<p>Figure 1. An example of swap operations.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case starts with a line containing two integers n and m (1 ≤ n ≤ 500, n-1 ≤ m ≤ n(n-1)/2 ), where n and m represent the number of vertices and edges, respectively, of a connected graph G. The vertices are numbered from 1 to n. In each of the following m lines, there are two integers x and y(1 ≤ x &lt; y ≤ n), which means there is an edge (x,y) connecting the vertices x and y in G. In the next line, there are n integers c<sub>i</sub> (c<sub>i</sub> = 0 or 1, i = 1, … , n), separated by a single space, where c<sub>i</sub> is the color of the vertex i. In the next line, there are n integers d<sub>i</sub> (d<sub>i</sub> = 0 or 1, i = 1, … ,n), separated by a single space, where d<sub>i</sub> is the color of a coin initially placed on the vertex i. If c<sub>i</sub> = 0 or d<sub>i</sub> = 0, it means black, and if c<sub>i</sub> = 1 or d<sub>i</sub> = 1, it means white.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case. The line should contain an integer representing the minimum number of the swap operations such that every vertex shall get a coin of the same color.</p></section>
+</section>
+</article>

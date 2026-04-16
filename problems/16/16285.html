@@ -1,0 +1,44 @@
+<article data-problem-id="16285" data-locale="en">
+<h1 data-kind="title">16285. Matching</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>In the geometric matching problem, two geometric objects <em>A</em> and <em>B</em> are given, and the goal is to find an optimal transformation for <em>B</em> such that the transformed copy of <em>B</em> is as close to <em>A</em> as possible. Usually, the distance between <em>A</em> and a transformed copy of <em>B</em> is measured by a prescribed distance function, and one wants to minimize it over all possible transformations.</p>
+<p>Here, we consider a simple variant of the geometric matching problem. Specifically, we assume that two input objects <em>A</em> and <em>B</em> are finite sets of points in the plane and allowed transformations for <em>B</em> are only <em>translations</em> in the plane. A translated copy of <em>B</em> by a two-dimensional vector <em>v</em> = (<em>v</em><sub><em>x</em></sub>, <em>v</em><sub><em>y</em></sub>) is defined to be</p>
+<p><em>B</em> + <em>v</em> = {(<em>x</em> + <em>v</em><sub><em>x</em></sub>, <em>y</em> + <em>v</em><sub><em>y</em></sub>) | (<em>x</em>, <em>y</em>) ∈ <em>B</em>}.</p>
+<p>For any two-dimensional vector <em>v</em>, our <em>distance function</em> <em>f</em>(<em>v</em>) measures the smallest possible perpendicular distance between two parallel lines that contain all points of <em>A</em> and <em>B</em> + <em>v</em> in between. That is, we want to find an optimal two-dimensional vector <em>v</em> such that <em>f</em>(<em>v</em>) is minimized.</p>
+<p><img alt="" src="./assets/16285/0749450c-501a-4ecb-9271-f7758d488cab"/></p>
+<p>Consider an example of <em>A</em> = {(0,0), (0,100)} and <em>B</em> = {(23,56), (123,56)}, depicted in the above figure (a) in which the points in <em>A</em> are colored red while those in <em>B</em> are blue. Then, consider a specific vector <em>v</em> = (−73, −6). The above figure (b) shows <em>A</em> and <em>B</em> + <em>v</em>, and two parallel lines whose perpendicular distance is <em>d</em>, which is exactly <em>d</em> = 50√2. One can verify that these two parallel lines contain all points of <em>A</em> and <em>B</em> + <em>v</em> in between and have the smallest possible perpendicular distance. Hence, we have <em>f</em>(<em>v</em>) = <em>d</em>. Further, this is the minimum possible value of <em>f</em>(<em>v</em>) over all two-dimensional vectors. Therefore, <em>v</em> = (−73, −6) is an optimal translation vector such that <em>f</em>(<em>v</em>) is minimized.</p>
+<p>Given two sets of points in the plane, <em>A</em> and <em>B</em>, write a program that finds an optimal translation vector <em>v</em> for <em>B</em> such that <em>f</em>(<em>v</em>) is minimized and outputs the value of <em>f</em>(<em>v</em>).</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input starts with a line containing two integers, <em>n</em> (1 ≤ <em>n</em> ≤ 200,000) and <em>m</em> (1 ≤ <em>m</em> ≤ 200,000), where <em>n</em> is the number of points in the set <em>A</em> and <em>m</em> is the number of points in the set <em>B</em>. In each of the following <em>n</em> lines, the coordinates of each point in <em>A</em> are given by two integers separated by a space. Again, in each of the following <em>m</em> lines, the coordinates of each point in <em>B</em> are given by two integers separated by a space. The coordinates of all points given in the input range from −10<sup>6</sup> to 10<sup>6</sup>, inclusively. Note that multiple points with the same coordinates can be given in each of <em>A</em> and <em>B</em>.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line which contains a real number <em>z</em> that represents the value of <em>f</em>(<em>v</em>) for an optimal two-dimensional vector <em>v</em> such that <em>f</em>(<em>v</em>) is minimized. The output <em>z</em> should be in the format that consists of its integer part, a decimal point, and its fractional part, and should satisfy the condition that <em>f</em>(<em>v</em>) − 10<sup>−6</sup> &lt; <em>z</em> &lt; <em>f</em>(<em>v</em>) + 10<sup>−6</sup>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 2
+0 0
+0 100
+23 56
+123 56
+</pre>
+<pre data-kind="sample-output">70.710678
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7 5
+0 0
+99 0
+47 31
+36 4
+10 2
+71 5
+45 17
+98 97
+89 96
+101 96
+132 113
+122 110
+</pre>
+<pre data-kind="sample-output">31.000000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Seoul Nationalwide Internet Competition 2018 D번</p></section>
+</article>

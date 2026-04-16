@@ -1,0 +1,81 @@
+<article data-problem-id="32078" data-locale="en">
+<h1 data-kind="title">32078. Cursed Game</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="interactive"></span></header>
+<section data-kind="description"><p>You found an antique box in your warehouse and decided to open it. The moment you open the box, it traps you into a cursed game where you are playing against a demon. The game consists of $333$ rounds and you have to win all rounds in order to escape. The demon also gives you $999$ coins that you can use throughout all rounds.</p>
+<p>Note that in this problem, denote cell $(r, c)$ of a grid as the cell in row $r$ and column $c$ of the grid.</p>
+<p>Before the start of each round, the demon will prepare a <em>secret paper</em>, which can be represented as a grid with $3$ rows and $3$ columns, both numbered from $1$ to $3$. The demon will secretly put a hole in <strong>one or more cells</strong>, and you are not aware which cells have a hole in it. Then, the round starts with the demon giving you an <strong>odd</strong> integer $N$ ($3 ≤ N ≤ 33$).</p>
+<p>Within each round, you can ask the demon several queries, each costing you one coin. For each query, you are allowed to give the demon <em>your paper</em>, which can be represented as a grid with $N$ rows and $N$ columns, both numbered from $1$ to $N$. Each cell is coloured either black or white by you.</p>
+<p>For each of your query, the demon will calculate a binary <em>result grid</em> with $N - 2$ rows and $N - 2$ columns, both numbered from $1$ to $N - 2$. The value on cell $(r, c)$ of the result grid is filled as follows.</p>
+<ul>
+<li>The demon will put the secret paper on top of your paper such that the cell $(r + i - 1, c + j - 1)$ of your paper aligns with the cell $(i, j)$ of the secret paper, for $1 ≤ i, j ≤ 3$.</li>
+<li>The demon can only see the colour of the cell in your paper if the corresponding cell in the secret paper has a hole in it.</li>
+<li>The value on cell $(r, c)$ of the result grid is $1$ if there is an odd number of black cells that it can see through the holes, or $0$ otherwise.</li>
+</ul>
+<p>You win the round if the result grid consists of only the values $1$. Otherwise, the demon will give you the result grid as a feedback, and the round continues.</p>
+<p>If you have spent all the coins and still did not win all the rounds, then you will be trapped forever. Escape the cursed game!</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+
+
+
+INCORRECT
+0
+
+
+
+CORRECT
+5
+
+
+
+
+
+INCORRECT
+111
+001
+111
+
+
+
+
+
+CORRECT
+(start of round 3, continue until 333 rounds)
+</pre>
+<pre data-kind="sample-output">
+
+111
+000
+111
+
+
+111
+111
+111
+
+
+10011
+10011
+00000
+11010
+11011
+
+
+
+
+11011
+11011
+00100
+11011
+11011
+
+
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Jakarta &gt; The 2023 ICPC Asia Jakarta Regional Contest C번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,58 @@
+<article data-problem-id="26881" data-locale="en">
+<h1 data-kind="title">26881. Monopol</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Jocke och hans vänner brukar spela Monopol med varandra. Men efter otaliga spel har de tröttnat på de vanliga reglerna, och har därför ändrat på dem en aning.</p>
+<p>Först väljer de ett lagom stort land. De tar sedan en titt på vägnätet i landet och väljer ut ett antal städer som bildar en cykel (som på ett monopolbräde). Därefter åker de till landet, och spelar genom att åka runt cykeln i sina bilar och köper/säljer fastigheter med riktiga pengar.</p>
+<p>Det finns dock en begränsning som gör det svårt att genomföra spelet: de måste hitta en lämplig cykel i vägnätet. Vissa länder har nämligen ett väldigt stora vägnät. Något som försvårar ytterligare är att cykeln måste ha ett jämnt antal kanter, för annars funkar inte reglerna ("Fri parkering" hamnar inte i mitten vilket ger ett obalanserat spel).</p>
+<p>Du får givet en oriktad graf, och din uppgift är att hitta en cykel med ett jämnt antal kanter, om det finns en.</p>
+<p><img alt="" src="./assets/26881/5e0b3c80-7ffb-4fdd-be65-6546f6046155"/><img alt="" src="./assets/26881/5ebc87a0-070a-4fcf-b0bd-74cb0d5a71ff"/><img alt="" src="./assets/26881/b68edf52-cd65-4096-a03b-2dfc332eebd5"/></p>
+<p>Illustration av graferna i de tre exempelfallen.</p></section>
+<section data-kind="input"><p>Den första raden innehåller två heltal $N$ ($1 \le N \le 10^5$) och $M$ ($0 \le M \le \min(2 \cdot 10^5, \frac{n(n-1)}{2}$), antalet hörn respektive antalet kanter som vägnätet består av.</p>
+<p>Sedan följer $M$ rader med två heltal $a$ och $b$ vardera, vilket betyder att det finns en kant mellan hörn $a$ och $b$ i grafen ($1\le a \neq b \le N$). Det är garanterat att det inte finns flera kanter mellan samma par av hörn i grafen.</p></section>
+<section data-kind="output"><p>Om det inte finns en jämn cykel, skriv ut en rad med strängen "<code>NO</code>".</p>
+<p>Om det finns en jämn cykel, skriv ut en rad med strängen "<code>YES</code>". Därefter ska du skriva ut en sådan cykel. Skriv först ut en rad med ett <strong>jämnt</strong> heltal $k$ ($4\le k \le N$), antalet hörn i din cykel. På nästa rad, skriv ut $K$ stycken <strong>olika</strong> heltal $v_{1}, v_{2}, \ldots, v_{k}$ ($1\le v_{i}\le N$) separerade av mellanslag: hörnen på din cykel, så att kanterna $(v_{1},v_{2}), (v_{2},v_{3}),\ \ldots, (v_{k-1},v_{k}), (v_{k}, v_{1})$ finns i grafen.</p>
+<p>Om det finns flera möjliga svar så kommer vilket som helst accepteras.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 5
+1 2
+1 3
+2 3
+3 4
+4 1
+</pre>
+<pre data-kind="sample-output">YES
+4
+3 2 1 4 
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 6
+1 2
+1 3
+1 4
+1 5
+2 3
+4 5
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7 6
+1 7
+3 4
+4 5
+5 6
+6 3
+5 2
+</pre>
+<pre data-kind="sample-output">YES
+4
+6 3 4 5 
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2022 &gt; Final E번</p><ul><li>문제를 만든 사람: Joakim Blikstad</li></ul></section>
+</article>

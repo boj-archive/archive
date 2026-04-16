@@ -1,0 +1,97 @@
+<article data-problem-id="20891" data-locale="en">
+<h1 data-kind="title">20891. Snömurskontrollant</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>PO-juryn kan inte programmera. Efter fiaskot i onlinekvalet, där den trasiga domaren för problemet Snömur råkade ge Island vinsten med 211.58 av 100 poäng på problemet har juryn bestämt sig för att outsource:a sina domare till folk som faktiskt kan koda -- PO-finalister.</p>
+<p>Problemet var som följer:</p>
+<p>Sverige ska bygga en snömur, av en viss bredd $W$. Som byggmaterial finns det ett antal snöblock som alla har höjden 1, men kan ha olika bredder. När muren konstrueras måste varje block uppfylla följande regel: på raden under blocket, på de två positioner blocket har sina ändpunkter, måste det ligga ett block precis till höger och vänster om punkten, undantaget början och slutet på en rad, där det istället måste finnas en ändpunkt <em>på varje rad</em> (se den vänstra, näst översta muren i Figur 1 där detta saknas på översta raden).</p>
+<p>Det får dessutom inte finnas hålrum på samma position på två direkt efterföljande rader <em>i muren</em> (den tomma raden precis ovanför muren räknas inte).</p>
+<p>Följande bild illustrerar några otillåtna (vänster) och tillåtna (höger) murar:</p>
+<p><img alt="" src="./assets/20891/1c66b624-517c-4d25-b329-b31cea9c2b27"/></p>
+<p>Figure 1: Ett antal otillåtna (vänster) och tillåtna (höger) murar.</p>
+<p>Givet ett förslag på hur muren ska se ut, avgör om muren är en tillåten mur.</p></section>
+<section data-kind="input"><p>Den första raden innehåller två heltal $W$ och $H$ - bredden och höjden på muren.</p>
+<p>De följande $H$ raderna beskriver raderna i muren. Varje rad börjar med ett heltal $B \ge 1$, antalet block på raden. Detta följs av $B$ par av heltal $P_j, L_j$, den (noll-indexerade) positionen och längden för det $j$:te blocket på raden. Dessa kommer ges i stigande $P_j$-ordning, d.v.s från vänster till höger. Inga block kommer överlappa eller ligga utanför muren.</p>
+<p>Raderna är givna underifrån - dvs den första raden i indata är den understa raden i muren.</p>
+<p>Låt summan av antalet block över alla rader vara $N$. Detta tal har gränser i poängsättningstabellen.</p></section>
+<section data-kind="output"><p>Du ska skriva ut <code>YES</code> om muren är tillåten, och <code>NO</code> om den inte är det.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 \le N, W, H \le 100 000$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 3
+1 0 10
+2 0 4 6 4
+2 0 3 7 3
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10 3
+1 0 10
+2 0 4 6 4
+1 0 9
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10 3
+1 0 10
+2 0 4 6 4
+2 0 5 5 5
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">10 3
+1 0 10
+2 0 4 6 4
+2 0 4 4 6
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">10 3
+1 0 10
+2 0 4 6 4
+1 0 10
+</pre>
+<pre data-kind="sample-output">YES
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">10 3
+1 0 10
+2 0 4 6 4
+2 0 7 8 2
+</pre>
+<pre data-kind="sample-output">YES
+</pre>
+</div>
+<div data-kind="sample" data-index="7">
+<pre data-kind="sample-input">10 3
+2 0 2 3 7
+2 0 4 6 4
+1 0 10
+</pre>
+<pre data-kind="sample-output">YES
+</pre>
+</div>
+<div data-kind="sample" data-index="8">
+<pre data-kind="sample-input">10 3
+1 0 10
+3 0 4 4 2 9 1
+2 0 4 4 6
+</pre>
+<pre data-kind="sample-output">YES
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>De fyra första exemplen motsvarar de fyra otillåtna murarna till vänster i bilden. De sista fyra exemplen motsvarar de fyra tillåtna murarna till höger i bilden.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2017 &gt; Final D번</p><ul><li>문제를 만든 사람: Johan Sannemo</li></ul></section>
+</article>

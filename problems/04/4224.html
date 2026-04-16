@@ -1,0 +1,54 @@
+<article data-problem-id="4224" data-locale="ko">
+<h1 data-kind="title">4224. 피라미드</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>크기가 같은 정육면체 모양의 돌을 많이 가지고 있다면, 피라미드를 쉽게 만들 수 있다. 제일 밑에는 10*10개를 정사각형 모양으로 놓는다. 그 위에는 9*9개를 놓는다. 이런식으로 계속 쌓는다면, 가장 위에는 1개만 놓을 수 있다. 이렇게 쌓은 피라미드의 높이는 가장 밑의 길이와 같고, 앞에서 설명한 피라미드의 높이는 10이다. 이런 피라미드를 높은 피라미드라고 한다.</p>
+<p>만약, 높은 피라미드가 너무 가파르다고 생각된다면, 다음과 같이 피라미드를 만들 수 있다. 제일 밑에는 10*10개를 정사각형 모양으로 놓는다. 그 위에는 8*8개를 놓고, 그 위에는 6*6개, 그 위에는 4*4개, 제일 위에는 2*2개를 놓는다. (만약, 가장 밑을 홀수 길이로 한다면, 제일 위에는 정육면체 1개만 놓을 수 있다) 이렇게 쌓은 피라미드의 높이는 밑의 길이의 절반과 같고, 이러한 피라미드를 낮은 피라미드라고 한다.</p>
+<p>아주 아주 오래전에, 아버지로부터 엄청나게 많은 정육면체 모양의 돌을 상속받은 파라오가 있었다. 그는 이 돌을 모두 이용해서 피라미드를 만들라고 지시했다.</p>
+<p>피라미드의 설계자는 돌의 개수에 따라 만들 수 있는 피라미드가 달라진다고 설명했다. 예를 들어, 10개가 있을 때는 밑이 3개인 낮은 피라미드를 만들 수 있고, 5개가 있을 때는 밑이 2개인 높은 피라미드를 만들 수 있다. 하지만, 7개가 있을 때는 모두 사용해서 만들 수 있는 피라미드가 없다.</p>
+<p>이 사실을 들은 파라오는 크게 분노하였다. 그는 며칠동안 생각한 뒤에 다음과 같은 조건을 제시했다.</p>
+<p>1. 모든 돌을 사용해야 한다.</p>
+<p>2. 피라미드를 하나 이상 만들 수 있다. 하지만, 가능한 적게 만들어야 한다.</p>
+<p>3. 같은 모양의 피라미드는 하나만 만들 수 있다.</p>
+<p>4. 각 피라미드의 높이는 적어도 2이다.</p>
+<p>5. 위의 조건을 모두 지켰을 때, 가장 큰 피라미드(많은 돌을 사용한 피라미드)의 크기를 가능한 크게 만들어야 한다.</p>
+<p>6. 위의 조건을 모두 지켰을 때, 두 번째로 큰 피라미드의 크기를 가능한 크게 만들어야 한다.</p>
+<p>7. 5, 6번 조건과 같은 식으로 계속...</p>
+<p>돌의 개수가 주어졌을 때, 파라오의 조건을 지켜서 피라미드를 어떻게 건설해야 하는지 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 한 줄로 이루어져 있고, 돌의 개수 c가 주어진다. (1 ≤ c ≤ 10<sup>6</sup>) 마지막 줄에는 0이 하나 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 케이스 번호와 만들 피라미드를 출력한다. 피라미드는 큰 순서대로 차례대로 출력한다. 피라미드를 출력할 때는, 밑의 길이를 출력하고 낮은 피라미드인 경우에는 L을, 높은 피라미드인 경우에는 H를 출력한다. 만약, 돌의 개수가 같은 피라미드가 있다면, 높은 피라미드를 먼저 출력한다. 파라오의 조건을 지켜서 피라미드를 만들 수 없는 경우에는 "impossible"을 출력한다.</p>
+<p>예제 출력 형식을 참고한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">29
+28
+0
+</pre>
+<pre data-kind="sample-output">Case 1: 3H 3L 2H
+Case 2: impossible
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; World Finals &gt; ACM-ICPC World Finals 2011 J번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Pyramids</h1>
+<section data-kind="description"><p>It is not too hard to build a pyramid if you have a lot of identical cubes. On a flat foundation you lay, say, 10 × 10 cubes in a square. Centered on top of that square you lay a 9 × 9 square of cubes. Continuing this way you end up with a single cube, which is the top of the pyramid. The height of such a pyramid equals the length of its base, which in this case is 10. We call this a high pyramid.</p>
+<p>If you think that a high pyramid is too steep, you can proceed as follows. On the 10 × 10 base square, lay an 8 × 8 square, then a 6 × 6 square, and so on, ending with a 2 × 2 top square (if you start with a base of odd length, you end up with a single cube on top, of course). The height of this pyramid is about half the length of its base. We call this a low pyramid.</p>
+<p>Once upon a time (quite a long time ago, actually) there was a pharaoh who inherited a large number of stone cubes from his father. He ordered his architect to use all of these cubes to build a pyramid, not leaving a single one unused. The architect kindly explained that not every number of cubes can form a pyramid. With 10 cubes you can build a low pyramid with base 3. With 5 cubes you can build a high pyramid of base 2. But no pyramid can be built using exactly 7 cubes.</p>
+<p>The pharaoh was not amused, but after some thinking he came up with new restrictions.</p>
+<ol>
+<li>All cubes must be used.</li>
+<li>You may build more than one pyramid, but you must build as few pyramids as possible.</li>
+<li>All pyramids must be different.</li>
+<li>Each pyramid must have a height of at least 2.</li>
+<li>Satisfying the above, the largest of the pyramids must be as large as possible (i.e., containing the most cubes).</li>
+<li>Satisfying the above, the next-to-largest pyramid must be as large as possible.</li>
+<li>And so on...</li>
+</ol>
+<p>Drawing ﬁgures and pictures in the sand, it took the architect quite some time to come up with the best solution.</p>
+<p>Write a program that determines how to meet the restrictions of the pharaoh, given the number of cubes.</p></section>
+<section data-kind="input"><p>The input consists of several test cases, each one on a single line. A test case is an integer c, where 1 ≤ c ≤ 10<sup>6</sup>, giving the number of cubes available.</p>
+<p>The last test case is followed by a line containing a single zero</p></section>
+<section data-kind="output"><p>For each test case, display its case number followed by the pyramids to be built. The pyramids should be ordered with the largest ﬁrst. Pyramids are speciﬁed by the length of their base followed by an L for low pyramids or an H for high pyramids. If two differenct pyramids have the same number of cubes, list the high pyramid ﬁrst. Print “impossible” if it is not possible to meet the requirements of the pharaoh.</p>
+<p>Follow the format of the sample output.</p></section>
+</section>
+</article>

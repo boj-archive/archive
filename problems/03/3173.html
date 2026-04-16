@@ -1,0 +1,96 @@
+<article data-problem-id="3173" data-locale="en">
+<h1 data-kind="title">3173. karla</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The map of some area can be presented as a rectangular grid of squares arranged in M rows and N columns.</p>
+<pre>
+....vvvvv#..........
+....vvvvv#....####..
+...vvvvv#........#..
+...vvvv#.........#..
+...vvvv#...##sss.#..
+...vvvvvvvv.#ssss#..
+...vvvvvvvv###ss#...
+...vvvvvvvv..#ss#sss
+....vvvvvvv#.#..#sss
+########...#.#ss#sss
+...........#.#sss#ss
+...........#.#...#ss
+..##########.#...#ss
+..#........#.#...#ss
+....#......#.#......
+....#........#......</pre>
+<ul>
+<li><code>.</code> empty square</li>
+<li><code>#</code> rock</li>
+<li><code>v</code> water</li>
+<li><code>s</code> forest</li>
+</ul>
+<p>Karla is located in the top-left square and she must get to the bottom-right square using a sequence of moves. Each move is a step onto a neighboring square in any of the four directions (up, down, left, right). However, she doesn't want to swim through the water or walk through the forest (she can't go over rock at all).</p>
+<p>We can build at most K bridges or burn down at most L forests to help her.</p>
+<p>Each bridge must be built in the horizontal or vertical direction only above water and can be of any length. If two bridges intersect, they are built one above another so it is not possible to move from one bridge to another.</p>
+<p>Burning one forest means erasing exactly one forest area. A forest area is a maximal set of forest squares such that there is a path that consists of only horizontal or vertical moves between every two squares.</p>
+<p>Write a program that will find the bridges that have to be built and the forests that have to be burned in order to allow Karla to get from the start to the final position. </p></section>
+<section data-kind="input"><p>The first line of input contains two integers M and N, 1 ≤ M, N ≤ 50.</p>
+<p>The second line contains two integers K and L, 1 ≤ K, L ≤ 10.</p>
+<p>Each of the following M lines contains a sequence of N characters – the map of the area. The top-left and bottom-right squares will be empty.</p></section>
+<section data-kind="output"><p>Output the final layout of the map after building and burning.</p>
+<p>Each horizontal segment of a built bridge should be represented by a '–' (minus), each vertical segment by '|' (vertical line), and squares where two bridges intersects by '+' (plus). Squares with burned forest should be represented by a '.' (dot), like empty square. Each bridge has to be fully built, and each forest has to be fully burned.</p>
+<p>Note: the test data will be such that a solution, although not necessarily unique, always exists.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 8
+2 2
+.#ssssss
+.##ss.ss
+.vsv#s.s
+.vss###s
+.vsvs.s.
+</pre>
+<pre data-kind="sample-output">.#......
+.##.....
+.-.|#s..
+.v..###.
+.v.vs.s.
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">16 20
+2 1
+....vvvvv#..........
+....vvvvv#....####..
+...vvvvv#........#..
+...vvvv#.........#..
+...vvvv#...##sss.#..
+...vvvvvvvv.#ssss#..
+...vvvvvvvv###ss#...
+...vvvvvvvv..#ss#sss
+....vvvvvvv#.#..#sss
+########...#.#ss#sss
+...........#.#sss#ss
+...........#.#...#ss
+..##########.#...#ss
+..#........#.#...#ss
+....#......#.#......
+....#........#......
+</pre>
+<pre data-kind="sample-output">....vvvvv#..........
+....vvvvv#....####..
+...vvvvv#........#..
+...vvvv#.........#..
+...vvvv#...##sss.#..
+...vvvvvv|v.#ssss#..
+...vvvvvv|v###ss#...
+...------+-..#ss#...
+....vvvvv|v#.#..#...
+########...#.#ss#...
+...........#.#sss#..
+...........#.#...#..
+..##########.#...#..
+..#........#.#...#..
+....#......#.#......
+....#........#......
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2006 &gt; Final Exam #1 1번</p></section>
+</article>

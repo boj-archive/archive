@@ -1,0 +1,120 @@
+<article data-problem-id="15397" data-locale="en">
+<h1 data-kind="title">15397. Looping Playlist</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1.5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A local radio station had a hardware malfunction and is stuck playing the same playlist in a loop. Equipped with pitch detection software, you set out to determine a lower bound to the number of songs in the playlist.</p>
+<p>You've managed to record the whole loop, starting at an arbitrary point, and ending at the same point. The pitch detection software's output consists of the N detected musical notes in the order in which they were played.</p>
+<p>Every musical note has one of 12 names: Do, Do#, Re, Re#, Mi, Fa, Fa#, Sol, Sol#, La, La#, or Si. The interval between any two consecutive notes from the list is called a half-step. Notes that are 12 half-steps apart share the same name; therefore, the note that follows Si is called Do, and so on.</p>
+<p><img alt="" src="./assets/15397/adca8800-ccf2-4123-a7a8-288805f6739b.png"/></p>
+<p>Each of the songs is made up of two or more notes, all belonging to a single major scale.</p>
+<p>All major scales are defined by their root note and are comprised of eight notes, of which seven have distinct names. The pitch offsets from the root note to each note in the scale are 0, 2, 4, 5, 7, 9 , 11 and 12 half-steps, respectivley (the first and last notes have the same as the root note). It is possible to build a major scale based on any root note. For example:</p>
+<table>
+<thead>
+<tr>
+<th> </th>
+<th>Root +0</th>
+<th>Root +2</th>
+<th>Root +4</th>
+<th>Root +5</th>
+<th>Root +7</th>
+<th>Root +9</th>
+<th>Root +11</th>
+<th>Root +12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Do major</th>
+<td>Do</td>
+<td>Re</td>
+<td>Mi</td>
+<td>Fa</td>
+<td>Sol</td>
+<td>La</td>
+<td>Si</td>
+<td>Do</td>
+</tr>
+<tr>
+<th>Do# major</th>
+<td>Do#</td>
+<td>Re#</td>
+<td>Fa</td>
+<td>Fa#</td>
+<td>Sol#</td>
+<td>La#</td>
+<td>Do</td>
+<td>Do#</td>
+</tr>
+<tr>
+<th>Re major</th>
+<td>Re</td>
+<td>Mi</td>
+<td>Fa#</td>
+<td>Sol</td>
+<td>La</td>
+<td>Si</td>
+<td>Do#</td>
+<td>Re</td>
+</tr>
+<tr>
+<th>Re# major</th>
+<td>Re#</td>
+<td>Fa</td>
+<td>Sol</td>
+<td>Sol#</td>
+<td>La#</td>
+<td>Do</td>
+<td>Re</td>
+<td>Re#</td>
+</tr>
+<tr>
+<th>Mi major</th>
+<td>Mi</td>
+<td>Fa#</td>
+<td>Sol#</td>
+<td>La</td>
+<td>Si</td>
+<td>Do#</td>
+<td>Re#</td>
+<td>Mi</td>
+</tr>
+<tr>
+<td colspan="9">…et cetera…</td>
+</tr>
+</tbody>
+</table>
+<p>Your task is to determine M, which is the minimum number of songs that the playlist contains.</p></section>
+<section data-kind="input"><p>The first line of the input file contains N &lt;= 10 000 000 representing the number of musical notes detected. The following N lines each contain a musical note. All notes are capitalized as shown previously (i. e. the first letter is upper case; the rest are lower case).</p></section>
+<section data-kind="output"><p>The output has to contain M.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8
+La
+Si
+Do
+Si
+La
+Sol
+Fa
+Mi
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">9
+Mi
+Si
+Sol
+Do
+Re
+Fa#
+Fa
+Do
+La
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southeastern European Regional Contest &gt; SEERC 2017 E번</p></section>
+</article>

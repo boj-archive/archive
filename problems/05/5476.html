@@ -1,0 +1,92 @@
+<article data-problem-id="5476" data-locale="ko">
+<h1 data-kind="title">5476. 장난감 동물</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이와 선영이는 장난감 동물을 가지고 재미있게 놀려고 한다. 먼저, 아래 세 가지 게임판 중 하나를 선택한다. 각 게임판은 여러 개의 칸(그림에는 동그라미)으로 이루어져 있고, 각 게임판은 일차원, 이차원, 삼차원 모양이다.</p>
+<p><img alt="" src="./assets/5476/41d36e22-7655-4298-b67a-b02317adacce"/></p>
+<p>상근이는 N개의 작은 장난감 동물을 칸에 넣는다.</p>
+<p>두 칸의 거리는 장난감 동물이 한 칸에서 출발해서 다른 칸으로 도착하는데 필요한 이동의 횟수이다. 장난감 동물은 자신이 있는 칸과 인접한 칸 중 하나로 이동할 수 있다. (각 칸과 인접한 칸은 그림에서 선분으로 이어져 있다)</p>
+<p>두 장난감 동물이 서로의 소리를 들으려면 두 칸의 거리가 D보다 작거나 같아야 한다. 게임판의 종류와 각 장난감 동물의 위치, 그리고 D가 주어졌을 때, 서로의 소리를 들을 수 있는 장난감 동물의 쌍의 개수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 네 정수 B, N, D, M이 주어진다.</p>
+<p>B는 게임판의 종류이다. (1 ≤ B ≤ 3) 문제 설명의 왼쪽 그림이 1번 게임판, 중간 그림이 2번, 오른쪽 그림이 3번 게임판이다.</p>
+<p>N은 장난감 동물의 수이다. (1 ≤ N ≤ 100,000)</p>
+<p>D는 두 장난감 동물이 서로의 소리를 들을 수 있는 가장 먼 거리이다. (1 ≤ D ≤ 100,000,000)</p>
+<p>M은 게임판의 크기이다. (입력으로 들어올 수 있는 가장 큰 좌표값) B가 1인 경우 M은 최대 75,000,000이고, 2인 경우에는 75,000, 3인 경우에는 75이다.</p>
+<p>다음 N개의 줄에는 각 장난감 동물의 좌표가 주어진다. 모든 좌표는 1보다 크거나 같고, M보다 작거나 같은 자연수이다.</p>
+<p>같은 칸에 장난감 동물 여러 개가 들어가 있을 수도 있다.</p></section>
+<section data-kind="output"><p>첫째 줄에 서로의 소리를 들을 수 있는 장난감 동물의 쌍의 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 5 4 10
+5 2
+7 2
+8 4
+6 5
+4 4
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>1-2 (거리 2) <br/>
+1-4 (거리 4) <br/>
+1-5 (거리 3) <br/>
+2-3 (거리 3) <br/>
+2-4 (거리 4) <br/>
+3-4 (거리 3) <br/>
+3-5 (거리 4) <br/>
+4-5 (거리 3) </p></section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2007 &gt; Day 2 5번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">PAIRS</h1>
+<section data-kind="description"><p>Mirko and Slavko are playing with toy animals. First, they choose one of three boards given in the figure below. Each board consists of cells (shown as circles in the figure) arranged into a one, two or three dimensional grid. </p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/5476/fcdc27bb-9b1d-40e4-87b0-54baea2b0d8c"/></td>
+<td><img alt="" src="./assets/5476/a5d99c4b-8b2c-40bc-8098-4a2b98b41f71"/></td>
+<td><img alt="" src="./assets/5476/3060f1fe-05ab-4f78-a46a-0034e5aa1915"/></td>
+</tr>
+</tbody>
+
+<tr>
+<th>Board 1</th>
+<th>Board 2</th>
+<th>Board 3</th>
+</tr>
+
+</table>
+<p>Mirko then places N little toy animals into the cells. </p>
+<p>The distance between two cells is the smallest number of moves that an animal would need in order to reach one cell from the other. In one move, the animal may step into one of the adjacent cells (connected by line segments in the figure). </p>
+<p>Two animals can hear each other if the distance between their cells is at most D. Slavko's task is to calculate how many pairs of animals there are such that one animal can hear the other.</p>
+<p>Write a program that, given the board type, the locations of all animals, and the number D, finds the desired number of pairs. </p></section>
+<section data-kind="input"><p>The first line of input contains four integers in this order: </p>
+<ul>
+<li>The board type B (1 ≤ B ≤ 3); </li>
+<li>The number of animals N (1 ≤ N ≤ 100 000); </li>
+<li>The largest distance D at which two animals can hear each other (1 ≤ D ≤ 100 000 000); </li>
+<li>The size of the board M (the largest coordinate allowed to appear in the input): 
+	<ul>
+<li>When B=1, M will be at most 75 000 000. </li>
+<li>When B=2, M will be at most 75 000. </li>
+<li>When B=3, M will be at most 75. </li>
+</ul>
+</li>
+</ul>
+<p>Each of the following N lines contains B integers separated by single spaces, the coordinates of one toy animal. </p>
+<p>Each coordinate will be between 1 and M (inclusive). </p>
+<p>More than one animal may occupy the same cell. </p></section>
+<section data-kind="output"><p>Output should consist of a single integer, the number of pairs of animals that can hear each other. </p>
+<p>Note: use a 64-bit integer type to calculate and output the result (long long in C/C++, int64 in Pascal). </p></section>
+<section data-kind="hint"><p>The eight pairs are: </p>
+<ul>
+<li>1-2 (distance 2) </li>
+<li>1-4 (distance 4) </li>
+<li>1-5 (distance 3) </li>
+<li>2-3 (distance 3) </li>
+<li>2-4 (distance 4) </li>
+<li>3-4 (distance 3) </li>
+<li>3-5 (distance 4) </li>
+<li>4-5 (distance 3) </li>
+</ul></section>
+</section>
+</article>

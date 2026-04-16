@@ -1,0 +1,60 @@
+<article data-problem-id="17602" data-locale="en">
+<h1 data-kind="title">17602. Explosion</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In the Konosuba World, Megumin is a famous archwizard for her trademark Explosion magic. She must cast Explosion once a day or die. Her Explosion magic is extremely powerful and consumes a lot of energy. Megumin can only cast Explosion once a day, and she always becomes exhausted after casting Explosion. That is why her teammate Kazuma always carries her home and worries about her.</p>
+<p>Today, Megumin practices her Explosion on a plain area. There are n trees on the plain, and the i-th tree is located at (x<sub>i</sub>, y<sub>i</sub>) for 1 ≤ i ≤ n. You may assume that (x<sub>i</sub>, y<sub>i</sub>) ̸= (x<sub>j</sub>, y<sub>j</sub>) for i ̸= j. Megumin wants to find a tree to stand on its top, then cast her Explosion with the longest spell in the Konosuba World. Her Explosion can destroy everything within a circular area of radius r. That is, if the area is centered at (c<sub>x</sub>, c<sub>y</sub>) and a tree is located at (x, y) where (x − c<sub>x</sub>)<sup>2</sup> + (y − c<sub>y</sub>)<sup>2</sup> ≤ r<sup>2</sup>, then the tree will disappear after Megumin’s Explosion.</p>
+<p>Kazuma is trying to find an ideal way for Megumin to cast Explosion. Assume that Megumin stands on the top of the tree located at (x, y) and then casts Explosion on the circular area centered at (c<sub>x</sub>, c<sub>y</sub>). This way is ideal if it satisfies the following conditions.</p>
+<ul>
+<li>Megumin won’t hurt herself while casting Explosion. That is, (x − c<sub>x</sub>)<sup>2</sup> + (y − c<sub>y</sub>)<sup>2</sup> &gt; r<sup>2</sup>.</li>
+<li>All the other trees must disappear after Megumin’s Explosion. That is, for any i such that (x<sub>i</sub>, y<sub>i</sub>) ̸= (x, y), we have (x<sub>i</sub> − c<sub>x</sub>)<sup>2</sup> + (y<sub>i</sub> − c<sub>y</sub>)<sup>2</sup> ≤ r<sup>2</sup>.</li>
+</ul>
+<p>Please help Kazuma to find out an ideal way. If there is no such way for Megumin to cast, output −1. Otherwise, please tell Kazuma where the tree for Megumin to stand and the center of Megumin’s Explosion are.</p></section>
+<section data-kind="input"><p>The first line contains two integers n and r. n is the number of the trees, and r is the radius of Explosion. The following n lines describe the positions of the trees. Each of them contains two integers x and y, and the corresponding tree is located at (x, y).</p></section>
+<section data-kind="output"><p>If there is no ideal way, output −1 on a line. Otherwise, output two lines. The first line contains two integers x and y separated by a blank. Megumin can safely cast Explosion on the top of the tree at (x, y). The second line contains two real numbers c<sub>x</sub> and c<sub>y</sub> separated by a blank. Megumin should cast Explosion certered at (c<sub>x</sub>, c<sub>y</sub>) to destroy all the other trees. Please note that c<sub>x</sub> and c<sub>y</sub> may be fractional numbers.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 &lt; n ≤ 50000</li>
+<li>1 ≤ r ≤ 10<sup>7</sup></li>
+<li>x, y ∈ [−10<sup>7</sup>, 10<sup>7</sup>]</li>
+<li>Your output may not contain any string token longer than 100 characters.</li>
+<li>You may need to use <code>__int128</code> and <code>__float128</code> if you use C/C++.</li>
+<li>You may need to use <code>BigInteger</code> and <code>BigDecimal</code> if you use Java/Kotlin.</li>
+<li>Your output will be checked by a Java program using <code>BigDecimal</code> with a 256-digit precision.</li>
+<li>There always exists a solution which can be represented in the given format.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 1
+1 0
+0 1
+2 2
+3 3
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 1
+0 0
+1 1
+0 2
+1 0
+</pre>
+<pre data-kind="sample-output">1 0
+0 1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 1
+0 0
+1 1
+1 0
+0 1
+2 2
+</pre>
+<pre data-kind="sample-output">2 2
+0.5 0.5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Taiwan &gt; Taiwan Online Programming Contest &gt; TOPC 2019 E번</p></section>
+</article>

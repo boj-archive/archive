@@ -1,0 +1,44 @@
+<article data-problem-id="32492" data-locale="en">
+<h1 data-kind="title">32492. WALK</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1.5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><em>Who doesn't love walks?</em></p>
+<p>The map of Shumen can be represented as $N$ crossroads, numbered with the integers from $1$ to $N$ with $M$ bidirectional streets between them, numbered with the integers from $1$ to $M$. Every street connects a pair of different crossroads, and there isn't a pair of crossroads that are connected by two different streets. One could get from any crossroad to any other by traversing through the given streets.</p>
+<p>Kyushо and his dog Bobby were having a night walk right before yesterday's party. They traversed all the $M$ streets at least once in the walk. Bobby, the dog, is exceptionally intelligent but has problems memorizing the order of the traversed streets and that's why it memorized them rather chaotically and sometimes even contradictory. For example, it is possible that for some street the dog has memorized that is was traversed at moment $10$ but there is no street that was memorized being traversed at moment $9$. Formally, Bobby, the dog, has memorized that the $i$-th street between crossroads $a_i$ and $b_i$ was traversed at moment $c_i$.</p>
+<p>In the morning, Kyusho realized that he also has problems remembering last night and wanted to recall the traversed crossroads from the walk as best as possible. To do this, he will take another walk, starting from his hotel in crossroad $1$. As he does not want to get lost, he will traverse the streets in a way, that every subsequently passed street has been traversed at a later moment than the previous one (according to the memories of Bobby, the dog), or in other words, $c_{next}$ &gt; $c_{current}$. It is possible to pass a crossroad more than once.</p>
+<p>Kyushо wants his new walk to contain as many streets as possible and end at some crossroad, but he still hasn't decided where he will stop. So, he desires to know the longest walk to every crossroad following the rules of moving from the previous paragraph. Please, help him by writing a program <code><strong>walk</strong></code>, which finds the inquired maximal lengths with regards to the number of passed streets.</p></section>
+<section data-kind="input"><p>The first line of the standard input contains the two integers $N$ and $M$ – the count of the crossroads and the count of the streets between them. Each of the rest $M$ lines contains three integers – $a_i$, $b_i$ and $c_i$, which describe a street between the crossroads with numbers $a_i$ and $b_i$, traversed at moment $c_i$ (according to the memories of Bobby, the dog).</p></section>
+<section data-kind="output"><p>The only line of the standard output should contain $N$ integers, each separated by a space – the maximal lengths of walks from crossroad $1$ to all crossroads $1, 2, \dots, N$. If there is no possible walk to one of them, you should print $0$ as the maximal length of a walk to this crossroad.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 \leq N \leq 10^5$</li>
+<li>$1 \leq M \leq 10^6$</li>
+<li>$1 \leq a_i,b_i \leq N$, $a_i \neq b_i$</li>
+<li>$1 \leq c_i \leq 10^9$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 12
+1 4 9
+1 6 4
+1 5 1
+3 4 11
+3 5 10
+5 6 2
+6 2 6
+2 8 7
+5 8 8
+7 8 5
+5 7 14
+3 7 12
+</pre>
+<pre data-kind="sample-output">3 3 6 7 8 2 7 4
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Illustration of the streets and crossroads:</p>
+<p><img alt="" src="./assets/32492/8da72699-71b5-41dc-b031-22ec7d6f83bb"/></p>
+<p>Optimal walk to crossroad with number $3$ is the following: $1 \overset{1}{-} 5 \overset{2}{-} 6 \overset{6}{-} 2 \overset{7}{-} 8 \overset{8}{-} 5 \overset{10}{-} 3$.\\ Notice, that when we are at crossroad $8$ in the walk, we cannot continue to crossroad $7$ because the moment of that street is $5$ but we have come from a street with moment $7$.}</p></section>
+<section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2024 &gt; Junior 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

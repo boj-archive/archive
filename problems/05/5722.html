@@ -1,0 +1,44 @@
+<article data-problem-id="5722" data-locale="ko">
+<h1 data-kind="title">5722. DNA 부분 수열</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 DNA 수열을 연구하는 컴퓨터 과학자이다. 오늘은 두 문자열의 최대 공통 부분 수열을 구해보려고 한다.</p>
+<p>알파벳 Σ으로 이루어진 단어 w = a<sub>1</sub>a<sub>2</sub>...a<sub>r</sub> (a<sub>i</sub> ∈ Σ for i = 1,2,...r)이 있다. w의 부분 수열은 1 ≤ i<sub>1</sub> &lt; i<sub>2</sub> &lt; .... &lt; i<sub>s</sub> ≤ r을 만족하는 x=a<sub>i<sub>1</sub></sub>a<sub>i<sub>2</sub></sub>...a<sub>i<sub>s</sub></sub> 이다. 모든 j = 1,2,...,s-1에 대해서 i<sub>j+1</sub> = i<sub>j</sub> + 1을 만족하는 부분 수열 x를 w의 세그먼트라고 한다. 예를 들어, lovely는 ove의 세그먼트이다. 하지만, loly는 lovely의 부분 수열이지만, 세그먼트는 아니다.</p>
+<p>두 단어 w<sub>1</sub>과 w<sub>2</sub>의 부분 수열이 되는 단어를 공통 부분 수열이라고 한다. 최대 공통 부분 수열은 w<sub>1</sub>와 w<sub>2</sub>의 공통 수열 중에서 길이가 가장 긴 것을 말한다. 예를 들어, w<sub>1</sub> = lovxxelyxxxxx, w<sub>2</sub> = xxxxxxxlovely인 경우에 w<sub>3</sub> = lovely와 w<sub>4</sub> = xxxxxxx는 w<sub>1</sub>와 w<sub>2</sub>의 공통 부분 수열이다. w<sub>4</sub>는 길이가 7이며, 두 단어 w<sub>1</sub>과 w<sub>2</sub>의 최대 공통 부분 수열이 된다. 길이가 0인 빈 단어는 항상 공통 부분 수열이다.</p>
+<p>상근이는 부분 수열이 반드시 길이가 K이상인 공통 세그먼트를 포함해야 한다는 조건을 추가했다. 예를 들어, K=3인 경우에 lovxxelyxxxxx와 xxxxxxxlovely의 공통 부분 수열로 lovely는 가능하지만, xxxxxxx는 가능하지 않다. xxxxxxx에는 길이가 3 이상인 공통 세그먼트가 포함되어 있지 않기 때문이다.</p>
+<p>두 단어가 주어졌을 때, 길이가 K 이상인 공통 세그먼트를 포함하는 최대 공통 부분 수열의 길이를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스의 첫째 줄에는 K가 주어진다. (1 ≤ K ≤ 100) 다음 두 줄에는 알파벳 소문자로만 이루어진 두 문자열이 주어진다. 문자열의 길이는 1보다 크거나 같으며, 10<sup>3</sup>을 넘지 않는다.</p>
+<p>입력의 마지막 줄에는 0이 하나 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 길이가 K 이상인 공통 세그먼트를 포함한 최대 공통 부분 수열의 길이를 출력한다. 만약, 0보다 큰 공통 수열이 없는 경우에는 0을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+lovxxelyxxxxx
+xxxxxxxlovely
+1
+lovxxelyxxxxx
+xxxxxxxlovely
+3
+lovxxxelxyxxxx
+xxxlovelyxxxxxxx
+4
+lovxxxelyxxx
+xxxxxxlovely
+0
+</pre>
+<pre data-kind="sample-output">6
+7
+10
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Latin America Regional Contests &gt; South America Regional Contests 2008 D번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">DNA Subsequences</h1>
+<section data-kind="description"><p>Thomas, a computer scientist that works with DNA sequences, needs to compute longest common subsequences of given pairs of strings. Consider an alphabet Σ of letters and a word w = a<sub>1</sub>a<sub>2</sub>...a<sub>r</sub>, where a<sub>i</sub> ∈ Σ, foor i = 1, 2, ... , r. A subsequence of w is a word x = a<sub>i<sub>1</sub></sub>a<sub>i<sub>2</sub></sub>...a<sub>i<sub>s</sub></sub> such that 1 ≤ i<sub>1</sub> &lt; i<sub>2</sub> &lt; .... &lt; i<sub>s</sub> ≤ r. Subsequence x is a segment of w if i<sub>j+1</sub> = i<sub>j</sub> + 1, for j = 1, 2, ..., s − 1. For example the word ove is a segment of the word lovely, whereas the word loly is a subsequence of lovely, but not a segment.</p>
+<p>A word is a common subsequence of two words w<sub>1</sub> and w<sub>2</sub> if it is a subsequence of each of the two words. A longest common subsequence of w<sub>1</sub> and w<sub>2</sub> is a common subsequence of w<sub>1</sub> and w<sub>2</sub> having the largest possible length. For example, consider the words w<sub>1</sub> = lovxxelyxxxxx and w<sub>2</sub> = xxxxxxxlovely. The words w<sub>3</sub> =lovely and w<sub>4</sub> = xxxxxxx, the latter of length 7, are both common subsequences of w<sub>1</sub> and w<sub>2</sub>. In fact, w<sub>4</sub> is their longest common subsequence. Notice that the empty word, of length zero, is always a common subsequence, although not necessarily the longest.</p>
+<p>In the case of Thomas, there is an extra requirement: the subsequence must be formed from common segments having length K or more. For example, if Thomas decides that K = 3, then he considers lovely to be an acceptable common subsequence of lovxxelyxxxxx and xxxxxxxlovely, whereas xxxxxxx, which has length 7 and is also a common subsequence, is not acceptable. Can you help Thomas?</p></section>
+<section data-kind="input"><p>The input contains several test cases. The ﬁrst line of a test case contains an integer K representing the minimum length of common segments, where 1 ≤ K ≤ 100. The next two lines contain each a string on lowercase letters from the regular alphabet of 26 letters. The length l of each string satisﬁes the inequality 1 ≤ l ≤ 10<sup>3</sup>. There are no spaces on any line in the input. The end of the input is indicated by a line containing a zero.</p></section>
+<section data-kind="output"><p>For each test case in the input, your program must print a single line, containing the length of the longest subsequence formed by consecutive segments of length at least K from both strings. If no such common subsequence of length greater than zero exists, then 0 must be printed.</p></section>
+</section>
+</article>

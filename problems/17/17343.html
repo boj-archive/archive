@@ -1,0 +1,90 @@
+<article data-problem-id="17343" data-locale="en">
+<h1 data-kind="title">17343. Network Charges</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Networking has become an essential part of the modern world. Each day, there are hundreds of millions of users that use the web for activities such as education, research, entertainment, and more. However, a point that cannot be ignored is the huge operating costs of networks. So, appropriately charging users of the net is both necessary, and reasonable.</p>
+<p>City MY's NS high school has an educational network like such. The number of users in the network is 2<sup>N</sup>, with users labeled 1, 2, 3, …, 2<sup>N</sup>. Between the users, the network consists of routers and cables. The users, routers, and cables form a perfect binary tree structure. Every leaf node in the tree represents a user, every non-leaf node in the tree represents a router, and every edge represents a network cable.</p>
+<p>The MY networking company's charging scheme is rather special, and is known as "pairwise charging". A fee is charged for all pairs of users i, j (1 ≤ i &lt; j ≤ 2<sup>N</sup>). Since each user can independently select from one of two possible payment plans A and B, the company's charges on the school is related to the choices of each user. This charge is equal to the sum of all pairwise charges between different users.</p>
+<p>To make explanations easier, let's first define some terms regarding this network tree:</p>
+<ul>
+<li><b>Ancestor:</b> The root node has no ancestors. The ancestors of a non-root node include its parent node and the ancestors of its parent node.</li>
+<li><b>Containment of leaf nodes:</b> Leaf nodes do not contain any leaf nodes. A non-leaf node contains the number of leaf nodes its left child contains, plus the number of leaf nodes its right child contains.</li>
+<li><b>Distance:</b> Between two nodes in the tree, the distance is the number of edges on the path with the fewest number of edges connecting them.</li>
+</ul>
+<p>Regarding any two users i and j (1 ≤ i &lt; j ≤ 2<sup>N</sup>), first find the common ancestor, router P, with the smallest distance to each user. Then examine from the leaf nodes (users) contained by P the number of people that has chosen plans A and B, respectively. We shall call these two numbers nA and nB. Next, we follow article X, section Y, clause Z to determine charges (see the following table). Below, F<sub>i, j</sub> is the (already known) data flow between i and j.</p>
+<table>
+<tbody>
+<tr>
+<th>i's Payment Plan</th>
+<th>j's Payment Plan</th>
+<th>Relationship between nA and nB</th>
+<th>Payment Factor k</th>
+<th>Actual Charges (Dollars)</th>
+</tr>
+<tr>
+<td>A</td>
+<td>A</td>
+<td rowspan="4">nA &lt; nB</td>
+<td>2</td>
+<td rowspan="8">k * F<sub>i, j</sub></td>
+</tr>
+<tr>
+<td>A</td>
+<td>B</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>A</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>B</td>
+<td>0</td>
+</tr>
+<tr>
+<td>A</td>
+<td>A</td>
+<td rowspan="4">nA ≥ nB</td>
+<td>0</td>
+</tr>
+<tr>
+<td>A</td>
+<td>B</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>A</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>B</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Since the final charges is very much related to the payment methods involved, NS high school's users wish to change their own payment plans to minimize the total charge to the school. However, the networking company has already recorded each user's payment plan when they registered. If user i wants to change his or her payment plan (from A to B or from B to A), then a fee of C<sub>i</sub> dollars must be paid for the company to update their records.</p>
+<p>Now the question is, given the initially registered payment plans of every user, as well as C<sub>i</sub>, determine how the users can select their own payment plans so that the total fee NS high school pays the network company is as small is possible (plan change charges + pairwise charges).</p></section>
+<section data-kind="input"><p>The 1st line of input contains one positive integer N.</p>
+<p>The 2nd line contains 2<sup>N</sup> integers, specifying the payment plans of user numbers 1, 2, … 2<sup>N</sup>, respectively. Each number is either a 0, which indicates that the user's initial plan is A, or a 1, which indicates that the user's initial plan is B.</p>
+<p>The 3rd line contains 2<sup>N</sup> integers, the costs for each user to update their plan in dollars, respectively C<sub>1</sub>, C<sub>2</sub>, …, C<sub>M</sub>. (M = 2<sup>N</sup>)</p>
+<p>The next 2<sup>N</sup>−1 lines contains the data flow table F between pairs of users. The (i + 3)th line of input's j-th integer is the value of F<sub>i, j+i</sub>. (1 ≤ i&lt; 2<sup>N</sup>, 1 ≤ j ≤ 2<sup>N</sup>−i)</p></section>
+<section data-kind="output"><p>Your program must output a single integer, representing the minimum amount that NS high school has to pay to the network company in dollars.</p></section>
+<section data-kind="constraint"><p>N ≤ 10, 0 ≤ F<sub>i,j</sub> ≤ 500, 0 ≤ C<sub>i</sub> ≤ 500 000.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+1 0 1 0
+2 2 10 9
+10 1 2
+2 1
+3
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2006 1번</p></section>
+</article>

@@ -1,0 +1,36 @@
+<article data-problem-id="23101" data-locale="en">
+<h1 data-kind="title">23101. Roof Escape</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Escaping from the police over city roofs is often tricky and the gangsters have to be trained properly. To keep up with current AI trends in criminality, they are developing a general computerized model of escape paths.</p>
+<p>In the model, the city area where the escape happens is modeled as a 3D grid made of rectangular cuboids with square bases forming a 2D grid on flat ground. Each cuboid represents a block of houses. Top face of a cuboid is called a roof. In the model, all distances between adjacent blocks are reduced to 0. The path of escaping gangsters is modeled as a polyline – a sequence of straight horizontal and vertical segments where the end point of one segment is the start point of the next segment. The basic path properties are:</p>
+<ul>
+<li>Each point on the path is on the surface of at least one block.</li>
+<li>No part of the path is in the interior of any block.</li>
+<li>The height of any point on the path is bigger than or equal to the lowest height of roofs of all blocks to which surface the point belongs.</li>
+<li>The path starts and ends in the center of a block roof.</li>
+<li>The sum over the lengths of horizontal segments of the path is minimum possible.</li>
+</ul>
+<p>It may happen that two consecutive segments on the path share common points. This stems from the fact that the path models a real behavior of a person moving over physical obstacles. Thus an additional path rule also holds:</p>
+<ul>
+<li>Let P be a point on the path. If there is a point Q directly above P, and Q belongs to at least two blocks, then the point Q is on the path.</li>
+</ul>
+<p>The total length of the escape path should be carefully calculated in the model.</p>
+<p><img alt="" src="./assets/23101/394fb6aa-2b13-4cd6-a18e-3e7e2d6545ce"/></p></section>
+<section data-kind="input"><p>The first line of the input contains six positive integers W, H, S<sub>x</sub>, S<sub>y</sub>, E<sub>x</sub>, E<sub>y</sub> (1 ≤ W · H ≤ 10<sup>5</sup>, 1 ≤ S<sub>x</sub>, E<sub>x</sub> ≤ W, 1 ≤ S<sub>y</sub>, E<sub>y</sub> ≤ H). W and H are even integers representing the dimensions of the grid base in meters, integers S<sub>x</sub>, S<sub>y</sub> denote starting coordinates of the escape path and E<sub>x</sub>, E<sub>y</sub> denote coordinates of the end.</p>
+<p>Each of the next H/2 lines contains W/2 integers, the i-th integer on j-th line is the height of the corresponding block T<sub>i,j</sub> in meters (0 ≤ T<sub>i,j</sub> ≤ 10<sup>3</sup>). Each grid block base is a square with dimensions of 2 × 2 meters in the model.</p></section>
+<section data-kind="output"><p>Print the length of the escape path. The difference between the printed length and the exact length must be less than 10<sup>−4</sup>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 8 1 7 7 1
+2 3 2 0
+2 1 1 2
+1 2 0 0
+0 0 0 1
+</pre>
+<pre data-kind="sample-output">14.485281374238
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The sample input with its solution is shown on the picture above.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2020 R번</p></section>
+</article>

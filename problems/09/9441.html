@@ -1,0 +1,115 @@
+<article data-problem-id="9441" data-locale="en">
+<h1 data-kind="title">9441. Cash Cow</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Years before Candy Crush became the wildly popular game that may lead developer Saga to a multi-billion dollar IPO, there was an online game named Cash Cow, which remains part of the Webkinz platform.</p>
+<p>This single-player game has a board with 12 rows and 10 columns, as shown in Figure 1. We label the rows 1 through 12, starting at the bottom, and the columns <em>a</em> through <em>j</em>, starting at the left. Each grid location can either have a colored circle or be empty. (We use uppercase characters to denote distinct colors, for example with B=blue, R=red, and Y=yellow.) On each turn, the player clicks on a circle. The computer determines the largest "cluster" to which that circle belongs, where a cluster is defined to include the initial circle, any of its immediate horizontal and vertical neighbors with matching color, those circles' neighbors with matching colors, and so forth. For example, if a user were to click on the blue circle at cell (h10) in Figure 1, its cluster consists of those cells shown with empty circles in Figure 2.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/9441/70df3e65-0c4c-4751-aeb4-e4fb3d900649.png"/></td>
+<td><img alt="" src="./assets/9441/817ac06c-0337-4dde-b3ef-340c6f6585cd.png"/></td>
+<td><img alt="" src="./assets/9441/c13eae43-b7e0-4bdd-a07d-a0380aa8d9c5.png"/></td>
+</tr>
+<tr>
+<td>Figure 1</td>
+<td>Figure 2</td>
+<td>Figure 3</td>
+</tr>
+<tr>
+<td colspan="3">Processing a click on cell h10.</td>
+</tr>
+</tbody>
+</table>
+<p>The player's turn is processed as follows. If the indicated grid cell belongs to a cluster of only one or two circles (or if there is no circle at that cell), the turn is wasted. Otherwise, with a cluster of 3 or more circles, all circles in the cluster are removed from the board. Remaining circles are then compacted as follows:</p>
+<ol>
+<li>Circles fall vertically, to fill in any holes in their column.</li>
+<li>If one or more columns have become empty, all remaining columns slide leftward (with each nonempty column remaining intact), such that they are packed against the left edge of the board.</li>
+</ol>
+<p>For example, Figure 3 shows the board after the cluster of Figure 2 was removed after the click on (h10).</p>
+<p>As another example, Figure 4 below, portrays the processing of a subsequent click on cell (j1). During that turn, column (e) becomes empty, and the resulting columns (f) through (j) slide to become columns (e) through (i), respectively. Figure 5 provides one further example in which several columns are compacted.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/9441/c13eae43-b7e0-4bdd-a07d-a0380aa8d9c5.png"/></td>
+<td><img alt="" src="./assets/9441/e64bb995-65eb-4228-a6da-2486374f43b0.png"/></td>
+<td><img alt="" src="./assets/9441/a5e66a5d-c901-439a-9cc0-3771bbad5d3f.png"/></td>
+</tr>
+<tr>
+<td colspan="3">Figure 4: Processing a click on cell j1.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/9441/a5e66a5d-c901-439a-9cc0-3771bbad5d3f.png"/></td>
+<td><img alt="" src="./assets/9441/c2f5e782-d4f9-4495-9eb9-7bf27e6908d3.png"/></td>
+<td><img alt="" src="./assets/9441/5b9fc21f-3e4c-4588-964b-ffecc2b46137.png"/></td>
+</tr>
+<tr>
+<td colspan="3">Figure 5: Processing a click on cell g2.</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="input"><p>The input will consist of multiple games, each played with a new board. For each game, the input begins with a number <em>T</em> that denotes the number of turns that the player will be making, with 1 ≤ <em>T</em> ≤ 20. Following that will be an initial board configuration, which always has 12 rows and 10 columns per row, with uppercase letters used to denote distinct colors. There will never be empty cells within the initial board. Following the presentation of the initial board will be <em>T</em> additional lines of input, each designating a cell of the grid; we rely on the coordinate system illustrated in the above figures, with a lowercase letter, from <code>a</code> to <code>j</code>, denoting a column and a number from 1 to 12 that denotes a row. We note that if a player clicks on a grid cell that does not currently have any circle, that turn is simply wasted.</p>
+<p>The end of the entire input will be designated by a line with the number 0.</p></section>
+<section data-kind="output"><p>For each game, output a single line designating the the number of circles that remain on the board after all of the player's turns are processed.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+RYBBRBYYRY
+RRRBBBBBRR
+YRRBRBBBBR
+RYYBRYYRYY
+BRBBRBRBRY
+YYBYRBBRRB
+RYBBBBRYYY
+YBRBRBRYRB
+RYBBBBBBBY
+YBBRRRRRBB
+RBBRRBRYRR
+BBBRRYYYRR
+h 10
+j 1
+g 2
+3
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYBYYBBBBB
+YYBYYBBBBB
+c 2
+c 12
+g 1
+2
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYYYYBBBBB
+YYBYYBBBBB
+YYBYYBBBBB
+g 1
+c 12
+0
+</pre>
+<pre data-kind="sample-output">33
+62
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2013 Mid-Central Regional Programming Contest G번</p></section>
+</article>

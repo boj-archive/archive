@@ -1,0 +1,47 @@
+<article data-problem-id="6414" data-locale="en">
+<h1 data-kind="title">6414. Car Trialling</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Car trialling requires the following of carefully worded instructions. When setting a trial, the organiser places traps in the instructions to catch out the unwary.</p>
+<p>Write a program to determine whether an instruction obeys the following rules, which are loosely based on real car trialling instructions. <strong>BOLD-TEXT</strong> indicates text as it appears in the instruction (case sensitive), | separates options of which exactly one must be chosen, and .. expands, so <strong>A</strong>..<strong>D</strong> is equivalent to <strong>A</strong>|<strong>B</strong>|<strong>C</strong>|<strong>D</strong>.</p>
+<pre>
+instruction = navigational  |  time-keeping  |  navigational b time-keeping
+navigational = directional  |  navigational <strong>AND THEN</strong> directional
+directional = how direction  |  how direction where
+how = <strong>GO</strong>  |  <strong>GO</strong> when  |  <strong>KEEP</strong>
+direction = <strong>RIGHT</strong>  |  <strong>LEFT</strong>
+when = <strong>FIRST </strong> |  <strong>SECOND</strong>  |  <strong>THIRD</strong>
+where = <strong>AT</strong> sign
+sign = <strong><code>"</code></strong>signwords<strong><code>"</code></strong>
+signwords = s-word  |  signwords s-word
+s-word = letter  |  s-word letter
+letter = <strong>A</strong>..<strong>Z</strong>  |  <strong>.</strong>
+time-keeping = record  |  change
+record = <strong>RECORD TIME</strong>
+change = cas <strong>TO</strong> nnn <strong>KMH</strong>
+cas = <strong>CHANGE AVERAGE SPEED</strong>  |  <strong>CAS</strong>
+nnn = digit  |  nnn digit
+digit = <strong>0</strong>..<strong>9</strong></pre>
+<p>Note that s-word and nnn are sequences of letters and digits respectively, with no intervening spaces. There will be one or more spaces between items except before a period (.), after the opening speech marks or before the closing speech marks.</p></section>
+<section data-kind="input"><p>Each input line will consist of not more than 75 characters. The input will be terminated by a line consisting of a single #.</p></section>
+<section data-kind="output"><p>The output will consist of a series of sequentially numbered lines, either containing the valid instruction, or the text <code>Trap!</code> if the line did not obey the rules. The line number will be right justified in a field of 3 characters, followed by a full-stop, a single space, and the instruction, with sequences of more than one space reduced to single spaces.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">KEEP LEFT AND THEN GO RIGHT
+CAS TO 20 KMH
+GO FIRST       RIGHT AT &quot;SMITH ST.&quot;  AND   CAS TO 20 KMH
+GO 2nd RIGHT
+GO LEFT AT &quot;SMITH STREET AND RECORD TIME
+KEEP RIGHT AND THEN RECORD TIME
+#
+</pre>
+<pre data-kind="sample-output">  1. KEEP LEFT AND THEN GO RIGHT
+  2. CAS TO 20 KMH
+  3. GO FIRST RIGHT AT &quot;SMITH ST.&quot; AND CAS TO 20 KMH
+  4. Trap!
+  5. Trap!
+  6. Trap!
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; 1991 ACM South Pacific Programming Contest H번</p></section>
+</article>

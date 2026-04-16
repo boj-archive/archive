@@ -1,0 +1,106 @@
+<article data-problem-id="20893" data-locale="en">
+<h1 data-kind="title">20893. Snöbollskrig 1</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>I en oriktad, viktad graf med $N$ noder leker $L$ länder snöbollskrig under IOI. I början har varje land ett fort i någon nod.</p>
+<p>Vid tid $0$ börjar varje land ge sig ut på snöbollskrig. Snöbollskrig fungerar såhär:</p>
+<ul>
+<li>Om ett land äger ett fort beger sig tävlanden från landet ut längs alla kanter från fortet, alla med samma hastigheter.</li>
+<li>Om två länder möts längs en kant stannar länderna och krigar (för alltid).</li>
+<li>Om två länder möts i en nod stannar länderna och krigar (för alltid).</li>
+<li>Om ett land når en nod där länder redan krigar, går det med i kriget.</li>
+<li>Om ett land når en nod före något annat land bygger det landet ett fort i noden, och beger sig därefter ut längs kanterna från noden enligt regel 1.</li>
+</ul>
+<p>Notera att reglerna medför att högst ett land kan ha ett fort i en viss nod. Om två länder kommer till en nod samtidigt kommer de deltagare som kom till noden stanna där och kriga oändligt länge, utan att bege sig vidare.</p>
+<p>Avgör vilka par av länder som kommer kriga mot varandra.</p></section>
+<section data-kind="input"><p>Den första raden innehåller tre heltal $N,L,M$ ($2 \le N \le 100\,000, 2 \le L \le 50, 1 \le M \le 100\,000$): antal noder, antal länder och antal kanter i grafen, respektive. Därefter följer $L$ rader med heltal, som säger vilken nod varje lands startbas är på. Sist följer $M$ rader med vardera tre heltal $a, b, w$ ($0 \le a,b &lt; N, a \neq b, 1 \le w \le 2\,000$). Detta betyder att det finns en (oriktad) kant mellan noder $a$ och $b$ (noll-indexerade), av längd $w$.</p>
+<p>Det kommer högst finnas en kant mellan varje par av noder, och inga två länder kommer att starta på samma nod.</p></section>
+<section data-kind="output"><p>För varje par av länder $a, b$ som krigar ska du skriva ut en rad <code>a b</code>, där $a &lt; b$ och länderna indexeras från 0. Dessa ska skrivas ut i sorterad ordning, sorterat efter det första indexet först. Om exempelvis $L = 3$ och alla tre länder krigar ska du skriva ut:</p>
+<pre>
+0 1
+0 2
+1 2</pre></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 4 8
+0
+2
+4
+6
+0 1 100
+1 2 100
+2 3 100
+3 4 100
+4 5 100
+5 6 100
+6 7 100
+7 0 1000
+</pre>
+<pre data-kind="sample-output">0 1
+0 3
+1 2
+2 3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 3 3
+0
+1
+2
+0 3 100
+1 3 100
+2 3 100
+</pre>
+<pre data-kind="sample-output">0 1
+0 2
+1 2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4 3 3
+0
+1
+2
+0 3 100
+1 3 100
+2 3 1000
+</pre>
+<pre data-kind="sample-output">0 1
+0 2
+1 2
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4 3 3
+0
+1
+2
+0 3 100
+1 3 1000
+2 3 1000
+</pre>
+<pre data-kind="sample-output">0 1
+0 2
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">6 4 5
+0
+1
+4
+5
+0 2 10
+1 2 10
+2 3 100
+4 3 700
+5 3 1000
+</pre>
+<pre data-kind="sample-output">0 1
+0 2
+1 2
+2 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2017 &gt; Final F번</p><ul><li>문제를 만든 사람: Johan Sannemo</li></ul></section>
+</article>

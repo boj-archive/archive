@@ -1,0 +1,44 @@
+<article data-problem-id="7310" data-locale="en">
+<h1 data-kind="title">7310. Balanced Chemical Equations</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>One cumbersome problem in chemistry is the task of making the number of atoms balanced in a chemical equation. Our problem is concerned with this.</p>
+<p>Chemists obey these rules when they present chemical equations:</p>
+<ol>
+<li>Each element name is abbreviated by at most two letters. The first letter is always in upper-case and the second letter if exists, is a lower-case letter (e.g. Calcium is represented by Ca, Oxygen by O, and Chlorine by Cl).</li>
+<li>Each molecule is composed of a number of atoms. To represent a molecule, we concatenate the abbreviated names of its composite atoms. For example, NaCl represents Sodium Chloride. Each atom name may be followed by a frequency number. For example, Calcium Chloride CaCl2 consists of one atom of Calcium and two atoms of Chlorine. If the frequency is not given, it is assumed to be 1 (so HCl is equivalent to H1Cl1). For the sake of simplicity, you may assume that the frequency of an occurrence of an atom is at most 9 (so we do not have C11H22O11 in the problem input). Note that there may be several occurrences of the same atom in the molecule formula, like H atom in CH3COOH.</li>
+<li>In ordinary chemical reactions, a number of molecules combine and result in a number of other molecules. For example a well known sample of neutralization is:<br/>
+<br/>
+	2HCl + CaO2H2 -&gt; CaCl2 + 2H2O<br/>
+<br/>
+	This means two molecules of chlorohydric acid (HCl) with one molecule of Calcium Hydroxide results in one molecule of Calcium Chloride (CaCl2) and two molecules of water.</li>
+<li><span>In every chemical reaction, the total number of each atom in the right side of the equation equals the total number of that atom in the left side (that is why it is called an equation!).</span></li>
+</ol>
+<p>Your task is to write a program to find appropriate coefficients x<sub>1</sub>, x<sub>2</sub>,..., x<sub>M</sub> and y<sub>1</sub>, y<sub>2</sub>,..., y<sub>N</sub> to balance an (imbalanced) equation like</p>
+<p>A<sub>1</sub> + A<sub>2</sub> + A<sub>3</sub> + ... + A<sub>M</sub> -&gt;  B<sub>1</sub> + B<sub>2</sub> + B<sub>3</sub> + ... + B<sub>N</sub><br/>
+in the following way:<br/>
+x<sub>1</sub>A<sub>1</sub> + x<sub>2</sub>A<sub>2</sub> + x<sub>3</sub>A<sub>3</sub> + ... + x<sub>M</sub>A<sub>M</sub> -&gt; y<sub>1</sub>B<sub>1</sub> + y<sub>2</sub>B<sub>2</sub> + y<sub>3</sub>B<sub>3</sub> + ... + y<sub>N</sub>B<sub>N</sub></p></section>
+<section data-kind="input"><p>The first line contains an integer t ( 1 ≤ t ≤ 10), the number of test cases. Each test case consists of a single line containing an expression like:</p>
+<p>A<sub>1</sub> + A<sub>2</sub> + A<sub>3</sub> + ... + A<sub>M</sub> =  B<sub>1</sub> + B<sub>2</sub> + B<sub>3</sub> + ... + B<sub>N</sub><br/>
+Each A<sub>i</sub> or B<sub>i</sub> is a formula of a molecule according to the rules given in items 1 and 2.</p>
+<p><br/>
+The input equations are given in a way that if they can be balanced, x<sub>i</sub> and y<sub>i </sub>coefficients can be in the range of 1 to 9. There are less than 10 molecules and there are less than 10 different types of atoms, in a given equation. Additionally, you may assume molecules contain no more than 3 different kinds of atoms. You may also assume that there is no blank character in the input file, and the maximum length of the input lines is 200 characters.</p></section>
+<section data-kind="output"><p>The output will be one line per test case containing the list of required coefficients, separated by blank characters, in the following order:<br/>
+x<sub>1 </sub>x<sub>2</sub> ... x<sub>M</sub> y<sub>1</sub> y<sub>2</sub> ... y<sub>N</sub><br/>
+The coefficients should be integers in the range of 1..9. Obviously, there may be more than one answer for a test case. In such situations, print the answer which minimizes the number:</p>
+<p>x<sup>1</sup>x<sup>2</sup>...x<sub>M</sub>y<sub>1</sub>y<sub>2</sub>...y<sub>N</sub><br/>
+(This is an (M + N)-digit decimal number whose digits are x<sub>i</sub> and y<sub>i</sub> coefficients.) If the equation is impossible to balance, the output line should be `IMPOSSIBLE'.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+HCl+CaO2H2=CaCl2+H2O
+HCl+H2SO4=NaCl
+HCl+NaOH=NaCl+H2O
+</pre>
+<pre data-kind="sample-output">2 1 1 2
+IMPOSSIBLE
+1 1 1 1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; Iran &gt; Tehran Site 2003 H번</p></section>
+</article>

@@ -1,0 +1,60 @@
+<article data-problem-id="24562" data-locale="en">
+<h1 data-kind="title">24562. Numble</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><em>Numble</em> is a crossword game that is similar to Scrabble, but with numbers.  The player has a hand of tiles with digits on them ($1$--$9$) and needs to make sequences of numbers using a subset of the tiles in hand to place on the board.  The rules of a valid number sequence are:</p>
+<ul>
+<li>A valid sequence has to have at least two tiles in a straight line without spaces in a row or column (never diagonally) and must be connected to one or more tiles already on the board</li>
+<li>The numbers in a valid sequence must be arranged in non-increasing or non-decreasing order.  Sequences  “$1467$”,  “$7641$” and “$766641$” are valid, but “$7461$” is not.</li>
+<li>The total of all values in a valid sequence must be divisible by $3$.  This is calculated after any modifications given from bonus spaces (see below)</li>
+</ul>
+<p>Like a Scrabble board, the Numble board contains four special types of spaces:</p>
+<ul>
+<li><em>double</em> and <em>triple number spaces</em> double or triple the numerical value of a tile.  This doubled or tripled value is counted in the total of the sequence to see if the total is divisible by $3$.</li>
+<li><em>double</em> and <em>triple sequence spaces</em> double or triple the entire value of the sequence (after individual tiles are doubled or tripled, if any).  Note that a triple sequence space will always make any sequence of values a multiple of three.</li>
+</ul>
+<p>It's possible for a sequence to hit multiple special spaces which compounds the bonus.  For example, if a sequence covers both a double sequence space and a triple sequence space, the total value of the sequence is multiplied by $6$.</p>
+<p>A player's move consists of laying down a set of tiles from their hand onto empty spaces on the board across a single row or column.  The row or column of tiles created cannot have an empty space in it, but can skip over tiles already on the board.  Once the tiles are placed, all rows and columns of tiles that intersect with the newly placed tiles must form a valid sequence. A player scores for all sequences that are formed.  Note that only sequences that place a tile over a bonus space scores the bonus --- any already-placed tile that is covering a bonus does not score the bonus a second time.</p>
+<p>Figure H.1 shows a sample board and a series of moves, where "d" and "t" represent double and triple number score spaces and "D" and "T" represent double and triple sequence score spaces.</p>
+<p><img alt="" src="./assets/24562/3565bc1a-76ea-43da-95e6-f36debadccff"/></p>
+<p>Figure H.1: (a) Initial board. (b) After playing $6,4,2$. (c) After playing $7,7,6,2$. (d) After playing $1,1,9$.</p>
+<p>The initial board is shown in H.1a.  The first move places a $6, 4$ and $2$ as shown in H.1b scoring $6\times 2 + 5 + 4\times 2 + 2 = 27$ points.  The next move places $7, 7, 6$ and $2$ as shown in H.1c, forming multiple valid sequences --- one horizontal and three vertical.  The horizontal sequence scores $7+7\cdot 2+6\cdot 3+4+2 = 45$ and the three vertical sequences score $1+7\cdot 2 =15$, $3+6\cdot 3 = 21$ and $7+2 = 9$ (notice that all four sequences formed total to multiples of $3$).  Overall this play is worth $45+15+21+9=90$ points.  The final move places $1, 1$ and $9$ across both a double and triple sequence space.  The score for the vertical sequence is $(1 + 1\cdot 2 + 7 + 9) \cdot 2 \cdot 3 = 114$ and the score for the horizontal sequence is $1\cdot 2+1+3+5+7= 18$ for a total score of $132$ points (this corresponds to Sample Input $1$).</p>
+<p>Given a board and a hand of tiles, what is the maximum possible score that can be made?</p></section>
+<section data-kind="input"><p>The input begins with two positive integers $r$ $c$ ($r,c \leq 20$), the number of rows and columns on the board.  After this are $r$ rows of $c$ characters, separated by spaces.  Each character is either:</p>
+<ul>
+<li>a digit, representing a tile already on the board</li>
+<li>'<code>-</code>', representing an empty space</li>
+<li>'<code>d</code>' or '<code>t</code>', representing an empty double or triple number space</li>
+<li>'<code>D</code>' or '<code>T</code>', representing an empty double or triple sequence space</li>
+</ul>
+<p>There will always be at least one digit on the board, and the rows and columns of digits of the board will be connected, and follow the non-decreasing/non-increasing sequence rules.  (Sequences on the board may not follow the divisible by $3$ rule because they may be covering bonus tiles).</p>
+<p>There will then follow a positive integer $t$ ($t \leq$ 10), the number of tiles in hand, and then $t$ digits between $1$ and $9$ specifying the tile values.</p></section>
+<section data-kind="output"><p>Output the maximum score that can be made in a single turn using the board and tiles provided.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 5
+D - - 6 -
+d 1 3 5 7
+7 7 6 4 2
+T - - 2 -
+5
+1 1 7 7 9
+</pre>
+<pre data-kind="sample-output">132
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 5
+D - - 6 -
+d 1 3 5 7
+7 7 6 4 2
+T - - 2 -
+5
+1 1 6 7 9
+</pre>
+<pre data-kind="sample-output">150
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; East Central North America Regional &gt; 2021 East Central Regional Contest H번</p></section>
+</article>

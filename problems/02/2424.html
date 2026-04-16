@@ -1,0 +1,64 @@
+<article data-problem-id="2424" data-locale="ko">
+<h1 data-kind="title">2424. 부산의 해적</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>수아는 보물 지도를 얻었다. 보물 지도는 N × M 크기이고 1 × 1크기의 정사각형으로 나누어져 있다. 보물 지도의 각 칸은 바다이거나 섬의 일부이다. 그리고, 지도에는 보물과 부산의 해적선의 위치도 있다. 마지막으로 수아는 자신의 위치를 지도에 표시했다.</p>
+<p>자 이제, 수아는 보물을 가지기 위한 경로를 정해야 한다. 경로는 현재 수아의 위치에서 시작해야 하고, 보물의 위치에서 끝나야 한다. 매번 수아가 이동할 때, 수아는 위, 아래, 오른쪽, 왼쪽 중의 한 방향으로 이동해야 하고, 섬으로 들어가면 안 된다. 하지만, 부산의 해적도 수아와 같은 방식으로 이동할 것이므로, 부산의 해적을 조심해야 한다. 매번 수아가 이동한 후에, 해적은 수아의 이동에 대해서 이동할지 멈춰있을지 결정할 수 있다. 수아의 움직임과 해적의 반응을 턴이라고 부르면, 매 턴이 지난 후에 다음과 같이 2가지 방법으로확인할 수 있다.</p>
+<ul>
+<li>만약 수아가 해적과 바라보고 있다면 (해적과 수직선, 수평선상에 수아가 있고, 오직 그 사이에 바다만 있을 때) 수아는 죽는다.</li>
+<li>만약, 수아가 아직 죽지 않았고, 보물 위치에 있다면, 수아는 보물은 얻은 것이다.</li>
+</ul>
+<p>부산의 해적이 어떻게 움직이건 관계없이 수아가 죽지않고 보물을 얻을 수 있는 경로를 구하는 프로그램을 작성하시오. </p></section>
+<section data-kind="input"><p>첫째 줄에 N과 M이 주어진다. 둘째 줄부터 N개의 줄에 보물 지도가 주어진다. 각 줄은 M개의 문자로 구성되어 있는데, .은 바다이고, I는 섬이고, V는 해적의 위치이고, Y는 현재 수아의 위치이고, T는 보물의 위치이다. V, Y, T는 모두 한 번씩 등장한다. (1 ≤ N, M ≤ 700)</p></section>
+<section data-kind="output"><p>첫째 줄에 수아가 보물을 얻을 수 있으면 YES를 출력하고, 그렇지 않으면 NO를 출력한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ N, M ≤ 700</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 7
+Y.....V
+..I....
+..IIIII
+.......
+...T...
+</pre>
+<pre data-kind="sample-output">YES</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 7
+Y....V.
+..I....
+..IIIII
+.......
+...T...
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 3
+.YT
+VII
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>첫 번째 예제의 경우 아래 아래 아래 오른쪽 오른쪽 오른쪽 아래와 같이 움직이면 수아는 보물을 얻을 수 있다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2011 4번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Treasures and Vikings</h1>
+<section data-kind="description"><p>You have a treasure map that is arranged into a N × M grid. A grid square may be either sea or part of an island. In addition, the map shows the treasure and an enemy Viking ship that occupies one (sea) square. Finally, for convenience you have also drawn your own position.</p>
+<p>Now you must set up a ﬁxed route to get the treasure. The route must start at your position, end at the treasure, and consist of a sequence of moves. In each move, you can go only to an (horizontally or vertically) adjacent square that is not part of an island. But beware: The Viking ship might follow you, using the same kind of moves! After each of your moves according to your route, the Viking ship may move or not. Your move and the Vikings’ reaction together is called a round.</p>
+<p>After every round, the following checks are made:</p>
+<ul>
+<li>If you are in line with the Viking ship (you are in the same vertical or horizontal line as the Viking ship with only sea between the Viking ship and you), you are dead.</li>
+<li>If you aren’t dead and at the treasure-spot, you get the treasure.</li>
+</ul>
+<p>Write a program that decides whether it is possible to set up a ﬁxed route in advance such that you can get the treasure by following this route and will not get killed by the Vikings – no matter how the Viking ship moves.</p></section>
+<section data-kind="input"><p>The ﬁrst line of input contains two integers N and M, the dimensions of the map. Each of the following N lines contain M characters. Each character describes a square in the map, and is either . (sea), I (part of an island), V (the Viking ship), Y (your position), or T (the treasure). Each of V, Y, and T will occur exactly once.</p></section>
+<section data-kind="output"><p>The only line of the output must contain the string YES, if it is possible to set up a route to get the treasure, or NO otherwise.</p></section>
+<section data-kind="hint"><p>In the first example, the following route will let you get the treasure: Down, Down, Down, Right, Right, Right, Down.</p>
+<p>In the second and third examples, there is no route to the treasure that you will survive.</p></section>
+</section>
+</article>

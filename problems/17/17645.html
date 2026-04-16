@@ -1,0 +1,152 @@
+<article data-problem-id="17645" data-locale="en">
+<h1 data-kind="title">17645. Scissors and Tape</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are given a piece of paper in the shape of a simple polygon S. Your task is to turn it into a simple polygon T that has the same area as S.</p>
+<p>You can use two tools: scissors and tape. Scissors can be used to cut any polygon into smaller polygonal pieces. Tape can be used to combine smaller pieces into larger polygons. You can use each tool multiple times, in any order.</p>
+<p>The polygons given in the input have integer coordinates, but you are allowed to produce shapes with <strong>non-integer coordinates</strong> in your output.</p>
+<p>A formal definition of the task follows.</p>
+<p>A <strong>shape</strong> Q = (Q<sub>0</sub>, . . . , Q<sub>n−1</sub>) is a sequence of three or more points in the plane such that:</p>
+<ul>
+<li>The closed polyline Q<sub>0</sub>Q<sub>1</sub>Q<sub>2</sub> . . . Q<sub>n−1</sub>Q<sub>0</sub> never touches or intersects itself, and therefore it forms the boundary of a simple polygon.</li>
+<li>The polyline goes around the boundary of the polygon in the counter-clockwise direction.</li>
+</ul>
+<p>The polygon whose boundary is the shape Q will be denoted P(Q).</p>
+<p>Two shapes are called <strong>equivalent</strong> if one can be translated and/or rotated to become identical with the other.</p>
+<p>Note that mirroring a shape is not allowed. Also note that the order of points matters: the shape (Q<sub>1</sub>, . . . , Q<sub>n−1</sub>, Q<sub>0</sub>) is not necessarily equivalent to the shape (Q<sub>0</sub>, . . . , Q<sub>n−1</sub>).</p>
+<p><img alt="" src="./assets/17645/08dfbf0b-a963-4208-b562-309e0a922ce4"/>In the figure on the left: Shapes U and V are equivalent. Shape W is not equivalent with them because the points of W are given in a different order. Regardless of the order of points, the fourth shape is not equivalent with the previous ones either as flipping a shape is not allowed.</p>
+<p>In both input and output, a shape with n points is represented as a single line that contains 2n+ 1 space-separated numbers: the number n followed by the coordinates of the points: Q<sub>0,x</sub>, Q<sub>0,y</sub>, Q<sub>1,x</sub>, . . .</p>
+<p>Shapes have <strong>identification numbers</strong> (IDs). The given shape S has ID 0, the shapes you produce in your solutions are given IDs 1, 2, 3, . . . , in the order in which they are produced.</p>
+<p>Shapes B<sub>1</sub>, . . . , B<sub>k</sub> form a <strong>subdivision</strong> of shape A if:</p>
+<ul>
+<li>The union of all P(Bi) is exactly P(A).</li>
+<li>For each i ≠ j, the area of the intersection of P(B<sub>i</sub>) and P(B<sub>j</sub>) is zero.</li>
+</ul>
+<p>The <strong>scissors</strong> operation destroys one existing shape A and produces one or more shapes B<sub>1</sub>, . . . , B<sub>k</sub> that form a subdivision of A.</p>
+<p><img alt="" src="./assets/17645/d3089f9d-78a3-499e-ac0a-c88a437badac"/>In the figure on the left: Shape A (square) subdivided into shapes B<sub>1</sub>, B<sub>2</sub>, B<sub>3</sub> (the three triangles). One valid way to describe one of the B<sub>i</sub> is “3 3 1 6 1 5.1 4”.</p>
+<p>The <strong>tape</strong> operation destroys one or more existing shapes A<sub>1</sub>, . . . , A<sub>k</sub> and produces one new shape B. In order to perform this operation, you must first specify shapes C<sub>1</sub>, . . . , C<sub>k</sub> and only then the final shape B. These shapes must satisfy the following:</p>
+<ul>
+<li>For each i, the shape C<sub>i</sub> is equivalent to the shape A<sub>i</sub>.</li>
+<li>The shapes C<sub>1</sub>, . . . , C<sub>k</sub> form a subdivision of the shape B.</li>
+</ul>
+<p>Informally, you choose the shape B and show how to move each of the existing Ai to its correct location C<sub>i</sub> within B. Note that only the shape B gets a new ID, the shapes C<sub>i</sub> do not.</p></section>
+<section data-kind="input"><p>The first line contains the source shape S.</p>
+<p>The second line contains the target shape T.</p>
+<p>Each shape has between 3 and 10 points, inclusive. Both shapes are given in the format specified above.</p>
+<p>All coordinates in the input are integers between −10<sup>6</sup> and 10<sup>6</sup>, inclusive.</p>
+<p>In each shape, no three points form an angle smaller than 3 degrees. (This includes non-consecutive points and implies that no three points are collinear.)</p>
+<p>The polygons P(S) and P(T) have the same area.</p></section>
+<section data-kind="output"><p>Whenever you use the scissors operation, output a block of lines of the form:</p>
+<pre>
+scissors
+id(A) k
+B_1
+B_2
+...
+B_k</pre>
+<p>where id(A) is the ID of the shape you want to destroy, k is the number of new shapes you want to produce, and B<sub>1</sub>, . . . , B<sub>k</sub> are those shapes.</p>
+<p>Whenever you use the tape operation, output a block of lines of the form:</p>
+<pre>
+tape
+k id(A_1) ... id(A_k)
+C_1
+C_2
+...
+C_k
+B</pre>
+<p>where k is the number of shapes you want to tape together, id(A<sub>1</sub>), . . . , id(A<sub>k</sub>) are their IDs, C<sub>1</sub>, . . . , C<sub>k</sub> are equivalent shapes showing their position within B, and B is the final shape obtained by taping them together.</p>
+<p>It is recommended to output coordinates of points to at least 10 decimal places.</p>
+<p>The output must satisfy the following:</p>
+<ul>
+<li>All coordinates of points in the output must be between −10<sup>7</sup> and 10<sup>7</sup>, inclusive.</li>
+<li>Each shape in the output must have at most 100 points.</li>
+<li>In each operation the number k of shapes must be between 1 and 100, inclusive.</li>
+<li>The number of operations must not exceed 2000.</li>
+<li>The total number of points in all shapes in the output must not exceed 20000.</li>
+<li>In the end, there must be exactly one shape (that hasn’t been destroyed), and that shape must be equivalent to T.</li>
+<li>All operations must be valid according to the checker. Solutions with small rounding errors will be accepted. (Internally, all comparisons check for absolute or relative error up to 10<sup>−3</sup> when verifying each condition.)</li>
+</ul></section>
+<section data-kind="constraint"><p>A shape is called a <strong>nice rectangle</strong> if it has the form ((0, 0), (x, 0), (x, y), (0, y)) for positive integers x and y.</p>
+<p>A shape is called a <strong>nice square</strong> if additionally x = y.</p>
+<p>A shape A is called <strong>strictly convex</strong> if all inner angles of the polygon P(A) are smaller than 180 degrees.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 0 0 6 0 6 4 5 4 5 9 0 9
+4 0 0 7 0 7 7 0 7
+</pre>
+<pre data-kind="sample-output">scissors
+0 5
+3 0 0 3 0 3 4
+3 3 4 0 4 0 0
+3 3 0 6 0 6 4
+3 6 4 3 4 3 0
+4 0 4 5 4 5 9 0 9
+tape
+5 1 2 5 3 4
+3 0 3 0 0 4 0
+3 4 0 7 0 7 4
+4 0 3 4 0 7 4 3 7
+3 7 4 7 7 3 7
+3 3 7 0 7 0 3
+4 0 0 7 0 7 7 0 7
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 0 0 3 0 3 3 0 3
+4 7 -1 10 -1 11 2 8 2
+</pre>
+<pre data-kind="sample-output">scissors
+0 2
+3 0 0 1 3 0 3
+4 1 3 0 0 3 0 3 3
+tape
+2 1 2
+3 110 -1 111 2 110 2
+4 108 2 107 -1 110 -1 110 2
+4 107 -1 110 -1 111 2 108 2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4 0 0 9 0 9 1 0 1
+4 0 0 3 0 3 3 0 3
+</pre>
+<pre data-kind="sample-output">scissors
+0 2
+4 1.47000000000 0 9 0 9 1 1.470000000 1
+4 0 0 1.470000000 0 1.470000000 1 0 1
+scissors
+1 2
+4 1.470000000 0 6 0 6 1 1.470000000 1
+4 9 0 9 1 6 1 6 0
+tape
+2 4 3
+4 3 2 3 1 6 1 6 2
+4 6 1 1.470000000 1 1.470000000 0 6 0
+6 1.470000000 0 6 0 6 2 3 2 3 1 1.47 1
+scissors
+5 4
+4 1.470000000 0 3 0 3 1 1.470000000 1
+4 3 0 4 0 4 2 3 2
+4 4 2 4 0 5 0 5 2
+4 5 0 6 0 6 2 5 2
+tape
+5 2 6 7 8 9
+4 0 0 1.470000000 0 1.470000000 1 0 1
+4 1.470000000 0 3 0 3 1 1.470000000 1
+4 0 2 0 1 2 1 2 2
+4 0 2 2 2 2 3 0 3
+4 3 3 2 3 2 1 3 1
+4 0 0 3 0 3 3 0 3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/17645/26c0a4e6-f4ce-44ec-ae1b-7c8af824e3c5"/>The figure on the left shows the first example output. On the left is the original figure after using the scissors, on the right are the corresponding Ci when we tape those pieces back together.</p>
+<p>In the second example output, note that it is sufficient if the final shape is equivalent to the target one, they do not have to be identical.</p>
+<p>The figure below shows three stages of the third example output. First, we cut the input rectangle into two smaller rectangles, then we cut the bigger of those two rectangles into two more. State after these cuts is shown in the top left part of the figure.</p>
+<p>Continuing, we tape the two new rectangles together to form a six-sided polygon, and then we cut that polygon into three 2-by-1 rectangles and one smaller rectangle. This is shown in the bottom left part of the figure.</p>
+<p>Finally, we take the rectangle we still have from the first step and the four new rectangles and we assemble them into the desired 3-by-3 square.</p>
+<p><img alt="" src="./assets/17645/e3d578c7-f75a-4b4e-9ac3-2e663933faa5"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2019 &gt; Day 2 6번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

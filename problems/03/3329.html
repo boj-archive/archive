@@ -1,0 +1,44 @@
+<article data-problem-id="3329" data-locale="en">
+<h1 data-kind="title">3329. Ministry</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Once upon a time in a country far, far away, the government established the Ministry of paperwork reduction. As you might have guessed, it was the largest ministry ever. The number of officials working there was truly enormous. However, the overall structure was very simple: The minister had at most three subordinate officials, each of them again had at most three subordinate officials and so on.</p>
+<p>The recent elections have brought a new minister into this office. He is young, smart and full of unspoilt ideals. He decided to fulfill the name of his institution and start at his door-step. He observed that many parts of the hierarchical structure of the ministry are the same and therefore they must be doing the same job. And whenever two such units do the same, one of them is superfluous and it can be dissolved and all its officials laid off. Your job is to find how many non-equivalent departments there are and to fill in the necessary paperwork (i.e., write the result to the output in the correct format).</p>
+<p>You are given the organizational structure of the ministry. Each official has exactly one superior official and at most three subordinate officials (including, possibly, zero). The only exception is that the minister doesn’t have any superior (but he is still limited to three subordinates). There is no specific order of subordinates of any individual official.</p>
+<p>A <em>department</em> consists of an official, all his subordinates, all their subordinates and so on. There are two special cases of departments: the full ministry (starting with the minister) and one-man departments consisting of a single official who has no subordinates.</p>
+<p>The <em>depth of a department</em> is the length of the longest chain x<sub>1</sub>,...,x<sub>d</sub> of the officials in the department such that x<sub>i</sub> is the superior of x<sub>i+1</sub> for every 1 ≤ i</p>
+<p>Two departments A and B have the same structure if each official x from department A corresponds to a unique official x' from department B and vice versa each official x' of B corresponds to an official x of A. In particular, the following must hold for all officials x and y: x is the superior of y if and only if x' (the official corresponding to x) is the superior of y' (the official corresponding to y). Observe that if the departments A and B have the same structure, then the head of the department A corresponds to the head of B and both the departments have the same depth and the same number of officials.</p>
+<p>In the following picture, the departments A and B have the same structure, while the structure of the department C is different from both A and B:</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/3329/67a988e8-64b9-4826-b23c-88f83dafbecf"/></td>
+<td><img alt="" src="./assets/3329/3c63d169-f86f-4e1f-a1aa-bfe136bd4dc3"/></td>
+<td><img alt="" src="./assets/3329/94e2b8d3-08ad-4c33-8864-addc73513947"/></td>
+</tr>
+</tbody>
+
+<tr>
+<th>Department A</th>
+<th>Department B</th>
+<th>Department C</th>
+</tr>
+
+</table>
+<p>Your task is to determine the number of departments with different structure for all depths. In other words, you have to produce a sequence n<sub>1</sub>,...,n<sub>d</sub> such that d is the depth of the whole ministry and for each i the ministry contains exactly n<sub>i</sub> departments of depth i with pairwise different structures.</p></section>
+<section data-kind="input"><p>The input consists of a single line which describes the organizational structure of the ministry using the following notation. Each department is encoded as (x<sub>1</sub>...x<sub>k</sub>) where 0 ≤ k ≤ 3 is the number of the head’s subordinates and the x<sub>i</sub>’s are the codes of their departments. A one-man department is therefore encoded as <code>()</code>. The whole structure of the ministry is described as the code of the full ministry.</p>
+<p>The ministry contains at most 1 000 000 officials (including the minister).</p></section>
+<section data-kind="output"><p>The output should consist of d lines, where d is the depth of the ministry, i.e., the depth of the department led by the minister. The i-th line contains the number of departments of depth i with different structure.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">(((())())((()())(()()()))(()(())))
+</pre>
+<pre data-kind="sample-output">1
+3
+2
+1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/3329/98224f7d-2321-4394-a1e8-78459d3f02d8"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2007 &gt; Day 1 1번</p></section>
+</article>

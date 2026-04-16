@@ -1,0 +1,41 @@
+<article data-problem-id="24560" data-locale="en">
+<h1 data-kind="title">24560. Growing Some Oobleck</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Oobleck is a fascinating magical substance --- leave it in sunlight and it grows in an ever-expanding circle.  If two circles ever manage to touch each other, both circles magically merge into one combined circle with area equal to the total of the combined areas of both circles and center at the midpoint of the centers of the two intersecting circles.  The expansion rate of this new circle is the maximum rate of both colliding circles.  An example of this is shown in Figures F.1 and F.2.</p>
+<p><img alt="" src="./assets/24560/cffba576-96cf-448c-a411-54961092e61e"/></p>
+<p>Figure F.1: Circle A has center $(10,10)$, radius $6$ and area $36\pi$; circle B has center $(24,10)$, radius $8$ and area $64\pi$.</p>
+<p><img alt="" src="./assets/24560/32b71e71-024f-46e5-9d95-891a298c1b93"/></p>
+<p>Figure F.2: After they merge, they are replaced by circle C with center $(17,10)$, radius $10$ and area $100\pi$.</p>
+<p>After a new circle is created it may intersect other existing circles, causing a chain reaction of merges.  This combination of an intersection followed by one or more merges is technically known as an <em>ooblection</em>.  Ooblections occur instantaneously at the moment of the initial intersection even though they may contain a cascade of merges.  If three or more circles are involved in a merge  the resulting circle has its center at the average of the centers of all of the circles involved and the resulting area is the sum of all the areas of the circles involved.  The expansion rate of the final circle after an ooblection is the maximum rate of any circle involved.</p>
+<p><img alt="" src="./assets/24560/eff8340f-5968-47f2-a317-a2bd8a21a02d"/></p>
+<p>Figure F.3: A five-circle ooblection.</p>
+<p>An example of a five-circle ooblection is shown in Figure F.3 (described in Sample Input $2$).  At time $t=1$ the circles have expanded to the point shown in Figure F.3a.  At that time circles A and B merge to form circle F (Figure F.3b).  Circle F intersects circles C and D, merging to form circle G (Figure F.3c). Finally circle G intersects circle E resulting in the final circle H (Figure F.3d).  All of this takes place at time $t=1$.  Circle H has an expansion rate equal to the maximum expansion rate of circles A through E (using the values in Sample Input 2 this maximum growth speed is 2).</p>
+<p>Eventually as any set of circles grow, they will eventually ooblect into a single circle.  Your task is to find the position and area of that circle the moment it is created.</p></section>
+<section data-kind="input"><p>The input sequence begins with a positive integer $n$ ($n \leq 100$), the number of circles. There then follows $n$ lines, one for each circle.  Each line consists of $4$ numbers: $x$ $y$ $r$ and $s$:  $x$ and $y$ ($-10^9 \leq x,y \leq 10^9$) specifies the location of the radius of the circle;  $r$ ($1 \leq r \leq 10^6$) is the initial radius of the circle;  $s$ ($1 \leq s \leq 10^6$) is the expansion rate of the circle. No two circles listed in the input are touching. At most one ooblection begins at any given moment in time, and each ooblection starts with the touching of exactly two circles.</p></section>
+<section data-kind="output"><p>Output two lines.  The first line will contain two numbers $x$ $y$, the location of the center of the final circle at the moment it is created.  The second line will contain the radius of that circle.  Your answers should be accurate to a relative or absolute error of $10^{-6}$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+1 1 1 1
+5 1 1 1
+</pre>
+<pre data-kind="sample-output">3.00000000 1.00000000
+2.82842712
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+3 4 5 1
+17 4 7 1
+10 -13 6 2
+10 21 7 1
+-7 4 1 1
+</pre>
+<pre data-kind="sample-output">1.50000000 4.00000000
+15.23154621
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; East Central North America Regional &gt; 2021 East Central Regional Contest F번</p></section>
+</article>

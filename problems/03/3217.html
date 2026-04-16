@@ -1,0 +1,86 @@
+<article data-problem-id="3217" data-locale="ko">
+<h1 data-kind="title">3217. malloc</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>메모리 할당 명령을 시뮬레이팅하는 프로그램을 작성하시오.</p>
+<p>메모리는 100,000개의 연속된 공간이고, 1번부터 100,000번까지 번호가 매겨져 있다. 초기에 모든 공간은 할당되지 않은 상태이다.</p>
+<p>명령어의 종류는 다음 중 하나이다.</p>
+<ol>
+<li><code>var=malloc(size);</code>
+<ul>
+<li>이 함수은 처음 등장하는 <code>size</code>개의 연속된 공간을 찾아, 할당해주는 함수이다. 이 함수의 리턴값은 할당된 공간의 제일 처음 주소이다. 만약, 할당해줄 수 있는 공간이 없다면 <code>0</code>을 리턴한다. (100 ≤ <code>size</code> ≤ 100,000)</li>
+</ul>
+</li>
+<li><code>free(var);</code>
+<ul>
+<li>이 함수는 이전에 <code>malloc</code>을 통해 <code>var</code>에 할당된 공간을 할당 해제시켜주고, <code>var</code>에 <code>0</code>을 저장하는 함수이다. 만약, <code>var</code>가 이미 <code>0</code>이라면, 아무 일도 일어나지 않는다.</li>
+</ul>
+</li>
+<li><code>print(var);</code>
+<ul>
+<li><code>var</code>에 저장된 값을 출력하는 함수이다.</li>
+</ul>
+</li>
+</ol>
+<p>모든 명령은 세미콜론('<code>;</code>')으로 끝난다. 변수는 알파벳 소문자로 이루어져 있으며, 항상 네글자이다. 서로 다른 변수의 개수는 1,000개보다 작거나 같다. 모든 변수는 0으로 초기화되어있다.</p></section>
+<section data-kind="input"><p>첫째 줄에 명령의 개수 N이 주어진다. (1 ≤ N ≤ 100,000)</p>
+<p>다음 N개의 줄에는 명령이 수행된 순서대로 하나씩 주어진다.</p>
+<p><code>print</code>는 한 번 이상 주어진다.</p></section>
+<section data-kind="output"><p><code>print</code>가 나올 때 마다 결과를 한 줄에 하나씩 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+mama=malloc(140);
+tata=malloc(120);
+print(tata);
+</pre>
+<pre data-kind="sample-output">141
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+aabb=malloc(50001);
+bbaa=malloc(50000);
+print(aabb);
+free(aabb);
+print(bbaa);
+</pre>
+<pre data-kind="sample-output">1
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+baka=malloc(214);
+baka=malloc(123);
+free(baka);
+deda=malloc(100);
+print(deda);
+</pre>
+<pre data-kind="sample-output">215
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2004 &gt; National Competition #2 - Juniors 2번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: adh0463</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">malloc</h1>
+<section data-kind="description"><p>Write a program that will simulate the execution of memory allocation commands. </p>
+<p>Memory is a sequence of 100,000 continuous memory locations, numbered from 1 to 100,000. </p>
+<p>In the beginning, all locations are free. </p>
+<p>Commands that can occur are: </p>
+<p>1.) var=malloc(size); </p>
+<p>This function finds the first size (100 ≤ size ≤ 100,000) continuous free locations, and allocates them. Return value of this function is either the address of the first allocated location or 0 if there is no such sequence. </p>
+<p>2.) free(var); </p>
+<p>This function frees all the memory locations assigned to the variable var (by previous use of malloc) and sets the value of var to 0. </p>
+<p>If the value of variable var is already 0, nothing happens. </p>
+<p>3.) print(var); </p>
+<p>This function prints the value of variable var. </p>
+<p>Every command line ends with a semicolon (';'). </p>
+<p>Variables are strings of exactly four small letters of the english alphabet ('a'...'z'). </p>
+<p>Number of different variables will be less than or equal to 1000. </p>
+<p>All variables are set to 0 in the beginning. </p></section>
+<section data-kind="input"><p>In the first line there is an integer N, 1 ≤ N ≤ 100,000, number of commands (at least one of the commands will be 'print'). </p>
+<p>In each of the following N lines there is one command, in order of their execution. </p></section>
+<section data-kind="output"><p>Write the results of all 'print' commands, in order of their execution, each one in separate line. </p>
+<p> </p></section>
+</section>
+</article>

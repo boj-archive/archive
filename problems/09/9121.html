@@ -1,0 +1,36 @@
+<article data-problem-id="9121" data-locale="en">
+<h1 data-kind="title">9121. Lucky Light</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>We have a (point) light source at position (xL, yL) with yL &gt; 0, and a finite series of line segments, all of finite non-zero length, given by the coordinates of their two endpoints. These endpoints are all different. The line segments are all situated above the x-axis (y &gt; 0).</p>
+<p>The segments cast their shadows onto the x-axis. We assume that the shadows of two segments either do not overlap at all, or have an overlap that has some non-zero width (they do not just touch). We also assume that for each segment its shadow is more than just one point, i.e., there is no segment that is directed toward the light source. The height of the light source (yL) is at least 1 unit larger than the y-coordinates of the endpoints of the line segments. This guarantees that indeed each line segment has a bounded shadow on the x-axis.</p>
+<p>The collection of shadows divides the x-axis into dark and lighted areas (intervals). The problem is to determine the number of lighted areas — which is at least 2 (if there is at least one line segment, otherwise it is 1).</p>
+<p>In the picture below the three line segments A, B and C cause three lighted areas, as indicated.</p>
+<p><img alt="" src="./assets/9121/a93b95c7-8e07-4aa1-be5e-7ca96bac44bb.png"/><img alt="" src="./assets/9121/a93b95c7-8e07-4aa1-be5e-7ca96bac44bb.png"/></p></section>
+<section data-kind="input"><p>The first line of the input file contains a single number: the number of test cases to follow. Each test case has the following format:</p>
+<ul>
+<li>One line with one integer n with 0 ≤ n ≤ 100: the number of line segments.</li>
+<li>One line with two integers x<sub>L</sub> and y<sub>L</sub>, the coordinates of the light source, separated by a single space. The coordinates satisfy −100 ≤ x<sub>L</sub> ≤ 100 and 1 ≤ y<sub>L</sub> ≤ 1,000.</li>
+<li>n lines, each containing four integers x<sub>i</sub>, y<sub>i</sub>, u<sub>i</sub> and v<sub>i</sub>, separated by single spaces, that specify x- and y-coordinates of the two endpoints (x<sub>i</sub>, y<sub>i</sub>) and (u<sub>i</sub>, v<sub>i</sub>) of the ith line segment, where −100 ≤ x<sub>i</sub>, u<sub>i</sub> ≤ 100 and 0 &lt; y<sub>i</sub>, v<sub>i</sub> &lt; y<sub>L</sub>, for 1 ≤ i ≤ n.</li>
+</ul></section>
+<section data-kind="output"><p>For every test case in the input file, the output should contain a single number, on a single line: the number of lighted areas.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3
+50 60
+55 45 30 35
+64 39 92 18
+20 30 40 16
+2
+-10 50
+-10 1 10 11
+-10 11 10 1
+</pre>
+<pre data-kind="sample-output">3
+2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The first test case below corresponds to the picture in the problem description. The second test case has two crossing line segments.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2006 Qualification H번</p></section>
+</article>

@@ -1,0 +1,71 @@
+<article data-problem-id="15240" data-locale="en">
+<h1 data-kind="title">15240. Paint bucket</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/15240/005b3391-6970-41ec-b82f-2de17bba5ba8.gif"/>One of the most time-saving operations when drawing on a computer (for example using Photoshop) is the “bucket fill”  operation.</p>
+<p>When you select this tool and click on a (target) pixel of the image it will fill all the pixels that have the same color than the target pixel and are connected to it. Two pixels are connected if they share a side or if they are connected through a path of connected pixels.</p>
+<p>Let’s see an example: In the following image, if we select the “fill” operation in an image editor program and click on the center of the image (orange pixel). The whole region will be painted orange. Notice that the pixels are not connected diagonally so two corners of the image remain white.</p>
+<p><img alt="" src="./assets/15240/4dd7db3b-110a-432f-9824-3cc191656640.png"/> <img alt="" src="./assets/15240/bab1e277-b17c-415b-8bea-44c7754085fe.png"/></p>
+<p>Your task is: Given a matrix of digits representing the pixels, simulated what would be the result of a “fill” operation on given pixels. Thus, the colors will be represented with a number from 0 to 9.</p>
+<p>Let’s see another example, now using digits instead of pixels. We have the following image:</p>
+<pre>
+0000000
+0111000
+0111010
+0000000
+</pre>
+<p>If we “fill” at position Y = 0, X = 0 with color 3, all the 0s get painted of color 3. Because all of them are recursively connected.</p>
+<p>The result will be:</p>
+<pre>
+3333333
+3111333
+3111313
+3333333
+</pre></section>
+<section data-kind="input"><p>The first line will contain two integers R and C representing the number of rows and columns of the image.</p>
+<p>The next R lines will contain C digits each representing the initial colors of the pixels.</p>
+<p>The last line will contain 3 integers Y, X and K representing the row and column where we want to apply the “fill” operation and the color to use.</p>
+<p>The images will be smaller than 1000 x 1000 pixels.</p>
+<p>The colors are limited to a single digit from 0 to 9.</p></section>
+<section data-kind="output"><p>Print the resulting image after applying the operation in the same format as the input.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 7
+0000000
+0111000
+0111010
+0000000
+0 0 3
+</pre>
+<pre data-kind="sample-output">3333333
+3111333
+3111313
+3333333
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">9 9
+000000000
+011101110
+011101110
+011011110
+000111000
+011110110
+011101110
+011101110
+000000000
+4 4 2
+</pre>
+<pre data-kind="sample-output">000000000
+011102220
+011102220
+011022220
+000222000
+022220110
+022201110
+022201110
+000000000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; All-Ireland Programming Olympiad &gt; 2017 AIPO National Finals 3번</p><ul><li>데이터를 추가한 사람: measurezero</li></ul></section>
+</article>

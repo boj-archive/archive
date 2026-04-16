@@ -1,0 +1,34 @@
+<article data-problem-id="20897" data-locale="en">
+<h1 data-kind="title">20897. PO-arkivering</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Efter varje tävling arkiverar Programmeringsolympiaden deltagarnas lösningar i all oändlighet. De flesta lösningarna som skickas in under en tävling är dock ganska lika. En tävlande som fixar en bugg kanske bara ändrar en enstaka rad i en lösning. I dessa fall är det onödigt att spara ner både den ursprungliga lösningen och den förändrade lösningen. Istället kan vi sparar ner den ena av lösningarna samt vilka ändringar som gjordes mellan de två lösningarna. Detta kan även ske i flera steg, så att man sparar ner en lösning $A$, sedan sparar ändringarna mellan $A$ och en annan lösning $B$, och slutligen ändringarna mellan $B$ och en tredje lösning $C$.</p>
+<p>Totalt skickades $N$ lösningar in under en tävling, med storlekarna $S[0], S[1], \dots, S[N-1]$ bytes. Om den $i$:te lösningen antingen är nedsparad eller kan återkonstrueras, så kan den $j$:te lösningen återkonstrueras om ändringarna som är $D[i][j]$ bytes stora sparas ned.</p>
+<p>I de flesta testfallgrupper kommer diffstorlekarna att vara symmetriska, d.v.s. $D[i][j] = D[j][i]$ (i likhet med vanliga Unix-<code>diff</code>-filer). För den sista gruppen betraktar vi dock mer allmäna diffar där detta inte behöver stämma. T.ex. kan vi tänka oss att differensen mellan strängarna <code>abaabbaaa</code> och <code>aaaaaa</code> sparas som "ta bort alla <code>b</code>" i ena riktningen, och "sätt in <code>b</code> på positionerna 2, 5, 6" i den andra, där den senare ändringen kräver mer plats att spara ner än den första.</p>
+<p>Vad är den minimala mängden data (i bytes) som måste sparas ned för att samtliga lösningar ska kunna återkonstrueras?</p></section>
+<section data-kind="input"><p>Den första raden innehåller heltalet $1 \le N \le 100$. Nästa rad innehåller de $N$ heltalen $1 \le S[0], S[1], \dots, S[N-1] \le 1\,000\,000$. De nästa $N$ raderna innehåller $N$ heltal vardera. Den $i$:te av dessa rader innehåller talen $1 \le D[i][0], D[i][1], \dots, D[i][N-1] \le 1\,000\,000$. $D[i][i] = 0$ för alla $i$.</p></section>
+<section data-kind="output"><p>Skriv ut ett enda tal -- den minimala mängden data som måste sparas ned i bytes.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+20 10 30
+0 35 15
+35 0 45
+15 45 0
+</pre>
+<pre data-kind="sample-output">45
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+100 101 102
+0 5 2
+30 0 1
+40 50 0
+</pre>
+<pre data-kind="sample-output">106
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2017 &gt; KATT1 D번</p><ul><li>문제를 만든 사람: Johan Sannemo</li></ul></section>
+</article>

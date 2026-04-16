@@ -1,0 +1,50 @@
+<article data-problem-id="2385" data-locale="ko">
+<h1 data-kind="title">2385. Secret Sharing</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>일반적으로, 대부분의  암호알고리즘은 단 하나만의 암호 키를 사용해서 암호화 파일을 해독한다. 만약 공격자가 해킹으로 암호 키를 취득하게 되면, 정보가 샐 위험이 있게 된다. 이를 막기 위해 고안된 것이 “Secret sharing”이란 기술이다.</p>
+<p>“Secret Sharing“은 암호 키를 그룹에 있는 여러 사람에게 키를 나눠서 저장하는 방법이다.”Secret sharing“ 에서는 암호 키를 N개의 조각으로 분리하고 각각의 조각들은 share라고 부른다.</p>
+<p>N개의 모든 조각을 얻지 못하면 암호 키를 복원할 수 없다.  예를 들면 'password'란 암호 키를 4개의 share들(pa, ss, wo, rd)로 나눌 때, 모든 share들이 있어야만 ‘password’란 암호 키를 복원해 낼 수 있다. 그리고, 암호를 복원할 때에는 모든 share뿐 아니라 share의 순서를 알아야만 한다. 만약 순서를 모른다면 ‘wosspard' 나 ’pawordss' 같은 잘못된 암호 키를 복원 해낼 수도 있기 때문이다.</p>
+<p>최근, 새로운 암호 알고리즘에서는 매우 긴 10진수를 암호 키로 쓴다. 암호 키는 0이 아닌 숫자로 시작 되며, 그 암호 키는 여러 개의 share들로 분할된다. 이 share들의 순서는 매우 간단한 방법으로 되어있다. 모든 share를 써서 만들 수 있는 모든 키중 가장 작은 값이 암호 키가 되는 것이다. 예를 들면 2, 4, 11, 33, 00 이라는 5개의 share가 있다면 암호 키는 11002334 가 된다. (00112334 는 0으로 시작하기 때문에 암호 키가 될 수 없다).</p>
+<p>N개의 share들로부터 암호 키를 복원해내는 프로그램을 작성하여 보자.</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 share들의 개수 N(1 ≤ N ≤ 100)이 주어지고, 다음 줄에는 5자리 이하인 N개의 조각들이 입력으로 주어진다.</p></section>
+<section data-kind="output"><p>암호 키를 한 줄에 출력한다. 단, 위의 조건을 만족하는 암호 키가 존재하지 않는다면 “INVALID”를 출력한다.﻿</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+2 4 11 33 00
+</pre>
+<pre data-kind="sample-output">11002334
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+20 202 2020
+</pre>
+<pre data-kind="sample-output">202020202
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6
+3 4 5 3 44 555
+</pre>
+<pre data-kind="sample-output">334445555
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3
+0 00 007
+</pre>
+<pre data-kind="sample-output">INVALID
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Seoul 2004 D번</p><ul><li>문제의 오타를 찾은 사람: bachjs</li><li>잘못된 데이터를 찾은 사람: ntopia</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Secret Sharing</h1>
+<section data-kind="description"><p>In general, many cryptosystems use one secret key to access encrypted files. If an attacker hacks in and steals the secret key, the information can be leaked out. Secret sharing is a technique to distribute a secret key among a group of participants. A secret sharing scheme divides a secret key into N pieces, which are called shares. Anyone with fewer than N shares cannot regenerate the secret key and access the secret information. For example, consider the secret key password is divided into four shares pa, ss, wo, and rd. All of which are required to recover the original secret key. However to recover the key, you need not only the shares but also the order of shares. If the order is not acquired, you could produce a wrong key, such as wosspard or pawordss.</p>
+<p>Recently, a new cryptographic algorithm, which uses a secret sharing technique to generate a secret key, is developed in your research group. The algorithm uses a very long decimal number as a secret key. The key starts with a non-zero digit. The key is divided into multiple shares. To settle the ordering problem from the shares, a simple rule is adopted; the secret key is the smallest number that can be obtained from the shares. For instance, suppose that a secret key is divided into five shares 2, 4, 11, 33, and 00. 24113300 and 11233400 are not the smallest numbers. 00112334 is invalid since the secret key can not start with 0. The satisfying key is 11002334.</p>
+<p>Write a program that finds the secret key from the shares.</p></section>
+<section data-kind="input"><p>The input consists of T test cases. The number of test cases T is given in the first line of the input file. Each test case starts with a line containing an integer N, the number of shares, 1 ≤ N ≤ 50. On next line, N shares are given, where each share consists of at most 5 digits.</p></section>
+<section data-kind="output"><p>Print exactly one line for each test case. For each test case, print a secret key. If you can not find a key that satisfies the condition, print INVALID.</p></section>
+</section>
+</article>

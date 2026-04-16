@@ -1,0 +1,71 @@
+<article data-problem-id="25534" data-locale="en">
+<h1 data-kind="title">25534. Artist in Agony</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You, an artist, prepared a sufficient number of balls and also strings to link them for your artwork. Balls are to be given sequential numbers eventually, but only one of the balls is given number 1 at the beginning. No other balls are numbered and no balls are linked to any other balls yet.</p>
+<p>An artwork is created by carrying out either of the following actions repetitively.</p>
+
+<b>Replication</b>:
+The work in progress is replicated. Let <i>n</i> be the number of balls numbered so far. You pick <i>n</i> unnumbered balls and number them <i>n</i>+1, ..., 2<i>n</i>. This results in 2<i>n</i> balls uniquely numbered 1 through 2<i>n.</i> Then for all pairs of balls linked directly before replication numbered <i>u</i> and <i>v,</i> the two balls newly numbered <i>n</i>+<i>u</i> and <i>n</i>+<i>v</i> are linked with a string.
+<b>Making a new link</b>:
+Two distinct balls already numbered are chosen and linked with a string. When two balls are already linked directly, this action does nothing.
+
+<p>Note that, as initially only one ball is numbered, you have to start with the replication action.</p>
+<p>Figure H-1 shows the process of artwork creation of the second dataset in Sample Input.</p>
+<p><img alt="" src="./assets/25534/614a5fd3-11f4-4911-a13c-18e499980a33"/></p>
+<p>Figure H-1: Artwork creation example</p>
+<p>Being a perfectionist as with all the real artists, you cannot stand imperfect works. When you find a work unsatisfactory, you have to destroy it completely as quick as possible by tearing off all the links in it. You grab some of the numbered balls in one hand, the rest in the other hand, and pull them apart tearing off all the strings linking the balls in your right hand and the balls in your left hand. If all the strings linking the balls are torn off by doing this operation just once, your destruction is successful. Conversely, any remaining links between two balls in one hand mean that the destruction is a failure.</p>
+<p>Figure H-2 shows the work of the second dataset in Sample Input being destroyed. To destroy the work, you have to grab three or more balls in each of your hands.</p>
+<p><img alt="" src="./assets/25534/db9a3061-458a-4ef8-bc3a-de6aba16eddc"/></p>
+<p>Figure H-2: Destructing the artwork described above</p>
+<p>Given the sequence of actions that created the work, judge whether you can destroy it in the way described above. If you can, find the minimum number of balls you have to grab in your left hand. You may grab an arbitrary number of balls in your right hand.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, each in the following format.</p>
+<pre>
+<i>m</i>
+<i>a</i><sub>1</sub>
+ ⋮
+<i>a<sub>m</sub></i></pre>
+<p><i>m</i> is the number of actions you have carried out. <i>m</i> is a positive integer and does not exceed 300.</p>
+<p>The <i>i</i>-th action <i>a<sub>i</sub></i> (<i>i</i> = 1, ..., <i>m</i>) is given by either of the following forms.</p>
+
+<code>COPY</code>
+This represents the <b>Replication</b> action in the problem statement. It is guaranteed that each dataset contains no more than 60 <code>COPY</code> actions.
+<code>LINK</code> <i>u</i> <i>v</i>
+This represents the <b>Making a new link</b> action in the problem statement. In this action, the two balls numbered <i>u</i> and <i>v</i> were inspected, and a new link between them was made if they had not been directly connected yet. <i>u</i> and <i>v</i> are positive integers that satisfy <i>u &lt; v</i>. It is guaranteed that two balls had already been numbered <i>u</i> and <i>v</i> at that time.
+
+<p>The end of the input is indicated by a line containing a zero. The number of datasets does not exceed 100.</p></section>
+<section data-kind="output"><p>For each of the datasets, output one line containing an integer. If you can destroy the work in the way described above, output the minimum number of balls you need to grab in your left hand. Otherwise, output −1.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+COPY
+LINK 1 2
+COPY
+8
+COPY
+COPY
+LINK 1 2
+LINK 1 3
+LINK 1 3
+COPY
+LINK 5 6
+LINK 3 6
+5
+COPY
+LINK 1 2
+COPY
+LINK 1 3
+LINK 2 3
+2
+COPY
+COPY
+0
+</pre>
+<pre data-kind="sample-output">2
+3
+-1
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2022 Japan Domestic Contest H번</p></section>
+</article>

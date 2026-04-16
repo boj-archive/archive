@@ -1,0 +1,112 @@
+<article data-problem-id="18394" data-locale="en">
+<h1 data-kind="title">18394. DUP</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A software company started working on a utility software for detecting duplicate image files. Of course, one simple solution could be the comparison of the file name, extension, creation and modification date-time. But the result is not going to be accurate. To check if two images are duplicate their content should be compared (pixel to pixel comparison).</p>
+<p>As a starting point, they want to add the functionality of comparing images with the same size and possibility of 90, 180 or 270 degrees rotation. Write a program that gets the image file name and its content as pixels matrix for input and lists the duplicate image names as output.</p></section>
+<section data-kind="input"><p>First line contains I W H</p>
+<ul>
+<li>I is the number of input images, I &lt; 1000</li>
+<li>W is the image width, 0 &lt; W &lt; 100</li>
+<li>H is the image height, 0 &lt; H &lt; 100</li>
+</ul>
+<p>Next, each image starts with:</p>
+<ul>
+<li>FN is a line which contains the file name, len(FN) &lt; 100</li>
+<li>Next W or H lines each containing W or H number of characters (pixels)
+	<ul>
+<li>Each pixel is represented by a single character (0-9, A-Z, a-z, or +)</li>
+<li>The bottom-left pixel of the original image is marked with the plus [+] sign.</li>
+</ul>
+</li>
+</ul>
+<p>Images are separated with a line containing 5 dashes (-).</p></section>
+<section data-kind="output"><p>Print the name of duplicate images sorted alphabetically in ascending order each in one line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4 3
+untitled.png
+345+
+2344
+3455
+-----
+trip2019.png
+323
+434
+545
+54+
+-----
+game.png
++10
+210
+351
+445
+</pre>
+<pre data-kind="sample-output">trip2019.png
+untitled.png
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Based on the input, there are 3 images, each has a 4x3 or 3x4 dimension. In the table below each image is rotated back to 0 degrees and then compared.</p>
+<table>
+<tbody>
+<tr>
+<td>File Name</td>
+<td>untitled.png</td>
+<td>trip2019.png</td>
+<td>game.png</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>
+<pre>
+345+
+2344
+3455</pre>
+</td>
+<td>
+<pre>
+323
+434
+545
+54+</pre>
+</td>
+<td>
+<pre>
++10
+210
+351
+445</pre>
+</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>Originally the + sign should be in bottom-left, but because it is rotated +/-180 degrees it is now in top-right.</td>
+<td>The image was rotated 90 degrees (or - 270).</td>
+<td>The image is rotated 270 (or -90) degrees.</td>
+</tr>
+<tr>
+<td>After Rotation</td>
+<td>
+<pre>
+5543
+4432
++543</pre>
+</td>
+<td>
+<pre>
+5543
+4432
++543</pre>
+</td>
+<td>
+<pre>
+0015
+1154
++234</pre>
+</td>
+</tr>
+</tbody>
+</table>
+<p>So [untitled.png, and trip2019.png] are duplicate because they have the same content (pixels).</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; Afghanistan &gt; ICPC Asia Kabul Regional Contest 2019 3번</p></section>
+</article>

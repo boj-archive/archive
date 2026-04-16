@@ -1,0 +1,74 @@
+<article data-problem-id="9421" data-locale="ko">
+<h1 data-kind="title">9421. 소수상근수</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>양의 정수 n의 각 자리수의 제곱의 합을 계산한다. 그렇게 해서 나온 합도 각 자리수의 제곱의 합을 계산한다. 이렇게 반복해서 1이 나온다면, n을 상근수라고 한다.</p>
+<p>700은 상근수이다.</p>
+<ul>
+<li>7<sup>2</sup> + 0<sup>2</sup> + 0<sup>2</sup> = 49</li>
+<li>4<sup>2</sup> + 9<sup>2</sup> = 97</li>
+<li>9<sup>2</sup> + 7<sup>2</sup> = 130</li>
+<li>1<sup>2</sup> + 3<sup>2</sup> + 0<sup>2</sup> = 10</li>
+<li>1<sup>2</sup> + 0<sup>2</sup> = 1</li>
+</ul>
+<p>2는 상근수가 아니다.</p>
+<ul>
+<li>2<sup>2</sup> = 4</li>
+<li>4<sup>2</sup> = 16</li>
+<li>1<sup>2</sup> + 6<sup>2</sup> = 37</li>
+<li>3<sup>2</sup> + 7<sup>2</sup> = 58</li>
+<li>5<sup>2</sup> + 8<sup>2</sup> = 89</li>
+<li>8<sup>2</sup> + 9<sup>2</sup> = 145</li>
+<li>1<sup>2</sup> + 4<sup>2</sup> + 5<sup>2</sup> = 42</li>
+<li>4<sup>2</sup> + 2<sup>2</sup> = 20</li>
+<li>2<sup>2</sup> + 0<sup>2</sup> = 4</li>
+<li>4<sup>2</sup> = 16</li>
+<li>... 끝나지 않는다</li>
+</ul>
+<p>소수는 1과 자기자신을 제외하고 약수가 없는 수이다. 2, 3, 5, 7, 11, 13, 17, 19, ... 는 소수이다.</p>
+<p>소수상근수는 소수이면서 상근수인 숫자이다. 7, 13, 19, ... 는 소수 상근수이다.</p>
+<p>n이 주어졌을 때, n보다 작거나 같은 모든 소수상근수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 n (10 ≤ n ≤ 1000000)이 주어진다.</p></section>
+<section data-kind="output"><p>n보다 작거나 같은 소수상근수를 한 줄에 하나씩 오름차순으로 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">20
+</pre>
+<pre data-kind="sample-output">7
+13
+19
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; Asia Thailand National Programming Contest &gt; 2009 ACM-ICPC Thailand National Programming Contest D번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: luke0201</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Happy Prime Number</h1>
+<section data-kind="description"><p>A Happy Number ☺ can be defined as follows. From a positive integer n, calculate the sum of square of each digit of n. Then from that sum, repeat the same process over and over again. This cycle terminates if and only if there is 1 in the sequence. Hence, we call the number n a happy number if it generates a finite sequence. Otherwise, the endless cycle occurs (1 never appears in the sequence). We may call the number generating an endless cycle an unhappy number . Observe the following examples: </p>
+<p>700 is a happy number </p>
+<ul>
+<li>7<sup>2</sup> + 0<sup>2</sup> + 0<sup>2</sup> = 49</li>
+<li>4<sup>2</sup> + 9<sup>2</sup> = 97</li>
+<li>9<sup>2</sup> + 7<sup>2</sup> = 130</li>
+<li>1<sup>2</sup> + 3<sup>2</sup> + 0<sup>2</sup> = 10</li>
+<li>1<sup>2</sup> + 0<sup>2</sup> = 1</li>
+</ul>
+<p>2 is not a happy number </p>
+<ul>
+<li>2<sup>2</sup> = 4</li>
+<li>4<sup>2</sup> = 16</li>
+<li>1<sup>2</sup> + 6<sup>2</sup> = 37</li>
+<li>3<sup>2</sup> + 7<sup>2</sup> = 58</li>
+<li>5<sup>2</sup> + 8<sup>2</sup> = 89</li>
+<li>8<sup>2</sup> + 9<sup>2</sup> = 145</li>
+<li>1<sup>2</sup> + 4<sup>2</sup> + 5<sup>2</sup> = 42</li>
+<li>4<sup>2</sup> + 2<sup>2</sup> = 20</li>
+<li>2<sup>2</sup> + 0<sup>2</sup> = 4</li>
+<li>4<sup>2</sup> = 16</li>
+<li>... and never terminates </li>
+</ul>
+<p>A Prime Number is an integer greater than 1 that can be divided only by 1 and itself. Here are some prime numbers: 2, 3, 5, 7, 11, 13, 17, 19, … </p>
+<p>A Happy Prime Number is a prime number which also satisfies the happy number condition such as 7, 13, 19, … </p>
+<p>Your task is to write a program to show all happy prime numbers less than or equal to a given number n. (10 ≤ n ≤ 1000000) </p></section>
+<section data-kind="input"><p>A positive number n is the only input of the program.</p></section>
+<section data-kind="output"><p>The program prints all happy numbers in ascending order, one number in a line. </p></section>
+</section>
+</article>

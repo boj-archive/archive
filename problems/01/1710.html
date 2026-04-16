@@ -1,0 +1,35 @@
+<article data-problem-id="1710" data-locale="en">
+<h1 data-kind="title">1710. Flattening Tables</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mensa Web Design Ltd specialises in creating table-based HTML layouts for corporate clients. As a new employee at Mensa, you have been asked to tackle a table simplification problem that has been affecting the company. In short, rather than deal with complicated sets of nested HTML tables, Mensa would prefer that they were flattened into single tables containing equivalently laid-out cells.</p>
+<p>For the purposes of this task, you will be working with a subset of HTML even smaller than the subset that Mensa generally uses. Your subset includes only very simple text and well-formed tables, and can be described by the following grammar:</p>
+<p><img alt="" src="./assets/1710/7524f8d8-a178-455c-8ce2-e24efa39182b.png"/></p>
+<p>(‘. . . ’ indicates that the preceding grammar element may appear in the expansion zero or more times. Whitespace in the grammar is for clarity only; the only whitespace that actually appears in this HTML subset language is the spaces shown explicitly as ‘<img alt="" src="./assets/1710/45c4085e-0108-42ac-ac3d-fb49fbb42b4d.png"/>’ in the ROWSPAN and COLSPAN elements.)</p>
+<p>All ROWs in a TABLE will each contain the same number of CELLs, except for when cells are omitted due to preceding spanned cells above them or to their left. For example, the following snippets of HTML source code specify the tables shown alongside them. Notice how in the second example the first cell in the second row is omitted and ‘&lt;td&gt;C&lt;/td&gt;’ actually defines the row’s second cell.</p>
+<p><img alt="" src="./assets/1710/c7072c10-e18f-4b3f-ad20-0261f64ec7af.png"/></p>
+<p>Tables can be nested, which occurs when the CONTENTS for one or more cells is another TABLE rather than simply being TEXT. Mensa’s graphic design department produces layouts which never use row or column spans (so their cell start tags are always simply ‘&lt;td&gt;’) but often use nested tables. They will even nest tables within several cells in different areas of a table, but never more than one on the same row or column of the enclosing table.</p>
+<p>For example, this HTML source code produces the nested layout shown on the left:</p>
+<p><img alt="" src="./assets/1710/2196e24a-f19a-4d07-9386-6175f42904ec.png"/></p>
+<p>The layout on the right is a single 4 by 4 table containing cells that are laid-out equivalently to the nested layout on the left. (The cells are not the same size or shape, but that is something that will be taken care of by the graphic designer in the final tidying up.) This layout is produced by the following HTML source code:</p>
+<p><img alt="" src="./assets/1710/93bd4369-4b67-4000-87f8-2de69190b4a9.png"/></p>
+<p>Your task is to take nested table layouts as produced by the graphic design department and transform them into equivalent layouts using a single table, introducing row and column spans as necessary.</p></section>
+<section data-kind="input"><p>Input will consist of a line containing '&lt;body&gt;', followed by any number of lines each containing a nested table layout, one per line, followed by a line containing '&lt;/body&gt;'.</p>
+<p>Each line except the first and last will contain no more than 10,000 characters, and will consist of a sequence of '&lt;table&gt;', '&lt;tr&gt;', '&lt;td&gt;', '&lt;/td&gt;', '&lt;/tr&gt;', '&lt;/table&gt;', and alphanumeric tokens matching a valid TABLE according to the grammar above. This table will contain no cells with row or column spans, but may contain nested tables. Tables may be nested up to 10 deep, and the resulting equivalent flattened table will contain at least one row and one column and no more than 100 rows and 100 columns. Each TEXT sequence will contain no more than 100 alphanumeric characters.</p>
+<p>Output must consist of a line containing '&lt;body&gt;', followed by one line for each input table layout line, followed by a line containing '&lt;/body&gt;'.</p>
+<p>Each output line except the first and last must contain a flattened table layout equivalent to the nested layout on the corresponding input line. These lines must contain a valid TABLE according to the grammar above, but with the only allowable CONTENTS being TEXT (i.e., without any nested sub-tables); in particular, all ‘HTML tags’ must be in lowercase, and row and column spans must have a single space and quotation marks (and must be omitted if their NUMBER would be ‘1’), as shown in the grammar.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">&lt;body&gt;
+&lt;table&gt;&lt;tr&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;table&gt;&lt;tr&gt;&lt;td&gt;The&lt;/td&gt;&lt;td&gt;rain&lt;/td&gt;&lt;td&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;in&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;in&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;td&gt;Spain&lt;/td&gt;&lt;td&gt;stays&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/body&gt;
+</pre>
+<pre data-kind="sample-output">&lt;body&gt;
+&lt;table&gt;&lt;tr&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;table&gt;&lt;tr&gt;&lt;td rowspan=&quot;2&quot;&gt;The&lt;/td&gt;&lt;td rowspan=&quot;2&quot;&gt;rain&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;in&lt;/td&gt;&lt;td rowspan=&quot;2&quot;&gt;Spain&lt;/td&gt;&lt;td rowspan=&quot;2&quot; colspan=&quot;2&quot;&gt;stays&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;in&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/body&gt;
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; New Zealand Programming Contest &gt; NZPC 2006 M번</p></section>
+</article>

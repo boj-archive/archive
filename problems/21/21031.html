@@ -1,0 +1,41 @@
+<article data-problem-id="21031" data-locale="en">
+<h1 data-kind="title">21031. Grid City</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>To support better governmental activities, Indonesia is going to move its capital city from Jakarta to another city in Kalimantan. A new city plan has been proposed by the national city planners. The new city will be built on a rectangular-shaped land, and the proposed plan divides the land into a grid of R × C cells with R rows and C columns. The city planners thought that such grid design might represent a “modern” aspect of Indonesia.</p>
+<p>Each cell has exactly one junction located at the center and no more than 4 streets connected to the junction. Each street is perpendicular to a horizontal or vertical line. There are only 14 possible layouts for a cell:</p>
+<ul>
+<li>The junction connected to exactly zero or four streets (2 possible connections).<br/>
+<img alt="" src="./assets/21031/e96531ef-2785-4d40-86c6-27174190c5c9"/></li>
+<li>The junction connected to exactly two streets with an L-shaped (4 possible connections).<br/>
+<img alt="" src="./assets/21031/81db9ff5-cf22-4ab3-a86a-6670f7657bfb"/></li>
+<li>The junction connected to exactly one street (4 possible connections).<br/>
+<img alt="" src="./assets/21031/f602f780-5ef6-4b9a-9afe-71c95c8a7f03"/></li>
+<li>The junction connected to exactly three streets (4 possible connections).<br/>
+<img alt="" src="./assets/21031/7f1ee1fb-9f62-4ccb-8eba-0b301b958de2"/></li>
+</ul>
+<p>However, after scrutinizing the plan, they found out that some streets are not ended on any junction. This is not good as those streets lose their purpose of connecting junctions. For example, consider a grid of R = 3 and C = 4 as shown in the following (left) figure. In this example, there are several streets with an end which is not on any junction (indicated by a triangle in the figure).</p>
+<p><img alt="" src="./assets/21031/adb20da6-6b91-4641-ab16-136277c82ecd"/></p>
+<p>To remedy this problem, they can rotate one or more cells in either <strong>clockwise</strong> (CW) or <strong>counter-clockwise</strong> (CCW) direction for 90 degree. If they need to rotate a cell for 180 degree, then they are going to need 2 rotations, i.e. (CW, CW), or (CCW, CCW). The right figure shows one way such that each street properly connects two different junctions with only a total of 7 rotations.</p>
+<p>Given a plan of R×C, determine the <strong>minimum</strong> number of rotations needed such that every street connects two different junctions.</p></section>
+<section data-kind="input"><p>Input begins with a line containing two integers: R C (1 ≤ R, C ≤ 30) representing the number of rows and columns in the grid, respectively. The next R lines each contains C strings representing each cell’s layout. Each cell is represented by a bitstring of length 4 representing the existence of streets from its junction. Each bitstring is in the following format: <code>NESW</code> (<code>N</code>, <code>E</code>, <code>S</code>, <code>W</code> ∈ {0, 1}) representing the existence of a street to the north, east, south, or west, respectively. A bit value of 1 denotes that there is a street in that respective direction, while 0 denotes that there is no such street. There will be no cell with “<code>1010</code>” or “<code>0101</code>” layout.</p></section>
+<section data-kind="output"><p>Output in a line an integer representing the minimum number of rotations such that every street connects two different junctions, or -1 if it is impossible to do so.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4
+1001 0011 0100 0001
+1100 1111 1110 1001
+0000 1000 0010 0010
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 3
+0100 0011 0100
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Indonesia National Contest &gt; INC 2019 J번</p></section>
+</article>

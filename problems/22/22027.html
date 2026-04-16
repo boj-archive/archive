@@ -1,0 +1,94 @@
+<article data-problem-id="22027" data-locale="ko">
+<h1 data-kind="title">22027. 통신망</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2.5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>통신망은 $N$개의 컴퓨터와 $M$개의 회선으로 구성된다. 컴퓨터는 $1$번부터 $N$번까지 번호가 붙어 있다. 하나의 회선은 서로 다른 $2$개의 컴퓨터가 양방향으로 통신할 수 있도록 한다. 통신망의 어떤 두 컴퓨터도 하나 이상의 회선을 이용해서 통신이 가능하면 통신망은 <strong>연결되어 있다</strong>고 한다. 통신이 불가능한 컴퓨터의 쌍이 존재하는 경우 통신망은 <strong>끊어져 있다</strong>고 한다.</p>
+<p>통신망의 한 회선 $c$의 <strong>위험도</strong>는 다음과 같이 정의된다.</p>
+<ul>
+<li>통신망의 각 컴퓨터 $i$에 대해서, 컴퓨터 $i$를 제거했을 때 남은 통신망이 끊어져 있는 경우 컴퓨터 $i$를 <strong>위험한 컴퓨터</strong>라고 한다.</li>
+<li>초기 통신망에서 $c$를 제거했을 때, 위험한 컴퓨터의 개수를 $c$의 위험도로 정의한다.</li>
+</ul>
+<p>통신망을 입력으로 받아 각 회선의 위험도를 계산하는 프로그램을 작성하라.</p></section>
+<section data-kind="input"><p>첫째 줄에 두 정수 $N$과 $M$이 주어진다. ($2 \le N \le 250\,000$, $1 \le M \le 1\,000\,000$)</p>
+<p>다음 $M$개의 줄에는 회선의 정보가 주어진다. $i$번째 줄에는 $x_i$, $y_i$가 있고, $i$번 회선은 $x_i$번 컴퓨터와 $y_i$번 컴퓨터가 회선으로 연결되어 있음을 의미한다. ($1 \le x_i, y_i \le N, x_i \neq y_i$). </p></section>
+<section data-kind="output"><p>$M$개의 줄을 출력한다. $i$번째 줄에는 $i$번 회선의 위험도를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5
+1 5
+5 2
+2 3
+2 4
+2 5
+</pre>
+<pre data-kind="sample-output">4
+2
+4
+4
+2
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>서브태스크 1 (5점)</h3>
+<ul>
+<li>$N \le 200$</li>
+<li>$M \le 500$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>서브태스크 2 (11점)</h3>
+<ul>
+<li>$N \le 1\,000$</li>
+<li>$M \le 2\,500$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>서브태스크 3 (7점)</h3>
+<ul>
+<li>$N = M$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>서브태스크 4 (13점)</h3>
+<ul>
+<li>For each edge $e$, there exists at most one simple cycle containing $e$.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="5">
+<h3>서브태스크 5 (25점)</h3>
+<ul>
+<li>$N \le 8\,000$</li>
+<li>$M \le 250\,000$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="6">
+<h3>서브태스크 6 (29점)</h3>
+<ul>
+<li>$N \le 100\,000$</li>
+<li>$M \le 250\,000$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="7">
+<h3>서브태스크 7 (10점)</h3>
+<ul>
+<li>No additional limits.</li>
+</ul>
+</section>
+<section data-kind="source"><p></p>
+<p>Camp &gt; Petrozavodsk Programming Camp &gt; Winter 2022 &gt; Day 2: Grand Prix of Daejeon G번</p><p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2021 &gt; 1차 선발고사 2번</p><p>Contest &gt; Open Cup &gt; 2021/2022 Season &gt; Stage 11: Grand Prix of Daejeon G번</p><ul><li>문제를 만든 사람: yclock</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Critical Vertex</h1>
+<section data-kind="description"><p>You are given a connected undirected graph $G$ with $N$ vertices and $M$ edges where each vertices are numbered from $1$ to $N$ and each edges are numbered from $1$ to $M$.</p>
+<p>For each vertices $v$, if the removal of vertex $v$ causes the graph to be disconnected, we call $v$ as a <em>critical</em> vertex. </p>
+<p>For each $i$ ($1 \le i \le M$), please compute the number of critical vertex in $G$ when edge $i$ is removed. Note that the removal is only temporary, and does not affect future queries.</p></section>
+<section data-kind="input"><p>The first line of the input contains two integers $N, M$. ($2 \le N \le 250\,000$, $1 \le M \le 1\,000\,000$)</p>
+<p>In the next $M$ lines, edges of the graph will be given. The $i$-th line contains two integers $x_i, y_i$, denoting the edge $i$ connecting vertex $x_i$ and vertex $y_i$. ($1 \le x_i, y_i \le N, x_i \neq y_i$). </p>
+<p>Multiple edges connecting the same pair of vertices <strong>may exist</strong>.</p>
+<p>The given graph is connected.</p></section>
+<section data-kind="output"><p>Print $M$ lines. In the $i$-th line, print a single integer denoting the number of critical vertex in $G$ when edge $i$ is removed.</p></section>
+</section>
+</article>

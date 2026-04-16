@@ -1,0 +1,43 @@
+<article data-problem-id="4706" data-locale="ko">
+<h1 data-kind="title">4706. 쌍둥이 역설</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>특수 상대성 이론에서 가장 흥미를 불러일으키는 예측은 움직이는 물체의 시간이 느리게 간다는 것이다. 효과가 매우 작기 때문에 보통의 경우에는 이 사실을 인지하지 못한다. 하지만, 빛의 속도(초속 299,792,458미터)에 가깝게 움직인다면 효과를 느낄 수 있다.</p>
+<p>시간 지연 현상은 쌍둥이 역설로 설명한다. 두 쌍둥이 A와 B가 어렸을 때, A는 지구에 남아있고, B는 빛의 속도에 가깝게 움직이는 우주선을 타게 된다. 50년이 지난 후에, B는 지구로 돌아오게 된다. 그동안 50살을 먹은 A는 몇 년 밖에 늙지 않은 B를 보고 큰 충격을 받게 된다.</p>
+<p>두 쌍둥이가 느끼는 상대적인 시간은 아래와 같은 식으로 나타낼 수 있다.</p>
+<p>\[t_{B} =\gamma  t_{A}\]</p>
+<p>t<sub>B</sub>는 우주선을 탄 사람 B가 경험하는 시간이고, t<sub>A</sub>는 지구에 남아있는 A가 경험하는 시간이다. 변환 계수 γ는 다음과 같이 계산할 수 있다.</p>
+<p>\[\gamma = \sqrt{1-\frac{v^{2}}{c^{2}}}\]</p>
+<p>v는 우주선의 평균 속도이고, c는 빛의 속도이다. (v의 단위와 c의 단위는 같다)</p>
+<p>예를 들어, v가 초속 259,620,268 미터인 경우에 γ = 0.5 (근사값) 이고, 지구에 있는 쌍둥이에게 2년의 시간이 지난 것은 우주선을 탄 쌍둥이가 1년이 지난 것과 같게된다.</p>
+<p>t<sub>A</sub>와 t<sub>B</sub>가 주어졌을 때, 그러한 차이를 만들기 위해 필요한 우주선의 평균 속도를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 두 실수로 이루어져 있고, t<sub>A</sub>와 t<sub>B</sub>이다. 항상 t<sub>A</sub> ≥ t<sub>B</sub>이며, 1.0 ... 100.0 범위를 가진다.</p>
+<p>입력의 마지막 줄에는 0이 두 개 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 우주선의 평균 속도를 출력한다. 단위는 광속이며, 소수점 셋째 자리 까지 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10.5 5.25
+5 1
+0 0
+</pre>
+<pre data-kind="sample-output">0.866
+0.980
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Atlantic Regional &gt; 2011 Mid-Atlantic Regional Programming Contest A번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: jaehoo1</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">A Most Ingenious Pair a’ Twins</h1>
+<section data-kind="description"><p>One of the intriguing predictions of the Special Theory of Relativity is that time actually slows down for moving objects. We don’t normally notice this, because the effect is tiny until you get up to a good-sized fraction of the speed of light (299,792,458 meters per second). So it’s not something you will notice on your average drive to and from the supermarket.</p>
+<p>The implications of this slowdown of time is often illustrated by the so-called Twins Paradox. Imagine two twins, both young adults, one of whom remains on Earth while the other boards a rocket ship that travels at nearly the speed of light for 50 years before returning to Earth. The Earth-bound twin, now a senior citizen after 50 years, is astounded to greet the traveler who has aged only a few years.</p>
+<p>The relative time experienced by the two twins is given by the formula</p>
+<p>\[t_{r} =\gamma  t_{e}\]</p>
+<p>where t<sub>r</sub> is the time experienced by the twin on the rocket and t<sub>e</sub> is the amount of time experienced by the twin who remains on Earth. The conversion factor γ is given by</p>
+<p>\[\gamma = \sqrt{1-\frac{v^{2}}{c^{2}}}\]</p>
+<p>where v is the average velocity of the rocket and c is the speed of light (expressed in the same units as v).</p>
+<p>For example, if v is 259,620,268 meters per second, then γ = 0.5 (approximately) and the Earth-bound twin experiences 2 years for every year experienced by the traveler.</p>
+<p>Write a program to determine, for two target values of t<sub>e</sub> and t<sub>r</sub>, the average velocity that the rocket would need to travel to produce that difference in time experienced by the two twins.</p></section>
+<section data-kind="input"><p>Input will consist of one or more datasets. Each dataset will consist of two ﬂoating point values on a single line. These values will denote t<sub>e</sub> and t<sub>r</sub>, respectively, expressed in years. You are guaranteed that t<sub>e</sub> ≥ t<sub>r</sub> and that both times will be in the range 1.0. . .100.0, inclusive.</p>
+<p>End of input is indicated by a line containing two zeros.</p></section>
+<section data-kind="output"><p>For each dataset, print a single line of output containing the desired velocity, expressed in lightyears per year, printed to a precision of 3 decimals.</p></section>
+</section>
+</article>

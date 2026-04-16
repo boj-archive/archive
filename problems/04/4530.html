@@ -1,0 +1,148 @@
+<article data-problem-id="4530" data-locale="ko">
+<h1 data-kind="title">4530. 1은 흥미로운 숫자</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>물론 모든 숫자들은 흥미롭지만, 기준에 따라 어떠한 숫자들은 다른 숫자들보다 더 흥미롭기도 하다. 숫자 X가 숫자 Y보다 더 많은 "특징"을 가진다면 우리는 이를 "흥미롭다" 고 한다.</p>
+<p>우리는 수 집합이 주어졌을 때 가장 흥미로운 수를 찾아야 한다.</p>
+<p>다음은 "흥미로운 숫자" 들의 특징이다 -</p>
+<ul>
+<li>1. 소수 : 1과 자기 자신이 아닌 수들에게 나누어지지 않는 수. (ex : 2, 113)</li>
+<li>2. 제곱수 : 어떠한 정수의 제곱수. (ex : 4, 225, 1089)</li>
+<li>3. 세제곱수 : 어떠한 정수의 세제곱수. (ex : 8, 3375, 35937)</li>
+<li>4. 네제곱수 : 어떠한 정수의 네제곱수. (ex : 16, 50625, 1185921)</li>
+<li>5. 합배수 : 각 자리수들의 합의 배수 (ex : 1, 24, 100)</li>
+<li>6. 곱배수 : 각 자리수들의 곱의 배수 (ex : 1, 24, 315)</li>
+</ul>
+<p>1은 소수가 아니며, 0의 배수는 0 뿐임을 유념하여라.</p>
+<p>또한, 주어지는 집합의 따라 수의 흥미로움을 결정하는 특징도 있다. 다음은 그러한 "흥미로운 숫자" 들의 특징이다.</p>
+<ul>
+<li>7. 약수 : 주어지는 집합에 있는 어떠한 수의 약수.</li>
+<li>8. 배수 : 주어지는 집합에 있는 어떠한 수의 배수.</li>
+<li>9. 사과제곱수 : 주어지는 집합에 있는 어떠한 수의 제곱수.</li>
+<li>10. 사과세제곱수 : 주어지는 집합에 있는 어떠한 수의 세제곱수.</li>
+<li>11. 사과네제곱수 : 주어지는 집합에 있는 어떠한 수의 네제곱수.</li>
+<li>12. 사과합배수 : 주어지는 집합에 있는 어떠한 수의 자리수들의 합의 배수.</li>
+<li>13. 사과곱배수 : 주어지는 집합에 있는 어떠한 수의 자리수들의 곱의 배수.</li>
+</ul>
+<p>"어떠한 수"는 자기 자신이 아님에 유의하라. 즉, 1은 자기 자신의 사과네제곱수지만, 이는 특징으로 세지 않는다.</p>
+<p>이러한 13개의 특징이 주어졌을 때, 만족하는 특징의 개수가 가장 큰 것들을 "가장 흥미로운 수"라고 한다. 집합에서 "가장 흥미로운 수" 들을 출력하고, 만약 그러한 수가 여러개라면 오름차순으로 모두 출력하라.</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 테스트 케이스의 수 T (1 ≤ T ≤ 100) 가 주어진다.</p>
+<p>이후 T개의 줄에 다음 수들이 주어진다 :</p>
+<ul>
+<li>먼저 집합의 크기 N이 주어진다. (1 ≤ N ≤ 100)</li>
+<li>이후 N개의 줄에 숫자 X가 주어진다. (1 ≤ X ≤ 1000000) 집합에 있는 수들은 모두 다르다.</li>
+</ul></section>
+<section data-kind="output"><p>각각의 테스트 케이스에 대해 먼저 첫 줄에 "DATA SET #k"를 출력하라. k는 테스트 케이스의 번호다.</p>
+<p>이후 흥미로운 숫자들을 여러 줄에 걸쳐 오름차순으로 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+2
+1
+100
+3
+2
+3
+4
+</pre>
+<pre data-kind="sample-output">DATA SET #1
+1
+DATA SET #2
+4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2007 South Central USA  Regional Programming Contest 1번</p><ul><li>문제를 번역한 사람: koosaga</li><li>잘못된 번역을 찾은 사람: shiftpsh</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">One is an Interesting Number</h1>
+<section data-kind="description"><p>Numbers are interesting, but some are inherently more interesting than others, by various criteria. Given a collection of numbers, you are to find the most interesting ones.</p>
+<p>A number X is more interesting than another number Y if it has more attributes than Y. For the purposes of this problem, the attributes that are interesting are:</p>
+<p>Example Numbers</p>
+<table>
+<thead>
+<tr>
+<th>Attribute Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prime</td>
+<td>The number is prime (not divisible by numbers other than itself and 1).</td>
+<td>2, 113, 2<sup>32582657</sup> − 1</td>
+</tr>
+<tr>
+<td>square</td>
+<td>The number is the second power of an integer.</td>
+<td>4, 225, 1089</td>
+</tr>
+<tr>
+<td>cube</td>
+<td>The number is the third power of an integer.</td>
+<td>8, 3375, 35937</td>
+</tr>
+<tr>
+<td>quad</td>
+<td>The number is the fourth power of an integer.</td>
+<td>16, 50625, 1185921</td>
+</tr>
+<tr>
+<td>sum-multiple</td>
+<td>The number is a multiple of the sum of its digits.</td>
+<td>1, 24, 100</td>
+</tr>
+<tr>
+<td>multiple-multiple</td><td>The number is a multiple of the number made when multiplying its digits together.</td>
+<td>1, 24, 315</td>
+</tr>
+</tbody>
+</table>
+<p>Note that 0 has no multiples other than itself, and 1 is not prime.</p>
+<p>In addition to the above attributes, there are also those which depend on the other numbers in a given collection:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>factor</td>
+<td>The number is a factor of another number in the collection.</td>
+</tr>
+<tr>
+<td>multiple</td>
+<td>The number is a multiple of another number in the collection.</td>
+</tr>
+<tr>
+<td>other-square</td>
+<td>The number is the second power of another number in the collection.</td>
+</tr>
+<tr>
+<td>other-cube</td>
+<td>The number is the third power of another number in the collection.</td>
+</tr>
+<tr>
+<td>other-quad</td>
+<td>The number is the fourth power of another number in the collection.</td>
+</tr>
+<tr>
+<td>other-sum-multiple</td>
+<td>The number is a multiple of the sum of digits of another number in the collection.</td>
+</tr>
+<tr>
+<td>other-multiple-multiple</td>
+<td>The number is a multiple of the number made when multiplying the digits of another number in the collection together.</td>
+</tr>
+</tbody>
+</table>
+<p>This makes for a total of thirteen possible attributes. Note that meeting the criteria for a particular attribute in multiple ways (1 is the factor of all other numbers, for example) still only counts as a single instance of an attribute.</p>
+<p>Given a collection of numbers, you are to determine which numbers in that collection are most interesting.</p></section>
+<section data-kind="input"><p>Input to this problem will begin with a line containing a single integer N (1 ≤ N ≤ 100) indicating the number of data sets. Each data set consists of the following components:</p>
+<ul>
+<li>A line containing a single integer M (1 ≤ M ≤ 100) indicating how many numbers are in the collection;</li>
+<li>A series of M lines, each with a single integer X (1 ≤ X ≤ 1000000). There will be no duplicate integers X within the same data set.</li>
+</ul></section>
+<section data-kind="output"><p>For each data set in the input, output the heading "DATA SET #k" where k is 1 for the first data set, 2 for the second, and so on. For each data set, print the number or numbers that are most interesting in the collection. If more than one number ties for "most interesting," print them in ascending order, one to a line.</p></section>
+</section>
+</article>

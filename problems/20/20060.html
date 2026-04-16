@@ -1,0 +1,42 @@
+<article data-problem-id="20060" data-locale="en">
+<h1 data-kind="title">20060. Combo</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>You are playing an action video game. The game controller has buttons, <code>A</code>, <code>B</code>, <code>X</code>, and <code>Y</code>. In this game, you can get coins with combo moves. You can make a combo move by pressing buttons in sequence.</p>
+<p>This game has a secret sequence of buttons, which can be represented as a string <em>S</em> of those characters. You don't know the string <em>S</em>, but you know its length <em>N</em>.</p>
+<p><strong>You also know that the first character of <em>S</em> never reappears in it.</strong> For example, <em>S</em> can be "<code>ABXYY</code>" or "<code>XYYAA</code>", but cannot be "<code>AAAAA</code>" or "<code>BXYBX</code>".</p>
+<p>You can press a sequence of up to 4<em>N</em> buttons for a combo move. Let <em>p</em> be the string which represents the sequence of the buttons you pressed. The number of coins you get for this move is calculated as the length of the longest prefix of <em>S</em> which is also a substring of <em>p</em>. A substring of a string <em>t</em> is a contiguous (possibly empty) sequence of characters within <em>t</em>. A prefix of <em>t</em> is a substring of that is empty or contains the first character of <em>t</em>.</p>
+<p>For example, if <em>S</em> is "<code>ABXYY</code>" and p is "<code>XXYYABYABXAY</code>", you will get 3 coins because "<code>ABX</code>" is the longest prefix of <em>S</em> that is also a substring of <em>p</em>.</p>
+<p>Your task is to determine the secret string <em>S</em> using few combo moves.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ <em>N</em> ≤ 2 000</li>
+<li>Each character of the string <em>S</em> is <code>A</code>, <code>B</code>, <code>X</code>, or <code>Y</code>.</li>
+<li>The first character of <em>S</em> never reappears in <em>S</em>.</li>
+</ul></section>
+<section data-kind="hint"><p>Note that your score for each subtask is the minimum of the scores for the test cases in the subtask.</p></section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (5 Points)</h3>
+<p>N = 3</p>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (95 Points)</h3>
+<p>No additional constraints. For this subtask, your score for each test case is calculated as follows. Let be the number of calls to <code>press</code>.</p>
+<ul>
+<li>if <em>q</em> ≤ <em>N</em> + 2, your score is 95.</li>
+<li>if <em>N</em> + 2 &lt; <em>q</em> ≤ <em>N</em> + 10, your score is 95 - 3(<em>q</em> - <em>N</em> - 2).</li>
+<li>if <em>N</em> + 10 &lt; <em>q</em> ≤ 2<em>N</em> + 1, your score is 25.</li>
+<li>if max{<em>N</em> + 10, 2<em>N</em> + 1} &lt; <em>q</em> ≤ 4<em>N</em>, your score is 5.</li>
+<li>Otherwise, your score is 0.</li>
+</ul>
+</section>
+<section data-kind="attachment"><ul>
+<li>combo.h</li>
+<li>combo.cpp</li>
+<li>grader.cpp</li>
+<li>sample-01.txt</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2018 &gt; Day 1 1번</p><ul><li>문제를 만든 사람: Ammar Fathin Sabili</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

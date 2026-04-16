@@ -1,0 +1,51 @@
+<article data-problem-id="8000" data-locale="en">
+<h1 data-kind="title">8000. Printed-Circuit Boards</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The firm of Bytel starts to produce series-parallel electronic circuits. Each such a circuit consists of electronic units, connections between them, and two power connections. A series-parallel circuit may consist of:</p>
+<p>a single unit</p>
+<p><img alt="" src="./assets/8000/cef2269f-327b-4ae5-bffb-738ca92b50d4.jpg"/></p>
+<p>several smaller series-parallel circuits connected in series</p>
+<p><img alt="" src="./assets/8000/4b4cbd21-5743-423b-b913-3d7d819c2b9a.jpg"/></p>
+<p>two branching units connecting in parallel several smaller series-parallel circuits.</p>
+<p><img alt="" src="./assets/8000/49802596-5d2e-43f2-8bdb-c11761987a8f.jpg"/></p>
+<p>The circuits are assembled on two-sided printed-circuit boards. The problem is to determine which connections should run on the top and which on the bottom side of the board. For technical reasons as many connections as possible should run on the bottom side but to each unit at least one must come from the top side of the board.</p>
+<p>Write a program which:</p>
+<ul>
+<li>reads the description of a series-parallel circuit,</li>
+<li>computes the minimal number of connections that must run on the top side of the board,</li>
+<li>writes the result.</li>
+</ul></section>
+<section data-kind="input"><p>From the standard input one should read the description of a series-parallel circuit. The description is in a recursive form:</p>
+<ul>
+<li>if the first line of the description contains a capital letter S and a positive integer n (2 ≤ n ≤ 10,000) separated from each other by a single space, then the circuit being described consists of n smaller circuits connected in series; they are described in the successive lines,</li>
+<li>if the first line of the description contains a capital letter R and a positive integer n (2 ≤ n ≤ 10,000) separated from each other by a single space, then the circuit being described consists of  smaller circuits connected in parallel (by means of two branching units); they are described in the successive lines,</li>
+<li>a line containing only one capital letter X describes a circuit consisting of a single unit only.</li>
+</ul>
+<p>The total number of letters X occurring in the description of a circuit does not exceed 10,000,000, and the recursive depth of the description does not exceed 500.</p></section>
+<section data-kind="output"><p>Your program should write to the standard output. In the first line there should be one integer equal to the minimal number of connections that must run on the top side of the board.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">R 3
+S 2
+X
+R 2
+S 2
+X
+X
+S 2
+X
+X
+S 3
+X
+X
+X
+R 2
+X
+X
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 2002/2003 &gt; Stage 1 4번</p></section>
+</article>

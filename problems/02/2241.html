@@ -1,0 +1,46 @@
+<article data-problem-id="2241" data-locale="ko">
+<h1 data-kind="title">2241. 카멜롯</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>아주 오래 전에, 아더왕과 원탁의 기사들은 새 해를 맞이하여 한 곳에 모이곤 했었다. 이와 비슷하게, 체스판에 한 개의 왕과 여러 개의 나이트가 놓여 있고, 이들을 하나의 칸에 모으는 경우를 생각해 보자. 킹와 나이트의 움직임은 다음과 같다.</p>
+<p><img alt="" src="./assets/2241/15b9ebd5-7244-4616-8d5c-1f4f895fc23a"/><img alt="" src="./assets/2241/ec6ddabb-b31d-4bb7-a70d-d72faa772a9f"/></p>
+<p>단순히 킹과 나이트를 한 칸에 모으는 문제라면 쉽겠지만, 이 문제에서는 나이트가 킹을 자신의 말에 태우는 경우를 고려해야 한다. 즉, 킹과 한 개 이상의 나이트가 같은 칸에 놓여있을 때, 킹은 따로 움직일 수도 있고, 아니면 하나의 나이트가 타고 있는 말에 올라탈 수 있다. 킹이 말에 올라타는 것은 하나의 이동으로 세지 않으며, 올라 탄 이후에는 나이트와 똑같이 움직이게 된다. 한 번 말에 오른 킹은 다시 내릴 수는 없다.</p>
+<p>나이트가 킹이 있는 곳까지 이동한 뒤에 킹을 태울 수도 있으며, 킹이 나이트가 있는 곳으로 이동하여 말에 오를 수도 있고, 킹과 나이트가 중간의 한 곳에서 만나서 말을 탈수도 있다.</p>
+<p>킹과 나이트들의 초기 위치가 주어졌을 때, 이들을 한 칸에 모으기 위한 최소 이동 회수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 체스판의 크기를 나타내는 두 정수 N(1 ≤ N ≤ 40), M(1 ≤ M ≤ 26)이 주어진다. N은 행의 개수, M은 열의 개수이다. 다음 줄에는 킹의 위치를 나타내는 문자 X와 수 Y가 주어진다. X는 알파벳 대문자로 표현되며, 열 번호를 의미한다. Y는 행 번호를 의미한다. 열 번호는 알파벳 A부터 차례대로 매겨진다. 다음 줄부터는 파일의 끝까지 나이트들의 위치가 주어진다. 나이트들의 위치 역시 킹의 위치와 같은 형식으로 주어진다. 파일의 끝은 두 개의 -1로 표현된다. 나이트는 0개일 수도 있고, 체스판을 가득 채울 수도 있다. 물론 같은 위치에는 한 개의 나이트만 있을 수 있다.</p></section>
+<section data-kind="output"><p>첫째 줄에 킹과 나이트들을 한 칸에 모으기 위한 최소 이동 회수를 출력한다. 모이는 칸은 어느 곳이든 가능하다.</p></section>
+<section data-kind="constraint"><ul>
+<li>0 ≤ number of knights ≤ 63</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 8
+D 4
+A 3 A 8 H 1 H 8
+-1 -1
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>B5에 모이면 된다. 첫 번째 나이트는 A3 B5로 움직이며, 두 번째 나이트는 A8 C7 B5로 움직이며, 세 번째 나이트는 H1 G3 F5 D4(킹을 말에 태우고) B5로 움직이며, 네 번째 나이트는 H8-F7-D6-B5로 움직인다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 1998 &gt; Day 2 5번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Camelot</h1>
+<section data-kind="description"><p>Centuries ago, King Arthur and the Knights of the Round Table used to meet every year on New Year's Day to celebrate their fellowship. In remembrance of these events, we consider a board game for one player, on which one king and several knight pieces are placed at random on distinct squares.</p>
+<p>The Board is an 8x8 array of squares.</p>
+<p><img alt="" src="./assets/2241/68df634e-1793-4814-93f9-d230c96bdba6"/></p>
+<p>Figure 1. A board</p>
+<p>The King can move to any adjacent square from Source(<img alt="" src="./assets/2241/55b2aa2b-0b63-4bd0-897d-9d6f7ec47184.gif"/>) to Destination(<img alt="" src="./assets/2241/83fc356e-7cf2-4f18-9a55-9adf71915595.gif"/>) , as shown in Figure 2, as long as it does not fall off the board.</p>
+<p><img alt="" src="./assets/2241/15b9ebd5-7244-4616-8d5c-1f4f895fc23a"/></p>
+<p>Figure 2. All possible movements of the king</p>
+<p>A Knight can jump from Source(<img alt="" src="./assets/2241/55b2aa2b-0b63-4bd0-897d-9d6f7ec47184.gif"/>) to Destination(<img alt="" src="./assets/2241/83fc356e-7cf2-4f18-9a55-9adf71915595.gif"/>) , as shown in Figure 3, as long as it does not fall off the board.</p>
+<p><img alt="" src="./assets/2241/ec6ddabb-b31d-4bb7-a70d-d72faa772a9f"/></p>
+<p>Figure 3. All possible movements of a knight</p>
+<p>During the play, the player can place more than one piece in the same square. The board squares are assumed big enough so that a piece is never an obstacle for other piece to move freely.</p>
+<p>The player's goal is to move the pieces so as to gather them all in the same square, in the smallest possible number of moves. To achieve this, he must move the pieces as prescribed above. Additionally, whenever the king and one or more knights are placed in the same square, the player may choose to move the king and one of the knights together henceforth, as a single knight, up to the final gathering point. Moving the knight together with the king counts as a single move.</p>
+<p>Write a program to compute the minimum number of moves the player must perform to produce the gathering.</p></section>
+<section data-kind="input"><p>The input contains the initial board configuration, encoded as a character string. The string contains a sequence of up to 64 distinct board positions, being the first one the position of the king and the remaining ones those of the knights. Each position is a letter-digit pair. The letter indicates the horizontal board coordinate, the digit indicates the vertical board coordinate.</p></section>
+<section data-kind="output"><p>The output must contain a single line with an integer indicating the minimum number of moves the player must perform to produce the gathering.</p></section>
+<section data-kind="hint"><p>The king is positioned at D4. There are four knights, positioned at A3, A8, H1, and H8.</p></section>
+</section>
+</article>

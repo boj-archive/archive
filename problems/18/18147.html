@@ -1,0 +1,40 @@
+<article data-problem-id="18147" data-locale="en">
+<h1 data-kind="title">18147. The Spectrum</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Let X = (x<sub>1</sub>, x<sub>2</sub>, . . . , x<sub>n</sub>) be an integer sequence whose elements are distinct. The spectrum of X, denoted by spec(X), is the multiset {|x<sub>i</sub>−x<sub>j</sub>| : 1 ≤ i &lt; j ≤ n}. Notice that a multiset counts multiplicity but ignores order. For example, {1, 1, 2} and {2, 1, 1} are the same, but {1, 1, 2} and {1, 2} are different in multisets. For simplicity, we assume that sequence X is in the ascending order and x<sub>1</sub> = 0. For example, suppose X = (0, 1, 4, 5). Then spec(X) = {1, 1, 3, 4, 4, 5}. Given X, it is easy to compute spec(X). However, given spec(X), it is not an easy task to recover X from spec(X). In fact, it is possible that spec(X) = spec(Y ) for two different sequences X and Y . For example, spec(0, 7, 20) = {7, 13, 20} = spec(0, 13, 20). Your job is to recover all possible X’s such that spec(X) is equal to the specified spectrum in the input.</p></section>
+<section data-kind="input"><p>The first line in a test case gives you the number n, which is the size of the integer sequence X. The second line gives you the spectrum of X, which is a multiset and the numbers d<sub>1</sub>, . . . , d<sub>n(n−1)/2</sub> are listed in nondescending order with a single space as the delimiter between two consecutive numbers.</p></section>
+<section data-kind="output"><p>First, output the total number of possible X’s (i.e. the number of solutions) in a line. Then dump all possible X’s in the lexicographic order (i.e. the dictionary order), one X per line. Let Y = (y<sub>1</sub>, . . . , y<sub>n</sub>) and Z = (z<sub>1</sub>, . . . , z<sub>n</sub>) be two such solutions. Then Y should precede Z if and only if there exists some index k where 1 ≤ k ≤ n such that y<sub>k</sub> &lt; z<sub>k</sub> and y<sub>j</sub> = z<sub>j</sub> for all 1 ≤ j &lt; k. For example, the sequence Y = (0, 7, 20) should precede Z = (0, 13, 20) in the lexicographic order because y<sub>2</sub> &lt; z<sub>2</sub> (i.e. 7 &lt; 13) and y<sub>1</sub> = z<sub>1</sub>. For each X, print its elements in ascending order with a single space between two consecutive numbers.</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≤ n ≤ 62.</li>
+<li>0 &lt; d<sub>1</sub> ≤ d<sub>2</sub> ≤ · · · ≤ d<sub>n(n−1)/2</sub>.</li>
+<li>Your output should satisfy: 0 ≤ x<sub>i</sub> ≤ 999 for 1 ≤ i ≤ n and x<sub>1</sub> = 0.</li>
+<li>x<sub>i</sub> &lt; x<sub>j</sub> for 1 ≤ i &lt; j ≤ n.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+2 2 2 4 4 6
+</pre>
+<pre data-kind="sample-output">1
+0 2 4 6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+3 3 6 9 9 12 12 15 18 21
+</pre>
+<pre data-kind="sample-output">2
+0 3 12 15 21
+0 6 9 18 21
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+5 6 7 8 9 10
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Taiwan &gt; 2019 ICPC Asia Taipei-Hsinchu Regional I번</p></section>
+</article>

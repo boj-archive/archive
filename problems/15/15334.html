@@ -1,0 +1,91 @@
+<article data-problem-id="15334" data-locale="en">
+<h1 data-kind="title">15334. Pizza Delivery</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Alyssa is a college student, living in New Tsukuba City. All the streets in the city are oneway. A new social experiment starting tomorrow is on alternative traffic regulation reversing the one-way directions of street sections. Reversals will be on one single street section between two adjacent intersections for each day; the directions of all the other sections will not change, and the reversal will be canceled on the next day.</p>
+<p>Alyssa orders a piece of pizza everyday from the same pizzeria. The pizza is delivered along the shortest route from the intersection with the pizzeria to the intersection with Alyssa’s house.</p>
+<p>Altering the traffic regulation may change the shortest route. Please tell Alyssa how the social experiment will affect the pizza delivery route.</p></section>
+<section data-kind="input"><p>The input consists of a single test case in the following format.</p>
+<pre>
+n m
+a<sub>1</sub> b<sub>1</sub> c<sub>1</sub>
+.
+.
+.
+a<sub>m</sub> b<sub>m</sub> c<sub>m</sub></pre>
+<p>The first line contains two integers, n, the number of intersections, and m, the number of street sections in New Tsukuba City (2 ≤ n ≤ 100 000, 1 ≤ m ≤ 100 000). The intersections are numbered 1 through n and the street sections are numbered 1 through m.</p>
+<p>he following m lines contain the information about the street sections, each with three integers a<sub>i</sub>, b<sub>i</sub>, and c<sub>i</sub> (1 ≤ a<sub>i</sub> ≤ n, 1 ≤ b<sub>i</sub> ≤ n, a<sub>i</sub> ≠ b<sub>i</sub>, 1 ≤ c<sub>i</sub> ≤ 100 000). They mean that the street section numbered i connects two intersections with the one-way direction from a<sub>i</sub> to b<sub>i</sub>, which will be reversed on the i-th day. The street section has the length of c<sub>i</sub>. Note that there may be more than one street section connecting the same pair of intersections.</p>
+<p>The pizzeria is on the intersection 1 and Alyssa’s house is on the intersection 2. It is guaranteed that at least one route exists from the pizzeria to Alyssa’s before the social experiment starts.</p></section>
+<section data-kind="output"><p>The output should contain m lines. The i-th line should be</p>
+<ul>
+<li><code>HAPPY</code> if the shortest route on the i-th day will become shorter,</li>
+<li><code>SOSO</code> if the length of the shortest route on the i-th day will not change, and</li>
+<li><code>SAD</code> if the shortest route on the i-th day will be longer or if there will be no route from the pizzeria to Alyssa’s house.</li>
+</ul>
+<p>Alyssa doesn’t mind whether the delivery bike can go back to the pizzeria or not.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 5
+1 3 5
+3 4 6
+4 2 7
+2 1 18
+2 3 12
+</pre>
+<pre data-kind="sample-output">SAD
+SAD
+SAD
+SOSO
+HAPPY
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7 5
+1 3 2
+1 6 3
+4 2 4
+6 2 5
+7 5 6
+</pre>
+<pre data-kind="sample-output">SOSO
+SAD
+SOSO
+SAD
+SOSO
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10 14
+1 7 9
+1 8 3
+2 8 4
+2 6 11
+3 7 8
+3 4 4
+3 2 1
+3 2 7
+4 8 4
+5 6 11
+5 8 12
+6 10 6
+7 10 8
+8 3 6
+</pre>
+<pre data-kind="sample-output">SOSO
+SAD
+HAPPY
+SOSO
+SOSO
+SOSO
+SAD
+SOSO
+SOSO
+SOSO
+SOSO
+SOSO
+SOSO
+SAD
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; ACM-ICPC Asia Tsukuba Regional Contest 2017 F번</p></section>
+</article>

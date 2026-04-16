@@ -1,0 +1,129 @@
+<article data-problem-id="11554" data-locale="en">
+<h1 data-kind="title">11554. Ultimate TTT</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>Tic-Tac-Toe is a game for two persons with very simple rules. The game is played on an (initially empty) board with three rows and three columns. The first player chooses one of the cells and fills it with her sign (‘X’). After that the second player chooses an empty cell and fills it with her sign (‘O’). On the third turn the first player (‘X’) chooses an empty cell again and so on. The players alternate turns and cannot skip a turn (it doesn’t make sense to do so either). The game continues until one of the players has three of her signs in the same row, column, or one of the two diagonals. If the board gets filled without any of the players achieving a winning configuration, the game is considered as draw.</p>
+<p>Elly and Kris are playing a modified version of the game. Instead of the standard 3-by-3 board, they start at infinitely large board. After the first player makes a move (it actually doesn’t matter where), the next move can only be made on a cell, which can potentially be on 3x3 board with the first one. In other words, the second move must be at most 2 columns and/or rows away from the first one. The next moves follow a similar logic: the players must always make such choice of a blank cell that all of the already played ones can fit on a 3-by-3 board. Please note that the more the game progresses, the smaller the board of valid cells gets, until finally reaching a standard 3-by-3 board (assuming none of the players wins before that). Please see the example below for clarification.</p>
+<p>As in the original game, the winner is the player who first has three neighboring cells on the same row, same column, or diagonally. Similarly, if all the valid cells get filled before anyone wins, the game is considered a tie.</p>
+<p>Consider the following example:</p>
+<table>
+<tbody>
+<tr>
+<td>
+<pre>
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .</pre>
+</td>
+<td>
+<pre>
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . X . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .</pre>
+</td>
+<td>
+<pre>
+. . . . .
+. . . . .
+. . X . .
+. . . . .
+. . . . .</pre>
+</td>
+<td>
+<pre>
+. . . . .
+. . . . .
+. . X . .
+. . . . .
+. . O . .</pre>
+</td>
+</tr>
+<tr>
+<td>
+<pre>
+. . X . .
+. . . . .
+. . O . .</pre>
+</td>
+<td>
+<pre>
+. . X X .
+. . . . .
+. . O . .</pre>
+</td>
+<td>
+<pre>
+. X X .
+ . . . .
+. O . .</pre>
+</td>
+<td>
+<pre>
+. X X O
+. . . .
+. O . .</pre>
+</td>
+</tr>
+<tr>
+<td>
+<pre>
+X X O
+. X .
+O . .</pre>
+</td>
+<td>
+<pre>
+X X O
+. X .
+O . O</pre>
+</td>
+<td>
+<pre>
+X X O
+. X .
+O X O</pre>
+</td>
+<td>
+<pre>
+X | O
+. | .
+O | O</pre>
+</td>
+</tr>
+</tbody>
+</table>
+<p>In this example the first player (‘X’) won, but using better strategy of the second player (‘O’) this wouldn’t be so.</p>
+<p>We will call optimal play the making of such moves, so the player wins, if the game can be won, makes a draw, if the game cannot be won, but can be tied, or loses, if none of the two options above are available. We assume that the opponent also plays optimally.</p>
+<p>Write a program that, given the current state of the board, finds which cell a player would choose if playing optimally.</p></section>
+<section data-kind="input"><p>The first line of the standard input contains two integers N and M – the number of remaining valid rows and columns, respectively. Each of the following N lines contains a string of length M, describing the next row of the board. All lines form a correct description of the current state of the board. It is guaranteed, that at least one move has been made (so the remaining valid cells are finite), and the game hasn’t finished yet.</p></section>
+<section data-kind="output"><p>The program writes on a single line of the standard output two space separated integers R and C: respectively a row and a column number (indexed from 1). They locate a cell which the next player should choose to play optimally. If there are more options, the output can describe any of them.</p></section>
+<section data-kind="constraint"><ul>
+<li>3 ≤ N, M ≤ 5</li>
+<li>All symbols, describing the board, are from the alphabet {'.' (dot), 'X' (the capital letter), 'O' (the capital letter)}.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4
+.XX.
+....
+.O..
+</pre>
+<pre data-kind="sample-output">1 1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>It is second player’s (‘O’) turn. If she chooses (1, 4), then ‘X’ can win by playing in (2, 3) and putting ‘O’ into a “fork” – no matter which cell she chooses, ‘X’ would have a winning move.</p>
+<p>By playing in (1, 1) the next move the board will be limited to the columns 1..3, thus it would be impossible for ‘X’ to win in one move by playing in (1, 4). By using this move there is a strategy, with which ‘O’ can lead the game to a tie.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Balkan Olympiad in Informatics &gt; BOI 2015 3번</p></section>
+</article>

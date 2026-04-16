@@ -1,0 +1,58 @@
+<article data-problem-id="3099" data-locale="ko">
+<h1 data-kind="title">3099. 도트 매트릭스 프린터</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>종수는 아두이노 프로젝트에 사용할 도트 매트릭스 프린터를 하나 구매했다. 오랜 시간동안 아두이노와 프린터 사이의 통신을 연구하고 구현한 결과 프린터에 세 가지 명령을 내릴 수 있게 되었다.</p>
+<ul>
+<li>SET(X): 프린터의 주 메모리에 글자 X를 저장한다.</li>
+<li>NEXT(X): 프린터의 보조 메모리에 글자 X를 저장한다.</li>
+<li>WRITE: 주 메모리에 저장되어 있는 글자를 인쇄한다. 바로 이전에 사용한 명령이 NEXT인 경우에는 보조 메모리에 저장된 글자를 출력한다.</li>
+</ul>
+<p>예를 들어, "AABAA"를 출력하려면 아래와 같은 명령 8개를 입력하면 된다.</p>
+<p>SET(A), WRITE, WRITE, SET(B), WRITE, SET(A), WRITE, WRITE. </p>
+<p>NEXT를 사용하면 7개로 인쇄할 수 있다.</p>
+<p>SET(A), WRITE, WRITE, NEXT(B), WRITE, WRITE, WRITE. </p>
+<p>알파벳 대문자로만 이루어진 단어가 주어졌을 때, 이 단어를 출력하는데 필요한 명령 개수의 최솟값을 구하는 프로그램을 작성하시오.</p>
+<p>첫 번째 명령은 반드시 SET이어야 한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 인쇄해야하는 단어가 주어진다. 단어는 알파벳 대문자로만 이루어져 있으며, 길이는 10,000을 넘지 않는다. </p></section>
+<section data-kind="output"><p>입력으로 주어진 단어를 출력하는데 필요한 명령 개수의 최솟값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">NN
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">IOIX
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">BABCBACA
+</pre>
+<pre data-kind="sample-output">13
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2010 &gt; School Competition - Juniors 3번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">ISPIS</h1>
+<section data-kind="description"><p>Perica got an antique dot matrix printer that he can be control using his personal computer. While playing with his new old printer he discovered that printer recognizes three types of commands: </p>
+<ul>
+<li>SET(X) – This command sets character X into main memory. </li>
+<li>NEXT(X) – This command sets character X into secondary memory. </li>
+<li>WRITE – This command writes a character on the paper. The character to bi printed is read from the main memory unless previous command was NEXT. In that case, character is read from the secondary memory. </li>
+</ul>
+<p>For example, next 8 commands will write “AABAA” on the paper: </p>
+<p>SET(A), WRITE, WRITE, SET(B), WRITE, SET(A), WRITE, WRITE. </p>
+<p>After a lot of thinking, Perica discovered that he could also do it in 7 commands: </p>
+<p>SET(A), WRITE, WRITE, NEXT(B), WRITE, WRITE, WRITE. </p>
+<p>Given a sequence of characters, write a program that will calculate the minimum number of commands needed to print that sequence. </p>
+<p><strong>Note</strong>: First command has to be SET. </p></section>
+<section data-kind="input"><p>The first line contains the sequence of characters to be printed. The sequence contains upper case english letters and is not longer than 10 000. </p></section>
+<section data-kind="output"><p>Output one integer, the minimum number of commands needed to print the sequence. </p>
+<p> </p></section>
+<section data-kind="hint"><p>SET(B), WRITE, NEXT(A), WRITE, WRITE, NEXT(C), WRITE, WRITE, SET(A), WRITE, NEXT(C), WRITE, WRITE. </p></section>
+</section>
+</article>

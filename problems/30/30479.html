@@ -1,0 +1,96 @@
+<article data-problem-id="30479" data-locale="en">
+<h1 data-kind="title">30479. Deciphering WordWhiz</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.5" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>WordWhiz is a popular word puzzle game that challenges players to guess a secret word within a limited number of attempts. The game uses a dictionary containing N words. Each word in this dictionary consists of five distinct lowercase letters.</p>
+<p>The game begins with the player being presented with an empty grid, consisting of a number of rows. Each row allows a single guess. The player’s task is to fill rows with words contained in the dictionary until the secret word is found, or the player has used all available rows.</p>
+<p>After the player submits a guess, the game provides feedback by coloring the cells where the guess was written. The feedback consists of three colors:</p>
+<ul>
+<li>Gray (“X”): The letter in the cell is not part of the secret word.</li>
+<li>Yellow (“!”): The letter in the cell is part of the secret word but is in the wrong position.</li>
+<li>Green (“*”): The letter in the cell is part of the secret word and is in the correct position.</li>
+</ul>
+<p>To illustrate, let’s consider the scenario where the secret word is “hotel”, and the player submits “blast” as their guess. In this case, the first, third, and fourth cells would turn gray because “b”, “a”, and “s” are not present in the secret word “hotel”. The second and fifth cells, however, would turn yellow. This indicates that “l” and “t” are part of the secret word but appear in wrong positions: “l” should be in the fifth position instead of the second, while “t” should be in the third position instead of the fifth. This feedback would be represented by “X!XX!”.</p>
+<p>Now, if the player submits “heart” as their guess, the third and fourth cells would still turn gray, because “a” and “r” are not in “hotel”. The second and fifth cells would again turn yellow, because once more “t” is in the fifth position (instead of the third), and this time “e” is in the second position when it should be in the fourth. However, for this guess the first cell would turn green, indicating that “h” is the first letter in both the guess “heart” and the secret word “hotel”. This feedback would be represented by “*!XX!”.</p>
+<p>Finally, if the player submits “hotel” as their guess, all cells would turn green since this is the secret word. This feedback would be represented by “*****”.</p>
+<p>The feedbacks above can be seen in the following picture.</p>
+<p><img alt="" src="./assets/30479/ba0c963d-698a-492d-a14f-b95ace6dc153"/></p>
+<p>Some time ago, your company added a WordWhiz player on its website and now wants to enhance the game by adding functionality to display previous game sessions. However, only the feedback for each guess was stored, not the submitted words. This means that it might not be possible to accurately recover the guesses submitted in each session, and before investing any further effort, the company wants to analyze the recorded game sessions.</p>
+<p>Given a dictionary of five-letter words, the secret word (included in the dictionary) and the feedback for a game session, your task is to determine how many words in the dictionary could have been submitted as each guess.</p></section>
+<section data-kind="input"><p>The first line contains an integer N (1 ≤ N ≤ 1000) indicating the number of words in the dictionary.</p>
+<p>Each of the next N lines contains a string representing a word in the dictionary. All strings are different and each of them consists of five different lowercase letters. The first string is the secret word for the game session.</p>
+<p>The next line contains an integer G (1 ≤ G ≤ 10) indicating the number of guesses during the game session.</p>
+<p>Each of the next G lines contains a five-character string representing the feedback for a guess. The feedback string contains only the characters “X”, “!” and “*”, indicating respectively gray, yellow and green colors.</p>
+<p>It is guaranteed that the input describes a valid game session.</p></section>
+<section data-kind="output"><p>Output G lines, such that the i-th contains an integer indicating how many words in the dictionary could have been submitted on the i-th guess.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+hotel
+weary
+heart
+blast
+pilot
+vague
+3
+X!XX!
+*!XX!
+*****
+</pre>
+<pre data-kind="sample-output">1
+1
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+scale
+table
+maple
+5
+X!X**
+X!X**
+X!X**
+X!X**
+X!X**
+</pre>
+<pre data-kind="sample-output">2
+2
+2
+2
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+scale
+table
+maple
+smile
+4
+X!X**
+*XX**
+X!X**
+*****
+</pre>
+<pre data-kind="sample-output">2
+1
+2
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">5
+latin
+mrica
+think
+solve
+debug
+1
+*****
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Latin America Regional Contests &gt; Latin America Regional Contests 2023 D번</p></section>
+</article>

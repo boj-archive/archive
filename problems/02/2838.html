@@ -1,0 +1,74 @@
+<article data-problem-id="2838" data-locale="ko">
+<h1 data-kind="title">2838. 비숍 낙서</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>선영이는 문제를 풀 때 종이에 낙서를 한다. 오늘은 2×N by 2×N 크기의 체스판을 그렸다.</p>
+<p>오늘은 아래 설명과 같은 게임을 할 것이다.</p>
+<p>먼저 각 칸에 정수를 써 놓는다. 먼저, 첫 번째 행의 중간(N열, N+1열)에 비숍 두 개를 놓는다. 그 다음에 선영이는 비숍의 시야를 표시한다.</p>
+<p>비숍의 시야란 비숍이 이동할 수 있는 칸이다.</p>
+<p>예를 들어, N이 3일 때, 두 비숍의 시야는 아래 그림과 같다. 비숍은 L로 표시하고, 시야는 X로 표시한다.</p>
+<pre>
+OOLLOO
+OXXXXO
+XXOOXX
+XOOOOX
+OOOOOO
+OOOOOO
+</pre>
+<p>선영이가 비숍을 움직일 수 있는 횟수는 제한이 있다. 따라서, 아래와 같은 전략으로 최대 점수를 얻으려고 한다.</p>
+<ol>
+<li>비숍을 움직이기 전에, 비숍의 시야에 들어있는 칸에 쓰여 있는 숫자의 합을 계산한다. 이 합이 초기 점수이다.</li>
+<li>각 턴을 수행할 때, 선영이는 두 비숍중 하나를 고르고, 그 시야에 있는 칸 중 하나로 이동한다.</li>
+<li>비숍을 새 위치로 이동시키면, 이전에는 볼 수 없었던 새로운 칸을 볼 수 있다. 자 이제 게임을 시작하고 단 한 번도 비숍의 시야에 들어온 적이 없지만, 이번 이동으로 새로이 비숍의 시야에 들어온 칸에 쓰여 있는 숫자의 합을 구한다. 이 합을 점수에 추가한다.</li>
+</ol>
+<p>선영이가 턴을 K번 수행했을 때 얻을 수 있는 최대 점수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 두 정수 N과 K가 주어진다. (1 ≤ N ≤ 10, 0 ≤ K ≤ 100)</p>
+<p>다음 2×N개 줄에는 해당하는 행에 쓰여 있는 숫자 2×N개가 주어진다. 각 숫자는 -1,000,000보다 크거나 같고, 1,000,000보다 작거나 같은 자연수이다.</p></section>
+<section data-kind="output"><p>첫째 줄에 선영이가 얻을 수 있는 최대 점수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 0
+0 -9 -9 0
+0 1 1 0
+1 0 0 1
+0 0 6 0
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 1
+0 -9 -9 0
+0 1 1 0
+1 0 0 1
+0 0 6 0
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2011 &gt; Croatian Olympiad in Informatics 2011 5번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">LOVCI</h1>
+<section data-kind="description"><p>Mirko drew a 2*N by 2*N chessboard and decided to play the following game:</p>
+<p>On each square, he inscribed an integer denoting the value of that square. In the middle of the first row (columns N and N+1), he placed two bishops. Mirko now calculates the lines of sight of the two bishops: these are squares on the same diagonal as one of the bishops, but not on the square covered by any of the bishops. </p>
+<p>For instance, if N is 3, the squares within the line of sight of the two bishops (denoted by 'X') at their starting positions (denoted by 'L') are as follows:</p>
+<pre>
+OOLLOO
+OXXXXO
+XXOOXX
+XOOOOX
+OOOOOO
+OOOOOO
+</pre>
+<p>In a limited number of moves, Mirko tries to gain the maximum score by the following strategy: </p>
+<ol>
+<li>Before making any moves, Mirko calculates the sum of the values on squares within the lines of sight of the two bishops. That is Mirko's initial score. </li>
+<li>On each turn, Mirko chooses one of the bishops and moves it to a square within its line of sight </li>
+<li>On its new position, the bishop can now see new squares. The sum of those squares, previously unseen by any of the bishops from the start of the game, is now added to Mirko's score. </li>
+</ol>
+<p>Write a program which calculates the maximum score that Mirko can achieve in K turns. </p></section>
+<section data-kind="input"><p>The first line of input contains two integer N and K (1 ≤ N ≤ 10, 0 ≤ K ≤ 100), half of the dimension of the chessboard and the number of turns. </p>
+<p>The following 2*N lines contain the values of the squares in the corresponding row, 2*N values per row. Those values are integers from range -1 000 000 to 1 000 000, inclusive. </p></section>
+<section data-kind="output"><p>In a single line of output, print the maximum score that Mirko can achieve.</p></section>
+</section>
+</article>

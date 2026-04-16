@@ -1,0 +1,34 @@
+<article data-problem-id="1155" data-locale="ko">
+<h1 data-kind="title">1155. 변형 하노이</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" height="88" src="./assets/1155/a27a4332-87f1-4e18-a7b9-6e404186ac83.jpg" width="278"/></p>
+<p>기존 하노이는 모든 학생이 알 것이라 판단하여 설명을 생략한다.</p>
+<p>우리는 하노이의 이동을 알파벳 두 글자로 표현할 수 있는데, 예를 들어 A번 폴에서 B번 폴로 가장 위에 있는 디스크를 옮기는 것을 AB라고 표현한다고 한다. 변형 하노이는 문제 조건에 만족하도록 옮기는 것이다. 즉, 자기 임의적으로 디스크를 옮길 수 없다. 디스크를 옮기는 조건은 아래와 같다.</p>
+<ul>
+<li>동일한 디스크를 연속으로 두 번 옮길 수 없다.</li>
+<li>총 옮길 수 있는 경우는 6가지(AB, AC, BA, BC, CA, CB)이고 이 여섯 가지의 옮기는 경우의 우선순위가 주어진다. 즉, 1번 조건을 만족하는 옮길 수 있는 경우가 두 가지 이상 존재하면 그 중 우선순위가 높은 것을 택해야 한다.</li>
+</ul>
+<p>문제는 위 조건에 따라 판을 옮길 때 모든 디스크를 B폴이나 C폴 중 한 폴로 모두 옮겼을 때 횟수가 몇 번인지 구하는 것이다. (위 조건을 만족하도록 옮기다 보면 항상 어느 폴로 모두 옮겨진다고 한다.)</p></section>
+<section data-kind="input"><p>첫 줄에는 디스크의 수 N(1 ≤ N ≤ 30)과 주어진다. 두 번째 줄에는 6개의 이동 경우에 대해 우선순위가 높은 것부터 차례대로 주어진다.</p></section>
+<section data-kind="output"><p>첫 줄에 이동횟수를 출력한다. 답은 10^18보다 작다고 가정한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+AB BA CA BC CB AC</pre>
+<pre data-kind="sample-output">5</pre>
+</div>
+</section>
+<section data-kind="hint"><p>1. 1번 디스크를 A-&gt;B로 옮긴다. 2. 2번 디스크를 A-&gt;C로 옮긴다. 3. 1번 디스크를 B-&gt;A로 옮긴다. 4. 2번 디스크를 C-&gt;B로 옮긴다. 5. 1번 디스크를 A-&gt;B로 옮기면 끝나게 된다.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 2007 H번</p><ul><li>문제를 번역한 사람: author5</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Hanoi Towers</h1>
+<section data-kind="description"><p>The “Hanoi Towers” puzzle consists of three pegs (that we will name A, B, and C) with n disks of diﬀerent diameters stacked onto the pegs. Initially all disks are stacked onto peg A with the smallest disk at the top and the largest one at the bottom, so that they form a conical shape on peg A.</p>
+<p><img alt="" src="./assets/1155/d8d90bf2-40a4-43b4-ae57-466d11d54293.png"/></p>
+<p>A valid move in the puzzle is moving one disk from the top of one (source) peg to the top of the other (destination) peg, with a constraint that a disk can be placed only onto an empty destination peg or onto a disk of a larger diameter. We denote a move with two capital letters — the ﬁrst letter denotes the source disk, and the second letter denotes the destination disk. For example, AB is a move from disk A to disk B.</p>
+<p>The puzzle is considered solved when all the disks are stacked onto either peg B (with pegs A and C empty) or onto peg C (with pegs A and B empty). We will solve this puzzle with the following algorithm.</p>
+<p>All six potential moves in the game (AB, AC, BA, BC, CA, and CB) are arranged into a list. The order of moves in this list deﬁnes our strategy. We always make the ﬁrst valid move from this list with an additional constraint that we never move the same disk twice in a row.</p>
+<p>It can be proven that this algorithm always solves the puzzle. Your problem is to ﬁnd the number of moves it takes for this algorithm to solve the puzzle using a given strategy.</p></section>
+<section data-kind="input"><p>The input ﬁle contains two lines. The ﬁrst line consists of a single integer number n (1 ≤ n ≤ 30) – the number of disks in the puzzle. The second line contains descriptions of six moves separated by spaces — the strategy that is used to solve the puzzle.</p></section>
+<section data-kind="output"><p>Write to the output ﬁle the number of moves it takes to solve the puzzle. This number will not exceed 10<sup>18</sup>.</p></section>
+</section>
+</article>

@@ -1,0 +1,124 @@
+<article data-problem-id="20988" data-locale="en">
+<h1 data-kind="title">20988. Dungeon 3</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There is a dungeon with N + 1 floors. There are M players in the dungeon. The floors are numbered from 1 to N + 1, starting from the entrance. The players are numbered from 1 to M.</p>
+<p>A player uses energy to move from a floor to the next floor. The amount of energy a player uses is A<sub>i</sub> if he moves from the floor i (1 ≤ i ≤ N) to the floor i + 1. As this is a one-way dungeon, the only possible moves between floors are from the floor i to the floor i + 1 for some i (1 ≤ i ≤ N).</p>
+<p>In each of the floors from the floor 1 to the floor N, inclusive, there is a fountain of recovery. At the fountain of recovery in the floor i (1 ≤ i ≤ N), a player can increase his energy by 1 paying B<sub>i</sub> coins. A player can use a fountain multiple times as long as he has needed coins. However, each player has a maximum value of his energy, and his energy cannot exceed that value even if he uses a fountain of recovery.</p>
+<p>Now the player j (1 ≤ j ≤ M) is in the floor S<sub>j</sub>. His current energy is 0. His maximum value of energy is U<sub>j</sub>. He wants to move to the floor T<sub>j</sub>. His energy cannot be smaller than 0 along the way. How many coins does he need?</p>
+<p>Write a program which, given the information of the dungeon and the players, determines whether it is possible for each player to move to the destination so that his energy does not become smaller than 0 along the way. If it is possible to move, the program should calculate the minimum number of coins he needs.</p></section>
+<section data-kind="input"><p>Read the following data from the standard input. Given values are all integers.</p>
+<pre>
+N M
+A<sub>1</sub> · · · A<sub>N</sub>
+B<sub>1</sub> · · · B<sub>N</sub>
+S<sub>1</sub> T<sub>1</sub> U<sub>1</sub>
+.
+.
+.
+S<sub>M</sub> T<sub>M</sub> U<sub>M</sub></pre></section>
+<section data-kind="output"><p>Write M lines to the standard output. The j-th line (1 ≤ j ≤ M) should contain the minimum number of coins the player j needs to move to the floor T<sub>j</sub>. If it is impossible for the player j to move to the floor T<sub>j</sub>, output −1 instead.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ N ≤ 200 000.</li>
+<li>1 ≤ M ≤ 200 000.</li>
+<li>1 ≤ A<sub>i</sub> ≤ 200 000 (1 ≤ i ≤ N).</li>
+<li>1 ≤ B<sub>i</sub> ≤ 200 000 (1 ≤ i ≤ N).</li>
+<li>1 ≤ S<sub>j</sub> &lt; T<sub>j</sub> ≤ N + 1 (1 ≤ j ≤ M).</li>
+<li>1 ≤ U<sub>j</sub> ≤ 100 000 000 (1 ≤ j ≤ M)</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 4
+3 4 1 1 4
+2 5 1 2 1
+1 6 3
+1 6 4
+3 5 1
+2 5 9
+</pre>
+<pre data-kind="sample-output">-1
+29
+3
+22
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10 10
+1 8 9 8 1 5 7 10 6 6
+10 10 2 8 10 3 9 8 3 7
+2 11 28
+5 11 28
+7 11 28
+1 11 18
+3 11 18
+8 11 18
+4 11 11
+6 11 11
+10 11 11
+9 11 5
+</pre>
+<pre data-kind="sample-output">208
+112
+179
+248
+158
+116
+234
+162
+42
+-1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">20 20
+2 3 2 11 4 6 9 15 17 14 8 17 3 12 20 4 19 8 4 5
+19 3 18 2 13 7 5 19 10 1 12 8 1 15 20 1 13 2 18 6
+12 15 67
+7 15 18
+16 17 14
+9 21 97
+1 19 43
+3 18 31
+16 20 70
+7 20 28
+1 16 61
+3 5 69
+9 10 15
+2 13 134
+11 19 23
+16 20 14
+5 21 16
+15 20 11
+7 11 54
+7 16 16
+13 17 10
+3 15 135
+</pre>
+<pre data-kind="sample-output">151
+591
+4
+284
+339
+517
+35
+581
+254
+58
+-1
+178
+519
+-1
+-1
+-1
+219
+-1
+-1
+214
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2020/2021 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

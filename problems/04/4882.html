@@ -1,0 +1,45 @@
+<article data-problem-id="4882" data-locale="ko">
+<h1 data-kind="title">4882. 정규형</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/4882/b25d62d9-d7e0-4f5d-9360-135c7e9dee95.png"/>모든 불리언 식은 Disjunctive Normal Form(DNF)나 Conjunctive Normal Form(CNF)로 나타낼 수 있다. DNF는 하나 또는 그 이상의 CNF식을 OR로 연결한 식이고, CNF는 DNF식을 AND로 연결한 식이다.</p>
+<p>AND/OR 트리는 DNF나 CNF 불리언 식을 트리와 같은 형태로 표현한 것이다. DNF나 CNF는 서로를 부분식으로 포함하기 때문에, 서브 트리의 레벨만 알면 그 서브 트리가 AND트리인지 OR트리인지를 알 수 있다.</p>
+<p>오른쪽 그림은 (A∨(B∧C))∧(D∨E)를 트리로 나타낸 것이다. 레벨 1(가장 위)과 3은 AND트리이다.</p>
+<p>AND/OR 트리가 주어졌을 때, 식을 계산하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 한 줄로 이루어져 있고, 32,000글자를 넘지 않는다.</p>
+<pre>
+(E<sub>1</sub> E<sub>2</sub> ... E<sub>n</sub>)</pre>
+<p>항상 n &gt; 0을 만족하고, E<sub>i</sub>가 T인 경우에는 true, F인 경우에는 false이다. 부분식도 이와 같은 형식으로 주어진다.</p>
+<p>가장 낮은 레벨에 있는 트리는 AND 트리이다. 입력의 마지막 줄에는 ()가 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 다음을 출력한다.</p>
+<pre>
+k. E</pre>
+<p>k는 테스트 케이스의 번호이고, E는 입력으로 주어진 식의 값 true 또는 false이다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">((F(TF))(TF))
+(TFT)
+((TFT)T)
+()
+</pre>
+<pre data-kind="sample-output">1. false
+2. false
+3. true
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2010 Arab Collegiate Programming Contest C번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>어색한 표현을 찾은 사람: yukariko</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Normalized Form</h1>
+<section data-kind="description"><p><img alt="" src="./assets/4882/b25d62d9-d7e0-4f5d-9360-135c7e9dee95.png"/>As you most probably know, any boolean expression can be expressed in either a disjunctive normal form or a conjunctive normal form. In a disjunctive normal form, a boolean expression is written as a disjunct (logical or) of one-or more sub-expressions where each of these sub-expressions is written in a conjunctive normal form. Similarly, an expression written in a conjunctive normal form is a conjunct (logical and) of sub-expressions each written in a disjunctive normal form.</p>
+<p>An AND/OR tree is a tree-like graphical-representation of boolean expressions written as either conjunctive- or disjunctive-normal form. Since the sub-expressions of a normalized form alternate in being either disjunctive or conjunctive forms, you’d expect the sub-trees on an AND/OR tree to alternate in being AND- or OR- trees depending on the sub-tree’s depth-level. The example on the right illustrates this observation for the boolean expression (A∨(B∧C))∧(D∨E) where the trees in the 1st (top-most) and 3rd levels are AND-trees.</p>
+<p>Write a program that evaluates a given and/or tree.</p></section>
+<section data-kind="input"><p>Your program will be tested on one or more test cases. Each test case is speciﬁed on exactly one line (which is no longer than 32,000 characters) of the form:</p>
+<pre>
+(E<sub>1</sub> E<sub>2</sub> ... E<sub>n</sub>)</pre>
+<p>where n &gt; 0 and E<sub>i</sub> is either T for true, F for false, or a sub-expression using the same format.</p>
+<p>The trees at the deepest level are AND-trees. The last test case is followed by a dummy line made of ().</p></section>
+<section data-kind="output"><p>For each test case, print the following line:</p>
+<pre>k. E</pre>
+<p>Where k is the test case number (starting at one,) and E is either true or false depending on the value of the expression in that test case.</p></section>
+</section>
+</article>

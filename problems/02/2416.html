@@ -1,0 +1,57 @@
+<article data-problem-id="2416" data-locale="ko">
+<h1 data-kind="title">2416. 문</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>수십년간 소프트웨어 엔지니어로 일해온 백승환은 이제 전혀 다른 일을 시작하기로 했다. 승환이는 여러 가지 일자리를 살펴보고 있었고, 승환이의 눈을 사로잡은 직업이 하나 있었으니… 그것은 양식업이었다.</p>
+<p>오늘은 승환이가 출근한 첫 날이다.</p>
+<p>승환이의 상사 규현이는 이미 승환이가 할 일을 정해놓았다. 승환이는 저수지 하나를 다른 것들로 부터 격리시켜야 한다.다음은 승환이가 생각한 방법이다.</p>
+<p>두 저수지는 여러개의 수로로 서로 연결되어 있다. 각 수로에는 두 개의 문이 있다. 두 문이 모두 열려있으면, 수로는 열려있는 것이고, 그렇지 않으면 닫혀있는 것이다. 문은 스위치로 작동한다 하나의 스위치는 여러개의 문을 작동시킬 수 있지만, 각각의 문은 오직 단 하나의 스위치로만 작동시킬 수 있다. 하나의 스위치로 어떤 수로의 두 문을 작동 시키는 것이나, 스위치가 작동시킬 수 있는 문이 없는 것도 가능하다</p>
+<p><img alt="" src="./assets/2416/c678f329-50ff-4722-b756-dffa08ed5bc1"/></p>
+<p>위의 그림은 3개의 수로와 2개의 스위치가 있는 예이다.</p>
+<p>스위치는 다음 두 가지 방법 중의 한 방법으로 문을 작동 시킨다.</p>
+<ul>
+<li>스위치가 켜져있으면, 문이 열려있고, 스위치가 꺼져있으면, 문이 닫혀있다.</li>
+<li>스위치가 켜져있으면, 문이 닫혀있고, 스위치가 꺼져있으면, 문이 열려있다.</li>
+</ul>
+<p>승환이는 스위치를 가지고 조금 놀다가, 지금까지 수십년간 일해온 프로그래밍 스킬을 여기에 적용시킬 수 있다는 사실을 알았다. 문과 스위치간의 연결 설정이 주어졌을 때, 모든 수로를 닫는 것이 가능한지 구하는 프로그램을 작성하시오. 만약, 가능하다면, 각 스위치가 켜져야하는지, 꺼져야하는지, 상태를 출력한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 수로의 개수 N (1 ≤ N ≤ 250,000)과 스위치의 개수 M (1 ≤ M ≤ 500,000)이 주어진다. 둘째 줄부터 N개의 줄에 각 수로의 정보가 주어진다. 수로의 정보는 4개의 숫자로 이루어져 있고, a, s<sub>a</sub>, b, s<sub>b</sub>라고 한다. a와 b (1 ≤ a, b ≤ m)은 연결되어 문을 작동시키는 스위치이다. s<sub>a</sub>와 s<sub>b</sub>는 0과 1 중의 하나이다. s<sub>i</sub>가 0이면, 스위치 i가 꺼져야 문이 닫히는 것이고, s<sub>i</sub>가 1이면, 스위치 i가 켜져야 문이 닫히는 것이다.</p></section>
+<section data-kind="output"><p>모든 수로를 닫는 것이 가능하면, m개의 줄에, 각 스위치가 꺼져야 하면 0을, 켜져야 하면 1을 출력한다. 여러 가지가 있으면, 아무거나 출력해도 된다.</p>
+<p>모든 수로를 닫는 것이 불가능하다면, IMPOSSIBLE을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2
+1 0 2 1
+1 0 2 0
+1 1 2 1
+</pre>
+<pre data-kind="sample-output">0
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 1
+1 0 1 0
+1 1 1 1
+</pre>
+<pre data-kind="sample-output">IMPOSSIBLE
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2008 2번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: leejseo</li><li>잘못된 데이터를 찾은 사람: WeissBlume</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Gates</h1>
+<section data-kind="description"><p>After many years of working as a software developer you have decided to try something entirely diﬀerent, and started looking at random job oﬀers. The one that really caught your eye was a job in ﬁsh farming (a form of aquaculture). ’Cool!’, you thought, and besides, ﬁsh are nice creatures. So you applied, got accepted, and today is your ﬁrst day at work.</p>
+<p>Your boss has already assigned you a task. You have to isolate one water reservoir from another. After looking at some schemes you’ve been given, here’s what you’ve ﬁgured out.</p>
+<p>The two water reservoirs are connected by several channels. Each channel has two gates. The channel is open when both gates are open, and is closed otherwise. The gates are controlled using switches. The same switch may operate several gates, but each gate is operated by exactly one switch. It is possible that both gates on a channel are controlled by the same switch and that a switch controls no gates.</p>
+<p><img alt="" src="./assets/2416/c678f329-50ff-4722-b756-dffa08ed5bc1"/></p>
+<p>The switch may operate the gate in one of two ways:</p>
+<ul>
+<li>the gate is open when the switch is on, and is closed when the switch is oﬀ,</li>
+<li>the gate is closed when the switch is on, and is open when the switch is oﬀ.</li>
+</ul>
+<p>After playing a bit with the switches you suddenly realize that your programming experience will come in very handy. Write a program that, given the conﬁguration of gates and switches, determines whether it is possible to close all channels, and if it is, then ﬁnds a state of every switch in one such valid conﬁguration.</p></section>
+<section data-kind="input"><p>The ﬁrst line of the standard input contains two integers n ( 1 ≤ n ≤ 250 000) and m ( 1 ≤ m ≤ 500 000), the number of channels and switches respectively. Switches are numbered from 1 to m. Additionally, in test cases worth at least 30% points, n will not exceed 40 and m will not exceed 20 .</p>
+<p>The following n lines describe channels, each channel is described by a separate line containing four integers: a, s<sub>a</sub>, b, s<sub>b</sub>. Numbers a and b represent switches (1 ≤ a, b ≤ m) that operate gates of this channel. Numbers s<sub>a</sub> and s<sub>b</sub> can be either 0 or 1 and correspond to the described operation modes: s<sub>i</sub> = 0 means that the gate is closed if and only if the switch i is oﬀ and s<sub>i</sub> = 1 means that the gate is closed if and only if the switch i is on.</p></section>
+<section data-kind="output"><p>If it is possible to close all the channels, the standard output should contain m lines. Line i should contain 0 , if switch i should be oﬀ, and 1 if switch i should be on. If there are many possible solutions, your program may output any of them.</p>
+<p>If it is impossible to close all channels, your program should output one line, containing a single word IMPOSSIBLE.</p></section>
+</section>
+</article>

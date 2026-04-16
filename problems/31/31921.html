@@ -1,0 +1,76 @@
+<article data-problem-id="31921" data-locale="en">
+<h1 data-kind="title">31921. Revenge</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Gigel has an undirected graph $G$ with $N$ nodes and $M$ edges with positive costs. After the mess Gigel got into at the Romanian National Olympiad in Informatics, Ninel, Gigel's little brother, stole all his edges. Gigel wants to get the edges back, but Ninel is going to make him go through some challenges.</p>
+<p>You are given an array of undirected edges $S$ of length $L$. Every edge has a regular cost, but it also has a <em>rejection cost</em> $r$. Gigel has to accomplish the following mission he got from Ninel: find the minimum cost of going from node $u$ to node $v$ using a subarray of edges of $S$. Gigel is given an interval $[a,b](a≤b)$ which determines the indices of the edges in $S$ he is allowed to use.</p>
+<p>Gigel is initially in node $x$ and he iterates over the edges $S_a,S_{a+1},\dots ,S_b$. At each step:</p>
+<ul>
+<li>He chooses to use the current edge $(x,y)$ if he currently is in node $x$ to move to node $y$ (or the other way around, if he's in node $y$ to move to node $x$). The travelling cost is increased by the cost of the edge $(x,y)$.</li>
+<li>He rejects the current edge and doesn't move from his current node. The travelling cost is increased by the rejection cost of the edge.</li>
+</ul>
+<p>You know the number of nodes $N$, the array of edges $S$ and $Q$ missions Gigel needs to accomplish.</p>
+<p>The array $S$ consists of tuples of the form:</p>
+<ul>
+<li>$&lt;x,y,c,r&gt;$, representing an edge $(x,y)$ with cost $c$ and rejection cost $r$</li>
+</ul>
+<p>The $Q$ missions are tuples of the form:</p>
+<ul>
+<li>$&lt;u,v,a,b&gt;$: Gigel is initially in node $u$ and has to move to node $v$, using the edges with indices between $a$ and $b$.</li>
+</ul>
+<p>Find the minimum cost for each mission. If Gigel cannot reach node $v$ output $-1$.</p></section>
+<section data-kind="input"><p>The first line contains three integers $N$, $L$ and $Q$.</p>
+<p>The next $L$ lines contain four integers $x,y,c,r$ corresponding to the edges in $S$.</p>
+<p>The next $Q$ lines contain four integers $u,v,a,b$ corresponding to Gigel's missions.</p></section>
+<section data-kind="output"><p>Print $Q$ lines, each containing the answer for one of Gigel's missions, in the given order.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2≤N≤30$</li>
+<li>$1≤L≤3 \times 10^4$</li>
+<li>$1≤Q≤3 \times 10^5$</li>
+<li>$0≤c,r≤10^4$</li>
+<li>$1≤x,y,u,v≤N$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5 3
+1 4 4 5
+4 1 6 1
+2 1 2 9
+2 5 1 0
+1 5 2 5
+2 2 2 4
+5 4 5 5
+1 5 2 5
+</pre>
+<pre data-kind="sample-output">10
+-1
+9
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 8 6
+2 4 5 8
+2 4 4 8
+2 3 6 4
+1 4 5 0
+2 4 10 10
+1 3 5 2
+3 2 2 9
+3 4 1 1
+3 2 1 5
+3 1 2 2
+1 1 1 7
+2 3 2 4
+3 3 1 7
+1 2 2 5
+</pre>
+<pre data-kind="sample-output">32
+-1
+41
+14
+36
+27
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Romanian IOI Selection &gt; Romanian IOI 2017 Selection #3 3번</p></section>
+</article>

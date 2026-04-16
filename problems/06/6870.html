@@ -1,0 +1,60 @@
+<article data-problem-id="6870" data-locale="en">
+<h1 data-kind="title">6870. Paint by Numbers</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Years ago, there was a really bad craft/hobby called paint-by-numbers: you were given a line drawing, with numbers in each enclosed region, and the number corresponded to a particular colour. An example is shown below:</p>
+<p><img alt="" src="https://upload.acmicpc.net/e31767cc-18b9-4c09-be74-1da336ff5f9f/-/preview/"/></p>
+<p>The problem you have to solve is much more linear, in a way.</p>
+<p>You will be given an $n \times m$ grid $(1 \le n, m \le 32)$ which you will "colour" in with either a dot (<code>.</code>) or a star (<code>*</code>).</p>
+<p>Of course, the grid will not be specified in the usual paint-by-numbers way, since this would be too easy.</p>
+<p>Instead, you will have to infer which cells are blank and which contain a star. The only information you will be given are a collection of $n+m$ sequences of numbers, one sequence for each row and column. The sequence will indicate the size of each continuous block of stars. There must be at least one dot between two consecutive blocks of stars.</p>
+<p>An example is shown below (which is supposed to look fish-like):</p>
+<p><img alt="" src="./assets/6870/3aa50c7a-9614-4b64-ace5-ba78bfba8afe"/></p>
+<p>You may notice that some paint-by-number patterns are not uniquely solvable. For this problem, you may assume that any solution which satisfies the specification is correct.</p></section>
+<section data-kind="input"><p>Input consists of a total of $n+m+2$ lines.</p>
+<p>The first line of the test case consists of an integer $n$ $(1 \le n \le 32)$, the number of rows. The second line consists of an integer $m$ $(1 \le m \le 32)$, the number of columns.</p>
+<p>On the next $n$ lines, there will be sequences which describe each of the $n$ rows (from top to bottom). Each line will contain some positive integers, with a space between adjacent integers, and the sequence will end with the integer $0$.</p>
+<p>The next $m$ lines describe the $m$ columns (from left to right), in the same format as the rows are specified.</p></section>
+<section data-kind="output"><p>Output consists of $n$ lines, each line composed of $m$ characters, where each character is either a dot (<code>.</code>) or a star (<code>*</code>).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+7
+2 2 0
+5 0
+5 0
+2 2 0
+1 1 0
+1 1 0
+2 0
+2 0
+4 0
+4 0
+2 0
+</pre>
+<pre data-kind="sample-output">**..**.
+..*****
+..*****
+**..**.
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+4
+2 1 0
+3 0
+3 0
+1 1 0
+4 0
+3 0
+3 0
+1 0
+</pre>
+<pre data-kind="sample-output">**.*
+***.
+***.
+*.*.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2006 &gt; CCO 2006 6번</p></section>
+</article>

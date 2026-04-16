@@ -1,0 +1,27 @@
+<article data-problem-id="29912" data-locale="en">
+<h1 data-kind="title">29912. Deducing relationships</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Let's consider equalities and inequalities between the numbers $a$, $b$, and $c$. The relationships between the numbers can be expressed as a $3 \times 3$ table, with two characters for each pair $(x, y)$ denoting their relationship as '<code>&lt;&lt;</code>', '<code>≤</code>', '<code>==</code>', '<code>&gt;=</code>', '<code>&gt;&gt;</code>' ($x &lt; y$, $x \le y$, $x = y$, $x \ge y$, $x &gt; y$, respectively), or '<code>??</code>' (if the relationship is not known and can't be deduced from the known ones).</p>
+<p>The input contains two known equalities or inequalities and the program must fill the table with the strongest relationships that can be deduced from the input. This means that if it is possible to deduce that $x &lt; y$ then the program must output '<code>&lt;&lt;</code>' in the corresponding cell of the table, and not '<code>≤</code>', even though $x \le y$ also holds.</p></section>
+<section data-kind="input"><p>The two lines of input each contain one relationship (equality or inequality).</p></section>
+<section data-kind="output"><p>The output should contain exactly three lines of the table, where each cell of the table contains the strongest possible relationship that can be deduced, with the cells on each line spearated by spaces, or the message '<code>VASTUOLU</code>', denoting a contradiction in the input.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">a&lt;=b
+b&lt;&lt;c
+</pre>
+<pre data-kind="sample-output">== &lt;= &lt;&lt;
+&gt;= == &lt;&lt;
+&gt;&gt; &gt;&gt; ==
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">a&lt;&lt;b
+b&lt;=a
+</pre>
+<pre data-kind="sample-output">VASTUOLU
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2019-20 &gt; Open Competition 2번</p></section>
+</article>

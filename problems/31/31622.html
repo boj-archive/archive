@@ -1,0 +1,101 @@
+<article data-problem-id="31622" data-locale="ja">
+<h1 data-kind="title">31622. 高速道路の通行料金 (Highway Tolls)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOI 王国は N 個の都市からなる王国であり，これらの都市には 1 から N までの番号が付けられている． JOI 王国には，これらの都市を結ぶ<strong>一方通行</strong>の高速道路が M 本あり，1 から M までの番号が付けられている． 高速道路 i (1 ≦ i ≦ M) を通ると都市 A<sub>i</sub> から都市 B<sub>i</sub> に移動することができ，通行にかかる時間は L<sub>i</sub> である．</p>
+<p>それぞれの高速道路を通るたびに，通行料金が発生する． 高速道路 i の通行料金は最も安い時で C<sub>i</sub> だが，JOI 王国の労働者は皆時間外労働を嫌うため，ある基準となる時刻 0 から離れれば離れるほど通行料金が増えてしまう． 具体的には，都市 A<sub>i</sub> を時刻 t に出発して高速道路 i を通行した場合，通行料金は定数 K を用いて C<sub>i</sub> + K × |t| と表される． ただし，|t| は t の絶対値を表す．</p>
+<p>都市 1 に住んでいるあなたは，友達の住む都市 N へ出かける計画を立てている． あなたは高速道路を通って都市 1 から都市 N まで移動したいので，まずはそれが可能かどうか確かめ，可能ならば通行料金の総和が最小でいくらになるかも求めたい． ただし，移動経路や各都市を出発するタイミングは自由に決めることができる． 特に，都市 1 を負の時刻に出発したり，高速道路を通行せずどこかの都市に留まっている時間があったりしてもよい．</p>
+<p>高速道路の情報および定数 K が与えられたとき，高速道路を通って都市 1 から都市 N まで移動することが可能かどうか判定し， 可能な場合は通行料金の総和の最小値を求めるプログラムを作成せよ．</p>
+<p>なお，この問題の制約の下では，高速道路を通って都市 1 から都市 N まで移動することが可能な場合，通行料金の総和の最小値は必ず整数になることが証明できる．</p></section>
+<section data-kind="input"><p>入力は以下の形式で与えられる．</p>
+<pre>
+N   M   K
+A<sub>1</sub>   B<sub>1</sub>   L<sub>1</sub>   C<sub>1</sub>
+A<sub>2</sub>   B<sub>2</sub>   L<sub>2</sub>   C<sub>2</sub>
+︙
+A<sub>M</sub>   B<sub>M</sub>   L<sub>M</sub>   C<sub>M</sub></pre></section>
+<section data-kind="output"><p>高速道路を通って都市 1 から都市 N まで移動することが不可能な場合は，<code>-1</code> を出力せよ． 可能な場合は，通行料金の総和の最小値を表す整数を 1 行で出力せよ．</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≦ N ≦ 4 000．</li>
+<li>1 ≦ M ≦ 8 000．</li>
+<li>0 ≦ K ≦ 100 000．</li>
+<li>1 ≦ A<sub>i</sub> ≦ N (1 ≦ i ≦ M)．</li>
+<li>1 ≦ B<sub>i</sub> ≦ N (1 ≦ i ≦ M)．</li>
+<li>A<sub>i</sub> ≠ B<sub>i</sub> (1 ≦ i ≦ M)．</li>
+<li>1 ≦ L<sub>i</sub> ≦ 1 000 000 (1 ≦ i ≦ M)．</li>
+<li>0 ≦ C<sub>i</sub> ≦ 10<sup>9</sup> (1 ≦ i ≦ M)．</li>
+<li>入力される値はすべて整数である．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 4 2
+1 2 3 2
+1 3 1 10
+2 3 1 4
+3 4 5 3
+</pre>
+<pre data-kind="sample-output">15
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 4 0
+1 2 3 2
+1 3 1 10
+2 3 1 4
+3 4 5 3
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 1 10
+2 1 4 7
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4 3 5
+1 2 3 1
+2 3 1 10
+3 4 7 6
+</pre>
+<pre data-kind="sample-output">37
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">8 8 2
+1 2 1 5
+5 6 3 1
+2 4 10 18
+3 5 3 1
+1 3 4 2
+5 6 2 2
+2 5 2 3
+6 8 1 1
+</pre>
+<pre data-kind="sample-output">25
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">6 10 100000
+4 2 212037 752027141
+2 5 667097 1571491
+2 1 769275 576006950
+1 2 711969 526189398
+5 3 733555 206320177
+3 4 364807 802102091
+1 4 467240 183184247
+3 5 44994 15991843
+5 3 613192 782356546
+4 6 832593 639529758
+</pre>
+<pre data-kind="sample-output">47546714005
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2023/2024 예선 2 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

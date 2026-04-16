@@ -1,0 +1,47 @@
+<article data-problem-id="25572" data-locale="en">
+<h1 data-kind="title">25572. Hangman 2</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>John likes to play Hangman, the word guessing game. Today, however, he got really mad at the game. He arrived at the configuration <code>spi_e</code>, where finding the solution requires pure luck (solutions include <code>spice</code>, <code>spike</code>, <code>spine</code> and <code>spire</code>).</p>
+<p>John is frustrated and argues that some words should never be chosen initially, namely words that differ from other words by <strong>at most two leers</strong>.</p>
+<p>Given a list of N distinct words, all of length K, print in alphabetical order those words from which no other word can be obtained by substituting <strong>at most two leers</strong>.</p>
+<p>Unlike classic Hangman, in this problem when John guesses a letter only one instance of the letter is revealed. For example, <code>spi_e</code> could hypothetically resolve to <code>spise</code>, whereas in classic Hangman guessing <code>s</code> would reveal both <code>s</code>'s, so <code>spi_e</code> would be an invalid configuration.</p></section>
+<section data-kind="input"><p>The first line contains an integer T, the number of tests. The T tests follow. Each of them has the following structure:</p>
+<ul>
+<li>The first line contains two integer numbers N and K.</li>
+<li>Each of the following N lines contains a word of K small English letters.</li>
+</ul></section>
+<section data-kind="output"><p>For each of the T tests print one line with the following structure:</p>
+<ul>
+<li>A sequence of N characters: the i<sup>th</sup> character is <code>1</code> if the i<sup>th</sup> word can be obtained by substituting <strong>at most two letters</strong> from another or <code>0</code> if not and can be played in the game.</li>
+</ul></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ T ≤ 10</li>
+<li>1 ≤ N ⋅ K ≤ 4.5 ⋅ 10<sup>4</sup></li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+7 5
+spike
+speed
+choir
+spine
+chair
+chore
+spire
+</pre>
+<pre data-kind="sample-output">1011111
+</pre>
+</div>
+</section>
+<section data-kind="hint"><ul>
+<li><code>spi_e</code> could lead to <code>spike</code>, <code>spine</code> and <code>spire</code></li>
+<li><code>ch_ir</code> could lead to <code>chair</code> and <code>choir</code></li>
+<li><code>cho__</code> could lead to <code>choir</code> and <code>chore</code></li>
+</ul>
+<p>The only word that can be used in the game is: <code>speed</code>.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Romanian Master of Informatics &gt; Romanian Master of Informatics 2017 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

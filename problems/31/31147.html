@@ -1,0 +1,45 @@
+<article data-problem-id="31147" data-locale="en">
+<h1 data-kind="title">31147. New Queries On Segment Deluxe</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You know those problems where you are given an array of length roughly $10^5$ and you have to process roughly $10^5$ queries about something on a segment? Yes, this is one of those problems. And it should be persistent, because why not.</p>
+<p>Consider $k \times n$ matrix $A$ (with $k$ rows and $n$ columns). For a given matrix we can construct the array $B$ as follows: $B_{j} = \sum_{i=1}^{k} A_{ij}$.</p>
+<p>There will be up to $q+1$ versions of the matrix. The $j$-th element in $i$-th row of $t$-th version of $A$ is denoted as $A_{ij}^{(t)}$. The $j$-th element of the array $B$ corresponding to $t$-th version of $A$ is denoted as $B_{j}^{(t)}$.</p>
+<p>You are given the $0$-th version of the matrix $A$. You have to process $q$ queries of 3 types:</p>
+<ul>
+<li><code>1 t p l r x</code> : add $x$ to $A_{pi}^{(t)}$ for $l \le i \le r$, thus creating a new version of the matrix</li>
+<li><code>2 t p l r y</code> : set $A_{pi}^{(t)}$ to be equal to $y$ for $l \le i \le r$, thus creating a new version of the matrix</li>
+<li><code>3 t l r</code> : print $\min_{i=l}^{r} B_{i}^{(t)}$</li>
+</ul>
+<p>The version of the matrix $A$ created after the $i$-th query will be called the $i$-th version. Thus version numbers can be from $0$ to $q$ inclusive, but some of the integers from $0$ to $q$ may not have the correspondent version.</p></section>
+<section data-kind="input"><p>The first line of input contains 3 integers $k$, $n$, $q$ ($1 \le k \le 4$, $1 \le n \le 250\,000$, $1 \le q \le 20\,000$) --- the dimensions of the matrix and the number of queries respectively.</p>
+<p>The $i$-th of the next $k$ lines contains $n$ integers $A_{i1}^{(0)}, A_{i2}^{(0)}, \ldots, A_{in}^{(0)}$ ($|A_{ij}^{(0)}| \le 10^{8}$).</p>
+<p>The next $q$ lines describe the queries in the format explained earlier. It is guaranteed that $t$ refers to a valid already existing version of the matrix, $1 \le p \le k$, $1 \le l \le r \le n$, $|x| \le 10^{4}$, $|y| \le 10^{8}$.</p>
+<p>It is guaranteed that there exists at least one query of type $3$.</p></section>
+<section data-kind="output"><p>Print the answers to the queries of type $3$ in the order in which the queries were given, on separate lines.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 5 8
+1 2 3 4 5
+10 8 6 4 2
+3 0 2 5
+2 0 2 1 5 0
+3 2 2 5
+1 0 1 3 5 5
+3 4 2 5
+1 2 2 1 3 2
+3 0 2 5
+3 6 2 5
+</pre>
+<pre data-kind="sample-output">7
+2
+10
+7
+4
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Here is how the versions of the matrix will look like:</p>
+<p><img alt="" src="./assets/31147/e9b6d01a-5d0b-411f-8017-6b8adf7a8b47"/></p>
+<p>The number in a circle is the version, the numbers in rhombuses are queries of type $3$.</p></section>
+<section data-kind="source"><p>Contest &gt; Open Cup &gt; 2021/2022 Season &gt; Stage 7: Grand Prix of Southeastern Europe B번</p><p>ICPC &gt; Regionals &gt; Europe &gt; Southeastern European Regional Contest &gt; SEERC 2021 B번</p></section>
+</article>

@@ -1,0 +1,46 @@
+<article data-problem-id="24640" data-locale="en">
+<h1 data-kind="title">24640. Clean Up!</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Once Charlie decided to start a new life by deleting all files in his Downloads directory. It's easy to do that using <code>bash</code> shell! It has two useful features: the "<code>rm</code>" command, which removes all files given as arguments, and patterns, which are replaced with the list of files matching them before executing the command.</p>
+<p>Charlie ran "<code>rm *</code>", but received an "<code>Argument list too long</code>" response. Unfortunately, after <code>bash</code> replaced "<code>*</code>" with the names of all files in the Downloads directory, it failed to run the command because it had too many arguments.</p>
+<p>After some experiments, Charlie realized he can execute "<code>rm abc*</code>" to delete all files with names starting with "<code>abc</code>" if there are at most $k$ such files. If more than $k$ files match this pattern, none of them will be deleted. Of course, he can replace "<code>abc</code>" with any string.</p>
+<p>Help Charlie to find the smallest number of "<code>rm</code>" commands needed to delete all files. Assume that he can only use the "<code>rm</code>" command as "<code>rm &lt;prefix&gt;*</code>", where <code>&lt;prefix&gt;</code> consists of lowercase English letters (and can be empty). </p></section>
+<section data-kind="input"><p>The first line contains two integers $n$ and $k$ --- the number of files to delete, and the maximum number of files that can be deleted by one "<code>rm</code>" command ($1 \le n, k \le 3 \cdot 10^5$).</p>
+<p>Each of the next $n$ lines contains a single string, denoting a file name. All file names are distinct, non-empty, and consist of lowercase English letters. The total length of all file names doesn't exceed $3 \cdot 10^5$.</p></section>
+<section data-kind="output"><p>Print a single integer --- the smallest number of "<code>rm</code>" commands needed to delete all files.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 2
+a
+abc
+abd
+b
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 2
+d
+c
+ab
+a
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 3
+please
+remove
+all
+these
+files
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first example test, Charlie can execute "<code>rm ab*</code>" to delete files "<code>abc</code>" and "<code>abd</code>", and then execute "<code>rm *</code>" to delete files "<code>a</code>" and "<code>b</code>". Note that he can't just run "<code>rm *</code>" immediately, because initially all four files match an empty prefix.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; ICPC 2021-2022 North-Western Russia Regional Contest C번</p></section>
+</article>

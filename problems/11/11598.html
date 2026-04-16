@@ -1,0 +1,58 @@
+<article data-problem-id="11598" data-locale="en">
+<h1 data-kind="title">11598. Falling Blocks</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/11598/0665c7d4-8d1c-45ca-83c6-953ea1fd44b8.png"/></p>
+<p>FallingBlocks is a Tetris-like arcade game, played on a board with 3 columns and 10 rows according to the following rules. A known, indefinitely repeating sequence of pentominoes (simply called pieces) fall down from the top of the board, one at a time. The 8 pieces and their labels are shown above.</p>
+<p>The pieces can be rotated freely (by 0, 90, 180 or 270 degrees), but they cannot flipped.</p>
+<p>The rules are similar to that of Tetris. The newly introduced piece falls from the top of the board as far as possible until it hits the bottom of the board or an existing block in the board. Then, any rows that are completely full are removed and rows above are moved down, with no further change in the rows themselves.</p>
+<p>To illustrate this, consider an empty board, on which an <code>R</code> piece, followed by a <code>Z</code> piece, falls. If we drop the <code>R</code> piece without rotating, we end up with first board shown above. Dropping a rotated <code>Z</code> piece on top of it causes two rows to fill. These rows are removed, and the rows above are pushed downward. The final situation is as shown in the rightmost picture. The final position has a “hanging block;” this block does not fall any further at this point.</p>
+<p>Unlike Tetris, the top three rows of the board must be completely empty in order to place a piece, i.e., if any of the top three rows is not empty after removing all rows that are full, the game is over.</p>
+<p>The score is solely based on the number of pieces played on the board before the game is over. Given the sequence of pieces that repeats indefinitely, determine the maximum number of pieces that can be played.</p>
+<p>Below are some example sequences of pieces, followed by explanation.</p>
+<ul>
+<li><code>X</code>: Every drop of an <code>X</code> piece leaves two rows filled that cannot be removed by additional <code>X</code> pieces. After placing four pieces, we have eight non-empty rows left, so the next <code>X</code> piece cannot be placed. So the result is 4.</li>
+<li><code>XXXXR</code>: The <code>R</code> piece could be rotated to not overlap the square left in the highest non-empty row, but our rule is that the top three rows must be completely empty to place any piece. So the result is 4.</li>
+<li><code>VZV</code>: Two <code>V</code> pieces and a <code>Z</code> piece can be placed to clear the board, so this game can go on forever.</li>
+</ul></section>
+<section data-kind="input"><p>The input consists of a single line that contains a single string, representing the sequence of pentominoes. The input sequence contains between 1 and 20 characters.</p></section>
+<section data-kind="output"><p>Print, on a single line, the maximum number of pieces that can be played until no more piece can be placed on the board. If the game can continue indefinitely, print forever.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">T
+</pre>
+<pre data-kind="sample-output">forever
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">W
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">VZ
+</pre>
+<pre data-kind="sample-output">25
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">VR
+</pre>
+<pre data-kind="sample-output">forever
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">VVTRX
+</pre>
+<pre data-kind="sample-output">130
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">XSVTVT
+</pre>
+<pre data-kind="sample-output">forever
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Pacific Northwest Regional &gt; 2015 Pacific Northwest Region Programming Contest &gt; Division 1 F번</p></section>
+</article>

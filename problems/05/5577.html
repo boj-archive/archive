@@ -1,0 +1,62 @@
+<article data-problem-id="5577" data-locale="ko">
+<h1 data-kind="title">5577. RBY팡!</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>세로로 N개의 공이 붙어있으며, 각 공의 색은 R(빨강), B(파랑), Y(노랑) 중 하나이다. 플레이어는 한 공의 색을 다른 색으로 바꿀 수 있다. 이러한 변환을 거쳐 동일한 색의 공이 4개 이상 연속되면 그 공들은 팡!하고 터진다. 이 공들이 팡!하고 터지고 난 뒤에는 공들이 위아래로 붙어 다시 연속된 세로열을 유지하며, 팡!하고 터진 후 붙으면서 다시 동일한 색의 공이 4개 이상 연속되면 연쇄적으로 팡!하고 터진다. 이 게임의 목적은 소멸하지 않고 남아있는 공의 수를 최소화하는 것이다. 단, 게임 시작시의 초기 상태에서 동일한 색의 공이 4개 이상 연속된 부분이 없다는 것은 보장된다.</p>
+<p>예를 들어, 아래 그림의 왼쪽 상태에서 위에서 6번째 공의 색을 노랑에서 파랑으로 변경하면 파랑공 5개가 연속되므로 팡!하고 터진다. 이후 빨강공 4개가 연쇄적으로 팡!하고 터지므로 3개의 공이 소멸하지 않고 남게된다.</p>
+<p><img alt="" src="./assets/5577/a31c1a46-db64-4854-8ece-01e9e11ddd69.png"/></p>
+<p>초기 상태에서 N개의 공의 색이 주어졌을 때, 1개 공의 색만 변경하여 연쇄적인 팡! 후에 남아있는 공의 최솟값 M을 구해보자.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 공의 수 N(1 ≦ N ≦ 10000)이 주어진다.</p>
+<p>이어지는 N개의 줄에 공의 색에 대한 정보가 연속적으로 주어진다.</p>
+<p>공의 색은 1, 2, 3 중 하나로 주어지며, 1은 빨강, 2는 파랑, 3은 노랑을 나타낸다.</p></section>
+<section data-kind="output"><p>소멸하지 않고 남아있는 공의 최솟값 M을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">12
+3
+2
+1
+1
+2
+3
+2
+2
+2
+1
+1
+3
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">12
+3
+2
+1
+1
+2
+3
+2
+1
+3
+2
+1
+3
+</pre>
+<pre data-kind="sample-output">12
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2008/2009 예선 3번</p><ul><li>문제를 번역한 사람: waylight3</li><li>문제의 오타를 찾은 사람: neo_alban</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">連鎖</h1>
+<section data-kind="description"><p>次のようなゲームがある．</p>
+<p>あるキャラクターが縦 1 列に N 個並んでいる． これらのキャラクターの色は赤，青，黄のいずれかであり， 初期状態で同じ色のキャラクターが4つ以上連続して並んでいることはない． プレーヤーは，ある位置のキャラクターを選び他の色に変更することができる． この操作により同じ色のキャラクターが4つ以上連続して並ぶとそれらのキャラクターは消滅する． キャラクターが消滅することにより新たに同じ色のキャラクターが4つ以上連続して並ぶとそれらのキャラクターも消滅し，同じ色のキャラクターが4つ以上連続して並んでいる箇所がなくなるまでこの連鎖は続く． このゲームの目的は， 消滅しないで残っているキャラクター数をなるべく少なくすることである．</p>
+<p>例えば， 下図の左端の状態で， 上から6番目のキャラクターの色を黄色から青に変更すると， 青のキャラクターが5つ連続するので消滅し， 最終的に3つのキャラクターが消滅せずに残る．</p>
+<p><img alt="" src="./assets/5577/a31c1a46-db64-4854-8ece-01e9e11ddd69.png"/></p>
+<p>初期状態における N 個のキャラクターの色の並びが与えられたとき， 1箇所だけキャラクターの色を変更した場合の， 消滅しないで残っているキャラクター数の最小値 M を求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>1行目はキャラクター数 N (1 ≦ N ≦ 10000) だけからなる． 続く N 行には 1, 2, 3 のいずれか1つの整数が書かれており， i + 1 行目 (1 ≦ i ≦ N) は初期状態における上から i 番目のキャラクターの色を表す（1 は赤を，2 は青を，3は黄を表す）．</p></section>
+<section data-kind="output"><p>消滅しないで残っているキャラクター数の最小値 M を出力せよ．</p></section>
+</section>
+</article>

@@ -1,0 +1,42 @@
+<article data-problem-id="32822" data-locale="ko">
+<h1 data-kind="title">32822. 행렬 게임</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>훈과 찬은 행렬 게임을 하고 있다. 두 사람은 각각 $N \times N$ 행렬 $A = (a_{ij})$와 $B = (b_{ij})$를 가지고 있다. 게임은 $M$개 라운드로 구성되고, 각 라운드에서 훈과 찬은 동시에 각각 숫자 $\alpha$와 $\beta$를 부른다. 여기서, $\alpha$와 $\beta$는 $1$과 $N$사이의 정수이다. 그러면 훈과 찬은 각각 $a_{\alpha \beta}$와 $b_{\alpha \beta}$의 점수를 얻는다.</p>
+<p>전날 밤 꿈에서, 훈은 찬이 게임의 각 라운드에서 부를 $M$개 숫자 $\beta_1 , \beta_2 , \dots , \beta_M$를 보았다. 따라서 훈은 Diff 가 최대가 되는 $M$개 숫자 $\alpha_1 , \alpha_2 , \dots , \alpha_M$을 선택할 수 있다. 여기서, Diff 는 $\sum_{k=1}^M{\left| a_{\alpha_k \beta_k} - b_{\alpha_k \beta_k} \right|}$로 정의하고, 이것은 둘의 각 라운드 점수의 절대값 차이의 총 합이다.</p>
+<p>각 라운드에서 찬이 부르는 $M$개 숫자가 주어지면, 훈이 Diff 를 최대화하는 $M$개 숫자들을 선택할때, Diff 의 최대값을 출력하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 표준 입력을 사용한다. 첫 번째 줄에 두 정수 $N$과 $M$ ($1 ≤ N ≤ 1\,000$, $1 ≤ M ≤ 1\,000\,000$)이주어진다. 여기서, $N$은 훈과 찬이 게임에서 가지고 있는 행렬의 크기이고 $M$은 게임의 라운드개수이다. 다음 이어지는 $N$개 줄의 $i$번째 줄에는 훈의 행렬의 $i$번째 행의 값들을 나타내는 $N$개 정수가 주어진다. 다음 이어지는 $N$개 줄의 $i$번째 줄에는 찬의 행렬의 $i$번째 행의 값들을 나타내는 $N$개 정수가 주어진다. 이 행렬들의 값은 $0$ 과 $1\,000$ 사이의 정수이다. 다음 줄에는 찬이 각 라운드에서 부르는 $1$ 과 $N$ 사이의 $M$개 정수가 주어진다.</p></section>
+<section data-kind="output"><p>출력은 표준 출력을 사용한다. 훈이 Diff 를 최대화하는 $M$개 숫자를 선택할 때, Diff 의 최대값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 2
+1 2
+0 1
+3 1
+2 1
+2 1
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 3
+5 0
+2 6
+3 3
+3 2
+1 1 2
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Seoul Nationalwide Internet Competition 2024 E번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Matrix Game</h1>
+<section data-kind="description"><p>Hoon and Chan are playing a matrix game. Each of both has $N \times N$ matrices $A = (a_{ij})$ and $B = (b_{ij})$, respectively. The game is composed of $M$ rounds and in each round, Hoon and Chan simultaneously call the numbers $\alpha$ and $\beta$, respectively, which are integers between $1$ and $N$. Then Hoon and Chan obtain the points of $a_{\alpha \beta}$ and $b_{\alpha \beta}$, respectively.</p>
+<p>In the last night’s dream, Hoon looked at $M$ numbers $\beta_1 , \beta_2 , \dots , \beta_M$ which Chan will call in the rounds of game. Thus Hoon may select $M$ numbers $\alpha_1 , \alpha_2 , \dots , \alpha_M$ to maximize the term Diff, where Diff is defined as $\sum_{k=1}^M{\left| a_{\alpha_k \beta_k} - b_{\alpha_k \beta_k} \right|}$, that is, the total sum of absolute differences of their points.</p>
+<p>Given $M$ numbers which Chan calls in the rounds, write a program to output the maximum value of Diff when Hoon chooses $M$ numbers to maximize it.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input starts with a line containing two integers, $N$ and $M$ ($1 ≤ N ≤ 1\,000$, $1 ≤ M ≤ 1\,000\,000$), where $N$ is the size of both matrices which Hoon and Chan have in the game and $M$ is the number of rounds of the game. In the following $N$ lines, the $i$-th line contains $N$ integers to represent the values on the $i$-th row of Hoon’s matrix. In the following $N$ lines, the $i$-th line contains $N$ integers to represent the values on the $i$-th row of Chan’s matrix. The values of both matrices are between $0$ and $1\,000$. The next line contains $M$ integers between $1$ and $N$ that Chan calls in the rounds of the game.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line. The line should contain the maximum value when Hoon selects $M$ numbers such that Diff is maximized.</p></section>
+</section>
+</article>

@@ -1,0 +1,51 @@
+<article data-problem-id="4518" data-locale="en">
+<h1 data-kind="title">4518. Frenemies</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You may have heard the expression "the enemy of my enemy is my friend". By extension, then, "the enemy of my enemy of my enemy is my enemy", and so on. Given a set of relationships, you wish to determine how much of a friend or enemy people are, represented by a "total relationship score".</p></section>
+<section data-kind="input"><p>Input to this problem will begin with a line containing a single integer <em>N</em> (1 ≤ <em>N</em> ≤ 100) indicating the number of data sets. Each data set will consist of a series of lines.</p>
+<ol>
+<li>The first line will contain a single integer <em>P</em> (1 ≤ <em>P</em> ≤ 9) specifying the number of people in this data set.</li>
+<li>The next <em>P</em> lines will contain a relationship matrix that describes <em>direct</em> relationships between each person in the format "<em>Name</em> <em>R<sub>1</sub></em> <em>R<sub>2</sub></em> ... <em>R<sub>X</sub></em> ... <em>R<sub>P</sub></em>", with <em>Name</em> being a unique name for a person consisting of up to twenty contiguous alphanumeric characters and <em>R<sub>X</sub></em> indicating the relationship that exists between this person and person <em>X</em>, with "<code>F</code>" representing a friend, an "<code>E</code>" representing an enemy, and "<code>N</code>" representing a neutral relationship. For example, if a line contained "<code>Bob F E N</code>", this would indicate that Bob is friends with the person on the first line of the relationship matrix, enemies with the person on the second line of the relationship matrix, and has a neutral relationship with the person on the third line of the relationship matrix. Note that a person will always have a neutral relationship with themselves and that relationships are bi-directional (e.g., if Bob is a friend with George, then George is a friend with Bob).</li>
+<li>The last line in the data set will contain a single name for which the total relationship scores between that person and every other person are to be computed.</li>
+</ol></section>
+<section data-kind="output"><p>For each data set, print a single line containing the total relationship scores between the name given in the final line of the data set and every other person in the data set, with each score separated by a single space and in the same order that the names appear in the input. The total relationship score between two people is the sum total of <em>all</em> the relationship scores of direct <em>and</em> indirect relationships between them. Direct relationships are determined by the input described above. Indirect relationships are those in which a cycle-free path of two or more relationships can be traced between two people, with none of those relationships being of the neutral variety (e.g., an "enemy of an enemy" or an "enemy of a friend of an enemy"). The formula for determining a direct or indirect relationship score is as follows:</p>
+<p>Score = (128 × (-1)<sup>x</sup>) / 2<sup>(y-1)</sup></p>
+<p>where <em>x</em> is the number of enemy relationships in the path and <em>y</em> is the total number of relationships in the path. Some examples follow:</p>
+<ul>
+<li>Friend Score = 128 × (−1)<sup>0</sup> ÷ 2<sup>(1-1)</sup> = 128</li>
+<li>Enemy Score = 128 × (−1)<sup>1</sup> ÷ 2<sup>(1-1)</sup> = −128</li>
+<li>Friend of a Friend Score = 128 × (−1)<sup>0</sup> ÷ 2<sup>(2-1)</sup> = 64</li>
+<li>Enemy of an Enemy Score = 128 × (−1)<sup>2</sup> ÷ 2<sup>(2-1)</sup> = 64</li>
+<li>Enemy of an Enemy of an Enemy Score = 128 × (−1)<sup>3</sup> ÷ 2<sup>(3-1)</sup> = −32</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+5
+Bob N F E N N
+Friend F N N N N
+Enemy E N N F E
+FriendOfEnemy N N F N N
+EnemyOfEnemy N N E N N
+Bob
+4
+Bob N F F F
+Tom F N E E
+Tim F E N F
+Joe F E F N
+Bob
+4
+Spy1 N E F N
+Spy2 E N E N
+Spy3 F E N N
+Spy4 N N N N
+Spy3
+</pre>
+<pre data-kind="sample-output">0 128 -128 -64 64
+0 0 256 256
+192 -192 0 0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2009 South Central USA  Regional Programming Contest 6번</p></section>
+</article>

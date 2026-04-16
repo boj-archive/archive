@@ -1,0 +1,59 @@
+<article data-problem-id="10601" data-locale="en">
+<h1 data-kind="title">10601. Ideal Scoreboard</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Professor Boffin is a regional contest director of ACM ICPC. He loves watching and analyzing the scoreboard during the contest. He believes that the scoreboard is ideal when all these criteria hold together:</p>
+<ul>
+<li>Each team has solved at least one problem.</li>
+<li>No team has solved all the problems.</li>
+<li>Each problem is solved by at least one team.</li>
+<li>No problem is solved by all the teams.</li>
+</ul>
+<p>Obviously, the scoreboard is not ideal at the beginning of the contest, but it may become ideal during the contest. The scoreboard may remain ideal through the end of the contest, or it may lose this property some time later during the contest. In the latter case, it can be shown that it will never become ideal any more. Given the list of the submissions in a regional contest, you must determine the interval in which the scoreboard was ideal.</p></section>
+<section data-kind="input"><p>The input consists of several test cases. Each test case starts with a line containing 3 space-separated integers T, P, and S which represent the number of teams, problems, and submissions respectively (1 ⩽ T ⩽ 150, 1 ⩽ P ⩽ 15, 0 ⩽ S ⩽ 5000). Each of the next S lines represents a contest submission with 4 space-separated parameters:</p>
+<ul>
+<li>teamID: the identifier of the team, an integer in the range [1..T].</li>
+<li>problemID: the identifier of the problem, an uppercase letter from the first P letters of English alphabet.</li>
+<li>submission-time: the time of submission, in HH:MM:SS format, all 3 parts are exactly 2 digits (00 ⩽ HH ⩽ 05, 00 ⩽ MM, SS ⩽ 59).</li>
+<li>result: the result of the submission. It can be one of the following sentences:
+	<ul>
+<li>Yes: Only this case shows that the corresponding team has successfully solved the problem.</li>
+<li>No - Compilation Error: Unsuccessful submission due to a compilation error in the submitted program.</li>
+<li>No - Wrong Answer: Unsuccessful submission since the submitted program had a wrong output.</li>
+<li>No - Run-time Error: Unsuccessful submission due to a run-time error during the execution of the submitted program.</li>
+<li>No - Time Limit Exceeded: Unsuccessful submission since the execution of the submitted program did not finish in the time limit.</li>
+<li>No - Presentation Error: Unsuccessful submission due to a formatting error in the output of the submitted program.</li>
+</ul>
+</li>
+</ul>
+<p>No two submissions have the same time. The input terminates with a line containing 0 0 0 which should not be processed as a test case.</p></section>
+<section data-kind="output"><p>For each test case, output a line containing the ideal-interval of the corresponding contest. The interval must be provided with two times in exact HH:MM:SS format (as described in the input). The first time shows the moment the scoreboard becomes ideal, and the second time shows the moment the scoreboard is not ideal anymore. If the scoreboard remains ideal through the end of the contest, the second time must be --:--:--. If the scoreboard never becomes ideal throughout the contest, both times must be --:--:--.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3 5
+1 A 00:10:05 Yes
+2 A 00:15:15 No - Wrong Answer
+1 C 01:01:01 Yes
+2 B 02:20:00 Yes
+1 B 03:10:00 Yes
+2 3 5
+1 A 00:10:05 Yes
+2 A 00:15:15 No - Wrong Answer
+1 C 01:01:01 Yes
+2 B 02:20:00 Yes
+1 B 03:10:00 No - Wrong Answer
+2 3 5
+1 A 00:10:05 Yes
+1 C 01:01:01 Yes
+2 A 00:15:15 No - Wrong Answer
+1 B 03:10:00 Yes
+2 B 04:20:00 Yes
+0 0 0
+</pre>
+<pre data-kind="sample-output">02:20:00 03:10:00
+02:20:00 --:--:--
+--:--:-- --:--:--
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; Iran &gt; Tehran Site 2014 C번</p></section>
+</article>

@@ -1,0 +1,39 @@
+<article data-problem-id="29826" data-locale="en">
+<h1 data-kind="title">29826. Bititehete avaldis</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Janika õppis hiljuti bititehete <code>AND</code>, <code>OR</code> ja <code>XOR</code> kohta ning tahab nüüd nendega avaldise koostada ja selle väärtust arvutada.</p>
+<p>Avaldise algusesse kirjutab Janika arvu $0$. Selle järele kirjutab ta $N$ tehet, kus iga tehe kasutab ühte õpitud bitioperatsiooni ning mingisugust täisarvu, näiteks "<code>AND</code> 5". Seega võib ta $N = 6$ korral saada tulemuseks näiteks avaldise</p>
+<blockquote>
+<p>0 <code>XOR</code> 2 <code>AND</code> 5 <code>OR</code> 9 <code>XOR</code> 0 <code>AND</code> 8 <code>OR</code> 10.</p>
+</blockquote>
+<p>Avaldise väärtust arvutab ta alati vasakult paremale, nagu selles oleks mõttelised sulud järgmiselt</p>
+<blockquote>
+<p>((((((0 <code>XOR</code> 2) <code>AND</code> 5) <code>OR</code> 9) <code>XOR</code> 0) <code>AND</code> 8) <code>OR</code> 10).</p>
+</blockquote>
+<p>Edasi tahab Janika hakata oma avaldises üksikuid tehteid muutma, näiteks võib ta "<code>OR</code> 9" asemele kirjutada "<code>XOR</code> 13". Ta teeb oma avaldises üksteise järel $Q$ muudatust ja tahab iga muudatuse järel teada sellega saadud uue avaldise väärtust.</p></section>
+<section data-kind="input"><p>Sisendi esimesel real on kaks täisarvu: avaldise tehete arv $N$ ($1 \le N \le 10^5$) ja muudatuste arv $Q$ ($1 \le Q \le 10^5$).</p>
+<p>Järgmisel $N$ real on igaühel algse avaldise ühe tehte kirjeldus: tehte nimi <code>AND</code>, <code>OR</code> või <code>XOR</code> ja täisarv $X$ ($0 \le X \le 10^9$).</p>
+<p>Järgmisel $Q$ real on igaühel ühe muudatuse kirjeldus: asendatava tehte järjekorranumber $I$ ($1 \le I \le N$) ning uue tehte nimi <code>AND</code>, <code>OR</code> või <code>XOR</code> ja uus täisarv $X$ ($0 \le X \le 10^9$).</p></section>
+<section data-kind="output"><p>Iga muudatuse kohta väljasta eraldi reale üks täisarv: avaldise väärtus selle muudatuse järel.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 3
+XOR 2
+OR 5
+OR 9
+XOR 0
+2 AND 5
+3 OR 8
+4 XOR 10
+</pre>
+<pre data-kind="sample-output">9
+8
+2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><code>AND</code> ("loogiline JA") on loogiline tehe kahe tõeväärtuse vahel, mille tulemus on "tõene", kui mõlema operandi väärtus on "tõene", ja "väär" igal muul juhul. <code>OR</code> ("loogiline VÕI") tulemus on "väär", kui mõlema operandi väärtus on "väär", ja "tõene" igal muul juhul. <code>XOR</code> ("välistav VÕI") tulemus on "tõene", kui täpselt üks operandidest "tõene", ja "väär" igal muul juhul.</p>
+<p>Nende tehete rakendamisel arvudele vaadatakse arvude esitust kahendsüsteemis, tõlgendatakse iga bitti tõeväärtusena ($1$ = "tõene", $0$ = "väär"), rakendatakse tehe operandide kohakuti olevatele bittidele (ühelised omavahel, kahelised omavahel j.n.e) ning koostatakse saadud tulemustest uus kahendarv.</p>
+<p>Näiteks arvu $5$ kahendkuju on $0101_2$ ja arvu $12$ kahendkuju $1100_2$. Avaldise $0101_2$ <code>XOR</code> $1100_2$ väärtuse kahendkuju arvutatakse järgmiselt: ühelised $1$ <code>XOR</code> $0 = 1$; kahelised $0$ <code>XOR</code> $0 = 0$; neljalised $1$ <code>XOR</code> $1 = 0$; kaheksalised $0$ <code>XOR</code> $1 = 1$. Kokku saame seega $0101_2$ <code>XOR</code> $1100_2 = 1001_2$, mis on arvu $9$ kahendkuju. Seega $5$ <code>XOR</code> $12 = 9$.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2022-23 &gt; Open Competition 4번</p></section>
+</article>

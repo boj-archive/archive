@@ -1,0 +1,34 @@
+<article data-problem-id="9348" data-locale="en">
+<h1 data-kind="title">9348. Magic Graphs</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="64" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A k-partite graph is a graph whose vertices can be partitioned into K disjoint sets so that no two vertices within the same set are adjacent. In this problem we consider a special version of a k-partite graph in which each disjoint set contains exactly two vertices. Let us call this graph magic graph. In what follows we characterize such magic graphs.</p>
+<p>Let P be a set of positive labels {1, 2, 3, 4, …} and N be a set of negative labels {1', 2', 3', 4',…}. Also let L = P ∪ N. A magic graph is a k-partite graph G = (V, E), where V is a set of vertices and E is a set of edges. We define V = V<sub>1</sub> ∪ V<sub>2</sub> ∪ V<sub>3</sub> ∪ … ∪V<sub>k</sub> , where each V<sub>i</sub> ⊂ L and |V<sub>i</sub>| = 2. There is an edge {l<sub>1</sub>, l<sub>2</sub>} in G if and only if l<sub>1</sub> and l<sub>2</sub> are in different vertex sets and l<sub>1</sub> and l<sub>2</sub> are not positive and negative labels of the same number. For instance, the following graph is a magic graph. </p>
+<p><img alt="" src="./assets/9348/e7d38946-cba8-4567-82db-48ae8800e95d.png"/></p>
+<p>This graph is a tripartite magic graph. V<sub>1</sub> is {1, 2}. V<sub>2</sub> is {1', 2'}. V<sub>3</sub> is {1, 2'}. Be noted that multiple nodes may have the same label. For example, the node labeled 1 in V<sub>1</sub> is a not the same node as the node labeled 1 in V<sub>3</sub>. The edges follow the rule above. For example, there are edges {1, 1} and {1, 2'} because the labels are in different vertex sets and they are not positive and negative labels of the same number. Observe that edge {1, 1'} does not exist because the two labels are positive and negative labels of the same number.</p>
+<p>Given a k-partite magic graph G, your job is to find whether there exists a k-clique in G.</p></section>
+<section data-kind="input"><p>First line of input is a number of test cases T ≤ 10.</p>
+<p>The format of each test case is as follow. </p>
+<ul>
+<li>The first line contains the integer K (2 ≤ K ≤ 24 000).</li>
+<li>The following K lines describe set V<sub>i</sub>, one per line. For each line, there are two labels separated by a blank space. A positive label is represented by a positive number and a negative label by a minus sign and a positive number. </li>
+</ul></section>
+<section data-kind="output"><p>The output file contains only one line of strings of length T in {Y, N}*. That is, for each test case, if a given magic graph G has a k-clique, print Y, otherwise, print N.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3
+1 2
+-1 -2
+1 -2
+4
+1 -2
+1 2
+-1 2
+-1 -2
+</pre>
+<pre data-kind="sample-output">YN
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; Asia Thailand National Programming Contest &gt; 2013 ACM-ICPC Thailand National Programming Contest  J번</p></section>
+</article>

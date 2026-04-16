@@ -1,0 +1,56 @@
+<article data-problem-id="6774" data-locale="en">
+<h1 data-kind="title">6774. Mhocskian Languages</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Linguists are currently studying Mhocskian, the language of the native inhabitants of Mhocsky island. The linguists have found a description of how the natives construct words in Mhocskian, and a list of words. The linguists would now like to know which of the words in the list are valid Mhocskian words.</p>
+<p><strong>Rules</strong></p>
+<p>Words in Mhocskian are constructed according to a set of rules. These rules involve two types of components: variables and terminals. A variable is an uppercase letter used in the description of the rules. A terminal is a lowercase letter that is part of a Mhocskian word.</p>
+<p>There are two types of rules. The first type of rule allows you to replace a variable V by two variables V<sub>1</sub>V<sub>2</sub> in that order, and we write V → V<sub>1</sub>V<sub>2</sub> as a short form for this type of rule. The second type of rule allows you to replace a variable V by a terminal t, and we write V → t as a short form for this type of rule.</p>
+<p>One of the variables is the start variable. A word w is composed of lowercase letters from the English alphabet. It is a valid Mhocskian word if, starting from the start variable, it is possible to follow a sequence of rules to obtain w.</p>
+<p><strong>Example</strong></p>
+<p>Suppose we have variables {S, A, B}, terminals {a, b}, and rules</p>
+<p>{S → AB, S → a, A → a, B → b}.</p>
+<p>The word “ab” is a valid Mhocskian word because it can be constructed in the following way: S → AB → aB → ab. The word “a” can be constructed simply by S → a. The word “b” cannot be constructed.</p></section>
+<section data-kind="input"><p>On the first line, two integers V and T in that order.</p>
+<p>On the second line, V space separated uppercase letters, the variables. The first variable on the line is always the start variable.</p>
+<p>On the third line, T space separated lowercase letters, the terminals.</p>
+<p>On the fourth line, there is an integer R<sub>1</sub>. R<sub>1</sub> lines follow, each of which is of the form V t, representing a rule V → t.</p>
+<p>On the next line, there is an integer R<sub>2</sub>. R<sub>2</sub> lines follow, each of the form V V<sub>1</sub> V<sub>2</sub>, representing the rule V → V<sub>1</sub>V<sub>2</sub>.</p>
+<p>On the next line, there is an integer W. W lines follow, each contains a single word made entirely of lowercase letters.</p></section>
+<section data-kind="output"><p>The output must contain W lines. On line i, output a 1 if the ith word is a valid Mhocskian word, and 0 otherwise.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ V, T ≤ 26</li>
+<li>1 ≤ R<sub>1</sub> + R<sub>2</sub> ≤ 30</li>
+<li>1 ≤ W ≤ 20</li>
+<li>Each of the words in the linguists’ list will have length between 1 and 30.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 2
+I S A B C
+a b
+2
+A a
+B b
+7
+I A B
+I A C
+C S B
+S A B
+S A C
+I S S
+S S S
+4
+abababaaabbbaabbaabb
+abab
+bbaa
+aaabababbaaabbbb
+</pre>
+<pre data-kind="sample-output">1
+1
+0
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2012 &gt; CCO 2012 3번</p></section>
+</article>

@@ -1,0 +1,51 @@
+<article data-problem-id="5376" data-locale="ko">
+<h1 data-kind="title">5376. 소수를 분수로</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	유리수 분수를 소수로 나타내면, 소수점 아래 자리가 유한 개인 경우(1/8 = 0.125)와 어떤 자리에서부터 일정한 숫자가 한없이 되풀이 되는 경우(1/11 = 0.090909...)가 있다.</p>
+<p>
+	소수를 입력받은 뒤, 분수로 나타내는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>
+	첫째 줄에 테스트 케이스의 개수가 주어진다. 테스트 케이스의 개수는 100개를 넘지 않는다. 각 테스트 케이스는 한 줄에 소수가 하나씩 주어진다.</p>
+<p>
+	소수의 첫 두 자리는 "0."이다. 그 다음에는 숫자 0개~6개가 주어진다. 그 다음, 길이가 1과 9사이면서 괄호로 감싸져있는 수가 주어질 수도 있다. 이 수는 무한히 반복되는 자리를 의미한다.</p>
+<p>
+	항상 0이 아닌 자리가 하나는 주어지며, 괄호 안에 주어지는 수는 0이나 9로만 이루어져 있지 않다.</p></section>
+<section data-kind="output"><p>
+	각 테스트 케이스에 대해서, 입력으로 주어진 소수의 분수 표현을 출력한다. (분모와 분자는 서로소이어야 한다)</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+0.5
+0.(3)
+0.6(142857)
+</pre>
+<pre data-kind="sample-output">1/2
+1/3
+43/70
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2012 Preliminaries F번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Float to Fraction</h1>
+<section data-kind="description"><p>When you write a fraction in decimal notation, the sequence of decimals will either terminate (e.g. 1/8 = 0.125), or at some point a sequence of digits will repeat itself indeﬁnitely (e.g. 1/11 = 0:09090909...). The reverse is also true: if the sequence of decimals terminates, or a sequence repeats itself, the number can be written as a fraction.</p>
+<p>Write a program which, given a number in decimal notation, returns the fraction.</p></section>
+<section data-kind="input"><p>On the ﬁrst line one positive number: the number of test cases, at most 100. After that per test case:</p>
+<ul>
+<li>a decimal number on a single line, given as follows:
+	<ul>
+<li>The ﬁrst two characters are “0.”</li>
+<li>This is followed by a sequence of digits, of length between 0 and 6.</li>
+<li>Optionally, a sequence of digits between parentheses follows, of length between 1 and 9. This represents the sequence which repeats itself indeﬁnitely. When this sequence is absent, it means that the sequence of decimals has terminated.</li>
+</ul>
+</li>
+</ul>
+<p>There will be at least one non-zero digit. The sequence between parentheses (if present) does not consist of zeros only nor of nines only.</p></section>
+<section data-kind="output"><p>Per test case:</p>
+<ul>
+<li>one line with two positive integers, relatively coprime (i.e. they do not share any factors apart from 1), separated by a forward slash (‘/’), representing the numerator and denominator respectively of the reduced fraction which equals the number given in the input.</li>
+</ul></section>
+</section>
+</article>

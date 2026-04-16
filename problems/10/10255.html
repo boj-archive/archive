@@ -1,0 +1,91 @@
+<article data-problem-id="10255" data-locale="ko">
+<h1 data-kind="title">10255. 교차점</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>이제 사각형의 경계선과 선분의 교차점에 관한 간단한 기하 문제를 풀어볼 것이다.</p>
+<p>매우 다행히도 사각형은 항상 축에 평행한 형태로만 놓여 있다.</p>
+<p>어떤 사각형과 어떤 선분의 교차점은 항상 0개이거나, 1개이거나, 2개이거나, 무한하다.</p>
+<p>각각의 경우에 대한 몇 가지 예제는 아래와 같다.</p>
+<p><img alt="" src="./assets/10255/5e8196ac-30a8-4305-8931-2ce9c0716df9.png"/></p>
+<p>(a) 교점이 0개인 경우</p>
+<p><img alt="" src="./assets/10255/ea92ae2b-8d48-446a-81e2-c48fbafbacb8.png"/></p>
+<p>(b) 교점이 1개인 경우</p>
+<p><img alt="" src="./assets/10255/40f1689f-ed31-42fa-9d86-80674d6279b9.png"/></p>
+<p>(c) 교점이 2개인 경우</p>
+<p><img alt="" src="./assets/10255/d6e582c2-3c60-4157-8822-dc1c8a8bc889.png"/></p>
+<p>(d) 교점이 무한히 많은 경우</p></section>
+<section data-kind="input"><p>첫 줄에 테스트 케이스의 수 T가 주어진다.</p>
+<p>각 테스트 케이스는 4개의 정수로 시작한다. <span>각 정수는 xmin, ymin, xmax, ymax이며, 이것은 사각형의 왼쪽 아래 꼭짓점이 (xmin, ymin)이고 오른쪽 위 꼭짓점이 (xmax, ymax)임을 의미한다. </span><span>(-10,000 ≤ xmin &lt; xmax ≤ 10,000,</span><span> -10,000 ≤ ymin &lt; ymax ≤ 10,000</span><span>) </span><span>그 다음 줄에도 4개의 정수 x1, y1, x2, y2가 주어진다. </span><span>이는 선분의 한쪽 끝점이 (x1,y1)이며 다른쪽 끝점이 (x2,y2)임을 의미한다. </span><span>(-10,000 ≤ x1, y1, x2, y2 ≤ 10,000)</span></p>
+<p>선분의 길이는 항상 0보다 크다.</p></section>
+<section data-kind="output"><p>테스트 케이스마다 하나의 정수를 출력한다.</p>
+<p>만일 주어진 사각형과 선분의 교차점의 개수가 유한하다면 교차점의 개수를 출력하고, 교차점이 무한히 많다면 4를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">16
+0 0 8 4
+2 6 -2 3
+0 0 8 4
+0 4 9 4
+0 0 8 4
+3 5 6 6
+0 0 8 4
+-2 5 10 -1
+0 0 8 4
+0 5 8 5
+0 0 8 4
+4 3 4 1
+0 0 8 4
+-2 3 2 5
+0 0 8 4
+2 4 6 4
+0 0 8 4
+0 4 4 7
+0 0 8 4
+4 2 4 4
+0 0 8 4
+4 2 8 4
+0 0 8 4
+0 2 3 4
+0 0 8 4
+-4 0 12 4
+0 0 8 4
+4 8 4 -1
+0 0 8 4
+0 -2 0 6
+0 0 8 4
+3 4 10 4</pre>
+<pre data-kind="sample-output">0
+4
+0
+2
+0
+0
+1
+4
+1
+1
+1
+2
+2
+2
+4
+4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Daejeon Nationalwide Internet Competition 2014 F번</p><ul><li>문제를 번역한 사람: portableangel</li><li>데이터를 추가한 사람: drwolf1999</li><li>데이터를 만든 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Intersections</h1>
+<section data-kind="description"><p>Your job is to write a program of solving a simple geometry problem for finding the number of intersection points of the boundary of a rectangle and a line segment. Each edge of a given rectangle is parallel to x-axis or y-axis. (You are very lucky!) The number of intersections between them is zero, one, two, or infinity. A case of ‘infinity’ occurs in a situation in which an edge of the rectangle and the segment are overlapped partially or wholly. See the figure below which shows examples of several situations between a rectangle and a segment.</p>
+<p><img alt="" src="./assets/10255/5e8196ac-30a8-4305-8931-2ce9c0716df9.png"/></p>
+<p>(a) Some examples of zero intersection between R and l. </p>
+<p><img alt="" src="./assets/10255/ea92ae2b-8d48-446a-81e2-c48fbafbacb8.png"/></p>
+<p>(b) Some examples of one intersection between R and l. </p>
+<p><img alt="" src="./assets/10255/40f1689f-ed31-42fa-9d86-80674d6279b9.png"/></p>
+<p>(c) Some examples of two intersections between R and l. </p>
+<p><img alt="" src="./assets/10255/d6e582c2-3c60-4157-8822-dc1c8a8bc889.png"/></p>
+<p>(d) Some examples of infinite intersections between R and l. </p>
+<p>Figure 1. Examples of several situations between a rectangle R(blue) and a line segment l(red).</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case starts with four integers xmin, ymin, xmax, and ymax representing a recrangle R, where (xmin, ymin) and (xmax, ymax) represent the coordinates of the lower left corner and upper right corner of R, respectively, -10,000 ≤ xmin &lt; xmax ≤ 10,000 and -10,000 ≤ ymin &lt; ymax ≤ 10,000. The next line contains four integers x1, y1, x2, and y2 representing a line segment l, where (x1, y1) and (x2, y2) represent the coordinates of two end poiunts of l, respectinely, -10,000 ≤ x1, y1, x2, y2 ≤ 10,000, and the length of l is greater than zero.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case. The line should contain an integer representing the number of the intersections of the boundary of a rectangle and a line segment given by input. If the number of the intersections is infinity, then your program should output "4" instead. </p></section>
+</section>
+</article>

@@ -1,0 +1,67 @@
+<article data-problem-id="15605" data-locale="en">
+<h1 data-kind="title">15605. Glyph Recognition</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are an archaeologist working at an excavation site where your team has found hundreds of clay tablets containing glyphs written in some ancient language. Not much is known about the language yet, but you know that there are only six different glyphs, each of them in the shape of a regular polygon with one vertex pointing to the right (see Figure G.1(a) below). Only the boundary of each polygon is carved out of the clay.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/15605/d30de0d9-4a9b-4be0-a082-f53df0311bb2.png"/></td>
+<td><img alt="" src="./assets/15605/8d45bbc7-73b1-4536-951f-e583d838ccfb.png"/></td>
+<td><img alt="" src="./assets/15605/97486515-3b94-4edf-97f6-b17136cd7297.png"/></td>
+</tr>
+<tr>
+<td>(a) The six glyphs.</td>
+<td>(b) The first sample input.</td>
+<td>(c) Fitting triangles and hexagons to the first sample. The triangles’ score is higher.</td>
+</tr>
+</tbody>
+</table>
+<p>Figure G.1</p>
+<p>You want to start analysing the language right away, so you need to get the text on the tablets into some machine readable format. Ideally, you would like to use an OCR (optical character recognition) tool for that, but you do not have one installed on your laptop and there is no internet connection at the site.</p>
+<p>Because of this you have devised your own scheme to digitise the ancient writings: for every glyph on a tablet you first find a number of sample points that are in the carved out region, i.e. on the boundary of the polygon. Based on those sample points you then calculate a score for each of the six glyphs and mark the one with the highest score as the recognised glyph.</p>
+<p>For a given number of corners k (3 ≤ k ≤ 8), the score is computed as follows. Two regular k-gons are fitted to the sample points, one from the inside and one from the outside, such that the following hold:</p>
+<ul>
+<li>Each polygon is centered at the origin, i.e. all vertices have equal distance to (0, 0).</li>
+<li>Each polygon has a vertex on the positive x-axis.</li>
+<li>The inner polygon is the largest such polygon containing none of the sample points.</li>
+<li>The outer polygon is the smallest such polygon containing all of the sample points.</li>
+</ul>
+<p>An example can be seen in Figure G.1(c). The score for this value of k is A<sub>inner</sub>/A<sub>outer</sub> , where A<sub>inner</sub> and A<sub>outer</sub> are the areas of the inner and outer polygon, respectively.</p>
+<p>Given a set of sample points, find the glyph with the highest score.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with one integer n (1 ≤ n ≤ 1 000), the number of sample points.</li>
+<li>n lines, each with two integers x, y (−10<sup>6</sup> ≤ x, y ≤ 10<sup>6</sup>), specifying a point at coordinates (x, y).</li>
+</ul>
+<p>No sample point is at the origin and all points are distinct.</p></section>
+<section data-kind="output"><p>Output the optimal number of corners k (3 ≤ k ≤ 8), followed by the score obtained for that value of k. Your answer will be accepted if the absolute error does not exceed 10<sup>−6</sup>. If several values of k result in a score that is within 10<sup>−6</sup> of the optimal score, any one of them will be accepted.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">9
+-4 -1
+-4 6
+-3 -6
+-3 4
+0 -4
+2 -3
+2 3
+5 1
+7 0
+</pre>
+<pre data-kind="sample-output">3 0.5625000000
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+1 0
+0 1
+-1 0
+0 -1
+</pre>
+<pre data-kind="sample-output">8 1.0000000000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2017 G번</p><ul><li>문제를 만든 사람: Paul Wild</li></ul></section>
+</article>

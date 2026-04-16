@@ -1,0 +1,29 @@
+<article data-problem-id="18902" data-locale="en">
+<h1 data-kind="title">18902. Laser Intensification</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="64" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Sophie works at a laser factory, which is now introducing a new laser intensifier. This device is a grid, each node of this grid receives and emits photons: for each photon received from the left or down it emits one photon up and one to the right, those photons will be received by nodes in appropriate directions (or are lost if there is no node in this direction). Unfortunately, the industrial scale production is far from being perfect and some of the nodes in the grid are faulty: they neither receive nor emit photons. To be more precise: we know that some nodes are for sure faulty and each other is faulty with the probability $1-p$. Luckily, the exact value of $p$ can be altered by appropriate changes of the pressure during the production. Sophie's task is to compute the value of $p$ such that a single photon emitted to the lower-left node of the grid will, in expectation, yield $k$ photons that are received at the upper-right corner of the grid or establishing that this is not possible. Help her in this task.</p>
+<p>Note: if the node in the upper-right corner is faulty then it does not receive any photons.</p></section>
+<section data-kind="input"><p>First line of the input contains four positive integers $w$, $h$, $n$, $k$, ($1 \le w, h \le 5\,000$, $0 \le n \le 50$, $1 \le k \le 10^{10000}$), denoting: grids dimensions (width and height), the number of faulty nodes and the number of photons that should be received at the node $(w-1,h-1)$. The following $n$ lines contain the descriptions of faulty nodes, one per each line. In each of those lines there are two positive integers $x, y$ ($0 \le x &lt; w$, $0 \le y &lt; h$); these are the coordinates of the faulty node. All those nodes are pairwise distinct.</p></section>
+<section data-kind="output"><p>You should write one real number: the requested probability $p$ . The answer is accepted if such a probability exists and the absolute or relative error is at most  $10^{-6}$. If such a probability does not exist, you should write $-1$. The answer $-1$ is accepted if indeed such a probability does not exist.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 4 2 5
+0 3
+1 1
+</pre>
+<pre data-kind="sample-output">0.953069489
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 4 1 10
+0 1
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In Sample 1, the situation looks like on picture below: photon starts in grid node marked Start while photon sensor is in grid node marked Finish.</p>
+<p><img alt="" src="./assets/18902/52207294-871b-44d4-9f0c-b791cf2cec7c"/></p>
+<p>In Sample 2, even for $p = 1$ only $4$ photons reach the upper-right corner. </p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; Poland Collegiate Programming Contest &gt; AMPPZ 2017 I번</p></section>
+</article>

@@ -1,0 +1,51 @@
+<article data-problem-id="33733" data-locale="en">
+<h1 data-kind="title">33733. Vocabulary Quiz</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Bessie is helping Elsie with her upcoming vocabulary quiz. The words to be tested will be drawn from a bank of $M$ distinct words, where no word in the bank is a prefix of another word in the bank.</p>
+<p>While the bank is nonempty, Bessie will select a word from the bank, remove it from the bank, and read it to Elsie one character at a time from left to right. Elsie's task is to tell Bessie once she can uniquely identify it, after which Bessie will stop reading.</p>
+<p>Bessie has already decided to read the words from the word bank in the order $w_1,w_2,\dots,w_M$. If Elsie answers as quickly as possible, how many characters of each word will Bessie read?</p>
+<p>The words are given in a compressed format. We will first define $N+1$ ($1\le N\le 10^6$) distinct words, and then the word bank will consist of all those words that are not a prefix of another word. The words are defined as follows:</p>
+<ul>
+<li>Initially, the $0$th word will be the empty string.</li>
+<li>Then for each $1\le i\le N$, the $i$th word will be equal to the $p_i$th word plus an additional character at the end ($0\le p_i&lt;i$). The characters are chosen such that all $N+1$ words are distinct.</li>
+</ul></section>
+<section data-kind="input"><p>The first line contains $N$, where $N+1$ is the number of words given in the compressed format.</p>
+<p>The next line contains $p_1,p_2,\dots,p_N$ where $p_i$ represents that the $i$-th word is formed by taking the $p_i$-th word and adding a single character to the end.</p>
+<p>Let $M$ be the number of words that are not a prefix of some other word. The next $M$ lines will contain $w_1,w_2,\dots,w_M$, meaning that the $w_i$th word will be the $i$th to be read. It is guaranteed that the words to be read form a permutation of the words in the word bank.</p></section>
+<section data-kind="output"><p>Output $M$ lines, where the $i$th line contains the number of characters of the $i$th word that Bessie reads.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+0 1 2 3 4
+5
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+0 0 1 1
+4
+3
+2
+</pre>
+<pre data-kind="sample-output">2
+1
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+0 0 1 1
+2
+3
+4
+</pre>
+<pre data-kind="sample-output">1
+2
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2024-2025 Season &gt; USACO 2025 February Contest &gt; Silver 2번</p></section>
+</article>

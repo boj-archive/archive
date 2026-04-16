@@ -1,0 +1,43 @@
+<article data-problem-id="30382" data-locale="en">
+<h1 data-kind="title">30382. Magic</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are $n$ clones of Little P on the plane. Define the area occupied by a group of instances as the smallest convex polygon that covers this group of instances. Little P has limited abilities, and some clones will disappear every moment. But before the next moment, Little P will use the magic technique to make these disappeared clones reappear in their original positions.</p>
+<p>Given $m$ queries, after each moment when the clone disappears, what is the area occupied by the remaining clone?</p></section>
+<section data-kind="input"><p>The first line of input contains two positive integers $n,m$, describing the number of clones at the beginning and the total number of quries.</p>
+<p>The next $n$ line, the $i$ line has two integers $x_i, y_i$ , describing the position of the $i$th clone.</p>
+<p>In the next $m$ lines, the first integer $k$ in each line indicates that $k$ clones have disappeared at this moment. Next there are $k$ non-negative integers $c_1, c_2, \ldots, c_k$, which are used to generate the numbers of the disappeared clones.</p>
+<p>Generated as follows:</p>
+<p>Assume <strong>twice</strong> the area occupied by the avatar at the previous moment is $S$. Then the numbers of the clones $p_1, p_2, \ldots , p_k$ that disappeared at this moment are: $p_i = [(S + c_i) \bmod n] + 1$.</p>
+<p>In particular, at the first moment, we believe that $S = -1$ in the previous moment, that is: the numbers of the clones $p_1, p_2, \ldots , p_k$ that disappeared at the first moment are: $p_i = [(-1 + c_i) \bmod n] + 1$.</p></section>
+<section data-kind="output"><p>Output the $m$ lines sequentially in the order of the given time, each line is an integer, representing <strong>twice</strong> the area occupied by the remaining clones at that time.</p></section>
+<section data-kind="constraint"><ul>
+<li>$n \leq 10^5$</li>
+<li>$m \leq 10^5$</li>
+<li>$k \leq 100$</li>
+<li>$|x_i|,|y_i|\le 10^8$;</li>
+<li>No two clones have exactly the same coordinates;</li>
+<li>$k\le 100$;</li>
+<li>The sum of $k$ at all times does not exceed $2\times 10^6$;</li>
+<li>$0\le c_i\le 2^{31}-1$;</li>
+<li>Initially, all $n$ clones occupy an area greater than $0$;</li>
+<li>The <strong>set of vertices</strong> defining the region occupied by all $n$ clones is $S$ , $|S|\ge 3$ . At any moment, there are at least two undisappeared clones in $S$.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 2
+-1 0
+-1 -1
+0 -1
+1 0
+0 1
+0 0
+3 1 3 6
+2 0 1
+</pre>
+<pre data-kind="sample-output">3
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2017 6번</p></section>
+</article>

@@ -1,0 +1,146 @@
+<article data-problem-id="33007" data-locale="en">
+<h1 data-kind="title">33007. Greatest of the Greatest Common Divisors</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are given a sequence of integers and a number of intervals in the sequence. The intervals are specified by their leftmost and rightmost positions. An interval consisting of $k$ integers has $k(k - 1)/2$ pairs of integers at different positions, which have their greatest common divisors. For each given interval, find the greatest one among such greatest common divisors.</p>
+<p>For example, when the sequence is $(a_1, \dots , a_6) = (10, 20, 30, 40, 50, 60)$, and the whole sequence is specified as the interval, the following $15$ pairs of two integers at different positions $x$ and $y$, and their greatest common divisors should be considered.</p>
+<table>
+<tbody>
+<tr>
+<th>$x$</th>
+<td>$1$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$1$</td>
+<td>$2$</td>
+<td>$2$</td>
+<td>$2$</td>
+<td>$2$</td>
+<td>$3$</td>
+<td>$3$</td>
+<td>$3$</td>
+<td>$4$</td>
+<td>$4$</td>
+<td>$5$</td>
+</tr>
+<tr>
+<th>$y$</th>
+<td>$2$</td>
+<td>$3$</td>
+<td>$4$</td>
+<td>$5$</td>
+<td>$6$</td>
+<td>$3$</td>
+<td>$4$</td>
+<td>$5$</td>
+<td>$6$</td>
+<td>$4$</td>
+<td>$5$</td>
+<td>$6$</td>
+<td>$5$</td>
+<td>$6$</td>
+<td>$6$</td>
+</tr>
+<tr>
+<th>$a_x$</th>
+<td>$10$</td>
+<td>$10$</td>
+<td>$10$</td>
+<td>$10$</td>
+<td>$10$</td>
+<td>$20$</td>
+<td>$20$</td>
+<td>$20$</td>
+<td>$20$</td>
+<td>$30$</td>
+<td>$30$</td>
+<td>$30$</td>
+<td>$40$</td>
+<td>$40$</td>
+<td>$50$</td>
+</tr>
+<tr>
+<th>$a_y$</th>
+<td>$20$</td>
+<td>$30$</td>
+<td>$40$</td>
+<td>$50$</td>
+<td>$60$</td>
+<td>$30$</td>
+<td>$40$</td>
+<td>$50$</td>
+<td>$60$</td>
+<td>$40$</td>
+<td>$50$</td>
+<td>$60$</td>
+<td>$50$</td>
+<td>$60$</td>
+<td>$60$</td>
+</tr>
+<tr>
+<th>$\gcd(a_x,a_y)$</th>
+<td>$10$</td>
+<td>$10$</td>
+<td>$10$</td>
+<td>$10$</td>
+<td>$10$</td>
+<td>$10$</td>
+<td>$20$</td>
+<td>$10$</td>
+<td>$20$</td>
+<td>$10$</td>
+<td>$10$</td>
+<td>$30$</td>
+<td>$10$</td>
+<td>$20$</td>
+<td>$10$</td>
+</tr>
+</tbody>
+</table>
+<p>The greatest of the greatest common divisors of the $15$ pairs is $\gcd(30, 60) = 30$, in this case.</p></section>
+<section data-kind="input"><p>The input consists of a single test case of the following format.</p>
+<blockquote>
+<p>$n$</p>
+<p>$a_1$ $\cdots$ $a_n$</p>
+<p>$q$</p>
+<p>$l_1$ $r_1$</p>
+<p>$\vdots$</p>
+<p>$l_q$ $r_q$</p>
+</blockquote>
+<p>The first line contains an integer n, which is the number of integers in the given sequence, satisfying $2 ≤ n ≤ 10^5$. The second line contains $n$ positive integers $a_1$ through $a_n$ specifying the sequence. None of them exceeds $10^5$.</p>
+<p>The third line contains a positive integer $q$, specifying the number of intervals in the sequence to be considered, which does not exceed $10^5$. It is followed by $q$ lines, each specifying an interval in the sequence to be considered. The $i$-th line of them has two integers, $l_i$ and $r_i$ ($1 ≤ l_i &lt; r_i ≤ n$), specifying the interval $a_{l_i}$ through $a_{r_i}$ in the sequence.</p></section>
+<section data-kind="output"><p>Output $q$ lines, the $i$-th line of which should have the greatest of the greatest common divisors of all pairs in the interval specified by $l_i$ and $r_i$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+10 20 30 40 50 60
+3
+1 6
+2 5
+4 5
+</pre>
+<pre data-kind="sample-output">30
+20
+10
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10
+13 2 35 4 13 2 5 1 7 4
+5
+1 4
+4 10
+3 8
+3 9
+1 10
+</pre>
+<pre data-kind="sample-output">2
+4
+5
+7
+13
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; 2024 ICPC Asia Yokohama Regional Contest I번</p></section>
+</article>

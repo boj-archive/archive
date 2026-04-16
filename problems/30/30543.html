@@ -1,0 +1,46 @@
+<article data-problem-id="30543" data-locale="en">
+<h1 data-kind="title">30543. Bombardment</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="7" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are designing an old-school game you call <em>Bombardment</em> where the goal is to destroy a number of points by bombarding them. You do not yet know the theme of your game, just that the core mechanics should involve a bombardment.</p>
+<p>The points to be destroyed are located on the real number line, that is each point is simply an $x$-coordinate. A bombardment is an attack that will destroy all points within some fixed distance $R$ from the center of the bombardment. More specifically, a single bombardment is specified by picking an integer point $X$ (the center). All points lying in the interval $[X-R, X+R]$ will be destroyed.</p>
+<p>You decide to playtest a basic version of this game before you go through the effort of designing a theme, adding nice graphics, etc. Interestingly, most testers seemed to employ a greedy strategy: each bombardment is chosen to destroy the maximum number of points in that single bombardment. Sometimes, this causes players to use more bombardments than the minimum possible number of bombardments. You want to design a program that will simulate this strategy, this will help you design interesting levels. </p>
+<p>That is, your job is to write a program that will simulate the following process. While there are still points remaining, choose a value $X$ for a bombardment that will destroy the maximum number of remaining points. If there are multiple values $X$ for the center of such a bombardment, you will choose the least such $X$ each time.</p></section>
+<section data-kind="input"><p>The first line of input contains two integers $N$ ($1 \leq N \leq 5 \times 10^5)$ and $R$ ($1 \leq R \leq 10^8$). The next line contains $N$ integers describing the $x$-coordinates of the points, each lying in the range $[-10^8, 10^8]$. Multiple points may share the same $x$-coordinate. You are also guaranteed that the difference between the maximum $x$-coordinate and the minimum $x$-coordinate is at most $40 \cdot R$.</p></section>
+<section data-kind="output"><p>The first line of output contains a single integer $B$ indicating the number of bombardments that were performed. The second line consists of $B$ integers describing the $x$-coordinates of each bombardment in the order they were performed.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 1
+1 2 3 3 4 4 5
+</pre>
+<pre data-kind="sample-output">3
+3 0 4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6 1
+5 -2 5 0 1 2
+</pre>
+<pre data-kind="sample-output">3
+1 4 -3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 2
+5 -2 5 0 1 2
+</pre>
+<pre data-kind="sample-output">2
+0 3
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">6 3
+5 -2 5 0 1 2
+</pre>
+<pre data-kind="sample-output">2
+2 -5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; North Central North America Regional &gt; 2023 North Central NA Regional Contest D번</p><p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2023 Rocky Mountain Regional Contest G번</p><ul><li>문제를 만든 사람: Zachary Friggstad</li></ul></section>
+</article>

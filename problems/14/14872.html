@@ -1,0 +1,116 @@
+<article data-problem-id="14872" data-locale="en">
+<h1 data-kind="title">14872. Strings</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You have an initial string S = [s<sub>1</sub>, …, s<sub>n</sub>].</p>
+<p>By definition, S<sub>x,y</sub> is a part of string S as follows:</p>
+<ul>
+<li>S<sub>x,y</sub> = [s<sub>x</sub>, …, s<sub>y</sub>], if x ≤ y;</li>
+<li>S<sub>x,y</sub> is an empty string, if x &gt; y.</li>
+</ul>
+<p>You are given m queries of several types:</p>
+<ol>
+<li>A question query, given i; j (1 ≤ i ≤ j ≤ n), is the substring [s<sub>i</sub>, …, s<sub>j</sub>] a palindrome?</li>
+<li>A modication query which can be of 3 types:
+	<ol>
+<li>Cut the string into 3 (possibly empty) parts S<sub>1,i-1</sub>, S<sub>i,j</sub>, S<sub>j+1,n</sub>.<br/>
+		Concatenate the first part with the last one into T= S<sub>1,i-1</sub> S and insert the middle one as follows S’=T S T<sub>k+1,n’</sub> (where n’=n-(j-i+1) respectively), then set S to be equal to S’.<br/>
+		Note that 1 ≤ i ≤ j ≤ n; 0 ≤ k ≤ n - (j - i + 1).</li>
+<li>Reverse the substring S<sub>i,j</sub>. Note that 1 ≤ i ≤ j ≤ n.</li>
+<li> Insert a character c at position i, i.e. set S = S<sub>1,i-1</sub> c S<sub>i,n</sub>. Note that 1 ≤ i ≤ n+1.</li>
+</ol>
+</li>
+</ol>
+<p>Note that the value of n will change on modification queries of type (c).</p>
+<p>Write a program that runs the queries above.</p></section>
+<section data-kind="input"><ul>
+<li>The first line contains two space-separated integers n, m.</li>
+<li>The second line contains n characters representing the initial string.</li>
+<li>The following m lines contain the description of the m queries.</li>
+<li>A question query is of the form:
+	<ul>
+<li><code>Q i j</code> where 1 ≤ i ≤ j ≤ n.</li>
+</ul>
+</li>
+<li>A modification query is of the form:
+	<ul>
+<li><code>M 1 i j k</code> – Modifcation query (a), where i ≤ j.</li>
+<li><code>M 2 i j</code> – Modification query (b), where i ≤ j.</li>
+<li><code>M 3 i c</code> – Modification query (c), where c is a character.</li>
+</ul>
+</li>
+</ul>
+<p>You can assume that the string will contain only lowercase characters of the English alphabet at all times.</p>
+<p>You may assume that the input is valid.</p></section>
+<section data-kind="output"><p>For each question query, output a single line of "YES" or "NO" (without quotes).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 10
+banana
+Q 2 6
+Q 2 5
+M 2 2 3
+Q 2 5
+M 2 5 6
+Q 1 6
+M 3 7 b
+Q 1 7
+M 1 1 2 4
+Q 4 7
+</pre>
+<pre data-kind="sample-output">YES
+NO
+YES
+NO
+YES
+NO
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The modification queries will change the string in the following way:</p>
+<ul>
+<li>Initially : S = <code>banana</code></li>
+<li>Query 1: S = <code>bnaana</code></li>
+<li>Query 2: S = <code>bnaaan</code></li>
+<li>Query 3: S = <code>bnaaanb</code></li>
+<li>Query 4: S = <code>aaanbnb</code></li>
+</ul></section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (10 Points)</h3>
+<ul>
+<li>n, m ≤ 10<sup>4</sup>.</li>
+<li>All types of queries are present.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (20 Points)</h3>
+<ul>
+<li>n , m ≤ 2∙10<sup>5</sup>.</li>
+<li>Only question and second modication queries are present.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3 (20 Points)</h3>
+<ul>
+<li>n, m ≤ 2 ∙ 10<sup>5</sup>.</li>
+<li>Only question and third modication queries are present.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>Subtask 4 (20 Points)</h3>
+<ul>
+<li>n, m ≤ 2 ∙ 10<sup>5</sup>.</li>
+<li>Only question queries are present.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="5">
+<h3>Subtask 5 (30 Points)</h3>
+<ul>
+<li>n, m ≤ 2 ∙ 10<sup>5</sup>.</li>
+<li>All types of queries are present.</li>
+</ul>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Balkan Olympiad in Informatics &gt; BOI 2017 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,39 @@
+<article data-problem-id="2271" data-locale="ko">
+<h1 data-kind="title">2271. 암호화 알고리즘의 약점</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>암호문을 만드는 방법에는 여러 가지가 있는데, 보통 이를 위해서 암호화 하려는 글(혹은 파일 등)을 하나의 수열로 나타내게 된다. 이 문제에서는 A[1], A[2], …, A[n]의 수열을 암호화 하려 한다고 하자.</p>
+<p>이 수열을 암호화 하는 대단히 효율적인 알고리즘을 발견하였는데, 이 알고리즘에는 약점이 하나 있다. 바로 수열이 특정 조건을 만족할 경우에는 복호화(암호문을 다시 원래의 글로 바꾸는 것)가 유일하지 않게 된다는 점이다.</p>
+<p>수열이 주어졌을 때, 이 수열이 우리가 사용하려는 암호화 알고리즘의 약점인지 아닌지를 판별하는 프로그램을 작성하여라.</p>
+<p>수열이 1 ≤ p &lt; q &lt; r &lt; s ≤ n 을 만족하는 p, q, r, s 에 대해서 A[q] &lt; A[s] &lt; A[p] &lt; A[r]이나 A[q] &gt; A[s] &gt; A[p] &gt; A[r]를 만족하는 경우가 있다면 이러한 경우가 약점이 된다. 즉, 1 ≤ p &lt; q &lt; r &lt; s ≤ n 이 되도록 p, q, r, s를 어떻게 잘 선택했는데, 이때 A[q] &lt; A[s] &lt; A[p] &lt; A[r]이 만족되거나, A[q] &gt; A[s] &gt; A[p] &gt; A[r]이 만족되는 경우가 약점이다.</p></section>
+<section data-kind="input"><p>첫째 줄에 데이터의 개수 T(1 ≤ T ≤ 10)가 주어진다. 각각의 데이터의 첫째 줄에는 n(4 ≤ n ≤ 5,000)이 주어진다. 그 다음 줄에는 차례로 A[1], A[2], …, A[n]이 주어진다. 각각의 A[i]는 1이상 10,000 이하이다. 모든 A[i]는 서로 다르다.</p></section>
+<section data-kind="output"><p>T개의 줄에 각각의 데이터에 대한 결과를 출력한다. 약점인 경우에는 Yes를, 아닌 경우에는 No를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+6
+10 30 60 40 20 50
+8
+30 40 10 20 80 50 60 70
+4
+1 2 20 9
+</pre>
+<pre data-kind="sample-output">Yes
+No
+No
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Seoul 2004 H번</p><ul><li>데이터를 추가한 사람: bnb2011</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Weak Key</h1>
+<section data-kind="description"><p>Cheolsoo is a cryptographer in ICPC(International Cryptographic Program Company). Recently, Cheolsoo developed a cryptographic algorithm called ACM(Advanced Cryptographic Method). ACM uses a key to encrypt a message. The encrypted message is called a cipher text. In ACM, to decrypt a cipher text, the same key used in the encryption should be applied. That is, the encryption key and the decryption key are the same. So, the sender and receiver should agree on a key before they communicate securely using ACM. Soon after Cheolsoo finished the design of ACM, he asked its analysis on security to Younghee who is a cryptanalyst in ICPC.</p>
+<p>Younghee has an interest in breaking cryptosystems. Actually, she developed many attacking methods for well-known cryptographic algorithms. Some cryptographic algorithms have weak keys. When a message is encrypted with a weak key, the message can be recovered easily without the key from the cipher text. So, weak key should not be used when encrypting a message. After many trials, she found the characteristic of weak keys in ACM. ACM uses a sequence of mutually distinct positive integers (N<sub>1</sub>, N<sub>2</sub>, ..., N<sub>k</sub>) as a key.</p>
+<p>Younghee found that weak keys in ACM have the following two special patterns:</p>
+<p>There are four integers N<sub>p</sub>, N<sub>q</sub>, N<sub>r</sub>, N<sub>s</sub> (1 ≤ p &lt; q &lt; r &lt; s ≤ k) in the key such that<br/>
+(1) N<sub>q</sub> &gt; N<sub>s</sub> &gt; N<sub>p</sub> &gt; N<sub>r</sub> or (2) N<sub>q</sub> &lt; N<sub>s</sub> &lt; N<sub>p</sub> &lt; N<sub>r</sub></p>
+<p>For example, the key (10, 30, 60, 40, 20, 50) has the pattern in (1); (_ , 30, 60, _ , 20, 50). So, the key is a weak key in ACM. But, the key (30, 40, 10, 20, 80, 50, 60, 70) is not weak because it does not have any pattern in the above.</p>
+<p>Now, Younghee wants to find an efficient method to determine, for a given key, whether it is a weak key or not. Write a program that can help Younghee.</p></section>
+<section data-kind="input"><p>The input consists of T test cases. The number of test cases T is give in the first line of the input file. Each test case starts with a line containing an integer k, the length of a sequence representing a key, 4 ≤ k ≤ 5,000. In the next line, k mutually distinct positive integers are given. There is a single space between the integers, and the integers are between 1 and 100,000, both inclusive.</p></section>
+<section data-kind="output"><p>Print exactly one line for each test case. Print YES if the sequence is a weak key. Otherwise, print NO.</p></section>
+</section>
+</article>

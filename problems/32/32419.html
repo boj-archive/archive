@@ -1,0 +1,76 @@
+<article data-problem-id="32419" data-locale="en">
+<h1 data-kind="title">32419. Telephone Plans</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The “Dormi’s Fone Service” is now the only telephone service provider in CCOland. There are $N$ houses in CCOland, numbered from $1$ to $N$. Each telephone line connects two distinct houses such that all the telephone lines that ever exist form a forest.</p>
+<p>There is an issue where the phone lines are faulty, and each phone line only exists for a single interval of time. Two houses can call each other at a certain time if there is a path of phone lines that starts at one of the houses and ends in the other house at that time.</p>
+<p>We would like to process $Q$ queries of the following forms:</p>
+<ul>
+<li>$1$ $x$ $y$: Add a phone line between houses $x$ and $y$. It is guaranteed that a phone line between houses $x$ and $y$ was never added before.</li>
+<li>$2$ $x$ $y$: Remove the phone line between houses $x$ and $y$. It is guaranteed that a phone line currently exists between houses $x$ and $y$.</li>
+<li>$3$ $t$: Compute the number of pairs of different houses that can call each other at some time between the current query and $t$ queries ago. To be more clear, let $G_q$ be the state of CCOland after the $q$-th query, where $G_0$ is the state of CCOland before any queries. If this is the $s$-th query, then count the number of pairs of houses that are connected in at least one of $G_{s-t} , G_{s-t+1}, \dots , G_s$.</li>
+</ul>
+<p>Also, some test cases may be encrypted. For the test cases that are encrypted, the arguments $x$, $y$, or $t$ are given as the bitwise xor of the true argument and the answer to the last query of type $3$ (if there have been no queries of type $3$, then the arguments are unchanged).</p></section>
+<section data-kind="input"><p>The first line of input will contain $E$ ($E \in \{0, 1\}$). $E = 0$ denotes that the input is not encrypted, while $E = 1$ denotes that the input is encrypted.</p>
+<p>The second line contains two space-separated integers $N$ and $Q$, representing the number of houses in CCOland and the number of queries, respectively.</p>
+<p>The next $Q$ lines contain queries as specified above (queries are encrypted or not depending on $E$).</p>
+<p>For the $q$-th query ($1 ≤ q ≤ N$), it is guaranteed that (after decrypting if $E = 1$) $1 ≤ x, y ≤ N$ for type $1$ and $2$ queries and $0 ≤ t ≤ q$ for type $3$ queries.</p></section>
+<section data-kind="output"><p>For each query of type $3$, output the answer to the query on a new line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">0
+4 12
+3 0
+1 1 2
+3 0
+1 1 3
+3 0
+3 5
+2 2 1
+3 0
+3 8
+1 1 4
+3 0
+3 11
+</pre>
+<pre data-kind="sample-output">0
+1
+3
+3
+1
+3
+3
+5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1
+4 12
+3 0
+1 1 2
+3 0
+1 0 2
+3 1
+3 6
+2 1 2
+3 3
+3 9
+1 2 7
+3 3
+3 8
+</pre>
+<pre data-kind="sample-output">0
+1
+3
+3
+1
+3
+3
+5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2024 &gt; CCO 2024 6번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

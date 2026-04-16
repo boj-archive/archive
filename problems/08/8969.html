@@ -1,0 +1,57 @@
+<article data-problem-id="8969" data-locale="en">
+<h1 data-kind="title">8969. Wire Connection</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>A digital logic circuit in a printed circuit board (PCB) consists of a collection of interconnected parts which are usually integrated circuit (IC) chips. Each IC chip has several pins to be interconnected by wires to other pins in another IC chip or a power line. Most PCBs are built as a stack of several layers. Wiring pattern in each layer consists of wires presumed to be horizontal or vertical. In a multilayered PCB board, layers are connected together through drilled holes, called vias, forming conductive paths between layers.</p>
+<p>While designing of a complex PCB board, a special layer is to be designed for the power supply. The special layer has the following properties:</p>
+<ol>
+<li>A horizontal power line is to be fixed on the bottom of the layer.</li>
+<li>A number of horizontal wires are given in advance.</li>
+<li>There are several vias on the layer.</li>
+<li>Every horizontal wire is to be connected to the power line with vertical wires. The vertical wires must start at the power line, intersect several horizontal wires to supply power to them and stop at a via.</li>
+</ol>
+<p>To have a cost-effective PCB design, we are going to minimize the number of vertical wires connected to a power line in this special layer.</p>
+<p>In the following figure (a), there are four horizontal wires and seven vias on a special layer. Then the minimum of vertical wires to supply power to every horizontal wire is three. Figure (b) shows one example of layouts of three vertical wires. Note that a horizontal wire can intersect more than one vertical wire to supply power.</p>
+<p><img alt="" src="./assets/8969/d0ac38aa-3461-4a43-85a2-660c1382cad2.png"/></p>
+<p>(a)</p>
+<p><img alt="" src="./assets/8969/29898748-3990-416b-9f4d-6571a237177c.png"/></p>
+<p>(b)</p>
+<p>Given a set of horizontal wires and a set of vias, write a program computing the minimum number of vertical wires connecting a power line and all the horizontal wires.</p></section>
+<section data-kind="input"><p>The input consists of T test cases. The number of test cases T is given in the first line of the input file. Each test case starts with a line containing two integers M N (1 ≤ M , N ≤ 100) , where the first integer M is the number horizontal wires and the second integer N is the number of vias. In the following M lines from the second, the coordinates of end points of horizontal wires are given. Three integers p q r are given in each line, where the first integer p (1 ≤ p ≤ 10,000) is the y -coordinate of a horizontal wire, and the second and the third integers q r (1 ≤ q &lt; r ≤ 10,000) are the x -coordinates of the left and right end points of the same horizontal wire, respectively. The horizontal wires do not intersect each other. In the following N lines, the coordinates of vias are given. In each line, two integers s t (1 ≤ s,t ≤ 10,000) are given in each line, where s, t are x -, y -coordinates of a via, respectively. Note that there is at most one via on the same vertical line and vias are not on horizontal wires. You may assume that the power line is positioned on the x -coordinate axis.</p></section>
+<section data-kind="output"><p>Print exactly one line for each test case. The line should contain an integer that is the minimum number of vertical wires connecting a power line and all the horizontal wires. If every horizontal wire cannot be connected with at least one vertical wire, print IMPOSSIBLE in the line.</p>
+<p>The following shows sample input and output for three test cases.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+4 7
+5 1 5
+3 3 10
+7 8 14
+1 7 12
+2 6
+13 8
+4 4
+6 8
+9 5
+11 5
+8 2
+4 4
+1 1 2
+2 1 3
+3 1 4
+4 1 5
+1 6
+2 6
+3 6
+4 6
+1 1
+1 1 2
+3 5
+</pre>
+<pre data-kind="sample-output">3
+1
+IMPOSSIBLE
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Seoul 2004 F번</p></section>
+</article>

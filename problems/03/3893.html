@@ -1,0 +1,75 @@
+<article data-problem-id="3893" data-locale="ko">
+<h1 data-kind="title">3893. 공통 다항식</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>김동규 수학 선생님은 매주 토요일마다 학생들에게 수학을 가르쳐준다. 2주 전에는 1변수 다항식(변수가 x 하나)을 설명했고, 지난주에는 다항식의 최대공약수를 구하는 법을 설명하고 두 다항식의 최대공약수를 구하는 숙제를 내주었다.</p>
+<p>동규는 FM2013을 하느라 숙제를 채점할 시간이 없었으므로, 자동으로 채점을 해주는 프로그램을 만들려고 한다.</p>
+<p>동규가 숙제로 내준 다항식의 계수는 모두 정수이고, 이를 정수 다항식이라고 부른다.</p>
+<p>두 정수 다항식 A와 B가 있을 때, 임의의 정수 다항식 X, Y에 대해서, A=CX, B=CY를 만족하는 정수 다항식 C를 A와 B의 공약수라고 부른다.</p>
+<p>두 다항식의 최대공약수는 공약수중 다항식의 차수가 가장 큰 것을 말한다. 또, 상수항을 무시하다면, 두 다항식의 최대공약수는 유일하다. 즉, C와 D가 다항식 A와 B의 최대공약수일 때, p×C = q×D를 만족하는 음이아닌 정수 p와 q가 있다는 뜻이다.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T가 주어진다. 각 테스트 케이스는 두 줄로 이루어져 있고, 다음과 같은 다항식이 입력으로 주어진다.</p>
+<ol>
+<li>다항식의 기본항은 변수 x, 상수(0-9), 또는 괄호로 감싸진 식이다. 예)x, 99, (x+1)</li>
+<li>다항식의 인수는 기본항 뒤에 ^를 붙이고 숫자(0-9)로 나타낸다. 예) x^05, 1^15, (x+1)^3</li>
+<li>다항식의 항은 여러 인수의 곱으로 나타낸다. 예) 4x, (x+1)(x-2), 3(x+1)^2</li>
+<li>다항식은 하나 또는 그 이상의 항을 + 또는 -로 연결한다. 첫 항은 -로 시작할 수 있다. 예) -x+1, 3(x+1)^2-x(x-1)^2</li>
+</ol>
+<p>상수 여러개가 붙여져서 주어지는 경우, 이를 그대로 상수로 이용하면 된다. 즉, 99는 9*9가 아니고 99이다.</p>
+<p>입력으로 받은 다항식을 모두 펼쳤을 때, 다항식의 계수는 100보다 작거나 같고, x의 차수는 10보다 작거나 같다. 제곱에 나타나는 상수는 항상 음이 아닌 값이다.</p>
+<p>올바르게 계산했을 때, 32비트 정수로 계산할 수 있는 데이터만 주어진다. (overflow가 없음)</p></section>
+<section data-kind="output"><p>각각의 테스트 케이스에 대해서 입력으로 주어진 두 다항식의 최대공약수를 다음과 같은 형식으로 출력한다.</p>
+<pre>
+c<sub>0</sub>x^p<sub>0</sub>±c<sub>1</sub>x^p<sub>1</sub>...±c<sub>n</sub>x^p<sub>n</sub></pre>
+<p>c<sub>i</sub>와 p<sub>i</sub>(i=0,...,n)는 양의 정수이고, p<sub>0</sub>&gt;p<sub>1</sub>&gt;...&gt;p<sub>n</sub>을 만족한다. {c<sub>i</sub>|i=0,...n}의 최대공약수는 1이다.</p>
+<p>또한 다음과 같은 규칙을 지켜야 한다.</p>
+<ol>
+<li>c<sub>i</sub>가 1일 때, p<sub>i</sub>가 0이 아니면 생략해야 한다.</li>
+<li>x^0은 생략해야 한다.</li>
+<li>x^1은 x로 출력해야 한다.</li>
+</ol></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+-(x^3-3x^2+3x-1)
+(x-1)^2
+x^2+10x+25
+x^2+6x+5
+x^3+1
+x-1
+</pre>
+<pre data-kind="sample-output">x^2-2x+1
+x+5
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2008 in Aizu I번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Common Polynomial</h1>
+<section data-kind="description"><p>Math teacher Mr. Matsudaira is teaching expansion and factoring of polynomials to his students. Last week he instructed the students to write two polynomials (with a single variable x), and to report GCM (greatest common measure) of them as a homework, but he found it boring to check their answers manually. So you are asked to write a program to check the answers.</p>
+<p>Hereinafter, only those polynomials with integral coefficients, called integral polynomials, are considered.</p>
+<p>When two integral polynomials A and B are given, an integral polynomial C is a common factor of A and B if there are some integral polynomials X and Y such that A = CX and B = CY .</p>
+<p>GCM of two integral polynomials is a common factor which has the highest degree (for x, here); you have to write a program which calculates the GCM of two polynomials.</p>
+<p>It is known that GCM of given two polynomials is unique when constant multiplication factor is ignored. That is, when C and D are both GCM of some two polynomials A and B, p×C = q×D for some nonzero integers p and q.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets. Each dataset constitutes a pair of input lines, each representing a polynomial as an expression defined below.</p>
+<ol>
+<li>A primary is a variable x, a sequence of digits 0 – 9, or an expression enclosed within ( · · · ). Examples: x, 99, (x+1).</li>
+<li>A factor is a primary by itself or a primary followed by an exponent. An exponent consists of a symbol ^ followed by a sequence of digits 0 – 9. Examples: x^05, 1^15, (x+1)^3.</li>
+<li>A term consists of one or more adjoining factors. Examples: 4x, (x+1)(x-2), 3(x+1)^2.</li>
+<li>An expression is one or more terms connected by either + or -. Additionally, the first term of an expression may optionally be preceded with a minus sign -. Examples: -x+1, 3(x+1)^2-x(x-1)^2.</li>
+</ol>
+<p>Integer constants, exponents, multiplications (adjoining), additions (+) and subtractions/negations (-) have their ordinary meanings. A sequence of digits is always interpreted as an integer constant. For example, 99 means 99, not 9 × 9.</p>
+<p>Any subexpressions of the input, when fully expanded normalized, have coefficients less than 100 and degrees of x less than 10. Digit sequences in exponents represent non-zero values.</p>
+<p>All the datasets are designed so that a standard algorithm with 32-bit two’s complement integers can solve the problem without overflows.</p>
+<p>The end of the input is indicated by a line containing a period</p></section>
+<section data-kind="output"><p>For each of the dataset, output GCM polynomial expression in a line, in the format below.</p>
+<pre>
+c<sub>0</sub>x^p<sub>0</sub>±c<sub>1</sub>x^p<sub>1</sub>...±c<sub>n</sub>x^p<sub>n</sub></pre>
+<p>Where c<sub>i</sub> and p<sub>i</sub> (i = 0, . . . , n) are positive integers with p<sub>0</sub> &gt; p<sub>1</sub> &gt; · · · &gt; p<sub>n</sub>, and the greatest common divisor of {c<sub>i</sub>| i = 0; · · · ; n} is 1.</p>
+<p>Additionally:</p>
+<ol>
+<li>When c<sub>i</sub> is equal to 1, it should be omitted unless corresponding p<sub>i</sub> is 0,</li>
+<li>x^0 should be omitted as a whole, and</li>
+<li>x^1 should be written as x</li>
+</ol></section>
+</section>
+</article>

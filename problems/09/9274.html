@@ -1,0 +1,59 @@
+<article data-problem-id="9274" data-locale="ko">
+<h1 data-kind="title">9274. 종이 지도</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이의 농장은 매우 넓기 때문에, 어떤 곳에 어떤 식물을 심었는지를 기록해 놔야 한다. 상근이는 기록을 위해 인터넷 쇼핑몰에서 고화질 지도를 주문했다. 지도는 매우 크기 때문에, 종이 한 장이 인쇄할 수 없다. 따라서, 지도를 쪼개 종이 여러 장에 인쇄를 해야 한다.</p>
+<p>동일한 지도를 어떻게 놓느냐에 따라 필요한 종이의 개수가 달라질 수도 있다. 상근이의 정원의 지도와 종이의 크기가 주어졌을 때, 지도를 인쇄하는데 필요한 종이 개수의 최솟값을 구하는 프로그램을 작성하시오.</p>
+<p><img alt="" src="./assets/9274/da63ada3-85b9-4d61-9f5a-ca233e3a96ce.png"/></p>
+<p>위의 그림은 텍사스처럼 생긴 지도를 인쇄하는 두 가지 방법이다. 첫 번째 그림은 종이 14개로 인쇄하는 방법이고, 오른쪽은 같은 지도를 동일한 종이 10개로 인쇄하는 방법이다.</p>
+<p>종이의 변은 모두 x축과 y축에 평행해야 한다. 또, 종이는 회전시킬 수 없고, 두 종이가 전체 변을 공유하는 경우에만 접할 수 있다.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스의 첫째 줄에는 A<sub>r</sub>, A<sub>c</sub>, T<sub>r</sub>, T<sub>c</sub>가 주어진다. A<sub>r</sub>과 A<sub>c</sub>는 지도의 픽셀 개수이고, T<sub>r</sub>과 T<sub>c</sub>는 종이 한 장에 인쇄할 수 있는 픽셀의 개수이다. (1 ≤ A<sub>x</sub> ≤ 1000, 1 ≤ T<sub>x</sub> ≤ 100) 다음 Ar개 줄에는 Ac개의 문자가 주어진다. 'X'는 상근이의 농장, '.'는 상근이의 농장이 아닌 곳이다.</p>
+<p>모든 X를 종이에 인쇄해야 하며, 지도의 'X'는 모두 같은 영역에 속한다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다, 모든 'X'를 종이에 인쇄하는데 필요한 종이 개수의 최솟값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3 2 2
+XXX
+XXX
+XXX
+3 3 2 2
+XX.
+XXX
+XXX
+17 32 5 9
+........XXXXXXXX................
+........XXXXXXXX................
+........XXXXXXXX................
+........XXXXXXXXX...............
+........XXXXXXXXXXXXXXX.........
+........XXXXXXXXXXXXXXXXXXXX....
+........XXXXXXXXXXXXXXXXXXXXX...
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX..
+..XXXXXXXXXXXXXXXXXXXXXXXXXXXXX.
+....XXXXXXXXXXXXXXXXXXXXXXXXXXX.
+......XXXXXXXXXXXXXXXXXXXXXXXXX.
+........XX..XXXXXXXXXXXXXXXXX...
+.............XXXXXXXXXXXXXX.....
+...............XXXXXXXXX........
+................XXXXXXX.........
+.................XXXXX..........
+....................XXX.........
+</pre>
+<pre data-kind="sample-output">4
+3
+10
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2013 M번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Folded Map</h1>
+<section data-kind="description"><p>Freddy’s garden became so large that he needs a map to keep evidence of which vegetables are planted in what area. He ordered a high-quality map from the International Cartographic Publishing Company (ICPC). Since the map has a large scale, it does not ﬁt onto a single page and it has to be split into several rectangular tiles.</p>
+<p>Even with a ﬁxed tile size (determined by a page size) and map scale, the number of tiles may still diﬀer by adjusting the position of the tile grid. Your task is to ﬁnd the minimal number of tiles necessary to cover the whole region of Freddy’s garden.</p>
+<p><img alt="" src="./assets/9274/da63ada3-85b9-4d61-9f5a-ca233e3a96ce.png"/></p>
+<p>Two of many possible ways of tiling Texas-shaped region</p>
+<p>Let’s have a look at an example. The ﬁgure on the left shows 14 map tiles covering a region. By adjusting the grid position a little bit, we may cover the same region with only 10 tiles, without changing their size or orientation.</p>
+<p>Note that the tiles must be part of a rectangular grid aligned with the x-axis and y-axis. That is, they touch each other only with their whole sides and cannot be rotated.</p></section>
+<section data-kind="input"><p>The input contains several test cases. The ﬁrst line of each test case contains four integer numbers: A<sub>r</sub>, A<sub>c</sub>, T<sub>r</sub>, and T<sub>c</sub>. A<sub>r</sub> and A<sub>c</sub> give the input image resolution in pixels (1 ≤ A<sub>x</sub> ≤ 1000), while T<sub>r</sub> and T<sub>c</sub> is the size of one tile in pixels (1 ≤ T<sub>x</sub> ≤ 100). The next A<sub>r</sub> lines each contain A<sub>c</sub> characters, each of them being either “X” (the pixel corresponds to a part of the garden to be covered by a tile) or “.” (the corresponding pixel is outside the garden and does not need to be covered). The region pixels form one connected region.</p></section>
+<section data-kind="output"><p>For each test case, print one integer number — the minimal number of tiles necessary to cover all pixels represented by “X”.</p></section>
+</section>
+</article>

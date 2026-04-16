@@ -1,0 +1,67 @@
+<article data-problem-id="18260" data-locale="en">
+<h1 data-kind="title">18260. Bessie's Snow Cow</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Snow has arrived on the farm, and as she does at the beginning of every winter, Bessie is building a snow-cow! Most of the time, Bessie strives to make her sculpture look as much like a real cow as possible. However, feeling artistically inspired, this year she decides to pursue a more abstract route and build a sculpture in the shape of a tree, consisting of $N$ snowballs $(1\le N\le 10^5)$ connected by $N-1$ branches, each connecting a pair of snowballs such that there is a unique path between every pair of snowballs.</p>
+<p>Bessie has added a nose to one of the snowballs, so it represents the head of the abstract snow cow. She designates it as snowball number 1. To add more visual interest, she plans to dye some of the snowballs different colors in an artistic fashion by filling old milk pails with colored dye and splashing them onto the sculpture. Colors are identified by integers in the range $1 \ldots 10^5$, and Bessie has an unlimited supply of buckets filled with dyes of every possible color.</p>
+<p>When Bessie splashes a snowball with a bucket of dye, all the snowballs in its subtree are also splashed with the same dye (snowball $y$ is in the subtree of snowball $x$ if $x$ lies on the path from $y$ to the head snowball). By splashing each color with great care, Bessie makes sure that all colors a snowball has been splashed with will remain visible. For example, if a snowball had colors $[1,2,3]$ and Bessie splashes it with color $4$, the snowball will then have colors $[1,2,3,4]$.</p>
+<p>After splashing the snowballs some number of times, Bessie may also want to know how colorful a part of her snow-cow is. The "colorfulness" of a snowball $x$ is equal to the number of distinct colors $c$ such that snowball $x$ is colored $c$. If Bessie asks you about snowball $x$, you should reply with the sum of the colorfulness values of all snowballs in the subtree of $x.$</p>
+<p>Please help Bessie find the colorfulness of her snow-cow at certain points in time.</p></section>
+<section data-kind="input"><p>The first line contains $N,$ and the number of queries $Q$ ($1\le Q\le 10^5$).</p>
+<p>The next $N-1$ lines each contain two space-separated integers $a$ and $b,$ describing a branch connecting snowballs $a$ and $b$ ($1 \le a, b \le N$).</p>
+<p>Finally, the last $Q$ lines each contain a query. A query of the form</p>
+<pre>
+1 x c</pre>
+<p>indicates that Bessie splashed a bucket of juice of color $c$ on snowball $x,$ coloring all snowballs in the subtree of $x$. A line of the form</p>
+<pre>
+2 x</pre>
+<p>is a query for the sum of the colorfulness values of all snowballs in the subtree of $x$. Of course, $1\le x\le N$ and $1\le c\le 10^5.$</p></section>
+<section data-kind="output"><p>For each query of type 2, print the sum of colorfulness values within the corresponding subtree. <strong>Note that you should use 64-bit integers to avoid overflow. </strong></p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 18
+1 2
+1 3
+3 4
+3 5
+1 4 1
+2 1
+2 2
+2 3
+2 4
+2 5
+1 5 1
+2 1
+2 2
+2 3
+2 4
+2 5
+1 1 1
+2 1
+2 2
+2 3
+2 4
+2 5
+</pre>
+<pre data-kind="sample-output">1
+0
+1
+1
+0
+2
+0
+2
+1
+1
+5
+1
+3
+1
+1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>After the first query of type 1, snowball 4 is dyed with color 1.</p>
+<p>After the second query of type 1, snowballs 4 and 5 are dyed with color 1.</p>
+<p>After the third query of type 1, all snowballs are dyed with color 1.</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2019-2020 Season &gt; USACO 2019 December Contest &gt; Platinum 2번</p></section>
+</article>

@@ -1,0 +1,35 @@
+<article data-problem-id="1763" data-locale="ko">
+<h1 data-kind="title">1763. 트리 색칠</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>N개의 노드를 가지고 있으며, 루트가 있는 트리의 각 노드에 가중치가 부여돼 있다. 임의의 노드의 번호를 i라 하고, i번 노드에 부여된 가중치를 C[i]라 한다.</p>
+<p>이 트리를 색칠한다고 상상해 보자. 한 노드를 색칠하는 데에는 비용이 드는데, i번 노드가 F[i]번째로 색칠되는 노드라면, i번 노드를 색칠하는 데 드는 비용은 C[i]*F[i]로 계산된다. 전체 트리를 색칠하는 데 드는 비용은 각 노드를 색칠하는 데 드는 비용의 합이다.</p>
+<p>단, 어떤 노드를 색칠하기 위해서는 그 노드의 부모 노드가 이미 색칠되어 있어야 한다. 따라서 루트가 가장 먼저 색칠되어야 한다. 이러한 규칙에 따를 때, 최소의 비용으로 트리를 색칠하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 트리 내 노드의 수 N과, 루트의 번호 R이 공백을 사이에 두고 주어진다. (1 ≤ N ≤ 1,000. 1 ≤ R ≤ N) 둘째 줄에는 C[i]가 차례로 주어진다. 이후 N-1개의 줄에는 트리 내의 간선이 두 개의 자연수로 주어진다. 두 수가 U, V라면 U번 노드와 V번 노드 사이에 간선이 있으며, U가 V의 부모라는 뜻이다.</p></section>
+<section data-kind="output"><p>첫째 줄에, 트리를 색칠하기 위한 최소 비용을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 1
+1 2 1 2 4
+1 2
+1 3
+2 4
+3 5
+</pre>
+<pre data-kind="sample-output">33
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>1, 3, 5, 2, 4의 순서대로 색칠을 하면 차례로 1×1, 2×1, 3×4, 4×2, 5×2의 비용이 들어서 총 33의 비용이 들게 된다.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia East Continent &gt; China &gt; Beijing &gt; Beijing Regional Contest 2004 F번</p><ul><li>잘못된 조건을 찾은 사람: shjgkwo</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Color a Tree</h1>
+<section data-kind="description"><p>Bob is very interested in the data structure of a tree. A tree is a directed graph in which a special node is singled out, called the "root" of the tree, and there is a unique path from the root to each of the other nodes. </p>
+<p>Bob intends to color all the nodes of a tree with a pen. A tree has N nodes, these nodes are numbered 1, 2, ..., N. Suppose coloring a node takes 1 unit of time, and after finishing coloring one node, he is allowed to color another. Additionally, he is allowed to color a node only when its father node has been colored. Obviously, Bob is only allowed to color the root in the first try. </p>
+<p>Each node has a "coloring cost factor", C<sub>i</sub>. The coloring cost of each node depends both on C<sub>i</sub> and the time at which Bob finishes the coloring of this node. At the beginning, the time is set to 0. If the finishing time of coloring node i is F<sub>i</sub>, then the coloring cost of node i is C<sub>i</sub> * F<sub>i</sub>. </p>
+<p>For example, a tree with five nodes is shown in Figure-1. The coloring cost factors of each node are 1, 2, 1, 2 and 4. Bob can color the tree in the order 1, 3, 5, 2, 4, with the minimum total coloring cost of 33. </p>
+<p><img alt="" src="./assets/1763/76e96133-d9b3-4085-b5db-501d0accc20d.gif"/></p>
+<p>Given a tree and the coloring cost factor of each node, please help Bob to find the minimum possible total coloring cost for coloring all the nodes.</p></section>
+<section data-kind="input"><p>The first line of input contains two integers N and R (1 ≤ N ≤ 1000, 1 ≤ R ≤ N), where N is the number of nodes in the tree and R is the node number of the root node. The second line contains N integers, the i-th of which is C<sub>i</sub> (1 ≤ C<sub>i</sub> ≤ 500), the coloring cost factor of node i. Each of the next N-1 lines contains two space-separated node numbers V<sub>1</sub> and V<sub>2</sub>, which are the endpoints of an edge in the tree, denoting that V<sub>1</sub> is the father node of V<sub>2</sub>. No edge will be listed twice, and all edges will be listed. </p></section>
+<section data-kind="output"><p>For each test case, output a line containing the minimum total coloring cost required for Bob to color all the nodes.</p></section>
+</section>
+</article>

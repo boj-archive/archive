@@ -1,0 +1,65 @@
+<article data-problem-id="13736" data-locale="en">
+<h1 data-kind="title">13736. Around and Around We Go</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/13736/d2296749-645a-4d92-8b43-70a9dd24efb5"/></p>
+<p>A <em>round</em> is a musical arrangement in which two or more voices repeat the same melodic line at times offset from one another. One of the more famous rounds is the nursery rhyme, "Row, Row, Row Your Boat", shown here, where a new voice can enter when the first voice reaches any of the '*'s.</p>
+<p>In western music, an integer count of time units can be assigned to each syllable of a word to indicate how long that syllable is sung. Occasionally a pause (called a "rest") of one or more time units is inserted, and is also assigned an integer count of time units. If you know the time allocated to each word and rest, and the time offset at which each next voice begins singing the line, you can figure out which words will overlap in the round.</p>
+<p>Write a program to list a two-voice round, lining up the words in the two voices so that syllables being sung simultaneously appear in a vertical column.</p>
+<p>For each line of the song, print that line for the first voice, followed by a line for the second voice. The first voice line will contain the same syllables as the original line of input. Implicitly, that line defines a period of time starting with the beginning of the sound or the first syllable and ending of the sound of the last syllable on that line. The second voice line will contain any syllables of the song that start their sound during that time period (though the last syllable might not finish sounding until afterwards).</p>
+<p>Each syllable will be printed as far to the left as possible, with plus signs ('+') inserted in front of syllables so as to satisfy the constraints:</p>
+<ul>
+<li>Consecutive symbols in the same line will be separated by at least one '+'.</li>
+<li>The first syllable in a line for the first voice is printed starting in the leftmost column of the line.</li>
+<li>Two syllables that begin at the same time in their respective voices are printed with their leftmost characters in the same column.</li>
+<li>If a syllable S2 in the either voice begins K time units after a syllable S1 in the other voice begins, then the first character of S2 appears in a column at least K to the right of the first letter of S1.</li>
+</ul>
+<p>It is possible that some second-voice lines will be empty (if no syllables of the second voice are started during that line).</p>
+<p>It is possible (in fact, likely) that not all syllables of the second voice will be printed.</p></section>
+<section data-kind="input"><p>Input will begin with a line containing two integers, $L$ and $N$. $L$ is the number of lines in the song, $0 &lt; L \leq 10$. $N$ indicates the time at which the second voice begins, assuming that the first voice begins at time zero. $0 \leq N \leq 128$.</p>
+<p>That will be followed by $L$ pairs of lines.</p>
+<p>The first line in each pair contains the syllables of that line of the song. A syllable is a string of any non-whitespace characters. Adjacent syllables in the input will be separated by a single blank. These lines will be at most 80 characters long.</p>
+<p>The second line in each pair will consist of positive integers, one per syllable from the first line of the pair, indicating the time allocated to the corresponding syllables. These will be in the range $1\ldots 128$.</p></section>
+<section data-kind="output"><p>For each dataset, print $2L$ lines of output corresponding to two voices in a round, as described above.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 16
+Hot cross buns! = Hot cross buns! =
+4 4 4 4 4 4 4 4
+One a pen- ny, Two a pen- ny, Hot cross buns! =
+2 2 2 2 2 2 2 2 4 4 4 4
+</pre>
+<pre data-kind="sample-output">Hot_cross_buns!_=___Hot_cross_buns!_=
+____________________Hot_cross_buns!_=
+One_a_pen-_ny,_Two_a_pen-_ny,_Hot___cross____buns!_=
+Hot___cross____buns!_=________One_a_pen-_ny,_Two_a_pen-_ny,
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 32
+And ev- ry-
+1 1 1
+one neath a vine and fig tree, = shall live in
+2 1 1 2 2 2 2 1 1 1 1
+peace and un- a- fraid. =
+2 2 2 2 6 2
+And in- to plow shares beat their swords.
+2 1 1 2 2 2 2 4
+Na- tions shall learn war no more =
+2 2 2 2 2 2 1 3
+</pre>
+<pre data-kind="sample-output">And_ev-_ry-
+/
+one_neath_a_vine_and_fig_tree,_=_shall_live_in
+/
+peace_and_un-_a-_fraid.___=
+______________________And_ev-_ry-
+And_in-___to_plow_shares_beat_their_swords.
+one_neath_a__vine_and____fig__tree,_=_shall_live_in
+Na-___tions_shall_learn_war_no_more_=
+peace_and___un-___a-____fraid._______=
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2016 Mid-Central Regional Programming Contest F번</p><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Atlantic Regional &gt; 2016 Mid-Atlantic Regional Programming Contest B번</p></section>
+</article>

@@ -1,0 +1,74 @@
+<article data-problem-id="1997" data-locale="ko">
+<h1 data-kind="title">1997. 박스포장</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>동호는 어떤 도자기 장식 판을 포장하는 회사에서 일을 하고 있다. 모든 장식 판은 두께가 1이고 너비가 모두 같으며 각자 자신의 고유한 모양을 가지고 있다.</p>
+<p><img alt="" height="92" src="./assets/1997/1b621917-4d98-4222-8a94-5372f9f27137.png" width="289"/></p>
+<p>박스의 너비는 장식 판의 너비와 같아 장식 판을 포장할 때, 차례로 쌓을 수밖에 없다. 예를 들어 위의 장식 판을 차례로 쌓으면 아래의 왼쪽 그림과 같은 모양이 나오게 되고 세 번째 -&gt; 두 번째 -&gt; 첫 번째 순서로 쌓으면 오른쪽 그림과 같이 나오게 된다.</p>
+<p><img alt="" height="142" src="./assets/1997/be179109-7a96-4f15-9ff3-c1c661016480.png" width="189"/></p>
+<p>그런데 박스의 높이에는 한계가 있어서 왼쪽과 같은 경우에는 박스를 포장할 수 없게 된다. 그렇기 때문에 왼쪽과 같이 포장을 하려면 박스를 두개로 나누어서 첫 번째 박스는 두 번째 장식 판까지 쌓고, 두 번째 박스에 세 번째 장식 판을 넣어 포장을 해야 할 것이다.</p>
+<p>우리가 해야 할 일은 다음과 같다. 어떤 장식 판의 개수, 너비, 박스의 높이, 그리고 장식 판들의 모양이 주어져 있다고 가정하자. 이러한 상황에서 주어진 장식 판을 순서대로 쌓을 때, 사용한 각 박스 안에 쌓은 높이를 출력하는 프로그램을 작성하시오. (ex, 위의 예 같은 경우에는 첫 번째 박스에 2번째 장식 판 까지 쌓아 높이가 9가 되고 두 번째 박스에 세 번째 장식 판을 넣어 높이가 6이 된다. 그래서 답은 9 6이 되는 것이다.)</p></section>
+<section data-kind="input"><p>입력은 첫째 줄에 공백으로 구분된 100을 넘지 않는 세 자연수 n, w, b가 주어진다. n은 장식 판의 종류이고, w는 장식판과 박스의 너비, 그리고 b는 박스의 높이이다. 그리고 다음으로 n개의 장식 판의 정보가 주어지는데, 각 정보의 첫줄에는 장식 판의 높이 h(1 ≤ h ≤ 10, h ≤ b) 가 주어지고 두 번째 줄부터 h+1번째 줄까지 장식 판의 정보가 .과 X로 주어진다. .은 빈 공간을 의미하고 X는 장식 판의 한 부분을 의미한다.</p></section>
+<section data-kind="output"><p>필요한 박스의 개수만큼의 정수를 출력하는데 각 박스에 쌓인 장식 판의 높이를 공백을 사이에 두고 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 5 12
+5
+XXXXX
+.XXXX
+..XXX
+...XX
+....X
+4
+XXX..
+..X..
+..XXX
+..X..
+6
+X....
+X....
+X....
+X....
+X....
+XXXXX
+</pre>
+<pre data-kind="sample-output">9 6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 5 12
+6
+X....
+X....
+X....
+X....
+X....
+XXXXX
+4
+XXX..
+..X..
+..XXX
+..X..
+5
+XXXXX
+.XXXX
+..XXX
+...XX
+....X
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; East Central North America Regional &gt; 2006 East Central Regional Contest E번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Plaque Pack</h1>
+<section data-kind="description"><p>The Knick Knack Plaque Shack designs plaques of unusual shapes. All the plaques are 1 inch deep, and have a wide variety of shapes, some of which are shown below.</p>
+<p><img alt="" src="./assets/1997/1b621917-4d98-4222-8a94-5372f9f27137.png"/></p>
+<p>Ben Fitt is one of several workers in the shipping department (part of the Knick Knack Plaque Shack Pack, as they like to call themselves). Each day he is assigned the task of shipping all the plaques of a certain width to the various department stores which sell them. He has at his disposal boxes with a depth of 1 and a width equal to the plaques’ width. As the plaques come off the assembly line, he fits them into the boxes one at a time. When placed in a box, each plaque will slide down until some part of it touches the topmost plaque already in the box (or the bottom of the box if it is the first plaque). For example, if the leftmost plaque above came off the assembly line first, followed by the middle and then the rightmost, they would stack up one on top of the other as shown on the left. If they came off the assembly line in reverse order, they would stack up as shown on the right.</p>
+<p><img alt="" src="./assets/1997/be179109-7a96-4f15-9ff3-c1c661016480.png"/></p>
+<p>When a plaque comes off the assembly line which will not ﬁt into the box (i.e., it sticks up over the top), Ben closes that box, ships it oﬀ, and starts a new box. In the above examples, the height of the boxes is only 12, so it would take two boxes for the first ordering of plaques, but only one for the second.</p>
+<p>During his free moments between packing plaques, Ben wonders what it would be like if hundreds of computer programmers tried to write code to simulate this monotonous drudgery</p></section>
+<section data-kind="input"><p>Input will consist of multiple test cases. Each test case will start with a line containing three integers n w b, where n indicates the number of plaques to ship, w indicates the width of each plaque, and b indicates the height of each shipping box. These values will lie in the ranges 1 ... 100, 1 ... 10 and 1 ... 100, respectively. Following this line will be n specifications of plaque shapes. Each shape speciﬁcation starts with a single line containing the integer height h of the plaque (1 ≤ h ≤ 10 and h ≤ b). Following this will be h lines containing w characters each, where each character is either ’X’ (indicating a part of the plaque ) or ’.’, indicating empty space. The order in which the plaques appear in the input is the order in which they must be packed in the boxes, and rotating or inverting the plaques is not allowed. The input file will end with the line 0 0 0.</p></section>
+<section data-kind="output"><p>For each test case, output a single line containing the maximum height of the plaques in each box, in the order in which they are filled.</p></section>
+</section>
+</article>

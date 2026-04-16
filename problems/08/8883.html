@@ -1,0 +1,49 @@
+<article data-problem-id="8883" data-locale="ko">
+<h1 data-kind="title">8883. 종이 지도</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="20" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>지도를 만드는 일은 쉬운 일이 아니다. 지구는 구형이기 때문에, 2차원 평면에 나타낼 때 왜곡이 발생한다. 또, 고화질 지도는 매우 크기 때문에, 종이 한장에 인쇄할 수 없다. 따라서, 지도를 여러 부분으로 쪼갠 나눈 다음 종이 여러 개에 인쇄를 해 합친다.</p>
+<p>상근이는 지도를 제작하고 있다. 상근이는 항상 이익만을 추구하기 때문에, 종이를 최대한 적게 사용해 지도를 인쇄하려고 한다. 종이의 크기는 모두 같다.</p>
+<p>왼쪽 그림은 한 지도를 종이 14개에 인쇄한 것이고, 오른쪽 그림은 같은 지도를 종이 10개에 인쇄한 것이다. 두 지도 모두 같은 종이를 사용하며, 종이의 크기와 방향은 모두 같다.</p>
+<p><img alt="" src="./assets/8883/20757fe4-3ccd-4cc0-a049-c5bf3a8e8faf.png"/></p>
+<p>지도가 주어졌을 때, 지도를 인쇄하는데 필요한 종이 개수의 최솟값을 구하는 프로그램을 작성하시오. 지도는 모두 닫힌 다각형이고, 교차하지 않는다.</p>
+<p>종이는 모두 직사각형이고, x축과 y축에 평행해야 한다. 서로 접하는 종이의 꼭짓점은 일치해야 하고, 종이를 회전할 수는 없다. 입력으로 주어지는 모든 좌표는 정수이지만, 종이는 정수가 아닌 좌표에 놓을 수 있다.</p>
+<p>지도는 종이의 외각선에 접해도 된다. 소수점 계산으로 생기는 오차를 피하기 위해, 지도가 종이의 바깥으로 10<sup>-6</sup> 까지 넘어가도 정답은 같다.</p></section>
+<section data-kind="input"><p>첫째 줄에 지도의 꼭짓점의 수 n (3 ≤ n ≤ 50), 종이의 크기 x<sub>s</sub>, y<sub>s</sub> (1 ≤ x<sub>s</sub>, y<sub>s</sub> ≤ 100)이 주어진다.</p>
+<p>다음 n개 줄에는 지도의 꼭짓점을 나타내는 두 정수 x와 y가 주어진다. (0 ≤ x ≤ 10x<sub>s</sub>, 0 ≤ y ≤ 10y<sub>s</sub>) 꼭짓점은 시계방향 또는 반시계방향으로 주어진다.</p></section>
+<section data-kind="output"><p>첫째 줄에 지도를 인쇄하기 위해 필요한 종이 개수의 최솟값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">12 9 9
+1 8
+1 16
+6 16
+9 29
+19 31
+23 24
+30 23
+29 18
+20 12
+22 8
+14 0
+14 8
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; World Finals &gt; ACM-ICPC World Finals 2013 G번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Map Tiles</h1>
+<section data-kind="description"><p>Publishing maps is not an easy task. First you need some appropriate transformation to display the earth’s spherical shape in a two-dimensional plane. Then another issue arises – most high-quality maps are too large to be printed on a single page of paper. To cope with that, map publishers often split maps into several rectangular tiles, and print each tile on one page. In this problem, you will examine this “tiling” process.</p>
+<p>The International Cartographic Publishing Company (ICPC) needs to cut their printing costs by minimizing the number of tiles used for their maps. Even with a ﬁxed tile size (determined by the page size) and map scale, you can still optimize the situation by adjusting the tile grid.</p>
+<p>The left side of Figure G.1 shows 14 map tiles covering a region. The right side shows how you can cover the same region with only 10 tiles, without changing the tile sizes or orientation.</p>
+<p><img alt="" src="./assets/8883/20757fe4-3ccd-4cc0-a049-c5bf3a8e8faf.png"/></p>
+<p>Figure G.1: Two possible ways of tiling Texas.</p>
+<p>Your task is to help the ICPC ﬁnd the minimum number of tiles needed to cover a given region. For simplicity, the region will be given as a closed polygon that does not intersect itself.</p>
+<p>Note that the tiles must be part of a rectangular grid aligned with the x-axis and y-axis. That is, they touch each other only with their whole sides and cannot be rotated. Also note that although all input coordinates are integers, tiles may be located at non-integer coordinates.</p>
+<p>The polygon may touch the edges of marginal lines (as in Sample Input 2). However, to avoid floating point issues, you may assume the optimal answer will not change even if the polygon is allowed to go outside the map tiles by a distance of 10<sup>-6</sup>.</p></section>
+<section data-kind="input"><p>The input consists of a single test case. The ﬁrst line of a test case contains three integers: n, x<sub>s</sub>, and y<sub>s</sub>. The number of polygon vertices is n (3 ≤ n ≤ 50), and x<sub>s</sub> and y<sub>s</sub> (1 ≤ x<sub>s</sub>, y<sub>s</sub> ≤ 100) are the dimensions of each tile. Each of the next n lines contains two integers x and y (0 ≤ x ≤ 10x<sub>s</sub>, 0 ≤ y ≤ 10y<sub>s</sub>), specifying the vertices of the polygon representing the region (in either clockwise or counter-clockwise order).</p></section>
+<section data-kind="output"><p>Display the minimal number of tiles necessary to cover the whole interior of the polygon.</p>
+<p> </p></section>
+</section>
+</article>

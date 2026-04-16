@@ -1,0 +1,45 @@
+<article data-problem-id="10041" data-locale="ko">
+<h1 data-kind="title">10041. 관광</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 재환이와 함께 제주도에 여행을 가기로 했다.</p>
+<p>제주시는 남북방향 도로 W개와 동서방향 도로 H개로 이루어져 있으며, 바둑판 모양을 이루고 있다.</p>
+<p>남북방향 도로는 서쪽에서부터 차례대로 1, 2, ..., W가 매겨져 있고, 동서방향 도로는 남쪽에서부터 차례대로 1, 2, ..., H가 매겨져 있다. i번째 남북 도로와 j번째 동서 도로로 이루어진 교차로를 (i, j)로 나타낸다.</p>
+<p>제주시에는 북동방향 도로도 존재한다. 가장 북쪽의 도로와 동쪽 도로에 있는 교차로를 제외한 모든 교차로에는 북동방향 도로가 존재한다. 즉, 교차로 (i,j)에서 (i-1,j-1)이나 (i+1,j+1)이 존재하는 경우에는 그 교차로로 한 번에 이동할 수 있다.</p>
+<p><img alt="" src="./assets/10041/31b72110-e53c-4137-852b-e12f7f37880b.png"/></p>
+<p>재환이는 자신이 방문하고 싶은 관광지 N개를 미리 정해왔다. i번째로 방문할 관광지는 (X<sub>i</sub>, Y<sub>i</sub>)에 있다. 상근이는 여행에 걸리는 시간을 최소로 하기 위해서 통과해야 하는 길의 개수를 적게 하려고 한다. 관광지를 재환이가 정한 순서대로 방문하면서 지나야 하는 길의 최소 개수를 구하는 프로그램을 작성하시오.</p>
+<p>여행은 (X<sub>1</sub>, Y<sub>1</sub>)에서 시작한다. 또한, 여행 도중에 도시 밖으로는 이동할 수 없다. 상근이와 재환이는 같은 길을 두 번 이상 통과할 수 있으며, 한 도로를 여러 번 방문하는 경우에는 방문하는 만큼 중복해서 계산한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 W, H, N이 주어진다. (2 ≤ W, H ≤ 10000, 1 ≤ N ≤ 1000)</p>
+<p>둘째 줄부터 N개 줄에는 관광지의 위치 X<sub>i</sub>, Y<sub>i</sub>가 주어진다.</p></section>
+<section data-kind="output"><p>관광지를 재환이가 정한 순서대로 방문하면서 통과하는 길의 최소 개수를 출력한다. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 3 3
+1 1
+3 3
+4 1
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>(1,1), (2,2), (3,3), (3,2), (4,2), (4,1) 순서로 방문하면 된다.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2013/2014 예선 3번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: cokcjswo, YunGoon</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">超都観光 (Super Metropolis)</h1>
+<section data-kind="description"><p>JOI 君は，IOI 国にある超都という都市の観光ツアーを計画することになった．</p>
+<p>超都は，南北方向にまっすぐに伸びる W 本の道路と，東西方向にまっすぐに伸びる H 本の道路により，碁盤の目の形に区分けされている．</p>
+<p>南北方向の W 本の道路には，西から順に 1, 2, ... , W の番号が付けられている．また，東西方向の H 本の道路には，南から順に 1, 2, ... , H の番号が付けられている．西から i 番目の南北方向の道路と，南から j 番目の東西方向の道路との交差点を (i, j) で表す．</p>
+<p>さらに，下図のように，各交差点からは１つ北東の交差点への道がある（最も北の道路上の交差点と最も東の道路上の交差点を除く）． また，１つ南西の交差点への道もある（最も南の道路上の交差点と最も西の道路上の交差点を除く）． すなわち，交差点 (i, j) からは，もし交差点 (i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1) があるときは，それらの交差点へ１本の道を使って行くことが出来る．それに加え，もし交差点 (i - 1, j - 1), (i + 1, j + 1) があるときは，それらの交差点へも１本の道を使って行くことが出来る．</p>
+<p><img alt="" src="./assets/10041/c51a191f-da70-4bcc-8f92-80adf7c3bddc.png"/></p>
+<p>JOI 君はツアーの計画として既に N 個の観光スポットをどのような順番で訪れるかを決めている． i 番目 (1 ≦ i ≦ N) に訪れる観光スポットは交差点 (Xi, Yi) にある． JOI 君は，ツアーにかかる時間をできるだけ短くするために，通らなければならない道の本数を少なくしたい． 観光スポットを事前に決めた順番で訪れるために通らなければならない道の本数の合計の最小値を求めるプログラムを作成せよ．</p>
+<p>ただし，ツアーの開始地点は交差点 (X1, Y1) である．また，ツアーの途中で超都の外へ移動してはならないものとする． また，JOI 君は，観光スポットのある交差点を，観光スポットを訪れずに通過することもできる．</p>
+<p><strong>（予選競技実施後に追記）</strong> 「道の本数の合計」についての補足．ツアーの途中で同じ道を２回以上通ることもできる．その場合，「道の本数の合計」としては，その道については通った回数だけ重複して数えるものとする．</p></section>
+<section data-kind="input"><p>入力は 1 + N 行からなる．</p>
+<p>1 行目には，空白を区切りとして 3 つの整数 W, H, N (2 ≦ W ≦ 10000, 2 ≦ H ≦ 10000, 1 ≦ N ≦ 1000) が書かれている．</p>
+<p>続く N 行のうちの i 行目 (1 ≦ i ≦ N) には，2 つの整数 Xi, Yi (1 ≦ Xi ≦ W, 1 ≦ Yi ≦ H) が空白を区切りとして書かれている．これは，i 番目に訪れる観光スポットのある交差点が (Xi, Yi) であることを表す．</p></section>
+<section data-kind="output"><p>観光スポットを順番に訪れるために通る道の本数の合計の最小値を 1 行で出力せよ．</p>
+<p> </p></section>
+<section data-kind="hint"><p>入出力例 では，例えば (1, 1), (2, 2), (3, 3), (3, 2), (4, 2), (4, 1) の順で交差点を訪れれば良い．</p></section>
+</section>
+</article>

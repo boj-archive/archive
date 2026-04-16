@@ -1,0 +1,62 @@
+<article data-problem-id="16302" data-locale="en">
+<h1 data-kind="title">16302. Jurassic Jigsaw</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The famous Jurassic park biologist Dean O’Saur has discovered new samples of what he expects to be the DNA of a dinosaur. With the help of his assistant Petra Dactil, he managed to sequence the samples, and now they are ready for analysis. Dean thinks this dinosaur was affected with a particular disease mutating the DNA of some cells.</p>
+<p>To verify his theory, he needs to compute the most likely evolutionary tree from the samples, where the nodes are the samples of DNA. Because there is no temporal data of the DNA samples, he is not concerned where the root of the tree is.</p>
+<p>Dean considers the most likely evolutionary tree, the tree with smallest unlikeliness: the unlikeliness of a tree is defined as the sum of the weights of all edges, where the weight of an edge is the number of positions at which the two DNA strings are different.</p>
+<p>As a world expert in data trees, he asks you to reconstruct the most likely evolutionary tree.</p>
+<p>In the first sample, the optimal tree is <code>AA - AT - TT - TC</code> . The unlikeliness of the edge between <code>AA</code> and <code>AT</code> edge is 1, because the strings <code>AA</code> and <code>AT</code> differ in exactly 1 position. The weights of the other two edges are also 1, so that the unlikeliness of the entire tree is 3. Since there is no tree of unlikeliness less than 3, the minimal unlikeliness of an evolutionary tree for this case is 3.</p></section>
+<section data-kind="input"><ul>
+<li>The first line consists of two integers 1 ≤ n ≤ 1000 and 1 ≤ k ≤ 10, the number of samples and the length of each sample respectively.</li>
+<li>Each of the next n lines contains a string of length k consisting of the characters in <code>ACTG</code>.</li>
+</ul></section>
+<section data-kind="output"><ul>
+<li>On the first line, print the minimal unlikeliness of the evolutionary tree.</li>
+<li>Then, print n − 1 lines, each consisting of two integers 0 ≤ u, v &lt; n, indicating that in the most likely evolutionary tree, there is an edge between DNA string u and v. If there are multiple answers possible, any of them will be accepted.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 2
+AA
+AT
+TT
+TC
+</pre>
+<pre data-kind="sample-output">3
+0 1
+1 2
+2 3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 1
+A
+A
+G
+T
+</pre>
+<pre data-kind="sample-output">2
+0 1
+0 2
+0 3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 6
+GAACAG
+AAAAAA
+AACATA
+GAAAAG
+ATAAAT
+</pre>
+<pre data-kind="sample-output">7
+0 3
+1 2
+1 3
+1 4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2018 Preliminaries J번</p><ul><li>문제를 만든 사람: Ragnar Groot Koerkamp</li></ul></section>
+</article>

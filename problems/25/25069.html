@@ -1,0 +1,80 @@
+<article data-problem-id="25069" data-locale="en">
+<h1 data-kind="title">25069. The Locked Box</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The password of a lockbox is determined by a sequence $\{a_n\}$. The sequence $\{a_n\}$ may be constructed as follows:</p>
+<ol>
+<li>Initially, the length of the sequence is 2 and $a_0 = 0$, $a_1 = 1$.</li>
+<li>Perform some operations on the sequence. Each operation must be one of the following two types:
+	<ul>
+<li>Type <code>W</code> - add 1 to the <em>last term</em> of the sequence.</li>
+<li>Type <code>E</code> - if the <em>last term</em> of the sequence is 1, then add 1 to the second-to-last term. Otherwise, subtract 1 from the last term of the sequence, and append two terms to the end of the sequence. The values of the two new terms are both 1.</li>
+</ul>
+</li>
+</ol>
+<p>The lockbox cannot check the entire sequence, so the password is set to be the value of $\{a_n\}$ after transformation by function $f$. The function $f$ is defined as follows:</p>
+<p>$$\displaystyle f(a_0,\dots,a_{k-1},a_k) = \begin{cases} a_0, &amp; k = 0 \\ f\left(a_0,a_1,\dots,a_{k-2},a_{k-1}+\frac{1}{a_k}\right), &amp; k \ge 1. \end{cases}$$</p>
+<p>You need to compute the password based on the sequence of operations. However, the sequence of operations may be updated. The updates are one of the following three types:</p>
+<ul>
+<li><code>APPEND c</code>: Append an operation of type <code>c</code> after the current sequence of operations (that is used to generate the sequence $\{a_n\}$). <code>c</code> will be either character <code>W</code> or <code>E</code>.</li>
+<li><code>FLIP l r</code>: Flip the operations between the $l$-th operation and the $r$-th operation in the current sequence of operations (the indices begin with 1, and the update will include the endpoints $l$ and $r$). Here, flipping means switching all <code>W</code> to <code>E</code> and switching all <code>E</code> to <code>W</code>.</li>
+<li><code>REVERSE l r</code>: Reverse the operations between the $l$-th operation and the $r$-th operation, which means reverse the order of operations in this interval.</li>
+</ul></section>
+<section data-kind="input"><p>The first line of the input contains two integers $n,q$, denoting the length of the initial sequence of operations and the number of updates.</p>
+<p>The second line contains a string of length $n$ consisting of upper-case letters <code>E</code> and <code>W</code>, denoting the initial sequence of operations.</p>
+<p>For the following $q$ lines, each line specifies an operation. The format is defined in the problem description.</p></section>
+<section data-kind="output"><p>The output consists of $q+1$ lines. Each line contains two integers. The first line denotes the password corresponding to the initial sequence of operations, and the following $q$ lines denote the passwords after each update.</p>
+<p>It is easy to see the password must be a positive rational number. If the password is $\frac{a}{b}$ where $a,b &gt; 0$ and $\gcd(a,b) = 1$, then you need output $a$ and $b$ modulo $998\,244\,353$ in the corresponding line.</p></section>
+<section data-kind="constraint"><p>For all test cases, $1 \le n \le 10^5$, $1 \le q \le 10^5$.</p>
+<p>For updates <code>APPEND</code>, it is guaranteed that the given <code>c</code> will be upper-case letter <code>W</code> or <code>E</code>.</p>
+<p>For updates <code>FLIP</code> and <code>REVERSE</code>, it is guaranteed that $1 \le l \le r \le L$ where $L$ is the length of the current sequence.</p>
+<p>Please notice because there are updates of type <code>APPEND</code>, the maximum length of the sequence of operations might be as large as $2 \times 10^5$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3
+WE
+APPEND E
+FLIP 1 2
+REVERSE 2 3
+</pre>
+<pre data-kind="sample-output">2 3
+3 4
+5 3
+5 2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><table>
+<tbody>
+<tr>
+<th>Operations</th>
+<th>${a_n}$</th>
+<th>Password</th>
+</tr>
+<tr>
+<td>Initial</td>
+<td><code>WE</code></td>
+<td>$(0,1,1,1)$</td>
+<td>$\frac{2}{3}$</td>
+</tr>
+<tr>
+<td>After 1st update</td>
+<td><code>WEE</code></td>
+<td>$(0,1,2,1)$</td>
+<td>$\frac{3}{4}$</td>
+</tr>
+<tr>
+<td>After 2nd update</td>
+<td><code>EWE</code></td>
+<td>$(1,1,1,1)$</td>
+<td>$\frac{5}{3}$</td>
+</tr>
+<tr>
+<td>After 3rd update</td>
+<td><code>EEW</code></td>
+<td>$(2,2)$</td>
+<td>$\frac{5}{2}$</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2021 5번</p></section>
+</article>

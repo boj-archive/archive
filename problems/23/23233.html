@@ -1,0 +1,29 @@
+<article data-problem-id="23233" data-locale="en">
+<h1 data-kind="title">23233. Suffix-Replacement Grammars</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>As computer programmers, you have likely heard about regular expressions and context-free grammars. These are rich ways of generating sets of strings over a small alphabet (otherwise known as a formal language). There are other, more esoteric ways of generating languages, such as tree-adjoining grammars, context-sensitive grammars, and unrestricted grammars. This problem uses a new method for generating a language: a suffix-replacement grammar.</p>
+<p>A suffix-replacement grammar consists of a starting string S and a set of suffix-replacement rules. Each rule is of the form X → Y, where X and Y are equal-length strings of alphanumeric characters. This rule means that if the suffix (that is, the rightmost characters) of your current string is X, you can replace that suffix with Y. These rules may be applied arbitrarily many times.</p>
+<p>For example, suppose there are 4 rules A → B, AB → BA, AA → CC, and CC → BB. You can then transform the string AA to BB using three rule applications: AA → AB (using the A Æ B rule), then AB → BA (using the AB → BA rule), and finally BA → BB (using the A → B rule again). But you can also do the transformation more quickly by applying only 2 rules: AA → CC and then CC → BB.</p>
+<p>You must write a program that takes a suffix-replacement grammar and a string T and determines whether the grammar’s starting string S can be transformed into the string T. If this is possible, the program must also find the minimal number of rule applications required to do the transformation.</p></section>
+<section data-kind="input"><p>The input consists of several test cases. Each case starts with a line containing two equal-length alphanumeric strings S and T (each between 1 and 20 characters long, and separated by whitespace), and an integer NR (0 ≤ NR ≤ 100), which is the number of rules. Each of the next NR lines contains two equal-length alphanumeric strings X and Y (each between 1 and 20 characters long, and separated by whitespace), indicating that X → Y is a rule of the grammar. All strings are case-sensitive. The last test case is followed by a line containing a period.</p></section>
+<section data-kind="output"><p>For each test case, print the case number (beginning with 1) followed by the minimum number of rule applications required to transform S to T. If the transformation is not possible, print No solution. Follow the format of the sample output.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">AA BB 4
+A B
+AB BA
+AA CC
+CC BB
+A B 3
+A C
+B C
+c B
+.
+</pre>
+<pre data-kind="sample-output">Case 1: 2
+Case 2: No solution
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; World Finals &gt; ACM-ICPC World Finals 2009 K번</p></section>
+</article>

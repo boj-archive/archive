@@ -1,0 +1,26 @@
+<article data-problem-id="17337" data-locale="en">
+<h1 data-kind="title">17337. Olympic Logistics</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The Beijing 2008 Olympics is about to open, and the entire nation is preparing for this grand event. To maximize efficiency when setting up and hosting a successful Olympics, the planning of logistics is essential.</p>
+<p>The logistics system consists of N total <b>stations</b> numbered from 1 to N. Each station i has exactly one <b>successor station</b> S<sub>i</sub>, but can have many <b>predecessor stations</b>. Station i needs to continuously deliver materials to successor station S<sub>i</sub>. Obviously, a station's successor station cannot be itself. Station 1 is known as the <b>control station</b>, and any other station can deliver materials to it. Note that the control station also has its own successor station to permit the flow of materials when necessary. In the design of this logistics system, high reliability and low costs are the main objectives. So for station i, we can define its "<b>reliability</b>" R(i) as follows:</p>
+<p>Let station i have w predecessor stations P<sub>1</sub>, P<sub>2</sub>, …, P<sub>w</sub>, meaning that i is the sole successor of each of these station. Then, station i's reliability R(i) is given by the following formula:</p>
+<p>$R(i) = C_i + k \sum_{j = 1}^{w}{R(P_j)}$</p>
+<p>where C<sub>i</sub> and k are positive real constants, and k &lt; 1.</p>
+<p>The reliability of the entire logistics system is directly based upon the reliability of the control station. Our goal is to maximize the control station's reliability value R(1) by modifying the successor stations of some other stations. However, our budget is also limited – we may only modify at most m successor stations. Furthermore, the successor of the control station cannot be modified. Thus, the overall problem we face is to maximize the control station's reliability R(1) by changing the successors of no more than m stations.</p></section>
+<section data-kind="input"><p>The first line of input contains two integers N and m, followed by one real number k. N represents the number of stations, m represents the maximum number of successor stations that may be changed, and k is the constant used in the definition of the reliability formula.</p>
+<p>The second line contains N integers S<sub>1</sub>, S<sub>2</sub>, …, S<sub>N</sub>, representing the successor stations of each station.</p>
+<p>The third line contains N positive real numbers C<sub>1</sub>, C<sub>2</sub>, …, C<sub>N</sub>, representing the constant values used in the reliability formula.</p></section>
+<section data-kind="output"><p>The output should contain one real number, the maximum possible value of R(1) rounded and displayed to 2 decimal places.</p></section>
+<section data-kind="constraint"><p>For all of the test cases, m ≤ N ≤ 60, C<sub>i</sub> ≤ 10<sup>6</sup>, and 0.3 ≤ k &lt; 1. Please use double precision real numbers; there is no need to worry about their precision.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 1 0.5
+2 3 1 3
+10.0 10.0 10.0 10.0
+</pre>
+<pre data-kind="sample-output">30.00
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2008 4번</p></section>
+</article>

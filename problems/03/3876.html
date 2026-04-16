@@ -1,0 +1,84 @@
+<article data-problem-id="3876" data-locale="ko">
+<h1 data-kind="title">3876. sed 이용</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>sed는 입력으로 주어지는 문자열에 등장하는 문자열 α를 다른 문자열 β로 바꾸는데 사용되는 리눅스 유틸이다. 여기서 입력으로 주어지는 문자열은 파일의 각 한 줄이다. sed는 다음과 같은 2가지 과정을 거친다.</p>
+<ol>
+<li>입력 문자열에서 겹치지 않는 α를 표시한다. 이때, α가 서로 겹칠 수는 있다. 만약, 겹치지 않게 선택하는 경우가 여러 가지 있을 때는 가장 왼쪽 것을 선택한다.</li>
+<li>위에서 표시한 모둔 문자열 α를 문자열 β로 바꾼다. 나머지 문자는 바꾸지 않고 그대로 놔둔다.</li>
+</ol>
+<p>예를 들어, α가 "aa"이고, β가 "bca", 입력 문자열이 "aaxaaa"라면 sed를 실행한 결과는 "bcaxbcaa"가 된다. ("aaxbcaa", "bcaxabca"는 될 수 없다) 이 결과 "bcaxbcaa"를 가지고 다시 sed를 실행하면 결과는 "bcaxbcbca"가 된다.</p>
+<p>문자열을 바꾸는 규칙의 쌍 (α<sub>i</sub>, β<sub>i</sub>) (i = 1,2,...,n), 초기 문자열 γ, 최종 문자열 δ가 주어진다. 이때, sed를 이용해서 γ를 δ로 바꿀 때, 문자열 바꾸는 회수의 최솟값을 구하려고 한다.</p>
+<p>하나의 규칙(α<sub>i</sub>, β<sub>i</sub>)은 위에서 설명한 것 같이, 입력 문자열에서 겹치지 않는 모든 부분 문자열 α<sub>i</sub>를 β<sub>i</sub>로 동시에 바꾸는 것을 의미한다.</p>
+<p>한 규칙(α<sub>i</sub>, β<sub>i</sub>)을 여러 번 사용해도 되고, 사용하지 않아도 된다.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 다음과 같은 형식이다.</p>
+<pre>
+n
+α<sub>1</sub> β<sub>1</sub>
+α<sub>2</sub> β<sub>2</sub>
+...
+α<sub>n</sub> β<sub>n</sub>
+γ
+δ</pre>
+<p>n은 문자열을 바꾸는 규칙의 쌍의 개수이다. α<sub>i</sub>와 β<sub>i</sub>는 공백으로 구분되어 있으며, 1 ≤ |α<sub>i</sub>| &lt; |β<sub>i</sub>| ≤ 10을 만족한다. (|s|는 문자열 s의 길이) 모든 i≠j에 대해서 α<sub>i</sub>≠α<sub>j</sub>이며, n ≤ 10, 1 ≤ |γ| &lt; |δ| ≤ 10 이다. 모든 문자열을 알파벳 소문자로만 이루어져 있고, 입력의 마지막 줄에는 0이 하나 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, γ를 δ로 바꿀 때 필요한 문자열 바꾸는 회수의 최솟값을 출력한다. 만약 γ를 δ로 바꿀 수 없다면, -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+a bb
+b aa
+a
+bbbbbbbb
+1
+a aa
+a
+aaaaa
+3
+ab aab
+abc aadc
+ad dee
+abc
+deeeeeeeec
+10
+a abc
+b bai
+c acf
+d bed
+e abh
+f fag
+g abe
+h bag
+i aaj
+j bbb
+a
+abacfaabe
+0
+</pre>
+<pre data-kind="sample-output">3
+-1
+7
+4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2009 in Tokyo B번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Repeated Substitution with Sed</h1>
+<section data-kind="description"><p>Do you know “sed,” a tool provided with Unix? Its most popular use is to substitute every occurrence of a string α contained in the input string (actually each input line) with another string β. More precisely, it proceeds as follows.</p>
+<p>Within the input string, every non-overlapping (but possibly adjacent) occurrences of α are marked. If there is more than one possibility for non-overlapping matching, the leftmost one is chosen.<br/>
+Each of the marked occurrences is substituted with β to obtain the output string; other parts of the input string remain intact.</p>
+<p>For example, when α is “aa” and β is “bca”, an input string “aaxaaa” will produce “bcaxbcaa”, but not “aaxbcaa” nor “bcaxabca”. Further application of the same substitution to the string “bcaxbcaa” will result in “bcaxbcbca”, but this is another substitution, which is counted as the second one.</p>
+<p>In this problem, a set of substitution pairs (α<sub>i</sub>, β<sub>i</sub>) (i = 1, 2, . . . , n), an initial string γ, and a final string δ are given, and you must investigate how to produce δ from γ with a minimum number of substitutions. A single substitution (α<sub>i</sub>, β<sub>i</sub>) here means simultaneously substituting all the non-overlapping occurrences of α<sub>i</sub>, in the sense described above, with β<sub>i</sub>.</p>
+<p>You may use a speciﬁc substitution (α<sub>i</sub>, β<sub>i</sub>) multiple times, including zero times.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, each in the following format.</p>
+<pre>
+n
+α<sub>1</sub> β<sub>1</sub>
+α<sub>2</sub> β<sub>2</sub>
+...
+α<sub>n</sub> β<sub>n</sub>
+γ
+δ</pre>
+<p>n is a positive integer indicating the number of pairs. αi and βi are separated by a single space. You may assume that 1 ≤ |α<sub>i</sub>| &lt; |β<sub>i</sub>| ≤ 10 for any i (|s| means the length of the string s), α<sub>i</sub> ≠ α<sub>j</sub> for any i ≠ j, n ≤ 10 and 1 ≤ |γ| &lt; |δ| ≤ 10. All the strings consist solely of lowercase letters. The end of the input is indicated by a line containing a single zero.</p></section>
+<section data-kind="output"><p>For each dataset, output the minimum number of substitutions to obtain δ from γ. If δ cannot be produced from γ with the given set of substitutions, output -1.</p></section>
+</section>
+</article>

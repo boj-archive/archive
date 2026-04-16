@@ -1,0 +1,103 @@
+<article data-problem-id="10027" data-locale="ko">
+<h1 data-kind="title">10027. CSS</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>오늘날 많이 사용되고 있는 HTML 문서는 계층 구조를 가지는 형식이다. 이 문서는 '요소'라 불리는 것들로 구성되어 있으며, 요소는 이름과 함께 특정 '속성'들을 가지고, 또 다른 요소들을 포함할 수도 있다. 여기에서는 div 요소로만 구성되어 있는 HTML 문서를 사용한다고 가정하자. 명확하게, 각 문서는 아래와 같은 형태의 라인들로 구성되어 있다.</p>
+<pre>
+&lt;div id=’name’ class=’class<sub>1</sub> class<sub>2</sub> . . . class<sub>K</sub>’&gt; 요소의 시작
+...                                                요소의 내용
+&lt;/div&gt;                                             요소의 끝</pre>
+<p>따라서, 한 개의 요소는 그 <strong>시작</strong>을 나타내는 줄과, 그 <strong>끝</strong>을 나타내는 줄, 그리고 그 사이가 비어 있거나, 혹은 그 사이에 또 다른 요소를 계속해서 포함할 수 있는 요소가 한 개 혹은 여러 개 존재하는 <strong>내용</strong>으로 구성되어 있다. 문서 또한 여러 요소의 집합으로 구성되어 있으며, 그 중 일부는 또 다른 요소를 포함할 수도 있다. 추가적으로 요소를 정의하기 위한 사항들은 다음과 같다.</p>
+<ul>
+<li>요소의 이름(<strong>id</strong>)은 영문 알파벳 소문자로 구성되어 있다. 이름은 문서에서 해당 요소를 하나밖에 없는 것으로 정의하며, 다른 요소와 같은 이름을 사용할 수 없다.</li>
+<li>요소의 각 클래스(<strong>class</strong>) 역시 영문 알파벳 소문자로 구성되며, 요소의 초기 목록에 포함된 클래스가 있다면, 그 요소가 해당 클래스에 속한다고 할 수 있다. 각 요소는 하나 이상의 서로 다른 클래스에 속할 수 있다. 서로 다른 요소가 같은 클래스들에 속하는 것 역시 가능하다.</li>
+<li>요소를 나타내는 줄에서 공백이 올 수 있는 곳은 id 바로 앞에 1개, class 바로 앞에 1개 그리고 각각의 클래스 사이, 즉, 인접한 두 클래스 사이에 1개다.</li>
+</ul>
+<p>만약 요소 E가 요소 F의 내용 (즉, 시작을 나타내는 줄과, 끝을 나타내는 줄 사이의 어느 곳이든) 에 작성되어 있다면, 우리는 F가 E를 포함하고 있다고 할 수 있고, 다시 말해, E가 F에 포함되어 있다고 할 수 있다.</p>
+<p>만약 요소 F가 E에 포함되어 있으며, 'F를 포함하고 E에 포함된' G라는 요소가 없다면, E는 F의 <strong>부모</strong>라 할 수 있다.</p>
+<p>CSS는 웹브라우저에서 HTML 요소들이 보여질 때 그 요소들의 생김새와 형태를 기술하기 위해 사용되는 스타일 시트 언어다. 이 언어의 중요한 부분은 선택자와 분류자(classifier)다. 분류자는 점(<strong>.</strong>)으로 시작되며, 점(.)으로 구분되는 하나 이상의 클래스가 나열되는 형태를 가진다. 다시 말하지만 클래스는 영문 소문자 알파벳으로만 이루어져 있다. 분류자의 몇 가지 예를 들면 다음과 같다. ".banana.apple", ".banana", ".apple.banana.mango". 이 분류자들은 순서대로 각각 2개, 1개, 3개의 클래스로 이루어져 있다. 우리는 분류자에 나열된 모든 클래스에 속한 HTML 요소는 그 분류자에 <strong>속한다</strong>고 한다.</p>
+<p>선택자는 하나 이상의 분류자로 구성되며, 인접한 두 분류자는 공백, 오른 꺽쇠(<strong>" &gt; "</strong>), 공백 문자열로 구분된다. HTML 요소는 재귀적으로 정의된 아래와 같은 방법으로 선택자에 의해 선택된다.</p>
+<ul>
+<li>선택자 S가 딱 하나의 분류자 k로 구성되었다면, k에 해당하는 요소는 S에 해당한다.</li>
+<li>선택자 S가 'T k'의 형태이며 T가 선택자, k가 분류자라면, k에 해당하는 요소 E가 T에 해당하는 요소 F에 포함되어 있다면(직접 포함일 필요는 없다), E는 S에 해당한다.</li>
+<li>선택자 S가 'T &gt; k'의 형태이며 T가 선택자, k가 분류자라면, k에 해당하는 요소 E의 부모 F가 T에 해당할 경우, E가 S에 해당한다.</li>
+</ul>
+<p>N 줄로 구성된 문서와 M 개의 선택자가 주어질 때, 각 선택자에 해당하는 모든 요소의 이름을 출력하는 프로그램을 작성하시오. 각각의 선택자에 대해 출력은 주어진 문서 상에 나타나는 순서와 반드시 일치해야 한다.</p></section>
+<section data-kind="input"><p>입력의 첫 줄에는 짝수 정수, <strong>N</strong>(2 ≤ N ≤ 10 000)이 주어지며, 전체 문서의 줄 수를 나타낸다.</p>
+<p>이어지는 <strong>N</strong>개의 줄에 문서의 내용이 주어진다. 각 줄은 위에서 설명한 대로 한 요소의 시작이거나 끝에 해당한다.</p>
+<p>그 다음 줄에는 선택자의 개수 <strong>M</strong>(1 ≤ M ≤ 5)이 정수로 주어진다.</p>
+<p>그 다음 <strong>M</strong>개 줄에는 각각의 선택자가 주어진다.</p>
+<p>입력되는 데이터의 모든 요소의 이름과 클래스는 영문 알파벳 소문자로만 구성되며 20자를 넘지 않는다.</p>
+<p>추가적으로, 입력 데이터의 각 줄은 5,000 글자를 넘지 않으며, 입력에 포함된 모든 줄의 길이를 합해도 5,000,000 글자를 넘지 않는다.</p></section>
+<section data-kind="output"><p>입력 데이터의 각 선택자마다 한 줄을 출력한다. 먼저 그 선택자에 해당하는 요소의 개수를 출력하고, 문서에 기술된 순서대로 요소의 이름(id)을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">22
+&lt;div id='a' class='banana mango'&gt;
+&lt;div id='b' class='orange'&gt;
+&lt;div id='c' class='banana'&gt;
+&lt;div id='d' class='apple mango orange'&gt;
+&lt;div id='e' class='orange'&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id='f' class='orange apple'&gt;
+&lt;div id='g' class='apple'&gt;
+&lt;div id='h' class='orange apple'&gt;
+&lt;div id='i' class='banana'&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id='j' class='banana'&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id='k' class='glupo voce daj mi sarme'&gt;
+&lt;/div&gt;
+5
+.banana
+.banana &gt; .sarme
+.banana &gt; .orange &gt; .banana
+.banana .apple.orange &gt; .orange
+.mango &gt; .orange .banana
+</pre>
+<pre data-kind="sample-output">4 a c i j
+0
+2 c j
+1 e
+3 c i j
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2014 &gt; Croatian Olympiad in Informatics 2014 1번</p><ul><li>문제를 번역한 사람: imagine9</li><li>문제의 오타를 찾은 사람: kks227</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">CSS</h1>
+<section data-kind="description"><p>Popular HTML documents have a hierarchical structure. This means they consist of so-called elements that have a name and certain attributes and can contain other elements. In this task we consider documents that consist only of nested div elements. Specifically, each document consists of lines of the following form:</p>
+<pre>
+&lt;div id=’name’ class=’class<sub>1</sub> class<sub>2</sub> . . . class<sub>K</sub>’&gt; element beginning
+...                                                element content
+&lt;/div&gt;                                             element end</pre>
+<p>Thus, a single element consists of a line that detones its beginning, a line that denotes its end, and in between these two lines is the content of the element which can either be empty of consist of a series of other elements that can again contain other elements and so on. The document itself consists of a series of elements (some of which may contain other elements). Additionally, the following holds for a representation of an element:</p>
+<ul>
+<li>The name of the element is an array of lowercase letters of the English alphabet. The name uniquely identifies the element in the document, and no two different elements have the same name.</li>
+<li>Each of the classes of elements is also an array of lowercase letters of the English alphabet. If a class is listed in the initial list of elements, we say that an element belongs to that class. Each element can belong to one or more different classes. Different elements can belong to same classes.</li>
+<li>The only space charactes that appear in the representation of an element are, respectively, one single space before id, one single space before class and possible spaces between individual classes, exactly one space between two adjacent classes.</li>
+</ul>
+<p>If element E is written in the content of element F (anywhere between the lines that denote the beginning and the end of element E), we say that F contains E or, in other words, that E is contained in F. We say that element E is the parent of element F if F is contained in E and there is not a single element G such that F is contained in G and G is contained in E.</p>
+<p>CSS is a style sheet language used for describing the look and formatting of HTML elements when seen in a Web browser. An important part of that language are so-called selectors and classifiers. A classifier is a series of characters that begins with a dot and is followed by one or more classes separated by dots. Again, only lowercase letters of the English alphabet must appear in classes. Some examples of classifiers are: ".banana.apple", ".banana", ".apple.banana.mango". These classifiers consist of two, one and three classes, respectively. We say that a certain HTML element corresponds to a classifier if it belongs to all classes that are listed in the classifier.</p>
+<p>A selector consists of one or more classifiers and two adjacent classifiers in a selector can be separated with either a single space or a series of space-greater than-space characters (‘ &gt; ’). Correspondence of an HTML element to a selector is recursively defined in the following way:</p>
+<ul>
+<li>If S is a selector which consists of exactly one classifier k, the element corresponds to S if it corresponds to k.</li>
+<li>If S is a selector in the form of ‘T k’ where T is a selector and k is a classifier, the element E corresponds to S if it corresponds to k and is contained (not necessarily directly) in an element F which corresponds to T.</li>
+<li>If S is a selector in the form of ‘T &gt; k’ where T is a selector and k is a classifier, the element E corresponds to S if it corresponds to k and its parent F corresponds to T.</li>
+</ul>
+<p>You are given a document which consists of N lines and you are given M selectors. Write a programme that will, for each given selector, output the names of all elements that correspond to it. For each individual selector, the names must be output in the order they appear in the given document.</p></section>
+<section data-kind="input"><p>The first line of input contains an even integer N (2 ≤ N ≤ 10 000), the number of lines in the document.</p>
+<p>The following N lines contain the lines of the document. Each line will correspond to a beginning or an end of an element as described in the task.</p>
+<p>The following line contains the integer M (1 ≤ M ≤ 5), the number of selectors.</p>
+<p>Each of following M lines contains a single selector.</p>
+<p>The names of all elements and classes in the input data will consist of only lowercase letters of the English alphabet and their length will not be greater than 20 characters.</p>
+<p>Additionally, not a single line in the input data will be longer than 5 000 characters and the sum of the lengths of all the lines in the input will not exceed 5 000 000.</p></section>
+<section data-kind="output"><p>For each selector in the input data, output a single line. Firstly, output the number of elements that correspond to the given selector and then the names of corresponding elements in aforementioned order.</p></section>
+</section>
+</article>

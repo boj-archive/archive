@@ -1,0 +1,51 @@
+<article data-problem-id="13570" data-locale="en">
+<h1 data-kind="title">13570. Virus</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>A malicious computer virus is to spread through a tree network. The network forms a binary tree and the infection or protection of nodes will be done as in the following process:</p>
+<ol>
+<li>At time 0, the virus infects the root.</li>
+<li>At each subsequent time step, only a single uninfected node can be protected by a computer vaccine. Also, at each subsequent time step, the virus spreads from infected nodes to all their unprotected child nodes. Once infected or protected, a node remains so during the whole process.</li>
+<li>When the virus can be no longer spread, the process ends.</li>
+</ol>
+<p>In this problem, we would like to minimize the number of infected nodes when the process ends. For example, consider the network in Figure 1.</p>
+<p><img alt="" src="./assets/13570/372ecb4d-ead9-4dc9-9e13-335e1147d453.png"/></p>
+<p>Figure 1. Illustration of a computer network.</p>
+<p>At time 0, the virus infects the root of network, node 1. At time 1, suppose node 3 is protected, then the virus infects node 2. Subsequently, suppose node 4 is protected at time 2, then the virus can be no longer spread. When the process ends, the number of infected nodes is 2. If node 2 is protected instead of node 3 at time 1, the virus infects node 3 and the number of infected nodes cannot be smaller than 2. So, the minimum possible number of infected nodes is 2 in this example.</p>
+<p>Given a network of binary tree, you are to write a program that computes the minimum possible number of infected nodes.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input starts with a line containing a positive integer n (1 ≤ n &lt; 2<sup>20</sup>) which represents the number of nodes in the network. Then follow n lines; the i-th line describes the node i with two integers representing the left child and the right child of the node. It is assumed that nodes are numbered from 1 to n. The root of network is node 1, and an empty node is represented by 0.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line which contains the minimum possible number of infected nodes.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+2 3
+4 0
+5 6
+0 0
+0 0
+0 0
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+2 3
+0 0
+0 0
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+3 2
+0 0
+0 4
+0 0
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2016 L번</p></section>
+</article>

@@ -1,0 +1,32 @@
+<article data-problem-id="1171" data-locale="ko">
+<h1 data-kind="title">1171. 사오정</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>민식이는 애들과 토론 중이다. 안타깝게 민식이의 남의 말을 제대로 알아듣지 못한다. 민식이 귀가 다른 사람이 한 말을 인식하는 방법은 다음과 같다. 일단 민식이는 다른 사람이 말한 말을 2진수로 바꾸어 듣는다. 그리고 다른 사람이 한 말의 i번째 비트는 민식이가 인식하는 이진수의 j번째 비트에 위치하게 되는데 항상 |j - i| ≤ D가 성립한다. 이렇게 만들어진 이진수로 민식이는 알아듣게 된다.</p>
+<p>만약 다른 사람이 한 말이 0110이라면 민식이가 알아듣는 이진수의 후보는 0101, 0110, 1001, 1010으로 총 4가지이다.</p>
+<p><img alt="" height="76" src="./assets/1171/277cb67c-70b6-44c4-96ff-3155d77ea18b.JPG" width="222"/></p>
+<p>문제는 다른 사람이 말하는 이진수와 정수 D, K가 주어지면 민식이가 알아듣는 이진수 후보의 개수와 이 후보들 중 K번째로 작은 이진수를 출력하는 문제이다.</p></section>
+<section data-kind="input"><p>첫 줄에는 이진수 비트의 개수 N(1 ≤ N ≤ 2,000)과 D(0 ≤ D &lt; N), K(1 ≤ K ≤ 100,000,000)가 공백으로 구분되어 주어진다. 두 번째 줄에는 다른 사람이 말한 N비트의 2진수가 주어진다.</p></section>
+<section data-kind="output"><p>첫 줄에 민식이가 알아들을 것으로 예상되는 2진수의 총 후보의 개수를 100,000,000로 나눈 나머지를 출력한다. 다음 줄에는 이 이진수의 후보 중 K번째로 작은 2진수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 1 3
+0110
+</pre>
+<pre data-kind="sample-output">4
+1001
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2008-2009 Season &gt; USACO Holiday Bonus 2009 Contest &gt; Gold 2번</p><ul><li>문제를 번역한 사람: author6</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Transmission Delay</h1>
+<section data-kind="description"><p>Farmer John has taken to yodeling from the top of the barn in order to communicate with the cows out in the pastures. Being bovine and all, cows can hear binary messages (0's and 1's) but have trouble with perfect communications because FJ's yodeling echoes off the silo. In fact, in a sequence of N (1 &lt;= N &lt;= 2,000) bits, Bessie will always receive a sequence of N bits, with the same number of 0s and 1s, but each 0 or 1 might be delayed.</p>
+<p>Precisely speaking, for a given number D (0 &lt;= D &lt; N), the i-th bit might be heard as the j-th one as long as |i - j| &lt;= D (in other words, no bit appears in a position farther than distance D from its original position).</p>
+<p>Consider the following message as an example: 0110. Four possible messages might be heard if D = 1: 0101, 0110, 1001, and 1010.</p>
+<p>Given the message to be yodeled by FJ, along with two numbers D and K (1 &lt;= K &lt;= 100,000,000), determine the number of different messages that might be heard by Bessie, modulo 100,000,000. Also determine the K-th smallest such message in lexicographical order (in binary representation, with 0 coming before 1). It is guaranteed that K will be no larger than the number of different possible messages.</p></section>
+<section data-kind="input"><p>* Line 1: Three space-separated integers: N, D, and K</p>
+<p>* Line 2: FJ's binary message, containing exactly N bits</p></section>
+<section data-kind="output"><p>* Line 1: The number of different possible messages that can heard by Bessie, mod 100,000,000</p>
+<p>* Line 2: The K-th smallest such message (in binary representation)</p></section>
+</section>
+</article>

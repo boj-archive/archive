@@ -1,0 +1,55 @@
+<article data-problem-id="4881" data-locale="ko">
+<h1 data-kind="title">4881. 자리수의 제곱</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>양의 정수를 하나 고른 뒤, 각 자리수의 제곱의 합을 구한다. 이것을 계속 반복하면, 흥미로운 특징을 가지는 무한 수열을 얻을 수 있다.</p>
+<p>가장 처음에 5로 시작했을 때, 다음과 같은 수열을 얻을 수 있다.</p>
+<p>5, 25, 29, 85, 89, 145, 42, 20, 4, 16, 37, 58, ...</p>
+<p>여기서 가장 흥미로운 특징은 58다음에 나타난다. 5<sup>2</sup> + 8<sup>2</sup> = 89로 이 숫자는 이미 수열에 나왔단 수이다. 즉, 58 다음부터 수열은 다음과 같은 구간이 반복해서 나온다. 89, 145, 42, 20, 4, 16, 37, 58</p>
+<p>위의 사이클은 다른 숫자로 시작해도 나타나는 사이클이다. (3, 18, 36, 64, 등등등)</p>
+<p>어떤 숫자는 1로 반복되는 사이클이 나타나기도 한다. 예를 들어 19로 시작했을 때를 살펴보자.</p>
+<p>19, 82, 68, 100, 1, ...</p>
+<p>두 숫자가 주어졌을 때, 같은 수가 나올 때 까지 필요한 수열의 길이의 합의 최솟값을 구하는 프로그램을 작성하시오.</p>
+<p>예를 들어, 61과 29로 시작하면, (61, 37, 58, <strong>89</strong>)와 (29, 85, <strong>89</strong>)에서 같은 수를 만들 수 있다. 19와 100으로 시작하는 경우에는 (19, 82, 68, <strong>100</strong>), (<strong>100</strong>)으로 같은 수를 만들 수 있다.</p></section>
+<section data-kind="input"><p>입력을 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 한 줄로 이루어져 있고, A와 B가 주어진다. (0 &lt; A, B &lt; 10<sup>9</sup>)</p>
+<p>마지막 줄에는 0이 두 개 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, A와 B를 출력하고, 두 수열의 길이의 합의 최솟값을 출력한다. 만약, 두 수열에서 같은 수가 나타나지 않는다면, 0을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">89 89
+19 100
+61 19
+0 0
+</pre>
+<pre data-kind="sample-output">89 89 2
+19 100 5
+61 19 0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>89, 145, 42, 20, 4, 16, 37, 58 사이클</p>
+<p><img alt="" src="./assets/4881/48cd808b-0727-485c-82a1-3e3279ad0fbf.png"/></p>
+<p>1 사이클</p>
+<p><img alt="" src="./assets/4881/68ab1b53-4f59-4023-ae65-b155323be868.png"/></p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2010 Arab Collegiate Programming Contest B번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: veydpz</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Sum the Square</h1>
+<section data-kind="description"><p>Take any positive number, ﬁnd the sum of the squares of its digits, repeat! You’ll end up with an inﬁnite sequence with an interesting property that we would like to investigate further. Starting with the number 5, the sequence is:</p>
+<p>(5,25,29,85,89,145,42,20,4,16,37,58,...)</p>
+<p>The interesting part is in what comes after 58: 5<sup>2</sup> + 8<sup>2</sup> = 89 which is a number that’s already been seen in the sequence. In other words, after 58, the sequence will fall into the repeating cycle: 89,145,42,20,4,16,37,58.</p>
+<p>What’s amazing is that this cycle will appear for many other numbers: 3, 18, 36, and 64 just to name a few. (see ﬁgure on the following page.)</p>
+<p>For some numbers, the sequence will fall into another repeating cycle by reaching 1. (see second ﬁgure on the following page) For example, starting with 19, you’ll end up with the sequence:</p>
+<p>(19,82,68,100,1,...)</p>
+<p>And that’s about it. Any number you choose will end up falling into a repeating cycle: Either the 89,145,... cycle or the 1,... cycle.</p>
+<p>Given two numbers, your objective is to generate as few numbers in their sequences for the two sequences to intersect at one common number. For example, given 61 and 29, we can achieve what’s required by generating the sequences: (61,37,58,<strong>89</strong>) and (29,85,<strong>89</strong>). Similarly, for 19 and 100, the sequences would be (19,82,68,<strong>100</strong>) and (<strong>100</strong>).</p></section>
+<section data-kind="input"><p>Your program will be tested on one or more test cases. Each test case is speciﬁed on a single line having two integers (0 &lt; A, B &lt; 10<sup>9</sup>).</p>
+<p>The last case is followed by a dummy line made of two zeros.</p></section>
+<section data-kind="output"><p>For each test case, print the following line:</p>
+<pre>
+A B S</pre>
+<p>Where A, B are as in the input and S is the (minimum) sum of the lengths of the two sequences. If the sequences starting at A and B do not intersect, then S = 0.</p></section>
+<section data-kind="hint"><p>Few numbers falling into the 89,145,42,20,4,16,37,58 cycle</p>
+<p><img alt="" src="./assets/4881/48cd808b-0727-485c-82a1-3e3279ad0fbf.png"/></p>
+<p>Few numbers falling into the 1 cycle.</p>
+<p><img alt="" src="./assets/4881/68ab1b53-4f59-4023-ae65-b155323be868.png"/></p></section>
+</section>
+</article>

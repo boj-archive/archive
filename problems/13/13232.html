@@ -1,0 +1,51 @@
+<article data-problem-id="13232" data-locale="en">
+<h1 data-kind="title">13232. Domain clusters</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>We are analyzing how the domains on the Internet connect to each other. A domain is the part of a URL that comes before the / character. Examples of domains are: twitter.com, aipo.computing.dcu.ieor google.com. A domain d1 is connected to a domain d2 if there is a link from d1 to d2 or if d1 is connected to a domain d3 and d3 is connected to d2. We consider that a domain is connected to itself. In the following structure of domains:</p>
+<p><img alt="" src="./assets/13232/0549daf5-5e41-44a1-b03f-e38ff7f8e4b5.png"/></p>
+<ul>
+<li>D1 is connected to D2, D3 (through D2), D4 and D5 (through D3).</li>
+<li>D2 is connected to D3, D4 (through D3) and D5 (through D3).</li>
+<li>D3 is connected to D2, D4 and D5.</li>
+<li>D4 is not connected to any other domain.</li>
+<li>D5 is connected to D2, D3 (through D2) and D4 (through D3).</li>
+</ul>
+<p>We want to obtain the biggest subset of domains S where each domain in S is connected to all the other domains in S. In the example above we have the following subsets that meet this criteria:</p>
+<ul>
+<li>D1: Connected to itself.</li>
+<li>D2, D3, D5: We can arrive from D2 to D3 and D5, from D3 to D2 and D5 and from D5 to D2 and D3.</li>
+<li>D4: Connected to itself.</li>
+</ul>
+<p>Please, given the links of the Internet, compute the size of the biggest subset.</p></section>
+<section data-kind="input"><p>The first line will contain an integer D representing the number of domains. The names of the domains will be integers from 1 to D. (1 ≤ D ≤ 5000)</p>
+<p>The second line will contain an integer L representing the number of links between domains. The following L lines will contain two integers each. The first integer is the source of the link and the second is the destination. Remember that a link from A to B does not imply a link from B to A and that every domain is connected to itself without the need of an explicit link. No link will appear more than once. (0 ≤ L ≤ D<sup>2</sup>)</p></section>
+<section data-kind="output"><p>The size of the biggest subset of domains that meet the criteria above. If two or more subsets are tied for the biggest size, print the size of any of them.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+7
+1 2
+1 4
+2 3
+3 4
+3 2
+3 5
+5 2
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+4
+1 2
+4 1
+3 4
+2 3
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; All-Ireland Programming Olympiad &gt; 2015 AIPO National Finals - Senior 3번</p></section>
+</article>

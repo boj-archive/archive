@@ -1,0 +1,39 @@
+<article data-problem-id="1559" data-locale="ko">
+<h1 data-kind="title">1559. 놀라운 미로</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>MxN개의 칸으로 구성된 미로가 있다. 각 칸에는 4개의 인접한 곳으로 이동할 수 있는 문이 있다. 이 4개의 문은 한 번에 한 개만 열리며, A에서 B로 가는 문과 B에서 A로 가는 문은 별개로 작동한다. 문들의 초기 상태는 입력에서 주어지며, 1분에 한 번 시계 방향으로 90도씩 바뀐다.</p>
+<p>미로에는 총 K개의 보물상자가 있다. 당신은 1분에 문이 열린 방향으로 한 칸 움직이거나 원하는 방향의 문이 열릴 때까지 기다릴 수 있다.</p>
+<p>미로에서 당신이 시작하게 될 위치는 (1, 1)이며, 목표는 모든 보물 상자를 가지고 (M, N)에 도달하는 것이다. 물론 보물 상자를 전부 가지고 있지 않더라도 (M, N)에는 갈 수 있지만 미로를 탈출하기 위해서는 모든 보물 상자를 모아서 가야 한다.</p>
+<p>이때 미로를 탈출하기 위한 최소 시간을 구하시오.</p></section>
+<section data-kind="input"><p>입력 데이터는 여러 개의 테스트 케이스로 구성되어 있다. 각각의 입력은 두 정수 M, N(2 ≤ M, N ≤ 100)으로 시작하며, 다음 M개의 줄에는 초기에 문이 열린 방향을 나타내는 N, E, S, W중 하나의 문자가 각 줄에 N개씩 주어진다.</p>
+<p>예를 들어 칸의 위치가 (r, c)라면, N, E, S, W는 각각 (r - 1, c), (r, c + 1), (r + 1, c), (r, c - 1)로 가는 문이 열려 있다는 것을 의미한다.</p>
+<p>이후 보물 상자의 개수인 K(1 ≤ K ≤ 8)가 주어지고, 그 다음 K개의 줄에 각각의 보물상자의 위치를 나타내는 R, C가 주어진다. 한 칸에 여러 개의 보물 상자가 있는 경우는 없으며 보물 상자의 위치가 (1, 1)이거나 (M, N)인 경우도 없다.</p>
+<p>마지막 줄의 "0 0"은 입력의 끝을 알린다.</p></section>
+<section data-kind="output"><p>각각의 테스트 케이스에 대해 미로를 탈출하기 위한 최소 시간을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 2
+EE
+NN
+1
+1 2
+0 0
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; Alberta Collegiate Programming Contest &gt; ACPC 2012 F번</p><ul><li>문제를 번역한 사람: luke0201</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Amazing Maze</h1>
+<section data-kind="description"><p>Maze is a grid of MxN cells, each cell has 4 doors that allow you to move into one of the neighbouring cells. At any point of time only one of them is open. Doors are one-way, meaning that if you can move from cell A to B it does not necessarily mean that you can move from B to A at the same point of time. The initial arrangement of doors is given, after one unit of time has passed the currently open door closes and the one that is 90 degrees clockwise from it opens.</p>
+<p>There are K treasure chests that you are supposed to pick up and their coordinates are given. You can only move from one cell to another if the corresponding door is open. Moving from cell to cell takes one unit of time, but you may have to wait for the specific door to open.</p>
+<p>You start at the top left corner (1,1), have to pick up all treasure chests and exit the maze at the bottom right square (M,N). You can enter the square (M,N) at any time, but will be able to exit only if you collected all treasure chests. "Exit" does not mean that you have to get off the grid, just that you are at (M,N) with all the treasures.</p>
+<p>What is the minimum time you need to accomplish this task?</p></section>
+<section data-kind="input"><p>Several test cases, each begins with two integers on a line, M and N (2 &lt;= M,N &lt;= 100). M lines follow with N characters, each of them one of N,E,S or W, indicating the side of the cell that is open at time 0.</p>
+<p>If we label a cell as (r,c), N,E,S,W allow movement to (r-1,c),(r,c+1),(r+1,c),(r,c-1) respectively.</p>
+<p>Next line contains the integer K (1 &lt;= K &lt;= 8), the number of cells containing treasure chests. K lines follow with two integers R and C on each, denoting the coordinates of treasure chests. All K locations will be distinct and none of them will be at (1,1) or (M,N).</p>
+<p>The last case is followed by the line containing two zeros.</p></section>
+<section data-kind="output"><p>For each test case print the minimum time needed to exit the maze after collecting all treasure chests, as described in the problem statement.</p></section>
+</section>
+</article>

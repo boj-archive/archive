@@ -1,0 +1,46 @@
+<article data-problem-id="9642" data-locale="en">
+<h1 data-kind="title">9642. Omar’s Bug</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Omar is the youngest programer in the world, he is just 11 months old. He has read about the binary search algorithm, and he decided to write it by himself.</p>
+<p>He wrote the following function (its syntax is valid and it does the same job in both C++ and Java):</p>
+<pre>
+int findFirstGreaterThanOrEqual(int array[], int N, int X) {
+    int start = 0, end = N;
+    while (start &lt; end) {
+        int middle = (start + end) / 2;
+        if (array[middle] &gt; X) {
+            end = middle;
+        } else {
+            start = middle + 1;
+        }
+    }
+    return start;
+}</pre>
+<p>The function will always be called with parameters which satisfy the following conditions:</p>
+<ol>
+<li>The first parameter is an array which contains at least 1 integer and at most 99 integers.</li>
+<li>The array contains distinct integers and it is sorted in increasing order.</li>
+<li>The integers in the array are positive and each one is at most 100.</li>
+<li>N is the number of elements in this array.</li>
+<li>X is a positive integer which is at most 100.</li>
+</ol>
+<p>Here is how Omar wants the function to work:</p>
+<p>If there is no integer in the given array which is greater than or equal to X , Omar wants the function to return N . Otherwise, Omar wants the function to return the index of the smallest integer in the array that is greater than or equal to X (the first element in the array has index 0).</p>
+<p>Unfortunately there is a bug in the function and it returns wrong result for some cases, and Omar can not find the bug (he is too young). Can you help him to generate some arrays to test his function?</p></section>
+<section data-kind="input"><p>Your program will be tested on one or more test cases. The first line of the input will be a single integer T, the number of test cases (1 ≤ T ≤ 100). Followed by the test cases, each test case is described in one line which contains 3 integers separated by a single space N X Y (1 ≤ N ≤ 99), (1 ≤ X ≤ 100) and (1 ≤ Y ≤ 2). N is the value of the second parameter and X is the value of the third parameter. If Y is 1, you should generate an array which when passed to the function with the given parameters, the function will return a correct result. If Y is 2, you should generate an array which when passed to the function with the given parameters, the function will return a wrong result. In both cases, the generated array must satisfy the above conditions.</p>
+<p>Note that correct or wrong result is relative to the way which Omar wants the function to work.</p></section>
+<section data-kind="output"><p>For each test case, print on a single line, N integers separated by a single space, the first integer is the first integer in the generated array, the second integer is the second integer in the generated array and so on (the generated array should satisfy the above conditions). If there is more than one correct solution, print the lexicographically smallest one.</p>
+<p>When comparing two different arrays of the same length, the lexicographically smaller array is the one with a smaller value on the smallest index where they differ.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3 3 1
+4 7 2
+</pre>
+<pre data-kind="sample-output">1 2 4
+1 2 3 7
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2013 Arab Collegiate Programming Contest L번</p></section>
+</article>

@@ -1,0 +1,67 @@
+<article data-problem-id="5961" data-locale="en">
+<h1 data-kind="title">5961. The Lost Cows</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>One sunny day farmer John was kidnapped by evil farmer Marcus's cows. FJ wasn't too concerned about his forced holiday but wanted to make sure that his cows got home safely together.</p>
+<p>The cows are spread out in every one of FJ's N (3 &lt;= N &lt;= 200) pastures conveniently numbered 1..N. The barn is located at pasture 1. The farm has an interesting navigation system: at every pasture i there are M (1 &lt;= M &lt;= 200) signs S_ij (1 &lt;= S_ij &lt;= N) which one could reference as S_i1..S_iM; each sign points the way to a pasture. Sometimes a sign points to a path that leads back to the same pasture.</p>
+<p>Farmer Marcus's cows allow FJ to write a single message to all of his cows. FJ's plan is to write a list of sign numbers such that any cow who follows those instructions will all arrive at the barn when each cow has completed all the instructions.</p>
+<p>When a cow starts at a given pasture then she will first follow the path indicated by the first sign number on FJ's list. When she arrives at the second pasture, she looks at the second sign of FJ's list and follows the path marked by that sign. She continues until she exhausts the instruction list, at which point she should be at the barn.</p>
+<p>Find a list of instructions containing no more than 5,000,000 sign numbers that will guide every cow, from every pasture, to the barn after all instructions are followed.  It is guaranteed that such a list exists.</p>
+<p>Consider a set of three signs in four pastures that direct the cows like these do:</p>
+<pre>
+                               ** Pasture# **
+                              1    2    3    4
+                     Sign 1   4    4    1    3
+                     Sign 2   1    3    2    4
+                     Sign 3   4    2    3    1</pre>
+<p>The set of instructions below will direct cows to the barn from any of the four pastures:</p>
+<pre>
+       Instruction#   Sign#            Instruction#   Sign#
+            1           1                   5           3
+            2           2                   6           1
+            3           1                   7           3
+            4           2</pre>
+<p>The cow in pasture 1 will read sign #1 at time 1 and be directed to pasture 4.  At time 2, she is in pasture 4 and (per FJ's instructions) read sign #2 and then be directed to pasture 4. Below is a table that shows the cow's travels:</p>
+<pre>
+                  * * * *  Cow in pasture  1  * * * *
+
+        Time    CurrentPasture#    WhichSign     Sign-&gt;Nextpasture
+          1            1               1                4
+          2            4               2                4 (same pasture!)
+          3            4               1                3
+          4            3               2                2
+          5            2               3                2 (same pasture)
+          6            2               1                4
+          7            4               3                1 Barn!
+
+Similarly: Pasture 2's cow visits pastures [2]-4-4-3-2-2-4-1. 
+           Pasture 3's cow visits pastures [3]-1-1-4-4-1-4-1.
+           Pasture 4's cow visits pastures [4]-3-2-4-4-1-4-1.</pre>
+<p>Given a set of signs, create a set of instructions.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: Two space separated integers: N and M</li>
+<li>Lines 2..M+1: Line i+1 describes the contents of each pasture's N signs with N integers: S_1i..S_Ni</li>
+</ul>
+<p> </p></section>
+<section data-kind="output"><ul>
+<li>Lines 1..?: The sign numbers the cows should follow, one per line.</li>
+</ul>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 3
+4 4 1 3
+1 3 2 4
+4 2 3 1
+</pre>
+<pre data-kind="sample-output">1
+2
+1
+2
+3
+1
+3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2010-2011 Season &gt; USACO February 2011 Contest &gt; Gold 2번</p></section>
+</article>

@@ -1,0 +1,67 @@
+<article data-problem-id="3657" data-locale="ko">
+<h1 data-kind="title">3657. 총격전</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>선영: "상근이가 총을 먼저 쐈어요!"</p>
+<p>상덕: "아니에요. 희원이가 있는 쪽에서 총소리가 먼저 났어요!"</p>
+<p>논쟁은 얼마 전에 있었던 큰 총격전에 대한 재판내내 계속 되었다. 다행히도 총격전에 참가한 모든 사람은 죽지 않았다. 하지만, 총이 발사된 순서는 모두가 동의하지 않았다. 모든 사람은 최대 한 발을 발사했다. 하지만, 모든 일이 너무나 빠르게 일어났다. 총이 발사된 순서를 알아내야 유죄와 무죄를 판결할 수 있기 때문에, 순서를 알아내는 것은 매우 중요하다.</p>
+<p>갑자기 경찰관 현우가 논쟁에 끼어들었다.</p>
+<p>현우: "난 총격전이 일어난 그 시점의 위성 사진을 가지고 있다. 너희들이 어디에 있는 지를 정확하게 알 수 있지. 상덕이는 상근이보다 희원이에게 매우 가깝게 있었고, 선영이는 상근이보다 희원이에게 조금 가깝게 있었군. 소리는 1초에 340m를 움직이지. 상덕이는 상근이가 총을 먼저 쐈다고 하더라도, 희원이의 총소리를 먼저 들었을 거야. 그런데, 선영이는 희원이에게 조금 가깝게 있었는데도 상근이의 총소리를 먼저 들었네? 상근이가 제일 처음으로 총을 발사한 사람이네!"</p>
+<p>위와 같은 상황이 주어졌을 때, 총을 발사한 순서를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수가 주어진다. 테스트 케이스의 개수는 최대 100개이다.</p>
+<p>테스트 케이스의 첫째 줄에는 총격전에 연루된 사람의 수 n (2 ≤ n ≤ 100)과 진술의 수 m (1 ≤ m ≤ 1000) 이 주어진다.</p>
+<p>다음 n개 줄에는 사람의 이름 S와 그 사람의 위치 x와 y가 주어진다. 이름은 길이가 최대 20이며, 알파벳 소문자와 대문자로만 이루어져 있다. 좌표는 원점으로부터 떨어진 거리이며 단위는 미터이다.</p>
+<p>다음 m개 줄에는 각 사람의 진술 "S1 heard S2 firing before S3"가 주어진다. S1, S2, S3은 사람의 이름이며, S2 ≠ S3이다.</p>
+<p>만약, 어떤 사람이 S2, S3로 언급된 적이 없으면, 그 사람은 총을 쏘지 않았다고 가정한다. 두 사람이 같은 장소에 있는 경우는 없다.</p>
+<p>테스트 케이스는 정답에 영향을 주지 않기 위해 거리의 오차가 10<sup>-7</sup>보다 작게 만들어져 있다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스 마다 총을 쏜 순서를 출력한다. 만약, 가능한 순서가 여러 가지라면 "UNKNOWN"을 출력하고, 가능한 순서가 없는 경우에는 "IMPOSSIBLE"을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+4 2
+BillyTheKid 0 0
+Andy 10 0
+John 19 0
+Larry 20 0
+Andy heard BillyTheKid firing before John
+Larry heard John firing before BillyTheKid
+2 2
+Andy 0 0
+Beate 0 1
+Andy heard Beate firing before Andy
+Beate heard Andy firing before Beate
+3 1
+Andy 0 0
+Beate 0 1
+Charles 1 3
+Beate heard Andy firing before Charles
+</pre>
+<pre data-kind="sample-output">BillyTheKid John
+IMPOSSIBLE
+UNKNOWN
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2011 G번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Smoking gun</h1>
+<section data-kind="description"><p>Andy: ”Billy the Kid ﬁred ﬁrst!”</p>
+<p>Larry: ”No, I’m sure I heard the ﬁrst shot coming from John!”</p>
+<p>The arguments went back and forth during the trial after the big shoot-down, somewhere in the old wild west. Miraculously, everybody had survived (although there were serious injuries), but nobody could agree about the exact sequence of shots that had been ﬁred. It was known that everybody had ﬁred at most one shot, but everything had happened very fast. Determining the precise order of the shots was important for assigning guilt and penalties.</p>
+<p>But then the sheriff, Willy the Wise, interrupted: ”Look, I’ve got a satellite image from the time of the shooting, showing exactly where everybody was located. As it turns out, Larry was located much closer to John than to Billy the Kid, while Andy was located just slightly closer to John than to Billy the Kid. Thus, because sound travels with a ﬁnite speed of 340 meters per second, Larry may have heard John’s shot ﬁrst, even if Billy the Kid ﬁred ﬁrst. But, although Andy was closer to John than to Billy the Kid, he heard Billy the Kid’s shot ﬁrst – so we know for a fact that Billy the Kid was the one who ﬁred ﬁrst!</p>
+<p>Your task is to write a program to deduce the exact sequence of shots ﬁred in situations like the above.</p></section>
+<section data-kind="input"><p>On the ﬁrst line a positive integer: the number of test cases, at most 100. After that per test case:</p>
+<ul>
+<li>one line with two integers n (2 ≤ n ≤ 100) and m (1 ≤ m ≤ 1 000): the number of people involved and the number of observations.</li>
+<li>n lines with a string S, consisting of up to 20 lower and upper case letters, and two integers x and y (0 ≤ x, y ≤ 1 000 000): the unique identiﬁer for a person and his/her position in Cartesian coordinates, in metres from the origin.</li>
+<li>m lines of the form “S1 heard S2 firing before S3”, where S1, S2 and S3 are identiﬁers among the people involved, and S2 ≠ S3.</li>
+</ul>
+<p>If a person was never mentioned as S2 or S3, then it can be assumed that this person never ﬁred, and only acted as a witness. No two persons are located in the same position.</p>
+<p>The test cases are constructed so that an error of less than 10<sup>-7</sup> in one distance calculation will not affect the output.</p></section>
+<section data-kind="output"><p>Per test case:</p>
+<ul>
+<li>one line with the ordering of the shooters that is compatible with all of the observations, formatted as the identiﬁers separated by single spaces.</li>
+</ul>
+<p>If multiple distinct orderings are possible, output “UNKNOWN” instead. If no ordering is compatible with the observations, output “IMPOSSIBLE” instead.</p></section>
+</section>
+</article>

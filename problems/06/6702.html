@@ -1,0 +1,94 @@
+<article data-problem-id="6702" data-locale="en">
+<h1 data-kind="title">6702. Lazy Evaluation</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Most of the programming languages used in practice perform strict- evaluation. When a function is called, the expressions passed in the function arguments (for instance a + b in f (a + b, 3)) are evaluated first, and the resulting values are passed to the function.<br/>
+However, this is not the only way how expressions can be evaluated, and in fact, even such a mainstream language as C++ is sometimes performing lazy evaluation: the operators &amp;&amp; and || evaluate only those arguments that are needed to determine the value of the expression.</p>
+<p>Pa ̊l Christian is now working on a comparative study of the perfor- mance of the lazy and strict evaluation. Pa ̊l wants to evaluate in both ways a set of expressions that follow this simplified syntax:</p>
+<ul>
+<li>an expression is either a constant, a name, or a function call</li>
+<li>a constant is a signed 32-bit integer; for example, 3, 0, -2, 123 are constants;</li>
+<li>a name is a name of a built-in or user-defined function, for example, f , or add are names; names are words containing up to 32 lowercase letters from the English alphabet;</li>
+<li>function call has the form: ( f unction arg<sub>1</sub> . . . arg<sub>N</sub> ), where f unction is an expression that evaluates to some function of N arguments, and arg<sub>1</sub> . . . arg<sub>N</sub> are expressions that evaluate to arguments passed to the function. Forexample, ( f 3 5 ),or (add 2 (add 1 2 )) arevalid function calls.</li>
+</ul>
+<p>Expressions are evaluated according to the following simple rules:</p>
+<ul>
+<li>constants evaluate to themselves</li>
+<li>names evaluate to the functions they denote</li>
+<li>function calls:</li>
+</ul>
+<p><strong>  in lazy evaluation</strong>: the first expression is evaluated first to obtain a function, whose function body, with formal parameters substituted for the expressions provided as the arguments, is evaluated; how- ever, whenever some argument gets evaluated while evaluating the function body, the resulting value will replace all occurences of the same parameter in that function body. In other words, the expression passed in the argument is never evaluated more than once.<br/>
+ <strong> in strict evaluation</strong>: all expressions are evaluated first: the first expression should evaluate to a function, the remaining to values that are used as function arguments; the result is the result of evaluating the corresponding function body, where all occurences of formal parameters are replaced by the values obtained by evaluating the arguments.</p>
+<p>The following built-in functions are available: add x y - sum of the constants x and y, sub x y -returns the value x−y, mult x y -product of x and y, div x y - integer division, and rem x y - remainder (same semantics as ’/’ and ’%’ in C, C++ or Java), true x y - always returns x, false x y -always returns y, eq x y -returns true if x and y is the same constant, otherwise returns false, gt x y - returns true if x is greater than y, otherwise returns false.</p>
+<p>User-defined functions are defined using the following syntax: f unction name arg<sub>1</sub> . . . arg<sub>N</sub> = body, where arg<sub>1</sub> . . . arg<sub>N</sub> are distinct words (up to 32 English lowercase letters), denoting the formal parameters of the function, and the body is an expression. The formal parameters can occur in the body of the function in place of constants or names. The function name and the formal parameters are separated by a single space. There is one space on both sides of the “=”. Functions with zero (no) arguments are legal. Note that the formal parameters can overshadow the function names (i.e. op in definition of not in sample input overshadows the function name op), but each function must have a unique name.</p></section>
+<section data-kind="input"><p>The first part of the input contains (less than 1000) lines with one function definition each, followed by a single empty line. Forward references (that is, referring to functions defined later in the input) and recursion are legal.</p>
+<p>The second part of the input contains less than 1000 test expressions. Each test expression is an expression occupying a single line. Function names and the arguments are always separated by a single space, but there are no extra spaces around parentheses (see sample input). There is an empty line after the last expression. Expressions are to be evaluated by both the lazy and the strict evaluation.</p>
+<p>You can assume that all function definitions and expressions are syntactically correct, and that the arithmetic built-in functions (add, sub, mult, div, rem, eq, gt) will always be called with integers only, and no division by 0 occurs. Overflows outside the 32-bit integer range are legal and do not require any special treatment (just use the value produced by C, C++, or Java operators +, -, *, /, or %). In strict evaluation, built-in functions evaluate all their arguments too. In lazy evaluation, arithmetic built-in functions always evaluate all their arguments. All lines on the input contain no more than 255 characters including spaces.</p></section>
+<section data-kind="output"><p>The program should produce a table in exactly the following format:</p>
+<table>
+<tbody>
+<tr>
+<td>operator</td>
+<td>lazy evaluation</td>
+<td>strict evaluation</td>
+</tr>
+<tr>
+<td>add</td>
+<td>add<sub><span>lazy</span></sub></td>
+<td>add<sub>strict</sub></td>
+</tr>
+<tr>
+<td>sub</td>
+<td>sub<sub>lazy</sub></td>
+<td>sub<sub>strict</sub></td>
+</tr>
+<tr>
+<td>mult</td>
+<td>mult<sub>lazy</sub></td>
+<td>mult<sub>strict</sub></td>
+</tr>
+<tr>
+<td>div</td>
+<td>div<sub>lazy</sub></td>
+<td>div<sub>strict</sub></td>
+</tr>
+<tr>
+<td>rem</td>
+<td>rem<sub>lazy</sub></td>
+<td>rem<sub>strict</sub></td>
+</tr>
+</tbody>
+</table>
+<p><br/>
+where each op<sub>lazy</sub> is an integer - how many times op has been executed in lazy evaluation of all expressions, and op<sub>strict</sub> is the number of evaluations of op in strict evaluation. Spaces can occur arbitrarily. If the evaluation of a test expression does not terminate after a total of 2345 function evaluations, you can assume that it is in an infinite loop, the program should skip that expression, and do not count it into the totals (omit counting operations both in lazy and strict evaluation of this expression).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">if cond truepart elsepart = (cond truepart elsepart)
+fact x = (facta x 1)
+facta x a = (if (eq x 0) a (facta (sub x 1) (mult a x)))
+and x y = (x y false)
+ident x = x
+two = 2
+op op x = ((if (eq op 1) add sub) op x)
+not op = (op false true)
+sum n = (suma n 0)
+suma n a = (((gt n 1) suma false) (sub n 1) (add a n))
+
+(true (add 1 2) (mult 1 2))
+5
+true
+(and (gt (op (sub 2 1) 1) 5) (eq (two) (op 1 1)))
+(false (sub 1 2) (sum 4))
+((eq (true 1 2) (false 2 1)) (add 1 2) (sub 1 2))
+(fact 3)
+</pre>
+<pre data-kind="sample-output">operator lazy_evaluation strict_evaluation
+add             7		8
+sub             4		7
+mult            0		1
+div             0		0
+rem             0		0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Nordic Collegiate Programming Contest &gt; NCPC 2004 F번</p></section>
+</article>

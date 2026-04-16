@@ -1,0 +1,31 @@
+<article data-problem-id="18300" data-locale="en">
+<h1 data-kind="title">18300. Pseudo-Random Number Generator</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Donald loves nature. Being a programmer, Donald writes programs to simulate the growth of trees or to build realistic 3D landscapes. For this purpose, Donald needs a good pseudo-random number generator. He devises the following method to produce an infinite sequence of 40-bit unsigned integers (the lines in green are comments).</p>
+<ul>
+<li>M := 1 &lt;&lt; 40 // = 2<sup>40</sup> = 1 099 511 627 776</li>
+<li>S(0) := 0x600DCAFE // = 1 611 516 670</li>
+<li>S(n + 1) := (S(n) + (S(n) &gt;&gt; 20) + 12345) % M</li>
+</ul>
+<p>On the last line, x &gt;&gt; 20 denotes the quotient of the Euclidean division of x by 2<sup>20</sup> and x % M denotes the remainder of the Euclidean division of x by M.</p>
+<p>As a very first test to decide if this is indeed a good pseudo-random number generator, Donald wishes to count the number of even values produced by this sequence, in order to check whether this is close enough to 50%. Your help will be welcome.</p></section>
+<section data-kind="input"><p>The input consists of a single line, containing an integer N.</p></section>
+<section data-kind="output"><p>The output should contain a single line with a single integer corresponding to the number of even values in the sequence S(0), S(1), . . . , S(N − 1).</p></section>
+<section data-kind="constraint"><p>The input satisfies 0 ≤ N &lt; 2<sup>63</sup>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">500000000
+</pre>
+<pre data-kind="sample-output">250065867
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2019 H번</p></section>
+</article>

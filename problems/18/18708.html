@@ -1,0 +1,44 @@
+<article data-problem-id="18708" data-locale="en">
+<h1 data-kind="title">18708. Exciting Menus</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In a restaurant, given $N$ menus, where the menus are represented by the strings $S^1, \dots , S^N$. Each string $S^i$ is associated with an array $A^i$ (of the same length) of joy levels. In this problem, you should choose a submenu defined by three integers $(i, j, k)$, where $i$ is the index of one of the menus, and $j, k$ specify a substring of this chosen menu.</p>
+<p>We need to find the submenu of the highest quality, where the quality $Q$ is defined by the function:</p>
+<p>$$Q(i, j, k) = \text{popularity}(S^i_{j,k}) \cdot A^i_k \cdot |S^i_{j,k}|$$</p>
+<ul>
+<li>$S^i_{j,k}$ = The substring $[j, k]$ (where $j, k$ are one-based, inclusive) of the string $S^i$.</li>
+<li>popularity($S^i_{j,k}$) = number of menus (from $S^1, \dots , S^N$) that contain the submenu-string $S^i_{j,k}$ as a prefix.</li>
+<li>$|S^i_{j,k}|$ is the size of the submenu, which is the length of the substring representing the submenu.</li>
+<li>$A^i_k$ is the joy level of the submenu ($k$<sup>th</sup> entry of the $i$<sup>th</sup> array), please note that the index $j$ is not used here.</li>
+</ul>
+<p>Can you find the submenu of the highest quality? Please output the corresponding highest quality of the function $Q$.</p></section>
+<section data-kind="input"><p>The first line of the input contains a single integer $T$ specifying the number of test cases.</p>
+<p>Each test case begins with a line containing an integer $N$ ($1 \le N \le 10^5$) specifying the number of menus in the restaurant.</p>
+<p>Then $N$ lines follow, the $i$<sup>th</sup> line contains a string $S^i$ representing the $i$<sup>th</sup> menu. All the menus are nonempty strings consisting of lowercase English letters, and the sum of their lengths will not exceed $10^5$ per test case.</p>
+<p>Then $N$ lines follow, the $i$<sup>th</sup> line contains array $A^i$, in which Ai has the same length as string $S^i$ and ($0 \le A^i_k \le 10^9$). The values of each array are space-separated.</p></section>
+<section data-kind="output"><p>For each test case, print a single line containing an integer $Q$ representing the maximum quality corresponding to the best submenu $(i, j, k)$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+2
+aabaa
+aa
+0 0 0 0 100
+0 1
+4
+bbbaa
+aa
+aab
+aax
+0 0 0 0 100
+0 0
+0 0 0
+0 0 0
+</pre>
+<pre data-kind="sample-output">500
+600
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The triples corresponding to the answers of the two given cases are $(1, 1, 5)$ and $(1, 4, 5)$.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Africa and Arab &gt; Arab Collegiate Programming Contest &gt; 2018 Arab Collegiate Programming Contest E번</p></section>
+</article>

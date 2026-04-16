@@ -1,0 +1,45 @@
+<article data-problem-id="4594" data-locale="en">
+<h1 data-kind="title">4594. A to Z Numerals</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Roman numerals use symbols <code>I</code>, <code>V</code>, <code>X</code>, <code>L</code>, <code>C</code>, <code>D</code>, and <code>M</code> with values 1, 5, 10, 50, 100, 500, and 1000 respectively.  There is an easy evaluation rule for them:</p>
+<ul>
+<li><strong>Rule Δ</strong>:  Add together the values for each symbol that is either the rightmost or has a symbol of no greater value directly to its right.  Subtract the values of all the other symbols. </li>
+</ul>
+<p>For example:  <code>MMCDLXIX</code> = 1000 + 1000 - 100 + 500 + 50 + 10 - 1 + 10 = 2469.</p>
+<p>Further rules are needed to uniquely specify a Roman numeral corresponding to a positive integer less than 4000:</p>
+<ol>
+<li>The numeral has as few characters as possible.  (<code>IV</code> not <code>IIII</code>)</li>
+<li>All the symbols that make positive contributions form a non-increasing subsequence.  (<code>XIV</code>, not <code>VIX</code>)</li>
+<li>All subtracted symbols appear as far to the right as possible.  (<code>MMCDLXIX</code>  not <code>MCMDLIXX</code>)</li>
+<li>Subtracted symbols are always for a power of 10, and always appear directly to the left of a symbol 5 or 10 times as large that is added.  No subtracted symbol can appear more than once in a numeral.</li>
+</ol>
+<p>Rule 4 can be removed to allow shorter numerals, and still use the same evaluation rule:  <code>IM</code>  =  -1 + 1000 = 999, <code>ICIC</code> = -1 + 100 + -1 + 100 = 198, <code>IVC</code> = -1 -5 + 100 = 94.  This would not make the numerals unique, however.  Two choices for 297 would be <code>CCVCII</code> and <code>ICICIC</code>.  To eliminate the second choice in this example, Rule 4 can be replaced by</p>
+<ul>
+<li>4'.  With a choice of numeral representations of the same length, use one with the fewest subtracted symbols.</li>
+</ul>
+<p>Finally, replace the Roman numeral symbols to make a system that is more regular and allows larger numbers:  Assign the English letter symbols <code>a</code>, <code>A</code>, <code>b</code>, <code>B</code>, <code>c</code>, <code>C</code>, …, <code>y</code>, <code>Y</code>, <code>z</code>, and <code>Z</code> to values 1, 5, 10, 5(10), 10<sup>2</sup>, (5)10<sup>2</sup>, …, 10<sup>24</sup>, (5)10<sup>24</sup>, 10<sup>25</sup>,  and (5)10<sup>25</sup> respectively.  Though using the whole alphabet makes logical sense, your problem will use only symbols <code>a-R</code> for easier machine calculations.  (<code>R</code>= (5)10<sup>17</sup>.)</p>
+<p>With the new symbols <code>a-Z</code>, the original formation rules 1-3, the alternate rule 4', and the evaluation rule Δ, numerals can be created, called A to Z numerals.  Examples:  <code>ad</code> = -1 + 1000 = 999; <code>aAc</code> = -1 - 5 + 100 = 94. Note that for this problem, an A to Z Numeral cannot include the same uppercase literal twice. </p></section>
+<section data-kind="input"><p>The input starts with a sequence of one or more positive integers less than (7)10<sup>17</sup>, one per line.  The end of the input is indicated by a line containing only 0.</p></section>
+<section data-kind="output"><p>For each positive integer in the input, output a line containing only an A to Z numeral representing the integer.  </p>
+<p>Do not choose a solution method whose time is exponential in the number of digits!</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">999
+198
+98
+297
+94
+666666666666666666
+0
+</pre>
+<pre data-kind="sample-output">ad
+acac
+Acaaa
+ccAcaa
+aAc
+RrQqPpOoNnMmLlKkJjIiHhGgFfEeDdCcBbAa
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2009 Mid-Central Regional Programming Contest G번</p></section>
+</article>

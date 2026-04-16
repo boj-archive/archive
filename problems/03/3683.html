@@ -1,0 +1,46 @@
+<article data-problem-id="3683" data-locale="ko">
+<h1 data-kind="title">3683. 고양이와 개</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>"고양이와 개"는 한국에서 가장 인기있는 TV 프로그램이다. 이 프로그램에는 개와 고양이가 여러마리 출연하고, 서바이벌 방식을 통해 마지막 한마리가 "최고의 애완동물" 타이틀을 가져가게 된다. 매 에피소드마다 개와 고양이는 시청자들에게 애교를 부리고, 시청자 투표에 의해 다음 라운드에 진출하는 동물이 정해진다.</p>
+<p>모든 시청자는 다음 라운드에 진출시킬 동물과 이번 라운드에서 떨어뜨릴 동물을 한 마리씩 투표하게 된다. 모든 사람은 고양이를 좋아하거나 (개를 싫어한다) 개를 좋아한다 (고양이를 싫어한다). 따라서, 모든 투표는 고양이 번호 하나와 개 번호 하나로 이루어져 있다.</p>
+<p>각 시청자는 자신의 투표가 반영이 됐을 때 프로그램을 계속 시청하고, 그렇지 않은 경우에는 더 이상 프로그램을 보지 않는다. 투표가 반영되는 상황은 다음 라운드에 진출하는 동물로 뽑은 동물이 다음 라운드로 진출하는 것이고, 이번 라운드에서 탈락할 동물로 뽑은 동물이 탈락하는 것이다.</p>
+<p>"고양이와 개"의 PD는 시청자를 최대한 많이 확보하려고 한다. 각 시청자의 투표 결과가 주어졌을 때, 다음 라운드를 시청할 시청자의 수의 최댓값 (투표가 반영되는 시청자의 최댓값)을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수가 주어진다. 테스트 케이스는 최대 100개이다.</p>
+<p>각 테스트 케이스의 첫째 줄에는 고양이의 수 c, 개의 수 d, 투표한 시청자의 수 v가 주어진다. (1 ≤ c, d ≤ 100, 0 ≤ v ≤ 500)</p>
+<p>다음 v개 줄에는 각 시청자의 투표 정보가 주어진다. 첫 번째로 주어지는 동물은 시청자가 다음 라운드에 진출시킬 동물로 뽑은 동물이고, 두 번째는 이번 라운드에서 탈락시킬 동물이다. 동물이 고양이인 경우에는 C로 시작하고, 개인 경우에는 D로 시작한다. 다음에 주어지는 숫자는 동물의 번호이다. 고양이의 경우에 번호는 c이하, 개는 d이하의 자연수이다. 예를 들어, D42는 42번 개이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스 마다, 투표가 반영되는 시청자의 최댓값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+1 1 2
+C1 D1
+D1 C1
+1 2 4
+C1 D1
+C1 D1
+C1 D2
+D2 C1
+</pre>
+<pre data-kind="sample-output">1
+3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2008 C번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: jh05013</li><li>잘못된 번역을 찾은 사람: hyakintoss</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Cat vs. Dog</h1>
+<section data-kind="description"><p>The latest reality show has hit the TV: “Cat vs. Dog”. In this show, a bunch of cats and dogs compete for the very prestigious BEST PET EVER title. In each episode, the cats and dogs get to show themselves off, after which the viewers vote on which pets should stay and which should be forced to leave the show.</p>
+<p>Each viewer gets to cast a vote on two things: one pet which should be kept on the show, and one pet which should be thrown out. Also, based on the universal fact that everyone is either a cat lover (i.e. a dog hater) or a dog lover (i.e. a cat hater), it has been decided that each vote must name exactly one cat and exactly one dog.</p>
+<p>Ingenious as they are, the producers have decided to use an advancement procedure which guarantees that as many viewers as possible will continue watching the show: the pets that get to stay will be chosen so as to maximize the number of viewers who get both their opinions satisﬁed. Write a program to calculate this maximum number of viewers.</p></section>
+<section data-kind="input"><p>On the ﬁrst line one positive number: the number of testcases, at most 100. After that per testcase:</p>
+<ul>
+<li>One line with three integers c, d, v (1 ≤ c, d ≤ 100 and 0 ≤ v ≤ 500): the number of cats, dogs, and voters.</li>
+<li>v lines with two pet identiﬁers each. The ﬁrst is the pet that this voter wants to keep, the second is the pet that this voter wants to throw out. A pet identiﬁer starts with one of the characters ‘C’ or ‘D’, indicating whether the pet is a cat or dog, respectively. The remaining part of the identiﬁer is an integer giving the number of the pet (between 1 and c for cats, and between 1 and d for dogs). So for instance, “D42” indicates dog number 42.</li>
+</ul></section>
+<section data-kind="output"><p>Per testcase:</p>
+<ul>
+<li>One line with the maximum possible number of satisﬁed voters for the show.</li>
+</ul></section>
+</section>
+</article>

@@ -1,0 +1,45 @@
+<article data-problem-id="15116" data-locale="en">
+<h1 data-kind="title">15116. Unsatisfying</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Usually a computer scientist tries to satisfy some constraints. This time you will try to make some logical statements unsatisfiable.</p>
+<p>You will be given a list of logical statements of the following form:</p>
+<p>p<sub>1</sub> ∨ p<sub>2</sub>,<br/>
+¬p<sub>2</sub> ∨ p<sub>3</sub>,<br/>
+p<sub>3</sub> ∨ ¬p<sub>4</sub>.</p>
+<p>Each of the p<sub>i</sub> is a proposition that can be either <code>true</code> or <code>false</code>. The disjunction operator ∨ can be interpreted as logical OR. The ¬ symbol is negation, which negates the value of the subsequent proposition from <code>true</code> to <code>false</code>, and vice versa.</p>
+<p>To satisfy a list of logical statements, you must assign either <code>true</code> or <code>false</code> to each of the propositions such that every disjunction in the list evaluates to <code>true</code>.</p>
+<p>Your task is to add disjunctions to the list to make the list of statements unsatisfiable. But the additional disjunctions you add cannot use the negation symbol!</p>
+<p>All disjunctions (both those given and ones you add) must have exactly 2 terms.</p></section>
+<section data-kind="input"><p>The first line of input contains two space-separated integers n and m (1 ≤ n, m ≤ 2,000), with n representing the number of propositions and m representing the number of disjunctions.</p>
+<p>Each of the next m lines contains two space-separated integers a<sub>i</sub> and b<sub>i</sub> (1 ≤ |a<sub>i</sub>|, |b<sub>i</sub>| ≤ n), which describes the two propositions of the ith disjunction in the given list. A positive value a<sub>i</sub>, for example, represents the proposition p<sub>a<sub>i</sub></sub>. On the other hand, if a<sub>i</sub> is negative, it represents the negated proposition, namely ¬p<sub>|a<sub>i</sub>|</sub>.</p>
+<p>The second sample input corresponds to the following list of logical statements:</p>
+<p>p<sub>1</sub> ∨ p<sub>2</sub>,<br/>
+¬p<sub>1</sub> ∨ ¬p<sub>3</sub>,<br/>
+¬p<sub>2</sub> ∨ p<sub>3</sub>,<br/>
+p<sub>3</sub> ∨ ¬p<sub>4</sub>,<br/>
+¬p<sub>2</sub> ∨ ¬p<sub>3</sub>.</p></section>
+<section data-kind="output"><p>Output, on a single line, a single integer representing the minimum number of additional disjunctions necessary to make the list unsatisfiable. If it is not possible to make the list unsatisfiable, print -1 instead. Each disjunction you add must have two (not necessarily distinct) propositions, and you may not use negated propositions.</p>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 1
+1 2
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 5
+1 2
+-1 -3
+-2 3
+3 -4
+-2 -3
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the second sample case, adding a disjunction p<sub>2</sub> ∨ p<sub>2</sub> makes the list unsatisfiable.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Pacific Northwest Regional &gt; 2017 Pacific Northwest Region Programming Contest &gt; Division 1 M번</p><p>ICPC &gt; Regionals &gt; North America &gt; Southeast USA Regional &gt; 2017 Southeast USA Regional Programming Contest &gt; Division 1 K번</p></section>
+</article>

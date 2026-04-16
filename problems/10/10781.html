@@ -1,0 +1,46 @@
+<article data-problem-id="10781" data-locale="en">
+<h1 data-kind="title">10781. File Paths</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Byteasar likes to live risky. He runs with scissors, submits solutions to contest problems without testing on example inputs, and wants all his files to have path names that are exactly as long as the operating system allows (on Linux, for instance, this is 4095 characters).</p>
+<p>When Byteasar is working on someone else’s computer, it might turn out that not all of the files meet his criterion. In this case he tries to introduce symbolic links (<em>symlinks</em>) and use them for creating file paths. You are asked to figure out, for each file in the file system, whether Byteasar can introduce a single symbolic link (of length chosen by him in advance), so that this file can be referred to by a path name of length exactly k characters.</p>
+<p>If a file of name <code>file</code> is contained in the chain of directories <code>dir1</code>, <code>dir2</code>, ... , <code>dirj</code>, then its <em>absolute file path</em> is <code>/dir1/dir2/.../dirj/file</code>. The root directory can be referred to as <code>/</code> and each file contained directly in this directory has the absolute path of the form <code>/file</code>. A symbolic link is a named shortcut to a directory, which can be placed in any directory in the file system. <strong>In this task symlinks to files are not allowed.</strong> Using a symlink, we can obtain <em>alternative</em> file paths. For example, if we introduced a symlink to <code>/</code> with name <code>hello</code> in <code>/</code>, then <code>/dir/file</code>, <code>/hello/dir/file</code> and <code>/hello/hello/dir/file</code> would all refer to the same file, but have different path name length. As another example, with a symlink to <code>/</code> with name <code>hi</code> in <code>/dir</code>, one could obtain file paths: <code>/dir/file</code>, <code>/dir/hi/dir/file</code>, <code>/dir/hi/dir/hi/dir/file</code>. Note that it is perfectly legal for symlinks to point upwards, downwards or sidewards in the file system hierarchy, and even back to the directory they are placed in. For the purpose of this problem, <code>./</code> or <code>../</code> or <code>//</code> path components are <em>not</em> considered allowed in path names.</p></section>
+<section data-kind="input"><p>The first line of input contains three positive integers: n (the number of directories other than the root directory), m (the number of files), and k (the desired path name length). The root directory has number 0, and all the remaining directories are numbered 1 through n. Files are numbered 1 through m. The second line contains the length s of the introduced symlink name (we don’t care about the name itself, and assume it will not collide with anything else in the file system).</p>
+<p>After that follow n lines describing the directories (other than the root directory) that exist in the file system. The i-th of those lines describes the directory number i and consists of two integers: p<sub>i</sub> and l<sub>i</sub>. They specify that the directory number i has a name of length l<sub>i</sub> and its parent directory (i.e. the directory in which the i-th directory is directly contained) has number p<sub>i</sub>. It is guaranteed that p<sub>i</sub> &lt; i.</p>
+<p>Finally m lines follow with a description of the files in the file system. The j-th of those lines describes the file number j and consists of two integers: p<sub>j</sub> and l<sub>j</sub> . They specify that the file number j has a name of length l<sub>j</sub> and its parent directory has number p<sub>j</sub>.</p>
+<p>All files and directories will have names with positive length, and their absolute file paths will be at most k characters long.</p></section>
+<section data-kind="output"><p>Your program should output m lines, one for each file. The j-th line should contain one word, <code>YES</code> or <code>NO</code>, answering the question: is it possible, by introducing a symlink of length s, to create a path name of length exactly k which refers to the file number j?</p></section>
+<section data-kind="constraint"><p>In all subtasks 1 ≤ k, s ≤ 1 000 000.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 4 22
+2
+0 1
+1 5
+2 13
+2 10
+1 4
+0 7
+</pre>
+<pre data-kind="sample-output">YES
+YES
+YES
+NO
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Let us refer to the symlink as <code>LL</code>, the directory names as <code>a</code> and <code>bbbbb</code>, and the file names as <code>ccccccccccccc</code>, <code>dddddddddd</code>, <code>eeee</code> and <code>fffffff</code>, respectively. The root directory contains the directory <code>a</code> and the file <code>fffffff</code>; the directory a contains the directory <code>bbbbb</code> and the file <code>eeee</code>; and finally the directory <code>bbbbb</code> contains the files <code>ccccccccccccc</code> and <code>dddddddddd</code>.</p>
+<pre>
+/
+|-- a
+|   |-- bbbbb
+|   |   |-- ccccccccccccc
+|   |   +-- dddddddddd
+|   +-- eeee
++-- fffffff
+</pre>
+<p>In the first case, the absolute file path <code>/a/bbbbb/ccccccccccccc</code> already has the desired length, so we don’t even have to use the symlink. In the second case we can introduce the symlink <code>/a/LL</code> -&gt; <code>/a</code>, and refer to <code>/a/LL/bbbbb/dddddddddd</code>. In the third case, we should introduce the symlink <code>/a/LL</code> -&gt; <code>/</code>, and refer to <code>/a/LL/a/LL/a/LL/a/eeee</code>. In the fourth case we cannot reach the goal regardless of where we introduce the symlink.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2015 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

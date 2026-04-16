@@ -1,0 +1,70 @@
+<article data-problem-id="9116" data-locale="en">
+<h1 data-kind="title">9116. Mineshaft</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A plumber has been hired to build an air pipe through a mineshaft from the bottom to the surface. The mineshaft was built without modern technology, so it winds its way up through the earth. Because it is very time consuming to bring the tools necessary to bend the pipe below the surface, the plumber wants to minimize the number of bends in the pipeline.</p>
+<p>For example, for the mineshaft in the first picture below, the minimal number of bends in a pipeline from the bottom to the surface is two. Different optimal solutions exist, one of which is shown in the second picture. The bullets indicate the bends in the pipeline.</p>
+<p><img alt="" src="./assets/9116/f8cbc348-2aa0-4b60-a117-0897b9cad77a.png"/></p>
+<p>The two walls of the mineshaft are formed by sequences of straight segments. The numbers of segments in the two sequences may be different. Further, the horizontal distance between the walls of the mineshaft may vary, but is always positive. Both walls start at the same level and end at the same level.</p>
+<p>On the way from the bottom of the mineshaft to the surface, the level (the y-coordinate) increases with every segment of a wall. Hence, the mineshaft does not have horizontal plateaus or ‘ceilings’, and at no point does it go back down again.</p>
+<p>For the purpose of this task, you may assume the diameter of the pipeline to be 0. At no point may the pipeline cross the walls. In order to attach the pipeline firmly to the wall, each segment of the pipeline has to touch the walls at (at least) two different places. However, the bending points of the pipeline are weak. They cannot be used to attach the pipeline to the walls. The end points of the pipeline, though, at the bottom and the top of the mineshaft, may be used to attach a segment to the walls.</p>
+<p>Hence, the solution in the third picture above (also having two bends) is not allowed, because the lowest segment of the pipeline can be attached to the walls at only one place: at the bottom of the right wall.</p>
+<p>The pipeline must start anywhere at the bottom of the mineshaft, and must end anywhere on the imaginary line between the top of the left wall and the top of the right wall. Note, however, that the endpoints of the pipeline may only be used to attach the pipeline, if they touch a wall. In particular, the endpoint at the bottom cannot be attached to any position at the bottom which is not the bottom of a wall.</p>
+<p>Finally, the angle that the pipeline makes at a bending point can take any value satisfying −180° &lt; α &lt; 180° and (of course) α ≠ 0.</p>
+<p>Note that sometimes it may be useful to have the pipeline intersect with itself. For example, in the mineshaft below, this is needed to get from the bottom to the top of the mineshaft with only three bends.</p>
+<p><img alt="" src="./assets/9116/ce71e835-87b3-44c5-b44c-4dd628f1e5f8.png"/></p></section>
+<section data-kind="input"><p>The first line of the input file contains a single number: the number of test cases to follow. Each test case has the following format:</p>
+<ul>
+<li>One line with one integer N<sub>1</sub> (2 ≤ N<sub>1</sub> ≤ 25): the number of points describing the left wall of the mineshaft.</li>
+<li>N<sub>1 </sub>lines with the coordinates of the points describing the left wall of the mineshaft, from the bottom to the top. The i<sup>th</sup> line contains two integers x<sub>i</sub> and y<sub>i</sub> (−1,000 ≤ x<sub>i</sub> ≤ 1,000 and 0 ≤ y<sub>i</sub> ≤ 1,000) separated by a single space: the x- and y-coordinate of the point, respectively.</li>
+</ul>
+<p>The y-coordinates are monotonically increasing: y<sub>1</sub> &lt; y<sub>2</sub> &lt; … &lt; y<sub>N1</sub>.</p>
+<ul>
+<li>One line with one integer N<sub>2</sub> (2 ≤ N<sub>2</sub> ≤ 25): the number of points describing the right wall of the mineshaft.</li>
+<li>N<sub>2</sub> lines with the coordinates of the points describing the right wall of the mineshaft, from the bottom to the top. The ith line contains two integers x′<sub>i</sub> and y′<sub>i</sub> (−1,000 ≤ x′<sub>i</sub> ≤ 1,000 and 0 ≤ y′<sub>i</sub> ≤ 1,000) separated by a single space: the x- and y-coordinate of the point, respectively.</li>
+</ul>
+<p>The y-coordinates are monotonically increasing: y′<sub>1</sub> &lt; y′<sub>2</sub> &lt; … &lt; y′<sub>N2</sub>.</p>
+<p>We always have x<sub>1</sub> &lt; x′<sub>1</sub>, y<sub>1</sub> = y′<sub>1</sub>, x<sub>N1</sub> &lt; x′<sub>N2</sub>, and y<sub>N1</sub> = y′<sub>N2</sub>. The walls described by the sequences of points do not cross or even touch each other.</p></section>
+<section data-kind="output"><p>For every test case in the input file, the output should contain a single number, on a single line: the minimum number of bends in the pipeline to make it from the bottom of the mineshaft to the top, under the conditions from the problem description.</p>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+7
+4 0
+8 2
+3 7
+5 9
+3 12
+6 14
+4 16
+5
+7 0
+10 2
+6 6
+10 12
+8 16
+6
+-10 10
+-10 20
+10 22
+5 27
+0 37
+5 47
+8
+-8 10
+-8 16
+3 17
+9 19
+14 24
+18 32
+18 40
+11 47
+</pre>
+<pre data-kind="sample-output">2
+3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>These testcases correspond to the pictures in the problem description.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2006 Qualification C번</p></section>
+</article>

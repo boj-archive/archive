@@ -1,0 +1,47 @@
+<article data-problem-id="10277" data-locale="en">
+<h1 data-kind="title">10277. JuQueen</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JuQueen is the super computer with the best performance allover Germany. It is on rank 8 in the famous top500 list with its 458 752 cores. It draws a lot of energy (up to 2 301 kW), so we want to reduce that by underclocking the unused cores. The cluster scheduling algorithm which is in charge of distributing jobs over the nodes and cores of a cluster will issue the following speedstepping commands:</p>
+<ul>
+<li><code>change X S</code> changes the frequency of core X by S steps</li>
+<li><code>groupchange A B S</code> changes the frequency of every core in range [A,B] by S steps</li>
+<li><code>state X</code> returns the current state of core X</li>
+</ul>
+<p>To be safe for the future, your program should be able to handle 4 587 520 cores. The initial frequency for each core is 0.</p></section>
+<section data-kind="input"><p>The input contains a single test case. It starts with a line containing three integers C, N, and O, where C is the number of cores (1 ≤ C ≤ 4 587 520) to manage, N is the number of frequency steps for each core (1 ≤ N ≤ 10 000) and O is the number of operations in the test program (1 ≤ O ≤ 50 000). Then follow O lines, each containing one command as described above. X, A and B are 0-based IDs of the cores (0 ≤ A, B, X &lt; C; A ≤ B). S is an integer number of steps, possibly negative (−N ≤ S ≤ +N).</p>
+<p>Both, the change and the groupchange command will increase (or decrease) in single steps and stop as soon as one core in the group reaches the minimal (0) or maximal frequency (N).</p></section>
+<section data-kind="output"><p>Output one line for every operation in the input. For <code>change</code> and <code>groupchange</code> print the changed number of steps, for state print the current state.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 10 5
+state 0
+groupchange 2 9 7
+state 9
+groupchange 0 2 10
+change 0 -5
+</pre>
+<pre data-kind="sample-output">0
+7
+7
+3
+-3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4587520 10000 5
+groupchange 0 4587010 9950
+groupchange 23 4587000 42
+groupchange 4710 4587001 -1000
+state 1234560
+groupchange 6666 3060660 10000
+</pre>
+<pre data-kind="sample-output">9950
+42
+-1000
+8992
+1008
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; German Collegiate Programming Contest &gt; GCPC 2014 H번</p></section>
+</article>

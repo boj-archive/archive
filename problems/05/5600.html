@@ -1,0 +1,82 @@
+<article data-problem-id="5600" data-locale="ko">
+<h1 data-kind="title">5600. 품질검사</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>공장이는 기계 부품을 만드는 공장에서 품질 관리 책임자를 맡고 있다. 이 공장에서는 A, B, C 부품을 생산하는데, 매일 각 부품을 a, b, c개씩 생산한다. 그리고 부품 각각에는 1~a, a+1~a+b, a+b+1~a+b+c의 번호가 붙어있다. 그러나 모든 부품이 완벽하게 만들어지는 것은 아니라서 일부 부품은 결함이 있을 수도 있다. 이에 공장에서는 매일 부품 검사를 시행하는데 그 과정은 다음과 같다.</p>
+<ul>
+<li>A, B, C 부품을 각각 하나씩 가져와 연결하고 작동시킨다.</li>
+<li>모든 부품이 정상인 경우 기계가 정상 작동하여 "합격"</li>
+<li>부품이 하나라도 고장 난 경우 기계가 오작동하여 "불합격"</li>
+</ul>
+<p>이 과정은 매우 정밀하므로 고장 난 부품이 섞여 있는데 우연히 제대로 작동하는 경우는 없다. 그러나 게으른 공장이는 검사 횟수가 충분하지 않더라도 검사를 끝내기도 한다. 공장이가 잘리지 않도록 검사 결과 목록이 주어졌을 때 모든 부품을 다음 세 가지 경우 중 어떤 것인지 분류해주도록 하자.</p>
+<ul>
+<li>정상</li>
+<li>고장</li>
+<li>알 수 없음</li>
+</ul></section>
+<section data-kind="input"><p>1번째 줄에 전원의 개수 a, 모터의 개수 b, 케이블의 개수 c가 공백으로 구분되어 주어진다. (1 ≦ a, b, c ≦ 100)</p>
+<p>2번째 줄에 검사 횟수 N이 주어진다. (1 ≦ N ≦ 1000)</p>
+<p>이어서 N개의 줄에 검사 결과가 주어진다. 전원 번호 i, 모터 번호 j, 케이블 번호 k, 검사 결과 r이 공백으로 구분되어 주어지며, r=1인 경우 합격, r=0인 경우 불합격이다.</p></section>
+<section data-kind="output"><p>a+b+c개의 줄에 걸쳐 부품이 어느 분류인지 출력한다.</p>
+<ul>
+<li>부품 i가 고장인 경우 0</li>
+<li>부품 i가 정상인 경우 1</li>
+<li>부품 i가 고장인지 정상인지 알 수 없는 경우 2</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 2 2
+4
+2 4 5 0
+2 3 6 0
+1 4 5 0
+2 3 5 1
+</pre>
+<pre data-kind="sample-output">2
+1
+1
+0
+1
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2006/2007 예선 5번</p><ul><li>문제를 번역한 사람: waylight3</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Quality Inspection</h1>
+<section data-kind="description"><p>You are responsible for quality management in a factory manufacturing certain machines. These machines consist of three parts: a power supply, a motor, and a cable. There are a power supplies, b motors, and c cables in the factory, and they are labelled as 1 to a, a + 1 to a + b, and a + b + 1 to a + b + c, respectively. The trouble is that there may be broken parts among these. The factory wants to know which parts are broken and which are working.</p>
+<p>For this purpose, the parts were examined in the following manner: pick a power supply, a motor, and a cable, connect them, and turn on the machine. If all of the three parts are working, then the machine works correctly and the test is successful. Otherwise, the machine does not work correctly and the test fails. (Note that the machinery in question needs an extreme precision to work. It will not work by any chance if any of its parts is broken.)</p>
+<p>You are given a list of the results of examination. Each row in the list consists of the labels of the power supply, the motor and the cable used in the test, and whether the test was successful or not.</p>
+<p>Write a program which, given the list of the examination results, classifies all the parts into three categories: the parts which are known to be broken according to the results, the parts which are known to be working, and the parts which are not known to be broken or working.</p></section>
+<section data-kind="input"><p>The format of each input file is as follows.</p>
+<p>Line 1 consists of 3 space-separated integers: the number a of the power supplies, the number b of the motors, and the number c of the cables.</p>
+<p>Line 2 consists of a single integer N, the number of tests in the list of the examination results.</p>
+<p>The following N lines represent the list of the examination results. Each of these lines consists of 4 space-separated integers i, j, k,r, representing that when power supply i, motor j and cable k were connected, the test was successful (if r = 1) or failed (if r = 0).</p>
+<p>a, b, c, N satisfy 1 ≤ a, b, c ≤ 100, 1 ≤ N ≤ 1000.</p></section>
+<section data-kind="output"><p>The format of each output file to submit is as follows. The file consists of a + b + c lines. Line i (1 ≤ i ≤ a + b + c) should read:</p>
+<ul>
+<li>0 if part i is known to be broken according to the examination results.</li>
+<li>1 if part i is known to be working according to the examination results.</li>
+<li>2 if part i is not known to be broken or working according to the examination results.</li>
+</ul></section>
+</section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">品質検査</h1>
+<section data-kind="description"><p>あなたはある機械の製造工場で品質管理の責任者をしている． この機械には， 部品として電源とモーターとケーブルが必要である． 製造工場には電源が a 個， モーターが b 個， ケーブルが c 個あり， それぞれ 1 から a まで， a+1 から a+b まで， a+b+1 から a+b+c までの番号が付いている． 困ったことに， 部品の中に故障しているものがあるかもしれない． 工場ではどの部品が故障していてどの部品が正常であるかを知りたい．</p>
+<p>そこで， 工場では次の方法で部品を検査した． 電源とモーターとケーブルを１つずつ持ってきてつなぎ， 動作させてみる． このとき， ３つの部品がすべて正常であるときは正しく動作して「合格」とわかる． ３つの中に故障している部品が１つでも入っているときは正しく動作しないので「不合格」とわかる． （工場で作っている機械はとても精密なので， 故障した部品がまざっているのに偶然正しく動作してしまうなどということは起きないのだ．）</p>
+<p>あなたには検査結果のリストが渡される． 検査結果のリストの各行には， 検査に使った電源とモーターとケーブルの番号と， 検査が合格だったか不合格だったかが書かれている．</p>
+<p>検査結果のリストが与えられたとき， すべての部品を， 検査結果から確実に故障しているとわかる部品と， 確実に正常とわかる部品と， 検査結果からは故障しているとも正常であるとも決まらない部品に分類するプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力ファイルの形式は以下の通りである．</p>
+<p>1 行目には 3 個の整数が空白区切りで書かれており， 順に電源の個数 a, モーターの個数 b, ケーブルの個数 c を表す．</p>
+<p>2 行目には 1 個の整数が書かれており， 検査結果のリストに含まれる検査の回数 N が書かれている．</p>
+<p>続く N 行は検査結果のリストを表す． 各行には， 4 個の整数 i, j, k, r が１つの空白を区切りとして書かれており， 電源 i とモーター j とケーブル k をつないで検査した結果が， 「合格」 (r=1 のとき) か「不合格」 (r=0 のとき) だったことを表す.</p>
+<p>a, b, c, N は 1 ≦ a, b, c ≦ 100, 1 ≦ N ≦ 1000 を満たす.</p></section>
+<section data-kind="output"><p>提出する出力ファイルは以下の通りである. 出力ファイルは a+b+c 行からなる.</p>
+<p>i 行目 (1 ≦ i ≦ a+b+c)：</p>
+<ul>
+<li>検査結果から部品 i が故障しているとわかる場合は 0 を出力する.</li>
+<li>検査結果から部品 i が正常とわかる場合は 1 を出力する.</li>
+<li>検査結果から部品 i が故障しているか正常であるかが決まらない場合は 2 を出力する.</li>
+</ul></section>
+</section>
+</article>

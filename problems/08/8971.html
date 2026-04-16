@@ -1,0 +1,52 @@
+<article data-problem-id="8971" data-locale="en">
+<h1 data-kind="title">8971. Depth Order</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>Taking a picture of objects gives an image. Though the image depicts the objects, some information about the object space may disappear in the image. It is interesting and sometimes challenging to reconstruct the information that has disappeared in the image.</p>
+<p>We assume the following scenario:<br/>
+[A1] We obtain an image by taking a picture of rectangles, from z = -∞, whose sides are parallel to the x-axis or the y-axis and whose faces are parallel to the xy-plane.<br/>
+[A2] The z-coordinates of rectangles in the object space are all different. We assume the depth order of rectangles is numbered from 1 to n, where the uppermost one (with the smallest z-coordinate) has the order of 1.</p>
+<p>Depth information (that is, the z-coordinate) of each rectangle does not exist in the image but we can sometimes infer which one is above the other between two rectangles (of course sometimes we cannot conclude.) For example it is easily inferred from Figure 1 that the dotted rectangle R1 is above the dark rectangle R2. In this case we say that “R<sub>1</sub> is above R<sub>2</sub>” and “R<sub>2</sub> is below R<sub>1</sub>”. Under the assumption of [A2], depth order of R1 is 1 and that of R2 is 2.</p>
+<p><img alt="" src="./assets/8971/a7985cc3-5583-4095-9501-97815fdea891.png"/></p>
+<p>Figure 1</p>
+<p>Because of [A1], such above/below relation is transitive (that is, if R<sub>1</sub> is above R<sub>2</sub> and R<sub>2</sub> is above R<sub>3</sub> then we can conclude R<sub>1</sub> is above R<sub>3</sub>.) In the example of Figure 2, we can conclude that the dotted rectangle R<sub>1</sub> is above the dark rectangle R<sub>3</sub> because the gray rectangle R<sub>2</sub> is above R<sub>3</sub> and R<sub>1</sub> is above R<sub>2</sub>. On the other hand no information is available about the lower right rectangle R<sub>5</sub>. In such a case we say that the depth order between R<sub>5</sub> and any other rectangle is not inferable. Analogously, the depth order between the dark rectangle R<sub>3</sub> and the rectangle R<sub>4</sub> (filled with horizontal lines) is not inferable. Under the assumption of [A2], depth order of R<sub>1</sub> is 1 or 2; that of R<sub>2</sub> is 2 or 3; that of R<sub>3</sub> is 3, 4, or 5; that of R<sub>4</sub> is 3, 4, or 5; that of R<sub>5</sub> is from 1 to 5.</p>
+<p><img alt="" src="./assets/8971/c8fe635c-e5fb-4e7c-acc7-3f89e12b64e5.png"/></p>
+<p>Figure 2</p>
+<p>Notice that not all images are valid. Figure 3 shows examples of “impossible” images that we cannot obtain under the assumptions of [A1] and [A2].</p>
+<p><img alt="" src="./assets/8971/094e420e-e772-47b4-a539-62cedefe55e1.png"/></p>
+<p>Figure 3</p>
+<p>The problem is as follows: we are given an image and additionally a rectangle α. Your program reports IMPOSSIBLE in case that the image is not obtainable under the assumptions of [A1] and [A2]. Otherwise your program must output two integers β and γ (β≤γ), where the maximum possible range of depth order of α is (β, β+1, …, γ).</p></section>
+<section data-kind="input"><p>The input consists of T test cases. The number of test cases T is given in the first line of the input file. The first line of each test case contains three integers N, N<sub>X</sub>, N<sub>Y</sub> (2 ≤ N ≤ 52; 2 ≤ N<sub>X</sub>, N<sub>Y</sub> ≤ 80) separated by blanks, where n denotes the number of rectangles and N<sub>X</sub> and N<sub>Y </sub>denote the width and the height of the image respectively. The next N<sub>X</sub> lines give N<sub>X</sub> × N<sub>Y</sub> pixels, separated by a blank, each of which is either the “dollar” symbol (denoted by ‘$’) representing the background or an alphabet character in {‘a’, ‘b’, …,`z’, ‘A’, ‘B’, …, ‘Z’} representing rectangles. We distinguish uppercase letters from lowercase letters. Note that the smallest rectangle can be as small as 1 × 1. The last line of each test case gives an alphabet letter α, which denotes the rectangle of which we want to output the maximum possible range of depth order.</p></section>
+<section data-kind="output"><p>For each test case, your program is to report IMPOSSIBLE if this image is not obtainable under the assumptions of [A1] and [A2]. Otherwise your program is to report β and γ (β≤γ), separated by a blank, where the maximum possible range of depth order of α is (β, β+1, …, γ).</p>
+<p>The following sample input and corresponding correct output represent three test cases, each of which encodes Figure 1, Figure 2, and the leftmost one in Figure 3, respectively.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+2 4 7
+b b b b b $ $
+b b b b b $ $
+b b C C C C C
+$ $ C C C C C
+C
+5 7 6
+$ d d d c $
+$ d b b b b
+a a a b b b
+a a a d c $
+a a a d $ $
+a a a $ $ e
+a a a $ $ e
+c
+2 3 4
+d d d Z
+d Z d Z
+d d d Z
+d
+</pre>
+<pre data-kind="sample-output">1 1
+3 5
+IMPOSSIBLE
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Seoul 2004 I번</p></section>
+</article>

@@ -1,0 +1,66 @@
+<article data-problem-id="3421" data-locale="ko">
+<h1 data-kind="title">3421. 이상한 규정</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>암호기법 덕분에 우리는 의도된 수신자 이외에 누구도 메세지를 읽을 수 없도록 암호화 할 수 있다. 하지만, 암호화된 메세지들은 실제로 수신자에게 도달하지 않을 경우 쓸모가 없다. 오늘날, 컴퓨터 네트워크는 이러한 메세지들을 전송하는 가장 일반적인 방법이다. 이 문제에서는 네트워크 공급자들이 해결해야 하는 문제에 대해 공부한다. 메세지는 암호화되어있기 때문에, 네트워크 보안에 대해 더이상 신경쓰지 않아도 됨을 기억해라.</p>
+<p>컴퓨터(서버)를 연결하는 네트워크 케이블들은 다른 회사에 속해 있다. 새로 만들어진 독점 금지법은 모든 회사가 각 서버에서 케이블을 2개보다 많이 소유하지 못하게 한다. 또한, 자원 낭비를 피하기 위해 각 회사가 불필요한 케이블을 소유하면 안 된다는 내용도 있다. (즉, 어떠한 케이블을 제거하면 이전에 연결되어있던 두 개의 서버는 연결이 끊어진다.)  회사들은 케이블을 계속 사고 팔기 때문에, 이러한 규정을 시행하는 것은 매우 어렵다. 당신의 임무는 이러한 규정의 시행을 도와주는 프로그램을 작성하는 것이다!</p></section>
+<section data-kind="input"><p>입력은 몇 가지 예시를 포함한다. 각 예시의 첫 번째 줄에는 공백으로 구분된 네 개의 정수 N, M, C, T가 주어진다. N은 서버의 개수(1&lt;=N&lt;=8000), M은 케이블의 개수(0&lt;=M&lt;=100 000), C는 회사의 개수(1&lt;=C&lt;=100), T는 케이블 판매 거래수(0&lt;=T&lt;=100 000)를 나타낸다.</p>
+<p>다음의 M행은 케이블에 대한 내용이다. 각 줄에는 공백으로 구분된 세개의 정수 S<sub>j1</sub>, S<sub>j2</sub>, K<sub>j</sub>가 주어진다. S<sub>j1</sub>과 S<sub>j2</sub>는 해당 케이블로 연결된 서버의 번호이고(1&lt;=S<sub>j1</sub>&lt;S<sub>j2</sub>&lt;=n), K<sub>j</sub>는 처음 케이블을 소유하고 있는 회사의 번호이다. 각 서버 쌍에는 최대 하나의 케이블만 연결된다. 초기 상태는 규정을 만족한다. 즉, 각 회사는 각 서버에 최대 2개의 케이블을 소유하고 있으며, 한 회사가 소유한 케이블 시스템에는 사이클이 없다.</p>
+<p>마지막으로 다음의 T행에는 정수 S<sub>i1</sub>, S<sub>i2</sub>, K<sub>i</sub>가 주어진다. 하나의 거래에 대해 K<sub>i</sub> (1&lt;=K<sub>i</sub>&lt;=C) 회사가 서버 S<sub>i1</sub>와 S<sub>i2</sub> 사이의 케이블을 구매하려는 것을 나타낸다.</p>
+<p>마지막 예시의 다음에는 4개의 0이 주어진다.</p></section>
+<section data-kind="output"><p>각각의 예시에 대해, 거래의 결과를 나타내는 T개의 행을 출력하라. 가능한 출력결과는 다음과 같다.</p>
+<ul>
+<li>"No such cable." : 서버 쌍이 케이블로 연결되지 않을 때</li>
+<li>"Already owned." : 이미 회사 K<sub>i</sub>가 케이블을 가지고 있을 때</li>
+<li>"Forbidden: monopoly." : 회사 K<sub>i</sub>가 이미 서버 S<sub>i1</sub>이나 S<sub>i2</sub>에서 2개의 케이블을 가지고 있을 때</li>
+<li>"Forbidden: redundant." : 회사 K<sub>i</sub>가 서버 S<sub>i1</sub>과 S<sub>i2</sub>에 대해 각각 최대 1개의 케이블을 가지고 있으나 소유권을 부여할 경우 K<sub>i</sub>가 가진 케이블이 사이클을 형성할 때</li>
+<li>"Sold." : 위의 제한 사항 중 하나도 적용되지 않을 때. 이 경우 서버 S<sub>i1</sub>과 S<sub>i2</sub>에 대한 케이블의 소유권은 이후 거래를 위해 K<sub>i</sub>에게 옮겨간다.</li>
+</ul>
+<div>각 인스턴스 뒤에는 한 개의 빈 줄을 출력해라.</div></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 5 3 5
+1 2 1
+2 3 1
+3 4 2
+1 4 2
+1 3 3
+1 2 3
+1 2 3
+1 4 3
+2 3 3
+2 4 3
+2 1 1 1
+1 2 1
+1 2 1
+0 0 0 0
+</pre>
+<pre data-kind="sample-output">Sold.
+Already owned.
+Forbidden: monopoly.
+Forbidden: redundant.
+No such cable.
+
+Already owned.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2011 F번</p><ul><li>문제를 번역한 사람: jellypudding86</li><li>문제의 오타를 찾은 사람: topology</li><li>잘못된 번역을 찾은 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Strange Regulations</h1>
+<section data-kind="description"><p>Thank to cryptography, we are able to encrypt messages such that noone (except the intended recipient) is able to read them. However, encrypted messages are of no use if they do not actually reach the recipient. These days, computer network is the most typical mean to send such messages. In this problem, we will study the issues the networking providers have to solve. And remember: since the message is encrypted, we do not need to care about the network privacy anymore.</p>
+<p>The network cables joining computers (servers) belong to different companies. A new antimonopoly legislation prevents any company from owning more than two cables from each server. Furthermore, to avoid wasting resources, there is also a law specifying that the cable system owned by any single company cannot be redundant, i.e., removal of any of the cables will disconnect some two previously connected servers. Since the companies buy and sell the cables all the time, it is quite difficult to enforce these regulations. Your task is to write a program that does so.</p></section>
+<section data-kind="input"><p>The input contains several instances. The first line of each instance contains four integers N, M, C and T separated by spaces — the number of servers (1 ≤ N ≤ 8 000), the number of cables (0 ≤ M ≤ 100 000), the number of companies (1 ≤ C ≤ 100), and the number of cable-selling transactions (0 ≤ T ≤ 100 000), respectively.</p>
+<p>The following M lines describe the cables. Each of them contains three integers S<sub>j1</sub>, S<sub>j2</sub> and K<sub>j</sub> , separated by spaces, giving the numbers of the servers S<sub>j1</sub> and S<sub>j2</sub> (1 ≤ S<sub>j1</sub> &lt; S<sub>j2</sub> ≤ n) joined by that cable and the number of the company K<sub>j</sub> (1 ≤ K<sub>j</sub> ≤ C) initially owning the cable. For each pair of servers, there is at most one cable joining them. The initial state satisfies the regulations, i.e., each company owns at most two cables incident with each server, and the system of cables owned by a single company has no cycles.</p>
+<p>Finally, each of the next T lines contains integers S<sub>i1</sub>, S<sub>i2</sub> and K<sub>i</sub> describing one transaction in which the company K<sub>i</sub> (1 ≤ Ki ≤ C) tries to buy a cable between servers S<sub>i1</sub> and S<sub>i2</sub> (1 ≤ S<sub>i1</sub> &lt; S<sub>i2</sub> ≤ N).</p>
+<p>The last instance is followed by a line containing four zeros.</p></section>
+<section data-kind="output"><p>For each input instance, output T lines describing the outcome of the transactions. The possible outcomes are</p>
+<ul>
+<li>“No such cable.” if the pair of servers is not joined by a cable,</li>
+<li>“Already owned.” if the cable is already owned by the company K<sub>i</sub>,</li>
+<li>“Forbidden: monopoly.” if the company K<sub>i</sub> already owns two cables at S<sub>i1</sub> or S<sub>i2</sub>,</li>
+<li>“Forbidden: redundant.” if K<sub>i</sub> owns at most one cable at each of S<sub>i1</sub> and S<sub>i2</sub>, but granting the ownership would create a cycle of cables owned by K<sub>i</sub>,</li>
+<li>“Sold.” if none of the above restrictions apply. In this case, the ownership of the cable between S<sub>i1</sub> and S<sub>i2</sub> changes to K<sub>i</sub> for the purpose of further transactions.</li>
+</ul>
+<p>Print one empty line after each instance.</p></section>
+</section>
+</article>

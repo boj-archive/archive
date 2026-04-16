@@ -1,0 +1,41 @@
+<article data-problem-id="14090" data-locale="en">
+<h1 data-kind="title">14090. RAM</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mirku su hakeri provalili u računalo iskorištavanjem Shellshock propusta te podizanjem voltaže u sustavu uništili gotovo sav RAM osim posljednja 2MB. Mirko u računalu ima točno 26 tvrdih diskova označenih velikim slovima engleske abecede od 'A' do 'Z'. Na sreću, Mirko ima ogroman dnevnik pristupa podacima na tvrdim diskovima koji se sastoji od niza oznaka tvrdih diskova. Analizirao je napad hakera na sljedeći način:</p>
+<ul>
+<li>Dnevnik je podijelio na N manjih datoteka S<sub>1</sub> do S<sub>N</sub>, koje može učitati u RAM. Svaka od njih je niz velikih slova engleske abecede.</li>
+<li>Datoteke je učitavo jednu za drugom te je nakon učitane datoteke S<sub>i</sub> izračunao približno koliko puta su hakeri pristupili tvrdom disku H<sub>i</sub> u posljednjih K<sub>i </sub>pristupa u cijelom dnevniku do datoteke S<sub>i</sub>, uključivo.</li>
+</ul>
+<p>Mirko je ponosan jer je vješto uspio izračunati odgovore na sve upite koji su ga zanimali te razotkrio namjere hakera. Kako vas hakeri ne bi uhvatili nespremne, vaš izazov je napisati program koji će dati približne odgovore na Mirkove upite uz samo 2MB RAM-a. </p></section>
+<section data-kind="input"><p>U prvom retku nalazi se prirodan broj N (1 ≤ N ≤ 200 000).</p>
+<p>Sljedećih 2N redaka podijeljeni su na N grupa od 2 retka:</p>
+<ul>
+<li>U prvome od njih nalazi se niz velikih slova engleske abecede S<sub>i</sub> (1 ≤ |S<sub>i</sub>| ≤ 4 000)</li>
+<li>U drugome se nalaze znak H<sub>i</sub> (veliko slovo engleske abecede), oznaka tvrdog diska te broj pristupa K<sub>i</sub> (1 ≤ K<sub>i</sub> ≤ <span style="color:rgb(84, 84, 84)">Σ<sup>i</sup><sub>j=1</sub>|s<sub>j</sub>|</span>)</li>
+</ul>
+<p>Napomena: Ukupna količina podataka u ulazu bit će manja od 200MB. </p></section>
+<section data-kind="output"><p>U N redaka izlaza ispište približne odgovore na N Mirkovih upita. Neka je A<sub>i</sub> vaš odgovor, a T<sub>i</sub> točan odgovor. Vaš odgovor smatramo približnim ako vrijedi T<sub>i</sub> ≤ A<sub>i</sub> &lt; 2T<sub>i</sub>. Iznimno, ako je točan odgovor T<sub>i</sub> jednak nuli, tada i vaš odgovor A<sub>i</sub> mora biti jednak nuli.</p>
+<p>Napomena: Memorijsko ograničenje za ovaj zadatak je samo 2MB. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+BAAB
+B 2
+AABB
+A 6
+ZA
+Z 1
+</pre>
+<pre data-kind="sample-output">1
+3
+0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Pojašnjenje: Potpuni dnevnik možemo dobiti spajanjem datoteka:</p>
+<p>BAAB|AABB|ZA</p>
+<p>Odgovor na 1. upit je broj pristupa tvrdom disku B u označenom podnizu: BA<u><strong>AB|</strong></u>AABB|ZA<br/>
+Odgovor na 2. upit je broj pristupa tvrdom disku A u označenom podnizu: BA<u><strong>AB|AABB|</strong></u>ZA<br/>
+Odgovor na 3. upit je broj pristupa tvrdom disku Z u označenom podnizu: BAAB|AABB|Z<u><strong>A</strong></u></p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; The Croatian Programming Contest &gt; CPC 2014 - 1st Round H번</p></section>
+</article>

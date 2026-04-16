@@ -1,0 +1,183 @@
+<article data-problem-id="8932" data-locale="ko">
+<h1 data-kind="title">8932. 7종 경기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>민혁이는 한국에서 열리는 7종 경기 대회에 참가한다. 7종 경기는 육상의 필드 경기와 트랙 경기 7 종목으로 이루어져 있다. (100미터 허들, 높이뛰기, 포환던지기, 200미터 달리기, 멀리뛰기, 창던지기, 800미터 달리기) 민혁이의 각 종목의 기록이 주어졌을 때, 기록을 점수로 환산해서 총점을 구하는 프로그램을 작성하시오.</p>
+<p>7종 경기의 총점은 각 종목의 점수의 합이다. 각 종목의 점수는 다음과 같은 식을 이용해서 구할 수 있다.</p>
+<ul>
+<li>트랙 경기: \(Score=\left\lfloor A \times (B-P)^{C} \right\rfloor\)</li>
+<li>필드 경기: \(Score=\left\lfloor A \times (P-B)^{C} \right\rfloor\)</li>
+</ul>
+<p>A, B, C는 아래 표에 적혀져 있는 상수이다. P는 선수의 성적으로 단위는 아래에 나와있다.</p>
+<p>모든 종목의 점수는 정수이다.</p>
+<table>
+<thead>
+<tr>
+<th>종목</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>P</th>
+<th>종류</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100미터 허들</td>
+<td>9.23076</td>
+<td>26.7</td>
+<td>1.835</td>
+<td>sec</td>
+<td>트랙</td>
+</tr>
+<tr>
+<td>높이뛰기</td>
+<td>1.84523</td>
+<td>75</td>
+<td>1.348</td>
+<td>cm</td>
+<td>필드</td>
+</tr>
+<tr>
+<td>포환던지기</td>
+<td>56.0211</td>
+<td>1.5</td>
+<td>1.05</td>
+<td>m</td>
+<td>필드</td>
+</tr>
+<tr>
+<td>200미터 달리기</td>
+<td>4.99087</td>
+<td>42.5</td>
+<td>1.81</td>
+<td>sec</td>
+<td>트랙</td>
+</tr>
+<tr>
+<td>멀리뛰기</td>
+<td>0.188807</td>
+<td>210</td>
+<td>1.41</td>
+<td>cm</td>
+<td>필드</td>
+</tr>
+<tr>
+<td>창던지기</td>
+<td>15.9803</td>
+<td>3.8</td>
+<td>1.04</td>
+<td>m</td>
+<td>필드</td>
+</tr>
+<tr>
+<td>800미터 달리기</td>
+<td>0.11193</td>
+<td>254</td>
+<td>1.88</td>
+<td>sec</td>
+<td>트랙</td>
+</tr>
+</tbody>
+</table>
+<p>모든 필드 경기는 B ≤ P, 트랙 경기는 P ≤ B를 만족한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T가 주어진다. (1 ≤ T ≤ 1000) 각 테스트 케이스는 일곱 개의 정수로 이루어져 있다. 이 정수는 민혁이의 종목별 기록이다. 순서는 100미터 허들, 높이뛰기, 포환던지기, 200미터 달리기, 멀리뛰기, 창던지기, 800미터 달리기이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 민혁이의 총점을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+19 90 11 29 264 20 131
+12 95 21 37 224 35 221
+17 168 15 23 275 22 241
+</pre>
+<pre data-kind="sample-output">2901
+3419
+3772
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Seoul 2008 A번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Heptathlon</h1>
+<section data-kind="description"><p>Ms. Lee is a heptathlon athlete participating in the Olympic Games for Korea. A heptathlon is a track and field athletics competition made up of 7 events (100m hurdles, high jump, shot put, 200m, long jump, javelin throw, and 800m). Given Lee's performances in the 7 events, we want to compute Lee's score. </p>
+<p>The total score in a heptathlon is computed by summing the scores in all 7 events. The formula for the score of each event follows the following format: </p>
+<ul>
+<li>\(Score=\left\lfloor A \times (B-P)^{C} \right\rfloor\) for Running Events </li>
+<li>\(Score=\left\lfloor A \times (P-B)^{C} \right\rfloor\) for Field Events </li>
+</ul>
+<p>where A, B, and C are constants given below and P is a player’s performance in the units described below. </p>
+<p>Note that the score for each event is an integer.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>P</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100m Hurdles</td>
+<td>9.23076</td>
+<td>26.7</td>
+<td>1.835</td>
+<td>sec</td>
+<td>Running</td>
+</tr>
+<tr>
+<td>High Jump</td>
+<td>1.84523</td>
+<td>75</td>
+<td>1.348</td>
+<td>cm</td>
+<td>Field</td>
+</tr>
+<tr>
+<td>Shot Put</td>
+<td>56.0211</td>
+<td>1.5</td>
+<td>1.05</td>
+<td>m</td>
+<td>Field</td>
+</tr>
+<tr>
+<td>200m</td>
+<td>4.99087</td>
+<td>42.5</td>
+<td>1.81</td>
+<td>sec</td>
+<td>Running</td>
+</tr>
+<tr>
+<td>Long Jump</td>
+<td>0.188807</td>
+<td>210</td>
+<td>1.41</td>
+<td>cm</td>
+<td>Field</td>
+</tr>
+<tr>
+<td>Javelin Throw</td>
+<td>15.9803</td>
+<td>3.8</td>
+<td>1.04</td>
+<td>m</td>
+<td>Field</td>
+</tr>
+<tr>
+<td>800m</td>
+<td>0.11193</td>
+<td>254</td>
+<td>1.88</td>
+<td>sec</td>
+<td>Running</td>
+</tr>
+</tbody>
+</table>
+<p>We assume that B ≤ P for field events and P ≤ B for running events. </p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T (1 ≤ T ≤ 1000) is given in the first line of the input. Each test case consists of one line with 7 integers. These integers represent Lee's performances in the units described in column P of the table above. The order of events is 100m hurdles, high jump, shot put, 200m, long jump, javelin throw, and 800m. </p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print Lee's total score. </p></section>
+</section>
+</article>

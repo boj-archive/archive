@@ -1,0 +1,55 @@
+<article data-problem-id="33088" data-locale="en">
+<h1 data-kind="title">33088. Reporting Documents</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Each citizen in ICPC Kingdom must have their $N$ kingdom-issued documents, numbered from $1$ to $N$, on their hands at any time. The guards often ask random citizens for their documents during their patrol.</p>
+<p>As a citizen of ICPC Kingdom, Adrian also has these documents on his hands as well; however, some of them might be missing due to his negligence. The existence status of all of his documents are represented by a string $B$ where $B_i$ represents the existence of document $i$. If document $$i is on his hand, then $B_i = 1$. Otherwise, $B_i = 0$ if document $i$ is missing.</p>
+<p>For each of the next $Q$ days, exactly one of the following scenarios will happen.</p>
+<ul>
+<li>$1$ $x$. Adrian found his missing document $x$, so $B_x$ is updated to $1$ (it is guaranteed that $B_x = 0$ right before this scenario).</li>
+<li>$2$ $x$. Adrian lost his document $x$, so $B_x$ is updated to $0$ (it is guaranteed that $B_x = 1$ right before this scenario).</li>
+<li>$3$ $x$ $k$. A guard asks Adrian for document $x + k \cdot i$, where $x ≤ k$, for all $i$ that satisfies $0 ≤ i$ and $1 ≤ x + k \cdot i ≤ N$. For each document he couldn’t provide when the guard asked for it, Adrian will be fined for $1$ coin.</li>
+</ul>
+<p>For each scenarios involving a guard (i.e. scenario $3$), Adrian asks you to count how many coins he needs to pay for the fine.</p></section>
+<section data-kind="input"><p>Input begins with an integer $N$ ($1 ≤ N ≤ 200\, 000$) representing the number of documents. The next line contains a string $B$ of length $N$, where the $i$<sup>th</sup> character of $B$ is $B_i$ ($B_i \in \{ 0, 1\}$), the initial existence status of document $i$.</p>
+<p>The next line contains an integer $Q$ ($1 ≤ Q ≤ 200\, 000$) representing the number of days. Each of the next $Q$ lines contains a scenario. Each scenario begins with an integer $t$ ($t \in \{1, 2, 3\}$). If $t = 1$ or $t = 2$, then it is followed by an integer $x$ ($1 ≤ x ≤ N$) representing scenario $1$ or $2$, respectively. It is guaranteed that integer $x$ in scenarios $1$ and $2$ satisfy the scenario description. If $t = 3$, then it is followed by two integers $x$ $k$ ($1 ≤ x ≤ k ≤ N$) representing scenario $3$. There will be at least one scenario of type $3$.</p></section>
+<section data-kind="output"><p>For each scenario $3$, output an integer in a single line representing how many coins Adrian needs to pay for the fine for that day.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10
+1010001001
+5
+3 1 2
+2 1
+1 5
+1 9
+3 1 1
+</pre>
+<pre data-kind="sample-output">2
+5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">25
+0010000010100110100000101
+10
+3 2 4
+1 5
+1 21
+2 11
+2 5
+3 1 5
+1 5
+3 5 5
+3 3 8
+3 1 25
+</pre>
+<pre data-kind="sample-output">5
+4
+2
+2
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Indonesia National Contest &gt; INC 2022 I번</p></section>
+</article>

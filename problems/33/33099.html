@@ -1,0 +1,61 @@
+<article data-problem-id="33099" data-locale="en">
+<h1 data-kind="title">33099. Narrow Passageway</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are a strategist of The ICPC Kingdom. You received an intel that there will be monster attacks on a narrow passageway near the kingdom. The narrow passageway can be represented as a grid with $2$ rows (numbered from $1$ to $2$) and $N$ columns (numbered from $1$ to $N$). Denote $(r, c)$ as the cell in row $r$ and column $c$. Each cell can be empty, which is represented by the character <code>.</code>; or blocked, which is represented by the character <code>#</code>.</p>
+<p>There are three types of heroes that can be deployed to defend the passageway: swordsman, wizard, and defender. Currently, the kingdom has $C_s$ swordsmen, $C_w$ wizards, and $C_d$ defenders. Each swordsman, wizard, and defender has a power of $P_s$, $P_w$, and $P_d$, respectively.</p>
+<p><img alt="" src="./assets/33099/c9e250d2-4a93-494a-b526-58254376ea37"/></p>
+<p>You can only deploy at most <strong>one</strong> hero on an empty cell, while no heroes can be deployed on a blocked cell. Furthermore, there should not be two cells sharing a side and both contain a swordsman; and there should not be two cells sharing a corner and both contain a wizard. Formally,</p>
+<ul>
+<li>if $(r, c)$ contains a swordsman, then $(r - 1, c)$, $(r, c + 1)$, $(r + 1, c)$, and $(r, c - 1)$ should not contain a swordsman; and</li>
+<li>if $(r, c)$ contains a wizard, then $(r - 1, c - 1)$, $(r - 1, c + 1)$, $(r + 1, c + 1)$, and $(r + 1, c - 1)$ should not contain a wizard.</li>
+</ul>
+<p>Determine the maximum total power that can be deployed to defend the narrow passageway from the monster attacks.</p></section>
+<section data-kind="input"><p>The first line consists of an integer $N$ ($1 ≤ N ≤ 1000$).</p>
+<p>The second line consists of three integers $C_s$ $C_w$ $C_d$ ($0 ≤ C_s, C_w, C_d ≤ 1000$).</p>
+<p>The third line consists of three integers $P_s$ $P_w$ $P_d$ ($1 ≤ P_s, P_w, P_d ≤ 100\, 000$).</p>
+<p>Each of the next $2$ lines consists of a string with $N$ characters. They represent the narrow passageway as a grid. The $c$<sup>th</sup> character of the $r$<sup>th</sup> string represents $(r, c)$. Each character can only be either <code>.</code> or <code>#</code>.</p></section>
+<section data-kind="output"><p>Output a single integer representing the maximum total power that can be deployed to defend the narrow passageway.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+4 4 3
+10 30 20
+#.#..#.
+.#...#.
+</pre>
+<pre data-kind="sample-output">200
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7
+4 4 3
+40 20 30
+#.#..#.
+.#...#.
+</pre>
+<pre data-kind="sample-output">290
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2
+1 1 1
+10 10 10
+..
+..
+</pre>
+<pre data-kind="sample-output">30
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">1
+2 1 2
+20 10 5
+.
+.
+</pre>
+<pre data-kind="sample-output">30
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Indonesia National Contest &gt; INC 2023 G번</p><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Indonesia National Contest &gt; INC 2024 Practice Session PD번</p></section>
+</article>

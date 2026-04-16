@@ -1,0 +1,53 @@
+<article data-problem-id="5462" data-locale="ko">
+<h1 data-kind="title">5462. POI</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>플로브디브 정보 올림피아드의 배점 방식은 매우 독특하다. 이 대회에는 N명의 참가자와 T개의 문제가 있으며, 각 문제에 부분 점수는 없기에 참가자는 이 문제를 완전히 맞거나, 아니면 완전히 틀린다.</p>
+<p>각 문제는 해당 문제를 풀지 못한 참가자의 수를 점수로 가지며, 때문에 대회가 끝나고 나서야 점수가 결정된다. 참가자는 자신이 푼 문제들에 배정된 점수들의 합을 자신의 점수로 가진다.</p>
+<p>대회가 시작되기 전에 각 참가자들에게는 1부터 N까지의 서로 다른 ID가 배정되었다. 필립의 ID는 P이며, 참가자의 등수는 (자신보다 많은 점수를 획득한 참가자의 수) + (자신과 같은 점수를 획득하였지만 더 많은 문제를 푼 참가자의 수) + (자신과 같은 점수를 획득하고 같은 수의 문제를 풀었지만 ID가 더 빠른 참가자의 수) + 1 로 결정된다.</p>
+<p>이 대회에 참가한 필립은 이러한 복잡한 배점 방식에 혼란이 왔으며, 최종 채점 결과가 발표되었음에도 불구하고 자신의 점수를 계산하지 못하고 있다. 필립의 점수와 등수를 계산해주는 프로그램을 만들어라.</p></section>
+<section data-kind="input"><p>표준 입력으로부터 다음의 데이터를 읽어야 한다 :</p>
+<ul>
+<li>첫 번째 줄에는 N, T, P가 공백으로 구분되어 주어진다.</li>
+<li>다음 N줄에는 각 대회 참가자들이 문제를 풀었는지, 못 풀었는지의 여부가 주어진다. k번째 줄은 ID가 k인 참가자의 정보를 나타낸다. 각 줄에 있는 T개의 공백으로 구분된 정수들은 모두 0이나 1의 값을 가지며, 이 중 i번째 정수의 값이 0일 경우에는 참가자가 i번 문제를 풀지 못한 것이고, 1일 경우에는 참가자가 i번 문제를 푼 것이다.</li>
+<li>1 &lt;= N &lt;= 2,000 참가자의 수</li>
+<li>1 &lt;= T &lt;= 2,000 문제의 수</li>
+<li>1 &lt;= P &lt;= N 필립의 ID</li>
+</ul></section>
+<section data-kind="output"><p>필립의 최종 점수와 등수를 공백으로 구분하여 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 3 2
+0 0 1
+1 1 0
+1 0 0
+1 1 0
+1 1 0
+</pre>
+<pre data-kind="sample-output">3 2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>1번 문제를 풀지 못한 사람은 1명, 2번 문제를 풀지 못한 사람은 2명, 3번 문제를 풀지 못한 사람은 4명이기 때문에, 각 문제의 점수는 1,2,4점이다. 이에 따라 1번 참가자는 4점을 획득하고, 2번 참가자 (필립), 4번, 5번 참가자는 3점을 획득하고, 3번 참가자는 1점을 획득한다.</p>
+<p>필립보다 많은 점수를 획득한 사람은 1명, 필립과 점수가 같으며 많은 문제를 푼 사람은 0명이기 때문에, 필립의 등수는 2등이다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2009 &gt; Day 1 3번</p><ul><li>문제를 번역한 사람: koosaga</li><li>빠진 조건을 찾은 사람: chan4928</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">POI</h1>
+<section data-kind="description"><p>The local Plovdiv Olympiad in Informatics (POI) was held according to the following unusual rules. There were N contestants and T tasks. Each task was graded with only one test case, therefore for every task and every contestant there were only two possibilities: either the contestant solved the task, or the contestant did not solve the task. There was no partial scoring on any task.</p>
+<p>The number of points assigned to each task was determined after the contest and was equal to the number of contestants that did not solve the task. The score of each contestant was equal to the sum of points assigned to the tasks solved by that contestant.</p>
+<p>Philip participated in the contest, but he is confused by the complicated scoring rules, and now he is staring at the results, unable to determine his place in the final standings. Help Philip by writing a program that calculates his score and his ranking.</p>
+<p>Before the contest, the contestants were assigned unique IDs from 1 to N inclusive. Philip’s ID was P. The final standings of the competition list the contestants in descending order of their scores. In case of a tie, among the tied contestants, those who have solved more tasks will be listed ahead of those who have solved fewer tasks. In case of a tie by this criterion as well, the contestants with equal results will be listed in ascending order of their IDs.</p>
+<p>Write a program that, given which problems were solved by which contestant, determines Philip’s score and his rank in the final standings.</p></section>
+<section data-kind="input"><p>Your program must read from standard input the following data:</p>
+<ul>
+<li>The first line contains the integers N, T and P, separated by individual spaces.</li>
+<li>The next N lines describe which tasks were solved by which contestant. The kth of these lines describes which tasks were solved by the contestant with ID k. Each such line contains T integers, separated by spaces. The first of these numbers denotes whether or not contestant k solved the first task. The second number denotes the same for the second task and so on. These T numbers are all either 0 or 1, where 1 means that contestant k solved the corresponding task, and 0 means that he or she did not solve it. </li>
+</ul>
+<ul>
+<li>1 ≤ N ≤ 2,000 The number of contestants</li>
+<li>1 ≤ T ≤ 2,000 The number of tasks</li>
+<li>1 ≤ P ≤ N Philip’s ID</li>
+</ul></section>
+<section data-kind="output"><p>Your program must write to standard output a single line with two integers separated by a single space. First, the score that Philip got on the POI competition. Second, Philip’s rank in the final standings. The rank is an integer between 1 and N inclusive, with 1 denoting the contestant listed at the top (i.e., a contestant who has the highest score) and N to the one listed at the bottom (i.e., a contestant with the lowest score).</p></section>
+<section data-kind="hint"><p>The first problem was unsolved by only one contestant, so it is worth 1 point. The second problem was unsolved by two contestants, so it is worth 2 points. The third problem was unsolved by four contestants, so it is worth 4 points. Thus the first contestant has a score of 4; the second contestant (Philip), the fourth and the fifth contestants all have a score of 3; and the third contestant has a score of 1. Contestants 2, 4 and 5 are all tied according to the first tiebreak rule (number of problems solved), and according to the second tie-break rule (smaller ID) Philip ranks before the others. Thus Philip’s rank in the final standings is 2. He is only behind the contestant with ID 1. </p></section>
+</section>
+</article>

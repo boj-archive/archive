@@ -1,0 +1,101 @@
+<article data-problem-id="10713" data-locale="ko">
+<h1 data-kind="title">10713. 기차 여행</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOI나라에는 N개의 도시가 있고, 각 도시에 1,2,...,N까지의 번호를 갖고 있다.</p>
+<p>그리고, 철도가 N-1개 있고, 각 철도에 1,2,...N-1의 번호를 갖고 있다.</p>
+<p>철도 i (1 ≦ i ≦ N − 1)는 도시 i과 도시 i+1을 양방향으로 연결시키는 철도를 의미한다.</p>
+<p>JOI나라의 철도를 타는 방법에는, 티켓을 구입해 승차하는 방법과 IC카드로 승차하는 방법 두 가지가 존재한다.</p>
+<ul>
+<li>철도 i에 티켓을 구입해 승차할 때는 A<sub>i</sub> 원의 비용이 든다.</li>
+<li>철도 i에 IC카드로 승차하는 경우에는 B<sub>i</sub> 원의 비용이 든다. 하지만 IC카드로 철도를 탈 때는 IC카드를 미리 구입해둬야만 한다. 철도 i에서 쓸 수 있는 IC카드를 구입하는데는 Ci원의 비용이 든다. 한번 구입한 IC카드는 몇번이라도 사용할 수 있다.</li>
+</ul>
+<p>IC카드가 처리가 간편하기 때문에, IC카드로 승차하는 방법의 운임이 티켓을 구입하는 경우보다 싸다. 즉, i = 1,2,...N-1일 때 A<sub>i</sub> &gt; B<sub>i</sub>이다. IC카드는 철도마다 다르기 때문에, 철도 i에서 사용할 수 있는 카드는 다른 철도에서는 사용할 수 없다.</p>
+<p>당신은 JOI나라를 여행하기로 마음먹었다. 도시 P<sub>1</sub>에서 출발해, P<sub>2</sub>,P<sub>3</sub>... ,P<sub>M</sub> 순서의 도시를 방문할 예정이다. 여행은 M-1일간 이루어진다. j일째 (1 ≦ j ≦ M − 1) 에 도시 P<sub>j</sub>으로부터 P<sub>j+1</sub>으로 이동한다. 이때, 여러 개의 철도를 타는 경우도 있고, 같은 도시를 여러 번 방문할 수도 있다. JOI나라의 철도는 빨라서 어느 도시도 하루만에 도착할 수 있다</p>
+<p>당신은 현재 어느 철도의 IC카드도 갖고있지 않다. 당신은 미리 몇개의 IC카드를 구입해, 이 여행에서 사용되는 비용, 즉 IC카드를 구입하는 비용 + 철도를 타는 비용을 최소화하고 싶다.</p>
+<p>JOI나라의 도시 수, 여행의 기간, 그리고 JOI나라의 철도 각각의 운임과, IC카드의 가격이 주어졌을 때, 여행의 비용을 최소화하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫 번째 줄에서는 정수 N, M이 주어진다.</p>
+<p>두 번째 줄에는 M개의 정수 P<sub>1</sub>,P<sub>2</sub>,...P<sub>M</sub>이 주어진다. j일째 (1 ≦ j ≦ M − 1) 에 도시 P<sub>j</sub>에서 P<sub>j+1</sub>로 이동하는 것을 의미한다.</p>
+<p>3번째 줄부터 N-1개의 줄에는 (1 ≦ i ≦ N − 1) 3개의 정수 A<sub>i</sub>, B<sub>i</sub>, C<sub>i</sub>가 주어진다. 각각 철도 i의 티켓을 구입하는 가격, 철도 i를 카드를 사용했을 때 통과하는 가격, IC카드를 구매하는 가격을 의미한다.</p></section>
+<section data-kind="output"><p>여행에 드는 최저 비용을 첫째 줄에 출력하시오.</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≦ N ≦ 100 000．</li>
+<li>2 ≦ M ≦ 100 000．</li>
+<li>1 ≦ B<sub>i</sub> &lt; A<sub>i</sub> ≦ 100 000 (1 ≦ i ≦ N − 1)．</li>
+<li>1 ≦ C<sub>i</sub> ≦ 100 000 (1 ≦ i ≦ N − 1)．</li>
+<li>1 ≦ P<sub>j </sub>≦ N (1 ≦ j ≦ M)．</li>
+<li>P<sub>j</sub> ≠ P<sub>j+1</sub> (1 ≦ j ≦ M − 1)．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 4
+1 3 2 4
+120 90 100
+110 50 80
+250 70 130
+</pre>
+<pre data-kind="sample-output">550
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8 5
+7 5 3 5 4
+12 5 8
+16 2 1
+3 1 5
+17 12 17
+19 7 5
+12 2 19
+4 1 3
+</pre>
+<pre data-kind="sample-output">81
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>서브태스크 1 (20점)</h3>
+<ul>
+<li>2 ≦ N ≦ 1 000.</li>
+<li>M = 2.</li>
+<li>1 ≦ B<sub>i</sub> &lt; A<sub>i</sub> ≦ 1 000 (1 ≦ i ≦ N − 1).</li>
+<li>1 ≦ C<sub>i</sub> ≦ 1 000 (1 ≦ i ≦ N − 1).</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>서브태스크 2 (30점)</h3>
+<ul>
+<li>2 ≦ N ≦ 1 000.</li>
+<li>2 ≦ M ≦ 1 000.</li>
+<li>1 ≦ B<sub>i</sub> &lt; A<sub>i</sub> ≦ 1 000 (1 ≦ i ≦ N − 1).</li>
+<li>1 ≦ C<sub>i</sub> ≦ 1 000 (1 ≦ i ≦ N − 1).</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>서브태스크 3 (50점)</h3>
+<p>추가적인 제약 조건이 없다.</p>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2014/2015 1번</p><ul><li>문제를 번역한 사람: mendou12</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">鉄道旅行 (Railroad Trip)</h1>
+<section data-kind="description"><p>JOI 国には N 個の都市があり，それぞれ 1, 2, . . . , N の番号が付けられている．また，鉄道が N − 1 本あり，それぞれ 1, 2, . . . , N − 1 の番号が付けられている．鉄道 i (1 ≦ i ≦ N − 1) は，都市 i と都市 i + 1 を双方向に結んでいる．</p>
+<p>JOI 国の鉄道に乗車する方法として，紙の切符で乗車する方法と，IC カードで乗車する方法がある．</p>
+<ul>
+<li>鉄道 i に紙の切符で乗車する場合の運賃は A<sub>i</sub> 円である．</li>
+<li>鉄道 i に IC カードで乗車する場合の運賃は B<sub>i</sub> 円である．ただし，IC カードで鉄道 i に乗車するには，鉄道 i で使える IC カードを事前に購入しておく必要がある．鉄道 i で使える IC カードを購入するには Ci 円かかる．一度購入した IC カードは，何度でも使用することができる．</li>
+</ul>
+<p>IC カードの方が金額の処理が簡単になるため，IC カードで乗車する場合の運賃の方が紙の切符で乗車する場合の運賃よりも安い．すなわち， i = 1, 2, . . . , N − 1 に対して， A<sub>i</sub> &gt; B<sub>i</sub> が成り立つ．IC カードの仕様は鉄道ごとにすべて異なるため，どの i に対しても，鉄道 i で使える IC カードを他の鉄道で使用することはできない．</p>
+<p>あなたは，JOI 国じゅうを旅行することにした．都市 P<sub>1</sub> から出発し，P<sub>2</sub>, P<sub>3</sub>, . . . , P<sub>M</sub> の順に都市を訪れる予定である．旅行は M − 1 日間の行程からなる．j 日目 (1 ≦ j ≦ M − 1) に都市 P<sub>j</sub> から都市 P<sub>j+1</sub> に鉄道で移動する．この際，いくつかの鉄道を乗り継いで移動することもある．また，同じ都市を二度以上訪れることがあるかもしれない．JOI 国の鉄道は速いので，どの都市からどの都市へも 1 日で移動することができる．</p>
+<p>あなたは現在，どの鉄道の IC カードも持っていない．あなたは，あらかじめ，いくつかの鉄道の IC カードを購入し，この旅行にかかる金額，すなわち，IC カード購入費用と乗車した鉄道の運賃の和をできるだけ少なくしたい．</p>
+<p>JOI 国の都市の数，旅行の行程，および JOI 国のそれぞれの鉄道の運賃と IC カードの価格が与えられる．このとき，旅行にかかる金額の最小値を求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>標準入力から以下のデータを読み込め．</p>
+<ul>
+<li>1 行目には，整数 N, M が空白を区切りとして書かれている．これらはそれぞれ，JOI 国に都市が N個あり，旅行が M − 1 日間の行程からなることを表す．</li>
+<li>2 行目には，M 個の整数 P<sub>1</sub>, P<sub>2</sub>, . . . , P<sub>M</sub> が空白を区切りとして書かれている．これらは，j 日目 (1 ≦ j ≦ M − 1) に都市 P<sub>j</sub> から都市 P<sub>j+1</sub> に鉄道で移動することを表す．</li>
+<li>続く N − 1 行のうちの i 行目 (1 ≦ i ≦ N − 1) には，3 つの整数 A<sub>i</sub>, B<sub>i</sub>, C<sub>i</sub> が空白を区切りとして書かれている．これらはそれぞれ，鉄道 i に紙の切符で乗車したときの運賃が A<sub>i</sub> 円，IC カードで乗車したときの運賃が B<sub>i</sub> 円，鉄道 i で使える IC カードの金額が C<sub>i</sub> 円であることを表す．</li>
+</ul></section>
+<section data-kind="output"><p>標準出力に，旅行にかかる金額の最小値を円単位で表す整数を 1 行で出力せよ．</p></section>
+</section>
+</article>

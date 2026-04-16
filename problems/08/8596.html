@@ -1,0 +1,40 @@
+<article data-problem-id="8596" data-locale="pl">
+<h1 data-kind="title">8596. Wąż</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Popularna gra w węża polega na wędrówce tego gada po dwuwymiarowej planszy w sposób pozwalający na zjedzenie maksymalnej liczby jabłek rozmieszczonych na polach tej planszy, tak jednak, aby głowa węża nie uderzyła w ścianę (czyli brzeg planszy) ani w ciało węża. Dodatkowym utrudnieniem jest fakt, że z każdym kolejno zjedzonym jabłkiem ciało węża wydłuża się.</p>
+<p>Bajtek pisze właśnie własną wersję tej wspaniałej gry i potrzebuje Twojej pomocy. Potrzebny jest mu program, który dla danego przebiegu gry stwierdzi, w którym momencie gra zostaje zakończona, czyli w którym ruchu głowa węża uderzy w jego ciało bądź w ścianę.</p>
+<p>Na początku wąż ma długość 1 (więc zajmuje tylko jedno pole planszy), jednak w momencie, gdy trafi na pole, na którym znajduje się jabłko, wydłuża się o 1.</p>
+<p>Każdy ruch rozpoczyna się od przesunięcia głowy węża. Jeżeli nowa pozycja leży poza planszą lub jest zajmowana przez ciało węża, to gra zostaje zakończona. Jeżeli natomiast na nowej pozycji głowy znajduje się jabłko, to zostaje ono zjedzone (czyli znika z planszy) i ruch jest zakończony. W przeciwnym wypadku przesuwany jest również ogon węża, tak aby wąż miał nadal tę samą długość.</p></section>
+<section data-kind="input"><p>W pierwszym wierszu standardowego wejścia znajdują się trzy liczby całkowite $n$, $m$ oraz $r$ ($1 ≤ n, m ≤ 1\,000$, $0 ≤ r ≤ 1\,000\,000$) pooddzielane pojedynczymi odstępami, oznaczające odpowiednio liczbę wierszy i kolumn planszy oraz liczbę wykonanych ruchów.</p>
+<p>W drugim wierszu znajduje się jedna litera określająca kierunek, w którym wąż rozpoczyna swoją wędrówkę. Litera <code>N</code> oznacza kierunek północny, litera <code>S</code> - kierunek południowy, <code>W</code> - kierunek zachodni, zaś <code>E</code> - kierunek wschodni (patrz rysunek).</p>
+<p>W następnych $n$ wierszach znajduje się opis planszy. W $i$-tym z tych wierszy znajduje się $m$ znaków określających kolejne pola $i$-tego wiersza planszy. Kropka (<code>.</code>) oznacza puste pole, litera <code>W</code> - początkową pozycję węża, zaś litera <code>J</code> - pole, na którym leży jabłko. Możesz założyć, że na planszy znajduje się dokładnie jedno pole oznaczone jako <code>W</code>.</p>
+<p>W ostatnim wierszu znajduje się $r$ liter pooddzielanych pojedynczymi odstępami, reprezentujących kolejne ruchy węża. Litera <code>N</code> oznacza ruch naprzód, litera <code>L</code> oznacza skręt w lewo i przejście jednego pola naprzód, natomiast litera <code>P</code> oznacza skręt w prawo i przejście jednego pola naprzód.</p>
+<p><img alt="" src="./assets/8596/9e439532-942a-4feb-9dc8-efb82830017c"/></p>
+<p>Możliwe początkowe kierunki ruchu węża.</p></section>
+<section data-kind="output"><p>Jeżeli w żadnym z $r$ ruchów wąż nie uderzy ani w swoje ciało, ani w brzeg planszy, to Twój program powinien wypisać na standardowe wyjście jedno słowo "<code>OK</code>" (bez cudzysłowów). W przeciwnym przypadku Twój program powinien wypisać na standardowe wyjście jedną liczbę całkowitą równą numerowi ruchu, który zakończy się uderzeniem głową węża w jego ciało lub w brzeg planszy (ruchy numerujemy od 1).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 5 8
+E
+.....
+W.JJ.
+..JJ.
+N N N P P P N N
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 5 5
+N
+.....
+W..J.
+..J..
+P P L N N
+</pre>
+<pre data-kind="sample-output">OK
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Junior Polish Olympiad in Informatics &gt; JPOI 2010 &gt; Stage 1 4번</p></section>
+</article>

@@ -1,0 +1,83 @@
+<article data-problem-id="27367" data-locale="en">
+<h1 data-kind="title">27367. Nice Lines</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>Roxette the pirate princess has arrived to the secret island in the Remeian archipelago. There, a famous treasure, the <em>golden nice lines</em> is rumoured to be buried.</p>
+<p>The secret island is a square, $2 × 10^{12}$ by $2 × 10^{12}$ meters long and tall. Any point on the island is described using Cartesian coordinates, with $(0, 0)$ being at the center, and the two axes being parallel to its sides.</p>
+<p>There are $N$ <em>golden nice lines</em> buried on the island. The $i$th one for $0 ≤ i &lt; N$ occupies the set of all real-valued points $(x, y)$ described by the linear equation $y = a_ix + b_i$.</p>
+<p>Roxette can use a special device, called a <em>lineometer</em>. Given any point $p$ on the island, the <em>lineometer</em> will compute the sum of the distances<sup>1</sup> from point $p$ to each of the $N$ <em>golden nice lines</em>.</p>
+<p>Unfortunately, the <em>lineometer</em> has a limited number of uses. Can you help Roxette find the treasure with a small enough number of <em>lineometer</em> uses?</p>
+<hr/>
+<p><sup>1</sup>The Euclidean distance between a point and a line is the length of the shortest line segment that touches both the line and the point.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 ≤ N ≤ 100$</li>
+<li>$−10\,000 ≤ a_i , b_i ≤ 10\,000$</li>
+<li>No two lines are parallel.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">solve(
+/* subtask id = */ 1,
+/* N =          */ 1)
+</pre>
+<pre data-kind="sample-output">query(0, 0) returns 0
+query(1, 1) returns 0
+the lines are(
+/* a = */ {1},
+/* b = */ {0})
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (11 Points)</h3>
+<ul>
+<li>$N = 1$</li>
+<li>$Q_{min} = 10\,000$, $Q_{max} = 10\,000$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (13 Points)</h3>
+<ul>
+<li>$N = 2$</li>
+<li>$Q_{min} = 10\,000$, $Q_{max} = 10\,000$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3 (7 Points)</h3>
+<ul>
+<li>$N = 3$</li>
+<li>$Q_{min} = 10\,000$, $Q_{max} = 10\,000$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>Subtask 4 (19 Points)</h3>
+<ul>
+<li>$−500 ≤ a_i , b_i ≤ 500$</li>
+<li>$Q_{min} = 402$, $Q_{max} = 10\,000$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="5">
+<h3>Subtask 5 (23 Points)</h3>
+<ul>
+<li>$N ≤ 30$</li>
+<li>$Q_{min} = 402$, $Q_{max} = 10\,000$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="6">
+<h3>Subtask 6 (27 Points)</h3>
+<ul>
+<li>$Q_{min} = 402$, $Q_{max} = 10\,000$</li>
+</ul>
+</section>
+<section data-kind="scoring"><p>To compute the score for a test, proceed as follows:</p>
+<ul>
+<li>Let $Q$ be the number of times the <code>query</code> function has been called.</li>
+<li>If $Q &gt; Q_{max}$, or if the <em>golden nice lines</em> have not been correctly reported, then the score for the test will be $0$.</li>
+<li>If $Q ≤ Q_{min}$, then the score for the test will be $1$.</li>
+<li>Otherwise, the score for the test will be $1 − 0.7 · \frac{Q−Q_{min}}{Q_{max}−Q_{min}}$.</li>
+</ul>
+<p>To compute the score for a subtask, take the minimum score awarded for each of the tests in that subtask and then multiply it by the total number of points for the subtask.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Romanian Master of Informatics &gt; Romanian Master of Informatics 2020 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

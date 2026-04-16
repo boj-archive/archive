@@ -1,0 +1,66 @@
+<article data-problem-id="31555" data-locale="en">
+<h1 data-kind="title">31555. Cowmpetency</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer John is hiring a new herd leader for his cows. To that end, he has interviewed $N$ ($2 \leq N \leq 10^5$) cows for the position. After interviewing the $i$th candidate, he assigned the candidate an integer "cowmpetency" score $c_i$ ranging from $1$ to $C$ inclusive ($1 \leq C \leq 10^9$) that is correlated with their leadership abilities.</p>
+<p>Because he has interviewed so many cows, Farmer John does not remember all of their cowmpetency scores. However, he does remembers $Q$ ($1 \leq Q &lt; N$) pairs of numbers $(a_j, h_j)$ where cow $h_j$ was the first cow with a <strong>strictly greater</strong> cowmpetency score than cows $1$ through $a_j$ (so $1 \leq a_j &lt; h_j \leq N$).</p>
+<p>Farmer John now tells you the sequence $c_1, \dots, c_N$ (where $c_i = 0$ means that he has forgotten cow $i$'s cowmpetency score) and the $Q$ pairs of $(a_j, h_j)$. Help him determine the <strong>lexicographically smallest</strong> sequence of cowmpetency scores consistent with this information, or that no such sequence exists! A sequence of scores is lexicographically smaller than another sequence of scores if it assigns a smaller score to the first cow at which the two sequences differ.</p>
+<p>Each input contains $T$ $(1 \leq T \leq 20)$ independent test cases. The sum of $N$ across all test cases is guaranteed to not exceed $3 \cdot 10^5$.</p></section>
+<section data-kind="input"><p>The first line contains $T$, the number of independent test cases. Each test case is described as follows:</p>
+<ol>
+<li>First, a line containing $N$, $Q$, and $C$.</li>
+<li>Next, a line containing the sequence $c_1, \dots, c_N$ $(0 \leq c_i \leq C)$.</li>
+<li>Finally, $Q$ lines each containing a pair $(a_j, h_j)$. It is guaranteed that all $a_j$ within a test case are distinct.</li>
+</ol></section>
+<section data-kind="output"><p>For each test case, output a single line containing the lexicographically smallest sequence of cowmpetency scores consistent with what Farmer John remembers, or $-1$ if such a sequence does not exist.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+7 3 5
+1 0 2 3 0 4 0
+1 2
+3 4
+4 5
+</pre>
+<pre data-kind="sample-output">1 2 2 3 4 4 1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+7 6 10
+0 0 0 0 0 0 0
+1 2
+2 3
+3 4
+4 5
+5 6
+6 7
+8 4 9
+0 0 0 0 1 6 0 6
+1 3
+6 7
+4 7
+2 3
+2 1 1
+0 0
+1 2
+10 4 10
+1 2 0 2 1 5 8 6 0 3
+4 7
+1 2
+5 7
+3 7
+10 2 8
+1 0 0 0 0 5 7 0 0 0
+4 6
+6 9
+</pre>
+<pre data-kind="sample-output">1 2 3 4 5 6 7
+1 1 2 6 1 6 7 6
+-1
+1 2 5 2 1 5 8 6 1 3
+-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2023-2024 Season &gt; USACO 2024 January Contest &gt; Silver 1번</p></section>
+</article>

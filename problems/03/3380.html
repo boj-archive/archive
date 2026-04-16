@@ -1,0 +1,61 @@
+<article data-problem-id="3380" data-locale="en">
+<h1 data-kind="title">3380. Linker</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Computer programs are usually composed of multiple modules. Compilation of such programs is often performed in two steps.</p>
+<p>First, each source module is compiled separately into an object module. The object module consists of three parts:</p>
+<ul>
+<li>compiled program code,</li>
+<li>export table,</li>
+<li>import table.</li>
+</ul>
+<p>The export table contains a list of symbols (e.g. variable or function names) that are defined in this module and may be accessed from other modules. The import table contains a list of external symbols this module depends on.</p>
+<p>After all the modules are compiled, a special program called linker assembles them into an executable program.</p>
+<p>Each program has an entry point --- the place at which the execution of the program starts. The linker may perform an optimization by including into the executable only these modules on which the module containing the entry point depends. We will call the rest of the modules redundant.</p>
+<p>Your task is to write a program that is given a description of the modules and finds:</p>
+<ul>
+<li>all non-redundant modules,</li>
+<li>all duplicate exports --- export symbols that are exported from multiple modules and are imported into at least one non-redundant module,</li>
+<li>all unresolved imports --- import symbols that are imported into at least one non-redundant module and are not exported from any module.</li>
+</ul>
+<p>If the entry point is not exported from any module, we will call it an unresolved import as well.</p></section>
+<section data-kind="input"><p>On the first line of the input is the name of the entry point. On the next line is the number of modules, N (1 ≤ N ≤ 100). The rest of the file contains N blocks describing the modules. The first line of a block contains the name of the module. The next line contains the number of exports, E (0 ≤ E ≤ 100). It is followed by E lines, each containing a distinct export symbol. The next line contains the number of imports, I (0 ≤ I ≤ 100). It is followed by I lines, each containing a distinct import symbol. All the names in this task are non-empty strings of length at most 30 and consist of latin lettes and digits.</p></section>
+<section data-kind="output"><p>The first line of the output must contain the number of non-redundant modules M<sub>R</sub>, followed by M<sub>R</sub> lines, each containing the name of a non-redundant module. The next line must contain the number of duplicate export symbols M<sub>E</sub>, followed by M<sub>E</sub> lines, each containing one duplicate export symbol. The next line must contain the number of unresolved import symbols M<sub>I</sub>, followed by M<sub>I</sub> lines, each containing one unresolved import.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">entry
+4
+main
+1
+entry
+1
+work
+first
+1
+work
+1
+input
+second
+1
+work
+1
+output
+redundant
+1
+foo
+1
+bar
+</pre>
+<pre data-kind="sample-output">3
+main
+first
+second
+1
+work
+2
+input
+output
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2003 0번</p></section>
+</article>

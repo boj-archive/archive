@@ -1,0 +1,58 @@
+<article data-problem-id="21206" data-locale="en">
+<h1 data-kind="title">21206. Pegs and Legs</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="6" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Pegs and Legs is a game where a disk slides down a nearly-vertical board. At the bottom of the board are places for the disk to land, called <em>legs</em>. Each leg is worth a certain amount of points if your disk lands in it.</p>
+<p>You start with a disk at the top and drop it onto some <em>drop point</em> peg or directly into some <em>drop point</em> leg. When your disk hits a peg, one of three things happen: (1) the disk falls to the left with probability $\ell$, (2) the disk falls to the right with probability $r$, or (3) it gets stuck with probability $1 - \ell - r$. The probabilities may be different for each peg. If the disk falls to the left or to the right, then it will either fall onto another peg or into a leg. If the disk gets stuck, then you must drop it again from some drop point on the top. The figure below illustrates the 3rd sample input, the two dark pegs are the drop points.</p>
+<p><img alt="" src="./assets/21206/49dfbd42-1b69-4ecd-aab4-b0ab2f4667f7"/></p>
+<p>Because of gravity it is not possible for a disk to hit the same peg more than once unless the disk is dropped again. The game continues until your disk lands in a leg, at which point you earn the value of that leg. What is the maximum possible expected score the player can earn?</p></section>
+<section data-kind="input"><p>The first line of input contains two integers $L$ ($1 \leq L \leq 100\,000$), which is the number of legs, and $P$ ($1 \leq P \leq 100\,000$), which is the number of pegs. Legs are numbered from $1$ to $L$ and pegs are labeled from $L+1$ to $L+P$.</p>
+<p>The next $L$ lines describe the legs, in order. Each of these lines contains a single integer $v$ ($1 \leq v \leq 1\,000\,000$), which is the value of this leg.</p>
+<p>The next $P$ lines describe the pegs, in order. Each of these lines starts with two real numbers $\ell$ ($0 &lt; \ell &lt; 1$), which is the probability that the disk falls to the left after hitting this peg, and $r$ ($0 &lt; r &lt; 1$), which is the probability that the disk falls to the right after hitting this peg ($\ell + r \leq 1$), followed by two integers $x$ ($1 \leq x \leq L+P$), which is the label of the peg/leg the disk falls onto if it falls to the left, and $y$ ($1 \leq y \leq L+P$), which is the label of the peg/leg the disk falls onto if it falls to the right. It is guaranteed that $x$ and $y$ are smaller labels than the label of this peg.</p>
+<p>All real numbers are specified to exactly 3 decimal places. A peg or leg is a drop point if there are no pegs that drop into this peg or leg.</p>
+<p>It is guaranteed that from any peg (whether a drop point or not), the probability the disk eventually gets stuck after reaching this peg is at most $0.9999$.</p></section>
+<section data-kind="output"><p>Display the maximum possible expected score the player can earn. Answers with an absolute error or relative error of at most $10^{-6}$ will be accepted.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 4
+344969
+539194
+0.508 0.318 1 1
+0.990 0.009 1 3
+0.807 0.041 3 1
+0.225 0.617 4 4
+</pre>
+<pre data-kind="sample-output">539194.0000000000
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 8
+684841
+506003
+0.277 0.692 1 1
+0.007 0.864 2 1
+0.783 0.067 2 1
+0.962 0.026 3 1
+0.580 0.171 4 4
+0.997 0.003 1 6
+0.548 0.207 8 7
+0.537 0.238 5 7
+</pre>
+<pre data-kind="sample-output">684556.2033270609
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 3
+11
+12
+10
+0.500 0.500 1 2
+0.800 0.100 1 4
+0.600 0.400 4 3
+</pre>
+<pre data-kind="sample-output">11.0555555556
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2020 Rocky Mountain Regional Contest J번</p><ul><li>문제를 만든 사람: Zachary Friggstad</li></ul></section>
+</article>

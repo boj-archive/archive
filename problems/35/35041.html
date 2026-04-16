@@ -1,0 +1,67 @@
+<article data-problem-id="35041" data-locale="en">
+<h1 data-kind="title">35041. Cacti Classification</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="interactive"></span></header>
+<section data-kind="description"><p>Ivan and Petr like to play with <em>cacti</em> --- special graphs where each edge belongs to at most one simple cycle, and the graph is connected. Multiple edges between pairs of vertices and loops are allowed.</p>
+<p>They invent the following game:</p>
+<ul>
+<li>Petr secretly builds a cactus with $n$ vertices and $m$ edges. The edges are labeled from $1$ to $m$.</li>
+<li>Petr only tells Ivan the number $m$.</li>
+<li>Ivan is then allowed to ask questions of the following form:
+<ul>
+<li>He chooses a subset $S$ of edge labels (see below about limitations on the subset), and asks: "If we only keep the edges whose labels are in $S$ (and all $n$ vertices), is the resulting graph connected?"</li>
+<li>Petr must answer either "yes" or "no".</li>
+</ul>
+</li>
+</ul>
+<p>After asking at most $8m$ questions, Ivan must determine, for every edge:</p>
+<ol>
+<li>whether this edge lies on some cycle in the cactus;</li>
+<li>if it does, what is the length of that simple cycle.</li>
+</ol>
+<p>In this problem, each loop is considered a simple cycle of length $1$ and two edges between the same pair of vertices form a simple cycle of length $2$.</p>
+<p>However, Ivan is still very young and only knows numbers up to $14$. So:</p>
+<ul>
+<li>if an edge lies on a simple cycle of length at most $14$, he must output that exact length;</li>
+<li>if an edge lies on a simple cycle of length greater than $14$, he must say that this edge lies on a <em>big cycle</em>.</li>
+</ul>
+<p>Also, to avoid having to list a lot of edges each time, Ivan always asks about an edge set obtained from the set used in one of the previous queries, or from the set of all edges, by removing exactly one edge.</p>
+<p>Can you design a strategy that allows Ivan to complete this task?</p></section>
+<section data-kind="input"><p>Each test contains multiple test cases. The first line contains the number of test cases $t$ ($1 \le t \le 100$). The description of the test cases follows.</p>
+<p>The first line of each test case contains $m$ ($1 \le m \le 10^4$) --- the number of edges in the cactus.</p>
+<p>It is guaranteed that the sum of $m$ over all test cases does not exceed $10^4$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+7
+
+0
+
+1
+
+1
+
+1
+</pre>
+<pre data-kind="sample-output">
+
+
+? 0 1
+
+? 0 3
+
+? 2 4
+
+! -1 3 1 3 2 3 2
+
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the example interaction, the input and output contain empty lines to align interactor responses with queries. These empty lines do not appear in the actual input and output.</p>
+<p>In this example, the graph has $5$ vertices and $7$ edges; edges $1$ through $7$, in this order, are $(1, 2)$, $(2, 3)$, $(3, 3)$, $(3, 4)$, $(4, 5)$, $(2, 4)$, $(4, 5)$.</p>
+<p><img alt="" src="./assets/35041/1a8928b2-ce27-4f71-85de-510970c0015b"/></p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; Northern Eurasia Finals 2025 C번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

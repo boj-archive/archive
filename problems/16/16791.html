@@ -1,0 +1,112 @@
+<article data-problem-id="16791" data-locale="en">
+<h1 data-kind="title">16791. Bubble Sort 2</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Bubble sort is an algorithm to sort a sequence. Let’s say we are going to sort a sequence A<sub>0</sub>, A<sub>1</sub>, . . . , A<sub>N−1</sub> of length N in non-decreasing order. Bubble sort swaps two adjacent numbers when they are not in the correct order. Swaps are done by repeatedly passing through the sequence. Precisely speaking, in a pass, we swap A<sub>i</sub> and A<sub>i+1</sub> if A<sub>i</sub> &gt; A<sub>i+1</sub>, for i = 0, 1, . . . , N − 2 in this order. It is known that any sequence can be sorted in non-decreasing order by some passes. For a sequence A, we define the number of passes by bubble sort as the number of passes needed to sort A using the above algorithm.</p>
+<p>JOI-kun has a sequence A of length N. He is going to process Q queries of modifying values of A. To be specific, in the (j + 1)-th query (0 ≤ j ≤ Q − 1), the value of A<sub>X<sub>j</sub></sub> is changed into V<sub>j</sub>.</p>
+<p>JOI-kun wants to know the number of passes by bubble sort for the sequence after processing each query.</p></section>
+<section data-kind="input"><ul>
+<li>line 1: N Q</li>
+<li>line 2: A<sub>0</sub> A<sub>1</sub> . . . A<sub>N−1</sub></li>
+<li>line 3 + j (0 ≤ j ≤ Q − 1): X<sub>j</sub> V<sub>j</sub></li>
+</ul></section>
+<section data-kind="output"><ul>
+<li>line 1 + j (0 ≤ j ≤ Q − 1): the number of passes by bubble sort for the sequence right after processing (j + 1)-th query.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 2
+1 2 3 4
+0 3
+2 1
+</pre>
+<pre data-kind="sample-output">1
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">11 12
+11 4 13 6 7 3 5 12 4 10 11
+8 11
+4 4
+6 20
+0 2
+7 2
+3 18
+5 9
+0 6
+8 8
+9 4
+0 8
+6 18
+</pre>
+<pre data-kind="sample-output">5
+5
+5
+4
+6
+6
+6
+7
+7
+7
+7
+7
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Given a sequence A = {1, 2, 3, 4} of length N = 4 and Q = 2 queries: X = {0, 2}, V = {3, 1}.</p>
+<ol>
+<li>For the first query, the value of A<sub>0</sub> is changed into 3. We obtain A = {3, 2, 3, 4}.</li>
+<li>For the second query, the value of A<sub>2</sub> is changed into 1. We obtain A = {3, 2, 1, 4}.</li>
+</ol>
+<p>Bubble sort for A = {3, 2, 3, 4}:</p>
+<ul>
+<li>A is not sorted, so the first pass starts. Since A<sub>0</sub> &gt; A<sub>1</sub>, we swap them to get A = {2, 3, 3, 4}. Since A<sub>1</sub> ≤ A<sub>2</sub>, we don’t swap them. Since A<sub>2</sub> ≤ A<sub>3</sub>, we don’t swap them.</li>
+<li>Now A is sorted, so the bubble sort ends.</li>
+</ul>
+<p>Hence, the number of passes by bubble sort is 1 for A = {3, 2, 3, 4}.</p>
+<p>Bubble sort for A = {3, 2, 1, 4}:</p>
+<ul>
+<li>A is not sorted, so the first pass starts. Since A<sub>0</sub> &gt; A<sub>1</sub>, we swap them to get A = {2, 3, 1, 4}. Since A<sub>1</sub> &gt; A<sub>2</sub>, we swap them to get A = {2, 1, 3, 4}. Since A<sub>2</sub> ≤ A<sub>3</sub>, we don’t swap them.</li>
+<li>A is not sorted yet, so the second pass starts. Since A<sub>0</sub> &gt; A<sub>1</sub>, we swap them to get A = {1, 2, 3, 4}. Since A<sub>1</sub> ≤ A<sub>2</sub>, we don’t swap them. Since A<sub>2</sub> ≤ A<sub>3</sub>, we don’t swap them.</li>
+<li>Now A is sorted, so the bubble sort ends.</li>
+</ul>
+<p>Hence, then number of passes by bubble sort is 2 for A = {3, 2, 1, 4}.</p></section>
+<section data-kind="subtask" data-index="1">
+<h3>서브태스크 1 (17점)</h3>
+<ul>
+<li>1 ≤ N ≤ 2 000</li>
+<li>1 ≤ Q ≤ 2 000</li>
+<li>1 ≤ A<sub>i</sub>, V<sub>j</sub> ≤ 1 000 000 000</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>서브태스크 2 (21점)</h3>
+<ul>
+<li>1 ≤ N ≤ 8 000</li>
+<li>1 ≤ Q ≤ 8 000</li>
+<li>1 ≤ A<sub>i</sub>, V<sub>j</sub> ≤ 1 000 000 000</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>서브태스크 3 (22점)</h3>
+<ul>
+<li>1 ≤ N ≤ 50 000</li>
+<li>1 ≤ Q ≤ 50 000</li>
+<li>1 ≤ A<sub>i</sub>, V<sub>j</sub> ≤ 100</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>서브태스크 4 (40점)</h3>
+<ul>
+<li>1 ≤ N ≤ 500 000</li>
+<li>1 ≤ Q ≤ 500 000</li>
+<li>1 ≤ A<sub>i</sub>, V<sub>j</sub> ≤ 1 000 000 000</li>
+</ul>
+</section>
+<section data-kind="source"><p></p>
+<p>Contest &gt; JOI Open Contest &gt; JOI Open Contest 2018 1번</p><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2018 &gt; Practice 1번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,35 @@
+<article data-problem-id="11503" data-locale="en">
+<h1 data-kind="title">11503. Tree Edit</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>XML(eXtensible Mark-up Language) is a markup language that defines a set of rules for encoding documents. XML has come into common use for the interchange of data over the Internet. XML documents represent hierarchically structured data and are generally modeled as ordered labeled trees. Each node in such a tree represents an XML element and is labeled with a corresponding tag name. Each edge in this tree represents a relation between the child element and parent element in the corresponding XML document. Finding structural similarities among XML documents is one of central issues in information retrieval. Here, we consider the structural similarity of two XML documents represented as ordered labeled trees.</p>
+<p>Let T be a rooted tree with one or more nodes. We call T a labeled tree if each node is assigned a label. The labels of a labeled tree are not necessarily distinct. We call T an ordered tree if a left-to-right order among siblings in T is given. Given two ordered labeled trees T<sub>1</sub> and T<sub>2</sub>, the similarity of T<sub>1</sub> and T<sub>2</sub> is often measured by Tree Edit Distance, TED(T<sub>1</sub>, T<sub>2</sub>). TED(T<sub>1</sub>, T<sub>2</sub>) is defined as the minimum number of edit operations that transform T<sub>1</sub> to T<sub>2</sub>. Three edit operations that can be applied to a given tree T are as follows:</p>
+<ol>
+<li>Insert(x): Insert a leaf node whose label is x. After this operation, node x becomes an i-th child of its parent for some i, 1 ≤ i ≤ d + 1, if its parent had d children before this operation. </li>
+<li>Delete( ): Delete an arbitrary leaf node. This operation cannot be applied to a tree with a single node. </li>
+<li>Relabel(x, y): Replace the label x of an arbitrary node by the label y. </li>
+</ol>
+<p>Note that only one node is inserted, deleted, or relabeled by one edit operation. For example, let’s consider two trees in Figure 1. If we apply the following three operations successively, then T<sub>1</sub> transforms to T<sub>2</sub> : Delete( ), Relabel(C,E), and Insert(F), where the delete operation is applied to a leaf node C in T<sub>1</sub>. By applying two or less operations, you cannot transform T<sub>1</sub> to T<sub>2</sub>. So, TED(T<sub>1</sub>, T<sub>2</sub>) is 3.</p>
+<p><img alt="" src="./assets/11503/bfb5d96a-96b6-4946-b2df-95c68a2f3139.png"/></p>
+<p>(a) T<sub>1</sub>  (b) T<sub>2</sub></p>
+<p>Figure 1. Two ordered labeled trees</p>
+<p>You are to write a program calculating the tree edit distance of given two ordered labeled trees.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case consists of two lines. The first line contains a string representing T<sub>1</sub> and the second line contains a string representing T<sub>2</sub>. The representation of a tree is as follows: a tree consisting of a single root node with a label l is represented as (l); a tree consisting of a root labeled l with subtrees T<sub>1</sub>, T<sub>2</sub>, … ,T<sub>d</sub>, is represented as (l(r<sub>1</sub>)(r<sub>2</sub>)⋯(r<sub>d</sub>)), where (r<sub>1</sub>), (r<sub>2</sub>), … , (r<sub>d</sub>) are representations of T<sub>1</sub>, T<sub>2</sub>, … ,T<sub>d</sub>, respectively. Each label of nodes is given as one uppercase character in the English alphabet. In the representation of a tree, there are no spaces and the number of nodes is between 1 and 1,000, inclusively.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case. The line should contain the minimum number of edit operations to transform T1 into T2.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+(A(B(C)(D))(C(D)))
+(A(B(D))(E(D)(F)))
+(X(Y(Z(W))))
+(W)
+(P(P)(P)(P)(P)(P))
+(Q(Q)(Q)(Q)(Q))
+</pre>
+<pre data-kind="sample-output">3
+4
+6
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2015 K번</p><ul><li>데이터를 만든 사람: baekjoon, myungwoo</li></ul></section>
+</article>

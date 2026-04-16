@@ -1,0 +1,49 @@
+<article data-problem-id="5816" data-locale="en">
+<h1 data-kind="title">5816. ROTACIJE</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The famous archaeologist Diana Jones has discovered a secret passageway leading to hidden treasure near Nowhere, Kansas. The passageway is blocked by a stone gate which has an ancient unlocking mechanism chiselled into it. Fortunately, she has immediately recognized the chiselled symbols: </p>
+<ol>
+<li>The unlocking mechanism is a table with R rows and C columns. Each cell contains a unique positive integer between 1 and R*C, inclusive. At first glance, the numbers appear to be ordered randomly. </li>
+<li>The mechanism contains cogwheels which Diana can use to rearrange the table cells. In one move, she can rotate any 2-by-2 group of adjacent cells clockwise by 90 degrees. </li>
+<li>The gate will be unlocked when the numbers are rearranged in sorted row-major order (the upper left cell must contain 1, the cell to the right of it 2, and so on until the lower right cell, which must contain R*C).</li>
+</ol>
+<p>For example, for the initial arrangement shown in the first picture, two moves are sufficient to unlock the mechanism: </p>
+<p><img alt="" src="./assets/5816/e0913084-e7ca-40f1-8822-4fa251e53fb3"/></p>
+<p>Write a program that, given the initial arrangement of cells, finds a sequence of moves that unlocks the mechanism. The number of moves needn't be optimal, however it must not exceed 100 000. </p></section>
+<section data-kind="input"><p>The first line of input contains the two positive integers R and C (2 ≤ R ≤ C ≤ 25). </p>
+<p>Each of the following R lines contains C positive integers Z<sub>ij</sub> (1 ≤ Z<sub>ij</sub> ≤ R*C), the numbers chiselled into the corresponding mechanism cells, which describes the initial arrangement.</p></section>
+<section data-kind="output"><p>The output must contain the required sequence of moves, one per line. For each move, output two positive integers M and N (1 ≤ M ≤ R-1, 1 ≤ N ≤ C-1) representing the row and column index of the upper left cell in the 2-by-2 group rotated in that move.</p>
+<p>Note: For the given input data, a solution, not necessarily unique, will always exist. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3
+3 2 6
+1 4 5
+</pre>
+<pre data-kind="sample-output">1 1
+1 2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 3
+1 2 3
+4 6 9
+7 5 8
+</pre>
+<pre data-kind="sample-output">2 2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 4
+1 2 7 3
+5 6 8 4
+</pre>
+<pre data-kind="sample-output">1 3
+1 3
+1 3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Clarification of the first example: According to the picture in the problem description, the initial arrangement can be ordered in two moves: we first rotate the group with the upper left corner in row 1 and column 1, and then the group with the upper left corner in row 1 and column 2.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2013 &gt; Croatian Olympiad in Informatics 2013 2번</p></section>
+</article>

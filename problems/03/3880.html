@@ -1,0 +1,146 @@
+<article data-problem-id="3880" data-locale="ko">
+<h1 data-kind="title">3880. 화학자의 수학</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>보통 고등학교 화학 시간에는 화학 반응식을 배운다. 이 식은 다음과 같이 생겼다.</p>
+<pre>
+(1) 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O
+(2) Ca(OH)<sub>2</sub> + CO<sub>2</sub> → CaCO<sub>3</sub> + H<sub>2</sub>O
+(3) N<sub>2</sub> + 3H<sub>2</sub> → 2NH<sub>3</sub></pre>
+<p>위의 식 (1)~(3)은 모두 좌변과 우변의 균형이 맞추어져 있다.  하지만, 아래 반응식은 그렇지 않다.</p>
+<pre>
+(4) Al + O<sub>2</sub> → Al<sub>2</sub>O<sub>3</sub>
+(5) C<sub>3</sub>H<sub>8</sub> + O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O</pre>
+<p>모든 화학 반응식은 질량 보존의 법칙을 지켜야 한다. 즉, 각 원소(H, O, Ca, Al, ...)의 개수는 화학 반응으로 변하지 않아야 한다. 따라서, 좌변과 우변에 분자의 개수를 맞추어 주어아 한다.</p>
+<pre>
+(6) 4Al + 3O<sub>2</sub> → 2Al<sub>2</sub>O<sub>3</sub>
+(7) C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> → 3CO<sub>2</sub> + 4H<sub>2</sub>O</pre>
+<p>반응식 (6)의 계수는 왼쪽부터 오른쪽까지 (4,3,2)이고, 반응식 (7)의 계수는 (1,5,3,4)이다. 계수가 1인경우에는 생략가능하다.</p>
+<p>올바른 화학 반응식의 계수는 다음과 같은 조건을 만족한다.</p>
+<ol>
+<li>계수는 모두 양의 정수이다.</li>
+<li>계수는 서로소이다. 즉, 계수의 최대공약수는 1이다.</li>
+<li>모든 원소의 좌변의 양과 우변의 양은 같아야 한다.</li>
+</ol>
+<p>화학 반응식이 위의 세가지 조건을 만족하는 경우에는 올바른 화학 반응식이라고 한다. 화학에서 실제로 일어날 수 없는 반응이나 존재하지 않는 분자가 등장한다고 해도, 이 문제에서는 올바른 화학 반응식이다. (H<sub>2</sub> → H<sub>2</sub>도 올바른 반응식이다)</p>
+<p>조건 1과 3(2는 필수는 아니다)을 만족하는 화학 반응식은 균형 반응식이라고 부른다.</p>
+<p>화학 반응식 4와 5같이 계수가 없는 화학 반응식이 주어졌을 때, 계수를 올바르게 구하는 프로그램을 작성하시오.</p>
+<p>모든 올바른 화학 반응식의 계수가 유일하게 결정되는 것은 아니다. 예를 들어, H<sub>2</sub>O와 NH<sub>3</sub>를 생성하는 반응식이 다음과 같다고 하자.</p>
+<pre>
+xH2 + yO2 + zN2 + uH2 → vH<sub>2</sub>O + wNH<sub>3</sub></pre>
+<p>이 경우에 (x,y,z,u,v,w) = (2,1,1,3,2,2)가 답이 된다. 하지만, (4,2,1,3,4,2)와 (4,2,3,9,4,6)도 올바른 정답이 된다. 하지만, 이 문제에서 주어지는 모든 화학 반응식의 계수는 유일하게 결정된다. </p></section>
+<section data-kind="input"><p>입력은 여러 개의 계수가 없는 화학 반응식으로 이루어져 있다.</p>
+<p>화학 반응식은 아래와 같이 BNF로 나타낼 수 있다.</p>
+<pre>
+&lt;chemical_equation&gt; ::= &lt;molecule_sequence&gt; "-&gt;" &lt;molecule_sequence&gt;
+&lt;molecule_sequence&gt; ::= &lt;molecule&gt; | &lt;molecule&gt; "+" &lt;molecule_sequence&gt;
+         &lt;molecule&gt; ::= &lt;group&gt; | &lt;group&gt; &lt;molecule&gt;
+            &lt;group&gt; ::= &lt;unit_group&gt; | &lt;unit_group&gt; &lt;number&gt;
+       &lt;unit_group&gt; ::= &lt;chemical_element&gt; | "(" &lt;molecule&gt; ")"
+ &lt;chemical_element&gt; ::= &lt;uppercase_letter&gt;
+                      | &lt;uppercase_letter&gt; &lt;lowercase_letter&gt;
+ &lt;uppercase_letter&gt; ::= "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I"
+                      | "J" | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R"
+                      | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z"
+ &lt;lowercase_letter&gt; ::= "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i"
+                      | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r"
+                      | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z"
+           &lt;number&gt; ::= &lt;non_zero_digit&gt;
+                      | &lt;non_zero_digit&gt; &lt;digit&gt;
+   &lt;non_zero_digit&gt; ::= "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+            &lt;digit&gt; ::= "0" | &lt;non_zero_digit&gt;            
+</pre>
+<p>모든 화학 반응식의 끝에는 .이 주어진다. 예를 들어, 다음과 같은 방정식이 있을 때</p>
+<p>Ca(OH)<sub>2</sub> + CO<sub>2</sub> → CaCO<sub>3</sub> + H<sub>2</sub>O</p>
+<p>입력으로는 다음과 같이 주어진다.</p>
+<pre>
+Ca(OH)2+CO2-&gt;CaCO3+H2O.</pre>
+<p>모든 화학 반응식의 길이는 80자를 넘지 않으며, &lt;number&gt;는 10보다 작다. 괄호는 중첩해서 사용되지 않는다. 화학 반응식의 각 변은 최대 10개의 분자로 이루어져 있다. 또, 계수는 항상 40,000을 넘지 않는다.</p>
+<p>입력의 마지막 줄에는 .이 하나 주어진다.</p>
+<p>위의 설명 중 &lt;chemical_element&gt;에서 주어지는 화학 원소는 존재하지 않는 원소나 아직 발견되지 않는 원소가 주어질 수도 있다. 또, 우누녹튬(Uuo, 118번)과 같이 원소가 알파벳 세글자인 경우도 주어지지 않는다.</p></section>
+<section data-kind="output"><p>각각의 화학 방정식에 대해서, 그 방정식을 올바르게 만드는 계수를 공백으로 구분하여 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">N2+H2-&gt;NH3.
+Na+Cl2-&gt;NaCl.
+Ca(OH)2+CO2-&gt;CaCO3+H2O.
+CaCl2+AgNO3-&gt;Ca(NO3)2+AgCl.
+C2H5OH+O2-&gt;CO2+H2O.
+C4H10+O2-&gt;CO2+H2O.
+A12B23+C34D45+ABCD-&gt;A6D7+B8C9.
+A98B+B98C+C98-&gt;A98B99C99.
+A2+B3+C5+D7+E11+F13-&gt;ABCDEF.
+.
+</pre>
+<pre data-kind="sample-output">1 3 2
+2 1 2
+1 1 1 1
+1 2 1 2
+1 3 2 3
+2 13 8 10
+2 123 33042 5511 4136
+1 1 1 1
+15015 10010 6006 4290 2730 2310 30030
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2009 in Tokyo F번</p><ul><li>문제를 번역한 사람: arine, baekjoon</li><li>문제의 오타를 찾은 사람: sky1357</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Chemist’s Math</h1>
+<section data-kind="description"><p>You have probably learnt chemical equations (chemical reaction formulae) in your high-school days. The following are some well-known equations.</p>
+<pre>
+(1) 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O
+(2) Ca(OH)<sub>2</sub> + CO<sub>2</sub> → CaCO<sub>3</sub> + H<sub>2</sub>O
+(3) N<sub>2</sub> + 3H<sub>2</sub> → 2NH<sub>3</sub></pre>
+<p>While Equations (1)–(3) all have balanced left-hand sides and right-hand sides, the following ones do not.</p>
+<pre>
+(4) Al + O<sub>2</sub> → Al<sub>2</sub>O<sub>3</sub>
+(5) C<sub>3</sub>H<sub>8</sub> + O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O</pre>
+<p>The equations must follow the law of conservation of mass; the quantity of each chemical element (such as H, O, Ca, Al) should not change with chemical reactions. So we should “adjust” the numbers of molecules on the left-hand side and right-hand side:</p>
+<pre>
+(6) 4Al + 3O<sub>2</sub> → 2Al<sub>2</sub>O<sub>3</sub>
+(7) C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> → 3CO<sub>2</sub> + 4H<sub>2</sub>O</pre>
+<p>The coefficients of Equation (6) are (4, 3, 2) from left to right, and those of Equation (7) are (1, 5, 3, 4) from left to right. Note that the coefficient 1 may be omitted from chemical equations.</p>
+<p>The coefficients of a correct equation must satisfy the following conditions</p>
+<ol>
+<li>The coefficients are all positive integers.</li>
+<li>The coefficients are relatively prime, that is, their greatest common divisor (g.c.d.) is 1.</li>
+<li>The quantities of each chemical element on the left-hand side and the right-hand side are equal.</li>
+</ol>
+<p>Conversely, if a chemical equation satisfies the above three conditions, we regard it as a correct equation, no matter whether the reaction or its constituent molecules can be chemically realized in the real world, and no matter whether it can be called a reaction (e.g., H2 → H2 is considered correct). A chemical equation satisfying Conditions 1 and 3 (but not necessarily Condition 2) is called a balanced equation.</p>
+<p>Your goal is to read in chemical equations with missing coefficients like Equation (4) and (5), line by line, and output the sequences of coefficients that make the equations correct.</p>
+<p>Note that the above three conditions do not guarantee that a correct equation is uniquely determined. For example, if we “mix” the reactions generating H<sub>2</sub>O and NH<sub>3</sub>, we would get</p>
+<pre>
+xH2 + yO2 + zN2 + uH2 → vH<sub>2</sub>O + wNH<sub>3</sub></pre>
+<p>but (x, y, z, u, v, w) = (2, 1, 1, 3, 2, 2) does not represent a unique correct equation; for instance, (4, 2, 1, 3, 4, 2) and (4, 2, 3, 9, 4, 6) are also “correct” according to the above definition! However, we guarantee that every chemical equation we give you will lead to a unique correct equation by adjusting their coefficients. In other words, we guarantee that (i) every chemical equation can be balanced with positive coefficients, and that (ii) all balanced equations of the original equation can be obtained by multiplying the coefficients of a unique correct equation by a positive integer.</p></section>
+<section data-kind="input"><p>The input is a sequence of chemical equations (without coefficients) of the following syntax in the Backus-Naur Form:</p>
+<pre>
+&lt;chemical_equation&gt; ::= &lt;molecule_sequence&gt; "-&gt;" &lt;molecule_sequence&gt;
+&lt;molecule_sequence&gt; ::= &lt;molecule&gt; | &lt;molecule&gt; "+" &lt;molecule_sequence&gt;
+         &lt;molecule&gt; ::= &lt;group&gt; | &lt;group&gt; &lt;molecule&gt;
+            &lt;group&gt; ::= &lt;unit_group&gt; | &lt;unit_group&gt; &lt;number&gt;
+       &lt;unit_group&gt; ::= &lt;chemical_element&gt; | "(" &lt;molecule&gt; ")"
+ &lt;chemical_element&gt; ::= &lt;uppercase_letter&gt;
+                      | &lt;uppercase_letter&gt; &lt;lowercase_letter&gt;
+ &lt;uppercase_letter&gt; ::= "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I"
+                      | "J" | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R"
+                      | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z"
+ &lt;lowercase_letter&gt; ::= "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i"
+                      | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r"
+                      | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z"
+           &lt;number&gt; ::= &lt;non_zero_digit&gt;
+                      | &lt;non_zero_digit&gt; &lt;digit&gt;
+   &lt;non_zero_digit&gt; ::= "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+            &lt;digit&gt; ::= "0" | &lt;non_zero_digit&gt;            
+</pre>
+<p>Each chemical equation is followed by a period and a newline. No other characters such as spaces do not appear in the input. For instance, the equation</p>
+<p>Ca(OH)<sub>2</sub> + CO<sub>2</sub> → CaCO<sub>3</sub> + H<sub>2</sub>O</p>
+<p>is represented as</p>
+<pre>
+Ca(OH)2+CO2-&gt;CaCO3+H2O.</pre>
+<p>Each chemical equation is no more than 80 characters long, and as the above syntax implies, the &lt;number&gt;’s are less than 100. Parentheses may be used but will not be nested (maybe a good news to some of you!). Each side of a chemical equation consists of no more than 10 top-level molecules. The coefficients that make the equations correct will not exceed 40000. The chemical equations in the input have been chosen so that 32-bit integer arithmetic would suffice with appropriate precautions against possible arithmetic overﬂow. You are free to use 64-bit arithmetic, however.</p>
+<p>The end of the input is indicated by a line consisting of a single period.</p>
+<p>Note that our definition of &lt;chemical_element&gt; above allows chemical elements that do not exist or unknown as of now, and excludes known chemical elements with three-letter names (e.g.,ununbium (Uub), with the atomic number 112).</p></section>
+<section data-kind="output"><p>For each chemical equation, output a line containing the sequence of positive integer coefficients that make the chemical equation correct. Numbers in a line must be separated by a single space. No extra characters should appear in the output.</p></section>
+<section data-kind="hint"><p>For each chemical equation, output a line containing the sequence of positive integer coefficients that make the chemical equation correct. Numbers in a line must be separated by a single space. No extra characters should appear in the output.</p></section>
+</section>
+</article>

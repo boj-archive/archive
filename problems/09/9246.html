@@ -1,0 +1,66 @@
+<article data-problem-id="9246" data-locale="ko">
+<h1 data-kind="title">9246. 다트판</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 친구들과 함께 다트를 하는 것을 좋아한다. 상근이는 다트를 잘하지 못한다. 하지만, 수학은 매우 잘한다. 이제 뛰어난 수학실력을 이용해서 다트 점수의 기댓값을 구해보려고 한다.</p>
+<p>상근이가 중심으로부터 \(r\)만큼 떨어진 곳을 맞출 확률은 다음과 같다.</p>
+<p>\[f(r)=\frac{1}{2 \pi  \sigma^{2}}e^{-\frac{r^2}{2 \sigma^2}}\]</p>
+<p>즉, 중심으로부터 거리가 \(r\)만큼 떨어진 곳의 \(\Delta x \cdot \Delta y\)을 맞출 확률은 \(f(r)\Delta x \cdot \Delta y\) 이다. 여기서 \(\sigma\)는 표준 편차이고, 이 값은 지금까지 마신 술의 양에 따라 다르다.</p>
+<p>다트에서 점수를 매기는 방식은 아래와 같다.</p>
+<ul>
+<li>Bull's eye 내부는 50점</li>
+<li>Bull 고리는 25점</li>
+<li>각각의 부채꼴 모양은 겉에 쓰여 있는 숫자만큼 점수</li>
+<li>위의 경우에 Triple ring 안에 다트를 맞춘 경우 부채꼴 점수의 3배</li>
+<li>또, Double ring 안에 맞춘 경우에는 2배.</li>
+</ul>
+<p>Double ring의 바깥에 다트를 맞춘 경우 점수는 0점이다. 모든 부채꼴의 넓이는 같다.</p>
+<p><img alt="" src="./assets/9246/fca8bd5a-6dce-4185-b247-937466aff055.png"/></p>
+<p>출처: 위키미디어 (CC BY-SA 3.0 licensed by Tijmen Stam)</p></section>
+<section data-kind="input"><p>첫째 줄에 6개의 실수가 주어진다. 이 실수는 Bull'seye, bull, Triple Ring의 안쪽, 바깥쪽, Double Ring의 안쪽 바깥쪽의 반지름이며, 단위는 모두 센티미터이다. 둘째 줄에는 표준 편차 (\sigma\)가 주어지며, 단위는 센티미터이다. 모든 실수는 구간 [10<sup>-3</sup>,100]에 포함된다.</p></section>
+<section data-kind="output"><p>첫째 줄에 상근이가 다트를 하나 던졌을 때 기댓값을 출력한다. 절대/상대 오차는 10<sup>-4</sup>까지 허용한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1.27 3.1 10.9 11.7 16.2 17.0
+17.0
+</pre>
+<pre data-kind="sample-output">5.266210658
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1.27 3.1 10.9 11.7 16.2 17.0
+0.5
+</pre>
+<pre data-kind="sample-output">49.00690019
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">0.1 0.2 0.3 0.4 99.9 100
+20
+</pre>
+<pre data-kind="sample-output">10.50283655
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Nordic Collegiate Programming Contest &gt; NCPC 2013 J번</p><ul><li>문제를 만든 사람: Christian Ledig, Jaap Eldering</li><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Dartboard</h1>
+<section data-kind="description"><p>Jaap is playing darts at the local pub with a group of friends. His darts throwing skills are not that great, so he just tries to aim at the center of the dartboard. His mathematical skills are better though, and he wonders what is his expected score for one dart.</p>
+<p>After a while Jaap estimates that his darts hit the dartboard (or often miss it) with a probability distribution that depends only on the radius \(r\) from the center of the board, and has the Gaussian form</p>
+<p>\[f(r)=\frac{1}{2 \pi  \sigma^{2}}e^{-\frac{r^2}{2 \sigma^2}}\]</p>
+<p>That is, the probability of hitting a small surface area \(\Delta x \cdot \Delta y\) at a distance \(r\) from the center is given by \(f(r)\Delta x \cdot \Delta y\). Here \(\sigma\) denotes the standard deviation, and Japp found out that this depends strongly on how many beers he has had.</p>
+<p>For those not familiar with the game of darts, a dartboard is depicted below. The score for hitting each of the regions of the dartboard is as follows:</p>
+<ul>
+<li>the inner bull’s eye is worth 50 points;</li>
+<li>the bull annulus is 25 points;</li>
+<li>each pie has worth of the respective number 1 up to 20, but</li>
+<li>the inner triple ring has triple the worth of the pie, while</li>
+<li>the outer double ring has double the worth.</li>
+</ul>
+<p>Finally, if the dart lands outside the double ring, the score is zero. Note that the pies of all numbers have equal area.</p>
+<p><img alt="" src="./assets/9246/fca8bd5a-6dce-4185-b247-937466aff055.png"/></p>
+<p>Figure J.1: A standard dartboard (from Wikimedia, CC BY-SA 3.0 licensed by Tijmen Stam).</p></section>
+<section data-kind="input"><p>The ﬁrst line contains 6 ﬂoating point numbers of strictly increasing size: the radii of the bull’s eye, bull, inner and outer triple ring, and inner and outer double ring, all in centimeters. The second line contains the standard deviation  in centimeters as a ﬂoating point number. All floating point numbers are in the range [10<sup>-3</sup>,100].</p></section>
+<section data-kind="output"><p>Print the expected score of one dart for Jaap as a ﬂoating point number on a single line. The answer should be correct up to either a relative or absolute error of 10<sup>-4</sup>.</p></section>
+</section>
+</article>

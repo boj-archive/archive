@@ -1,0 +1,68 @@
+<article data-problem-id="3097" data-locale="ko">
+<h1 data-kind="title">3097. 산책 경로</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 네비게이션을 하나 만들었다. 이 네비게이션은 다른 기계와 다르게 최단 경로만 구하지 않는다. 상근이는 매일 아침마다 근처 공원을 산책하면서 네비게이션의 성능을 테스트해 보려고 한다.</p>
+<p>매일 아침 네비게이션은 산책 경로를 하나 제안한다. 경로는 여러 개의 선분으로 이루어져 있고, 각 선분은 두 정수 (X, Y)로 나타낼 수 있으며, 이동하는 방향과 거리를 나타낸다.</p>
+<p>예를 들어, 왼쪽 그림은 4개의 선분으로 이루어진 경로이다. 첫 번째 선분은 (-1, 1), 두 번째 선분은 (1, 1), 세 번째는 (1, 0) 마지막 네 번째는 (0, -2)로 나타낼 수 있다.</p>
+<p>경로가 끝나는 최종 위치는 시작한 위치에서 동쪽으로 1미터 떨어져 있다.</p>
+<p><img alt="" src="./assets/3097/77bda503-f0a1-4a04-b964-d7ab5b3cc249"/></p>
+<p>상근이는 산책을 마치는 위치가 시작한 위치와 많이 떨어져 있는 것을 싫어하기 때문에, 선분 하나를 제거하려고 한다. 즉, 산책 경로에 있는 선분 중 하나를 제거해 시작 위치와 마지막 위치 사이의 거리를 최소로 만들려고 한다.</p>
+<p>예를 들어, 상근이가 그림에서 세 번째 선분을 없애면 오른쪽 그림과 같이 되고, 산책을 마치는 위치가 시작한 위치와 정확하게 일치하게 된다. </p>
+<p>네비게이션이 제안한 산책 경로를 그대로 사용할 때, 산책을 마치는 위치가 시작한 위치와 얼마나 떨어져있는 지를 구하고, 그 경로에서 선분 하나를 제거했을 때, 시작 위치와 마지막 위치 사이 거리의 최솟값을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 선분의 개수 N (1 &lt; N ≤ 30)이 주어진다. 다음 N개 줄에는 각 선분을 나타내는 두 정수 X와 Y가 주어진다. (-1000 ≤ X, Y ≤ 1000)</p></section>
+<section data-kind="output"><p>첫째 줄에 입력으로 주어진 산책 경로를 그대로 사용했을 때, 산책을 마치는 위치를 출력한다. (시작한 위치의 좌표를 (0,0)이라고 한다)</p>
+<p>둘째 줄에는 선분을 하나 제거했을 때, 산책을 마치는 위치와 시작한 위치 사이 거리의 최솟값을 반올림해 소수점 둘째 자리까지 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+-1 1
+1 1
+1 0
+0 -2
+</pre>
+<pre data-kind="sample-output">1 0
+0.00
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+0 1
+1 0
+-1 -1
+</pre>
+<pre data-kind="sample-output">0 0
+1.00
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+0 5
+5 0
+0 -5
+-5 0
+</pre>
+<pre data-kind="sample-output">0 0
+5.00
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2010 &gt; School Competition - Juniors 1번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: corea</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">SETNJA</h1>
+<section data-kind="description"><p>Mario got a new portable navigational device. This one special because it not meant to be used for find the shortest route. It is used for a Sunday walk through the nearby beautiful park. </p>
+<p>Every day the device proposes a route for a walk. A route is composed of several segments. Each segment is described with two integers (X, Y), the relative movement position. </p>
+<p>For example, consider the proposed route in the left illustration that is composed of four segments. </p>
+<p>First segment is described as (-1, 1), second segment as (1, 1), third as (1, 0) and finally fourth segment as (0, -2). </p>
+<p>The final position of the proposed route finishes the walk 1 meter east of the starting position</p>
+<p><img alt="" src="./assets/3097/77bda503-f0a1-4a04-b964-d7ab5b3cc249"/></p>
+<p>Mario doesn't want to finish the walk too far from the starting position, so he decided to remove exactly one segment. He will pick a segment so that the new route finishes as close as possible to the starting position. For example, if Mario removes third segment of the proposed route (as in the right illustration) he will finish exactly on the starting position. </p>
+<p>Write the program that will calculate the final position of the proposed route, and will determine the shortest possible distance from start to finish if he removes one segment of the route. </p></section>
+<section data-kind="input"><p>First line contains one N (1 &lt; N ≤ 30), the number of segments on the proposed route. </p>
+<p>The next N lines contain two integers each X and Y (-1000 ≤ X,Y ≤ 1000) describing a route segment. </p></section>
+<section data-kind="output"><p>In the first line output two integers X and Y that describe the final position of the proposed route. </p>
+<p>In the second line output one real number (rounded to two decimal places), the shortest possible distance from start to finish if Mario removes one segment of the route. </p></section>
+<section data-kind="hint"><p>Clarification for the first sample: This sample corresponds to illustrations on the previous page (third segment is removed).</p>
+<p>Clarification for the second sample: Removing first or second segment results in distance of 1.00. Removing the third segment results in distance of 1.41.</p>
+<p>Clarification for the third sample: The distance is always equal to 5.00, no matter what segment he removes.</p></section>
+</section>
+</article>

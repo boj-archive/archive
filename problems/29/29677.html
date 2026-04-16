@@ -1,0 +1,65 @@
+<article data-problem-id="29677" data-locale="en">
+<h1 data-kind="title">29677. ШАШКА</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Петр является главным по подсчету рейтингов в Шахматной Ассоциации Шахматистов Конгломерата Антарктики (ШАШКА).</p>
+<p>В ассоциации используется рейтинг Эло. Рейтинг --- это неотрицательное целое число. После каждой партии рейтинг пересчитывается по следующим правилам: $$ R_A' = R_A + 15 \cdot (S_A - E_A) $$ $$ E_A = \frac{1}{1 + 10^{\frac{R_B - R_A}{400}}} $$ Здесь $R_A$ и $R_B$ --- рейтинги игроков $A$ и $B$, участвующих в партии, до ее начала, $S_A$ --- количество очков, набранных игроком $A$ в партии ($0$ очков за проигрыш, $0,5$ --- за ничью и $1$ за победу), $R_A'$ --- новый рейтинг игрока $A$. При этом рейтинг округляется вниз до ближайшего целого числа. Если рейтинг стал меньше нуля, то он становится равным нулю.</p>
+<p>Всего ШАШКА насчитывает $n$ игроков. Недавно в ассоциации состоялся турнир, в котором было сыграно $m$ партий. Петр не справился с подсчетом новых рейтингов, поэтому он просит Вас помочь ему.</p></section>
+<section data-kind="input"><p>В первой строке входного файла находится одно целое число $n$ ($2 \le n \le 1000$). Далее следует $n$ строк, описывающих шахматистов. Каждая строка содержит неотрицательное целое число $r_i$ ($r_i \le 4000$) --- рейтинг $i$-го игрока до начала турнира, а также фамилию игрока. Рейтинг и фамилия разделены одним пробелом. Фамилия состоит из заглавных и строчных латинских букв, и ее длина не превышает $50$. Фамилии всех игроков непусты и различны.</p>
+<p>Далее в отдельной строке следует целое число $m$ ($0 \le m \le 1000$) --- количество сыгранных матчей. Затем следует $m$ строк, в каждой из которых содержатся фамилии первого и второго игроков партии, а затем целое число $x$: $x = 1$ означает, что выиграл первый игрок, $x = 2$ --- второй, $x = 0$ --- ничья.</p>
+<p>Гарантируется, что фамилии различны и игроки с указанными фамилиями состоят в ШАШКА. Партии заданы в том порядке, в котором они были сыграны.</p></section>
+<section data-kind="output"><p>В выходной файл выведите игроков в порядке уменьшения рейтинга. В случае равенства рейтингов раньше должен идти игрок, фамилия которого лексикографически меньше. Следуйте формату входного файла.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+3040 John
+3030 Jon
+3020 Juan
+3010 Ivan
+3
+Ivan John 1
+Jon Ivan 2
+Ivan Juan 1
+</pre>
+<pre data-kind="sample-output">3032 Ivan
+3031 John
+3022 Jon
+3012 Juan
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+3040 John
+3030 Jon
+3020 Juan
+3010 Ivan
+3
+Ivan Juan 1
+Jon Ivan 2
+Ivan John 1
+</pre>
+<pre data-kind="sample-output">3032 John
+3031 Ivan
+3022 Jon
+3012 Juan
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+3011 John
+2995 Jon
+3004 Juan
+3002 Ivan
+3
+Ivan Juan 2
+Jon Ivan 0
+Ivan John 0
+</pre>
+<pre data-kind="sample-output">3011 Juan
+3010 John
+2994 Ivan
+2994 Jon
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2009-2010 Season &gt; May 22, 2010 &gt; Basic A번</p></section>
+</article>

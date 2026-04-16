@@ -1,0 +1,65 @@
+<article data-problem-id="28678" data-locale="en">
+<h1 data-kind="title">28678. Carnival General</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Every four years, the students of Lund come together to organize the Lund Carnival. For a few days, a park fills with tents where all kinds of festive activities take place. The person in charge of making this happen is the carnival general.</p>
+<p>In total, there have been $N$ carnivals, each with a different general. The generals are numbered from $0$ to $N-1$ in chronological order. Every general $i$ has given their opinion on how good their predecessors were, by publishing a ranking of the generals $0, 1, \ldots, i-1$ in order from best to worst.</p>
+<p>The next Lund Carnival will be in 2026. In the meantime, all past carnival generals have gathered to take a group photo. However, it would be awkward if generals $i$ and $j$ (where $i &lt; j)$ end up next to each other if $i$ is <strong>strictly</strong> in the second half of $j$'s ranking.</p>
+<p>For example:</p>
+<ul>
+<li>If general $4$ has given the ranking <code>3 2 1 0</code>, then $4$ can stand next to $3$, or $2$, but not $1$ or $0$.</li>
+<li>If general $5$ has given the ranking <code>4 3 2 1 0</code>, then $5$ can stand next to $4, 3$ or $2$, but not $1$ or $0$.</li>
+</ul>
+<p>Note that it is fine if one general is exactly in the middle of another's ranking.</p>
+<p>The following figure illustrates sample 1. Here, general $5$ stands next to generals $2$ and $3$, and general $4$ stands next to general $2$ only.</p>
+<p><img alt="" src="./assets/28678/6d4dfbc5-149f-417c-9356-5300a925fc91"/></p>
+<p>You are given the rankings that the generals published. Your task is to arrange the generals $0,1,\ldots, N-1$ in a row, so that if $i$ and $j$ are adjacent (where $i &lt; j$) then $i$ is <strong>not</strong> strictly in the second half of $j$'s ranking.</p></section>
+<section data-kind="input"><p>The first line contains the positive integer $N$, the number of generals.</p>
+<p>The following $N-1$ lines contain the rankings. The first of these lines contains general $1$'s ranking, the second line contains general $2$'s ranking, and so on until general $N-1$. General $0$ is absent since general $0$ didn't have any predecessors to rank.</p>
+<p>The ranking of general $i$ is a list with $i$ integers $p_{i,0}, p_{i,1}, \ldots, p_{i,i-1}$ in which every integer from $0$ to $i-1$ occurs exactly once. Specifically, $p_{i,0}$ is the best and $p_{i,i-1}$ is the worst general according to general $i$.</p></section>
+<section data-kind="output"><p>Print a list of integers, an ordering of the numbers $0, 1, \ldots, N-1$, such that for each pair of adjacent numbers, neither is strictly in the second half of the other's ranking.</p>
+<p>It can be proven that a solution always exists. If there are multiple solutions, you may print any of them.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 \leq N \leq 1000$.</li>
+<li>$0 \leq p_{i,0}, p_{i,1}, \ldots, p_{i,i-1} \leq i-1$ for $i = 0, 1, \ldots, N-1$.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+0
+1 0
+2 1 0
+3 2 1 0
+4 3 2 1 0
+</pre>
+<pre data-kind="sample-output">4 2 5 3 1 0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+0
+0 1
+0 1 2
+0 1 2 3
+</pre>
+<pre data-kind="sample-output">2 0 4 1 3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+0
+1 0
+0 2 1
+</pre>
+<pre data-kind="sample-output">3 0 1 2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The first sample matches the condition of test group $1$. In this sample, neither general $2$ nor $3$ can stand next to general $0$, and neither general $4$ nor $5$ can stand next to generals $0$ and $1$. The sample output was illustrated in the figure above.</p>
+<p>The second sample matches the condition of test group $2$. In this sample, general $2$ can't stand next to general $1$, general $3$ can't stand next to general $2$, and general $4$ can't stand next to generals $3$ and $2$.</p>
+<p>The third sample matches the condition of test group $3$. In this sample, the only pairs of generals that can't stand next to each other are $(1, 3)$ and $(0, 2)$. Hence, there are no conflicts if they are arranged <code>3 0 1 2</code>. Another possible answer is <code>0 1 2 3</code>.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2023 &gt; Day 2 A번</p><ul><li>문제를 만든 사람: Nils Gustafsson</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

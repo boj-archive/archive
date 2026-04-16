@@ -1,0 +1,42 @@
+<article data-problem-id="3369" data-locale="en">
+<h1 data-kind="title">3369. Countries</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>This problem considers how mighty countries arise from humble beginnings. Consider a two-dimensional map of the area. On this map there are n cities. Each city i is in a distinct location with coordinates (x<sub>i</sub>, y<sub>i</sub>) on the map. The city has also a number s<sub>i</sub> of soldiers in it under the command of a general.</p>
+<p>The influence city i exerts to another location (x, y) is computed as s<sub>i</sub> divided by the squared distance between it and (x, y). It is as if the mass of soldiers in city i exerted a gravitational pull to all map locations around it. City i is threatened by another city j if the influence exerted by city j on the location (x<sub>i</sub>, y<sub>i</sub>) of city i exceeds its number of soldiers s<sub>i</sub>: then city j can dispatch enough soldiers to overpower all the soldiers defending city i. If city i is not threatened by any other city j, then its grateful citizens elect its invincible general as their king, and turn their city into the capital of his kingdom.</p>
+<p>On the other hand, if some city j threatening city i exerts strictly more influence on its location (x<sub>i</sub>, y<sub>i</sub>) than any other city k, then the citizens of city i have no choice: city i must surrender to city j. Henceforth city i must obey the same capital as city j obeys; however, the s<sub>i</sub> soldiers in city i do not join the army of city j or the capital. Otherwise city i is saved by mutual distrust of the equally threatening cities j and k: If one of them would attack and overpower city i, then the other would in turn attack and overpower the battle-weary first attackers. However, the citizens of city i can no longer elect its general as their king, because he has failed in his duty to keep the city safe from threats. Thus they must turn their city into the capital of a democracy instead.</p>
+<p>Your task is to write a program, which takes the information about the cities on the map as inputs, and outputs for each city i one of the three outcomes:</p>
+<ul>
+<li>It is the capital of a kindgom.</li>
+<li>It is the capital of a democracy.</li>
+<li>It obeys city j as its capital.</li>
+</ul></section>
+<section data-kind="input"><p>The first line consists of one integer 1 ≤ n ≤ 1000, the number of cities. The following n lines give the information on the n cities, each city as its own line. Line i + 1 gives the information on city i as the three integers x<sub>i</sub>, y<sub>i</sub>, s<sub>i</sub> which are separated by single space characters. All these numbers are in range 0 ≤ x<sub>i</sub>, y<sub>i</sub>, s<sub>i</sub> ≤ 1000.</p></section>
+<section data-kind="output"><p>The output consists of n lines, where line i consists of the outcome for city i:</p>
+<ul>
+<li>The character <code>K</code> if city i is the capital of a kingdom.</li>
+<li>The character <code>D</code> if city i is the capital of a democracy.</li>
+<li>The number 1 ≤ j ≤ n of the city which city i obeys as its capital if city i had to surrender.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+2 5 14
+2 3 2
+3 2 7
+1 1 2
+2 1 3
+</pre>
+<pre data-kind="sample-output">K
+D
+K
+3
+3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Consider the following map, where each dot represents a city and its number of soldiers is given above it:</p>
+<p><img alt="" src="./assets/3369/4031a4f6-8861-46ac-8299-6d9eee670746"/></p>
+<p>Assuming that its 5 cities are numbered from top to bottom and left to right.</p>
+<p>That is, city 3 at location (3,2) is the capital of a kingdom, which also contains the cities 4 at location (1,1) and 5 at location (2,1). On the other hand, city 1 at location (2,5) forms a kingdom all by itself, while city 2 at location (2,3) forms a democracy all by itself.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2006 3번</p></section>
+</article>

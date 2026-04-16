@@ -1,0 +1,74 @@
+<article data-problem-id="10717" data-locale="ko">
+<h1 data-kind="title">10717. 성벽</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>역사학자인 JOI 교수는 이전에 존재했던 IOI 왕국에 대해 연구하고 있다.</p>
+<p>과거의 조사에 따르면, IOI 왕국은 세로 H 크기에 가로 W 크기이며, IOI 왕국의 수도는 방어를 위해 성벽으로 둘러싸여 있었다.</p>
+<p>IOI 왕국의 수도를 둘러싸는 성벽은 다음과 같은 형태를 하고 있다:</p>
+<ul>
+<li>성벽의 크기 s(s ≥ 3)가 있다.</li>
+<li>크기 s의 성벽은 s × s의 정사각형 영역에서 안의 (s-2) × (s-2) 정사각형 영역을 제외한 테두리 모양을 하고 있다.</li>
+</ul>
+<p>또 다른 조사에 의하면, 수도를 둘러싼 성벽의 크기는 L 이상이었다. 그리고 어떤 칸들에는 오래된 나무가 있는데, 나무가 있는 위치에는 성벽이 존재하지 않았음을 알고 있다.</p>
+<p>JOI 교수는 이러한 사실들을 바탕으로 있을 수 있는 성벽의 가지 수를 알고 싶어한다. 이때, 성벽의 크기가 같더라도 위치가 다르면 서로 다른 성벽으로 간주한다.</p>
+<p>IOI 왕국의 크기와, 성벽의 최소 크기, 그리고 나무의 위치들이 주어졌을 때 가능한 성벽의 가지 수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력의 첫 줄에는 정수 H, W, L, P가 공백으로 구분되어 주어진다. 이는 IOI 왕국의 크기가 세로 H, 가로 W이며 성벽의 최소 크기는 L, 나무의 개수가 P라는 뜻이다.</p>
+<p>다음 P 개의 줄에 나무의 위치가 A<sub>i</sub>, B<sub>i</sub>가 공백으로 구분되어 주어진다. 이는 나무가 A<sub>i</sub>번째 줄, B<sub>i</sub>번째 칸에 있음을 의미한다.</p></section>
+<section data-kind="output"><p>첫 줄에 가능한 성벽의 가지 수를 출력한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≦ H, W ≦ 4 000</li>
+<li>3 ≦ L ≦ min(H, W)</li>
+<li>0 ≦ P ≦ 100 000</li>
+<li>1 ≦ A<sub>i</sub> ≦ H (1 ≦ i ≦ P)</li>
+<li>1 ≦ B<sub>i</sub> ≦ W (1 ≦i ≦ P)</li>
+<li>(A<sub>i</sub>, B<sub>i</sub>) ≠ (A<sub>j</sub>, B<sub>j</sub>) (1 ≦ i &lt; j ≦ P)</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5 3 2
+2 2
+4 3
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7 8 4 3
+2 2
+3 7
+6 5
+</pre>
+<pre data-kind="sample-output">13
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4000 4000 1234 4
+1161 3028
+596 1892
+3731 2606
+702 1530
+</pre>
+<pre data-kind="sample-output">7050792912
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2014/2015 5번</p><ul><li>문제를 번역한 사람: myungwoo</li><li>문제의 오타를 찾은 사람: yclock</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">城壁 (Rampart)</h1>
+<section data-kind="description"><p>歴史学者である JOI 教授は，かつて存在した IOI 王国について研究している．</p>
+<p>過去の調査によると，IOI 王国は縦 H 行，横 W 列のマスに区切られた長方形の形をしていた．IOI 王国の首都は，防衛のために城壁で囲われていた．</p>
+<p>IOI 王国の首都を囲う城壁は次のような形をしている．城壁には大きさと呼ばれる値が定まっている．大きさ s (s ≧ 3) の城壁とは，s × s の正方形の領域から外周以外の (s − 2) × (s − 2) の正方形の領域を除いたものである．</p>
+<p>調査によると，首都を囲う城壁の大きさは L 以上であった．また，IOI 王国のいくつかのマスには城壁が存在しなかったことがわかっている．</p>
+<p>JOI 教授は，さらなる研究のために，城壁としてありうるものが何通りあるかを知りたい．</p>
+<p>IOI 王国の大きさと，城壁の大きさの最小値，城壁が存在しなかったことが分かっているマスの情報が与えられたとき，城壁としてありうるものは何通りあるかを求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>標準入力から以下のデータを読み込め．</p>
+<ul>
+<li>1 行目には，整数 H, W, L, P が空白を区切りとして書かれている．これは，IOI 王国は縦 H 行，横 W列のマスに区切られた長方形の形をしており，城壁の大きさは L 以上であり，城壁が存在しなかったことがわかっているマスが P マス存在することを表す．</li>
+<li>続く P 行のうちの i 行目 (1 ≦ i ≦ P) には，整数 A<sub>i</sub>, B<sub>i</sub> が空白を区切りとして書かれている．これは，IOI 王国の上から A<sub>i</sub> 行目，左から B<sub>i</sub> 列目のマスには城壁が存在しなかったことがわかっていることを表す．</li>
+</ul></section>
+<section data-kind="output"><p>標準出力に，城壁としてありうるものは何通りあるかを表す整数を 1 行で出力せよ．</p></section>
+</section>
+</article>

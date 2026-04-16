@@ -1,0 +1,36 @@
+<article data-problem-id="29749" data-locale="en">
+<h1 data-kind="title">29749. Overtaking</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>There is a one-lane, one-way road from Budapest Airport to Hotel Forrás. The road is $L$ kilometres long.</p>
+<p>Over the IOI 2023 event, $N+1$ transfer buses traverse this road. Buses are numbered from $0$ to $N$. Bus $i$ ($0 \le i \lt N$) is scheduled to leave the airport at the $T[i]$-th second of the event, and can travel $1$ kilometre in $W[i]$ seconds. Bus $N$ is a reserve bus that can travel $1$ kilometre in $X$ seconds. The time $Y$ when it will leave the airport has not yet been decided.</p>
+<p>Overtaking is not allowed on the road in general, but the buses are allowed to overtake each other at <strong>sorting stations</strong>. There are $M$ ($M \gt 1$) sorting stations, numbered from $0$ to $M - 1$, on different positions on the road. Sorting station $j$ ($0 \le j \lt M$) is located $S[j]$ kilometres from the airport along the road. The sorting stations are sorted in increasing distance from the airport, that is, $S[j] \lt S[j+1]$ for each $0 \le j \le M - 2$. The first sorting station is the airport and the last one is the hotel, that is, $S[0] = 0$ and $S[M-1] = L$.</p>
+<p>Each bus travels at maximum speed unless it catches up to a slower bus travelling ahead of it on the road, in which case they get bunched and forced to travel at the speed of the slower bus, until they reach the next sorting station. There, the faster buses will overtake the slower buses.</p>
+<p>Formally, for each $i$ and $j$ such that $0 \le i \le N$ and $0 \le j \lt M$, the time $t_{i,j}$ (in seconds) when bus $i$ <strong>arrives at</strong> sorting station $j$ is defined as follows. Let $t_{i,0} = T[i]$ for each $0 \le i \lt N$, and let $t_{N,0} = Y$. For each $j$ such that $0 \lt j \lt M$:</p>
+<ul>
+<li>Define the <strong>expected time of arrival</strong> (in seconds) of bus $i$ at sorting station $j$, denoted by $e_{i,j}$, as the time when bus $i$ would arrive at sorting station $j$ if it was travelling at full speed from the time it arrived at sorting station $j-1$. That is, le
+
+	<ul>
+<li>$e_{i,j} = t_{i,j-1} + W[i] \cdot (S[j]-S[j-1])$ for each $0 \le i \lt N$, and</li>
+<li>$e_{N,j} = t_{N,j-1} + X \cdot (S[j]-S[j-1])$.</li>
+</ul>
+</li>
+<li>Bus $i$ arrives at sorting station $j$ at the *maximum* of the expected times of arrivals of bus $i$ and of every other bus that arrived at station $j-1$ earlier than bus $i$. Formally, let $t_{i,j}$ be the maximum of $e_{i,j}$ and every $e_{k,j}$ for which $0 \le k \le N$ and $t_{k,j-1} \lt t_{i,j-1}$.</li>
+</ul>
+<p>The IOI organizers want to schedule the reserve bus (bus $N$). Your task is to answer $Q$ questions of the organizers, which are of the following form: given the time $Y$ (in seconds) when the reserve bus is supposed to leave the airport, at what time would it arrive at the hotel?</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 \le L \le 10^9$</li>
+<li>$1 \le N \le 1\,000$</li>
+<li>$0 \le T[i] \le 10^{18}$ (for each $i$ such that $0 \le i \lt N$)</li>
+<li>$1 \le W[i] \le 10^9$ (for each $i$ such that $0 \le i \lt N$)</li>
+<li>$1 \le X \le 10^9$</li>
+<li>$2 \le M \le 1\,000$</li>
+<li>$0 = S[0] \lt S[1] \lt \cdots \lt S[M-1] = L$</li>
+<li>$1 \le Q \le 10^6$</li>
+<li>$0 \le Y \le 10^{18}$</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2023 &gt; Day 2 5번</p><ul><li>문제를 만든 사람: Bernard Teo</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

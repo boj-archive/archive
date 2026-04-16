@@ -1,0 +1,52 @@
+<article data-problem-id="20264" data-locale="en">
+<h1 data-kind="title">20264. Critical Structures</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Intelligence Cloud Privacy Company (ICPC) is a world famous cloud service company that aims at developing secure and powerful cloud computing environments for users. Engineers in the ICPC construct a data center with n computing nodes, denoted by 1, 2, . . . , n, and m communication links. We can model this data center as an undirected graph G = (V, E), in which n vertices represent n computing nodes and an edge between Node i to Node j if there is a communication link between them; we also call i and j are two end-nodes of this link. In addition, for two arbitrary nodes i and j in G, there is at most one communication link between i and j, and there is no communication link between the same node.</p>
+<p>A <em>linear array</em> structure in a data center G is a sequence of nodes ⟨v<sub>0</sub>, v<sub>1</sub>, . . . , v<sub>k−1</sub>⟩, where k ≥ 2, such that any two consecutive v<sub>i−1</sub> and v<sub>i</sub> for 1 ≤ i ≤ k − 1 have a communication link, and v<sub>i</sub> for 0 ≤ i ≤ k − 1 are all distinct. A ring structure is a sequence of nodes ⟨v<sub>0</sub>, v<sub>1</sub>, . . . , v<sub>k−1</sub>⟩, where k ≥ 4, such that any two consecutive v<sub>i−1</sub> and v<sub>i</sub> for 1 ≤ i ≤ k −1 have a communication link, v<sub>0</sub> = v<sub>k−1</sub> and v<sub>i</sub> for 0 ≤ i ≤ k−2 are all distinct. A data center G is connected if there is a linear array between any two nodes; otherwise, it is disconnected. Using some elegant resource allocation algorithm, a research team of the ICPC needs to find the following critical structures for enhancing the privacy and security:</p>
+<ol>
+<li>Critical node: a node in G whose removal disconnects G.</li>
+<li>Critical link: a communication link in G whose removal disconnects G.</li>
+<li>Critical component: a maximal set of communication links in G such that any two communication links in the set lie on a common ring.</li>
+<li>Largest critical component: a critical component with the maximum number of communication links.</li>
+</ol>
+<p>Given a connected data center G, your task is to write a computer program for computing the number of critical nodes, the number of critical links, and</p>
+<p>μ<sup>*</sup> = (the number of critical components) / (the number of communication links in a largest critical component) = p / q,</p>
+<p>where p/q is an irreducible form of μ<sup>*</sup>.</p></section>
+<section data-kind="input"><p>The first line of the input file contains an integer L (L ≤ 10) that indicates the number of test cases as follows. For each test case, the first line contains two integers (separated by a space) representing n and m. Then it is immediately followed by m lines, in which each line contains two integers that represent two end-nodes of a communication link; moreover, any two consecutive integers are separated by a space.</p></section>
+<section data-kind="output"><p>The output contains one line for each test case. Each line contains four positive integers representing the number of critical nodes, the number of critical links, p, and q, where p q is an irreducible form of μ<sup>*</sup>. Note that any two consecutive integers are separated by a space.</p></section>
+<section data-kind="constraint"><ul>
+<li>3 ≤ n ≤ 1000 for each test case.</li>
+<li>n − 1 ≤ m ≤ n(n−1)/2</li>
+<li>The sum of m in all L tests is smaller than 10<sup>6</sup>.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+6 6
+1 2
+2 3
+3 4
+4 5
+5 6
+6 1
+</pre>
+<pre data-kind="sample-output">0 0 1 6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1
+6 7
+1 2
+2 3
+3 1
+4 5
+5 6
+6 4
+1 4
+</pre>
+<pre data-kind="sample-output">2 1 1 1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Taiwan &gt; 2020 ICPC Asia Taipei-Hsinchu Regional I번</p></section>
+</article>

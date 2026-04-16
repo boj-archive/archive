@@ -1,0 +1,44 @@
+<article data-problem-id="4510" data-locale="en">
+<h1 data-kind="title">4510. Thinking Inside the Box</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Data Co is having trouble organizing its vast collection of data. It has dozens of sets of survey data that span large portions of the globe. The bounding boxes of these surveys are stored so that anyone curious about a specific region's geological information merely needs to enter in some coordinates to retrieve the data; and that's where you come in...</p>
+<p><img alt="Map image" src="./assets/4510/52d6a6c0-42a1-4bed-abfc-377103aa3aff.png"/></p></section>
+<section data-kind="input"><p>The input file contains two lists, with each entry separated by a line break. The first is a list of bounding boxes stored in the system (These will be referred to as “Data Boxes”). The second is a list of bounding boxes that represent user queries (“Query Boxes”). Each list is preceded by the number of items in that list.</p>
+<p>Bounding boxes are represented by two Latitude/Longitude coordinates. The first represents a top corner of the box, the second represents the opposite corner of the box. The two points are separated by a space.</p></section>
+<section data-kind="output"><p>The program must determine which Data Boxes are touched in any way (sharing borders counts) by Query Boxes. The program should print out all Data Boxes touched by Query Boxes. If multiple Query Boxes touch the same Data Box, the coordinates of the Data Box must only be printed out once.</p>
+<p>If no "touching" data and query boxes are found print "<code>No data found.</code>" without the quotes.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3
+61,34 47,97
+35,-65 24,-27
+-5,-124 -46,-88
+2
+45,-128 -45,-5
+-8,67 -42,82
+4
+1,1 -90,160
+45,-160 -5,-155
+82,-42 67,-8
+60,0 10,90
+5
+-5,-155 -50,-130
+90,-90 25,-30
+80,-50 75,-20
+50,180 40,-110
+-65,55 -80,80
+</pre>
+<pre data-kind="sample-output">35,-65 24,-27
+-5,-124 -46,-88
+
+1,1 -90,160
+45,-160 -5,-155
+82,-42 67,-8
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Latitude and Longitude are angular measurements. Lines of Latitude are the horizontal lines on the globe. The Equator has a Latitude of <code>0°</code>, the North Pole has a Latitude of <code>90°</code>, and the South Pole has a Latitude of <code>-90°</code>. Lines of Longitude, called ‘Meridians’ wrap vertically around the globe, always starting and ending at the poles. The Prime Meridian, which passes through Greenwich England, has a Longitude of <code>0°</code>. Longitude values ‘wrap around’ at the opposite Meridian at <code>±180</code>. Longitude decreases as you go west of the Prime Meridian until it ‘wraps around’ at <code>-180</code> (for example, New Orleans is at Longitude <code>-90</code>). Longitude increases as you go east of the Prime Meridian, again until it wraps around at <code>180</code> (Beijing is at Longitude <code>116</code>).</p>
+<p>Both Query and Data Boxes can wrap ‘around the middle’ of the globe, but may not wrap ‘over the top’ of the globe.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2011 South Central USA  Regional Programming Contest 6번</p></section>
+</article>

@@ -1,0 +1,78 @@
+<article data-problem-id="11747" data-locale="ko">
+<h1 data-kind="title">11747. 수열</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>하나코는 최근에 임의의 음이 아닌 정수를 선택하면 항상 원주율 π = 3.14159265 · · · 의 특정 부분에서 나타난다는 것을 알았습니다. 그 이후, 그녀는 숫자들의 나열이 주어질 때, 그 숫자열에서 나타나는 음이 아닌 정수를 알아보고자 합니다.</p>
+<p>예를 들어, "3 0 1"이라는 숫자열이 있다면 이 숫자열에서 나타나는 정수는 3, 0, 1, 30, 301로 총 5가지 있습니다.</p>
+<p>하나코는 유한한 길이의 숫자열이 있을 때 이 숫자열에서 나타나지 않는 가장 작은 음이 아닌 정수를 알아보고자 합니다. 앞에서 언급한 숫자열에서는 0, 1이 나타나지만 2가 나타나지 않기 때문에 2가 답이 됩니다.</p>
+<p>하나코의 궁금증을 해결해주는 프로그램을 작성해주세요!</p></section>
+<section data-kind="input"><p>입력의 첫 번째 줄에는 숫자열의 길이 N (1 ≤ N ≤ 1,000)이 주어집니다.</p>
+<p>입력의 두 번째 줄부터는 D<sub>1</sub>, D<sub>2</sub>, ..., D<sub>N</sub>이 주어집니다. D<sub>1</sub> ~ D<sub>N</sub>은 0 이상 9 이하의 정수이며, D<sub>k</sub>와 D<sub>k+1</sub> 사이에는 공백이나 줄바꿈 문자가 주어집니다.</p></section>
+<section data-kind="output"><p>입력으로 주어진 수열에서 나타나지 않는 가장 작은 음이 아닌 정수를 출력하세요.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+3 0 1
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">11
+9 8 7 6 5 4 3 2 1 1 0
+</pre>
+<pre data-kind="sample-output">12
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10
+9 0 8 7 6 5 4 3 2 1
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">100
+3 6 7 5 3 5 6 2 9 1 2 7 0 9 3 6 0 6 2
+6 1 8 7 9 2 0 2 3 7 5 9 2 2 8 9 7 3 6
+1 2 9 3 1 9 4 7 8 4 5 0 3 6 1 0 6 3 2
+0 6 1 5 5 4 7 6 5 6 9 3 7 4 5 2 5 4 7
+4 4 3 0 7 8 6 8 8 4 3 1 4 9 2 0 6 8 9
+2 6 6 4 9
+</pre>
+<pre data-kind="sample-output">11
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">100
+7 2 7 5 4 7 4 4 5 8 1 5 7 7 0 5 6 2 0
+4 3 4 1 1 0 6 1 6 6 2 1 7 9 2 4 6 9 3
+6 2 8 0 5 9 7 6 3 1 4 9 1 9 1 2 6 4 2
+9 7 8 3 9 5 5 2 3 3 8 4 0 6 8 2 5 5 0
+6 7 1 8 5 1 4 8 1 3 7 3 3 5 3 0 6 0 6
+5 3 2 2 2
+</pre>
+<pre data-kind="sample-output">86
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">1
+3
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2015 in Tsukuba A번</p><ul><li>문제를 번역한 사람: functionx</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Decimal Sequences</h1>
+<section data-kind="description"><p>Hanako learned the conjecture that all the non-negative integers appear in the infinite digit sequence of the decimal representation of π = 3.14159265 · · · , the ratio of a circle’s circumference to its diameter. After that, whenever she watches a sequence of digits, she tries to count up non-negative integers whose decimal representations appear as its subsequences.</p>
+<p>For example, given a sequence “3 0 1”, she finds representations of five non-negative integers 3, 0, 1, 30 and 301 that appear as its subsequences.</p>
+<p>Your job is to write a program that, given a finite sequence of digits, outputs the smallest nonnegative integer not appearing in the sequence. In the above example, 0 and 1 appear, but 2 does not. So, 2 should be the answer.</p></section>
+<section data-kind="input"><p>The input consists of a single test case.</p>
+<pre>
+n
+d<sub>1</sub> d<sub>2</sub> · · · d<sub>n</sub></pre>
+<p>n is a positive integer that indicates the number of digits. Each of d<sub>k</sub>’s (k = 1, . . . , n) is a digit. There is a space or a newline between d<sub>k</sub> and d<sub>k+1</sub> (k = 1, . . . , n − 1).</p></section>
+<section data-kind="output"><p>Print the smallest non-negative integer not appearing in the sequence.</p></section>
+</section>
+</article>

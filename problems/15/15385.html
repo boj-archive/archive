@@ -1,0 +1,57 @@
+<article data-problem-id="15385" data-locale="en">
+<h1 data-kind="title">15385. Expression</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/15385/b7f2ff20-99b6-4ace-94d8-ca0016fe6b0c.png"/></p>
+<p>Here’s a cool puzzle: Can you write a mathematical expression that evaluates to 113, but only contains common mathematical symbols and four instances of the digit 4?</p>
+<p>One possible answer is the following:</p>
+<p>\[113 = \frac{\sqrt{4} + (\sqrt{4} + 4!)%}{\sqrt{4}%}\]</p>
+<p>Here, ! is the factorial symbol, and % is the percentage symbol, e.g., 11% = 0.11.</p>
+<p>Four fours is an arithmetic puzzle/exercise where the goal is to produce a given number using only four fours and common mathematical symbols. For some numbers, this is easy, e.g. 16 can be written as 4 + 4 + 4 + 4. But for others, it isn’t always so, as you may have seen from the example 113 above. As another example, can you produce 2016 using only four fours?</p>
+<p>In this problem, you will solve a variation of this puzzle. Given x and y, find a valid mathematical expression that evaluates to y, subject to the following constraints:</p>
+<ul>
+<li>The only constant appearing in the expression must be the integer x.</li>
+<li>The only operations allowed are addition, subtraction, multiplication and division.</li>
+<li>The number of operations must be at most 28.</li>
+<li>Intermediate results cannot exceed 10<sup>18</sup> in absolute value.</li>
+<li>Division must be valid and must always yield integers.</li>
+</ul>
+<p>If no such expression exists, output IMPOSSIBLE.</p></section>
+<section data-kind="input"><p>The first line of input will contain an integer T, the number of test cases.</p>
+<p>The first and only line of each test case will contain two space-separated integers, x and y, as discussed in the problem statement.</p>
+<p>Constraints</p>
+<ul>
+<li>1 ≤ T ≤ 212121</li>
+<li>0 ≤ x, y &lt; 1212</li>
+</ul></section>
+<section data-kind="output"><p>For each test case output a single line containing a single string.</p>
+<ul>
+<li>If no such expression exists, output the string IMPOSSIBLE.</li>
+<li>Otherwise, output a string containing only the characters x, + -, *, or /. This represents your expression written in postfix notation.</li>
+</ul>
+<p>An expression in postfix notation is evaluated with a stack, initially empty. Then, for each letter from left to right:</p>
+<ul>
+<li>If it is x, then the number x is pushed onto the stack.</li>
+<li>If it is +, then two numbers b and a (in that order) are popped from the stack, and then a+b is pushed onto the stack.</li>
+<li>If it is -, then two numbers b and a (in that order) are popped from the stack, and then a−b is pushed onto the stack.</li>
+<li>If it is *, then two numbers b and a (in that order) are popped from the stack, and then a×b is pushed onto the stack.</li>
+<li>If it is /, then two numbers b and a (in that order) are popped from the stack, and then a/b is pushed onto the stack.</li>
+</ul>
+<p>At the end of this process, the stack must contain exactly one number, which we define as the result of the evaluation. If the stack doesn’t contain exactly one number, or if an empty stack is popped, then the evaluation fails.</p>
+<p>There may be multiple correct answers; any one will be accepted.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+4 32
+3 21
+3 21
+3 21
+</pre>
+<pre data-kind="sample-output">xx*xx*+
+xxxx+*+
+xxxx+*+
+xxx**x-x-
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Philippines &gt; 2016 ACM-ICPC Asia-Manila Regional Programming Contest E번</p></section>
+</article>

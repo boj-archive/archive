@@ -1,0 +1,140 @@
+<article data-problem-id="4605" data-locale="en">
+<h1 data-kind="title">4605. Typesetting</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Modern fonts are generally of two varieties: outline fonts, whose glyphs (the individual character shapes) are specified mathematically as a set of curves, and bitmap fonts, whose glyphs are specified as patterns of pixels. Fonts may also include embedded information such as kerning pairs (adjusting the spacing between certain pairs of glyphs, such as "AW", so that they appear spaced correctly), tracking hints (for managing inter-glyph spacing), antialiasing hints (smoothing of pixellated edges), and much more. To be sure, modern fonts are more than a simple collection of shapes, and displaying them properly is a common programming challenge.</p>
+<p>For this problem we will concern ourselves with bitmapped fonts and a simple form of typesetting called glyph packing. Essentially, the idea is to pack the glyphs as tightly as possible while maintaining at least one horizontal pixel of separation between glyphs. For example, consider the glyphs shown to the left below for the Roman characters "P" and "J". The figure to the right shows them after glyph packing. Note that they are as close as possible without touching horizontally.</p>
+<p><img alt="" src="./assets/4605/4c29356d-a14e-482d-9ce4-69660b2c72de.png"/></p>
+<p>Here's another example. In this case, notice that the final glyph cannot be packed at all.</p>
+<p><img alt="" src="./assets/4605/b546a617-4f17-4899-afe2-32ee06d8eae1.png"/></p>
+<p>After packing, pixels from distinct glyphs may be adjacent diagonally or vertically, but not horizontally. The following example shows that pixels may be adjacent diagonally. The "Love" test case in the example input section shows that they may be adjacent vertically.</p>
+<p><img alt="" src="./assets/4605/26f5bb7b-74a8-4832-b793-5f4d2fb5094c.png"/></p>
+<p>Glyph packing has the nice property that it's easy to build "fancy" glyphs into the font so that glyph packing creates special effects with no extra work. Look at the "Toy" example below. The same simple packing process has been applied to these glyphs as to the ones above, but the result is more dramatic:</p>
+<p><img alt="" src="./assets/4605/9974a576-5996-4d59-b46e-50d2137bfd0a.png"/></p>
+<p>Glyph packing has a few caveats, however, one of which we must concern ourselves with for this problem. Consider the example on the left below where a glyph for a hyphen is followed by a glyph for an underscore. Based on our one horizontal pixel of separation rule, how would this pack? Clearly something more is needed, and that something more is hinting within the glyphs themselves. Recall that in actual practice, fonts contain kerning pairs, tracking hints, etc. For our purposes, our hinting will be limited to "invisible" pixels that count as a pixel for the purpose of packing, but not for display. The center image below represents invisible pixels as open dots instead of closed dots. Now the two glyphs can be properly packed, resulting in the output shown on the right.</p>
+<p><img alt="" src="./assets/4605/b912f792-8c44-4981-98b7-c84d32a3d66a.png"/></p>
+<p>Now for the formal definition of a proper packing: (1) Glyphs are packed as close as possible without allowing any pixels from different glyphs to be immediately horizontally adjacent; (2) Given two glyphs, they may not be packed in such a way that any pixel of the leftmost glyph at a given height ends up positioned to the right of any pixel at the same height in the rightmost glyph.</p>
+<p>Condition (2) above is easily understood by visualizing two glyphs sitting side by side, separated by a small space. If you "squeeze" them together, condition (2) says that their pixels are not allowed to "pass through" one another. Consider the example to the left below. The center image is not the proper packing, because it violates condition (2) of the formal definition. The image on the right is the proper packing of these glyphs.</p>
+<p><img alt="" src="./assets/4605/4b83e061-2afa-427a-a688-97a69da4cceb.png"/></p></section>
+<section data-kind="input"><p>The input for this problem is sets of glyphs to be packed. In a given test case, all glyphs are the same height, and an integer, N, on the first line of the test case specifies this height. The next N lines contain the glyphs to be packed. Empty pixels in a glyph are represented by a dot '.' character. Non-empty pixels are represented by a hash mark '#' for visible pixels, and a zero '0' for invisible pixels. Glyphs are separated by a single column of space characters. The input will always consist of more than one glyph, at least one of which will always contain at least one visible pixel. A glyph will always have at least one non-empty pixel in its leftmost and rightmost column, and every glyph will have at least one non-empty pixel at the same height as at least one other glyph in the input. The minimum dimension of a glyph is 1 x 1, the maximum dimension is 20 x 20, and the maximum number of glyphs that will appear in any test case is 20. Test cases continue until a value of zero is specified for N.</p></section>
+<section data-kind="output"><p>For each test case, first output the number of that test case (starting with 1) on a line by itself. Then output the proper packing of the input glyphs, using the dot '.' character for empty pixels and for invisible pixels, and the hash mark '#' character for visible pixels. Omit leading and trailing empty columns (columns with no visible pixels) so that both the leftmost and rightmost output columns contain at least one visible pixel.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8
+###. ...#
+#..# ...#
+#..# ...#
+###. ...#
+#... ...#
+#... ...#
+#... #..#
+#... ####
+8
+############# .... .............
+..#.......... .... .............
+..#.......... .##. .........#..#
+..#.......... #..# .........#..#
+..#.......... #..# .........#..#
+..#.......... .##. ..........###
+............. .... ............#
+............. .... ############.
+8
+############# .............
+..#.......... .............
+..#.......... .........#..#
+..#.......... .........#..#
+..#.......... .........#..#
+..#.......... ..........###
+............. ............#
+............. ############.
+5
+0..0 0..0
+0..0 0..0
+#### 0..0
+0..0 0..0
+0..0 ####
+5
+#.... .###.
+#.... #...#
+#...# #...#
+#...# ....#
+.###. ....#
+3
+### 0.0 ###
+#.# 0.0 #.#
+### 0.0 ###
+3
+0.0 ### 0.0
+0.0 #.# 0.0
+0.0 ### 0.0
+8
+#.... .... ..... ....
+#.... .... ..... ....
+#.... .##. #...# .##.
+#.... #..# .#.#. #..#
+#.... #..# .#.#. #..#
+#.... #..# .#.#. ###.
+#.... .##. ..#.. #...
+##### .... ..#.. .###
+0
+</pre>
+<pre data-kind="sample-output">1
+###..#
+#..#.#
+#..#.#
+###..#
+#....#
+#....#
+#.#..#
+#.####
+2
+#############
+..#..........
+..#..##..#..#
+..#.#..#.#..#
+..#.#..#.#..#
+..#..##...###
+............#
+############.
+3
+.....#############
+.......#..........
+.......#.#..#.....
+.......#.#..#.....
+.......#.#..#.....
+.......#..###.....
+............#.....
+############......
+4
+.........
+.........
+####.....
+.........
+.....####
+5
+#......###.
+#.....#...#
+#...#.#...#
+#...#.....#
+.###......#
+6
+###.....###
+#.#.....#.#
+###.....###
+7
+###
+#.#
+###
+8
+#..............
+#..............
+#..##.#...#.##.
+#.#..#.#.#.#..#
+#.#..#.#.#.#..#
+#.#..#.#.#.###.
+#..##...#..#...
+#####...#...###
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2007 Mid-Central Regional Programming Contest A번</p></section>
+</article>

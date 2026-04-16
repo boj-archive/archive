@@ -1,0 +1,43 @@
+<article data-problem-id="10050" data-locale="ko">
+<h1 data-kind="title">10050. 블록</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>1 × 4N 크기의 격자의 맨 오른쪽 2N개의 칸에 블록이 놓여있다.</p>
+<p><img alt="" src="./assets/10050/5b5537d3-511e-4257-bdda-68b4d2feb423.png"/></p>
+<p>당신은 격자에 있는 연속한 두 개의 블록을 집어서 빈 칸에 놓을 수 있다. 이때 블록의 순서는 바뀌면 안 되며 블록을 놓을 때도 연속한 두 개의 빈 칸에 놓아야 한다.</p>
+<p><img alt="" src="./assets/10050/a87b227d-0bfa-488e-8de0-a15dbd24120c.png"/></p>
+<p>위 그림에서, 첫 번째 그림은 맨 처음 상태에서 한 번 블록을 옮겨서 나올 수 있는 형태이고, 두 번째 그림은 그렇지 않은 형태이다.</p>
+<p>당신은 블록을 최소한으로 옮겨서 N개의 'A' 블록과 N개의 'B' 블록이 연속하게 붙은 형태로 만들려고 한다. 즉, 마지막 상태는 아래와 같은 형태 중 한 가지 모습이여야 한다.</p>
+<p><img alt="" src="./assets/10050/6f554ded-4520-4e57-9ec0-104f91ecbdfd.png"/></p>
+<p>(가능한 마지막 상태는 위 두 경우를 포함해서 총 9가지이다.)</p>
+<p>'A' 블록의 개수가 주어질 때 블록을 어떻게 옮겨야 하는지 구하는 프로그램을 작성하여라. 단, 반드시 최소 횟수로 옮겨야 함에 유의하여라.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 N이 주어진다. (3 ≤ N ≤ 100)</p></section>
+<section data-kind="output"><p>몇 개의 줄에 블록을 옮기는 과정을 'X to Y' 형식으로 출력한다. 'X to Y'는, X, X+1번 칸의 블록을 Y, Y+1번 칸으로 옮기는 것을 의미한다. (-2N+1 ≤ X, Y ≤ 2N-1, X ≠ Y)</p>
+<p>답이 여러 개이면 그중 아무거나 출력해도 된다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+</pre>
+<pre data-kind="sample-output">8 to -1
+3 to 8
+6 to 3
+0 to 6
+9 to 0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; World Finals &gt; ACM-ICPC World Finals 2014 A번</p><ul><li>문제를 번역한 사람: functionx</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Baggage</h1>
+<section data-kind="description"><p>An airline has two flights leaving at about the same time from ICPCity, one to city B and one to city A. The airline also has n counters where passengers check their baggage. At each counter there is a pair of identical baggage bins, one for city B and one for city A.</p>
+<p>Just before the flights depart, each pair of baggage bins is moved by a motorized cart to a sorting area. The cart always moves two bins at a time, one for city B and one for city A. After all the bins have been moved, they line up in the sorting area like this:</p>
+<p>B A B A B A ... B A</p>
+<p>That is, there are 2n baggage bins in a row, starting with a bin for city B, then one for city A, and so forth. The task now is to reorder them so all the baggage bins for city A precede the baggage bins for city B. Then the bins can be loaded on the appropriate aircraft.</p>
+<p>The reordering is done by moving pairs of adjacent baggage bins (not necessarily B then A), again via the motorized cart. For proper balance, the cart must always carry two bins, never just one. A pair of bins must always be moved to an empty space that is at least two bins wide. On the left of the first bin are some empty spaces that can be used as needed during the reordering.</p>
+<p>When the reordering process begins, the bin locations are numbered from 1 (initially containing the leftmost B baggage bin) to 2n (initially containing the rightmost A baggage bin). There are 2n initially empty spaces to the left of the bins, numbered from 0 to −2n + 1, as shown in Figure A.1 for the case n = 4.</p>
+<p><img alt="" src="./assets/10050/73ebfecf-04d4-4005-b194-6f629a8a070b.png"/></p>
+<p>Figure A.1: Initial configuration of bins and empty spaces for n = 4</p>
+<p>Given n, find a shortest sequence of moves that will reorder the bins so that all the A bins are to the left of all the B bins. At the end of the process, it is possible that the leftmost A bin is at some location other than 1, but the bins must be adjacent in a sequence of 2n locations.</p></section>
+<section data-kind="input"><p>The input consists of a single test case, which consists of the integer n (3 ≤ n ≤ 100).</p></section>
+<section data-kind="output"><p>Display a shortest sequence of moves that will correctly reorder the bins. Each move is of the form “f to t”, where f and t are integers representing the movement of the bins in locations f and f + 1 to locations t and t + 1. If multiple solutions are possible, display any one of them.</p></section>
+</section>
+</article>

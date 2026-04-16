@@ -1,0 +1,67 @@
+<article data-problem-id="11863" data-locale="en">
+<h1 data-kind="title">11863. Roads</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In the country X there are N towns, labelled with the numbers from 1 to N. The road network consists of N-1 bidirectional regular roads, each connecting two towns, and having a fixed length – a positive integer. Every one of those roads was built at a different point in time and the road network is designed in such a way that there exists a route between any two towns, which is either a regular road or passes through other towns using regular roads. Since the car traffic increases all the time, the government is planning to replace the regular roads with bidirectional highways. Furthermore, the highways between the towns will be built according to the following rules:</p>
+<ul>
+<li>A highway will be built only between a pair of towns, between which a direct road already exists. The highway replaces the regular road.</li>
+<li>Only a single highway will be under construction at one point in time;</li>
+<li>The highways will be built in the same order, in which the direct roads were built (remember that all the direct roads were built at different times);</li>
+</ul>
+<p>We call “an area” of the country any maximal subset of towns and regular roads (no highways) of the initial road network, such that between any two towns in it there is a route, using only regular roads. After building each highway, exactly one area of the country is split up into two areas (it is possible that one or both of the new areas consist of a single town with no roads). A “simple route” is a rout, which can pass through a town at most once. After building each new highway, the government of X would like to know the lengths of the longest simple routes between two towns in each of the two new areas..</p>
+<p>Write a program roads, which answers these questions.</p></section>
+<section data-kind="input"><p>On the first line of the standard input is given a single positive integer N – the number of towns in the country X.</p>
+<p>The next N-1 lines describe the existing road network, before the construction of the highways. On each line, there are three positive integers separated by spaces – the first two denote the labels of the towns between which there is a regular road, and the third is its length.</p>
+<p>The regular roads are input in the same order in which they have been built. </p></section>
+<section data-kind="output"><p>On the standard output, print out N-1 lines – on the i-th line write two integers, separated by a space – the lengths of the longest simple routes (using only regular roads) between two towns in each of the two new areas which are formed after building the i-th highway. Write the two integers in nondecreasing order. </p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ N ≤ 500 000</li>
+<li>The lengths of all the regular roads are between 1 and 1 000 inclusive.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+1 2 2
+2 3 1
+2 4 2
+1 5 3
+</pre>
+<pre data-kind="sample-output">3 3
+0 2
+0 0
+0 0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>We denote with {t<sub>1</sub>, t<sub>2</sub>,….,t<sub>k</sub>} an area, which contains the towns t<sub>1</sub>, t<sub>2</sub>,….,t<sub>k</sub> and the regular roads between them.</p>
+<ol>
+<li>
+<p>Before building of the first direct highway:</p>
+<p><img alt="" src="./assets/11863/ccc65d98-6b97-448d-bd30-f0ed5eeb3366.png"/></p>
+<p>There exists only one area {1, 2, 3, 4, 5}. </p>
+</li>
+<li>
+<p>After building of the first direct highway between towns 1 and 2:</p>
+<p><img alt="" src="./assets/11863/bc06103c-b1d6-4371-8105-f774764313f7.png"/></p>
+<p>The country splits up into two areas – {1, 5} and {2, 3, 4}. The lengths of the longest simple routes between two towns in each of them are: in {1, 5} – 3 (between towns 1 and 5); in {2, 3, 4} – 3 (between towns 3 and 4). </p>
+</li>
+<li>
+<p>After building of the second direct highway between towns 2 and 3:</p>
+<p><img alt="" src="./assets/11863/f52ed147-1595-4128-8465-c3bfcff6e68f.png"/></p>
+<p>The area {2, 3, 4} splits up into two areas – {3} and {2, 4}. The lengths of the longest simple routes in both areas are correspondingly 0 and 2. Output these numbers in increasing order!</p>
+</li>
+<li>
+<p>After building of the third direct highway between towns 2 and 4:</p>
+<p><img alt="" src="./assets/11863/5fafd3a4-b95c-4bc7-ad35-93b8a54eb168.png"/></p>
+<p>The area {2, 4} splits up into two areas - {2} and {4}. The lengths of the longest simple routes in both areas are 0.</p>
+</li>
+<li>
+<p>After building of the fourth direct highway between towns 1 and 5:</p>
+<p><img alt="" src="./assets/11863/e3dde678-6ffd-45e2-9872-a5b728ec6dc4.png"/></p>
+<p>The area {1, 5} splits up into {1} and {5}. The lengths of the longest simple routes are 0. </p>
+</li>
+</ol></section>
+<section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2015 &gt; Group A (Seniors) 1번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,58 @@
+<article data-problem-id="29776" data-locale="en">
+<h1 data-kind="title">29776. Bring Down the &lt;s&gt;Sky&lt;/s&gt; Grading Server</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Despite running low on oil, the opening ceremony was a great success.<sup>*</sup> Now, the committee is looking forward to the first competition day. But what’s this? The chairman of the Technical Committee noticed some suspicious network activity—apparently someone is planning to hack the grading server!</p>
+<p>The grading server possesses a specific computing power $c_G$ which the mysterious hacker will try to reduce to (or below) $0$. But the server is also protected by $f_G$ firewalls, each of which will reduce the impact of any attack by a fixed amount $S$. At each point in time, the hacker can now decide to either</p>
+<ul>
+<li>take down one of these firewalls, permanently reducing $f_G$ by $1$ (down to a minimum of $0$), or</li>
+<li>use all of their own computing power $c_H$ to attack the server, permanently reducing $c_G$ by $\max \{c_H - f_G \cdot S, 0\}$.</li>
+</ul>
+<p>However, the chairman can strike back by either taking down one of the hacker’s $f_H$ firewalls or by using the grading server’s computing power to attack the hacker, which will similarly reduce $c_H$ by $\max \{c_G - f_H \cdot S, 0\}$. The chairman and the hacker take turns in their actions, with the hacker going first.</p>
+<p>The committee will not know how much computing power and how many firewalls the hacker possesses until the hack has started. At the same time, because the committee might still be able to upgrade the server, its computing power and the number of its firewalls are also still unknown. To plan their defense, the committee therefore needs a program that tells them for $Q$ different scenarios $(c_H , f_H , c_G , f_G )$ whether the hacker can bring down the grading server even if the chairman makes optimal decisions.</p>
+<hr/>
+<p><sup>*</sup> At least if one ignores the grand finale with the stage collapsing under the weight of $10^{17}$ performers.</p></section>
+<section data-kind="input"><p>The first line of the input contains the integers $S$ and $Q$. Then $Q$ lines follow, each of which describes a scenario as above and consists of four integers $c_H$ $f_H$ $c_G$ $f_G$: the computing power and number of firewalls of the mysterious hacker and of the grading server, respectively.</p></section>
+<section data-kind="output"><p>Your program should output $Q$ lines, each of which should consist of a single string: <code>YES</code> if the hacker can reduce the grading server’s computing power to or below $0$ in the corresponding scenario (regardless of the chairman’s actions), and <code>NO</code> otherwise.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">17 2
+42 1 33 1
+42 1 33 7
+</pre>
+<pre data-kind="sample-output">YES
+NO
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 1
+999999999999 999999999999 999999999999 999999999999
+</pre>
+<pre data-kind="sample-output">YES
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 1
+1000000000000 0 1 1000000000000
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Consider the first scenario of the first example:</p>
+<ul>
+<li>In the beginning, the hacker can attack the grading server, reducing $c_G$ by $42 - 1 \cdot 17 = 25$ to a new value of $8$.</li>
+<li>Afterwards, the chairman cannot reduce the hacker’s computing power by attacking, so the only sensible thing for him to do is to take down the hacker’s unique firewall.</li>
+<li>However, the hacker can then reduce the computing power of the grading server to $8 - 25 = -17 ≤ 0$ by another attack, bringing down the server and ruining the first competition day.</li>
+</ul>
+<p>In the second scenario on the other hand:</p>
+<ul>
+<li>Initially, the only thing the hacker can do is to take down one of the firewalls.</li>
+<li>Afterwards, the chairman can attack the hacker, reducing their computing power $c_H$ to $26$.</li>
+<li>In the next two rounds, the hacker again can only take down one of the firewalls, while the chairman can attack each time, thus reducing $c_H$ below $0$ and successfully fighting off the hacker’s attempt.</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2023 &gt; Day 1 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

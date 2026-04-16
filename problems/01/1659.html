@@ -1,0 +1,37 @@
+<article data-problem-id="1659" data-locale="ko">
+<h1 data-kind="title">1659. 수 (Hard)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>음 아닌 정수들로 이루어진 두 개의 집합 S와 T가 있다. S의 원소들과 T의 원소들을 짝지으려고 하는데, 다음과 같은 규칙을 만족하도록 하고 싶다.</p>
+<ol>
+<li>S의 임의의 원소 s는 T의 어떤 원소와도 짝지어질 수 있다. 또한 T의 임의의 원소 t도 S의 어떤 원소와도 짝지어질 수 있다.</li>
+<li>S의 모든 원소는 적어도 하나의 T의 원소와는 짝지어져야 하고, T의 모든 원소 역시 적어도 하나의 S의 원소와는 짝지어져야 한다.</li>
+</ol>
+<p>예를 들어 S={2, 8, 9, 10, 11}, T={0, 3, 4, 6, 7, 11}을 보자. {(2, 0), (2, 3), (2, 4), (8, 6), (9, 7), (10, 11), (11, 11)}은 규칙을 만족하는 경우가 된다. 하지만 {(2, 0), (8, 3), (9, 4), (10, 6), (11, 7)}은 규칙을 만족하는 경우가 아닌데, T의 원소 11이 S의 어떤 원소와도 짝지어지지 않았기 때문이다.</p>
+<p>각각의 짝 (a, b)의 비용이란, a와 b의 차이의 절댓값으로 정의된다. 우리는 모든 비용의 합을 최소로 하도록 S의 원소들과 T의 원소들을 짝지으려 한다. 위에서 주어진 S와 T에 대해서는 10이 최소의 비용합이 된다.</p>
+<p>S와 T가 주어지면, 모든 비용의 합을 최소로 하도록 S의 원소들과 T의 원소들을 짝지어 주는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 S의 원소의 개수와 T의 원소의 개수가 빈 칸을 사이에 두고 주어진다. 둘째 줄에는 S의 원소, 셋째 줄에는 T의 원소가 첫째 줄에 주어진 개수만큼 빈 칸을 사이에 두고 증가하는 순서대로 주어진다. 각 집합의 원소의 크기는 500,000 이하의 자연수이며, 주어지는 수는 0 이상 1,000,000,000 이하의 정수이다.</p></section>
+<section data-kind="output"><p>첫째 줄에 최소의 비용합을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 6
+2 8 9 10 11
+0 3 4 6 7 11
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Seoul 2007 J번 (수정)</p><ul><li>문제를 번역한 사람: author5</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Number (Hard)</h1>
+<section data-kind="description"><p>For given two sets S and T of numbers, let a matching of S and T be a set of pairs (s, t), s∈S, t∈T such that each number in S is paired with at least one number in T and each number in T is paired with at least one number in S. For example, the following is a matching of two sets S={2, 8, 9, 10, 11}, T={0, 3, 4, 6, 7, 11}: </p>
+<p>M1 ={(2, 0), (2, 3), (2, 4), (8, 6), (9, 7), (10, 11), (11, 11)}</p>
+<p>Whereas the following is not a matching of S and T, </p>
+<p>M2 ={(2, 0), (8, 3), (9, 4), (10, 6), (11, 7)} </p>
+<p>since the number 11 in set T is not paired with any number in S. </p>
+<p>For a pair (a, b) in a matching, the cost of the pair is defined to be the absolute value of the difference between a and b. The cost of a matching is the sum of the cost of all pairs in the matching. For example, the cost of the matching M1 is 10. </p>
+<p>Given two sets of numbers, compute the minimum cost matching of the two sets. For example, the matching M1 is a minimum cost matching of the given two sets S and T.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case consists of three lines. The first line of each test case contains two integers. The first integer, n<sub>1</sub>, is the number of integers in the first set, and the second integer, n<sub>2</sub>, is the number of integers in the second set, where 1 ≤ n<sub>1</sub>, n<sub>2</sub> ≤ 500,000. The second line of each test case contains n<sub>1</sub> integers for the first set and the third line contains n<sub>2</sub> integers for the second set. The integers in each set are arranged in increasing order. All input integers are between 0 and 1,000,000,000. </p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case. The line should contain the cost of the minimum cost matching of the two sets of integers. </p></section>
+</section>
+</article>

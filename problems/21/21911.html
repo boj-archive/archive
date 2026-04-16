@@ -1,0 +1,58 @@
+<article data-problem-id="21911" data-locale="en">
+<h1 data-kind="title">21911. Simple Hull</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Gary has been trying to generate simple orthogonal polygons for his geometry homework, but his algorithm seems to be having some issues. After some good hours of debugging, he finally realized what is the problem: apparently, the polygons that he was generating may contain self-intersections, which was not at all what he intended!</p>
+<p>More specifically, the “polygons” that Gary has generated are represented by a list of $n$ points $p_i = (x_i , y_i)$, forming a closed polygonal chain. The polygonal chain may contain self-intersections. The segments formed by every two consecutive points $(x_i , y_i)$ and $(x_j , y_j )$ in the chain are either vertical or horizontal.</p>
+<p>The polygonal chains for the example test cases are illustrated below (not to scale):</p>
+<p><img alt="" src="./assets/21911/bf2045ff-4e4d-4b2e-b27e-f2fcb18263cb"/></p>
+<p>You have decided to help Gary fix this issue, by computing a simple (not self-intersecting) polygon with vertical and horizontal segments that fully contains the chain, and its area is as small as possible. What is the area of such a polygon?</p>
+<p>Formally, you have to compute the <strong>infimum</strong> of the areas of all simple orthogonal polygons that contain all the segments $[p_i , p_j ]$, for every two adjacent points $p_i$ and $p_j$.</p></section>
+<section data-kind="input"><p>The first line of the input will contain a positive integer $n$ ($4 \le n \le 100\,000$). The following $n$ lines will contain the points $(x_i , y_i)$ in order ($1 \le x_i , y_i \le 10^6$). No two consecutive points coincide, and there are no two consecutive vertical segments or two consecutive horizontal segments.</p></section>
+<section data-kind="output"><p>Output a single non-negative integer, the infimum of the areas of all simple polygons that enclose the closed polygonal chain. It can be proven that the answer is always integer.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+1 1
+6 1
+6 11
+11 11
+11 6
+1 6
+</pre>
+<pre data-kind="sample-output">50
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8
+2 4
+2 1
+4 1
+4 3
+1 3
+1 2
+3 2
+3 4
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10
+1 1
+1 5
+4 5
+4 3
+2 3
+2 4
+1 4
+1 2
+4 2
+4 1
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In examples 1 and 3, there are no simple polygons with areas exactly equal to $50$ and $8$, respecively; however, there exist simple polygons with areas arbitrarily close to these values.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southeastern European Regional Contest &gt; SEERC 2020 G번</p><p>Contest &gt; Open Cup &gt; 2020/2021 Season &gt; Stage 17: Grand Prix of Southern Europe G번</p></section>
+</article>

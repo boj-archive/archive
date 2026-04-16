@@ -1,0 +1,80 @@
+<article data-problem-id="29750" data-locale="en">
+<h1 data-kind="title">29750. Robot Contest</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>AI researchers at the University of Szeged are holding a robot programming contest. Your friend, Hanga, has decided to take part in the contest. The objective is to program the ultimate <em>Pulibot</em>, admiring the great intelligence of the famous Hungarian herding dog breed, the Puli.</p>
+<p>Pulibot will be tested on a maze consisting of a $(H+2) \times (W+2)$ grid of cells. The rows of the grid are numbered from $-1$ to $H$ from north to south and the columns of the grid are numbered from $-1$ to $W$ from west to east. We refer to the cell located at row $r$ and column $c$ of the grid ($-1 \le r \le H$, $-1 \le c \le W$) as cell $(r, c)$.</p>
+<p>Consider a cell $(r,c)$ such that $0 \le r \lt H$ and $0 \le c \lt W$. There are $4$ cells <strong>adjacent</strong> to cell $(r,c)$:</p>
+<ul>
+<li>cell $(r,c-1)$ is referred to as the cell <strong>west</strong> of cell $(r,c)$;</li>
+<li>cell $(r+1,c)$ is referred to as the cell <strong>south</strong> of cell $(r,c)$;</li>
+<li>cell $(r,c+1)$ is referred to as the cell <strong>east</strong> of cell $(r,c)$;</li>
+<li>cell $(r-1,c)$ is referred to as the cell <strong>north</strong> of cell $(r,c)$.</li>
+</ul>
+<p>Cell $(r,c)$ is called a <strong>boundary</strong> cell of the maze if $r=-1$ or $r=H$ or $c=-1$ or $c=W$ holds. Each cell that is not a boundary cell of the maze is either an <strong>obstacle</strong> cell or an <strong>empty</strong>cell. Additionally, each empty cell has a <strong>color</strong>, represented by a nonnegative integer between $0$ and $Z_{MAX}$, inclusive. Initially, the color of each empty cell is $0$.</p>
+<p>For example, consider a maze with $H=4$ and $W=5$, containing a single obstacle cell $(1,3)$:</p>
+<p><img alt="" src="./assets/29750/af01e512-449b-41dc-9411-630b339d9e74"/></p>
+<p>The only obstacle cell is denoted by a cross. Boundary cells of the maze are shaded. The numbers written to each empty cell represent their respective colors.</p>
+<p>A <strong>path</strong> of length $\ell$ ($\ell \gt 0$) from cell $(r_0, c_0)$ to cell $(r_\ell, c_\ell)$ is a sequence of pairwise distinct *empty* cells $(r_0,c_0), (r_1, c_1), \ldots, (r_\ell, c_\ell)$ in which for each $i$ ($0 \le i \lt \ell$) the cells $(r_i, c_i)$ and $(r_{i+1}, c_{i+1})$ are adjacent.</p>
+<p>Note that a path of length $\ell$ contains exactly $\ell+1$ cells.</p>
+<p>At the contest, the researchers set up a maze in which there exists at least one path from cell $(0,0)$ to cell $(H-1, W-1)$. Note that this implies that cells $(0, 0)$ and $(H-1, W-1)$ are guaranteed to be empty.</p>
+<p>Hanga does not know which cells of the maze are empty and which cells are obstacles.</p>
+<p>Your task is to help Hanga to program Pulibot so that it is capable of finding a <em>shortest path</em> (that is, a path of minimum length) from cell $(0,0)$ to cell $(H-1, W-1)$ in the unknown maze set up by the researchers. The specification of Pulibot and the rules of the contest are described below.</p>
+<h3>Pulibot's Specification</h3>
+<p>Define the <strong>state</strong> of a cell $(r,c)$ for each $-1 \le r \le H$ and $-1 \le c \le W$ as an integer so that:</p>
+<ul>
+<li>if cell $(r,c)$ is a boundary cell then its state is $-2$;</li>
+<li>if cell $(r,c)$ is an obstacle cell then its state is $-1$;</li>
+<li>if cell $(r,c)$ is an empty cell then its state is the color of the cell.</li>
+</ul>
+<p>Pulibot's program is executed as a sequence of steps. In each step, Pulibot recognizes the states of nearby cells and then performs an instruction. The instruction it performs is determined by the recognized states. A more precise description follows.</p>
+<p>Suppose that at the beginning of the current step, Pulibot is at cell $(r,c)$, which is an empty cell. The step is performed as follows:</p>
+<ol>
+<li>First, Pulibot recognizes the current <strong>state array</strong>, that is, the array $S = [S[0], S[1], S[2], S[3], S[4]]$, consisting of the state of cell $(r,c)$ and of all adjacent cells:
+
+	<ul>
+<li>$S[0]$ is the state of cell $(r,c)$.</li>
+<li>$S[1]$ is the state of the cell to the west.</li>
+<li>$S[2]$ is the state of the cell to the south.</li>
+<li>$S[3]$ is the state of the cell to the east.</li>
+<li>$S[4]$ is the state of the cell to the north.</li>
+</ul>
+</li>
+<li>Then, Pulibot determines the <strong>instruction</strong> $(Z, A)$ which corresponds to the recognized state array.</li>
+<li>Finally, Pulibot performs that instruction: it sets the color of cell $(r, c)$ to color $Z$ and then it performs action $A$, which is one of the following actions:
+	<ul>
+<li><em>stay</em> at cell $(r,c)$;</li>
+<li><em>move</em> to one of the $4$ adjacent cells;</li>
+<li><em>terminate the program</em>.</li>
+</ul>
+</li>
+</ol>
+<p>For example, consider the scenario displayed on the left of the following figure. Pulibot is currently at cell $(0, 0)$ with the color $0$. Pulibot recognizes the state array $S = [0, -2, 2, 2, -2]$. Pulibot may have a program which, upon recognizing this array, sets the color of the current cell to $Z = 1$ and then moves to the east, as displayed in the middle and on the right of the figure:</p>
+<p><img alt="" src="./assets/29750/d421a26b-c601-4f43-81fb-20e72f868dde"/></p>
+<h3>Robot Contest Rules</h3>
+<ul>
+<li>At the start, Pulibot is placed at cell $(0,0)$ and begins to execute its program.</li>
+<li>Pulibot is not allowed to move to a cell which is not empty.</li>
+<li>Pulibot's program must terminate after at most $500\,000$ steps.</li>
+<li>After the termination of Pulibot's program, empty cells in the maze should be colored such that:
+	<ul>
+<li>There exists a shortest path from $(0,0)$ to $(H-1, W-1)$ for which the color of each cell included in the path is $1$.</li>
+<li>The color of every other empty cell is $0$.</li>
+</ul>
+</li>
+<li>Pulibot may terminate its program at any empty cell.</li>
+</ul>
+<p>For example, the following figure shows a possible maze with $H = W = 6$. The starting configuration is displayed on the left and the expected coloring of empty cells after termination is displayed on the right:</p>
+<p><img alt="" src="./assets/29750/3067bc46-d988-4265-8a8b-1fe95f8cfc55"/></p>
+<ol>
+</ol></section>
+<section data-kind="constraint"><p>$Z_{MAX} = 19$. Hence, Pulibot can use colors from 0 to 19, inclusive.</p>
+<p>For each maze used to test Pulibot:</p>
+<ul>
+<li>$2 \le H, W \le 15$</li>
+<li>There is at least one path from cell $(0,0)$ to cell $(H-1, W-1)$.</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2023 &gt; Day 2 6번</p><ul><li>문제를 만든 사람: Hirotaka Yoneda, Masataka Yoneda</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

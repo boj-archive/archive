@@ -1,0 +1,61 @@
+<article data-problem-id="3959" data-locale="ko">
+<h1 data-kind="title">3959. 스키 점프</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>스키 점프는 가장 인기있는 겨울 스포츠 대회 중 하나이다. 스키 점프 언덕은 기록을 높이기 위해 점점 커졌다. 선수들의 안전을 위해서 국제 스키 연맹은 착륙 속도와 각도의 최댓값을 정해두었다. 새로 만들어진 스키 점프 경기장이 주어진다. 출발대의 가장 높은 곳에서 출발했을 때, 착륙 속도와 각도를 구하는 프로그램을 작성하시오.</p>
+<p><img alt="" src="./assets/3959/4620ef1b-15bf-4e8d-8296-3585806505e5.png"/></p>
+<p>이 문제를 풀기 위해서는 아래와 같은 간단한 물리 지식이 필요하다. </p>
+<p>언덕은 다음과 같은 모양이다.</p>
+<p><img alt="" src="./assets/3959/f7c0d42a-0230-4b17-9033-4de3eb62bacd.png"/></p>
+<p>l은 언덕이 시작하는 곳을 원점으로 했을 때, x축 상의 위치이다. H는 언덕의 높이, L은 언덕의 너비이다. j는 스키 점프를 시작할 수 있는 최대 높이이고, p는 점프대와 언덕 꼭대기와의 높이 차이이다. 마찰력과 공기저항은 무시한다면, 선수는 다음과 같은 곡선을 그리며 날아가게 된다.</p>
+<p><img alt="" src="./assets/3959/8cde090c-4a9c-43ed-b496-7af0fe85d1f5.png"/></p>
+<p>여기서 v0은 점프할 때의 속도이다. 이 속도는 에너지 보존의 법칙을 이용해서 계산할 수 있다. 포텐셜 에너지와 운동 에너지의 정의는 다음과 같다.</p>
+<p><img alt="" src="./assets/3959/8cfd213f-f670-4cad-a022-0e4c5904ed06.png"/></p>
+<p>모든 식에서 g는 중력 상수이며, 9.81ms<sup>-2</sup>로 계산한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 t가 주어진다. (0 &lt; t &lt; 160,000)</p>
+<p>각 테스트 케이스는 한 줄로 이루어져 있고, j, p, H, L이 주어진다. (0 &lt; j, p, H, L ≤ 500) 모든 값의 단위는 미터이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 다음과 같은 세 가지 값을 출력한다.</p>
+<p>1. x축 상에서 착륙 위치 l</p>
+<p>2. 착륙 속도 |vl| (m/s)</p>
+<p>3. 언덕에 대한 각도 α (degree)</p>
+<p>오차는 10<sup>-4</sup>까지 허용한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+50 5 10 100
+50 5 30 100
+50 5 50 100
+</pre>
+<pre data-kind="sample-output">40.82482905 33.83045965 12.93315449
+81.04978134 40.31656580 26.21334827
+104.8808848 45.38832449 46.36470132
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>두 벡터 a와 b의 내적은 다음과 같이 구할 수 있다.</p>
+<p><img alt="" src="./assets/3959/6f3fdc06-833c-426b-8ed8-cc00d408707e.png"/></p></section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; German Collegiate Programming Contest &gt; GCPC 2012 G번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Ski Jumping</h1>
+<section data-kind="description"><p>Ski jumping is one of the most popular winter sport competitions. In the chase of records, ski jumping hills become larger and larger. To ensure the safety of the competitors, landing speed and angle must not exceed critical margins de ned by the FIS. Today, it's your task to assess these values for a newly constructed ski jumping arena shown in the gure.</p>
+<p><img alt="" src="./assets/3959/4620ef1b-15bf-4e8d-8296-3585806505e5.png"/></p>
+<p>Instead of doing measurements in the eld, you can use a little math to solve your problem, since the hill has the following shape:</p>
+<p><img alt="" src="./assets/3959/f7c0d42a-0230-4b17-9033-4de3eb62bacd.png"/></p>
+<p>where l is the position on the x-axis with its origin in the beginning of the hill. H is the height and L is the width of the hill; j is the maximum starting height of the ski-jump and p is the height difference between the end of the (ski-jump) approach and the top of the hill. Assuming that friction plays no important role and since the critical margins are defi ned for a flight without any influence of wind, you may utilize the following flight curve:</p>
+<p><img alt="" src="./assets/3959/8cde090c-4a9c-43ed-b496-7af0fe85d1f5.png"/></p>
+<p>where v0 is the speed gained in the approach. You can obtain this value from the law of energy conservation. Potential and kinetic energy are de ned as follows:</p>
+<p><img alt="" src="./assets/3959/8cfd213f-f670-4cad-a022-0e4c5904ed06.png"/></p>
+<p>In all equations, g is the gravitational constant (g ≈ 9:81 ms<sup>-2</sup>)</p></section>
+<section data-kind="input"><p>Input starts with the number of test cases t on a single line (0 &lt; t &lt; 160 000).</p>
+<p>Every test case consists of a single line containing four positive integers j, p, H, and L as de fined in the problem statement (0 &lt; j, p, H, L ≤ 500). The unit of all values is meter.</p></section>
+<section data-kind="output"><p>For every test case, print one line containing</p>
+<ul>
+<li>the landing position l on the x-axis,</li>
+<li>the landing speed |v<sub>l</sub>| of the jumper (in meters per second), and</li>
+<li>the speed-angle α (in degree) with respect to the hill (see the figure).</li>
+</ul>
+<p>The values must be separated by a single blank. An absolute or relative error of 10<sup>-4</sup> is tolerated</p></section>
+<section data-kind="hint"><p>The inner product of two vectors a and b is de fined as:</p>
+<p><img alt="" src="./assets/3959/6f3fdc06-833c-426b-8ed8-cc00d408707e.png"/></p></section>
+</section>
+</article>

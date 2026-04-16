@@ -1,0 +1,73 @@
+<article data-problem-id="25458" data-locale="pl">
+<h1 data-kind="title">25458. M</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>M je kodno ime osobe koja obnaša jednu od ključnih funkcija britanske tajne službe (MI6). Jedna od glavnih zadaća na toj funkciji je analiza sigurnosnih svojstava neprijateljskih komunikacijskih mreža. Ovaj zadatak ocrtava jedan od tipičnih problema s kojima se M dnevno susreće.</p>
+<p>Neprijateljska komunikacijska mreža sastoji se od $N$ (naizgled običnih) poštanskih ureda i $M$ dvosmjernih prometnica koje direktno povezuju neke parove poštanskih ureda. Radi jednostavnosti, poštanske urede ćemo označiti prirodnim brojevima od $1$ do $N$.</p>
+<p>Kada neprijatelj želi poslati tajnu informaciju iz ureda s oznakom $a$ do ureda s oznakom $b$, tajni agent će sjesti u lažno vozilo pošte i provozati se nekim nizom prometnica koje tvore put između ta dva poštanska ureda. Par poštanskih ureda $(a, b)$ smatra se <em>ranjivim</em> ako postoji neka cesta po kojoj će tajni agent sigurno morati proći na svom putovanju od ureda $a$ do ureda $b$, ili ako uopće ne postoji put između ta dva ureda.</p>
+<p>M se danas bavi analizom povijesne ranjivosti jedne takve mreže. Naime, M je prikupio informacije o povijesnom razvoju mreže, što znači da zna kojim su se redoslijedom gradile prometnice između poštanskih ureda. Sada ga za neke parove ureda zanima u kojem su trenutku (ako uopće) prestali biti ranjivi.</p></section>
+<section data-kind="input"><p>U prvom su retku brojevi $N$ i $M$ iz teksta zadatka.</p>
+<p>U $i$-tom od idućih $M$ redaka su $x_i$ i $y_i$ koji označavaju da je $i$-ta izgrađena prometnica povezivala poštanske urede s oznakama $x_i$ i $y_i$ ($x_i ≠ y_i$).</p>
+<p>Moguće je da više od jedne prometnice povezuje isti par poštanskih ureda.</p>
+<p>U sljedećem se retku nalazi prirodan broj $Q$ koji označava broj upita na koje $M$ želi dobiti odgovor.</p>
+<p>U $j$-tom od sljedećih $Q$ redaka su različiti brojevi $a_j$ i $b_j$ koji definiraju $j$-ti upit agenta M. Odnosno, M želi saznati u kojem je trenutku par ureda $(a_j , b_j )$ prestao biti ranjiv.</p></section>
+<section data-kind="output"><p>U $j$-tom retku treba ispisati odgovor na $j$-ti upit agenta M.</p>
+<p>Ako je par ureda iz $j$-tog upita i dalje ranjiv, odgovor na $j$-ti upit je $-1$. Inače, odgovor je prirodan broj $k$ koji označava da je par ureda iz upita prestao biti ranjiv nakon izgradnje $k$-te prometnice.</p></section>
+<section data-kind="constraint"><p>U svim podzadacima vrijedi $2 ≤ N ≤ 300\,000$, $0 ≤ M ≤ 300\,000$ i $1 ≤ Q ≤ 300\,000$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+1 2
+2 3
+3 1
+1
+1 2
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 4
+1 2
+1 2
+2 3
+2 3
+3
+1 2
+2 3
+3 1
+</pre>
+<pre data-kind="sample-output">2
+4
+4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 7
+1 2
+2 3
+3 4
+2 5
+3 5
+4 5
+1 3
+5
+1 3
+2 3
+4 5
+1 4
+2 6
+</pre>
+<pre data-kind="sample-output">7
+5
+6
+7
+-1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Pojašnjenje trećeg probnog primjera: Promatrajmo prvi upit. Do trenutka 6 (uključivo) između ureda 1 i 3 ili nije postojao put, ili je svaki takav put prolazio prometnicom 1. Tek u trenutku 7 to nije slučaj. Za peti upit, između ureda 2 i 6 nikada nije postojao put pa je odgovor -1.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2022 &gt; Final Exam #2 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

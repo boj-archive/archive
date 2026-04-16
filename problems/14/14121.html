@@ -1,0 +1,60 @@
+<article data-problem-id="14121" data-locale="pl">
+<h1 data-kind="title">14121. Haker</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mirko se nedavno zaposlio kao haker. Prvi zadatak koji je dobio od šefa je napisati alat koji će automatizirati otkrivanje učestalih pogrešaka na web stranici svojeg ureda.</p>
+<p>Naziv web stranice (URL) sadrži dva dijela: adresu i upit. </p>
+<table>
+<tbody>
+<tr>
+<td><code> http://www.hsin.hr/stud/index.php</code></td>
+<td><code>tim=1&amp;kategorija=pero laka&amp;f=14 </code></td>
+</tr>
+<tr>
+<td><code>Adresa</code></td>
+<td><code>Upit </code></td>
+</tr>
+</tbody>
+</table>
+<p>Adresa je niz znakova koji započinje s "http://", a ostatak se sastoji od malih i velikih slova engleske abecede, točke '.' i kose crte '/'. Adresa i upit odvojeni su upitnikom '?'. Upitnik se u nazivu web stranice pojavljuje točno jednom. Upit se sastoji od jednog ili više parametra. Svaki parametar je uređeni par imena i vrijednosti odijeljen znakom jednakosti '='. Ime parametra je uvijek niz malih slova engleske abecede. Vrijednost parametra je niz malih i velikih slova engleske abecede, znamenki i razmaka ' ' (ASCII 32). U jednom upitu može se pojaviti više parametara odvojenih znakom '&amp;'. U jednom upitu ne smiju se pojaviti dva parametra istog imena.</p>
+<p>Hakeri često pokušavaju promjenom vrijednosti parametara steći nedopušten pristup web stranici. Mirkov zadatak je iz zadanog niza URL-ova i učestalih zloćudnih vrijednosti parametara stvoriti novi niz URL-ova takav da je svaki poznati parametar barem jednom pozvan sa svakom zloćudnom vrijednosti. Kako bi olakšao otkrivanje greške, Mirko u jednom upitu smije koristiti najviše P parametara. Budući da svako dohvaćanje URL-a traje više sekundi, vrlo je važno da ukupan broj URL-ova bude što je moguće manji. </p></section>
+<section data-kind="input"><p>U prvom retku nalaze se tri prirodna broja:</p>
+<ul>
+<li>N (1 ≤ N ≤ 100), broj zadanih URL-ova,</li>
+<li>P (1 ≤ P ≤ 10), najveći broj parametara koje Mirko smije iskoristiti u jednom URL-u,</li>
+<li>Z (1 ≤ Z ≤ 30), broj učestalih zloćudnih vrijednosti.</li>
+</ul>
+<p>U sljedećih N redaka nalazi se N URL-ova. Svi URL-ovi imat će istu adresu. Svi URL-ovi će biti sintaksno ispravni prema tekstu zadatka. Svaki URL imat će najviše 250 znakova i barem jedan parametar.</p>
+<p>U sljedećih Z redaka nalaze se učestale zloćudne vrijednosti, jedna po retku. Svaka zloćudna vrijednost će imati najviše 25 znakova. Zloćudne vrijednosti će biti ispravne vrijednosti parametara. Mogu počinjati i završavati razmakom. </p></section>
+<section data-kind="output"><p>Potrebno je ispisati niz URL-ova takav da svaki poznati parametar budem barem jednom pozvan sa svakom zloćudnom vrijednosti. U svakom retku potrebno je ispisati jedan URL. URL smije sadržavati samo poznate parametre i zloćudne vrijednosti.</p>
+<p>Napomena: Ukoliko postoji više rješenja koja zadovoljavaju sve uvjete, ispišite bilo koje. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 2 2
+http://www.com/a.php?a=1&amp;b=2&amp;c=0
+X
+Y
+</pre>
+<pre data-kind="sample-output">http://www.com/a.php?a=X&amp;b=X
+http://www.com/a.php?c=X&amp;a=Y
+http://www.com/a.php?b=Y&amp;c=Y
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 1 2
+http://a.com/b.xtm?a=1&amp;b=2
+http://a.com/b.xtm?a=2&amp;c=5
+http://a.com/b.xtm?b=5&amp;c=13
+OR 1 IS 1
+FALSE
+</pre>
+<pre data-kind="sample-output">http://a.com/b.xtm?a=OR 1 IS 1
+http://a.com/b.xtm?a=FALSE
+http://a.com/b.xtm?b=OR 1 IS 1
+http://a.com/b.xtm?b=FALSE
+http://a.com/b.xtm?c=OR 1 IS 1
+http://a.com/b.xtm?c=FALSE
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; The Croatian Programming Contest &gt; CPC 2011 C번</p></section>
+</article>

@@ -1,0 +1,117 @@
+<article data-problem-id="33176" data-locale="ja">
+<h1 data-kind="title">33176. 親密なシェフ (Intimate Chef)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>あるボリビア料理レストランでは 1 から N までの番号が付けられている N 人のシェフが働いている．シェフ i (1 ≦ i ≦ N) は<b>美味しさ</b>が A<sub>i</sub> であるシルパンチョと美味しさが B<sub>i</sub> であるピケマチョを作ることができる．</p>
+<p>ただし，シェフはこだわりが強いため仲が悪い 2 人組が M 組いる．仲が悪い 2 人組の j 番目 (1 ≦ j ≦ M) はシェフ U<sub>j</sub> とシェフ V<sub>j</sub> の 2 人組である．</p>
+<p>このレストランに来店する客は以下のようにして料理を食べる．</p>
+<ul>
+<li>1 ≦ p &lt; q ≦ N を満たす整数 p, q を選び，シェフ p とシェフ q の 2 人組に料理を作ることを依頼する．ただし，仲が悪い 2 人組に料理を作ることを依頼することはできない．</li>
+<li>シルパンチョとピケマチョの各料理はシェフ p とシェフ q のうち美味しさがより高いものを作ることができるシェフが作る．ある料理について 2 人が同じ美味しさの料理を作ることができるとき，どちらか 1 人のシェフが作る．1 人のシェフが 2 つの料理を作ることも可能であることに注意せよ．</li>
+<li>客の<b>満足度</b>はシルパンチョの美味しさとピケマチョの美味しさの合計である．</li>
+</ul>
+<p>このレストランに 1 から Q までの番号が付けられている Q 人の客が来店した．</p>
+<p>客 k (1 ≦ k ≦ Q) は，料理を作ることを依頼することができる 2 人組のうち，満足度が X<sub>k</sub> 番目に高くなる 2 人組に料理を作ることを依頼した．具体的には満足度を S として，S × N<sup>2</sup> + p × N + q が X<sub>k</sub> 番目に高くなるシェフ p とシェフ q (1 ≦ p &lt; q ≦ N) の 2 人組に料理を作ることを依頼した．</p>
+<p>レストランのシェフと客の情報が与えられたとき，客 k (1 ≦ k ≦ Q) の満足度を求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は以下の形式で与えられる．</p>
+<pre>
+N M Q
+A<sub>1</sub> A<sub>2</sub> … A<sub>N</sub>
+B<sub>1</sub> B<sub>2</sub> … B<sub>N</sub>
+U<sub>1</sub> V<sub>1</sub>
+U<sub>2</sub> V<sub>2</sub>
+:
+U<sub>M</sub> V<sub>M</sub>
+X<sub>1</sub> X<sub>2</sub> … X<sub>Q</sub></pre></section>
+<section data-kind="output"><p>Q 行に出力せよ．k 行目 (1 ≦ k ≦ Q) には客 k の満足度を出力せよ．</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≦ N ≦ 400 000．</li>
+<li>1 ≦ A<sub>i</sub> ≦ 10<sup>9</sup> (1 ≦ i ≦ N)．</li>
+<li>1 ≦ B<sub>i</sub> ≦ 10<sup>9</sup> (1 ≦ i ≦ N)．</li>
+<li>0 ≦ M ≦ 400 000．</li>
+<li>M &lt; N(N - 1)÷2．</li>
+<li>1 ≦ U<sub>j</sub> &lt; V<sub>j</sub> ≦ N (1 ≦ j ≦ M)．</li>
+<li>(U<sub>i</sub>, V<sub>i</sub>) ≠ (U<sub>j</sub>, V<sub>j</sub>) (1 ≦ i &lt; j ≦ M)．</li>
+<li>1 ≦ Q ≦ 400 000．</li>
+<li>1 ≦ X<sub>k</sub> ≦ 400 000 (1 ≦ k ≦ Q)．</li>
+<li>X<sub>k</sub> ≦ N(N - 1)÷2 - M (1 ≦ k ≦ Q)．
+	<ul>
+<li>入力される値はすべて整数である．</li>
+</ul>
+</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 2 4
+2 7 3 5
+4 3 4 8
+1 3
+2 4
+1 2 3 4
+</pre>
+<pre data-kind="sample-output">13
+13
+11
+11
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 3 1
+3 6 5 4
+1 1 1 1
+1 2
+2 3
+2 4
+1
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 0 4
+1 2 3 4 5
+5 4 3 2 1
+3 9 10 1
+</pre>
+<pre data-kind="sample-output">9
+7
+7
+10
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">13 12 10
+2 28 28 60 48 77 63 92 13 71 36 91 87
+85 7 64 15 55 92 66 91 83 35 49 22 61
+2 9
+8 13
+7 11
+9 11
+8 12
+5 12
+4 7
+11 12
+10 12
+4 11
+1 5
+3 8
+49 21 46 13 20 41 6 33 24 7
+</pre>
+<pre data-kind="sample-output">121
+169
+129
+174
+169
+137
+183
+148
+169
+183
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2024/2025 예선 2 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

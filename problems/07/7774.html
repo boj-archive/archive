@@ -1,0 +1,55 @@
+<article data-problem-id="7774" data-locale="ko">
+<h1 data-kind="title">7774. 콘센트</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>알렉스 퍼거슨은 맨유 감독에서 은퇴한 뒤에 집에서 프로그래밍을 즐기고 있다. 그는 많은 사람들과 함께 프로그래밍을 하는 것을 좋아하기 때문에, 집에 많은 컴퓨터를 설치하려고 한다.</p>
+<p>그가 살고있는 스코틀랜드에는 콘센트와 전기 플러그에 대한 표준이 두 개다. 이 표준은 서로 호환성이 없기 때문에, 표준 A에 해당하는 플러그는 표준 A에 해당하는 콘센트에만, B에 해당하는 플러그는 B에 해당하는 콘센트에만 꽂을 수 있다.</p>
+<p>퍼거슨의 집에는 콘센트가 딱 한 개 있다. 이 콘센트는 표준 A에 해당한다. 스코틀랜드에서 파는 모든 컴퓨터는 표준 A 플러그를 사용한다. 따라서, 콘센트에 꽂을 수 있는 컴퓨터는 하나밖에 없다. 하지만, 퍼거슨은 멀티탭을 가지고 있다. 멀티탭은 다음과 같이 두 종류가 있다.</p>
+<ul>
+<li>첫 번째 멀티탭은 표준 A 플러그를 사용 하고, 표준 B 콘센트를 여러 개 가지고 있다.</li>
+<li>두 번째 멀티탭은 표준 B 플러그를 사용 하고, 표준 A 콘센트를 여러 개 가지고 있다.</li>
+</ul>
+<p>이 멀티탭은 매우 강력하기 때문에, 폭발하지 않고 모든 전류를 견뎌낼 수 있다. 따라서, 첫 번째 멀티탭을 콘센트에 꽂은 다음에, 그 콘센트에 두 번째 멀티탭을 꽂고... 이런식으로 꽂다보면 표준 A에 해당하는 콘센트를 많이 얻을 수 있게 된다.</p>
+<p>퍼거슨이 가지고 있는 각 멀티탭의 개수가 주어졌을 때, 표준 A 콘센트를 최대 몇 개 만들 수 있는지 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에는 퍼거슨이 가지고 있는 첫 번째 멀티탭의 개수 n, 두 번째 멀티탭의 개수 m이 주어진다. (0 ≤ n, m ≤ 100,000)</p>
+<p>둘째 줄에는 첫 번째 멀티탭에 있는 콘센트의 개수 a<sub>i</sub>가 공백으로 구분되어 주어진다. (1 ≤ a<sub>i</sub> ≤ 1000)</p>
+<p>셋째 줄에는 두 번째 멀티탭에 있는 콘센트의 개수 b<sub>i</sub>가 공백으로 구분되어 주어진다. (1 ≤ b<sub>i</sub> ≤ 1000)</p></section>
+<section data-kind="output"><p>최대 몇 개의 컴퓨터를 사용할 수 있는지 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2
+3 2 1
+2 3
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 3
+2 2
+2 3 1
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/7774/b46d9832-80e8-4a51-b2c4-34a8fe1e50f9.png"/></p>
+<p>예제의 경우 위와 같이 꽂으면 컴퓨터 5개를 사용할 수 있다.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2012 E번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Electricity</h1>
+<section data-kind="description"><p>You are managing a power network for a programming competition and you have to connect a lot of computers to the power supply. Unfortunately, there are two standards for electrical plug and socket: A and B. These standards are incompatible, so the plug of standard A can only be plugged in the socket of standard A and the plug of standard B can only be plugged in the socket of standard B.</p>
+<p>In the main competition hall, there is exactly one main socket of type A. Every computer that will be used in this programming competition has one plug of type A. Thereby only one computer can be connected directly to the main socket. But you have a number of power strips of two types.</p>
+<ul>
+<li>Power strips of the first type have one plug of type A and several sockets of type B.</li>
+<li>Power strips of the second type have one plug of type B and several sockets of type A.</li>
+</ul>
+<p>All the power strips are very powerful and can withstand any load. So you can create a power network by connecting one power strip of the first type to the main socket, then some power strips of the second type to this power strip of the first type, etc. At the end you will get several available sockets of type A for computers.</p>
+<p>Your task is to find the maximum number of computers that can be connected to the power network, using available power strips.</p></section>
+<section data-kind="input"><p>The first line of input file contains two integer numbers n and m — the number of power strips of the first and the second type (0 ≤ n, m ≤ 100 000).</p>
+<p>The second line contains n integer numbers a<sub>i</sub> — the number of sockets on the power strips of the first type (1 ≤ a<sub>i</sub> ≤ 1000).</p>
+<p>The second line contains m integer numbers b<sub>i</sub> — the number of sockets on the power strips of the second type (1 ≤ b<sub>i</sub> ≤ 1000).</p></section>
+<section data-kind="output"><p>Output the maximum number of computers that can be connected to the power network.</p></section>
+<section data-kind="hint"><p><img alt="" src="./assets/7774/b46d9832-80e8-4a51-b2c4-34a8fe1e50f9.png"/></p>
+<p>Possible solution for the sample.</p></section>
+</section>
+</article>

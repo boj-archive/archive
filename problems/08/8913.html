@@ -1,0 +1,37 @@
+<article data-problem-id="8913" data-locale="ko">
+<h1 data-kind="title">8913. 문자열 뽑기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>a와 b로만 이루어진 문자열 s이 있다. 그룹은 같은 글자로 이루어진 가장 긴 연속 부분 문자열이다. 길이가 2 이상인 s의 모든 그룹 g는 제거할 수(뽑을 수) 있고, 남은 왼쪽 부분과 오른쪽 부분을 연결해서 새 문자열을 만들 수 있다. 이러한 과정은 문자열이 빈 문자열이 되거나, 길이가 2 이상인 그룹이 없을 때 까지 계속한다.</p>
+<p>예를 들어, s = babbbaaabb일 때, s에는 그룹이 다섯 개 있다. s는 다음과 같은 단계를 거쳐서 빈 문자열로 바꿀 수 있다. (밑 줄이 그어져 있는 그룹이 뽑히는 그룹)</p>
+<p>ba<u>bbb</u>aaabb → b<u>aaaa</u>bb → <u>bbb</u> → 빈 문자열</p>
+<p>하지만, 아래와 같은 단계를 거친다면, 빈 문자열로 바꿀 수 없다.</p>
+<p>babbbaaa<u>bb</u> → ba<u>bbb</u>aaa → b<u>aaaa</u> → b</p>
+<p>문자열이 주어졌을 때, 적절한 과정을 거쳐 빈 문자로 바꿀 수 있는지 없는지를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T가 주어진다. 각 테스트 케이스는 a와 b로 이루어진 문자열로 이루어져 있다. 문자열의 길이는 1보다 크거나 같고, 25보다 작거나 같다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 입력으로 주어진 문자열을 빈 문자열로 바꿀 수 있으면 1을, 없으면 0을 출력한다. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+babbbaaabb
+aabbaabb
+abab
+</pre>
+<pre data-kind="sample-output">1
+1
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2010 B번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">String Popping</h1>
+<section data-kind="description"><p>We are given a string s of two characters ‘a’ and ‘b’. Let a group be a maximal consecutive substring of the same character. Any group g of s of length at least two can be removed (or popped) and a new string is constructed by concatenating the remaining left and right substrings of s. We repeat this process until either the string becomes the empty string or there is no more group of length at least two. </p>
+<p>For example, string s = babbbaaabb has 5 groups b, a, bbb, aaa, and bb. The string s can be turned into the empty string by popping groups in the following sequence (the underlined group is to be popped in the sequence):</p>
+<p>ba<u>bbb</u>aaabb → b<u>aaaa</u>bb → <u>bbb</u> → empty string</p>
+<p>But the group may not turn to an empty string by a different sequence of pop operations:</p>
+<p>babbbaaa<u>bb</u> → ba<u>bbb</u>aaa → b<u>aaaa</u> → b</p>
+<p>Given a string, write a program to decide whether the string can be turned into the empty string by some sequence of popping operations.</p></section>
+<section data-kind="input"><p>The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case consists of a single line containing a string of two characters ‘a’ and ‘b’. The minimum and maximum length of the string is 1 and 25, respectively. </p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print one line for each test case. The line of each test case should contain 0 or 1. Print 1 if the input string can be turned to an empty string by a sequence of popping operations. Otherwise print 0.</p></section>
+</section>
+</article>

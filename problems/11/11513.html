@@ -1,0 +1,43 @@
+<article data-problem-id="11513" data-locale="en">
+<h1 data-kind="title">11513. Kinfolk</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The English language abounds with terms for describing family (genetic) relationships. The basic relationships are:</p>
+<ul>
+<li>Self, parent (mother and father), and child (daughter and son) are well understood.</li>
+<li>Another child of your parent is your sister (if female) or brother (if male).</li>
+<li>The child of your sister or brother is your niece (if female) or nephew (if male). You would be their aunt (if female) or uncle (if male).</li>
+<li>Two people who share a common grandparent but not a common parent are 1st cousins. If they share a common great-grandparent but not a common grandparent, they are 2nd cousins. This can be extended to 3rd cousins and so on.</li>
+</ul>
+<p>These relationships are extended to later generations as follows:</p>
+<ul>
+<li>The daughter, son, niece, and nephew relationships can be extended to later generations by pre-pending "grand", "great-grand", or "great-great-grand". Thus the son of one's son or daughter is a grandson. The son of your niece or nephew is your grandnephew. Your grandnephew's daughter would be your great-grandniece, and so on. (In theory, we could extend this to any number of additional "great-" prefixes, but we will stop with "great-great-grand" in this problem.)</li>
+<li>The mother, father, aunt, and uncle relationships are extended symmetrically by the same prefix. Thus you would be the grandmother or grandfather of your granddaughter or grandson, the great-granduncle or great-grandaunt of your great-grandnieces and great-grandnephews, etc.</li>
+<li>The cousin relationship is extended to your cousin's descendants by degrees of removal. The children of your 1st cousin are your 1st cousins once removed (and, symmetrically, you are their 1st cousin once removed). The grand-children of your 3rd cousin are your 3rd cousins twice removed. The great-grandchildren of your 2nd cousin are your 2nd cousins thrice removed. All of the cousin-based relationships are symmetric, so if someone is your Kth cousin something removed, you are theirs as well.</li>
+</ul>
+<p>Write a program to determine the relationship of one person to another.</p></section>
+<section data-kind="input"><p>Input will consist of one or more datasets. Each dataset consists of a single line containing two integers A and B (0 &lt;= A, B &lt;= 32767) and a character. A negative number for the first integer indicates end of input.</p>
+<p>The integers identify persons A and B. The character will be either M or F, designating the gender of person B as male or female.</p>
+<p>The integers identify the positions of person A and person B in a family tree envisioned as follows: consider a full binary tree in which the root is numbered 0, its children are numbered 1 and 2, the children of 1 are 3 and 4, the children of 2 are 5 and 6, and numbering proceeds in that manner, level by level, left to right. This numbering scheme is shown in the diagram below. A parent-child relationship in this tree represents a parent-child relationship in the family.</p>
+<p><img alt="" src="./assets/11513/f11cec06-9dce-4e03-ac92-d57cb32c071e.png"/></p></section>
+<section data-kind="output"><p>For each dataset, print a single line indicating the relationship of B to A. This relationship must be constructed from the phrases "self", "sister", "brother", "daughter", "son", "mother", "father", "niece", "nephew", "aunt", "uncle", "cousin", "grand", "great-", "1st", "2nd", "3rd", "once removed", "twice removed", and "thrice removed". No more than two "great-" prefixes may be applied. If "1st", "2nd", or "3rd" is used, it should be separated from the following part of the line by a single blank. If "once removed", "twice removed", or "thrice removed" is used, it must be separated from the preceding part of the line by a single blank. If it is not possible to describe the relationship of B to A under the above limitations, then print "kin".</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 5 M
+0 0 M
+1 11 F
+0 8 F
+5 7 M
+0 32767 F
+-1 -1 M
+</pre>
+<pre data-kind="sample-output">nephew
+self
+grandniece
+great-granddaughter
+1st cousin once removed
+kin
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2015 South Central USA Regional Programming Contest A번</p><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Atlantic Regional &gt; 2015 Mid-Atlantic Regional Programming Contest E번</p></section>
+</article>

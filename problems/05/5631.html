@@ -1,0 +1,53 @@
+<article data-problem-id="5631" data-locale="ko">
+<h1 data-kind="title">5631. 방사능</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>원자력 발전소는 현대 문명의 축복이자 저주이다. 원자력 발전소는 많은 위험성이 있지만, 전기를 만드는 가장 싼 방법이다. 이 문제에서는 거리가 멀지 않은 두 원자력 발전소에 어떤 상황에 대해서 생각해 본다.</p>
+<p><img alt="" src="./assets/5631/4120acb4-fc25-4a49-b8b1-b843dbc6fdbd.png"/></p>
+<p>그림 1. 두 원자력 발전소. (81, 49)와 (77, 33)에 있는 집은 매우 위험한 지역이다.</p>
+<p>먼저, 땅이 모두 평평하고, 2차원 좌표 평면 위에 모든 집이 있다고 가정한다. 두 원자력 발전소가 각각 (ax, ay)와 (bx, by)에 있다고 가정한다. 발전소 (ax, ay)와 거리가 R1이내인 곳(R1인 곳도 포함)은 방사능 고위험 지역이다. 발전소 (bx, by)와 거리가 R2이내인 곳(R2인 곳도 포함)도 방사능 고위험 지역이다. 따라서, 원자력 발전소 1과 2의 관계자는 특별한 보호 장비를 방사능 고위험 지역에 있는 집에게 나누어 준다. 따라서, 두 원자력 발전소의 위험 지역에 모두 포함되는 집은 보호 장비를 두 개 받게 된다. 하지만, 이 보호 장비는 하나만 있어도 집을 안전하게 보호할 수 있다.</p>
+<p>방사능 고위험 지역의 밖에 있는 집은 방사능 저위험 지역이다. 하지만, 저위험 지역에 있는 집은 보호 장비를 받지 못한다. 이 경우에 보호 장비를 두 개 가지고 있는 집에서 하나를 저위험 지역에 있는 집에게 주면, 저위험 지역도 보호 장비를 하나 가질 수 있다. 이렇게 보호 장비를 나누어주어도, 받지 못하는 집이 있을 수 있다.</p>
+<p>집의 위치와 두 원자력 발전소의 위치, 그리고 가능한 R1, R2가 주어졌을 때, 각각의 경우에 대해서, 보호 장비를 가질 수 없는 집의 수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 최대 3개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 아래와 같이 이루어져 있다.</p>
+<p>첫째 줄에는 집의 수 N이 주어진다. (0 &lt; N ≤ 200000) 다음 N개 줄에는 집의 좌표 xi, yi가 주어진다. (0 ≤ xi, yi ≤ 20000) 두 집이 같은 곳에 있는 경우는 없다.</p>
+<p>다음 줄에는 ax, ay, bx, by, q가 주어진다. (0 ≤ ax, ay, bx, by ≤ 20000, 0 &lt; q ≤ 20000) ax, ay, bx, by는 원자력 발전소의 좌표이고, q는 가능한 R1, R2값의 수이다.</p>
+<p>다음 q개 줄에는 R1, R2가 주어진다. (0 &lt; R1, R2 ≤ 13000)</p>
+<p>마지막 줄에는 0이 하나 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스는 q+1 줄을 출력해야 한다. 첫째 줄은 테스트 케이스 번호를 출력한다. 그 다음, 가능한 R1, R2값에 대해서, 보호 장비를 받을 수 없는 집의 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">11
+95 75
+27 6
+93 5
+124 13
+34 49
+65 61
+81 49
+77 33
+110 50
+91 22
+110 25
+57 42 97 36 2
+31 25
+25 25
+0
+</pre>
+<pre data-kind="sample-output">Case 1:
+2
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; 2012 ACM-ICPC Asia Hatyai Regional Programming Contest D번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Radiation</h1>
+<section data-kind="description"><p>Nuclear power plants (NPP) are a blessing and curse of modern civilization. NPPs have some risks but still it is one of the cheapest ways to produce electricity in the developed world. In this problem we will discuss a situation related to two nuclear plants, which are not far away from each other.</p>
+<p><img alt="" src="./assets/5631/dff01edb-0461-4aed-973a-63235d50818d.png"/></p>
+<p>Figure 1: Two Nuclear Power Plants. Houses at (81, 49) and (77,33) are at high risk from both the plants. </p>
+<p>We will describe the entire scenario in a flat land, so two-dimensional Cartesian coordinate system is used to denote each location. Lets assume that the coordinate of the two nuclear power plants are (ax, ay) and (bx, by). Houses that are located within distance R1 (inclusive) of the power plant at (ax, ay) are under high risk of radiation. Similarly, houses that are located within distance R2 (inclusive) of the power plant at (bx, by) are under high risk of radiation. So the authorities of power plant 1 and power plant 2 distribute special protective equipments to the houses that are within radius (inclusive) R1 and R2 of the respective power plants. As a result each of the houses that are endangered by both the plants actually receive two sets of equipments to protect their house, however only one set is enough for full protection. Houses that are outside the high-risk area are under low risk of radiation but they do not receive any protective equipment due to budget constraints. However, each owner of the houses that have two sets of protective equipments gives away one set of equipment to the owner of a house that has none. Still,some houses in the low-risk area remain un-protected. Given the location of the houses and the values of ax, ay, bx, by and possible values of R1 and R2 your job is to find out the number of houses that are without protective equipments for each pair of values of R1 and R2. </p></section>
+<section data-kind="input"><p>The input file contains at most 3 test cases. The description of each test case is given below: </p>
+<p>A test case starts with a line containing a positive integer N (0 &lt; N ≤ 200000) that denotes the number of houses that are under either low risk or high risk of radiation. Each of the next N lines contains two integers xi, yi (0 ≤ xi, yi ≤ 20000) that denotes the coordinate of the i-th house. No two houses are at the same location. The next line contains five integers ax, ay, bx, by and q (0 ≤ ax, ay, bx, by ≤ 20000, 0 &lt;q ≤ 20000). The meaning of ax, ay, bx and by are given in the problem statement. Here q denotes the total number of query. Each of the next q lines contains two integers, which denote the values of R1 and R2 (0 &lt; R1, R2 ≤ 13000) respectively.</p>
+<p>A line containing a single zero terminates input. This line should not be processed. </p></section>
+<section data-kind="output"><p>For each test case produce q+1 lines of output. The first line is the serial of output. For each query (given value of R1 and R2) determine how many houses in the low risk region remains without protective equipment. You may consider using faster IO as judge input file is large. </p></section>
+</section>
+</article>

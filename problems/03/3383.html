@@ -1,0 +1,34 @@
+<article data-problem-id="3383" data-locale="en">
+<h1 data-kind="title">3383. Submarines</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Fleet of N submarines is cruising in the ocean. The submarines are aligned in a row and are moving with constant speed in the same direction. The horizontal distance between each two consecutive submarines is 5 km. The positions in the fleet are numbered from 1 to N in the direction of the movement (position with number 1 is the first in the fleet and position with number N is the last in the fleet). Each submarine is moving at different depth, measured in millimeters under the ocean’s surface (integer number). Each submarine can send a broadcast signal which is received only by the closest submarine which is moving behind the one sending the signal and is also deeper than it. If such submarine does not exist the signal is not received by anyone.</p>
+<p>Explanation: The submarines are considered points – their dimensions are ignored. The closest submarine is the one that has the smallest Euclidean distance from the submarine that is sending the signal.</p>
+<p>The Admiral of the fleet can issue two types of commands:</p>
+<ul>
+<li>"swap positions" – for that command the Admiral is giving a number of a position 1≤i&lt;N and the submarine which is on position i must swap position with the one that is next in the fleet (on position i+1). The swap is executed in 0 time, each submarine is keeping it’s depth and the horizontal distance between the two stays 5 km.</li>
+<li>"send signal" – this command is for all submarines. Each one sends a signal which is received as it was described.</li>
+</ul>
+<p>Write a program submarines, which after each command of type “send signal”, computes the maximum number of signals that are going to be received by a single submarine.</p></section>
+<section data-kind="input"><p>Two positive integers N and M, separated by an interval, are given on the first row of the standard input: N is the number of the submarines in the fleet and M is the number of issued commands.</p>
+<p>There are N positive integers on the second row – the depths on which the submarines are traveling from position 1 to N.</p>
+<p>On each of the next M rows a single integer number is given. If the number is i&gt;0, this is a “swap position” command and submarines on positions i and i+1 must change their positions; if the number is 0 – this is “send signal” command. </p></section>
+<section data-kind="output"><p>For each command “send signal” your program must output a single integer on a separate row of the standard output – the computed maximum number of signals that will be received by a single submarine.</p></section>
+<section data-kind="constraint"><p>1 mm ≤ depth of the submarines ≤ 3 000 000 mm (3 km) </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">9 3
+100 300 50 1000 1100 1200 500 400 600
+0
+1
+0
+</pre>
+<pre data-kind="sample-output">2
+3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2011 &gt; Group A (Seniors) 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

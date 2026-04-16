@@ -1,0 +1,57 @@
+<article data-problem-id="31202" data-locale="en">
+<h1 data-kind="title">31202. Opening Offices</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Your company is planning to open its offices in a city with $N$ horizontal and $M$ vertical streets with a building at each intersection. Each building is connected to all of its neighbors by up to two vertical and two horizontal roads, each with a length of $1$.</p>
+<p>At night, only $N \times M - 1$ of the roads are illuminated and others are not available for use. It so happens that these roads form a tree, i.e., they are exactly enough to connect any building to another.</p>
+<p><img alt="" src="./assets/31202/37cc5909-8112-4ad2-a1a8-4917126ac2bc"/></p>
+<p>The first figure in the image shows the roads at nighttime, while the second one depicts them during the daytime. The third figure is a simpler example that will be used in explanations below.</p>
+<p>Each building can be bought and made to be an office. Each month, you will tour the offices, starting from one building, visiting all the other converted office buildings, and finally returning to the initial building. You will use the available roads for this purpose and minimize the total length of the tour, although you aren't certain about the specific time of day.</p>
+<p>In the example on the right, in case of opening the offices in the buildings $A$, $D$ and $F$ the tour length would be 6 during the day and $10$ during the night.</p>
+<p>To avoid planning complications, the decision was made to select office buildings in a manner that ensures the minimum length for the tour remains the same both during the day and at night.</p>
+<p>You need to calculate the number of ways in which the office buildings can be chosen that satisfy the given requirement. Two choices are considered different if there exists at least one building that is present in one of them and not in the other. As the number of ways can be large, you should compute it modulo $1\, 000\, 000\, 007$.</p>
+<p>Please note that there is a restriction on the number of offices. Refer to the input format for details.</p></section>
+<section data-kind="input"><p>The first line contains three integers: $N$, $M$ and $T$. $T$ indicates the <strong>exact</strong> number of offices you plan to open, except when $T = 1$, in which case you can open <strong>any number</strong> of offices, but <strong>at least</strong> two.</p>
+<p>Each of the following $N$ lines consists of $M$ characters (without spaces). The $j$-th character on the $i + 1$-th line is either '<code>0</code>', '<code>1</code>', '<code>2</code>' or '<code>3</code>', describing roads illuminated during the nighttime from the building on the $i$-th street from the top and $j$-th street from the left:</p>
+<ul>
+<li>'<code>0</code>' indicates no roads leading from this building to its upper or left directions.</li>
+<li>'<code>1</code>' indicates a road from this building to the one directly above it.</li>
+<li>'<code>2</code>' indicates a road from this building to the one directly to its left.</li>
+<li>'<code>3</code>' indicates roads from this building to the buildings directly above it and to its left.</li>
+</ul>
+<p>There are exactly $N \times M - 1$ roads and they form a tree.</p></section>
+<section data-kind="output"><p>Print one integer: the number of ways modulo $10^9 + 7$.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 ≤ T ≤ 3$</li>
+<li>$1 ≤ N,M ≤ 1\,000$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3 2
+022
+031
+</pre>
+<pre data-kind="sample-output">12
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 3 3
+022
+031
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 3 1
+022
+031
+</pre>
+<pre data-kind="sample-output">25
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; European Junior Olympiad in Informatics &gt; eJOI 2023 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

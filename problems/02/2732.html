@@ -1,0 +1,77 @@
+<article data-problem-id="2732" data-locale="en">
+<h1 data-kind="title">2732. Kindergarten Graduation</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The WeeOnes Kindergarten has a strange ceremony as part of its graduation: The children line up with the girls on the left and the boys on the right with a single space between the boys and the girls. By making a sequence of the following four moves, the children are to end up with all the boys on the left and all the girls on the right with a single space between the boys and the girls. </p>
+<table>
+<thead>
+<tr>
+<th>Move</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slide left (s)</td>
+<td>The child to the right of the empty space moves into the empty space.</td>
+</tr>
+<tr>
+<td>Slide right (S)</td>
+<td>The child to the left of the empty space moves into the empty space.</td>
+</tr>
+<tr>
+<td>Hop left (h)</td>
+<td>The child two spaces to the right of the open space leapfrogs over the intervening child to the open space.</td>
+</tr>
+<tr>
+<td>Hop right (H)</td>
+<td>The child two spaces to the left of the open space leapfrogs over the intervening child to the open space.</td>
+</tr>
+</tbody>
+</table>
+<p>In each case, the previous position of the child who moved becomes the new open space. </p>
+<p>For example, with two girls and two boys we begin with: </p>
+<p>GG_BB </p>
+<p>the following moves give the desired result: </p>
+<ul>
+<li>s: GGB_B </li>
+<li>H: G_BGB </li>
+<li>S: _GBGB </li>
+<li>h: BG_GB </li>
+<li>h: BGBG_ </li>
+<li>S: BGB_G </li>
+<li>H: B_BGG </li>
+<li>s: BB_GG </li>
+</ul>
+<p>The teacher would like this process to end in a reasonable amount of time so the parents can go home (the children are probably willing to do this all day). Write a program which takes as input the numbers of girls and boys (nGirls and nBoys respectively) and finds a sequence of at most (nGirls * nBoys + nGirls + nBoys) moves which takes you from the starting position to the ending position. [Each girl must leapfrog over (or be leapfrogged over by) each boy and, on average, each child must move past the empty space.] </p></section>
+<section data-kind="input"><p>The input begins with the number of problems N, (1 &lt;= N &lt;= 1000), on a line by itself followed by N problem instances each on its own line. A problem instance has the form: </p>
+<p>nGirls nBoys </p>
+<p>where </p>
+<ul>
+<li>nGirls is the number of girls. </li>
+<li>nBoys is the number of boys.</li>
+</ul>
+<p>There is at least 1 child and at most 24 children in a class. </p></section>
+<section data-kind="output"><p>For each problem instance, output the number of moves on a line. On following line, output the codes for the required moves in order.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+2 2
+4 0
+5 10
+</pre>
+<pre data-kind="sample-output">8
+sHShhSHs
+2
+HH
+65
+sHShhsHHHShhhhsHHHHHshhhhhsHHHHHshhhhhsHHHHHshhhhhSHHHHshhhSHHshS
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Note: Other solutions are possible; for instance: </p>
+<ol>
+<li>ShsHHshS is also a solution to problem 1 </li>
+<li>SSSS, HSS, etc. are also acceptable answers to problem 2. </li>
+</ol></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2005 Greater New York Programming Contest D번</p></section>
+</article>

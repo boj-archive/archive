@@ -1,0 +1,65 @@
+<article data-problem-id="2685" data-locale="ko">
+<h1 data-kind="title">2685. 님비합</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	Nim 게임은 몇 개의 돌무더기를 놓고 매 차례마다 각 플레이어가 한 무더기에서 적게는 1개에서부터 많게는 무더기 전체를 가져가는 게임이다. 일반적인 Nim 게임의 승자는 마지막으로 돌을 가져가는 사람이다. 이 게임에서 가장 널리 알려진 전략은 Nim-2-sum을 이용하는 전략이다.</p>
+<p>
+	FoodVictory에 신제품 algo90을 납품하던 용태는 FoodVictory의 물류 관리자인 영우의 계속되는 횡포에 견디지 못하고 대결을 신청했다. 영우는 가장 자신있어하는 Nim 게임을 종목으로 선정했고, 용태는 Nim 게임의 전략을 인터넷에 검색했다.</p>
+<p>
+	Nim 게임의 전략은 다음과 같다.</p>
+<p>
+	두 개의 음이 아닌 정수 X와 Y의 Nim-B-sum (B진법 nim sum)을 NimSum (B, X, Y)라고 하자. 이 값은 다음과 같이 계산할 수 있다.</p>
+<p>
+	1) X와 Y를 B진법으로 나타낸다.</p>
+<p>
+	2) Nim-B sum의 각 자리 수는 X와 Y의 B진법 표기에서의 각 자리의 합을 B로 나눈 나머지이다.</p>
+<p>
+	예를 들면,</p>
+<p>
+	NimSum (2, 123, 456) = 1111011 ¤ 111001000 = 110110011 = 435</p>
+<p>
+	NimSum (3, 123, 456) = 11120 ¤ 121220 = 102010 = 300</p>
+<p>
+	NumSum (4, 123, 456) = 1323 ¤ 13020 = 10303 = 307</p>
+<p>
+	일반적인 Nim 게임의 전략은 모든 크기의 돌무더기에 대해 Nim-2 Sum T를 계산하는 것이다. 언제든 용태가 T=0이 되게 차례를 끝낸다면, 용태가 반드시 승리하게 된다. 그리고 영우가 아무리 T를 0이 되지 않게 남긴다고 해도 항상 T를 다시 0으로 만들 수 있는 방법이 존재한다. 이것은 각 무더기마다 NimSum (2, T, PS)로 계산하면 되는데 (PS = 무더기에 있는 돌의 수), 이 값이 PS보다 작다면, PS와 Nim-2 sum의 차이를 구하고, 이 값만큼 돌을 가져가면 된다.</p>
+<p>
+	NimSum을 손으로 계산하는 것은 힘들기 때문에 곤란해진 용태를 위해 NimSum (B, X, Y)를 계산하는 프로그램을 짜주자.</p></section>
+<section data-kind="input"><p>
+	입력의 첫 번째 줄에는 테스트 케이스의 수를 나타내는 T가 주어진다. (1 ≤ T ≤ 1000), 그리고 각 테스트 케이스의 첫 줄에는 B, X, Y를 나타내는 정수가 공백을 사이에 두고 주어진다. (2 ≤ B ≤ 2000000, 0 ≤ X ≤ 2000000, 0 ≤ Y ≤ 2000000)</p></section>
+<section data-kind="output"><p>
+	각 테스트 케이스마다 NimSum (B, X, Y)의 10진수 표현을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+2 123 456
+3 123 456
+4 123 456
+5 123 456
+</pre>
+<pre data-kind="sample-output">435
+300
+307
+429
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2010 Greater New York Programming Contest B번</p><ul><li>문제를 번역한 사람: baekjoon, WeissBlume</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Nim-B Sum</h1>
+<section data-kind="description"><p>The game of NIM is played with any number of piles of objects with any number of objects in each pile. At each turn, a player takes one or more (up to all) objects from one pile. In the normal form of the game, the player who takes the last object is the winner. There is a well-known strategy for this game based on the nim-2 sum.</p>
+<p>The Nim-B sum (nim sum base B) of two non-negative integers X and Y (written NimSum(B, X, Y)) is computed as follows:</p>
+<p>Write each of X and Y in base B.<br/>
+Each digit in base B of the Nim-B sum is the sum modulo B of the corresponding digits in the base B representation of X and Y.</p>
+<p>For example:</p>
+<pre>
+NimSum(2, 123, 456) = 1111011 ¤ 111001000 = 110110011 = 435
+NimSum(3, 123, 456) = 11120 ¤ 121220 = 102010 = 300
+NimSum(4, 123, 456) = 1323 ¤ 13020 = 10303 = 307</pre>
+<p>The strategy for normal form Nim is to compute the Nim-2 sum T of the sizes of all piles. If at any time, you end your turn with T = 0, you are guaranteed a WIN. Any opponent move must leave T not 0 and there is always a move to get T back to 0. This is done by computing NimSum(2, T, PS)for each pile; if this is less than the pile size (PS), compute the difference between the PS and the Nim-2 sum and remove it from that pile as your next move.</p>
+<p>Write a program to compute NimSum(B, X, Y).</p></section>
+<section data-kind="input"><p>The first line of input contains a single integer P, (1 ≤ P ≤ 1000), which is the number of data sets that follow. Each data set is a single line that contains the data set number, followed by a space, followed by three space separated decimal integers, B, X and Y. 2 &lt;= B &lt;= 2000000, 0 &lt;= X &lt;= 2000000, 0 &lt;= Y &lt;= 2000000.</p></section>
+<section data-kind="output"><p>For each data set there is one line of output. It contains the data set number followed by a single space, followed by N, the decimal representation of the Nim sum in base B of X and Y.</p></section>
+</section>
+</article>

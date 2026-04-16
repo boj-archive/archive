@@ -1,0 +1,45 @@
+<article data-problem-id="10084" data-locale="en">
+<h1 data-kind="title">10084. Mascot Song</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="32" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>As we all know, every FIFA World Cup has a mascot and every mascot has The Official Mascot Song. For the current World Cup in Brazil, the mascot is Fuleco the Armadillo and he is currently working on his song. Since he is an armadillo, his music knowledge is limited and he only knows how to play an electric guitar. Also, he writes the song in a very simple way as a sequence of n integers A<sub>1</sub>,A<sub>2</sub>, … A<sub>n</sub>; the integer A<sub>i</sub> denotes how hard will Fuleco strum the strings at the i-th second.</p>
+<p>For some indices 1 ≤ i ≤ j ≤ n, the consecutive subsequence A<sub>i</sub>, A<sub>i+1</sub>, … A<sub>j</sub> of a sequence A<sub>1</sub>,A<sub>2</sub>, … A<sub>n</sub> is called a block if the following 3 conditions hold:</p>
+<ul>
+<li>A<sub>i</sub> ≤ A<sub>i−1</sub> or i = 1,</li>
+<li>A<sub>j</sub> ≥ A<sub>j+1</sub> or j = n,</li>
+<li>A<sub>i</sub> &lt; A<sub>i+1</sub> &lt; ⋯ &lt; A<sub>j</sub>.</li>
+</ul>
+<p>It is not hard to see that every sequence A<sub>1</sub>, A<sub>2</sub>, … , A<sub>n</sub> consists of disjoint blocks, i.e. every element A<sub>i</sub> belongs to exactly one block. For example, the sequence A = (<u>3 4</u> <u>4 5 7</u> <u>3</u> <u>2 3 10</u>) consists of 4 blocks (they are underlined). Fuleco (since he is an armadillo) thinks that the quality of the song depends on the number of blocks in it. He constantly does some corrections to the song and asks you to tell him the current number of blocks; he cannot count them himself since (you can guess) he is an armadillo.</p>
+<p>More precisely, you are given the starting sequence A<sub>1</sub>,A<sub>2</sub>, … , A<sub>n</sub> and q queries. Each query is one of the following two types:</p>
+<ul>
+<li>1 x y – Fuleco changes value of the x-th element of the sequence A into y, i.e. A<sub>x</sub> ≔ y.</li>
+<li>2 z – Fuleco cyclically shifts the whole sequence A for the z positions to the left. When some element goes over the first position, it is moved to the n-th position. For example, the query “2 3” transforms the sequence (1, 2, 3, 4, 5) into (4, 5, 1, 2, 3).</li>
+</ul>
+<p>After each query you must return the number of blocks in a current sequence (song). Note that the queries occur in the given order and they change the starting sequence. Sequence A is 1-indexed.</p></section>
+<section data-kind="input"><p>First line of input contains one integer n – the length of starting sequence (song) A. Second line contains n space separated integers A<sub>i</sub> – the starting sequence. Third line contains one integer q – the number of queries. The next q lines represent the queries in the format described above.</p></section>
+<section data-kind="output"><p>After each query you should write the number of blocks in a current sequence. Each number must be written in a new line and the order must be the same as the order of the queries in the input.</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≤ n ≤ 200.000</li>
+<li>1 ≤ A<sub>i</sub> ≤ 10<sup>9</sup>.</li>
+<li>1 ≤ q ≤ 200.000</li>
+<li>For each query “1 x y” it holds 1 ≤ x ≤ n, 1 ≤ y ≤ 10<sup>9</sup>. For each query “2 z” it holds 1 ≤ z ≤ n.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">9
+3 4 4 5 7 3 2 3 10
+4
+1 8 9
+1 7 5
+2 6
+1 2 3
+</pre>
+<pre data-kind="sample-output">4
+3
+4
+5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>After 1st query, the sequence becomes (<u>3 4</u> <u>4 5 7</u> <u>3</u> <u>2 <strong>9</strong> 10</u>) and has 4 blocks (underlined). After 2nd query, the sequence becomes (<u>3 4</u> <u>4 5 7</u> <u>3 <strong>5</strong> 9 10</u>) and has 3 blocks. After 3rd query (left cyclic shift for 6 positions), we have sequence (<u>5 9 10</u> <u>3 4</u> <u>4 5 7</u> <u>3</u>) with 4 blocks. Finally, after 4th query, the sequence becomes (<u>5</u> <u>3 10</u> <u>3 4</u> <u>4 5 7</u> <u>3</u>) and has 5 blocks.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Balkan Olympiad in Informatics &gt; Junior Balkan Olympiad in Informatics &gt; JBOI 2014 4번</p></section>
+</article>

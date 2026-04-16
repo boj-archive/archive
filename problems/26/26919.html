@@ -1,0 +1,60 @@
+<article data-problem-id="26919" data-locale="en">
+<h1 data-kind="title">26919. Bokrecesioner</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="6" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>En bokrecensent har läst $N$ böcker som ska recenseras. Varje recension ska avslutas med att boken tilldelas ett betyg på en skala från $1$ till $M$. Det kan vara svårt att direkt välja ett absolut betyg för varje bok, så bokrecensenten tycker att det är mycket enklare att jämföra två böcker i taget med varandra och beskriva vilken av dem som är bäst.</p>
+<p>Bokrecensenten har numrerat böcker med heltal från $1$ till $N$ och vill nu bestämma deras betyg $a_1, a_2, \dots , a_N$. För att göra det har bokrecensenten gjort $R$ jämförelser som beskriver relationen mellan $a_i$ och $a_j$, för några böcker $i, j$.</p>
+<p>Bokrecensenten är nöjd med vilken betygsättning som helst, så länge alla krav från jämförelserna är uppfyllda. Hjälp bokrecensenten att hitta en sådan betygsättning.</p></section>
+<section data-kind="input"><p>Första raden består av tre heltal, $N$ ($1 \leq N \leq 100\,000$), $M$ ($1 \leq M \leq 100\,000$), $R$ ($1 \leq R \leq 500\,000$) -- antalet böcker, högsta möjliga betyget och antalet jämförelser.</p>
+<p>Sedan följer $R$ rader med relationer som ska vara uppfyllda. Varje sådan rad har formatet "<code>&lt;i&gt; &lt;relation&gt; &lt;j&gt;</code>", som beskriver relationen mellan $a_i$ och $a_j$. $i$ och $j$ är heltal mellan $1$ och $N$, $i \neq j$. Relationen $r$ är någon av strängarna '<code>&lt;</code>', '<code>=</code>', '<code>≤</code>', och detta beskriver just att $a_i$ <code>&lt;relation&gt;</code> $a_j$ måste gälla. Inget par av böcker kommer att jämföras mer än en gång.</p></section>
+<section data-kind="output"><p>Skriv ut en lista med heltal $a_1, a_2, \ldots , a_N$ sådan att alla relationer håller, och alla tal är på intervallet $[1, M]$. Om det finns flera lösningar, skriv ut vilken som helst. Om det är omöjligt, skriv ut $-1$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 3 4
+1 &lt; 2
+2 &lt; 4
+3 &lt; 2
+2 &lt; 5
+</pre>
+<pre data-kind="sample-output">1 2 1 3 3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 10 3
+1 &lt; 2
+2 &lt; 3
+3 &lt; 1
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 4 6
+2 &lt; 1
+3 = 1
+6 = 3
+6 &lt; 5
+5 &lt; 4
+1 &lt; 4
+</pre>
+<pre data-kind="sample-output">2 1 2 4 3 2
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">7 3 8
+1 &lt;= 2
+5 = 7
+2 &lt;= 7
+6 &lt; 1
+5 &lt;= 1
+2 &lt; 3
+6 &lt;= 4
+4 = 3
+</pre>
+<pre data-kind="sample-output">2 2 3 3 2 1 2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>I det första indataexemplet så är <code>1 2 1 3 3</code> en giltig lösning. Detta kan verifieras genom att se att alla tal ligger på intervallet $[1, 3]$, och att talen uppfyller de fyra relationerna $a_1 &lt; a_2$, $a_2 &lt; a_4$, $a_3 &lt; a_2$ och $a_2 &lt; a_5$.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2014 &gt; KATT C번</p><ul><li>문제를 만든 사람: Emanuel Gedin</li></ul></section>
+</article>

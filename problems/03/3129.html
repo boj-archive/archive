@@ -1,0 +1,71 @@
+<article data-problem-id="3129" data-locale="ko">
+<h1 data-kind="title">3129. 상범이의 은밀한 메세지</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상범이는 민균이의 페이스북 비밀번호를 알아냈다. 상범이는 민균이의 페이스북을 털기 위해, 민균이의 옆에 있는 태욱이에게 부탁하려고 한다. 그래서 비밀번호를 태욱이에게 메세지로 보내려고 한다. 상범이는 민균이가 메세지를 훔쳐보는 것을 막기 위해 메세지를 additional key 암호화 기법을 이용하여 암호화를 하려고 한다. 문자와 키는 알파벳으로 이루어진 문자열이다. 암호화 방법은 아래와 같다.</p>
+<ol>
+<li>키는 메세지와 길이가 같아질 때까지 반복된다.</li>
+<li>키와 메세지의 각 문자들은 0과 25사이의 수로 표현된다. ('a' = 0, 'b'=1, ..., 'z'=25)</li>
+<li>메세지의 각 문자들은 키의 대응되는 문자들과 더해진다. 만약 결과가 26이 넘는다면 해당 결과에서 26을 빼어 0과 25 사이의 수로 만들어야 한다.</li>
+<li>결과는 문자열로 표현된다.</li>
+</ol>
+<p>예를 들면, 메세지가 "sutraujutro"이고 키가 "abz"라면 "svsrbtjvsrp"라는 결과를 얻을 수 있다.</p>
+<pre>
+    s  u  t  r  a  u  j  u  t  r  o     18 20 19 17  0 20  9 20 19 17 14 
+ +  a  b  z  a  b  z  a  b  z  a  b   +  0  1 25  0  1 25  0  1 25  0  1 
+-------------------------------------------------------------------------
+    s  v  s  r  b  t  j  v  s  r  p     18 21 18 17  1 19  9 21 18 17 15 
+</pre>
+<p>민균이는 암호화기법을 알고 있다. 민균이는 상범이의 암호화되기 전의 메세지의 일부분을 엿보았지만 정확히 어느 부분인지는 알지 못한다. 엿본 메세지의 일부분의 길이는 항상 키의 길이의 2배이상이다.</p>
+<p>민균이가 암호화된 메세지를 해독할 수 있도록 도와주자. 암호화된 메세지와 암호화되지 않은 메세지의 일부분을 알고 있을때, 원래의 메세지가 무엇인지 알아내자.</p></section>
+<section data-kind="input"><p>입력의 첫 번째 줄은 암호화된 메세지가 주어진다. 메세지의 길이는 최대 1000이고 소문자로 이루어져 있다.</p>
+<p>두 번째 줄은 암호화되지 않은 메세지의 일부분이 주어진다. 길이는 최대 100이고 소문자로 이루어져 있다.</p></section>
+<section data-kind="output"><p>암호화되기 전의 메세지를 출력해라.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">psinottfn
+most
+</pre>
+<pre data-kind="sample-output">primosten
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">svsrbtjvsrp
+ujutro
+</pre>
+<pre data-kind="sample-output">sutraujutro
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">yqyfjybckszapjezkqsqpok
+vjesticu
+</pre>
+<pre data-kind="sample-output">bacitcemovjesticuuvatru
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2008 &gt; National Competition #2 - Juniors 2번</p><ul><li>문제를 번역한 사람: yh0413</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">KLJUČ</h1>
+<section data-kind="description"><p>Marica is sending Mirko a secret message. In order to stop the evil witch from listening, Marica encrypts her message using a simple algorithm which uses an additional key. </p>
+<p>The message and the key are strings of letters in the English alphabet. The encryption method comprises several steps: </p>
+<ol>
+<li>The key is cyclically repeated until it is of the same length as the message. </li>
+<li>Each letter in the key and message is represented by a number between 0 and 25 (the letter 'a' is number 0; 'b' is 1 etc.). </li>
+<li>Each letter in the message is added to the corresponding letter in the key (by adding their numeric values). If the result is 26 or more, we subtract 26 to make the result between 0 and 25. </li>
+<li>The end result is represented as a string (0 for 'a', 1 for 'b' etc.). </li>
+</ol>
+<p>For example, if we encrypt the message "sutraujutro" with the key "abz", we get the result "svsrbtjvsrp". Here is the example in both string and numeric form: </p>
+<pre>
+    s  u  t  r  a  u  j  u  t  r  o     18 20 19 17  0 20  9 20 19 17 14 
+ +  a  b  z  a  b  z  a  b  z  a  b   +  0  1 25  0  1 25  0  1 25  0  1 
+-------------------------------------------------------------------------
+    s  v  s  r  b  t  j  v  s  r  p     18 21 18 17  1 19  9 21 18 17 15 
+</pre>
+<p>Unfortunately, the evil witch has learned the encryption method. Even though she doesn't know the key, she knows one part of the original message because she overheard it. That part of the messageis always at least twice as long as the key and appears in the message at least once, but the witch doesn't know where. </p>
+<p>Help the witch decrypt the message, catch Marica and Mirko and subsequently eat them. Write a program that, given the encrypted message and the known part of the original message, determines the original secret message. </p>
+<p>Note: the input data will be such that a solution will exist and will be unique.</p></section>
+<section data-kind="input"><p>The first line contains the encrypted message, a string of at most 1000 lowercase letters (no spaces).</p>
+<p>The second line contains the known part of the message, a string of at most 100 lowercase letters. </p></section>
+<section data-kind="output"><p>Output the secret message on a single line. </p></section>
+</section>
+</article>

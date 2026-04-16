@@ -1,0 +1,48 @@
+<article data-problem-id="6226" data-locale="en">
+<h1 data-kind="title">6226. Silver Lilypad Pond</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>FJ has installed a beautiful pond for his cows' esthetic enjoyment and exercise. The rectangular pond has been partitioned into square cells of M rows and N columns (1 &lt;= M &lt;= 30; 1 &lt;= N &lt;= 30). Some of the cells have astonishingly sturdy lilypads; others have rocks; the remainder are just beautiful, cool, blue water.</p>
+<p>Bessie is practicing her ballet moves by jumping from one lilypad to another and is currently located at one of the lilypads. She wants to travel to another lilypad in the pond by jumping from one lilypad to another.</p>
+<p>Surprising only to the uninitiated, Bessie's jumps between lilypads always appear as a chess-knight's move: one move in one direction and then two more in the orthogonal direction (or perhaps two in one direction and then one in the orthogonal direction).</p>
+<p>Farmer John is observing Bessie's ballet drill and realizes that sometimes she might not be able to jump to her destination lilypad because intermediary lilypads are missing.</p>
+<p>Ever thrifty, he wants to place a minimum of additional lilypads so she can complete her quest (perhaps quickly; perhaps by using a large number of intermediate lilypads). Of course, lilypads cannot be placed where rocks are present.</p>
+<p>Help Farmer John determine the minimum number of additional lilypads he has to place. Also determine the minimum number of jumps required to reach the destination when placing that minimum number of additional lilypads in some optimal location. Finally, determine the total number of unique ways Bessie can jump from the start to the end in the minimum number of jumps (after the smallest number of lily pads is placed in locations as needed, of course). The final number includes jumps using any of the possible ways the new lilypads are placed!</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: Two space-separated integers: M and N</li>
+<li>Lines 2..M+1: Line i+1 describes row i of the pond using N space-separated integers with these values: 0 indicates empty water; 1 indicates a lilypad in place; 2 indicates rock in place; 3 indicates the lilypad Bessie starts on; 4 indicates the lilypad Bessie wants to travel to.</li>
+</ul>
+<p> </p></section>
+<section data-kind="output"><ul>
+<li>Line 1: One integer: the minimum number of additional lilypads required. If it is not possible to help Bessie jump to her destination, print -1.</li>
+<li>Line 2: One integer: the minimum number of jumps Bessie must make when placing the minimum number of additional lilypads. Do not output this line if line 1 contains -1.</li>
+<li>Line 3: One integer: the number of paths from start to end that uses the minimum number of additional pads and the minimum number of jumps calculated in line 2. Do not output this line if line 1 contains -1.</li>
+</ul>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 8
+0 0 0 1 0 0 0 0
+0 0 0 0 0 2 0 1
+0 0 0 0 0 4 0 0
+3 0 0 0 0 0 1 0
+</pre>
+<pre data-kind="sample-output">2
+6
+2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Two lilypads are required as shown by the x's in each of the two instances below:</p>
+<pre>
+    0 0 0 1 0 0 0 0     0 0 0 1 0 0 0 0
+    0 x 0 0 0 2 0 1     0 0 0 0 0 2 0 1
+    0 0 0 0 x 4 0 0     0 0 x 0 x 4 0 0
+    3 0 0 0 0 0 1 0     3 0 0 0 0 0 1 0</pre>
+<p>Bessie must make at least 6 jumps to reach destination and there are two different paths of 6 jumps as shown below.</p>
+<pre>
+    0 0 0 C 0 0 0 0     0 0 0 C 0 0 0 0
+    0 B 0 0 0 2 0 F     0 0 0 0 0 2 0 F
+    0 0 0 0 D G 0 0     0 0 B 0 D G 0 0
+    A 0 0 0 0 0 E 0     A 0 0 0 0 0 E 0</pre></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2006-2007 Season &gt; USACO February 2007 Contest &gt; Silver 2번</p></section>
+</article>

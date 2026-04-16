@@ -1,0 +1,38 @@
+<article data-problem-id="6617" data-locale="en">
+<h1 data-kind="title">6617. Mine the Gradient</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>If we need to be prepared for the possible danger of an alien invasion, the first thing to do is to find out where can they come from. One way to determine if a planet is inhabited by intelligent creatures is to study high resolution pictures of planets trying to find typical characteristics of effects of an intelligent life. There are so many habitable planets that a computer program must be written for this task. One distinctive feature of a colonized planets is the presence of surface mines. An alien mine is a square structure with a depth uniformly decreasing from one of the sides of the square towards the opposite.</p>
+<p><img alt="" src="./assets/6617/5a7601aa-bed7-4c51-92d2-3d30c22ceb74.png"/></p>
+<p>Your task is to find the largest mine on a provided bitmap image of a planet. The picture is a rectangular grid of numbers between 0 and 65535, representing the shades of grey. Mines will appear as squares of either the same shade or with shade levels gradually and uniformly changing from one side to another. See the above figure for an example. Your program will consider only square mines in some special orientations. </p>
+<p>An axis-parallel square is the set of pixels (i,j) such that c<sub>1</sub> ≤ i ≤ c<sub>2</sub> and r<sub>1</sub> ≤ j ≤ r<sub>2</sub> for some c<sub>1</sub>,c<sub>2</sub>,r<sub>1</sub>,r<sub>2</sub>, c<sub>2</sub> − c<sub>1</sub> = r<sub>2</sub> − r<sub>1</sub>.</p>
+<p>A vertically (horizontally) oriented mine is an axis-parallel square for which there exist integers S and K such that the shade of every pixel (i,j) of the square is equal to S + iK (S + jK for horizontally oriented mines).</p>
+<p>A diagonally oriented mine is an axis-parallel square for which there exist integers Q ∈ {1, −1}, S and K such that the shade of every pixel (i,j) of the square is equal to S + (i + Qj)K.</p></section>
+<section data-kind="input"><p>The input contains several descriptions of pictures. The first line of each description contains two numbers N and M (1 ≤ N,M ≤ 2000), the height and width of the picture. The following N lines contain M space-separated integers each — there is at least one space character between numbers but there may be more spaces and also additional spaces at the beginning or end of the line are allowed. The j-th number in the i-th row A<sub>i,j</sub> (0 ≤ A<sub>i,j</sub> ≤ 65535) describes the shade of grey of the pixel in the ith row and jth column of the picture bitmap.</p>
+<p>The last description is followed by a line containing two zeros.</p></section>
+<section data-kind="output"><p>For each picture, output the area (number of pixels inside) of the largest horizontal, vertical, or diagonal mine.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 4
+10 1 13 20
+18 9 11 13
+5 7 9 6
+6 5 7 7
+3 3
+10 1 13
+18 9 11
+5 1000 9
+4 4
+10 12 15 20
+5 9 13 10
+5 9 13 6
+5 9 13 7
+0 0
+</pre>
+<pre data-kind="sample-output">4
+1
+9
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2011 D번</p></section>
+</article>

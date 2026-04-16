@@ -1,0 +1,79 @@
+<article data-problem-id="7348" data-locale="ko">
+<h1 data-kind="title">7348. 테이블 옮기기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>ACM 회사는 아래 그림과 같은 빌딩의 한 층을 빌렸다. 이 층의 방들은 다음과 같이 번호가 매겨져 있다.</p>
+<p><img alt="movingtable.png" src="./assets/7348/879fd6d5-22ab-43c5-a0ab-ceb4ef47e769"/></p>
+<p>그림처럼 이 층에는 복도를 따라 양쪽 사이드로 각각 200개의 방이 있다. ACM 회사는 이 방들을 리모델링하려는 계획을 세웠다. 당연히 어떤 방에서 다른 방으로 많은 테이블을 옮겨야 한다. 이때 복도는 좁고 테이블이 커서 단지 하나의 테이블만 이 복도를 지날 수 있다.</p>
+<p>방에서 다른 방으로 테이블을 옮기는 데 소요되는 시간은 10분 이다. i 번째 방에서 j 번째 방으로 테이블을 옮길 때 i번 방 앞의 복도부터 j번 방 앞의 복도까지가 사용된다. 매 10분 동안 복도가 중첩되어 사용되지 않는다면 여러개의 작업을 동시에 할 수 있다.</p>
+<p>예를 들어 30번 방에서 50번 방으로 옮기는 작업과, 60번 방에서 90번 방으로 옮기는 작업은 중첩되는 복도가 없으므로 동시에 할 수 있다. 11번 방에서 12번 방으로 옮기는 작업과, 14번 방에서 13번 방으로 옮기는 작업 역시 중첩되는 복도가 없으므로 동시에 가능하다.</p>
+<p>하지만 20번 방에서 40번 방으로 옮기는 작업과, 31번 방에서 80번으로 옮기는 작업은, 31번 방 앞 복도부터 40번 방 앞 복도까지의 공간이 중첩되므로 동시에 작업하기엔 무리가 있다. 마찬가지로 1번 방에서 4번 방으로 옮기는 작업과, 3번 방에서 6번 방으로 옮기는 작업 역시 3번 방 앞 복도를 작업 공간으로 공유하므로 동시에 작업하기엔 무리가 있다.</p>
+<p>각 방에서 많아야 하나의 테이블이 들어가거나 나갈 것이다. 모든 테이블을 옮기는 데 필요한 최소 시간을 구하는 프로그램을 작성하시오</p></section>
+<section data-kind="input"><p>첫 줄에 테스트 케이스의 개수 T가 주어진다.</p>
+<p>각 테스트 케이스마다, 첫 수는 이동 수 N ( 1 &lt;= N &lt;= 200 ) 이다. 다음 줄 N 줄은 각 각 두개의 양의 정수 s,t 가 입력으로 주어진다. s 방에서 t 방으로 의 이동을 의미한다. 방 번호는 많아야 한 번 입력데이터에 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다, 첫 줄에 책상을 옮기는 작업을 마치는 데 필요한 최소 작업 시간을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+4
+10 20
+30 40
+50 60
+70 80
+2
+1 3
+2 200
+3
+10 100
+20 80
+30 50
+</pre>
+<pre data-kind="sample-output">10
+20
+30
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Taejon 2001 F번</p><ul><li>문제를 번역한 사람: medic_programmer</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Moving Tables</h1>
+<section data-kind="description"><p>The famous ACM (Advanced Computer Maker) Company has rented a floor of a building whose shape is in the following figure.</p>
+<p><img alt="" src="./assets/7348/909534db-22b3-4e85-aadc-ce3b2db303d6.png"/></p>
+<p>The floor has 200 rooms each on the north side and south side along the corridor. Recently the Company made a plan to reform its system. The reform includes moving a lot of tables between rooms. Because the corridor is narrow and all the tables are big, only one table can pass through the corridor. Some plan is needed to make the moving efficient. The manager figured out the following plan: Moving a table from a room to another room can be done within 10 minutes. When moving a table from room i to room j, the part of the corridor between the front of room i and the front of room j is used. So, during each 10 minutes, several moving between two rooms not sharing the same part of the corridor will be done simultaneously. To make it clear the manager illustrated the possible cases and impossible cases of simultaneous moving.</p>
+<table>
+<thead>
+<tr>
+<th> </th>
+<th>Table moving</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th rowspan="2">Possible</th>
+<td>(room 30 to room 50) and (room 60 to room 90)</td>
+<td>no part of corridor is shared</td>
+</tr>
+<tr>
+<td>(room 11 to room 12) and (room 14 to room 13)</td>
+<td>no part of corridor is shared</td>
+</tr>
+<tr>
+<th rowspan="3">Impossible</th>
+<td>(room 20 to room 40) and (room 31 to room 80)</td>
+<td>corridor in front of room 31 to room 40 is shared</td>
+</tr>
+<tr>
+<td>(room 1 to room 4) and (room 3 to room 6)</td>
+<td>corridor in front of room 3 is shared</td>
+</tr>
+<tr>
+<td>(room 2 to room 8) and (room 7 to room 10)</td>
+<td>corridor in front of room 7 is shared</td>
+</tr>
+</tbody>
+</table>
+<p>For each room, at most one table will be either moved in or moved out. Now, the manager seeks out a method to minimize the time to move all the tables. Your job is to write a program to solve the manager’s problem.</p></section>
+<section data-kind="input"><p>The input consists of T test cases. The number of test cases (T) is given in the first line of the input file. Each test case begins with a line containing an integer N , 1≤ N ≤ 200 , that represents the number of tables to move. Each of the following N lines contains two positive integers s and t, representing that a table is to move from room number s to room number t (each room number appears at most once in the N lines). From the N + 3-rd line, the remaining test cases are listed in the same manner as above.</p></section>
+<section data-kind="output"><p>The output should contain the minimum time in minutes to complete the moving, one per line.</p></section>
+</section>
+</article>

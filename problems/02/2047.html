@@ -1,0 +1,77 @@
+<article data-problem-id="2047" data-locale="ko">
+<h1 data-kind="title">2047. 미로</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>유명한 영웅 백준은 퀘스트를 받아 혼자 모험을 하는 중에 미로를 발견하였다. 미로 주변으로 길이 없으므로 백준은 반드시 미로를 통과해야 한다.</p>
+<p>백준은 이 미로를 잘 모르기 때문에 길이 나누어지면 그 중 무작위로 길을 택해 그쪽으로 이동할 것이다. 또한 백준은 완벽한 기억력을 가졌기 때문에 같은 길을 두 번 들어서는 일은 없고 더 이상 길이 없을 거라고 확신했을 때만 왔던 길을 돌아갈 것이다. 즉, 왔던 길을 돌아가기 전까지 안 가본 길은 다 둘러볼 것이다.</p>
+<p>백준의 동료인 당신은 백준이 떠나고 뒤늦게 미로의 정보를 가지고 있는 지도를 발견하고는 백준이 미로를 탈출하는데 얼마나 걸릴지 궁금해서 걸음의 기댓값을 구하고자 한다. 당신은 미로를 잘 살펴본 결과 미로는 같은 지점으로 돌아오는 사이클이 없고 2×2 이상의 공간이 없다는 것을 알았다. 미로에는 입구와 출구가 각각 하나만 있고 길 옆에 출구가 있더라도 길이 나누어져 있다고 가정한다.</p>
+<p>아래의 간단한 지도의 예를 보자.</p>
+<pre>
+##s###
+#....#
+#t####</pre>
+<p>입구는 "s"로 표시되어 있고 출구는 "t"로 표시되어 있다. </p>
+<p>입구에서 남쪽으로 1칸 이동했을 때 길이 갈라지는데 여기서 서쪽을 선택하고 2칸 이동하면 출구를 찾을 수 있다. 반면 동쪽을 선택했을 시 4칸 이동하여 다시 돌아오고 남은길이 서쪽밖에 없으므로 서쪽으로 2칸 이동하면 출구를 찾을 수 있다.</p>
+<p>따라서 백준이 입구에서 출구까지 나가는데 걸음의 기댓값은 <span>\( 1 + \frac{1}{2} \cdot (4 + 2) + \frac{1}{2} \cdot 2 = 5 \) 이다.</span></p></section>
+<section data-kind="input"><ul>
+<li>첫째 줄에는 테스트 케이스의 개수 n (0 &lt; n ≤ 100) 이 주어진다.</li>
+<li>각 테스트 케이스에 대해서
+	<ul>
+<li>첫째 줄에는 미로의 크기를 나타내는 두 정수 3 ≤ h, w ≤ 96 가 주어진다. </li>
+<li>다음 줄부터 h번에 걸쳐 문자가 w개 주어진다.
+		<ul>
+<li>#은 벽이다.</li>
+<li>s와 t는 각각 입구와 출구다.</li>
+<li>.은 길이다.</li>
+</ul>
+</li>
+<li>미로의 경계는 입구와 출구를 제외하고 전부 벽이다.</li>
+<li>입구와 출구는 항상 미로의 경계에 있다.</li>
+</ul>
+</li>
+</ul></section>
+<section data-kind="output"><p>i번째 테스트 케이스에 대해 i번째 줄에 걸음의 기댓값을 반올림하여 둘째 자리까지 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+3 6
+##s###
+#....#
+#t####
+</pre>
+<pre data-kind="sample-output">5.00
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2008 Preliminaries C번</p><ul><li>문제를 번역한 사람: exqt</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Labyrinth</h1>
+<section data-kind="description"><p>A well-known hero, let's say his name is Conan, is on a quest. On his way to quest completion, Conan finds himself at the entrance of a labyrinth. There is no way around the labyrinth, so Conan will have to enter and find the exit at the other side. </p>
+<p>Because Conan knows very little about the labyrinth he is about to enter and also lacks psychic abilities, at every intersection he randomly chooses how to continue on his search for the exit. Conan does have a perfect memory and will make sure that he will never enter a path in the same direction twice. Moreover, he only goes back on a path where he came from when he is absolutely sure that this will take him closer to the exit. So, whenever he's exploring a path, he will explore that path as far as he can, before going back.</p>
+<p>Your task is to write a program that, given a map of the labyrinth, determines the expected number of steps Conan will take through the labyrinth. The exit of the labyrinth is always reachable from the entrance. There will be no cycles or empty rooms (of dimension 2×2 or above) in the labyrinth. A passage next to the exit may still be considered an intersection.</p>
+<pre>
+##s###
+#....#
+#t####</pre>
+<p>Conan enters the labyrinth on the position marked "s". The exit of the labyrinth is marked "t". There will be exactly one entrance and exactly one exit.</p>
+<p>In the above example, Conan will do one step to the south. Now he has to decide whether to continue eastward or to the west. If he goes to the east, he will return after four steps to his position. If he goes to the west, he will exit the labyrinth in two steps.</p>
+<p>The expected number of steps is:</p>
+<p>\( 1+\frac{1}{2}\cdot(4+2)+\frac{1}{2}\cdot2=5 \)</p></section>
+<section data-kind="input"><ul>
+<li>The first line of input consists of the integer number n (0 &lt; n ≤ 100), the number of test cases;</li>
+<li>Then, for each test case:
+	<ul>
+<li>One line with two positive integers: 3 ≤ h;w ≤ 96, the size of the labyrinth;</li>
+<li>h lines with w characters each, with the following meaning:
+		<ul>
+<li>A character # is a wall;</li>
+<li>The characters s and t denote the entrance and exit respectively;</li>
+<li>A character . is a passage.</li>
+</ul>
+</li>
+<li>The "border" of the labyrinth will be a wall (all characters #), except for the entrance and exit, which will always be on this border.</li>
+</ul>
+</li>
+</ul></section>
+<section data-kind="output"><p>For each test case, the output contains one line with one number: the expected number of steps from start to exit of the labyrinth, rounded to exactly two decimal places.</p></section>
+</section>
+</article>

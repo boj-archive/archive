@@ -1,0 +1,61 @@
+<article data-problem-id="14639" data-locale="en">
+<h1 data-kind="title">14639. Replicate Replicate Rfplicbte</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The owner of the Automatic Cellular Manufacturing corporation has just patented a new process for the mass production of identical parts. Her approach uses a two-dimensional lattice of two-state cells, each of which is either “empty” or “filled.” The exact details are, of course, proprietary.</p>
+<p>Initially, a set of cells in the lattice is filled with a copy of the part that is to be reproduced. In a sequence of discrete steps, each cell in the lattice simultaneously updates its state by examining its own state and those of its eight surrounding neighbors. If an odd number of these nine cells are filled, the cell’s state in the next time step will be filled, otherwise it will be empty. Figure G.1 shows several steps in the replication process for a simple pattern consisting of three filled cells.</p>
+<p><img alt="" src="./assets/14639/9a9090db-46b3-4df0-b11e-1821f2791957.png"/></p>
+<p>Figure G.1: The replication process.</p>
+<p>However, a bug has crept into the process. After each update step, one cell in the lattice might spontaneously flip its state. For instance, Figure G.2 shows what might happen if a cell flipped its state after the first time step and another flipped its state after the third time step.</p>
+<p><img alt="" src="./assets/14639/482005fd-1284-44e3-9588-26e0e315689a.png"/></p>
+<p>Figure G.2: Errors in the replication process. This figure corresponds to Sample Input 1.</p>
+<p>Unfortunately, the original patterns were lost, and only the (possibly corrupted) results of the replication remain. Can you write a program to determine a smallest possible nonempty initial pattern that could have resulted in a given final pattern?</p></section>
+<section data-kind="input"><p>The first line of input contains two integers w (1 ≤ w ≤ 300) and h (1 ≤ h ≤ 300), where w and h are the width and height of the bounding box of the final pattern. Following that are h lines, each containing w characters, giving the final pattern. Each character is either ‘.’ (representing an empty cell) or ‘#’ (representing a filled cell). There is at least one filled cell in the first row, in the last row, in the first column, and in the last column.</p></section>
+<section data-kind="output"><p>Display a minimum-size nonempty pattern that could have resulted in the given pattern, assuming that at each stage of the replication process at most one cell spontaneously changed state. The size of a pattern is the area of its bounding box. If there is more than one possible minimum-size nonempty starting pattern, any one will be accepted. Use the character ‘.’ for empty cells and ‘#’ for filled cells. Use the minimum number of rows and columns needed to display the pattern.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 10
+.#...#...#
+##..##..##
+##.#.##...
+##.#.##...
+.#...#####
+...##..#.#
+......###.
+##.#.##...
+#..#..#..#
+##..##..##
+</pre>
+<pre data-kind="sample-output">.#
+##
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8 8
+##..#.##
+#.####.#
+.#.#.#..
+.##.#.##
+.#.#.#..
+.##.#.##
+#..#.###
+##.#.##.
+</pre>
+<pre data-kind="sample-output">####
+#..#
+#.##
+###.
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 4
+#....
+..###
+..###
+..###
+</pre>
+<pre data-kind="sample-output">#
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; World Finals &gt; ACM-ICPC World Finals 2017 G번</p></section>
+</article>

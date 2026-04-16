@@ -1,0 +1,82 @@
+<article data-problem-id="6198" data-locale="ko">
+<h1 data-kind="title">6198. 옥상 정원 꾸미기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="sook-001(1).jpg" src="./assets/6198/ce4ecf7b-c263-4eaa-a97d-a04796ef9fd5"/></p>
+<p>도시에는 N개의 빌딩이 있다.</p>
+<p>빌딩 관리인들은 매우 성실 하기 때문에, 다른 빌딩의 옥상 정원을 벤치마킹 하고 싶어한다.</p>
+<p>i번째 빌딩의 키가 h<sub>i</sub>이고, 모든 빌딩은 일렬로 서 있고 오른쪽으로만 볼 수 있다.</p>
+<p>i번째 빌딩 관리인이 볼 수 있는 다른 빌딩의 옥상 정원은 i+1, i+2, .... , N이다.</p>
+<p>그런데 자신이 위치한 빌딩보다 높거나 같은 빌딩이 있으면 그 다음에 있는 모든 빌딩의 옥상은 보지 못한다.</p>
+<p>예) N=6, H = {10, 3, 7, 4, 12, 2}인 경우</p>
+<pre>
+             = 
+ =           = 
+ =     -     = 
+ =     =     =        -&gt; 관리인이 보는 방향
+ =  -  =  =  =   
+ =  =  =  =  =  = 
+10  3  7  4  12 2     -&gt; 빌딩의 높이
+[1][2][3][4][5][6]    -&gt; 빌딩의 번호</pre>
+<ul>
+<li>1번 관리인은 2, 3, 4번 빌딩의 옥상을 확인할 수 있다.</li>
+<li>2번 관리인은 다른 빌딩의 옥상을 확인할 수 없다.</li>
+<li>3번 관리인은 4번 빌딩의 옥상을 확인할 수 있다.</li>
+<li>4번 관리인은 다른 빌딩의 옥상을 확인할 수 없다.</li>
+<li>5번 관리인은 6번 빌딩의 옥상을 확인할 수 있다.</li>
+<li>6번 관리인은 마지막이므로 다른 빌딩의 옥상을 확인할 수 없다.</li>
+</ul>
+<p>따라서, 관리인들이 옥상정원을 확인할 수 있는 총 수는 3 + 0 + 1 + 0 + 1 + 0 = 5이다.</p></section>
+<section data-kind="input"><ul>
+<li>첫 번째 줄에 빌딩의 개수 N이 입력된다.(1 ≤ N ≤ 80,000)</li>
+<li>두 번째 줄 부터 N+1번째 줄까지 각 빌딩의 높이가 h<sub>i</sub> 입력된다. (1 ≤ h<sub>i</sub> ≤ 1,000,000,000)</li>
+</ul></section>
+<section data-kind="output"><ul>
+<li>각 관리인들이 벤치마킹이 가능한 빌딩의 수의 합을 출력한다.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+10
+3
+7
+4
+12
+2
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2006-2007 Season &gt; USACO November 2006 Contest &gt; Silver 1번</p><ul><li>문제를 번역한 사람: skynet</li><li>문제의 오타를 찾은 사람: twinparadox, vl0612</li><li>잘못된 번역을 찾은 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Bad Hair Day</h1>
+<section data-kind="description"><p>Some of Farmer John's N cows (1 &lt;= N &lt;= 80,000) are having a bad hair day! Since each cow is self-conscious about her messy hairstyle, FJ wants to count the number of other cows that can see the top of other cows' heads.</p>
+<p>Each cow i has a specified height h[i] (1 &lt;= h[i] &lt;= 1,000,000,000) and is standing in a line of cows all facing east (to the right in our diagrams). Therefore, cow i can see the tops of the heads of cows in front of her (namely cows i+1, i+2, and so on), for as long as these cows are strictly shorter than cow i.</p>
+<p>Consider this example:</p>
+<pre>
+        =
+=       =
+=   -   =           Cows facing right --&gt;
+=   =   =
+= - = = =
+= = = = = =
+1 2 3 4 5 6</pre>
+<ul>
+<li>Cow#1 can see the hairstyle of cows #2, 3, 4</li>
+<li>Cow#2 can see no cow's hairstyle</li>
+<li>Cow#3 can see the hairstyle of cow #4</li>
+<li>Cow#4 can see no cow's hairstyle</li>
+<li>Cow#5 can see the hairstyle of cow 6</li>
+<li>Cow#6 can see no cows at all!</li>
+</ul>
+<p>Let c[i] denote the number of cows whose hairstyle is visible from cow i; please compute the sum of c[1] through c[N]. For this example, the desired is answer 3 + 0 + 1 + 0 + 1 + 0 = 5.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: The number of cows, N.</li>
+<li>Lines 2..N+1: Line i+1 contains a single integer that is the height of cow i.</li>
+</ul>
+<p> </p></section>
+<section data-kind="output"><ul>
+<li>Line 1: A single integer that is the sum of c[1] through c[N].</li>
+</ul></section>
+</section>
+</article>

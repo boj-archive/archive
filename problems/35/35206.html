@@ -1,0 +1,64 @@
+<article data-problem-id="35206" data-locale="en">
+<h1 data-kind="title">35206. Coherency</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="8" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>It is the 25th of March, 40025 CE in the world of <em>Battle Axe Player Clash 40,000</em> (BAPC40K). This futuristic table-top miniatures wargame is played with endearing figurines called <em>models</em>, each of which is placed on a circular <em>base</em>. The models are placed on a $100\,\text{km} \times 100\,\text{km}$ gaming board. A collection of such models forms a <em>coherent unit</em> if between any pair of models there is an unbroken chain of models that have a Euclidean distance of at most two inches<sup>1</sup> between the edges of their bases. Moreover, if the unit contains seven models or more, each model must be within two inches of at least <em>two</em> other models. Given the positions of a collection of models with varying base diameters, determine whether they form a single coherent unit.</p>
+<p>One can prove that for any valid input for this problem, if the diameters of the circular bases differ from the given diameter by at most $10^{-5}\,\text{mm}$, the coherency of a unit of models does not change.</p>
+<hr/>
+<p><sup>1</sup>Recall that an inch equals $25.4\,\text{mm}$.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with an integer $n$ ($2\leq n \leq 2\cdot 10^5$), the number of models.</li>
+<li>$n$ lines, each with three integers $x$, $y$, and $d$ ($0 \leq x, y \leq 10^8$, $d\in\{25, 28, 32, 40, 50, 65, 80, 90, 100, 130, 160\}$), describing a model that has its center coordinates at $(x,y)$ and a base diameter of $d$, all given in millimeters.</li>
+</ul>
+<p>Each model (including the base) fits on the gaming board.</p>
+<p>It is guaranteed that no two models are overlapping, but the models can touch.</p></section>
+<section data-kind="output"><p>If the $n$ models form a single coherent unit, output "<code>yes</code>". Otherwise, output "<code>no</code>".</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+13 13 25
+88 13 25
+</pre>
+<pre data-kind="sample-output">yes
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+13 13 25
+89 13 25
+</pre>
+<pre data-kind="sample-output">no
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7
+1255 1120 65
+1204 1226 160
+1090 1252 65
+998 1179 160
+998 1061 65
+1090 988 160
+1204 1014 65
+</pre>
+<pre data-kind="sample-output">no
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">7
+1066 910 130
+1007 1032 130
+875 1062 130
+770 978 130
+770 843 130
+875 758 130
+1007 788 130
+</pre>
+<pre data-kind="sample-output">yes
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/35206/8b4cf3de-ce9f-4ea8-9a86-ece9906b3cd4"/></p>
+<p>Figure C.1: Illustration of the samples. Samples 1 and 4 are coherent. Sample 2 is not coherent, because the two models are too far away. Sample 3 is not coherent, because not all models are within two inches of two other models.</p></section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2025 C번</p><ul><li>문제를 만든 사람: Thore Husfeldt</li></ul></section>
+</article>

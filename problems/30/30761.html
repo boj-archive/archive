@@ -1,0 +1,55 @@
+<article data-problem-id="30761" data-locale="en">
+<h1 data-kind="title">30761. Metropolis Development</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In the year $20yy$ Moscow city completely ran out of space for the new construction works. The government is actively looking for the new income opportunities, and it finally announced that all railway tracks within the city boundaries are going to be replaced by the underground tunnels. Quite obviously, freed space will be used for development.</p>
+<p>Reconstruction process begins with the section of Octyabrskaya Railway Tracks, which is $k$ meters long. Vacant space will attract a lot of tourists, but should balance its pressure onto the tunnel --- that means only the most important businesses get a chance to use the newly emerged area, like coffee stops and ice-cream vans.</p>
+<p>Renovated track consists of $k$ equal segments, conveniently numbered from $1$ to $k$. There are $n$ companies willing to use the new territory, and $i$-th of them would like to use all the segments numbered from $l_i$ to $r_i$. Every company provided a detailed construction plan including integer $p_i$ --- the building's pressure. Every company's application can either be rejected, or accepted: there is no way to build only a part of any.</p>
+<p>Since the major is quite greedy, he wants to make sure that each segment is used by at least one company. However, for safety reasons it was decided to minimize the maximal pressure on any segment. Please note that it's <em>possible</em> for one segment to be used by multiple companies, and in this case the total pressure is determined as a sum of individual pressure values of the buildings.</p>
+<p>Please help the major to accept a set of applications so for every segment there is at least one accepted application which intend to use this segment, and the maximal pressure among the segments is as small as possible.</p></section>
+<section data-kind="input"><p>The first line of the input contains two integers $n$ and $k$ ($1 \leq n \leq 100\,000$, $1 \leq\ k \leq 10^9$) --- the number of applications and the number of individual segments.</p>
+<p>The following $n$ lines describe the applications. Every application consists of three integers $l_i$, $r_i$, $p_i$ ($1 \leq l_i \leq r_i \leq 10^9$, $1 \leq p_i \leq 10^9$), indicating the leftmost point, the rightmost point and the pressure, respectively. </p></section>
+<section data-kind="output"><p>Output one number --- the lowest possible maximum pressure among all segments for a set of applications satisfying the requirements, or $-1$ if such set of applications doesn't exist.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4
+1 3 1
+3 4 2
+1 4 5
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 3
+1 2 1
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4 5
+1 4 3
+4 5 5
+1 1 3
+1 2 1
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4 5
+1 4 1
+4 5 1
+3 4 1
+5 5 1
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first example the optimal strategy is to accept the first two applications. In this case the maximum pressure is attained on the third segment and equals $3$.</p>
+<p>In the second example there are no companies willing to use the third segment, and thus it's not possible to satisfy the requirements.</p>
+<p>In the third example one of the optimal solutions is to accept all the applications. The maximum pressure is attained on the fourth segment and equals $8$. Note that you don't need to minimize or maximize the total number of accepted applications.</p>
+<p>In the fourth example the optimal solution is to accept the first and the fourth applications, leading to a valid configuration where the pressure of every segment is equal to $1$.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Moscow Open Olympiad in Informatics &gt; Moscow Open Olympiad in Informatics 2016-17 &gt; Day 2 Napoleon번</p></section>
+</article>

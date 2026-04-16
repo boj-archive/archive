@@ -1,0 +1,48 @@
+<article data-problem-id="7607" data-locale="ko">
+<h1 data-kind="title">7607. 리스트 계산기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>리스트를 계산할 수 있는 인터프리터를 만들어보자. 이 인터프리터는 (우선순위가 높은 것에서 낮은 것 순으로) 괄호, 배열 슬라이싱, 단항 연산자, 이항 연산자, 리스트 이어붙이기, 대입 연산자를 포함하는 여러 표현식을 다룰 수 있어야 한다.</p>
+<p>배열 슬라이싱 연산자는 [begin:end] 형식을 따르며, 표현식 뒤에 놓여 해당 리스트의 부분 리스트를 반환한다. 인덱스는 0부터 세고, begin은 포함하지만 end는 포함하지 않는다. 따라서 L[1:3]은 리스트 L의 2번째 원소부터 3번째 원소까지를 의미한다. begin이나 end는 생략할 수 있다. begin이 생략되면 0, end가 생략되면 리스트의 길이인 것으로 보면 된다. 만약 end가 begin보다 작거나 같으면 결과는 빈 리스트이다. begin과 end는 15를 넘지 않는다. 인덱스가 범위를 벗어나는 일 또한 없다.</p>
+<p>단항 연산자(+, -, *, /)는 리스트 앞에 놓여 리스트의 첫 두 원소를 삭제하고, 두 원소에 해당 연산자를 이항 연산자로 적용한 다음, 결과를 다시 리스트의 제일 앞에 넣는 작업을 반복한다. 예를 들어 +(1:2:4)는 1과 2를 삭제하고, 둘을 더한 3을 리스트 앞에 넣어서 +(3:4)가 된다. 다시 3과 4를 삭제하고, 둘을 더한 7을 리스트 앞에 넣으면 +(7)이 된다. 이제 리스트가 원소 하나만을 포함하므로 결과값은 7이 된다. 계산 과정에서 단항 연산자가 무한하거나 빈 리스트에 적용되는 일은 없다.</p>
+<p>이항 연산자(+, -, *, /)는 두 리스트의 대응하는 위치에 있는 원소끼리 연산한다. 만약 한 리스트가 다른 쪽보다 짧으면, 짧은 쪽의 마지막 원소를 뒤에 더 넣어 둘의 길이를 맞춘다. 따라서 (1:2:3)+(4:5)는 (4:5)의 뒤에 마지막 원소인 5를 하나 더 넣어 (4:5:5)로 길이를 맞춰주고, 대응하는 위치끼리 더하여 (5:7:8)이 된다. 한쪽 리스트가 아예 빈 리스트이면 연산 결과는 빈 리스트이다. 예시로 A-A[2:2]는 뒤쪽이 빈 리스트이므로 결과도 빈 리스트이다. 이항 곱셈과 나눗셈은 덧셈과 뺄셈보다 우선순위가 높다.</p>
+<p>리스트 이어붙이기는 쌍점(:) 연산자로 주어진다. 상수는 길이 1짜리 리스트로 본다.</p>
+<p>대입은 등호(=) 연산자로 주어진다. 모든 변수는 한 글자이고, 대소문자를 구분하며 재정의되지 않는다. 변수의 정의는 이전에 정의되지 않은 변수를 포함하지 않지만, 자기 자신을 재귀적 정의로 포함하는 건 가능하다.</p>
+<p>모든 나눗셈은 정수 나눗셈이고 C/C++의 정수 나눗셈 규칙을 따른다. 0으로 나누는 일은 발생하지 않는다. 표현식에 있는 상수는 항상 정수이고, 단항 연산자가 상수 바로 앞에 놓이는 경우는 없다. 계산 과정에서 나타나는 모든 정수는 32비트 정수형으로 표현할 수 있다.</p></section>
+<section data-kind="input"><p>입력은 여러 줄로 구성된다. 각 줄은 대입문 또는 “print” 키워드로 시작하는 출력문이다. 각 줄의 길이는 50보다 작거나 같고, 입력은 30줄을 넘지 않는다.</p></section>
+<section data-kind="output"><p>각 출력문마다 키워드 뒤에 오는 리스트의 원소를 공백 없이 쌍점(:)으로 구분하여 출력한다. 출력할 리스트의 길이는 항상 15보다 크지 않다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">print +(1:2:4)
+print (1:2:3:4:5)[1:3]
+print (1:2:3)+(4:5)
+N=1:(N+1)
+E=2*N
+print E[:5]
+print +E[:10]
+F=1:1:(F+F[1:])
+print F[:10]
+#
+</pre>
+<pre data-kind="sample-output">7
+2:3
+5:7:8
+2:4:6:8:10
+110
+1:1:2:3:5:8:13:21:34:55
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; New Zealand Programming Contest &gt; NZPC 2008 M번</p><ul><li>문제를 번역한 사람: jung2381187</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">List Calculator</h1>
+<section data-kind="description"><p>Your job is to write an interpreter for a small list calculator. The interpreter must be able to handle various expressions that consist of the following operators (from most tightly bound to least tightly bound): parentheses, array slicing, unary operator, binary operator, list concatenation, and assignment.  </p>
+<p>An array slicing operator follows the [begin:end] format and is applied as a postfix to an expression. Items are 0-indexed and include the beginning item but do not include the end item. Thus L[1:3] takes from the second to the third element of the list L. The begin or end may be omitted and is expected to mean all items from the beginning or all items until the end, respectively. If the end is less than or equal to the begin, the result will be an empty list. The begin and end do not exceed 15. All indices are not out of range.</p>
+<p>A unary operator (+, -, *, /) on a list continuously removes the first two items of the list, and replaces them with the result of the operator being applied. For example +(1:2:4) takes 1 and 2 off the front of the list, applies "+" to them, to get 3 which is placed on the front of the list, leaving +(3:4). Again we take the first two items, remove them, apply +, and insert the result into the front of the list, leaving +(7). Now the list has fewer than two items so we return the list 7. Unary operators are applied only to finite, non-empty lists.</p>
+<p>A binary operator (+, -, *, /) is applied to the first element of both lists, then the second element and so on. If one list is shorter than the other, then the shorter list is padded with its last item until both lists are the same length. Thus (1:2:3)+(4:5) is (5:7:8). Note that applying a binary operator to an empty list produces an empty list. For example, A-A[2:2] must result in an empty list, for A[2:2] is empty. Binary multiplication and division have the higher precedence than addition and subtraction.</p>
+<p>List concatenation is provided with the colon (:) operator. Standalone numbers are assumed to be a list containing a single item.  </p>
+<p>Assignment is provided with the equals sign (=) operator. Variables are single letters, case sensitive, and never redefined. The definition of a variable must not contain any variable that has not been defined previously, but can contain the variable itself as recursive definition.  </p>
+<p>All divisions are integer divisions and follow the integer division rule in C/C++. None of the expressions will cause a division by zero. The given numbers are always integers and are not directly followed by a unary operator. Every integer appearing in the calculation can be represented by 32-bit integers. </p></section>
+<section data-kind="input"><p>Input will consist of several lines. Each line is assignment statement or print statement, which is starting with the keyword “print." The length of each line is less than or equal to 50 and the total number of lines does not exceed 30. </p></section>
+<section data-kind="output"><p>For each print statement, print the result of an expression followed by the keyword to standard output. Items of the expression must be separated with a colon (:) with no spaces. The maximum number of items to be output will be no more than 15.</p></section>
+</section>
+</article>

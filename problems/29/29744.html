@@ -1,0 +1,29 @@
+<article data-problem-id="29744" data-locale="en">
+<h1 data-kind="title">29744. Lockpicking</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>The Hungarian State Treasury replaced the locking mechanism on one of their safes. This new lock can only be opened by custom keycards. The verification of a keycard follows a special protocol.</p>
+<p>The <strong>lock</strong> has $N$ internal <strong>states</strong> numbered from $0$ to $N - 1$. For each $i$ from $0$ to $N - 1$, inclusive, there is a <em>bit</em> $A[i]$ and there are two states $S[i][0]$ and $S[i][1]$ associated with state $i$. A <em>bit</em> is a binary digit that is either $0$ or $1$. States $S[i][0]$ and $S[i][1]$ may coincide, and a state may be associated with itself.</p>
+<p>Similarly to this, a <strong>keycard</strong> has $M$ states numbered from $0$ to $M - 1$, and for each $j$ from $0$ to $M - 1$, bit $B[j]$ and states $T[j][0]$ and $T[j][1]$ are associated with state $j$. Hereafter, lock states and keycard states are both referred to as states.</p>
+<p>In the verification process, the lock gets paired up with a keycard. Both of them are capable of <strong>output</strong>ting bits, as well as reading bits from the output of the <em>other</em>. At the start of the process, the lock sets to a specific <strong>initial state</strong> $i_0$. The keycard also sets to initial state $j_0$, specific to the keycard. They repeat the following steps at most $10^7$ times:</p>
+<ol>
+<li>Each of them outputs a single bit according to its current state. If the lock is in state $i$, it outputs the bit $A[i]$. Analogously, the keycard outputs $B[j]$ if it is in state $j$.</li>
+<li>They read the bit that was outputted by the other. The lock reads $B[j]$, and the keycard reads $A[i]$. If the two bits are different, they register an <strong>error</strong>.</li>
+<li>The devices change their states based on the bit they read and the states associated with the current one. The lock enters state $S[i][B[j]]$, and the keycard enters state $T[j][A[i]]$.</li>
+</ol>
+<p>If, at any point over the verification process, the number of errors reaches $K$, the verification fails, and the process terminates. Otherwise, if they complete $10^7$ iterations without registering at least $K$ errors, the verification succeeds, and the lock opens.</p>
+<p>Upon setting up the new lock, the mechanics made a mistake: they forgot to specify state $i_0$, the initial state used in the verification process. As a result, whenever the lock gets paired up with a keycard, it is set to an arbitrary (unknown) initial state.</p>
+<p>Your task is to construct a keycard capable of opening the lock despite the mistake.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 ≤ N ≤ 150$</li>
+<li>$0 ≤ A[i] ≤ 1$ (for each $i$ such that $0 ≤ i &lt; N$)</li>
+<li>$0 ≤ S[i][0] &lt; N$ and $0 ≤ S[i][1] &lt; N$ (for each $i$ such that $0 ≤ i &lt; N$)</li>
+<li>$1 ≤ M ≤ 50\,000$</li>
+<li>$ 0 ≤ B[j] ≤ 1$ (for each $j$ such that $0 ≤ j &lt; M$)</li>
+<li>$0 ≤ T[j][0] &lt; M$ and $0 ≤ T[j][1] &lt; M$ (for each $j$ such that $0 ≤ j &lt; M$)</li>
+<li>$K = N$</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2023 &gt; Practice 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

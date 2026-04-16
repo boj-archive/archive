@@ -1,0 +1,55 @@
+<article data-problem-id="8921" data-locale="ko">
+<h1 data-kind="title">8921. KTX 열차 기지</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>KTX(Korea Train eXpress)는 KORAIL이 운영하는 대한민국 고속철도이며, 서울과 주요 도시를 연결한다. KTX-산천은 대한민국의 독자적인 기술로 개발된 열차로 350km/h까지 속도를 높일 수 있다. 현재 속도를 최고 400km/h까지 올릴 수 있는 다음 열차를 연구 개발중이다.</p>
+<p>고양차량사업소는 한국에서 가장 큰 차량기지로, KTX 열차의 입출고 관리와 검수를 담당한다.</p>
+<p>고양차량사업소에서 출발한 열차는 자정 전에 기지로 돌아오며, 아침에 떠나게 된다. 열차는 기지의 동쪽이나 서쪽으로 들어오며, 나갈때도 동쪽이나 서쪽을 이용한다. 각 차량이 들어오는 곳이나 나가는 곳은 모두 정해져 있다. 또, 출발시간과 도착시간도 모두 정해져 있다. 즉 각 열차가 기지 내에 있는 시간 구간 [t<sub>1</sub>, t<sub>2</sub>]와, 나가고 들어오는 방향 d<sub>1</sub>, d2를 이용해 나타낼 수 있다. [-6E, 13W]는 시간 -6에 동쪽으로 기지에 들어오고, 시간 13에 서쪽으로 기지를 나가는 열차라는 뜻이다. 그 시간에는 기지 내의 평행 선로에서 대기하고 있는다.</p>
+<p>두 열차가 동시에 같은 방향으로 기지를 떠나거나 들어오는 것은 불가능하다. 모든 열차에는 다른 열차에 방해받지 않고 출발할 수 있도록 선로가 할당된다. 아 그림 1은 열차[-2E,2W]가 열차 [-1W,4W]에 의해 막혀있기 때문에 불가능한 경우이다. 그림 2(a)와 2(b)는 모두 가능한 경우이다. 2(b)는 선로를 최소 개수로 사용한다.</p>
+<p><img alt="" src="./assets/8921/471d4e83-38b8-445d-a1bb-60767637b860.png"/></p>
+<p>그림 1. 불가능한 선로 할당</p>
+<p><img alt="" src="./assets/8921/4df65c5d-d679-48ce-b3f1-082e82c742b2.png"/></p>
+<p>그림 2. 가능한 선로 할당</p>
+<p>KORAIL 연구소장 Dr. 좌는 고양차량사업소에서 보관하는 열차의 수를 늘리려고 한다. Dr. 좌는 선로의 개수가 고정되어 있기 때문에, 차량을 보관하는 일이 매우 어려워 질 것이라고 예견했다. 선로의 길이는 모든 열차를 보관할 수 있을 정도로 매우 길다. Dr. 좌는 모든 열차가 다른 열차에 막히지 않고 정시에 출발하고 도착할 수 있게 하기 위해 필요한 선로의 최소 개수를 구하려고 한다. Dr. 좌를 도울 수 있는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T가 주어진다. 각 테스트 케이스의 첫째 줄에는 열차의 수 n (1 ≤ n ≤ 10000)이 주어진다. 다음 n개 줄에는 열차를 나타내는 t<sub>1</sub>d<sub>1</sub>t<sub>2</sub>d<sub>2</sub>가 주어진다. t<sub>1</sub>과 t<sub>2</sub>는 정수이고 -1,000,000 ≤ t<sub>1</sub> &lt; 0 &lt; t<sub>2</sub> ≤ 1,000,000, d<sub>1</sub>,d<sub>2</sub> ∈ {E, W} 를 만족한다.</p></section>
+<section data-kind="output"><p>첫째 줄에 필요한 선로 개수의 최솟값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+4
+-4E1W
+-3E3E
+-1W4W
+-2E2W
+3
+-3E9W
+-2E8W
+-1E7W
+3
+-3E9E
+-2W8W
+-1W7W
+</pre>
+<pre data-kind="sample-output">2
+3
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2010 J번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">KTX Train Depot</h1>
+<section data-kind="description"><p>KTX (Korea Train eXpress), Korea’s high-speed rail system operated by KORAIL, connects the capital Seoul to several major cities of the Korean Peninsula. KORAIL’s most recent train sets KTX-II, which were developed in Korea, can travel at over 350 km/h. The next-generation test train is currently being developed, and the train is planned to be able to travel at over 400 km/h by 2012. KTX Goyang Train Depot, which is located behind Haengsin Station, is one of the biggest train depots in Korea. The train depot consists of a set of parallel tracks for storing KTX trains and facilities for carrying out repair jobs. <br/>
+ <br/>
+All trains whose home is KTX Goyang Train Depot enter the depot until the middle of the night and leave it in the morning. Each train might enter the depot either from the eastern side or from the western side and might leave the depot to the eastern side or to the western side. The direction from which it enters or to which it leaves the depot, however, is fixed. Also the arrival and departure times are fixed. Hence, the train is labeled with the time interval [t<sub>1</sub>,t<sub>2</sub>] in which it stays in the depot and an arrival and departure direction d<sub>1</sub> and d<sub>2</sub>, respectively. For example, a train labeled [-6E,13W] is a train that enters the depot at time -6 from the eastern side and leaves the depot at time 13 to the western side. In the meanwhile, it stops on one of several parallel tracks in the depot. </p>
+<p>No two trains arrive from the same direction at the same time or depart to the same direction at the same time. There might be several trains waiting at the same track. Each train is assigned to a track such that it can leave the depot on time without being blocked by other trains. That is, the assignment of Figure 1 is not feasible, since train [-2E,2W] would be blocked by train [-1W,4W]. The assignments in Figures 2(a) and 2(b) are both feasible. However, an interesting assignment is the one in Figure 2(b), which uses the minimum number of tracks. </p>
+<p><img alt="" src="./assets/8921/471d4e83-38b8-445d-a1bb-60767637b860.png"/></p>
+<p>Figure 1. An infeasible track assignment </p>
+<p><img alt="" src="./assets/8921/4df65c5d-d679-48ce-b3f1-082e82c742b2.png"/></p>
+<p>Figure 2. Feasible track assignments </p>
+<p>It is planned to increase the number of KTX trains whose home is KTX Goyang Train Depot. Dr. Chwa, who is the President of KORAIL Research Institute, foresees that it might cause a difficulty in storing trains in the depot due to the limit on the number of tracks. The length of a track will be no problem since each track is long enough to store even all the trains. Dr. Chwa is eager to determine the minimum number of tracks to store all the trains such that each train can leave the depot on time without being blocked by other trains. Write a program that can help him. </p>
+<p> </p>
+<p> </p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T text cases. The number of test cases T is given in the first line of the input. The first line of each test case contains an integer n which represents the number of trains, where 1 ≤ n ≤ 10,000. In the following n lines, each line contains a train label t<sub>1</sub>d<sub>1</sub>t<sub>2</sub>d<sub>2</sub>, which represents a train that enters the depot at time t<sub>1</sub> from the direction d<sub>1</sub> and leaves the depot at time t<sub>2</sub> to the direction d<sub>2</sub>, where t<sub>1</sub> and t<sub>2</sub> are integers such that -1,000,000 ≤ t<sub>1</sub> &lt; 0 &lt; t<sub>2</sub> ≤ 1,000,000 and d<sub>1</sub>,d<sub>2</sub> ∈ {E,W}. Every line of the input contains no whitespaces except the newline character.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case that contains an integer representing the minimum number of tracks that Dr. Chwa is eager to know. </p></section>
+</section>
+</article>

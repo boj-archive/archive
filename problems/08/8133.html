@@ -1,0 +1,36 @@
+<article data-problem-id="8133" data-locale="en">
+<h1 data-kind="title">8133. Aesthetic Text</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Let us consider a text consisting of n words numbered from 1 to n. We represent any of its decompositions into k lines by a sequence of numbers (a<sub>1</sub>,a<sub>2</sub>,…,a<sub>k-1</sub>), such that the words with numbers from 1 to a<sub>1</sub> are in the first line, the words with numbers from a<sub>1</sub> +1 to a<sub>2</sub> are in the second line, and so on, and finally, the words with numbers from a<sub>k-1 </sub>+1 to n are in the last, k-th line.</p>
+<p>Each word has a certain length (measured in the number of characters). Let length(x) denote the length of the word no. x. Furthermore, every two subsequent words in a line are separated by a space of width of a single character. By length of the line we denote the sum of lengths of the words in this line, increased by the number of spaces between them. Let line(w) denote the length of the line no. w. I.e., if the line no. w contains the words with numbers from i to j inclusive, its length is:</p>
+<p>    line(2)=length(i)+length(i+1)+…+length(j)+(j-i)</p>
+<p>As an example, let us consider a text consisting of 4 words of lengths 4, 3, 2 and 5, respectively, and its decomposition (1,3) into 3 lines. Then the length of the first line is 4, second - 6, and third - 5:</p>
+<p>    XXXX (1st line)<br/>
+    XXX XX (2nd line)<br/>
+    XXXXX (3rd line)</p>
+<p>We shall refer to the number</p>
+<p>    |line(1)-line(2)|+|line(2)-line(3)|+…+|line(k-1)-line(k)|</p>
+<p>as the coefficient of aestheticism of a decomposition of the given text into k lines. Particularly, if the decomposition has only one line, its coefficient of aestheticism is 0.</p>
+<p>Needles to say, the smaller the coefficient, the more aesthetical the decomposition. We shall consider only these decompositions that have no line whose length exceeds some constant m. Of all such decompositions of a given text into any number of lines we seek the one most aesthetical, i.e. the one with the smallest coefficient of aestheticism. The aforementioned examplary decomposition's coefficient is 3, and that is exactly the minimum coefficient of aestheticism for m=6 and m=7.</p>
+<p>
+Write a programme that:</p>
+<ul>
+<li>reads from the standard input the numbers  and  and the lengths of the words,</li>
+<li>determines the minimum coefficient of aestheticism for those decompositions, whose every line is of length not exceeding m,</li>
+<li>writes the result to the standard output.</li>
+</ul></section>
+<section data-kind="input"><p>The first line of the standard input contains the numbers m and n, 1 ≤ m ≤ 1,000,000, 1 ≤ n ≤ 2,000, separated by a single space. The second, last line of the standard input contains n integers, denoting the lengths of subsequent words, 1 ≤ length(i) ≤ m for i=1,2,…,n, separated by single spaces.</p>
+<p> </p></section>
+<section data-kind="output"><p>The first and only line of the standard output should contain exactly one integer: the minimum coefficient of aestheticism for those decompositions, whose every line's length does not exceed m.</p>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 4
+4 3 2 5
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 2005/2006 &gt; Stage 3 2번</p></section>
+</article>

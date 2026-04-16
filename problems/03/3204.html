@@ -1,0 +1,53 @@
+<article data-problem-id="3204" data-locale="ko">
+<h1 data-kind="title">3204. 커플 깨기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>정보를 좋아하는 고등학생 민솔이는 커플을 싫어한다. 그런데 요즘 주변에서 커플이 많이 출몰하는 것을 본 민솔이는 마음이 많이 심란하다. 민솔이는 이 문제를 해결하기 위해 정보를 매우 잘하는 '갓' 승원이를 찾아갔다.</p>
+<p>승원이는 잠시 생각해 본 후, 학교의 모든 사람에 대해 그 사람이 좋아하는 사람의 수와 그 사람을 좋아하는 사람의 수의 차가 1 이하가 된다면 모든 커플을 깨트릴 수 있다는 것을 알아내었다. 다시 말해, 각 사람을 그래프의 노드로 보고, 'A가 B를 좋아한다'라는 것을 A에서 B를 가리키는 방향성 간선(즉, A -&gt; B)으로 생각했을 때, 각 노드에 대해 <strong>|(그 노드로 들어오는 간선의 수) - (그 노드에서 나가는 간선의 수)|가 1 이하</strong>가 되면 된다는 것이다.</p>
+<p>승원이는 '갓'이기 때문에, 학교 내에서 서로 알고 있는 학생의 쌍의 정보에 대해 모두 알고 있다. 그리고 승원이는 임의의 서로 아는 두 학생 A, B에 대해, A가 B를 좋아하거나, B가 A를 좋아하게 만들 수 있다. 즉, 어떤 무방향성 그래프가 주어지면, 승원이는 어떤 (s, e)를 잇는 간선에 대해 s -&gt; e 또는 e -&gt; s의 방향성 간선을 만들 수 있다는 것이다.</p>
+<p>민솔이가 위의 조건을 만족하는 간선 방향 조합을 어떻게 생성하면 되는지 물어보려는 순간, 승원이는 "난 Persistent Segment Tree를 짜러 가야 해서... 그럼 이만!" 이라는 이상한 말과 함께 학생들 간의 관계 정보만을 남기고 떠나가버렸다.</p>
+<p>어찌할 지 몰라 잉잉 울고 있는 민솔이를 도와 커플을 깨트릴 수 있는 간선 방향 조합을 찾아 승원이에게 알려주자!</p></section>
+<section data-kind="input"><p>첫째 줄에는 공백으로 구분된 정수 N과 M이 주어진다(1 ≤ N ≤ 1000, 1 ≤ M ≤ 100000). N은 학생의 수, M은 두 학생이 서로 아는 관계의 수를 나타낸다.</p>
+<p>다음 M개의 줄에는 각 줄별로 공백으로 구분된 정수 A, B가 주어진다(1 ≤ A, B ≤ N). 이는 A번 학생과 B번 학생이 서로 알고 있음을 나타낸다. (A, B)의 쌍은 중복해서 들어오지 않는다.</p></section>
+<section data-kind="output"><p>만약 문제의 조건을 만족하도록 각 간선의 방향을 설정하는 것이 가능하다면 첫 번째 줄에 "Yes"를 출력하고, (따옴표 제외) 이후의 M개 줄에 각각 정수 A, B를 출력한다. 이는 A가 B를 좋아한다(즉, A -&gt; B로 방향을 설정했다)라는 의미이다. 조건을 만족하도록 간선의 방향을 설정하는 방법이 여러 가지라면 그 중 아무 방법이나 출력하면 된다.</p>
+<p>만약 문제의 조건을 만족하도록 간선의 방향을 설정하는 것이 불가능하면 첫 번째 줄에 "No"를 출력한다. (따옴표 제외)</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ N ≤ 1000</li>
+<li>1 ≤ M ≤ 100000</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 7
+1 2
+1 3
+4 1
+1 5
+3 2
+4 5
+3 5
+</pre>
+<pre data-kind="sample-output">Yes
+1 2
+3 1
+4 1
+1 5
+2 3
+5 4
+3 5
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>예제에서는 5명의 학생과 7개의 서로 아는 관계가 있다. 예제 출력과 같이 간선 방향을 설정하고 나면, 1, 2, 4번 학생은 자신이 좋아하는 학생 수와 자신을 좋아하는 학생 수가 같으며, 3번 학생은 자신이 좋아하는 학생 수가 자신을 좋아하는 학생 수보다 1 많으며, 5번 학생은 자신을 좋아하는 학생 수가 자신이 좋아하는 학생 수보다 1 많게 되어 문제의 조건을 만족한다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2010 &gt; Group A (Seniors) 1번</p><ul><li>문제를 번역한 사람: kdh9949</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Like</h1>
+<section data-kind="description"><p>Have you noticed, that if we remove the letter ‘k’ from the word “like” and make all cyclic rotations, one of them will be “eli”? This could become a great task, however in this one you will deal neither with words, nor with cyclic rotations.</p>
+<p>Elly is facing a big problem. Recently she was accused (not without a reason) that all boys in her class like her (while not paying any attention to the other girls), and she, on the other hand, is not paying any attention to the boys. This accusation was made mostly because some of her schoolmates were jealous that she is much more liked than she likes the others. Elly, on the other hand, is against relationships – that is also the reason why she ignores the boys in her class. Something more – she would be happy if there are as few as possible couples around her.</p>
+<p>In order to avoid future conflicts, she decided to make sure that for every person in the school the following holds: the number of people he likes differs from the number of people that like him by no more than 1. Put in a more human language, if we imagine that each person is a node in a graph and the fact that A likes B as directed edge from A to B in the graph, then she wants the number of incoming edges to differ from the number of outgoing edges by no more than 1.</p>
+<p>She has decided to use her charm and diplomacy (also known as deceit and manipulation) in order to achieve this. Elleonora knows all pairs of people in the school that know each-other (which we can assume is an undirected edge in the graph). She can make any pair of acquaintances change their relationship, so that one of them starts liking the other or viceversa, but not both at the same time (don’t forget that she is against having couples in the school). She wants to execute her evil plan by “directing” all edges in the graph – i.e. each acquaintanceship to become a one-way crush.</p>
+<p>You decide to check if she can do that – and if she can to show one of the possible directions of the edges. </p></section>
+<section data-kind="input"><p>On the first line of the standard input will be given two space separated integers N and M – the number of people in the school and the number of acquaintances, respectively. On each of the following M lines will be given a pair of space separated numbers P<sub>1</sub> and P<sub>2</sub>, where 1 ≤ P<sub>1</sub>, P<sub>2</sub> ≤ N, meaning that the students P<sub>1</sub> and P<sub>2</sub> know each-other. Each acquaintance will be given exactly once in the input. All numbers in the input will be positive integers.</p></section>
+<section data-kind="output"><p>On the first line of the standard output print “Yes” if such direction of the edges is possible, or “No” otherwise (quotes for clarity only). If the answer is “Yes” on each of the next M lines print a pair of space separated integers P<sub>1</sub> P<sub>2</sub>, meaning that P<sub>1</sub> likes P<sub>2</sub>.</p>
+<p>If there exist more than one such way to direct the edges, print any of them. </p></section>
+<section data-kind="hint"><p>There are 5 students and 7 acquaintances between them. After directing the edges in the graph, each student is liked by and likes equal amount of people, except 5, who is liked by one more person, and 3, who likes one more person. </p></section>
+</section>
+</article>

@@ -1,0 +1,64 @@
+<article data-problem-id="9144" data-locale="en">
+<h1 data-kind="title">9144. Gnome</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Jednou z nejméně příjemných věcí v životě policisty během občanských nepokojů je čekání. Představte si několik hodin strávených v dešti čekáním na to, kterým směrem se pohne rozlícený dav. Svým způsobem je to horší než v čekárně u zubaře, kde obvykle alespoň neprší. Proto vedení Policie rozhodlo, že všechny policisty vybaví vodovzdorným herním automatem, který bude simulovat jednu z variant legendární hry Gnome, tzv. <em>Same-Gnome</em>.</p>
+<p>Vaším úkolem je napsat simulátor stejnojmenné hry, který by byl dostatečně jednoduchý, aby mohl být implementován v přenosné verzi počítače PMD-85 (takzvaný <em>PMD-Pilot</em>). Pravidla jsou poměrně jednoduchá. Hrací pole se skládá z N x M políček, na každém políčku je umístěn právě jeden kámen určité barvy. Cílem hry je odstranit co nejvíce kamenů a především získat přitom co nejvíce bodů. Pravidla pro odstraňování kamenů jsou následující:</p>
+<ul>
+<li>Lze odstranit pouze takový kámen, který sousedí s alespoň jedním kamenem stejné barvy (sousední kameny jsou nahoře, dole, vlevo a vpravo, ale ne šikmo).</li>
+<li>Při odstranění kamene je současně odstraněna celá souvislá oblast sousedních kamenů stejné barvy.</li>
+<li>Hrací pole se nachází v gravitačním poli, tzn. po odstranění kamenů propadnou výše umístěné kameny dolů, takže zaplní vzniklý prázdný prostor.</li>
+<li>Pokud po odstranění kamenů a případném propadnutí výše položených kamenů vzniknou prázdné sloupce, jsou sloupce napravo posunuty doleva tak, aby prazdné sloupce zanikly.</li>
+<li>Jestliže je v rámci jednoho tahu odstraněno K kamenů, získá hráč (K-2)<sup>2</sup> bodů.</li>
+<li>Pokud jsou během hry odstraněny popsaným způsobem všechny kameny, získá hráč dodatečnou prémii ve výši 1000 bodů.</li>
+</ul></section>
+<section data-kind="input"><p>První řádek vstupního souboru obsahuje celé kladné číslo Z, za kterým následuje postupně Zzadání. Každé zadání začíná řádkem obsahujícím dvě celá čísla C a R (1 &lt;= R&lt;150, 1 &lt;=C&lt;300) oddělená mezerou, která udávají počet sloupců a řádků hracího pole. Poté následujeR řádků popisujících postupně řádky hracího pole shora dolů. Na každém z těchto řádků je právě C písmen velké abecedy, tedy znaků od <code>A</code> do <code>Z</code>, které udávají různé barvy kamenů na daném řádku postupně zleva doprava.</p>
+<p>Za popisem hracího pole následuje seznam tahů, které hráč provedl, tedy souřadnice kamenů, které mají být odstraněny. Nejprve je na samostatném řádku uveden počet tahů M. Poté následuje M řádků, z nichž každý obsahuje dvě celá čísla I a J oddělená mezerou. I (1 &lt;= I&lt;= C) určuje číslo sloupce vybraného kamene zleva počínaje od jedné, J (1 &lt;= J &lt;= R) číslo řádku zespoda počínaje také od jedné.</p></section>
+<section data-kind="output"><p>Vaším úkolem je simulovat celou hru a odstraňovat souvislé oblasti kamenů stejné barvy podle sekvence zadané na vstupu. Pokud na dané pozici není žádný kámen nebo pokud nelze vybraný kámen odstranit, tah ignorujte a pokračujte dalším v řadě. Pro každé zadání musí program vypsat tento text: </p>
+<pre>
+"<code>Game over! 
+Score dosazene v teto hre je </code>S<code> bodu. 
+Byli bychom radi, kdybyste si zahrali jeste jednou. 
+Prejete si hrat znovu? 
+Prijemnou zabavu Vam preje firma ACMTENDO.</code>", </pre>
+<p>kde S je počet bodů získaný podle uvedených pravidel. Každá věta je na samostatném řádku.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3 2
+GZZ
+ZZG
+2
+2 1
+2 1
+6 3
+ABABAB
+BABABA
+ABABAA
+11
+6 1
+5 1
+4 1
+3 1
+2 1
+1 1
+2 1
+3 1
+4 1
+5 1
+6 1
+</pre>
+<pre data-kind="sample-output">Game over!
+Score dosazene v teto hre je 1004 bodu.
+Byli bychom radi, kdybyste si zahrali jeste jednou.
+Prejete si hrat znovu?
+Prijemnou zabavu Vam preje firma ACMTENDO.
+Game over!
+Score dosazene v teto hre je 5 bodu.
+Byli bychom radi, kdybyste si zahrali jeste jednou.
+Prejete si hrat znovu?
+Prijemnou zabavu Vam preje firma ACMTENDO.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2000 G번</p></section>
+</article>

@@ -1,0 +1,32 @@
+<article data-problem-id="26840" data-locale="pl">
+<h1 data-kind="title">26840. Podzielność</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Ostatnio na lekcji informatyki Bajtuś uczył się o pozycyjnych systemach liczbowych. Dowiedział się m.in., że ludzie najczęściej korzystają z naturalnego dla nich dziesiątkowego systemu liczbowego, a komputery zapisują liczby w systemie dwójkowym. Jednak dowolna liczba naturalna B większa od 1 może stać się podstawą systemu liczbowego. W takim systemie dysponujemy cyframi 0, 1, 2, . . . , B−2, B−1, a k-cyfrowy zapis złożony z kolejnych cyfr c<sub>k−1</sub>c<sub>k−2</sub> . . . c<sub>2</sub>c<sub>1</sub>c<sub>0</sub> oznacza liczbę</p>
+<p>c<sub>k−1</sub> · B<sup>k−1</sup> + c<sub>k−2</sub> · B<sup>k−2</sup> + . . . + c<sub>2</sub> · B<sup>2</sup> + c<sub>1</sub> · B + c<sub>0</sub>.</p>
+<p>Przykładowo, w trójkowym systemie pozycyjnym zapis 201 oznacza liczbę 2 · 3<sup>2</sup> + 0 · 3 + 1, czyli 19 w systemie dziesiętnym (w skrócie możemy to zapisać jako 201<sub>3</sub> = 19<sub>10</sub>).</p>
+<p>Bajtuś wybrał pewną liczbę B jako podstawę systemu liczbowego i napisał na karteczkach wszystkie możliwe cyfry w tym systemie, niektóre być może wielokrotnie: dla i = 0, 1, . . . , B −1 ma on ai karteczek z cyfrą i. Chciałby ułożyć z nich jak największą liczbę podzielną przez B − 1. Napisz program, który mu w tym pomoże. Szukana liczba może być bardzo duża, jednak Bajtusiowi wystarczy, że podasz tylko niektóre jej cyfry. Przyjmujemy, że zapis liczby dodatniej nie może zaczynać się od zer wiodących, a jedyny zapis zera to 0.</p>
+<p>Uwaga: Zakładamy, że w przypadku systemów pozycyjnych o podstawie większej niż 10, cyfry w zapisie liczby są rozdzielone np. odstępami, dzięki czemu nie ma problemu z podziałem liczby na poszczególne cyfry.</p></section>
+<section data-kind="input"><p>W pierwszym wierszu standardowego wejścia znajdują się dwie liczby całkowite B oraz q (B ≥ 2, q ≥ 1) oddzielone pojedynczym odstępem, oznaczające podstawę systemu liczbowego i liczbę pytań o cyfry szukanej przez Bajtusia liczby.</p>
+<p>Drugi wiersz zawiera ciąg B liczb całkowitych a<sub>0</sub>, a<sub>1</sub>, . . . , a<sub>B−1</sub> (a<sub>i</sub> ≥ 1) pooddzielanych pojedynczymi odstępami, oznaczających liczby karteczek z kolejnymi cyframi, które są w posiadaniu Bajtusia.</p>
+<p>Następne q wierszy zawiera pytania: i-ty z tych wierszy zawiera jedną liczbę całkowitą k<sub>i</sub> (0 ≤ k<sub>i</sub> ≤ 10<sup>18</sup>).</p></section>
+<section data-kind="output"><p>Na standardowe wyjście należy wypisać dokładnie q wierszy; i-ty z nich musi zawierać k<sub>i</sub>-tą cyfrę największej liczby w systemie o podstawie B podzielnej przez B − 1, którą może ułożyć Bajtuś, wykorzystując posiadane karteczki. Cyfry numerujemy według wzoru podanego powyżej: od prawej strony (czyli od najmniej znaczących cyfr) i począwszy od 0. Jeśli szukana liczba ma mniej niż k<sub>i</sub> cyfr, w i-tym wierszu należy wypisać −1.</p></section>
+<section data-kind="constraint"><ul>
+<li>B, a<sub>i</sub> ≤ 1 000 000, q ≤ 100 000</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+1 1 1
+0
+1
+2
+</pre>
+<pre data-kind="sample-output">0
+2
+-1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Wyjaśnienie do przykładu: Mając po jednej cyfrze 0, 1 i 2 w trójkowym systemie liczbowym, Bajtuś może ułożyć liczby 0<sub>3</sub> = 0<sub>10</sub>, 1<sub>3</sub> = 1<sub>10</sub>, 2<sub>3</sub> = 2<sub>10</sub>, 10<sub>3</sub> = 3<sub>10</sub>, 12<sub>3</sub> = 5<sub>10</sub>, 20<sub>3</sub> = 6<sub>10</sub>, 21<sub>3</sub> = 7<sub>10</sub>, 102<sub>3</sub> = 11<sub>10</sub>, 120<sub>3</sub> = 15<sub>10</sub>, 201<sub>3</sub> = 19<sub>10</sub> oraz 210<sub>3</sub> = 21<sub>10</sub>. Przez 2 podzielne są jedynie 0<sub>3</sub>, 2<sub>3</sub> oraz 20<sub>3</sub>, zatem szukana liczba to 20<sub>3</sub>.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 2016/2017 &gt; Stage 1 2번</p></section>
+</article>

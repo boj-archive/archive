@@ -1,0 +1,51 @@
+<article data-problem-id="4084" data-locale="ko">
+<h1 data-kind="title">4084. Viva la Diferencia</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>네 개의 양의 정수 a, b, c, d가 있을 때, 아래와 같이 차이를 계산할 수 있다.</p>
+<p>|a-b| |b-c| |c-d| |d-a|</p>
+<p>이렇게 나온 네 개의 수를 이용해서 다시 또 차이를 계산할 수 있다. 이 작업을 모든 네 개의 정수가 같아질 때까지 반복한다.</p>
+<p>예를 들어, 1, 3, 5, 9로 시작했을 때를 생각해보자.</p>
+<p>1 3 5 9</p>
+<p>2 2 4 8 <strong>(1)</strong></p>
+<p>0 2 4 6 <strong>(2)</strong></p>
+<p>2 2 2 6 <strong>(3)</strong></p>
+<p>0 0 4 4 <strong>(4)</strong></p>
+<p>0 4 0 4 <strong>(5)</strong></p>
+<p>4 4 4 4 <strong>(6)</strong></p>
+<p>위의 경우에서 수열은 6번 만에 수렴한다. a, b, c, d가 주어졌을 때, 이 수열이 얼마나 빨리 수렴하는지 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 한 줄로 이루어져 있고, a, b, c, d가 순서대로 주어진다. 입력의 마지막 줄에는 0이 4개 주어진다. (1 ≤ a,b,c,d ≤ 2,000,000,000)</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 수열이 몇 번 만에 수렴하는지 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 3 5 9
+4 3 2 1
+1 1 1 1
+0 0 0 0
+</pre>
+<pre data-kind="sample-output">6
+4
+0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>만약 네 정수가 2<sup>n</sup>보다 작다면, 3*n번 이내에 수렴한다.</p>
+<p></p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Southeast USA Regional &gt; 2011 Southeast USA Regional Programming Contest D번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: kgj291</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Vive la Difference!</h1>
+<section data-kind="description"><p>Take any four positive integers: a, b, c, d. Form four more, like this: </p>
+<p>|a-b| |b-c| |c-d| |d-a|</p>
+<p>That is, take the absolute value of the differences of a with b, b with c, c with d, and d with a. (Note that a zero could crop up, but they’ll all still be non-negative.) Then, do it again with these four new numbers. And then again. And again. Eventually, all four integers will be the same. For example, start with 1,3,5,9:</p>
+<p>1 3 5 9 <br/>
+2 2 4 8 (1)<br/>
+0 2 4 6 (2)<br/>
+2 2 2 6 (3)<br/>
+0 0 4 4 (4)<br/>
+0 4 0 4 (5)<br/>
+4 4 4 4 (6)</p>
+<p>In this case, the sequence converged in 6 steps. It turns out that in all cases, thesequence converges very quickly. In fact, it can be shown that if all four integers are less than 2n, then it will take no more than 3*n steps to converge!</p>
+<p>Given a, b, c and d, figure out just how quickly the sequence converges.</p></section>
+<section data-kind="input"><p>There will be several test cases in the input. Each test case consists of four positive integers on a single line (1 ≤ a,b,c,d ≤ 2,000,000,000), with single spaces for separation. The input will end with a line with four 0s.</p></section>
+<section data-kind="output"><p>For each test case, output a single integer on its own line, indicating the number of steps until convergence. Output no extra spaces, and do not separate answers with blank lines.</p></section>
+</section>
+</article>

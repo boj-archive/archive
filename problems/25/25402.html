@@ -1,0 +1,68 @@
+<article data-problem-id="25402" data-locale="ko">
+<h1 data-kind="title">25402. 트리와 쿼리</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s" data-extra="추가 시간 없음"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>$1$부터 $N$까지 $N$개의 정점으로 이루어진 트리가 있다. $i$번째 간선은 서로 다른 두 정점 $A_i$, $B_i$를 잇는다. ($1 ≤ i ≤ N - 1$)</p>
+<p>$N$개의 정점 중 몇 개를 골라, 그 고른 정점들을 $S = \{s_1, s_2, \dots , s_K\}$라고 하자. 또한, $s_i = v$를 만족하는 $i$ ($1 ≤ i ≤ K$)가 존재할 때, 정점 $v$가 $S$에 속한다고 부르자.</p>
+<p>$S$에 속하는 서로 다른 두 정점 $u$, $v$에 대하여, $S$에 속하는 정점만을 이용하여 트리 위에서 $u$, $v$ 사이를 오갈 수 있다면, “$u$와 $v$는 $S$ 위에서 연결되어 있다”고 하자.</p>
+<p>예를 들어, 아래와 같은 트리를 생각하자. ($N = 7$)</p>
+<p><img alt="" src="./assets/25402/bff142d7-d5f1-46bb-8111-cd8db224715e"/></p>
+<p>만일, $K = 6$, $S = \{1, 2, 3, 4, 5, 6\}$라면, “$1$과 $2$”, “$3$과 $5$”, “$4$와 $6$”은 각각 서로 $S$ 위에서 연결되어 있다. 그러나, “$1$과 $6$”, “$2$와 $7$”은 각각 서로 $S$ 위에서 연결되어 있지 않다.</p>
+<p>다음 조건을 모두 만족하는 정점쌍 $(u, v)$의 개수를 $S$의 연결 강도라고 하자.</p>
+<ol>
+<li>$u$와 $v$는 서로 다른 두 정점.</li>
+<li>$1 ≤ u &lt; v ≤ N$.</li>
+<li>$u$와 $v$는 $S$ 위에서 연결되어 있다.</li>
+</ol>
+<p>고른 정점들 $S$가 주어질 때, $S$의 연결 강도를 계산하는 프로그램을 작성하라. 여러분은 이러한 질의 $Q$개에 대하여 모두 답해야 한다.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 정수 $N$이 주어진다.</p>
+<p>다음 ($N - 1$)개의 줄에 각 간선에 대한 정보가 주어진다. 이 중 $i$ ($1 ≤ i ≤ N - 1$)번째 줄에는 두 정수 $A_i$, $B_i$가 주어진다.</p>
+<p>다음 줄에 정수 $Q$가 주어진다.</p>
+<p>다음 $Q$개의 줄에 각 질의에 대한 정보가 주어진다. 이 중 $i$ ($1 ≤ i ≤ Q$)번째 줄은 $i$번째 질의를 나타내며, 정수 $K$와 $K$개의 정수 $s_1, \dots , s_K$가 차례대로 주어진다.</p></section>
+<section data-kind="output"><p>첫 번째 줄부터 $Q$개의 줄에 걸쳐, 각 질의에 대한 답을 출력한다. 이 중 $i$ ($1 ≤ i ≤ Q$)번째 줄에는 $i$번째 질의에서 주어진 $S$에 대하여, $S$의 연결 강도를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+1 2
+1 3
+1 5
+2 7
+4 6
+4 7
+6
+1 1
+2 1 2
+4 1 2 3 4
+5 1 2 4 6 7
+6 1 2 3 4 5 6
+7 1 2 3 4 5 6 7
+</pre>
+<pre data-kind="sample-output">0
+1
+3
+10
+7
+21
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; 한국정보올림피아드 &gt; KOI 2022 2차대회 &gt; 초등부 3번</p><p>Olympiad &gt; 한국정보올림피아드 &gt; KOI 2022 2차대회 &gt; 중등부 2번</p><p>Olympiad &gt; 한국정보올림피아드 &gt; KOI 2022 2차대회 &gt; 고등부 1번</p><p>Camp &gt; Petrozavodsk Programming Camp &gt; Winter 2023 &gt; Day 4: KAIST+KOI Contest, Grand Prix of Korea B번</p><ul><li>문제를 만든 사람: koosaga, yclock</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Query on a Tree</h1>
+<section data-kind="description"><p>You are given a tree where vertices are labeled with integers $1, 2, \ldots, N$. </p>
+<p>For a subset of vertices $S \subseteq \{1, 2, \ldots, N\}$, we say two vertices $(u, v)$ are <em>connected under</em> $S$ if there exists a path that only passes through the vertices in $S$. Note that this includes endpoints of the path, so $u, v \in S$ should hold.</p>
+<p>For example, consider the following tree and the set $S = \{1, 2, 3, 4, 5, 6\}$.</p>
+<p><img alt="" src="./assets/25402/993cee42-7629-422d-9351-04cbe8d39c7d"/></p>
+<p>In this case, $(1, 2)$, $(3, 5)$ and $(4, 6)$ are connected under $S$, while $(1, 6)$ and $(2, 7)$ are not connected under~$S$.</p>
+<p>Let $\mathit{strength}(S)$ be the number of pairs of vertices $(u, v)$ such that $u \neq v$ and $(u, v)$ are connected under $S$. You are given $Q$ queries, where each query contains a set $S$. For each query, you should compute the quantity $\mathit{strength}(S)$.</p></section>
+<section data-kind="input"><p>The first line contains a single integer $N$, the number of vertices ($2 \le N \le 250\,000$).</p>
+<p>Each of the next $N - 1$ lines contains two space-separated integers $a$ and $b$: the vertices connected by an edge ($1 \le a, b \le N$). Together, the edges form a tree.</p>
+<p>The next line contains a single integer $Q$, the number of queries ($1 \le Q \le 100\,000$).</p>
+<p>Each of the next $Q$ lines contains a query, denoted by space-separated integers. A query starts with an integer $K$, the size of the set ($1 \le K \le N$). It is followed by $K$ distinct integers from $1$ to $N$ in arbitrary order: the vertices of set $S$.</p>
+<p>The sum of $K$ in each test case is at most $1\,000\,000$.</p></section>
+<section data-kind="output"><p>For each of the $Q$ queries, print a single line with the integer $\mathit{strength}(S)$ as defined above.</p></section>
+</section>
+</article>

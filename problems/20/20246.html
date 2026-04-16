@@ -1,0 +1,143 @@
+<article data-problem-id="20246" data-locale="en">
+<h1 data-kind="title">20246. Pac-Man</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Pac-Man is a maze-chase video game developed in 1980s. The player controls the character “Pac-Man” to eat dots in a maze while avoiding enemy characters “ghosts.” All characters may move in four directions: up, down, left, right. The game ends when one of the following two conditions is met:</p>
+<ol>
+<li>Pac-Man eats all dots in the maze. In this case, the player wins.</li>
+<li>A ghost catches Pac-Man. In this case, the player loses.</li>
+</ol>
+<p><img alt="" src="./assets/20246/3ec722b1-41bc-4302-9722-a2472c177303"/></p>
+<p>Figure 1: Pac-Man gameplay (image from Wikipedia)</p>
+<p>Adam is learning how to create games with modern programming tools. To practice the skills, he tries to reproduce the Pac-Man game with some modification. In Adam’s game, the playable character is a “ghost,” and the enemy character is “Pac-Man.” Since he changes the roles of the ghost and Pac-Man, he also changes the ending conditions of the game.</p>
+<ol>
+<li>Pac-Man eats all dots in the maze. In this case, the player loses.</li>
+<li>The ghost controlled by the player catches Pac-Man. In this case, the player wins.</li>
+</ol>
+<p>Adam has almost developed the first full functioning version of his game. He wants to test his game and creates a simple stage for testing. The maze of the stage is based on a 10-by-10 grid. We label the cell at the intersection of row r and column c with (r, c). In this problem, rows and columns are numbered from 0 to 9. Each grid cell contains exact one dot. The exterior boundary of the grid are walls. No characters may move to the area outside of the grid. Inside the grid, there are no walls or obstacles. All characters may move freely from a cell to any cell adjacent to it. Note that two grid cells (r<sub>1</sub>, c<sub>1</sub>) and (r<sub>2</sub>, c<sub>2</sub>) are adjacent to each other if and only if |r<sub>1</sub> − r<sub>2</sub>| + |c<sub>1</sub> − c<sub>2</sub>| = 1.</p>
+<p>Adam has to prepare the movements of Pac-Man for the testing. He needs a set of Pac-Man’s trajectories with diversity, but any trajectory must satisfy the following requirements.</p>
+<ul>
+<li>Pac-Man eats all dots in the maze if it follows the trajectory.</li>
+<li>Pac-Man moves at most 10000 steps.</li>
+</ul>
+<p>Adam needs your help to generate a trajectory starting at cell (x, y). Please write a program to generate a trajectory of Pac-Man satisfying all requirements above and starting at cell (x, y).</p></section>
+<section data-kind="input"><p>The input has exactly one line which consists of two space-separated integers x and y. You are asked to generate a trajectory starting at cell (x, y).</p></section>
+<section data-kind="output"><p>You must output a requested trajectory in the following format: The trajectory is represented by m + 1 lines where m is the number of steps of the trajectory. The i-th line contains two integers r<sub>i</sub> and c<sub>i</sub> separated by exactly one space. The trajectory starts at the cell (r<sub>1</sub>, c<sub>1</sub>), and Pac-Man will be in cell (r<sub>i</sub>, c<sub>i</sub>) after moving i − 1 steps along the trajectory for 1 &lt; i ≤ m + 1.</p>
+<p>If there are multiple solutions, then you may output any of them.</p></section>
+<section data-kind="constraint"><ul>
+<li>m ≤ 10000</li>
+<li>x, y, r<sub>i</sub>, c<sub>i</sub> ∈ {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} for all i ∈ {1, 2, . . . , m + 1}.</li>
+<li>Cells (r<sub>i</sub>, c<sub>i</sub>) and (r<sub>i+1</sub>, c<sub>i+1</sub>) are adjacent to each other for all i ∈ {1, 2, . . . , m}.</li>
+<li>{(r<sub>1</sub>, c<sub>1</sub>)} ∪ {(r<sub>2</sub>, c<sub>2</sub>)} ∪ · · · ∪ {(r<sub>m+1</sub>, c<sub>m+1</sub>)} = {(r, c) : r ∈ {0, 1, . . . , 9}, c ∈ {0, 1, . . . , 9}}</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">0 0
+</pre>
+<pre data-kind="sample-output">0 0
+0 1
+0 2
+0 3
+0 4
+0 5
+0 6
+0 7
+0 8
+0 9
+1 9
+1 8
+1 7
+1 6
+1 5
+1 4
+1 3
+1 2
+1 1
+1 0
+2 0
+2 1
+2 2
+2 3
+2 4
+2 5
+2 6
+2 7
+2 8
+2 9
+3 9
+3 8
+3 7
+3 6
+3 5
+3 4
+3 3
+3 2
+3 1
+3 0
+4 0
+4 1
+4 2
+4 3
+4 4
+4 5
+4 6
+4 7
+4 8
+4 9
+5 9
+5 8
+5 7
+5 6
+5 5
+5 4
+5 3
+5 2
+5 1
+5 0
+6 0
+6 1
+6 2
+6 3
+6 4
+6 5
+6 6
+6 7
+6 8
+6 9
+7 9
+7 8
+7 7
+7 6
+7 5
+7 4
+7 3
+7 2
+7 1
+7 0
+8 0
+8 1
+8 2
+8 3
+8 4
+8 5
+8 6
+8 7
+8 8
+8 9
+9 9
+9 8
+9 7
+9 6
+9 5
+9 4
+9 3
+9 2
+9 1
+9 0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Taiwan &gt; Taiwan Online Programming Contest &gt; TOPC 2020 A번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

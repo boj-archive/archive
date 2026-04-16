@@ -1,0 +1,60 @@
+<article data-problem-id="22297" data-locale="en">
+<h1 data-kind="title">22297. Map Puzzle</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You must write a solver for a puzzle that depicts a map. Each tile is square with edges corresponding to markings on a map. There are six different possible edge types: Road (<code>R</code>), City (<code>C</code>), Farm (<code>F</code>), Stream (<code>S</code>), Lake (<code>L</code>), and Boulders (<code>B</code>). Tiles will fit in a grid of rows and columns where adjacent edges must match. Tile edges on the outer edge of the grid are not adjacent to any other tile edge, i.e. no wrap around.</p></section>
+<section data-kind="input"><p>The first line of input will contain the number of test cases, <code>T</code> (<code>1 ≤ T ≤ 50</code>).</p>
+<p>The first line of each test case will contain the number of rows and columns <code>R C</code> in a grid, (<code>1 ≤ R, C ≤ 50</code>).</p>
+<p>The next <code>R * C</code> lines will each contain a puzzle tile, represented as 4 characters indicating the North, East, South, and West sides.</p>
+<p>The first tile read in for each puzzle is the starter tile. It is fixed, i.e. it cannot be rotated, and will be placed in the first row and first column of the grid. Subsequent tiles can be placed in any other location in the puzzle grid and can be rotated as necessary to find a proper fit.</p></section>
+<section data-kind="output"><p>Output consists of the completed puzzle, <code>R * 5</code> lines each with <code>C * 5</code> characters. Each <code>5x5</code> square represents a tile and looks like the following:</p>
+<pre>
++---+
+| F |
+|L R|
+| B |
++---+
+</pre>
+<p>Each puzzle is guaranteed to have a single solution.</p>
+<p>Test cases will be separated by a single blank line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+2 3
+FRCR
+CLLB
+FFSB
+FLRB
+LRLC
+FRSF
+2 2
+CCBC
+CSRB
+SLFF
+LCRR
+</pre>
+<pre data-kind="sample-output">+---++---++---+
+| F || B || R |
+|R R||R F||F S|
+| C || L || F |
++---++---++---+
++---++---++---+
+| C || L || F |
+|L L||L B||B F|
+| R || C || S |
++---++---++---+
+
++---++---+
+| C || R |
+|C C||C R|
+| B || L |
++---++---+
++---++---+
+| B || L |
+|B S||S F|
+| R || F |
++---++---+
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2014 South Central USA Regional Programming Contest 1번</p></section>
+</article>

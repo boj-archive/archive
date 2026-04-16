@@ -1,0 +1,84 @@
+<article data-problem-id="9135" data-locale="en">
+<h1 data-kind="title">9135. Směrnice</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Rekonstrukce malostranské budovy Matematicko-fyzikální fakulty si vyžádá značné množství finančních prostředků. Jen financování programátorů, kteří pracují na zefektivnění práce dělníků, si vyžádá nemalé peníze na bagety, Coca-colu a personál, který dohlíží na udržování základních životních funkcí těchto pracovníků. Raději zde ani nebudeme zmiňovat náklady na platy skupiny kontrolující efektivitu práce programátorů. Proto byla vydána směrnice děkana SM2001/364 o kontrole pohybu finančních prostředků. Tato směrnice například určuje, který pracovník má oprávnění uvolnit peníze na maltu, který na cihly a který na okna. Směrnice dále přísně nařizuje archivaci a střežení veškerých údajů o výdajích fakulty, specifikuje způsob zápisu jednotlivých nabídek od dodavatelů a postup, jak pro potřeby fakulty vybírat dodavatele a případně i jejich subdodavatele.</p>
+<p>Pro ilustraci si představme, že fakulta dostala nabídky od padesáti firem. Každá firma potřebuje pro výrobu svého produktu (případně svých produktů) nějaké suroviny, které jí mohou dodat některé jiné firmy. Přirozeně cena výsledných produktů závisí na cenách surovin, ze kterých je produkt vyráběn. Nyní je fakulta postavena před problém, jak získat některé suroviny co nejlevněji.</p>
+<p>Kromě problémů spojených s rekonstrukcí budovy je také potřeba řešit financování běžného chodu fakulty. Každá katedra získává kromě prostředků z celofakultního rozpočtu také prostředky z grantů, od sponzorů apod. Tyto peníze pak katedry utrácejí mimo jiné za nákup nového hardwaru a softwaru. Celý systém financování je tedy potřeba zpřehlednit, a proto bylo rozhodnuto vytvořit jednotný fakultní finanční software pod vedením komise, která byla pro tento účel jmenována děkanem.</p>
+<p>Když byl tento problém předložen analytikům placeným fakultou, tito se zděsili a odmítli úlohu jako neřešitelnou. Proto se nadřízená komise rozhodla, že od implementace této části nařízení zatím upustí a nechá naimplementovat alespoň část směrnice upravující správu fakultních kont.</p>
+<p>Směrnice říká, že veškeré operace s konty musí projít přes speciální fakultní program, který všechny informace zaznamená a odhalí případné nesrovnalosti. Naimplementovat tento program je právě úkol pro vás.</p></section>
+<section data-kind="input"><p>Program na vstupu dostane několik řádků. Na každém řádku je zapsána jedna operace v bance. Operace mohou být následující:</p>
+<ul>
+<li><code>ZALOZ</code> <em>účet</em></li>
+<li><code>ULOZ</code> <em>účet částka</em></li>
+<li><code>VYBER</code> <em>účet částka</em></li>
+<li><code>PREVED</code> <em>účet1 účet2 částka</em></li>
+<li><code>STATISTIKA</code></li>
+<li><code>LIST</code></li>
+<li><code>RESET</code></li>
+</ul>
+<p><em>účet</em> je desetimístné číslo účtu. <em>částka</em> je číslo s právě dvěma místy za desetinnou tečkou. V jednom okamžiku má fakulta v bance nejvýše 10 000 účtů.</p>
+<p>Operace <code>ZALOZ</code> vytvoří nový účet s číslem <em>účet</em>.</p>
+<p>Operace <code>ULOZ</code> uloží na účet <em>účet</em> částku <em>částka</em>.</p>
+<p>Operace <code>VYBER</code> vybere z účtu <em>účet</em> částku <em>částka</em>.</p>
+<p>Operace <code>PREVED</code> převede částku <em>částka</em> z účtu <em>účet1</em> na účet <em>účet2</em>.</p>
+<p>Operace <code>STATISTIKA</code> a <code>LIST</code> pouze vypíší informace o účtech v bance.</p>
+<p>Operace <code>RESET</code> zruší všechny existující účty a uvede systém do počátečního stavu.</p></section>
+<section data-kind="output"><p>Na výstup má operace <code>ZALOZ</code> vypsat řádek "<code>Ucet účet vytvoren.</code>". Pokud účet <em>účet</em> již existuje, má se na výstup vypsat text "<code>Ucet účet uz existuje.</code>".</p>
+<p>Operace <code>ULOZ</code> má vypsat řádek "<code>Ulozeno částka na ucet účet.</code>". Pokud účet <em>účet</em>neexistuje, má se vypsat "<code>Ucet účet neexistuje.</code>".</p>
+<p>Operace <code>VYBER</code> má vypsat řádek "<code>Vybrano částka z uctu účet.</code>". Pokud účet neexistuje, má se vypsat "<code>Ucet účet neexistuje.</code>". Pokud na účtu není dostatek peněz, má se vypsat text "<code>Nedostatek penez.</code>".</p>
+<p>Operace <code>PREVED</code> má vypsat "<code>Prevedeno částka z uctu účet1 na ucet účet2.</code>", pokud je vše vpořádku. Pokud neexistuje účet <em>účet1</em>, je třeba vypsat řádek s textem "<code>Ucet účet1 neexistuje.</code>". Pokud existuje <em>účet1</em>, ale není na něm dost peněz, je třeba vypsat zprávu "<code>Nedostatek penez.</code>". Pokud neexistuje účet <em>účet2</em>, je třeba ke všem předchozím zprávám vypsat text "<code>Ucet účet2 neexistuje.</code>".</p>
+<p>Operace <code>STATISTIKA</code> má vypsat text "<code>Pocet uctu: XXXX</code>", kde <code>XXXX</code> je počet účtů existujících v bance. Na dalším řádku pak text "<code>Celkem:     YYYY</code>", kde <code>YYYY</code> je součet peněz na všech účtech dohromady. Součet peněz je třeba vypsat tak, že celá část součtu bude vypsána na sedm míst a zarovnaná doprava. Pak bude následovat desetinná tečka a desetinná část součtu vypsaná na právě dvě místa.</p>
+<p>Operace <code>LIST</code> má vypsat text "<code>Pocet uctu: XXXX</code>", kde <code>XXXX</code> je počet účtů v bance. Na dalších řádcích pak následují řádky obsahující informace o jednotlivých účtech. Na každém řádku je informace o jednom účtu, pořadí účtů ve výpisu je takové, v jakém byly účty zakládány. Pro každý účet je vypsán text ve tvaru "<em>účet částka</em>", kde celá část čísla <em>částka</em> je vypsána na sedm míst a zarovnaná doprava, desetinná část čísla je vypsána na právě dvě místa. Po výpisech všech účtů je třeba vypsat řádek s textem "<code>Celkem:     YYYY</code>", kde <code>YYYY</code>je součet peněz na všech účtech. Celou část součtu je třeba vypsat na sedm míst zarovnanou doprava, desetinnou část na právě dvě místa.</p>
+<p>Operace <code>RESET</code> má vypsat zprávu "<code>Reset systemu.</code>". Po provedení všech operací má program vypsat na samostatný řádek text "<code>Konec.</code>". Mezi zprávy od dvou operacích je třeba vždy vložit prázdný řádek.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">ZALOZ 0000000001
+ULOZ 0000000001 2.00
+VYBER 0000000001 1.00
+STATISTIKA
+RESET
+ZALOZ 1000000001
+ULOZ 1000000001 20.50
+ZALOZ 1000000002
+PREVED 1000000001 1000000002 15.25
+ZALOZ 1000000002
+VYBER 1000000002 14.00
+VYBER 1000000002 10.00
+LIST
+</pre>
+<pre data-kind="sample-output">Ucet 0000000001 vytvoren.
+
+Ulozeno 2.00 na ucet 0000000001.
+
+Vybrano 1.00 z uctu 0000000001.
+
+Pocet uctu: 1
+Celkem:           1.00
+
+Reset systemu.
+
+Ucet 1000000001 vytvoren.
+
+Ulozeno 20.50 na ucet 1000000001.
+
+Ucet 1000000002 vytvoren.
+
+Prevedeno 15.25 z uctu 1000000001 na ucet 1000000002.
+
+Ucet 1000000002 uz existuje.
+
+Vybrano 14.00 z uctu 1000000002.
+
+Nedostatek penez.
+
+Pocet uctu: 2
+1000000001       5.25
+1000000002       1.25
+Celkem:           6.50
+
+Konec.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2001 B번</p></section>
+</article>

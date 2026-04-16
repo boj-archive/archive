@@ -1,0 +1,78 @@
+<article data-problem-id="25471" data-locale="pl">
+<h1 data-kind="title">25471. Cijepise</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Portal <code>cijepise.zdravlje.hr</code> složeni je tehnički projekt koji omogućava stanovnicima Republike Hrvatske da se prijave za cijepljenje protiv bolesti <em>COVID-19</em>. Izrada portala koštala je nešto više od četiri milijuna kuna, a glavni razlog tomu jest činjenica da je na njemu radio vrhunski tim algoritamskih stručnjaka.</p>
+<p>Mali Ante voli programiranje, sladoled od kokosa i poštivanje epidemioloških mjera. Naravno, odmah je putem portala na cijepljenje prijavio svojih $Q$ bliskih prijatelja. Sjeća se točnog datuma, bio je prvi dan ožujka, pripremao se za nadolazeće županijsko natjecanje iz informatike. U međuvremenu je prošlo i državno natjecanje, održala se Hrvatska Logo Olimpijada te je <strong>Chelsea došao do finala Lige Prvaka.</strong> Međutim, niti jedan od Antinih prijatelja nije dobio poziv na cijepljenje.</p>
+<p>Ante je odlučio uzeti stvar u svoje ruke. Slao je poruke, zvao <em>čovika</em>, presretao mrežni promet, kompajlirao i dekompajlirao. Nakon par sati, zaključio je kako radi portal i dobio pristup podacima svih korisnika. Sada mu treba pomoć pravih algoritamskih stručnjaka.</p>
+<p>Naime, korisnici portala interno su pohranjeni u stablastu strukturu. Odnosno, svaki od $N$ korisnika predstavljen je jednim od $N$ čvorova jednostavnog, povezanog grafa s $(N - 1)$ bridova. Čvorovi stabla označeni su prirodnim brojevima od $1$ do $N$, a čvor s oznakom $1$ predstavlja korijen stabla. Algoritam kojim se korisnici pozivaju na cijepljenje započinje slanjem pozivnice za cijepljenje korisniku koji se nalazi u korijenu stabla. Taj se korisnik briše iz sustava te je sada korijen stabla prazan. Nakon toga slijedi složeni postupak pomicanja čvorova koji traje točno $24$ sata, nakon kojeg će se u korijenu pojaviti sljedeći korisnik koji će biti pozvan.</p>
+<p>Složeni postupak pomicanja čvorova najprije mijenja (engl. <em>swap</em>) korijen stabla s djetetom korijena najveće starosti. Sada se u korijenu stabla nalazi neki korisnik, a jedno od njegove djece je <em>prazno</em>. Potom postupak mijenja prazno dijete s njegovim najstarijim djetetom, i tako dalje sve dok jedan od listova stabla ne postane <em>prazan</em>. Tada se iz stabla briše taj list. Dodatno, ako u bilo kojem koraku postupka neki čvor ima više djece jednake najveće starosti, algoritam će odabrati nasumično najstarije dijete.</p>
+<p><img alt="" src="./assets/25471/a5856ac5-0fb2-401f-9d68-1bcf3fbd794c"/></p>
+<p>Primjer postupka pomicanja čvorova (vrijednosti odgovaraju starostima korisnika).</p>
+<p>Za svakog od $Q$ prijatelja, Antu zanima najmanji broj korisnika kojima treba promijeniti starost da bi taj prijatelj sa stopostotnom sigurnošću došao na red za cijepljenje u najmanjem broju dana. Ante može starost nekog korisnika pretvoriti u bilo koji nenegativan cijeli broj manji ili jednak $2 \cdot 10^9$.</p></section>
+<section data-kind="input"><p>U prvom je retku prirodan broj $N$ iz teksta zadatka.</p>
+<p>U sljedećem je retku $N$ brojeva $x_i$ ($1 ≤ x_i ≤ 10^9$) koji redom predstavljaju starosti korisnika. Odnosno, $x_i$ odgovara starosti korisnika koji se nalazi u čvoru s oznakom $i$.</p>
+<p>U $i$-tom od sljedećih $N - 1$ redaka nalaze se prirodni brojevi $a_i$ i $b_i$ ($1 ≤ a_i , b_i ≤ N$) koji označavaju da postoji veza između čvorova s oznakama $a_i$ i $b_i$.</p>
+<p>U sljedećem je retku prirodan broj $Q$ iz teksta zadatka.</p>
+<p>U $i$-tom od sljedećih $Q$ redaka nalazi se prirodan broj $q_i$ ($1 ≤ q_i ≤ N$) koji predstavlja oznaku čvora u kojem se nalazi $i$-ti Antin prijatelj.</p></section>
+<section data-kind="output"><p>U $i$-ti od $Q$ redaka ispišite najmanji broj korisnika kojima Ante treba promijeniti starost tako da bi $i$-ti Antin prijatelj u najmanjem broju dana bio pozvan na cijepljenje.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 2 3
+1 2
+1 3
+3
+1
+2
+3
+</pre>
+<pre data-kind="sample-output">0
+1
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7
+45 13 19 3 81 27 77
+1 2
+1 3
+1 4
+3 5
+3 6
+4 7
+3
+5
+6
+7
+</pre>
+<pre data-kind="sample-output">0
+1
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">8
+23 4 9 7 11 4 1 18
+2 1
+3 2
+4 2
+5 2
+6 3
+7 4
+8 1
+3
+2
+3
+7
+</pre>
+<pre data-kind="sample-output">1
+2
+3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2021 &gt; Final Exam #2 1번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

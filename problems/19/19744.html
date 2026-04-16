@@ -1,0 +1,43 @@
+<article data-problem-id="19744" data-locale="en">
+<h1 data-kind="title">19744. Counting in the order</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>During the whole year Vasya didn't go to the university, therefore he didn't pass his exams and was expelled. That's how he ended up in the army. And the most popular exercise in the army is standing in the order.</p>
+<p>There're $n$ soldiers in Vasya's troop including himself. Soldiers are standing in a row, each of them is looking to the left or to the right and have his own serial number from $1$ to $n$ equal to his place in the order. The height of the $i$-th soldier is $h_i$. Vasya thinks that the soldier with number $i$ see the soldier with number $j$ if the following conditions are true:</p>
+<ul>
+<li>soldier $i$ looks toward the soldier $j$;</li>
+<li>all soldiers standing between them are not taller than soldier $j$.</li>
+</ul>
+<p>For example, if there're $4$ soldiers in the row with heights $h_1 = 178$, $h_2 = 180$, $h_3 = 170$, $h_4 = 190$ and all soldiers are looking to the left, then $2$-nd soldier will see only the $1$-st one, $3$-rd --- only $2$-nd one (because between him and first soldier there is higher second soldier), $4$-th will see $2$-nd and $3$-rd soldier.</p>
+<p>Because there is nothing to do in the order, Vasya wants to calculate how many soldiers see each of the soldiers.</p></section>
+<section data-kind="input"><p>The first line of input contains number $n$ --- the number of soldiers in the row ($1 \le n \le 10^5$).</p>
+<p>The second line contains $n$ numbers $h_1, h_2, \ldots, h_n$ --- heights of soldiers in the row ($1 \le h_i \le 10^9$).</p>
+<p>The third line contains $n$ symbols representing the directions in which the soldiers look: $i$-th symbol is equal &lt;&lt;<code>L</code>&gt;&gt; if $i$-th soldier looks to the left, i.e. potentially can see only the soldiers with serial numbers $1, 2, \ldots, i - 1$, or &lt;&lt;<code>R</code>&gt;&gt; if $i$-th soldier looks to the right and potentially can see only the soldier with serial numbers $i + 1, i + 2, \ldots, n$.</p></section>
+<section data-kind="output"><p>Output $n$ integers, where $i$-th integer is equal to the number of soldiers in the row that $i$-th soldier see.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+178 180 170 190
+LLLL
+</pre>
+<pre data-kind="sample-output">0 1 1 2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+178 180 175 170 190
+LLRLL
+</pre>
+<pre data-kind="sample-output">0 1 2 2 3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+178 180 170 170 160
+LLRLL
+</pre>
+<pre data-kind="sample-output">0 1 1 2 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia High School Programming Contest &gt; Russia High School Programming Contest 2017 D번</p></section>
+</article>

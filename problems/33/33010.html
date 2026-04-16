@@ -1,0 +1,53 @@
+<article data-problem-id="33010" data-locale="en">
+<h1 data-kind="title">33010. Peculiar Protocol</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The Kingdom of <em>Icpca</em> has a peculiar protocol in wedding ceremonies. That is, amounts of monetary gifts should be a multiple of a fixed quantity plus a fixed extra. When the fixed quantity is $d$ and the fixed extra is $r$, courteous amounts of wedding gifts are $k \times d + r$ for any non-negative integer multipliers $k$.</p>
+<p>Initially, you have a pile of $n$ banknotes. Every time you attend a wedding ceremony, you draw out a contiguous portion from your current banknote pile as your gift that sums up to a courteous amount, that is, a multiple of $d$ plus additional $r$. If no contiguous portion sums up to such an amount, you cannot attend wedding ceremonies any more. After drawing out, the remaining banknotes are squeezed to form a single pile, keeping their relative order. The resultant pile of banknotes may have portions with such an amount, which allows you to attend more ceremonies.</p>
+<p>Your monetary gifts are expected to raise your social reputation. As the additional amount $r$ is considered mandatory, the multiplier $k$ is considered significant. Your reputation is raised in proportion to $k$ at each of the ceremonies you attend.</p>
+<p>For example, assume $d = 5$ and $r = 1$, and you have banknotes whose values are $2$, $2$, $2$, $4$, and $4$, piled up in this order. When you attend a wedding ceremony, there are following two possible ways to give courteous monetary gifts.</p>
+<ul>
+<li>Give a monetary gift consisting of the first three banknotes from the top, totaling $2 + 2 + 2 = 6 = 1\times d+r$. After drawing them out, you have banknotes with values $4$ and $4$. No contiguous portion of your remaining banknote pile sums up to a courteous amount. Thus, you cannot attend wedding ceremonies anymore.</li>
+<li>Give a monetary gift consisting of the third and the fourth banknotes, totaling $2+4 = 6 = 1 \times d+r$. After drawing them out, you have banknotes with values $2$, $2$, and $4$, in this order. You can attend another wedding ceremony because the second and the third banknotes total $2+4 = 6 = 1 \times d+r$, which is courteous.</li>
+</ul>
+<p>In this example, the second way can maximize your social reputation by attending two ceremonies, because the total of the multipliers is $1 + 1 = 2$, which achieves the maximum possible.</p>
+<p>In contrast, if the value of the first banknote is $12$, giving the first three banknotes at a ceremony prevents you from attending more ceremonies. That, however, maximizes your social reputation because the total of the multipliers is $3$, which achieves the maximum possible.</p>
+<p>Compute the maximum possible total of the multipliers with your monetary gifts at wedding ceremonies. You may assume that you have so many unmarried relatives and friends that you can attend any number of wedding ceremonies as long as you can give courteous monetary gifts.</p></section>
+<section data-kind="input"><p>The input consists of a single test case in the following format.</p>
+<blockquote>
+<p>$n$ $d$ $r$</p>
+<p>$a_1$ $\cdots$ $a_n$</p>
+</blockquote>
+<p>The first line has three integers $n$, $d$, and $r$. The integer $n$ ($1 ≤ n ≤ 500$) is the number of banknotes you have. The integers $d$ and $r$ ($2 ≤ d ≤ 10^8$, $0 ≤ r &lt; d$) represent the parameters of the peculiar protocol. The second line has $n$ integers, $a_1, \dots , a_n$. Here, $a_i$ ($0 ≤ a_i ≤ 10^8$) represents the value of the banknote $i$-th from the top.</p></section>
+<section data-kind="output"><p>Output a line containing the maximum possible total of the multipliers with your monetary gifts at wedding ceremonies.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5 1
+2 2 2 4 4
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 5 1
+12 2 2 4 4
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 20000 10000
+5000 10000 15000 5000 25000
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">9 5 3
+4 2 2 1 1 4 3 2 1
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; 2024 ICPC Asia Yokohama Regional Contest L번</p></section>
+</article>

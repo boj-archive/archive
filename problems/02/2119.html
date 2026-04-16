@@ -1,0 +1,86 @@
+<article data-problem-id="2119" data-locale="ko">
+<h1 data-kind="title">2119. 프로그래밍 언어 L</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>다음과 같은 가상의 프로그래밍 언어 L이 있다.</p>
+<ol>
+<li>L 프로그램의 각 줄은 순서대로 1부터 N(1 ≤ N ≤ 100,000)의 번호가 붙어 있다.</li>
+<li>각 줄에는 정확히 한 개의 명령어만 들어간다.</li>
+<li>프로그램은 첫 번째 줄부터 수행된다.</li>
+<li>가능한 명령은 ifgo, jump, pass, loop, die의 다섯 가지만 있다.</li>
+<li>각 줄을 수행할 때마다 그 줄의 번호가 출력된다. 그 명령이 입력을 받는 명령일 경우에도 줄 번호가 먼저 출력된다.</li>
+<li>ifgo 명령은 다른 명령의 줄 번호를 의미하는 한 개의 인자를 갖는다. 이 명령을 수행하면 한 비트의 입력을 받는다. 만약 입력이 1이면 명령에 지시된 줄 번호로 이동한다. 만약 입력이 0이면 다음 줄로 이동한다.</li>
+<li>jump 명령은 다른 명령의 줄 번호를 의미하는 한 개의 인자를 갖는다. 이 명령을 수행하면 명령에 지시된 줄 번호로 이동한다.</li>
+<li>pass 명령은 인자가 없는 명령이다. 이 명령을 수행하면 아무 것도 하지 않고, 줄 번호만 출력한 다음에 다음 줄로 이동한다.</li>
+<li>die 명령은 인자가 없는 명령이다. 이 명령을 수행하면 줄 번호를 출력한 다음에 프로그램이 끝난다. 이 명령은 반복문 안에서는 사용되지 않는다.</li>
+<li>loop 명령은 반복문을 수행할 때 사용되는데, 두 개의 인자 l, c를 갖는다. l은 반복문이 시작되는 줄 번호이고, c는 반복 회수이다. l은 항상 loop 명령이 있는 줄 번호보다 작은 값을 갖는다. 이 명령을 수행하면 l번째 줄부터 loop 명령이 있는 줄까지를 c-1번 수행한다. 반복문이 끝난 다음에는 그 다음 줄로 이동한다.</li>
+<li>ifgo, jump 명령은 그 명령이 있는 반복문의 범위에서만 이동할 수 있다. 즉, 두 명령이 반복문 안에 있는 경우, 그 반복문의 범위 밖으로 이동할 수 없다. 또한, 반복문 안에 두 명령어가 있고, 그 다음 줄에 또다른 반복문이 있는 경우, 안쪽 반복문 안으로 이동할 수는 없다. 예를 들면 다음과 같은 경우는 잘못된 프로그램이다.</li>
+<li>반복문 안에 반복문이 들어갈 경우, 안쪽 반복문이 바깥쪽 반복문에 완전히 포함되어야 한다. 즉, 안쪽 반복문의 시작 줄 번호가 바깥쪽 반복문의 시작 줄 번호보다 커야 한다(같은 경우도 안 됨). 그 외의 형태로 두 반복문이 겹치는 경우는 없다.</li>
+<li>프로그램의 제일 마지막 줄이 수행되었을 때, 그 명령이 die가 아닌 경우 프로그램은 첫 번째 줄부터 다시 수행된다.</li>
+<li>프로그램을 알아보기 쉽게 하기 위해 각 줄에 스페이스나 탭이 여러 개 들어갈 수도 있다.</li>
+<li>각 줄의 최대 길이는 스페이스나 탭을 포함하여 80자를 넘지 않는다.</li>
+</ol>
+<p>L로 짠 프로그램이 주어졌을 때, 그 프로그램이 최대 몇 번이나 줄 번호를 출력하는지 계산하는 프로그램을 작성하시오. Ifgo 명령의 경우, 입력값에 따라서 출력 회수가 변할 수 있는데, 출력 회수가 최대가 되는 입력이 주어진다고 가정한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 N이 주어진다. 다음 N개의 줄에 L 프로그램이 첫째 줄부터 차례대로 주어진다.</p></section>
+<section data-kind="output"><p>첫째 줄에 최대 출력 회수를 출력한다. 답은 항상 1,000,000,000이하이며, 이를 넘어가는 경우는 무한 번 수행되는 경우로 infinity를 출력하도록 한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8
+	pass
+		ifgo 4
+		jump 5
+		ifgo 3
+	loop 2 2
+	pass
+loop 1 2
+die
+</pre>
+<pre data-kind="sample-output">23
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+ifgo 2
+loop 1 3
+die
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+ifgo 2
+ifgo 3
+pass
+die
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southeastern European Regional Contest &gt; SEERC 2005 I번</p><ul><li>문제의 오타를 찾은 사람: lovinix</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Tomato Automata</h1>
+<section data-kind="description"><p>Tomato Automata are small cool programs. You give them an infinite sequence of ones and zeros, and they give you a sequence of numbers. They are widely used in the Stanescu Operating System (SOS). They are written in Tomato Programming Language that is very simple. Here is its specification, tutorial and reference: </p>
+<ol>
+<li>Tomato is a very simple but powerful language. </li>
+<li>Lines in a Tomato program are numerated with integers from 1 to N (N≤100000) in the order they appear in the input. </li>
+<li>There is exactly one command on a line. </li>
+<li>The execution starts from the first line. </li>
+<li>There are exactly five Tomato commands – ifgo, jump, pass, loop, and die.</li>
+<li>When executed, each command prints its line number (into the output sequence). </li>
+<li>The ifgo command has one argument – the line number of another instruction. It reads one bit from the input stream. If the bit is one, the execution jumps to the line with the given as argument line number. Otherwise the execution continues with the next line. </li>
+<li>The jump command has one argument – the line number of another instruction. When executed, the execution jumps to the line with the given line number. </li>
+<li>The pass command has no arguments. It does nothing (except printing its line number like all other commands). Then the execution continues with the next line. </li>
+<li>The die command has no arguments. It terminates the execution of the program (printing its line number before that). The die command can not be used inside a loop. </li>
+<li>The loop command is the only one with two arguments. It may be used to construct loops. The first argument is the starting line number &lt;line&gt; (less than the line number of the loop command), and the second is a positive integer &lt;count&gt;. When executed, it loops from the start line a &lt;count&gt;─1 number of times (because it is already executed once). When the loop is executed the given number of times, the execution continues with the next line. </li>
+<li>The jump and ifgo commands must be used only with line numbers in the scope of the innermost loop containing them (they can not jump outside of the innermost loop or inside loops nested in the innermost loop that does not contain the command). </li>
+<li>The loop command can not be used to create overlapping loops. Nested loops must be strictly nested (they can not use the same starting line). </li>
+<li>When the last line of the program is executed, the execution continues from the first except when the last line is die command. </li>
+<li>White spaces may occur freely before or after the command name and their arguments. </li>
+<li>The maximal length of a line in Tomato Programming Language is 80 characters including spaces. </li>
+</ol>
+<p>Stanescu has lots of Tomato programs. He is interested in maximal length of output sequence that specific program can generate, where the length is the number of printed line numbers. Obviously, it is not possible to test each possible input sequence (of ones and zeros), so he needs a program that computes this. </p></section>
+<section data-kind="input"><p>The input contains several programs, separated with an empty line. Each of them is a correct Tomato program. </p></section>
+<section data-kind="output"><p>For each given program your solution has to print on a separate line the maximal length of the output sequence the program could generate. Print infinity if there is no maximal length for the output sequence. When finite, the maximal length will not exceed 10<sup>9</sup>.</p></section>
+</section>
+</article>

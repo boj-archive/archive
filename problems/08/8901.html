@@ -1,0 +1,80 @@
+<article data-problem-id="8901" data-locale="ko">
+<h1 data-kind="title">8901. 화학 제품</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 각기 다른 병에 담긴 세 화학 물질 A, B, C를 가지고 있다. 두 화학 물질을 같은 양만큼 혼합하면, 화학 제품을 얻을 수 있다.</p>
+<p>A와 B를 혼합하면 AB가 되고, B와 C를 혼합하면 BC, C와 A를 혼합하면 CA가 된다. (A 하나와 B 하나를 혼합하면 AB 하나를 얻게 된다) AB, BC, CA의 가격은 모두 다르다. 따라서, 만드는 화학 제품에 따라서 얻는 이익은 달라진다. 항상 정수 단위 만큼 두 화학 물질을 혼합할 수 있다.</p>
+<p>예를 들어, A를 5만큼, B를 3만큼, C를 7만큼 가지고 있고, 각 화학 제품의 가격은 다음과 같은 경우를 생각해보자.</p>
+<table>
+<thead>
+<tr>
+<th>화학 제품</th>
+<th>단위 가격</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AB</td>
+<td>\$100</td>
+</tr>
+<tr>
+<td>BC</td>
+<td>\$30</td>
+</tr>
+<tr>
+<td>CA</td>
+<td>\$80</td>
+</tr>
+</tbody>
+</table>
+<p>A 하나와 B하나를 혼합해 AB 하나를 만들면 \$100을 얻게 된다. 그 다음 B 2개와 C 2개를 혼합하면 \$60을 얻게 되고, C 4개와 A 4개를 혼합해 \$320을 얻게 된다. 총 이익은 \$480이 되고 이 이익이 가능한 이익 중 최댓값이다. 한 화학 물질은 모두 사용하지 않을 수도 있다. 이 예제에서는 C를 하나 사용하지 않았다.</p>
+<p>다른 예로, A가 3개, B가 3개, C가 3개가 있고, AB, BC, CA의 가격이 모두 \$100인 경우를 생각해보자. A 2개와 B 2개를 혼합해 \$200을 얻고, B 1개와 C 1개를 혼합해 \$100을 얻을 수 있다. 마지막으로 C 1개와 A 1개를 섞으면 \$100을 얻는다. 총 이익은 \$400이 되고, 이 값도 가능한 이익 중 최댓값이다.</p>
+<p>상근이가 가지고 있는 A, B, C의 양과 AB, BC, CA의 가격이 주어졌을 때, 상근이가 얻을 수 있는 최대 이익을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T가 주어진다. 각 테스트 케이스는 두 줄로 이루어져 있다. 첫째 줄에는 상근이가 가지고 있는 A, B, C의 양이 주어진다. 둘째 줄에는 AB, BC, CA의 가격이 주어진다. 입력으로 주어지는 모든 숫자는 정수이며, 1보다 크거나 같고, 1,000보다 작거나 같다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스 마다 최대 이익을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+5 3 7
+100 30 80
+3 3 3
+100 100 100
+</pre>
+<pre data-kind="sample-output">480
+400
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2011 B번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: koyh1200</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Chemical Products</h1>
+<section data-kind="description"><p>We are given three chemicals A, B, and C contained in separated bottles. If we mix any two chemicals in equal units, we get a valuable chemical product. We call AB the mixture of A and B, BC the mixture of B and C, and CA the mixture of C and A (if we mix one unit of A and one unit of B, we get one unit of AB). Because the prices of AB, BC, and CA can be different, the profit obtained by making the products can vary depending on the way the products are made. Assume we can mix any two chemicals only in integer units. </p>
+<p>For example, suppose there are 5 units of A, 3 units of B, and 7 units of C. The price of each product is shown in the next table. </p>
+<table>
+<thead>
+<tr>
+<th>Chemical Product</th>
+<th>Price(per one unit)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AB</td>
+<td>\$100</td>
+</tr>
+<tr>
+<td>BC</td>
+<td>\$30</td>
+</tr>
+<tr>
+<td>CA</td>
+<td>\$80</td>
+</tr>
+</tbody>
+</table>
+<p>If we mix one unit of A and one unit of B, we get \$100 by making one unit of AB. Next, mixing 2 units of B and 2 units of C, we get \$60. Finally, mixing 4 units of C and 4 units of A, we get \$320. The total profit is \$480, which is the maximum possible. Note that some portion of one chemical can remain unused: one unit of C is unused in this example. </p>
+<p>For another example, suppose there are 3 units of A, 3 units of B, and 3 units of C. Each price of AB, BC, and CA is \$100. If we mix 2 units of A and 2 units of B, we get \$200. Next, mixing one unit of B and one unit of C, we get \$100. Finally, mixing one unit of C and one unit of A, we get \$100. The total profit is \$400, which is the maximum possible. </p>
+<p>Write a program which calculates the maximum profit when the quantities of A, B, C and the prices of AB, BC, CA are given. </p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case consists of two lines. The first line of each test case contains three integers. The three integers represent the quantities of chemicals A, B, and C. The second line of each test case contains three integers. The three integers represent the prices of chemical products AB, BC, and CA. All integers in the first and second lines are between 1 and 1,000, both inclusive. </p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case. The line should contain the maximum profit for the test case. </p></section>
+</section>
+</article>

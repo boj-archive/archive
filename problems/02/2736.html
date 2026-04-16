@@ -1,0 +1,40 @@
+<article data-problem-id="2736" data-locale="ko">
+<h1 data-kind="title">2736. 모형 로켓 발사</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	모델 로켓으로 높이를 측정하는 방법중에 하나로 geodesic 이라는 방법이 있다. 두 관측자 A와 B가 기준선으로부터 100미터 떨어져있는 평평한 실험 구역위의 각 꼭짓점에 서 있는다. 로켓이 발사되는 발사대는 관측자 A와 B로부터 같은 거리만큼 떨어져 있고 기준선으로부터 50미터 떨어져 있다. 각각의 관측자는 경위의(theodolite, 각도를 정밀하게 측정할수 있는 기계)또는 다른 장비를 갖고 있는데, 이 장치들은 떨어져 있는 물체의 앙각(대상을 보는 관측자의 시선이 수평면과 이루는 각)과 방위각(지평선에 따라 측정한 천체의 방향을 나타내는 각/여기서는 수평의 시선을 포함하는 수직면과 A, B를 지나는 선사이의 각도를 반시계방향으로 측정한 것)을 잰다. A의 장비는 발사대보다 HA미터만큼 위에 있고, B의 HB미터만큼 위에 있다. 로켓은 발사된 후, 가장 높게 올라간 이후에 낙하산을 펼치며 많은 양의 연기를 방출한다. 각각의 관측자들은 그들의 위치에서 로켓이 내보낸 연기의 앙각과 방위각을 측정한다.  만약 로켓이 최고로 다다른 위치가 기준선과는 다른 쪽이거나 A와 B가 판단할때 그 위치가 기준선과 수직인 선에서 벗어난 곳이라면 그 측정은 가치가 없다.</p>
+<p>
+	이 정보를 바탕으로 로켓의 높이는 다음과 같이 측정한다.</p>
+<p>
+	각각의 시선위에서, 다른 시선과 가장 가까운 지점을 시선위에서 찾아라. 이렇게 찾아진 두 점의 절반에 위치한 점이 로켓이 가장 최고 높이로 올라간 곳이라고 추정한다. 측정되어진 로켓은 발사대와 구한 점 사이의 수직거리다. </p>
+<p>
+	HA(발사대 위에 있는 측정 장치 A의 거리)와 HB(발사대 위에 있는 측정 장치 B의 거리), 알파(왼쪽 관측자 A로 부터 측정된 앙각), 베타(오른쪽 관측자 B로부터 측정된 앙각), 감마(왼쪽 측정자 A로부터 측정된 방위각), 델타(오른쪽 측정자 B로부터 측정된 방위각)로부터 로켓의 높이를 측정하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>
+	첫째 줄에 발사의 수 N(1 &lt;= N &lt;= 100), HA, HB가 주어진다. 이 숫자는 모두 실수이다. 둘째 줄부터 N개의 줄은 매번 발사할 때 마다 측정한 알파, 베타, 감마, 델타가 주어진다. 알파, 베타, 감마의 값은 0 ~ 90도 사이이고, 델타는 90 - 180도 사이이다.</p></section>
+<section data-kind="output"><p>
+	각각의 발사에 대해서, 로켓이 가장 높게 올라간 높이를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 5.25 2.92
+39.6 36.0 35.4 151.2
+65.1 71.2 16.5 160.6
+59.4 59.5 43.8 139.0
+45.0 41.2 32.9 152.6
+</pre>
+<pre data-kind="sample-output">50
+135
+119
+58
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2005 Greater New York Programming Contest H번</p><ul><li>문제를 번역한 사람: baekjoon, userid</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Model Rocket Height</h1>
+<section data-kind="description"><p>One method used to determine the height achieved by a model rocket is the geodesic method. Two observers A and B are spaced 100 feet apart along a base line along one edge of the flat test field. The launch platform is equidistant from observers A and B and 50 feet from the base line. Each observer has a theodolite or some other device for measuring angle above the horizontal (elevation angle) of a distant object and the azimuth angle (the angle the vertical plane of the sight line makes with the line from A through B measured counter-clockwise). Each measuring device is on a stand. A’s device is HA feet above the launch platform and B’s device is HB feet above the launch platform. When a rocket is fired, near the top of its flight, it deploys a parachute and emits a puff of smoke. Each observer measures the elevation angle and azimuth angle of the puff of smoke from their location. If the peak location is on the wrong side of the baseline or outside the lines determined by A and B perpendicular to the base line, it is out of bounds and disqualified. From this information, the height of the rocket may be determined as follows: </p>
+<p>On each sight line, find the point on that sight line closest to the other sight line. The point halfway between these two points is assumed to be the location of the rocket at the top of its flight. The height achieved by the rocket is the vertical distance of this point above the launch platform. </p>
+<p>This problem is to write a program which, given the parameters HA (the distance of the measuring device A above the launch platform in feet), HB (the distance of the measuring device B above the launch platform in feet), α (the elevation angle of the rocket in degrees measured by the left observer A), β (the elevation angle of the rocket in degrees observed by the right observer B), γ (the azimuth angle in degrees measured by the left observer A) and δ (the azimuth angle in degrees measured by the right observer B), computes the height of the rocket above the launch platform in feet to the nearest foot. </p></section>
+<section data-kind="input"><p>The first line of input contains the number of shots that follow N (1 &lt;= N &lt;= 100) and the parameters HA and HB in that order as decimal values (the values are separated by one or more spaces). These values would be measured once at the beginning of the day and remain fixed through all N rocket shots. Each succeeding line of input will contain the angles α, β, γ and δ in that order (measured in degrees) as decimal values. The angles α, β and γ will be strictly between 0 and 90 degrees and δ will be strictly between 90 degrees and 180 degrees. </p></section>
+<section data-kind="output"><p>For each set of four angles (other than the end indicator), the output contains a line with the shot number, (1...N), a colon, a space and finally the height above the field in feet to the nearest foot with no leading spaces.</p></section>
+</section>
+</article>

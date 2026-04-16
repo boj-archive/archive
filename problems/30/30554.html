@@ -1,0 +1,33 @@
+<article data-problem-id="30554" data-locale="en">
+<h1 data-kind="title">30554. Seven Up</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="13" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The one-player game of <em>Seven Up</em> is played with a standard deck of 52 cards - each card has one of thirteen possible <em>faces</em> which we denote by <code>A</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, <code>6</code>, <code>7</code>, <code>8</code>, <code>9</code>, <code>T</code>, <code>J</code>, <code>Q</code>, and <code>K</code>. There are exactly four cards of each face.</p>
+<p>Initially, seven cards are dealt face down in positions numbered 1 through 7. The ace (<code>A</code>) has value $1$, the cards with faces <code>2</code>--<code>7</code> have corresponding values $2$ through $7$, and the remaining cards do not have any value.</p>
+<p>A single turn consists of the player drawing a card from the top of the deck (initially having $52-7 = 45$ cards). The following steps are repeated until the turn is <strong>ended</strong>:</p>
+<ul>
+<li>if the card has no value (i.e. the face is not one of <code>A</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, <code>6</code>, or <code>7</code>), the turn has <strong>ended</strong>,</li>
+<li>otherwise if the card in the position corresponding to the value of the card held by the player is already face up, the turn has <strong>ended</strong>,</li>
+<li>otherwise the player swaps the card they are holding with the card in the corresponding position except the card they placed in this position is now face up, the current turn continues</li>
+</ul>
+<p>At the end of a turn, if all seven positions have a face-up card, the game ends.</p>
+<p>If the remaining $45$ cards are randomly permuted so each ordering is equally likely, what is the expected number of turns until the game completes?</p>
+<p>More specifically, if for any $1 \leq k \leq 45$ we let $p_k$ denote the probability (over the random ordering of the remaining $45$ cards) the game finishes after $k$ turns are completed. You should compute $\sum_{k = 1}^{45} k \cdot p_k$.</p></section>
+<section data-kind="input"><p>Input consists of a single string consisting of exactly 7 characters from <code>A23456789TJQK</code> denoting the faces of the 7 cards that were dealt face down into their corresponding positions. No face will appear more than four times in this string.</p></section>
+<section data-kind="output"><p>Output a single value giving the expected number of turns until the game completes. Your answer should have an absolute or relative error of less than $10^{-6}$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">A9Q22T5
+</pre>
+<pre data-kind="sample-output">19.88129713423831
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">JQQQKKK
+</pre>
+<pre data-kind="sample-output">20.91314505643106
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2023 Rocky Mountain Regional Contest D번</p><ul><li>문제를 만든 사람: Howard Cheng, Zachary Friggstad</li></ul></section>
+</article>

@@ -1,0 +1,100 @@
+<article data-problem-id="18500" data-locale="ko">
+<h1 data-kind="title">18500. 미네랄 2</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>창영과 상근은 한 동굴을 놓고 소유권을 주장하고 있다. 두 사람은 막대기를 서로에게 던지는 방법을 이용해 누구의 소유인지를 결정하기로 했다. 싸움은 동굴에서 벌어진다. 동굴에는 미네랄이 저장되어 있으며, 던진 막대기가 미네랄을 파괴할 수도 있다.</p>
+<p>동굴은 R행 C열로 나타낼 수 있으며, R×C칸으로 이루어져 있다. 각 칸은 비어있거나 미네랄을 포함하고 있으며, 네 방향 중 하나로 인접한 미네랄이 포함된 두 칸은 같은 클러스터이다.</p>
+<p>창영은 동굴의 왼쪽에 서있고, 상근은 오른쪽에 서있다. 두 사람은 턴을 번갈아가며 막대기를 던진다. 막대를 던지기 전에 던질 높이를 정해야 한다. 막대는 땅과 수평을 이루며 날아간다.</p>
+<p>막대가 날아가다가 미네랄을 만나면, 그 칸에 있는 미네랄은 모두 파괴되고 막대는 그 자리에서 이동을 멈춘다.</p>
+<p>미네랄이 파괴된 이후에 남은 클러스터가 분리될 수도 있다. 새롭게 생성된 클러스터가 떠 있는 경우에는 중력에 의해서 바닥으로 떨어지게 된다. 떨어지는 동안 클러스터의 모양은 변하지 않는다. 클러스터는 다른 클러스터나 땅을 만나기 전까지 게속해서 떨어진다. 클러스터는 다른 클러스터 위에 떨어질 수 있고, 그 이후에는 합쳐지게 된다.</p>
+<p>동굴에 있는 미네랄의 모양과 두 사람이 던진 막대의 높이가 주어진다. 모든 막대를 던지고 난 이후에 미네랄 모양을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 동굴의 크기 R과 C가 주어진다. (1 ≤ R,C ≤ 100)</p>
+<p>다음 R개 줄에는 C개의 문자가 주어지며, '.'는 빈 칸, 'x'는 미네랄을 나타낸다.</p>
+<p>다음 줄에는 막대를 던진 횟수 N이 주어진다. (1 ≤ N ≤ 100)</p>
+<p>마지막 줄에는 막대를 던진 높이가 주어지며, 공백으로 구분되어져 있다. 모든 높이는 1과 R사이이며, 높이 1은 행렬의 가장 바닥, R은 가장 위를 의미한다. 첫 번째 막대는 왼쪽에서 오른쪽으로 던졌으며, 두 번째는 오른쪽에서 왼쪽으로, 이와 같은 식으로 번갈아가며 던진다.</p>
+<p>공중에 떠 있는 미네랄 클러스터는 없으며, 두 개 또는 그 이상의 클러스터가 동시에 떨어지는 경우도 없다.</p></section>
+<section data-kind="output"><p>입력 형식과 같은 형식으로 미네랄 모양을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 6
+......
+..xx..
+..x...
+..xx..
+.xxxx.
+1
+3
+</pre>
+<pre data-kind="sample-output">......
+......
+..xx..
+..xx..
+.xxxx.
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8 8
+........
+........
+...x.xx.
+...xxx..
+..xxx...
+..x.xxx.
+..x...x.
+.xxx..x.
+5
+6 6 4 3 1
+</pre>
+<pre data-kind="sample-output">........
+........
+........
+........
+.....x..
+..xxxx..
+..xxx.x.
+..xxxxx.
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7 6
+......
+......
+xx....
+.xx...
+..xx..
+...xx.
+....x.
+2
+6 4
+</pre>
+<pre data-kind="sample-output">......
+......
+......
+......
+..xx..
+xx.xx.
+.x..x.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2009 &gt; Croatian Regional Competition in Informatics 2009 5번</p><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2009 &gt; Regional Competition - Juniors 4번</p><ul><li>데이터를 추가한 사람: gustjs5419, heize</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">RELJEF</h1>
+<section data-kind="description"><p>Two groups of cavemen got into a land dispute and decided to settle it the old fashion-way, by throwing sticks at each other. The fight was organized in a cave, high enough that the ceiling is of no concern, but mineral deposits on the ground get in the way of flying sticks. </p>
+<p>The cave can be divided into R rows and C columns, so that the entire cave consists of R×C cells. Each cell in the cave is either empty or contains a chunk of mineral. Two chunks of minerals are part of the same cluster if they are adjacent in one of the four main directions (up, down, left, right). </p>
+<p>One group of cavemen is on the left side of the cave, the other on the right side. The groups alternate throwing sticks at the other group; first a group chooses the height at which the stick will fly and then (climbing on each others' shoulders as necessary) they throw it and the stick flies horizontally through the cave at the chosen height. </p>
+<p>If the stick hits a chunk of mineral on the way, it destroys the chunk, the cell becomes empty and the stick stops its journey. </p>
+<p>When a chunk is destroyed, it is possible that a cluster falls apart. If a newly created cluster would float in the air, then it falls down because of gravity. While falling, the cluster does not change shape i.e. all chunks in it fall together. As soon as some chunk in the falling cluster lands on a chunk from a different cluster or the ground, the entire cluster stops falling. Of course, if a cluster lands on another, they merge and become one. </p>
+<p>Your program will be given the layout of minerals in the cave and the heights at which sticks were thrown. Determine the layout of minerals after the sticks are exchanged. </p></section>
+<section data-kind="input"><p>The first line contains two integers R and C (1 ≤ R, C ≤ 100), the dimensions of the cave. </p>
+<p>Each of the following R lines will contain C characters. The character '.' represents an empty cell, while the letter 'x' represents a chunk of mineral. </p>
+<p>The next line contains an integer N (1 ≤ N ≤ 100), the number of sticks thrown. </p>
+<p>The last line contains N integers separated by spaces, the heights at which sticks were thrown. All heights will be between 1 and R (inclusive), with height 1 being the bottom of the matrix and height R the top. The first stick is thrown left to right, the second right to left and so on. </p>
+<p>No cluster will initially float in the air. Also, the input data will be such that at no point will two or more clusters fall simultaneously, so that there will be no ambiguous situations. </p></section>
+<section data-kind="output"><p>The output should consist of R lines, each containing C characters, the final layout of the cave, in the same format as in the input. </p></section>
+<section data-kind="hint"><p>In the second example,</p>
+<p>The first stick destroys the chunk in the fourth column at height 6, the second destroying the chunk in the seventh column of the same row. </p>
+<p>The third stick destroys the chunk in the third column at height 4, after which the starting cluster splits in two, but both new clusters still lay on the ground. </p>
+<p>The fourth stick destroys the chunk in the seventh column at height 3, splitting the right cluster into two. The largest cluster would float in the air and falls two cells down. </p>
+<p>Finally, the fifth stick destroys a chunk in the second column at height 1</p></section>
+</section>
+</article>

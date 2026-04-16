@@ -1,0 +1,90 @@
+<article data-problem-id="18421" data-locale="ja">
+<h1 data-kind="title">18421. じゃんけん式 (Rock-Scissors-Paper Expression)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>この問題では，じゃんけんの手「グー」「チョキ」「パー」をそれぞれ R, S, P で表す．R は S に勝ち，S は P に勝ち，P は R に勝つ．</p>
+<p>x, y をじゃんけんの手とするとき，x + y,   x - y,   x * y を以下のように定める (これらは通常の意味での足し算・引き算・掛け算ではない)：</p>
+<ul>
+<li>x + y は，x ≠ y のとき x と y のうち勝つ方とし，x = y のとき x とする．</li>
+<li>x - y は，x ≠ y のとき x と y のうち負ける方とし，x = y のとき x とする．</li>
+<li>x * y は，x ≠ y のとき R, S, P のうち x でも y でもないものとし，x = y のとき x とする．</li>
+</ul>
+<p>じゃんけんの手と +, -, * と括弧からなる式は，以下のように計算する：</p>
+<ul>
+<li>括弧の中は先に計算する．例えば，R * (P + S) = R * S = P である．</li>
+<li>括弧の深さが同じ部分については，
+	<ul>
+<li>+, - より * の方を優先して計算する．例えば，R - P * S = R - (P * S) = R - R = R である．</li>
+<li>同じ優先順位のもの (+ どうし，- どうし，+ と -，* どうし) については，左から順番に計算する．例えば，R - P + S = (R - P) + S = R + S = R である．</li>
+</ul>
+</li>
+</ul>
+<p>JOI さんはあるじゃんけんの式を持っていたが，その式の中の R, S, P の一部が見えなくなってしまった．見えなくなってしまった部分が `?' で表された長さ N の文字列 E が与えられる．JOI さんは，見えなくなってしまった部分のそれぞれに R, S, P のいずれかを割り当てる方法であって，式の計算結果が A になるものが何通りあるかを知りたい．その数は非常に大きくなる可能性があるので，1 000 000 007 で割った余りを求めたい．</p>
+<p>本問で用いられる文法は，BNF (バッカス・ナウア記法) を用いて以下のように表される．じゃんけんの式の一部が見えなくなってしまったものは &lt;expression&gt; である．</p>
+<p>&lt;expression&gt; ::= &lt;term&gt; | &lt;expression&gt; "+" &lt;term&gt; | &lt;expression&gt; "-" &lt;term&gt; &lt;term&gt; ::= &lt;factor&gt; | &lt;term&gt; "*" &lt;factor&gt; &lt;factor&gt; ::= "R" | "S" | "P" | "?" | "(" &lt;expression&gt; ")"</p>
+<p>これは例えば，ある文字列が &lt;expression&gt; であるとは，「&lt;term&gt; である」または「&lt;expression&gt; である文字列，`+'，&lt;term&gt; である文字列，をこの順に連結させたもの」または「&lt;expression&gt; である文字列，`-'，&lt;term&gt; である文字列，をこの順に連結させたもの」であることである，というように再帰的に定義されることを意味する．</p>
+<p>&lt;expression&gt; である文字列 E と計算結果 A が与えられるので，`?' に R, S, P のいずれかを割り当てる方法であって式の計算結果が A になるものの個数を 1 000 000 007 で割った余りを求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は以下の形式で標準入力から与えられる．</p>
+<pre>
+N
+E
+A</pre></section>
+<section data-kind="output"><p>標準出力に，`?' に R, S, P のいずれかを割り当てる方法であって式の計算結果が A になるものの個数を 1 000 000 007 で割った余りを 1 行で出力せよ．</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≦ N ≦ 200 000．</li>
+<li>E は長さ N の文字列である．</li>
+<li>E は問題文で定められた  である．</li>
+<li>A は `R' または `S' または `P' である．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">11
+S+?-(R+?)*P
+S
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">15
+?+?-?*?+?-?*?+?
+R
+</pre>
+<pre data-kind="sample-output">2187
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">13
+(((((R)))))+?
+P
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">1
+P
+S
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">27
+R+((?+S-?*P+?)-P*?+S-?)*R+?
+P
+</pre>
+<pre data-kind="sample-output">381
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">83
+((R+?)*(?+?))*((?+?)*(?+?))*((?+?)*(?+?))-((S+?)*(?+?))*((?+?)*(?+?))*((?+?)*(?+?))
+P
+</pre>
+<pre data-kind="sample-output">460353133
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2019/2020 예선 2 5번</p></section>
+</article>

@@ -1,0 +1,80 @@
+<article data-problem-id="20964" data-locale="en">
+<h1 data-kind="title">20964. Sum of Distances</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description">Bessie has a collection of connected, undirected graphs $G_1,G_2,\ldots,G_K$
+($2\le K\le 5\cdot 10^4$). For each  $1\le i\le K$, $G_i$ has exactly $N_i$
+($N_i\ge 2$) vertices labeled $1\ldots N_i$ and $M_i$ ($M_i\ge N_i-1$) edges.
+Each $G_i$ may contain self-loops, but not multiple edges between the same pair
+of vertices.
+
+<p>Now Elsie creates a new undirected graph $G$ with $N_1\cdot N_2\cdots N_K$
+vertices, each labeled by a $K$-tuple $(j_1,j_2,\ldots,j_K)$ where
+$1\le j_i\le N_i$. In $G$, two vertices $(j_1,j_2,\ldots,j_K)$ and
+$(k_1,k_2,\ldots,k_K)$ are connected by an edge if for all $1\le i\le K$, $j_i$
+and $k_i$ are connected by an edge in
+$G_i$.
+
+</p><p>Define the <em>distance</em> between two vertices in $G$ that lie in the same
+connected  component to be the minimum number of edges along a path from one
+vertex to the other. Compute the sum of the distances between vertex
+$(1,1,\ldots,1)$ and every vertex in the same component as it in $G$, modulo
+$10^9+7$.
+				</p></section>
+<section data-kind="input">The first line contains $K$, the number of graphs.
+
+<p>Each graph description starts with $N_i$ and $M_i$ on a single line, followed by
+$M_i$ edges.
+
+</p><p>Consecutive graphs are separated by newlines for readability. It is guaranteed
+that $\sum N_i\le 10^5$ and $\sum M_i\le 2\cdot 10^5$.
+
+					</p></section>
+<section data-kind="output">The sum of the distances between vertex $(1,1,\ldots,1)$ and every vertex that
+is reachable from it, modulo $10^9+7$.</section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+
+2 1
+1 2
+
+4 4
+1 2
+2 3
+3 4
+4 1
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+
+4 4
+1 2
+2 3
+3 1
+3 4
+
+6 5
+1 2
+2 3
+3 4
+4 5
+5 6
+
+7 7
+1 2
+2 3
+3 4
+4 5
+5 6
+6 7
+7 1
+</pre>
+<pre data-kind="sample-output">706
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2020-2021 Season &gt; USACO 2021 January Contest &gt; Platinum 1번</p></section>
+</article>

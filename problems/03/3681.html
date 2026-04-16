@@ -1,0 +1,47 @@
+<article data-problem-id="3681" data-locale="ko">
+<h1 data-kind="title">3681. 모빌</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/3681/9ecd0e8f-f2b9-46c0-a90e-3a5c50e81c3d.jpg"/>모빌은 평형의 원리를 이용한 조각이다. 모빌은 여러 개의 막대와 물체로 이루어져 있다. 물체는 막대의 끝에만 매달려 있을 수 있고, 막대도 실을 이용해서 다른 막대의 끝에 연결할 수 있다. </p>
+<p>막대가 다른 막대에 연결되어 있는 경우에는 매달려있는 막대의 중앙과 연결되어 있다. 아래 그림은 모빌의 예이다. 숫자는 물체의 무게를 나타낸다.</p>
+<p>균형을 맞추지 않은 모빌이 주어졌을 때, 최소 물체 몇 개의 무게를 바꾸면 모빌이 균형을 이루는지 구하는 프로그램을 작성하시오.</p>
+<p><img alt="" src="./assets/3681/492fd597-8a1c-480b-baf2-399864eee2b3.png"/></p>
+<p>물체의 무게는 임의의 음이 아닌 실수로 바꿀 수 있다. 위의 그림에서 무게 7인 물체의 무게를 3으로 바꾸면, 모빌이 균형을 이룬다. 따라서, 물체 1개만 무게를 바꾸면 된다.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 수가 주어진다. 테스트 케이스는 최대 100개이다.</p>
+<p>각 테스트 케이스는 한 줄로 이루어져 있고, 아래와 같이 재귀적으로 표현한다.</p>
+<pre>
+&lt;expr&gt; ::= &lt;weight&gt; | "[" &lt;expr&gt; "," &lt;expr&gt; "]"</pre>
+<p>&lt;weight&gt;는 양의 정수로 10<sup>9</sup>보다 작은 양의 정수이다. [&lt;expr&gt;,&lt;expr&gt;]는 막대를 나타내 표현으로 두 표현은 막대의 양 끝을 나타낸다. 가장 위에 있는 막대와 가장 아래에 있는 막대 사이에 막대 개수 (두 막대 포함) 는 최대 16개이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스 마다, 균형을 이루기 위해 무게를 바꿔야하는 물체의 최소 개수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+[[3,7],6]
+40
+[[2,3],[4,5]]
+</pre>
+<pre data-kind="sample-output">1
+0
+3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2008 A번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>잘못된 번역을 찾은 사람: kks227</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Equilibrium Mobile</h1>
+<section data-kind="description"><p><img alt="" src="./assets/3681/9ecd0e8f-f2b9-46c0-a90e-3a5c50e81c3d.jpg"/>A mobile is a type of kinetic sculpture constructed to take advantage of the principle of equilibrium. It consists of a number of rods, from which weighted objects or further rods hang. The objects hanging from the rods balance each other, so that the rods remain more or less horizontal. Each rod hangs from only one string, which gives it freedom to rotate about the string.</p>
+<p>We consider mobiles where each rod is attached to its string exactly in the middle, as in the ﬁgure underneath. You are given such a conﬁguration, but the weights on the ends are chosen incorrectly, so that the mobile is not in equilibrium. Since that’s not aesthetically pleasing, you decide to change some of the weights.</p>
+<p><img alt="" src="./assets/3681/492fd597-8a1c-480b-baf2-399864eee2b3.png"/></p>
+<p>What is the minimum number of weights that you must change in order to bring the mobile to equilibrium? You may substitute any weight by any (possibly non-integer) weight. For the mobile shown in the ﬁgure, equilibrium can be reached by changing the middle weight from 7 to 3, so only 1 weight needs to changed.</p></section>
+<section data-kind="input"><p>On the ﬁrst line one positive number: the number of testcases, at most 100. After that per testcase:</p>
+<ul>
+<li>One line with the structure of the mobile, which is a recursively deﬁned expression of the form:</li>
+<li>&lt;expr&gt; ::= &lt;weight&gt; | “[” &lt;expr&gt; “,” &lt;expr&gt; “]” </li>
+<li>with hweighti a positive integer smaller than 10<sup>9</sup> indicating a weight and [&lt;expr&gt;,&lt;expr&gt;] indicating a rod with the two expressions at the ends of the rod. The total number of rods in the chain from a weight to the top of the mobile will be at most 16.</li>
+</ul></section>
+<section data-kind="output"><p>Per testcase:</p>
+<ul>
+<li>One line with the minimum number of weights that have to be changed.</li>
+</ul></section>
+</section>
+</article>

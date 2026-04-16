@@ -1,0 +1,45 @@
+<article data-problem-id="13335" data-locale="ko">
+<h1 data-kind="title">13335. 트럭</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>강을 가로지르는 하나의 차선으로 된 다리가 하나 있다. 이 다리를 n 개의 트럭이 건너가려고 한다. 트럭의 순서는 바꿀 수 없으며, 트럭의 무게는 서로 같지 않을 수 있다. 다리 위에는 단지 w 대의 트럭만 동시에 올라갈 수 있다. 다리의 길이는 w 단위길이(unit distance)이며, 각 트럭들은 하나의 단위시간(unit time)에 하나의 단위길이만큼만 이동할 수 있다고 가정한다. 동시에 다리 위에 올라가 있는 트럭들의 무게의 합은 다리의 최대하중인 L보다 작거나 같아야 한다. 참고로, 다리 위에 완전히 올라가지 못한 트럭의 무게는 다리 위의 트럭들의 무게의 합을 계산할 때 포함하지 않는다고 가정한다.</p>
+<p>예를 들어, 다리의 길이 w는 2, 다리의 최대하중 L은 10, 다리를 건너려는 트럭이 트럭의 무게가 [7, 4, 5, 6]인 순서대로 다리를 오른쪽에서 왼쪽으로 건넌다고 하자. 이 경우 모든 트럭이 다리를 건너는 최단시간은 아래의 그림에서 보는 것과 같이 8 이다.</p>
+<p><img alt="" src="./assets/13335/1571a59e-75af-41ad-bd78-76164b7eca0e.png"/></p>
+<p>Figure 1. 본문의 예에 대해 트럭들이 다리를 건너는 과정.</p>
+<p>다리의 길이와 다리의 최대하중, 그리고 다리를 건너려는 트럭들의 무게가 순서대로 주어졌을 때, 모든 트럭이 다리를 건너는 최단시간을 구하는 프로그램을 작성하라.</p></section>
+<section data-kind="input"><p>입력 데이터는 표준입력을 사용한다. 입력은 두 줄로 이루어진다. 입력의 첫 번째 줄에는 세 개의 정수 n (1 ≤ n ≤ 1,000) , w (1 ≤ w ≤ 100) and L (10 ≤ L ≤ 1,000)이 주어지는데, n은 다리를 건너는 트럭의 수, w는 다리의 길이, 그리고 L은 다리의 최대하중을 나타낸다. 입력의 두 번째 줄에는 n개의 정수 a<sub>1</sub>, a<sub>2</sub>, ⋯ , a<sub>n</sub> (1 ≤ a<sub>i</sub> ≤ 10)가 주어지는데, a<sub>i</sub>는 i번째 트럭의 무게를 나타낸다.</p></section>
+<section data-kind="output"><p>출력은 표준출력을 사용한다. 모든 트럭들이 다리를 건너는 최단시간을 출력하라.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 2 10
+7 4 5 6
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 100 100
+10
+</pre>
+<pre data-kind="sample-output">101
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10 100 100
+10 10 10 10 10 10 10 10 10 10
+</pre>
+<pre data-kind="sample-output">110
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Daejeon Nationalwide Internet Competition 2016 L번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Trucks</h1>
+<section data-kind="description"><p>There are n cargo trucks in a line to cross a one lane wide bridge over a river. The order of trucks cannot be changed and the weight of each truck may not be the same. Only w trucks can be on the bridge at the same time. We assume that the length of the bridge is w unit distance and each truck moves a unit distance in a unit time. The sum of the weights of the trucks on the bridge should be less than or equal to L due to the maximum safe load of the bridge. Note that the weights of trucks that aren’t fully present on the bridge are not considered in the load calculation of the trucks on the bridge.</p>
+<p>For example, let w be 2 and L be 10 and the sequence of the weights of the trucks be [7, 4, 5, 6] and the trucks are crossing from right to left. Then, the earliest time for all the trucks to cross the bridge is 8, as illustrated in Figure 1.</p>
+<p><img alt="" src="./assets/13335/1571a59e-75af-41ad-bd78-76164b7eca0e.png"/></p>
+<p>Figure 1. Trucks crossing the bridge.</p>
+<p>You are given the maximum affordable number of the trucks on the bridge and the maximum safe load of the bridge and the sequence of the weights of the trucks. Write a program for finding the earliest time for the trucks to cross the bridge.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of two lines. The first line contains three integers n (1 ≤ n ≤ 1,000), w (1 ≤ w ≤ 100) and L (10 ≤ L ≤ 1,000) where n is the number of trucks to cross the bridge, w is the maximum affordable number of trucks on the bridge and L is the maximum safe load of the bridge. The second line contains n integers a<sub>1</sub>, a<sub>2</sub>, ⋯ , a<sub>n</sub> (1 ≤ a<sub>i</sub> ≤ 10), where a<sub>i</sub> represents the weight of i-th truck.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print the earliest time to cross the bridge. </p></section>
+</section>
+</article>

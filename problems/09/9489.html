@@ -1,0 +1,52 @@
+<article data-problem-id="9489" data-locale="ko">
+<h1 data-kind="title">9489. 사촌</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>증가하는 정수 수열을 이용해서 트리를 만드는 방법은 다음과 같다.</p>
+<ul>
+<li>첫 번째 정수는 트리의 루트 노드이다.</li>
+<li>다음에 등장하는 연속된 수의 집합은 루트의 자식을 나타낸다. 이 집합에 포함되는 수의 첫 번째 수는 항상 루트 노드+1보다 크다.</li>
+<li>그 다음부터는 모든 연속된 수의 집합은 아직 자식이 없는 노드의 자식이 된다. 그러한 노드가 여러 가지 인 경우에는 가장 작은 수를 가지는 노드의 자식이 된다.</li>
+<li>집합은 수가 연속하지 않는 곳에서 구분된다.</li>
+</ul>
+<p>예를 들어, 수열 1 3 4 5 8 9 15 30 31 32를 위의 규칙을 이용해 트리를 만들면 아래 그림과 같이 된다.</p>
+<p><img alt="" src="./assets/9489/4c1bc55b-fbcb-4bed-a1fc-1870a3ba1e07.png"/></p>
+<p>두 노드의 부모는 다르지만, 두 부모가 형제(sibling)일 때 두 노드를 사촌이라고 한다.</p>
+<p>수열 특정 노드 번호 k가 주어졌을 때, k의 사촌의 수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스의 첫째 줄에는 노드의 수 n과 사촌의 수를 구해야 하는 노드의 번호 k가 주어진다. (1 ≤ n ≤ 1,000, 1 ≤ k ≤ 1,000,000) 다음 줄에는 총 n개의 수가 주어지며, 모든 수는 1보다 크거나 같고, 1,000,000보다 작거나 같다. 입력으로 주어지는 수열은 항상 증가한다. k는 항상 수열에 포함되는 수이다.</p>
+<p>입력의 마지막 줄에는 0이 두 개 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스 마다, k의 사촌의 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 15
+1 3 4 5 8 9 15 30 31 32
+12 9
+3 5 6 8 9 10 13 15 16 22 23 25
+10 4
+1 3 4 5 8 9 15 30 31 32
+0 0
+</pre>
+<pre data-kind="sample-output">5
+1
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Southeast USA Regional &gt; 2013 Southeast USA Regional Programming Contest &gt; Division 2 E번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: corea</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Count your Cousins</h1>
+<section data-kind="description"><p>A tree is formed from a strictly increasing sequence of integers as follows: </p>
+<ul>
+<li>The first integer in the sequence is the root of the tree </li>
+<li>The next set of consecutive integers in the sequence describes the children of the root. The first of these will be greater than root+1. </li>
+<li>From there, each set of consecutive integers describes the children of the lowest numbered node which does not yet have children. </li>
+<li>Non-consecutive integers mark a break between one set of children and the next. </li>
+</ul>
+<p>For example, the sequence: </p>
+<p>1 3 4 5 8 9 15 30 31 32 </p>
+<p>Would produce the following tree: </p>
+<p><img alt="" src="./assets/9489/4c1bc55b-fbcb-4bed-a1fc-1870a3ba1e07.png"/></p>
+<p>Two nodes are considered to be Cousins if they have different parents, but their parents are siblings. Given a tree and a particular node of that tree, count the number of Cousins of the node. </p></section>
+<section data-kind="input"><p>There will be several test cases in the input. Each test case will begin with a line with two integers, n (1≤n≤1,000) and k (1≤k≤1,000,000), where n is the number of nodes in the tree, and k is the particular node of interest. On the following line will be n integers, all in the range from 1 to 1,000,000, and guaranteed to be strictly increasing. These describe the tree, in the manner described above. The integers will be separated with a single space. There will be no extra spaces. The value k is guaranteed to be one of the integers on the second line. Input will end with a line with two 0s. </p></section>
+<section data-kind="output"><p>For each test case, output a single integer, indicating the number of cousins of node k. Output no spaces, and do not separate answers with blank lines. </p></section>
+</section>
+</article>

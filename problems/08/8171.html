@@ -1,0 +1,37 @@
+<article data-problem-id="8171" data-locale="en">
+<h1 data-kind="title">8171. Algorithm Speedup</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="8" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>As a punishment for misbehaving, Byteasar is to calculate a certain mysterious and nasty Boolean-valued function F(x,y), which is defined for a pair of positive integer sequences x=(x<sub>1</sub>,…,x<sub>n</sub>), y=(y<sub>1</sub>,…,y<sub>m</sub>) as follows:</p>
+<pre>
+boolean F(x,y)
+if W(x)≠W(y) then return 0
+else if |W(x)|=|W(y)|=1 then return 1
+else return F(p(x),p(y)) ∧ F(s(x),s(y)).</pre>
+<p>Where:</p>
+<ul>
+<li>W(x) denotes the set of members of the sequence x (order and repetitions of elements are insignificant),</li>
+<li>p(x) denotes the longest prefix (initial part of any length) of the sequence x, such that W(x)≠W(p(x)),</li>
+<li>s(x) denotes the longest suffix (final part of any length) of the sequence x, such that W(x)≠W(s(x)),</li>
+<li>∧ denotes the logical conjunction, 1 - true, 0 - false, and |z| - cardinality of set z.</li>
+</ul>
+<p>For example, for the sequence x=(2,3,7,2,7,4,7,2,4) we have: W(x)={2,3,4,7}, p(x)=(2,3,7,2,7), s(x)=(7,2,7,4,7,2,4). For very large data a programme calculating values of the function F directly from definition is too slow by any standards. Therefore you are to make these calculations as fast as possible.</p>
+<p>Write a programme that reads several pairs of sequences (x,y) from the standard input and prints out the values F(x,y) on the standard output for every input pair.</p></section>
+<section data-kind="input"><p>The first line of the standard input contains one integer k (1 ≤ k ≤ 13) denoting the number of sequence pairs to analyse. Next 3k line hold descriptions of test cases. The first line of each description contains two integers n and m (1 ≤ n,m ≤ 100,000) separated by a single space and denoting the lengths of the first and second sequence, respectively. The second line holds n integers x<sub>i</sub> (1 ≤ x<sub>i</sub> ≤ 100) that form the sequence x, separated by single spaces. The third line holds m integers y<sub>i</sub> (1 ≤ y<sub>i</sub> ≤ 100), that form the sequence y, separated by single spaces.</p></section>
+<section data-kind="output"><p>The output should consist of exactly k lines; the i-th line (for 1 ≤ i ≤ k) should contain a single integer - 0 or 1 - the value of F(x,y) for i-th test case.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+4 5
+3 1 2 1
+1 3 1 2 1
+7 7
+1 1 2 1 2 1 3
+1 1 2 1 3 1 3
+</pre>
+<pre data-kind="sample-output">0
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 2008/2009 &gt; Stage 1 3번</p></section>
+</article>

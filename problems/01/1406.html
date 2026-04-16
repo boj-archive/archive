@@ -1,0 +1,111 @@
+<article data-problem-id="1406" data-locale="ko">
+<h1 data-kind="title">1406. 에디터</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.3" data-unit="s" data-extra="하단 참고"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>한 줄로 된 간단한 에디터를 구현하려고 한다. 이 편집기는 영어 소문자만을 기록할 수 있는 편집기로, 최대 600,000글자까지 입력할 수 있다.</p>
+<p>이 편집기에는 '커서'라는 것이 있는데, 커서는 문장의 맨 앞(첫 번째 문자의 왼쪽), 문장의 맨 뒤(마지막 문자의 오른쪽), 또는 문장 중간 임의의 곳(모든 연속된 두 문자 사이)에 위치할 수 있다. 즉 길이가 L인 문자열이 현재 편집기에 입력되어 있으면, 커서가 위치할 수 있는 곳은 L+1가지 경우가 있다.</p>
+<p>이 편집기가 지원하는 명령어는 다음과 같다.</p>
+<table>
+<tbody>
+<tr>
+<th>L</th>
+<td>커서를 왼쪽으로 한 칸 옮김 (커서가 문장의 맨 앞이면 무시됨)</td>
+</tr>
+<tr>
+<th>D</th>
+<td>커서를 오른쪽으로 한 칸 옮김 (커서가 문장의 맨 뒤이면 무시됨)</td>
+</tr>
+<tr>
+<th>B</th>
+<td>커서 왼쪽에 있는 문자를 삭제함 (커서가 문장의 맨 앞이면 무시됨)<br/>
+			삭제로 인해 커서는 한 칸 왼쪽으로 이동한 것처럼 나타나지만, 실제로 커서의 오른쪽에 있던 문자는 그대로임</td>
+</tr>
+<tr>
+<th>P \$</th>
+<td>\$라는 문자를 커서 왼쪽에 추가함</td>
+</tr>
+</tbody>
+</table>
+<p>초기에 편집기에 입력되어 있는 문자열이 주어지고, 그 이후 입력한 명령어가 차례로 주어졌을 때, 모든 명령어를 수행하고 난 후 편집기에 입력되어 있는 문자열을 구하는 프로그램을 작성하시오. 단, 명령어가 수행되기 전에 커서는 문장의 맨 뒤에 위치하고 있다고 한다.</p></section>
+<section data-kind="input"><p>첫째 줄에는 초기에 편집기에 입력되어 있는 문자열이 주어진다. 이 문자열은 길이가 N이고, 영어 소문자로만 이루어져 있으며, 길이는 100,000을 넘지 않는다. 둘째 줄에는 입력할 명령어의 개수를 나타내는 정수 M(1 ≤ M ≤ 500,000)이 주어진다. 셋째 줄부터 M개의 줄에 걸쳐 입력할 명령어가 순서대로 주어진다. 명령어는 위의 네 가지 중 하나의 형태로만 주어진다.</p></section>
+<section data-kind="output"><p>첫째 줄에 모든 명령어를 수행하고 난 후 편집기에 입력되어 있는 문자열을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">abcd
+3
+P x
+L
+P y
+</pre>
+<pre data-kind="sample-output">abcdyx
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">abc
+9
+L
+L
+L
+L
+L
+P x
+L
+B
+P y
+</pre>
+<pre data-kind="sample-output">yxabc
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">dmih
+11
+B
+B
+P x
+L
+B
+B
+B
+P y
+D
+D
+P z
+</pre>
+<pre data-kind="sample-output">yxz
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2004 &gt; National Competition #1 - Juniors 2번</p><ul><li>문제를 번역한 사람: author5</li><li>문제의 오타를 찾은 사람: wkd48632</li><li>데이터를 추가한 사람: djm03178</li><li>어색한 표현을 찾은 사람: naong606</li><li>시간 제한을 수정한 사람: jh05013</li><li>메모리 제한을 수정한 사람: djm03178</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">editor</h1>
+<section data-kind="description"><p>You are given a text that is a sequence of characters.</p>
+<p>Cursor can be positioned inside of the text (between any two consecutive characters), at the beginning (left of the first character) or at the end (right of the last character) of the text.</p>
+<p>You are given sequence of operations you must perform on the text. </p>
+<p>Possible operations are: </p>
+<table>
+<tbody>
+<tr>
+<th>L</th>
+<td>move cursor one character to the left (if cursor is at the beginning, do nothing)</td>
+</tr>
+<tr>
+<th>D</th>
+<td>move cursor one character to the right (if cursor is at the end, do nothing)</td>
+</tr>
+<tr>
+<th>B</th>
+<td>delete character left of the cursor (if cursor is at the beginning, do nothing)</td>
+</tr>
+<tr>
+<th>P $</th>
+<td>add character $ right of the cursor (character $ is any lowercase letter of English alphabet)</td>
+</tr>
+</tbody>
+</table>
+<p>Before execution of given operations, cursor is at the end of the text. </p>
+<p>Write a program that will determine what would the text look like after execution of given operations. </p></section>
+<section data-kind="input"><p>In the first row there is the text. It consists only of lowercase letters of English alphabet and its maximal length is 100,000 characters.</p>
+<p>In the next row there is an integer N, 1 ≤ N ≤ 500,000, number of given operations. </p>
+<p>In the next N rows there are operations given in the order of execution. </p></section>
+<section data-kind="output"><p>In first and only row you should write text after the execution of all the operations. </p></section>
+</section>
+</article>

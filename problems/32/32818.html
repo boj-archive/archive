@@ -1,0 +1,79 @@
+<article data-problem-id="32818" data-locale="en">
+<h1 data-kind="title">32818. Cleaning Robot</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The road network of a city consists of a set of axis-parallel rectangles. Each rectangle road may overlap with others as shown in the figure below. The city operates an autonomous cleaning robot that is responsible to clean the entire roads every day. During cleaning, each rectangle is classified into one of three types as follows.</p>
+<ol>
+<li>Uncleared (UC): A rectangle that the cleaning robot has never visited.</li>
+<li>Partially cleared (PC): A rectangle that has been cleaned partially.</li>
+<li>All cleared (AC): A rectangle that has been completely cleaned.</li>
+</ol>
+<p>The cleaning robot works according to the following routing algorithm.</p>
+<ul>
+<li>The robot moves in a clockwise direction while cleaning each rectangle.</li>
+<li>If the robot encounters a road of a new UC rectangle during the cleaning of a rectangle, it will turn at the crossing point and move towards the UC rectangle.</li>
+<li>When a rectangle is completely cleaned as the robot reaches a point $(x, y)$ and another PC rectangle is encountered at $(x, y)$, the robot resumes cleaning the PC rectangle at that same point $(x, y)$.</li>
+<li>If the robot returns to the starting point, it will stay at that point afterwards.</li>
+<li>It takes the robot one second to move a unit distance along edges, and takes two seconds in changing direction at a crossing point or corner.</li>
+</ul>
+<p>Let us explain the routing algorithm with the following example. The example road network consists of four rectangles $\{R_1, R_2, R_3, R_4\}$ where the starting point is $s$ of $R_1$.</p>
+<p><img alt="" src="./assets/32818/8a5f3f66-c3af-4178-ab7f-1f5dc358bb89"/></p>
+<p>The orange lines in the following figure depict the trajectory of the cleaning robot starting from $s$ of $R_1$.</p>
+<p><img alt="" src="./assets/32818/e786105a-3d24-4a63-9976-40600ff64f38"/></p>
+<p>Given information about $n$ rectangles, we want to know the exact locations of the robot for the five query points $t_i$ ($1 ≤ i ≤ 5$) in time. Note that the starting point is designated to the upper left corner of the rectangle $R_1$.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input starts $1 ≤ i ≤ 5$ with a line containing one integer, $n$ ($1 ≤ n ≤ 50$), where $n$ is the number of rectangles $R_i$. The second line gives the five query points $t_i$ ($1 ≤ i ≤5$) in time where $1 ≤ t_i ≤ 100\,000$. The $i$-th line of following $n$ lines gives four integers $x_l$, $y_l$, $x_u$, $y_u$ for $R_i$ where $(x_l , y_l)$ is the lower left corner and $(x_u, y_u)$ is the upper right corner where $1 ≤ x_l &lt; x_u ≤1\,000$, and $1 ≤ y_l &lt; y_u ≤ 1\,000$. Note that the intersection points between rectangles are all in the middle of edges, not at corner points, and there are no edge overlaps among rectangles, so the configurations below are not given in this problem. Also note that rectangles are not necessarily all connected into one component.</p>
+<p><img alt="" src="./assets/32818/39382e93-dfa8-4456-b933-ecfca1acc399"/></p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly five lines. The line should contain two integers $x_i$, $y_i$ where $(x_i, y_i)$ is the location of the cleaning robot at time $t_i$ ($1 ≤ i ≤ 5$).</p>
+<p>The following shows sample input and output for three test cases. Note that at time $t = 0$, the robot is ready to start at the starting point.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+1234 10000 700 3000 5000
+100 500 300 800
+100 100 900 400
+150 30 190 550
+230 350 700 700
+</pre>
+<pre data-kind="sample-output">900 376
+100 800
+696 700
+190 452
+230 476
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7
+9001 8002 7003 6004 5005
+200 100 300 800
+350 100 500 800
+600 100 700 800
+100 600 800 700
+100 400 800 500
+100 200 800 300
+900 200 1000 700
+</pre>
+<pre data-kind="sample-output">263 100
+154 600
+551 700
+500 142
+235 400
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+1298 5574 3332 1794 7141
+400 150 650 700
+100 100 750 500
+200 400 850 600
+500 300 1000 650
+150 150 350 350
+</pre>
+<pre data-kind="sample-output">750 262
+500 540
+812 600
+418 100
+400 699
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Seoul Nationalwide Internet Competition 2024 A번</p></section>
+</article>

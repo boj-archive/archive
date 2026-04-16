@@ -1,0 +1,44 @@
+<article data-problem-id="10526" data-locale="ko">
+<h1 data-kind="title">10526. 왜판원 순회</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="9" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>외판원 현우는 자신의 직업에 불만이 많다. 그래서 현우는 외판원도 아니고 왜판원이다.</p>
+<p>외판원 문제는 그래프에서 모든 정점을 방문하여 시작점으로 돌아오는 최단경로를 찾아야 하는 유명한 문제이다. 왜판원 문제의 목표는 조금 다르다. 정점의 개수가 N개인 그래프에서 역시 모든 정점을 방문하여 시작점으로 돌아오되, 정확히 그 길이가 L인 경로가 존재하는지를 알아내야 한다. 다시 말해서, 경로의 길이가 L이고 크기가 N인 싸이클이 존재하는지를 알아내야 한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 정점의 개수 N과 목표로 하는 거리 L이 주어진다(2 ≤ N ≤ 14, L (1 ≤ L ≤ 10<sup>15</sup>).</p>
+<p>이어서 N개의 줄에 걸쳐, 정점 i, j 사이의 거리 d<sub>ij</sub>가 i번째 줄의 j번째 값으로 주어진다(i ≠ j이면 1 ≤ d<sub>ij</sub> ≤ L, 모든 i에 대해 d<sub>ii</sub> = 0). 모든 정점 1 ≤ i, j, k ≤ N에 대해 d<sub>ij</sub> = d<sub>ji</sub>이고 d<sub>ij</sub> ≤ d<sub>ik</sub> + d<sub>kj</sub>이다.</p></section>
+<section data-kind="output"><p>첫째 줄에 길이가 L이고 크기가 N인 싸이클이 존재한다면 "possible", 그렇지 않다면 "impossible"을 큰따옴표 없이 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 10
+0 3 2 1
+3 0 1 3
+2 1 0 2
+1 3 2 0
+</pre>
+<pre data-kind="sample-output">possible
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 5
+0 1 2
+1 0 3
+2 3 0
+</pre>
+<pre data-kind="sample-output">impossible
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2014 I번</p><ul><li>문제를 만든 사람: Jeroen Bransen</li><li>문제를 번역한 사람: kks227</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Indoorienteering</h1>
+<section data-kind="description"><p>Lukáš really likes orienteering, a sport that requires locating control points in rough terrain. To entertain the NWERC participants Lukáš wants to organize an orienteering race. However, it would be too harsh for the participants to be outdoors in this cold Swedish November weather, so he decided to jump on the new trend of indoor races, and set the race inside the B building of Linköping University.</p>
+<p>Lukáš has already decided on the locations of the control points. He has also decided on the exact length of the race, so the only thing remaining is to decide in which order the control points should be visited such that the length of the total race is as he wishes. Because this is not always possible, he asks you to write a program to help him.</p>
+<p><em>Note from the organizer: the NWERC indoorienteering race for this year has been cancelled since we neglected to apply for an orienteering permit in time from the university administration. (We still need you to solve the problem so that we can organize it for next year.)</em></p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>one line with two integers n (2 ≤ n ≤ 14) and L (1 ≤ L ≤ 10<sup>15</sup>), the number of control points and the desired length of the race, respectively;</li>
+<li>n lines with n integers each. The jth integer on the ith line, d<sub>ij</sub> , denotes the distance between control point i and j (1 ≤ d<sub>ij</sub> ≤ L for i ≠ j, and d<sub>ii</sub> = 0). For all 1 ≤ i, j, k ≤ N it is the case that d<sub>ij</sub> = d<sub>ji</sub> and d<sub>ij</sub> ≤ d<sub>ik</sub> + d<sub>kj</sub> .</li>
+</ul></section>
+<section data-kind="output"><p>Output one line with “possible” if it is possible to visit all control points once in some order and directly return to the first one such that the total distance is exactly L, and “impossible” otherwise.</p></section>
+</section>
+</article>

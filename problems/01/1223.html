@@ -1,0 +1,47 @@
+<article data-problem-id="1223" data-locale="ko">
+<h1 data-kind="title">1223. 마법의 돌</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>어느 날 고고학자 선영이는 미지의 세계에서 신비한 마법의 돌을 찾았다. 그런데 그 마법의 돌에는 X와 I로 이루어진 문자열이 새겨져 있었다. 그래서, 선영이는 마법의 돌을 분류하기 위한 기준을 세웠다.</p>
+<p>"n-k-마법의 돌"이란 X와 I의 개수가 합해서 n개이고 X와 I가 붙어 있는 부분이 k개 이하인 마법의 돌이다.</p>
+<p>그리고 어떤 마법의 돌이 있을 때 그 돌을 180도 회전해서 나온 돌도 같은 돌으로 보는데 그 2개의 돌 중에서 사전순으로 앞서는 돌만 고려한다.(예를 들면 IXXIIXXX와 XXXIIXXI가 있을 때 IXXIIXXX만 쓰인다.)</p>
+<p>이때 "n-k-마법의 돌"을 사전순으로 정렬했다고 할 때 그 중 i번째 "n-k-마법의 돌"을 알고 싶다.</p></section>
+<section data-kind="input"><p>첫줄에 n, k, i가 주어진다. (0 ≤ k &lt; n ≤ 60, 0 &lt; i &lt; 10<sup>18</sup>)</p></section>
+<section data-kind="output"><p>i번째 "n-k-마법의 돌"이 있다면 그것을 출력하고 없다면 NO SUCH STONE을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2 5
+</pre>
+<pre data-kind="sample-output">XIX
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 2 7
+</pre>
+<pre data-kind="sample-output">NO SUCH STONE
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>3-2-마법의 돌은 III, IIX, IXI, IXX, XIX, XXX 이렇게 6개가 있다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2008 3번</p><ul><li>문제를 번역한 사람: author4</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Magical stones</h1>
+<section data-kind="description"><p>Famous stones Xi-n-k can only be found in Wonderland. Such a stone is simply a granite board with an inscription consisting only of letters X and I. Each board contains exactly n letters. There are not more than k positions in each board where letters X and I are next to each other.</p>
+<p>The top and bottom sides of the stones are not ﬁxed, so the stones can be rotated upside-down. For instance two ﬁgures below depict exactly the same stone:</p>
+<p><code>IXXIIXXX</code> <code>XXXIIXXI</code></p>
+<p>Fig. 1: Two ways of looking at the same stone. This stone is of type Xi-8-3, but also Xi-8-4 (and also of any type Xi-8-k for k ≥ 3).</p>
+<p>No two magic stones in Wonderland are the same, i.e. no two stones contain the same inscription (remember that the upside-down rotation of a stone is allowed).</p>
+<p>If it is possible to read the inscription of some stone in two diﬀerent ways (using the upside-down rotation) then the canonical representation of the stone is deﬁned as the lexicographically less1 of these two ways of reading the inscription.</p>
+<p>If a stone’s inscription is symmetrical, i.e. the upside-down rotation does not change it, then its canonical representation is deﬁned as the unique way of reading this inscription.</p>
+<p>Example: There are exactly 6 stones of type Xi-3-2. Their canonical representations written in lexicographical order are: <code>III</code>, <code>IIX</code>, <code>IXI</code>, <code>IXX</code>, <code>XIX</code> and <code>XXX</code>.</p>
+<p>Alice is a well-known expert on the Xi-n-k stones from Wonderland. She would like to create a lexicographical index of the canonical representations of all stones of type Xi-n-k (for some speciﬁc values of n and k). What inscription should be written at position i of the index, for a given value of i?</p>
+<p>Write a program which:</p>
+<ul>
+<li>reads numbers n, k and i from the standard input,</li>
+<li>determines the i-th (in the lexicographical order) canonical representation of a Xi-n-k stone,</li>
+<li>writes the result to the standard output.</li>
+</ul></section>
+<section data-kind="input"><p>The ﬁrst and only line of the standard input contains three integers n, k and i (0 ≤ k &lt; n ≤ 60, 0 &lt; i &lt; 10<sup>18</sup>) separated by single spaces.</p></section>
+<section data-kind="output"><p>The ﬁrst and only line of the standard output should contain the i-th (in the lexicographical order) canonical representation of a Xi-n-k stone.</p>
+<p>If the number of Xi-n-k stones is less than i then the ﬁrst and only line of output should contain expression <code>NO SUCH STONE</code>.</p></section>
+</section>
+</article>

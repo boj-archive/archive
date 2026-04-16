@@ -1,0 +1,83 @@
+<article data-problem-id="20980" data-locale="ja">
+<h1 data-kind="title">20980. パンケーキ (Pancake)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2.5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>ビ太郎はパンケーキ店で働いている．</p>
+<p>この店で最も人気のあるメニューは N 枚のパンケーキが積み重なったパンケーキタワーである．店で作られているパンケーキには 3 種類の味があり，それぞれ <code>A</code>，<code>B</code>，<code>C</code> と呼ぶことにする．</p>
+<p>ここで，パンケーキの並び方が次の条件を満たすようになっているパンケーキタワーを<strong>良いパンケーキタワー</strong>と呼ぶことにする．</p>
+<ul>
+<li>すべての味 <code>A</code> のパンケーキと味 <code>B</code> のパンケーキの組において，味 <code>A</code> のパンケーキが味 <code>B</code> のパンケーキより上にある．</li>
+<li>すべての味 <code>A</code> のパンケーキと味 <code>C</code> のパンケーキの組において，味 <code>A</code> のパンケーキが味 <code>C</code> のパンケーキより上にある．</li>
+<li>すべての味 <code>B</code> のパンケーキと味 <code>C</code> のパンケーキの組において，味 <code>B</code> のパンケーキが味 <code>C</code> のパンケーキより上にある．</li>
+</ul>
+<p>例えば，パンケーキの味がそれぞれ上から順に <code>AABBBC</code>，<code>ACC</code>，<code>BBBB</code> となっているパンケーキタワーはどれも良いパンケーキタワーであるが，<code>AABABCC</code>，<code>CA</code> となっているパンケーキタワーはどれも良いパンケーキタワーではない．</p>
+<p>盛り付け担当のビ太郎はパンケーキタワーに対して次の操作を行うことができる．</p>
+<ul>
+<li>操作 k (2 ≦ k ≦ N)：上から k 枚目のパンケーキの下側にフライ返しを差し込み，そこから上のパンケーキをひっくり返す．すなわち，上から k 枚のパンケーキの並び方を反転させる．</li>
+</ul>
+<p>例えば，パンケーキの味が上から順に <code>ABCB</code> となっているパンケーキタワーに操作 2，操作 3，操作 4 をそれぞれ行った場合，パンケーキの並び方は <code>BACB</code>，<code>CBAB</code>，<code>BCBA</code> となる．</p>
+<p>今，Q 皿のパンケーキタワーがあり，i 皿目 (1 ≦ i ≦ Q) のパンケーキタワーはパンケーキの味が上から順に S<sub>i,1</sub> S<sub>i,2</sub> … S<sub>i,N</sub> となっている．ビ太郎はそれぞれのパンケーキタワーについて，できる限り少ない回数の操作で良いパンケーキタワーにしたい．</p>
+<p>Q 皿のパンケーキタワーの並び方の情報が与えられるので，それぞれのパンケーキタワーについて，良いパンケーキタワーにするのに必要な操作の回数の最小値を求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は以下の形式で標準入力から与えられる．</p>
+<p>N Q<br/>
+S<sub>1</sub><br/>
+S<sub>2</sub><br/>
+:<br/>
+S<sub>Q</sub></p>
+<p>ただし，S<sub>i</sub> (1 ≦ i ≦ Q) は長さ N の文字列で，その j 文字目 (1 ≦ j ≦ N) は S<sub>i,j</sub> である．</p></section>
+<section data-kind="output"><p>標準出力に Q 行出力せよ．i 行目 (1 ≦ i ≦ Q) には，i 皿目のパンケーキタワーについて，良いパンケーキタワーにするのに必要な操作の回数の最小値を出力せよ．</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≦ N ≦ 13．</li>
+<li>1 ≦ Q ≦ 100 000．</li>
+<li>S<sub>i,j</sub> は <code>A</code>，<code>B</code>，<code>C</code> のいずれかである (1 ≦ i ≦ Q，1 ≦ j ≦ N)．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 3
+ABCBA
+CCBAB
+AAAAA
+</pre>
+<pre data-kind="sample-output">3
+2
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 5
+AC
+AC
+AC
+AC
+AC
+</pre>
+<pre data-kind="sample-output">0
+0
+0
+0
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">13 1
+ABCCABCBACBAA
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">13 4
+CCAAACBAAAABB
+BBBCCBCCCBCBC
+CCCAAAABBBBBB
+AABCBCACBACBA
+</pre>
+<pre data-kind="sample-output">4
+6
+2
+10
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2020/2021 예선 2 2번</p></section>
+</article>

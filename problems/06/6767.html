@@ -1,0 +1,169 @@
+<article data-problem-id="6767" data-locale="en">
+<h1 data-kind="title">6767. A Coin Game</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>When she is bored, Jo Coder likes to play the following game with coins on a table. She takes a set of distinct coins and lines them up in a row. For example, let us say that she has a penny (P, worth \$0.01), a nickel (N, worth \$0.05), and a dime (D, worth \$0.10). She lines them up in an arbitrary order, (for example, D N P), and then moves them around with the goal of placing them in strictly increasing order by value, that is P N D (i.e., \$0.01, \$0.05, \$0.10). She has particular rules that she follows:</p>
+<ul>
+<li>The initial coin line-up defines all positions where coins can be placed. That is, no additional positions can be added later, and even if one of the positions does not have a coin on it at some point, the position still exists.</li>
+<li>The game consists of a sequence of moves and in each move Jo moves a coin from one position to an adjacent position.</li>
+<li>The coins can be stacked, and in a move Jo always takes the top coin from one stack and moves it to the top of another stack.</li>
+<li>In a stack of coins, Jo never places a higher-value coin on top of a lower-value coin.</li>
+</ul>
+<p>For simplicity, let the coins have consecutive integer values (e.g., denote the penny as 1, nickel as 2, and dime as 3). Then, in the above example, Jo could play the game in the following way in 20 moves (where XY denotes that coin X is on top of coin Y):</p>
+<table>
+<tbody>
+<tr>
+<td>Move</td>
+<td>Position 1</td>
+<td>Position 2</td>
+<td>Position 3</td>
+</tr>
+<tr>
+<td>initial</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>12</td>
+<td> </td>
+</tr>
+<tr>
+<td>2</td>
+<td>13</td>
+<td>2</td>
+<td> </td>
+</tr>
+<tr>
+<td>3</td>
+<td>13</td>
+<td> </td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3</td>
+<td> </td>
+<td>12</td>
+</tr>
+<tr>
+<td>6</td>
+<td> </td>
+<td>3</td>
+<td>12</td>
+</tr>
+<tr>
+<td>7</td>
+<td> </td>
+<td>13</td>
+<td>2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1</td>
+<td>23</td>
+<td> </td>
+</tr>
+<tr>
+<td>10</td>
+<td> </td>
+<td>123</td>
+<td> </td>
+</tr>
+<tr>
+<td>11</td>
+<td> </td>
+<td>23</td>
+<td>1</td>
+</tr>
+<tr>
+<td>12</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>13</td>
+<td>2</td>
+<td>13</td>
+<td> </td>
+</tr>
+<tr>
+<td>14</td>
+<td>12</td>
+<td>3</td>
+<td> </td>
+</tr>
+<tr>
+<td>15</td>
+<td>12</td>
+<td> </td>
+<td>3</td>
+</tr>
+<tr>
+<td>16</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>17</td>
+<td>2</td>
+<td> </td>
+<td>13</td>
+</tr>
+<tr>
+<td>18</td>
+<td> </td>
+<td>2</td>
+<td>13</td>
+</tr>
+<tr>
+<td>19</td>
+<td> </td>
+<td>12</td>
+<td>3</td>
+</tr>
+<tr>
+<td>20</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>For some starting configurations, it is not always possible to obtain the goal of strictly increasing order.</p></section>
+<section data-kind="input"><p>The input will contain some number of test cases. A test case consists of two lines. The first line contains a positive integer n (n &lt; 5), which is the number of coins. We assume that the coins are labeled 1, 2, 3, . . . n. The second line contains a list of numbers 1 to n in an arbitrary order, which represents the initial coin configuration. For the above example, the input test case would be:</p>
+<pre>
+<code>3 
+3 2 1</code> </pre>
+<p>The end of test cases is indicated by 0 on a line by itself.</p></section>
+<section data-kind="output"><p>For each test case, output one line, which will either contain the minimal number of moves in which Jo can achieve the goal coin line-up, or, if it is not possible to achieve the goal coin line-up, IMPOSSIBLE.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+3 2 1
+2
+2 1
+0
+</pre>
+<pre data-kind="sample-output">20
+IMPOSSIBLE
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2012 &gt; CCC 2012 Junior Division 5번</p><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2012 &gt; CCC 2012 Senior Division 4번</p></section>
+</article>

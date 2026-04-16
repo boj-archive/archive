@@ -1,0 +1,33 @@
+<article data-problem-id="20078" data-locale="en">
+<h1 data-kind="title">20078. Toy Train</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>Arezou and her brother Borzou are twins. They have received an amazing toy train set for their birthday, and they used it to build a railway system with $n$ stations and $m$ <em>one-way</em> tracks. The stations are numbered from $0$ to $n-1$. Each track starts at one station and ends at the same or a different station. There is at least one track starting at each station.</p>
+<p>Some stations are <em>charging stations</em>. Whenever the train arrives at a charging station, it gets fully charged. A fully charged train has enough energy to travel along $n$ consecutive tracks. That is, the train runs out of energy just when it enters the $(n+1)$-st track after last being charged.</p>
+<p>On each station there is a switch that can be pointed to any of the tracks that start at that station. When a train is at a station, it leaves it using the track that is pointed to by the switch on that station.</p>
+<p>The twins are going to play a game with their train. They have already divided all the stations between themselves: each station is either owned by Arezou or by Borzou. There is a single train. At the beginning of the game the train is at station $s$ and it is fully charged. To start the game, the owner of station $s$ points the switch on station $s$ to one of the tracks that start at station $s$. Then, they turn the train on and the train starts traveling along the tracks.</p>
+<p>Whenever the train enters a station for the first time, the owner of that station sets the switch on that station. Once a switch is set, it stays in the same position for the rest of the game. Thus, if a train re-enters a station it visited before, it will leave that station along the same track as before.</p>
+<p>Since there is a finite number of stations, the train will eventually start going along a <em>cycle</em>. A cycle is a sequence of <em>distinct</em>stations $c[0], c[1], \cdots, c[k-1]$ such that the train leaves station $c[i]$ (for $0 \leq i &lt; k-1$) using a track going to station $c[i+1]$, and it leaves station $c[k-1]$ using a track going to station $c[0]$. Note that a cycle may consist of a single station (i.e., have $k=1$) if the train leaves the station $c[0]$ using a track that goes back to $c[0]$.</p>
+<p>Arezou wins the game if the train continues going indefinitely, and Borzou wins if the train runs out of energy. In other words, if there is at least one charging station among $c[0], c[1], \cdots, c[k-1]$, the train can recharge and cycle indefinitely, and Arezou wins. Otherwise, it will run out of energy (possibly after turning around the cycle several times), and Borzou wins.</p>
+<p>You are given the description of the railway system. Arezou and Borzou are going to play $n$ games. In the $s$-th game, for $0 \leq s \leq n-1$, the train will initially be at station $s$. Your task is to find, for each game, whether there is a strategy for Arezou that guarantees she wins, regardless of how Borzou plays.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 \leq n \leq 5000$.</li>
+<li>$n \leq m \leq 20\,000$.</li>
+<li>There is at least one charging station.</li>
+<li>There is at least one track starting at each station.</li>
+<li>There might be tracks that start and end at the same station (i.e., $u[i] = v[i]$).</li>
+<li>Each track is distinct. In other words, there are no such two indices $i$ and $j$ ($0 \leq i &lt; j \leq m-1$) that $u[i]=u[j]$ and $v[i]=v[j]$.</li>
+<li>$0 \leq u[i], v[i] \leq n-1$ (for all $0 \leq i \leq m-1$).</li>
+</ul></section>
+<section data-kind="attachment"><ul>
+<li>train.h</li>
+<li>train.cpp</li>
+<li>grader.cpp</li>
+<li>01.in</li>
+<li>01.out</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2017 &gt; Day 1 3번</p><ul><li>문제를 만든 사람: Saeed Seddighin</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

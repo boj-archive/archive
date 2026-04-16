@@ -1,0 +1,43 @@
+<article data-problem-id="1910" data-locale="ko">
+<h1 data-kind="title">1910. 위닝</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>어제 자유시간에 혼자 위닝을 하면서 자신의 실력을 자랑하던 주호는 강조교한테 편안하게 버스를 타고 말았다.</p>
+<p>이에 화가 난 주호는 공부에 대한 생각도 잊은채 위닝을 연습하기로 결심하였다. 하지만 수업시간에 컴퓨터로 직접 하는것이 힘들었기 때문에 바깥에서 N개의 돌멩이로 전략을 세우기로 결심하였다.</p>
+<p>주호는 연구한 끝에 자신의 가장 큰 약점은 패스라는 것을 깨달았다. 결국 적절하게 돌멩이를 배치한 다음 효율적으로 패스하는 법을 연구하기로 했는데….</p>
+<p>N개의 돌멩이들이 있고  상호간에 패스가 가능한 쌍들이 있다. 즉 모든 쌍들 사이에 패스가 가능한 것이 아니다.</p>
+<p>주호는 이 돌멩이들을 적절하게 공격 그룹과 수비 그룹의 두 그룹으로 나누고자 한다. 하지만 패스가 효율적으로 이루어지기 위해서는 각각의 돌멩이들에 대해, 자신과 같은 그룹에 속해 있으면서 패스가 가능한 돌멩이들의 수가 짝수가 되어야 한다. 결국 주호의 목적은 이 조건을 만족하는 총 돌멩이의 숫자가 최대 몇 개인지 알아내는 것이다.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 돌멩이의 개수 N(1 ≤ N ≤ 200)이 주어진다. 그 다음 i+1번째 줄에 i번째 돌멩이가 패스할 수 있는 돌멩이의 개수 L<sub>i</sub>가 들어온다. 그리고 그 다음 각각의 줄에 L<sub>i</sub>개의 패스 가능한 돌멩이에 해당하는 숫자가 들어온다. 단 각각의 돌멩이들이 자신에게 패스하는 경우는 없고, A 돌멩이가 B 돌멩이의 패스가 가능하다면 B도 A에게 패스가 가능하다고 하자.</p></section>
+<section data-kind="output"><p>첫 번째 줄에 공격이나 수비 중 한쪽 그룹에 속한 돌멩이의 개수 M이 출력된다. 그리고 그 다음 줄에 그 그룹에 속한 돌멩이에 해당하는 숫자를 출력한다. 출력되지 않은 숫자는 반대편 그룹에 속하는 것으로 한다. 여러 가지 해가 존재하는 경우 그 중 하나만 출력하면 된다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+3 2 3 4
+2 1 3
+4 2 1 4 5
+2 1 3
+1 3
+</pre>
+<pre data-kind="sample-output">3
+1 2 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 2004/2005 &gt; Stage 3 3번</p><ul><li>문제를 번역한 사람: author6</li><li>스페셜 저지를 만든 사람: koosaga</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Two Parties</h1>
+<section data-kind="description"><p>King Byteasar has decided to throw two great parties and wants to invite to them every single Byteotian inhabitant. Of course he wants to invite each of them to exactly one of the parties. The king knows from his own vast experience that a person is having a good time when there is an even number of her/his friends at the party. Thus he has asked you to divide the country's inhabitants between two parties in a way that as many people as possible have an even number of friends at their party. A trivial division, i.e. one that leaves one party with no guests invited, is allowed. The acquaintanceship is a symmetric relation, i.e. whenever a person A knows the person B, the person B also knows the person A.</p>
+<p>Write a programme that:</p>
+<ul>
+<li>reads from the standard input the number of Byteotia's inhabitants and the description of their acquaintances,</li>
+<li>splits the inhabitants into two parties in such way that the number of people who have an even number of friends at their party is as large as possible,</li>
+<li>writes to the standard output a list of people who should be invited to the first party.</li>
+</ul></section>
+<section data-kind="input"><p>In the first line of the standard input there is one integer N (1 ≤ N ≤ 200) - it is the number of inhabitants of Byteotia. The inhabitants are numbered from 1 to N. In the following N lines there are the descriptions of subsequent persons' acquaintances. At the beginning of the (i+1)'th line there is an integer l<sub>i</sub> (0 ≤ l<sub>i</sub> ≤ N-1) - the number of friends of the ith inhabitant. It is followed by l<sub>i</sub> pairwise distinct numbers of the i'th inhabitant's friends. We assume that no inhabitant is her/his own friend. It follows that each acquaintance is written twice: if A and B know each other, then B appears on A's list of friends and A appears on B's.</p>
+<p> </p></section>
+<section data-kind="output"><p>In the first line of the standard output your programme should write one integer M - the number of people who are to come to the first party. In the second line the M numbers of these people should be written. The rest shall come to the second party.</p>
+<p>There are many correct divisions in this task - your programme should write any one of them.</p></section>
+<section data-kind="hint"><p><img alt="" src="./assets/1910/f7f741ff-1d98-458c-a66a-fc8e95fade44.gif"/></p>
+<p>In the above example everyone will have even number of friends at the party.</p>
+<p> </p></section>
+</section>
+</article>

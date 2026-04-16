@@ -1,0 +1,102 @@
+<article data-problem-id="31626" data-locale="en">
+<h1 data-kind="title">31626. Gift Exchange</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2.5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOI Academy has $N$ students, numbered from $1$ to $N$.</p>
+<p>A gift exchange party is planned to be held soon at JOI Academy. Each student has prepared a gift to bring there, and the value of the gift that student $i$ ($1 ≤ i ≤ N$) will bring is $A_i$. Students are unwilling to receive a gift whose value is too less than that of their own gift. Specifically, student $i$ will be dissatisfied if they receive a gift with a value strictly less than $B_i$. Here, $B_i &lt; A_i$ always holds.</p>
+<p>However, some of the $N$ students may not actually participate in the party. President $K$, the director of JOI Academy, is considering $Q$ possible groups of students as a group to participate in the gift exchange party, $j$-th ($1 ≤ j ≤ Q$) of which consists of $R_j - L_j + 1$ students $L_j , L_j + 1,\dots , R_j$.</p>
+<p>For some group of two or more students, if it is possible to exchange gifts within the group without anyone receiving their own gift or getting dissatisfied, that group is said to be <strong>gift exchangeable</strong>. More formally, a group of $m$ students ($m ≥ 2$) $p_1, p_2, \dots , p_m$ is <strong>gift exchangeable</strong> if and only if there exists a sequence $q_1, q_2, \dots , q_m$ which is a permutation of $p_1, p_2, \dots , p_m$ and satisfies each of the following conditions. Here, $q_k$ ($1 ≤ k ≤ m$) represents the number of student who gives their gift to student $p_k$.</p>
+<ul>
+<li>For all $k$ ($1 ≤ k ≤ m$)，$p_k \ne q_k$.</li>
+<li>For all $k$ ($1 ≤ k ≤ m$)，$A_{q_k} ≥ B_{p_k}$.</li>
+</ul>
+<p>President K is keen to make the gift exchange party successful, and thus examining whether each of the $Q$ groups is gift exchangeable or not.</p>
+<p>Write a program which, given information of students and groups, determines whether each of the $Q$ groups is gift exchangeable or not.</p></section>
+<section data-kind="input"><p>Read the following data from the standard input.</p>
+<blockquote>
+<p>$N$</p>
+<p>$A_1$ $A_2$ $\cdots$ $A_N$</p>
+<p>$B_1$ $B_2$ $\cdots$ $B_N$</p>
+<p>$Q$</p>
+<p>$L_1$ $R_1$</p>
+<p>$L_2$ $R_2$</p>
+<p>$\vdots$</p>
+<p>$L_Q$ $R_Q$</p>
+</blockquote></section>
+<section data-kind="output"><p>Write $Q$ lines to the standard output. On the $j$-th line ($1 ≤ j ≤ Q$), output <code>Yes</code> if the $j$-th group is gift exchangeable, and <code>No</code> otherwise.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 ≤ N ≤ 500\, 000$.</li>
+<li>$1 ≤ B_i &lt; A_i ≤ 2N$ ($1 ≤ i ≤ N$). $A_1, B_1, A_2, B_2, \dots , A_N, B_N$ are all distinct.</li>
+<li>$1 ≤ Q ≤ 200\, 000$.</li>
+<li>$1 ≤ L_j &lt; R_j ≤ N$ ($1 ≤ j ≤ Q$).</li>
+<li>Given values are all integers.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+3 8 5 7
+2 6 1 4
+3
+3 4
+1 3
+1 4
+</pre>
+<pre data-kind="sample-output">Yes
+No
+Yes
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+5 6 3
+1 4 2
+1
+1 3
+</pre>
+<pre data-kind="sample-output">Yes
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+3 4 6 9 10
+1 2 5 7 8
+3
+1 5
+1 2
+2 4
+</pre>
+<pre data-kind="sample-output">No
+Yes
+No
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">10
+2 5 8 10 12 14 16 17 19 20
+1 4 7 6 11 13 9 3 18 15
+8
+2 9
+1 6
+2 8
+2 4
+1 2
+1 6
+7 10
+5 8
+</pre>
+<pre data-kind="sample-output">No
+No
+Yes
+No
+No
+No
+Yes
+Yes
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2023/2024 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

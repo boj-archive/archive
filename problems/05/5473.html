@@ -1,0 +1,101 @@
+<article data-problem-id="5473" data-locale="en">
+<h1 data-kind="title">5473. Flood</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In 1964 a catastrophic flood struck the city of Zagreb. Many buildings were completely destroyed when the water struck their walls. In this task, you are given a simplified model of the city before the flood and you should determine which of the walls are left intact after the flood.</p>
+<p>The model consists of N points in the coordinate plane and W walls. Each wall connects a pair of points and does not go through any other points. The model has the following additional properties:</p>
+<ul>
+<li>No two walls intersect or overlap, but they may touch at endpoints;</li>
+<li>Each wall is parallel to either the horizontal or the vertical coordinate axis.</li>
+</ul>
+<p>Initially, the entire coordinate plane is dry. At time zero, water instantly floods the exterior (the space not bounded by walls). After exactly one hour, every wall with water on one side and air on the other breaks under the pressure of water. Water then floods the new area not bounded by any standing walls. Now, there may be new walls having water on one side and air on the other. After another hour, these walls also break down and water floods further. This procedure repeats until water has flooded the entire area.</p>
+<p>An example of the process is shown in the following figure. </p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/5473/2b6e4c93-de09-4b5b-8b4d-593362f6343a"/></td>
+<td><img alt="" src="./assets/5473/76650003-3830-4766-a773-6daff79ebe65"/></td>
+<td><img alt="" src="./assets/5473/f4d58520-70f2-4b9d-8488-edd28098b1e7"/></td>
+</tr>
+<tr>
+<td>The state at time zero. Shaded cells represent the flooded area, while white cells represent dry area (air).</td>
+<td>The state after one hour.</td>
+<td>The state after two hours. Water has flooded the entire area and the 4 remaining walls cannot be broken down.</td>
+</tr>
+</tbody>
+</table>
+<p>Write a program that, given the coordinates of the N points, and the descriptions of W walls connecting these points, determines which of the walls are left standing after the flood. </p>
+<p>The model consists of N points in the coordinate plane and W walls. Each wall connects a pair of points and does not go through any other points. The model has the following additional properties:</p>
+<ul>
+<li>No two walls intersect or overlap, but they may touch at endpoints;</li>
+<li>Each wall is parallel to either the horizontal or the vertical coordinate axis.</li>
+</ul>
+<p>Initially, the entire coordinate plane is dry. At time zero, water instantly floods the exterior (the space not bounded by walls). After exactly one hour, every wall with water on one side and air on the other breaks under the pressure of water. Water then floods the new area not bounded by any standing walls. Now, there may be new walls having water on one side and air on the other. After another hour, these walls also break down and water floods further. This procedure repeats until water has flooded the entire area.</p>
+<p>An example of the process is shown in the following figure. </p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/5473/2c8a83f9-f6ff-4df7-8fe4-091147a56df6.png"/></td>
+<td><img alt="" src="./assets/5473/03af88af-eca9-470a-9f1e-cb3d997eed6a.png"/></td>
+<td><img alt="" src="./assets/5473/f7fc2629-62fb-4b25-a6c0-805c23cdc9e9.png"/></td>
+</tr>
+<tr>
+<td>The state at time zero. Shaded cells represent the flooded area, while white cells represent dry area (air).</td>
+<td>The state after one hour.</td>
+<td>The state after two hours. Water has flooded the entire area and the 4 remaining walls cannot be broken down.</td>
+</tr>
+</tbody>
+</table>
+<p>Write a program that, given the coordinates of the N points, and the descriptions of W walls connecting these points, determines which of the walls are left standing after the flood. </p></section>
+<section data-kind="input"><p>The first line of input contains an integer N (2 ≤ N ≤ 100 000), the number of points in the plane.</p>
+<p>Each of the following N lines contains two integers X and Y (both between 0 and 1 000 000, inclusive), the coordinates of one point. The points are numbered 1 to N in the order in which they are given. No two points will be located at the same coordinates.</p>
+<p>The following line contains an integer W (1 ≤ W ≤ 2N), the number of walls.</p>
+<p>Each of the following W lines contains two different integers A and B (1 ≤ A ≤ N, 1 ≤ B ≤ N), meaning that, before the flood, there was a wall connecting points A and B. The walls are numbered 1 to W in the order in which they are given. </p></section>
+<section data-kind="output"><p>The first line of output should contain a single integer K, the number of walls left standing after the flood.</p>
+<p>The following K lines should contain the indices of the walls that are still standing, one wall per line. The indices may be output in any order. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">15
+1 1
+8 1
+4 2
+7 2
+2 3
+4 3
+6 3
+2 5
+4 5
+6 5
+4 6
+7 6
+1 8
+4 8
+8 8
+17
+1 2
+2 15
+15 14
+14 13
+13 1
+14 11
+11 12
+12 4
+4 3
+3 6
+6 5
+5 8
+8 9
+9 11
+9 10
+10 7
+7 6
+</pre>
+<pre data-kind="sample-output">4
+6
+15
+16
+17
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2007 &gt; Day 1 2번</p></section>
+</article>

@@ -1,0 +1,67 @@
+<article data-problem-id="3108" data-locale="ko">
+<h1 data-kind="title">3108. 로고</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>로고는 주로 교육용에 쓰이는 프로그래밍 언어이다. 로고의 가장 큰 특징은 거북이 로봇인데, 사용자는 이 거북이 로봇을 움직이는 명령을 입력해 화면에 도형을 그릴 수 있다.</p>
+<p>거북이는 위치와 각도로 표현할 수 있다. 거북이는 입에 연필을 물고 있는데, 연필을 내리면 움직일 때 화면에 선을 그리고, 올리면 선을 그리지 않고 그냥 지나가기만 한다.</p>
+<p>제일 처음에 거북이는 (0,0)에 있고, 거북이가 보고 있는 방향은 y축이 증가하는 방향이다. 또한 연필은 내리고 있다.</p>
+<p>사용자는 다음과 같은 다섯가지 명령으로 거북이를 조정할 수 있다.</p>
+<ol>
+<li>FD x: 거북이를 x만큼 앞으로 전진</li>
+<li>LT a: 거북이를 반시계 방향으로 a도 만큼 회전</li>
+<li>RT a: 거북이를 시계 방향으로 a도 만큼 회전</li>
+<li>PU: 연필을 올린다</li>
+<li>PD: 연필을 내린다.</li>
+</ol>
+<p>축에 평행한 직사각형 N개가 주어졌을 때, 이 직사각형을 그리는데 필요한 PU 명령의 최솟값을 구하는 프로그램을 작성하시오.</p>
+<p>거북이는 같은 선을 여러 번 그릴 수 있지만, 문제에 주어진 직사각형 N개를 제외한 어떤 것도 그릴 수 없다. 거북이의 크기는 아주 작아서 좌표 평면의 한 점이라고 생각하면 된다. 직사각형의 변은 축에 평행하다.</p></section>
+<section data-kind="input"><p>첫째 줄에 직사각형의 개수 N이 주어진다. (1 ≤ N ≤ 1000)</p>
+<p>다음 N개의 줄에는 직사각형의 좌표 x1, y1, x2, y2가 주어진다. (−500 ≤ x1 &lt; x2 ≤ 500), (−500 ≤ y1 &lt; y2 ≤ 500) (x1, y1)는 직사각형의 한 꼭짓점 좌표이고, (x2, y2)는 그 점의 대각선 방향의 반대 꼭짓점의 좌표이다.</p></section>
+<section data-kind="output"><p>N개의 직사각형을 그리는 필요한 PU명령의 최솟값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+0 0 10 10
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1
+-5 -5 5 5
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+1 1 4 4
+3 3 6 6
+4 4 5 5
+5 0 8 3
+6 1 7 2
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2009 &gt; National Competition #1 - Juniors 2번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>잘못된 번역을 찾은 사람: devbelly</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">LOGO</h1>
+<section data-kind="description"><p>Competition tasks for the programming language LOGO often involve drawing rectangles on the screen. Drawing in LOGO is done by moving a turtle-shaped cursor. </p>
+<p>The turtle is defined by its position and angle. It holds in its mouth a pencil that can be raised or lowered. When the pencil is lowered, moving the turtle causes the pencil to leave a trail on the screen. </p>
+<p>The turtle is initially at coordinates (0, 0) facing in the direction of increasing y coordinates, pencil lowered. We can manipulate the turtle with the following set of commands: </p>
+<ol>
+<li>FD x – move the turtle x units forward. </li>
+<li>LT α – turn the turtle α degrees counter-clockwise.</li>
+<li>RT α – turn the turtle α degrees clockwise. </li>
+<li>PU – raise the pencil. </li>
+<li>PD – lower the pencil. </li>
+</ol>
+<p>Your program will be given a set of rectangles (with sides parallel to coordinate axes) that need to be drawn on the screen. The turtle may go over the same segment with its pencil lowered multiple times, but it is not allowed to draw anything other than the given rectangles. </p>
+<p>Write a program that calculates the smallest number of times the pencil must be raised in order to draw all the rectangles. </p></section>
+<section data-kind="input"><p>The first line contains an integer N (1 ≤ N ≤ 1000), the number of rectangles. </p>
+<p>Each of the following N lines contains for integers x1, y1, x2 and y2 (−500 ≤ x1 &lt; x2 ≤ 500), (−500 ≤ y1 &lt; y2 ≤ 500) separated by a space. The points (x1, y1) and (x2, y2) are diagonally opposite corners of a rectangle. </p></section>
+<section data-kind="output"><p>Output the smallest number of times the pencil must be raised to draw the rectangles. </p>
+<p> </p></section>
+</section>
+</article>

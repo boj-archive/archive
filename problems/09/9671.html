@@ -1,0 +1,60 @@
+<article data-problem-id="9671" data-locale="en">
+<h1 data-kind="title">9671. SMS Poll</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The popular TV show, “90%”, is conducting a live SMS poll every week. Each poll simply consists of a question followed by k choices, numbered from 1 to k. The audiences are asked to vote to the choices by sending a number from to to the program's phone number via SMS. The poll statistics is shown instantly during the program.</p>
+<p>The Parliament has recently got suspicious over the statistics broadcasted by this TV show last week, and has hired a committee to investigate the issue. The committee has obtained the list of all SMSs sent to the last program of 90%, and is going to process the data for investigation. The poll under investigation has only four choices.</p>
+<p>Since the number of SMSs is pretty high, the committee is asking you to write a computer program to extract the poll statistics from the SMS raw data. The data is provided to you as a list of phone:content pairs, where phone is the sender’s‎ phone‎ number, and content is the SMS content, presumably‎ containing‎ the‎ sender’s‎ vote. Your task is to compute the percentage of votes for each of the choices, and report it to the committee. There are some points to be considered in processing data:</p>
+<ul>
+<li>In its most general form, a phone number is of the form “A B C”, where A is the country code, B is the area code, and C is the local number. For example, in +98 (21) 6616-6645, the country code is 98, the area code is 21, and the local number is 6616-6645. None of A, B, and C can start with a 0 digit.</li>
+<li>The country code is optional, and is always preceded by a + sign. If the country code is not given, it is considered as 98. The country code consists of at most 3 digits.</li>
+<li>If the country code is given, the number must also contain an area code. However, if the country code is omitted, the area code is optional. But if the area code is provided, it must be preceded by either a 0 digit or it is surrounded by a pair of parentheses (for example, either 02166166600 or (21)66166600). If the area code is not given, it must be considered as 21. The area code consists of at most 3 digits.</li>
+<li>Local numbers can have various lengths, from 3 to 8 digits. Examples are 6616, and 66166600.</li>
+<li>A phone number may have been recorded in various formats. For example, 09128122190, +98(912)812-2190, and 0912-812-2190 all refer to the same phone number. Here are the format rules:
+	<ul>
+<li>The area code can be optionally surrounded by a pair of parentheses.</li>
+<li>There might be a dash (-) between any two digits in the local number or between two parts of the three parts namely the country code, the area code, and the local number. A dash and a parenthesis can’t‎be‎adjacent.</li>
+</ul>
+</li>
+<li>You can assume that all phone numbers in the raw data are valid and strictly follow the rules specified above.</li>
+<li>Moreover, you can assume that any phone number in the world has a unique complete form. For example, we cannot simultaneously have two different numbers (218)4460 and (21)84460, as they both have the same complete form +982184460.</li>
+<li>The only valid content for an SMS is a number from 1 to 4 (not surrounded by white spaces). Any other content, such as letters and + sign, makes the SMS invalid, and such SMSs must be discarded.</li>
+<li>A sender might have sent several SMSs from a single phone number. In this case, only the first valid SMS must be considered, and all others must be discarded.</li>
+<li>Discarded SMSs must not be included in the total number and in the percentages.</li>
+</ul></section>
+<section data-kind="input"><p>There are multiple test cases in the input. The first line of each test case contains a positive integers n(1 ≤ n ≤ 10,000), which indicates the number of SMSs in the list. The next n lines, each contains a pair a:b, where a is a phone number, and b is the SMS content. The content of each SMS is at most 30 characters where each character is an alphanumeric‎ character‎ or‎ belongs‎ to‎ the‎ set‎{“:”,‎“+”, “-”,‎‎“(”,‎“)”}. The input terminates with a line containing a single‎ “0”‎ which‎ should‎ not‎ be‎ processed. To make your life easier, it is guaranteed that there is no space character in the input.</p></section>
+<section data-kind="output"><p>For each test case, output four lines on the standard output, where line i contains the percentage of votes given to the i<sup>th</sup> choice. The percentages must be truncated to integers. Then, output the total number of participants in the poll, discarding duplicates SMSs. The format of the output must conform to the format indicated in the Standard Output below.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+09128122190:1
++98211100:+1
++98(912)812-2190:4
++311(20)590-4359:2
+6616:1
+02166-16-00-22:2
+8
+6616:1
+0216616:2
++98216616:3
++98(21)66-16:4x
+9090:1
+8080:2:
++1(519)708-2040:3
+(519)708-2040:3:1
+0
+</pre>
+<pre data-kind="sample-output">50%
+50%
+0%
+0%
+Participants:5
+66%
+0%
+33%
+0%
+Participants:5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; Iran &gt; Tehran Site 2013 B번</p></section>
+</article>

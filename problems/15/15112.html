@@ -1,0 +1,77 @@
+<article data-problem-id="15112" data-locale="en">
+<h1 data-kind="title">15112. Long Long Strings</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>To store long DNA sequences, your company has developed a <code>LongLongString</code> class that can store strings with more than ten billion characters. The class supports two basic operations:</p>
+<ul>
+<li><code>Ins(p, c)</code>: Insert the character c at position p.</li>
+<li><code>Del(p)</code>: Delete the character at position p.</li>
+</ul>
+<p>A DNA editing program is written as a series of <code>Ins</code> and <code>Del</code> operations. Your job is to write a program that compare two DNA editing programs and determine if they are identical, i.e., when applied to any sufficiently long string, whether the end result is the same. For example:</p>
+<ul>
+<li><code>Del(1)</code> <code>Del(2)</code> and <code>Del(3)</code> <code>Del(1)</code> are identical.</li>
+<li><code>Del(2)</code> <code>Del(1)</code> and <code>Del(1)</code> <code>Del(2)</code> are different.</li>
+<li>An empty sequence and <code>Ins(1, x)</code> <code>Del(1)</code> are identical.</li>
+<li><code>Ins(14, b)</code> <code>Ins(14, a)</code> and <code>Ins(14, a)</code> <code>Ins(15, b)</code> are identical.</li>
+<li><code>Ins(14, a)</code> <code>Ins(15, b)</code> and <code>Ins(14, b)</code> <code>Ins(15, a)</code> are different.</li>
+</ul></section>
+<section data-kind="input"><p>Input will consist of the descriptions of two DNA editing programs. Each program will consist of some number of operations (between 0 and 2,000). Each operation will be given on its own line. The first character of the line will be <code>D</code> for a <code>Del</code> operation, <code>I</code> for an <code>Ins</code> operation, or <code>E</code> marking the end of the program.</p>
+<p>A <code>Del</code> operation will have the <code>D</code> character, followed by a space, and then a single integer between 1 and 10<sup>10</sup>, indicating the character position to delete. All characters after this deleted character will be shifted one position lower.</p>
+<p>An <code>Ins</code> operation will have the <code>I</code> character, followed by a space, and then a single integer between 1 and 10<sup>10</sup>, indicating the location to insert the new character; all pre-existing characters with this index and higher will be shifted one position higher. Following this integer will be another space and then an uppercase alphabetic character that is the character to insert.</p></section>
+<section data-kind="output"><p>If the two programs are identical, print “0” on a single line (without quotation marks). Otherwise, print “1” on a single line (without quotation marks).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">D 1
+D 2
+E
+D 3
+D 1
+E
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">D 2
+D 1
+E
+D 1
+D 2
+E
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">I 1 X
+D 1
+E
+E
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">I 14 B
+I 14 A
+E
+I 14 A
+I 15 B
+E
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">I 14 A
+I 15 B
+E
+I 14 B
+I 15 A
+E
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Pacific Northwest Regional &gt; 2017 Pacific Northwest Region Programming Contest &gt; Division 1 I번</p><p>ICPC &gt; Regionals &gt; North America &gt; Pacific Northwest Regional &gt; 2017 Pacific Northwest Region Programming Contest &gt; Division 2 V번</p><p>ICPC &gt; Regionals &gt; North America &gt; Southeast USA Regional &gt; 2017 Southeast USA Regional Programming Contest &gt; Division 1 E번</p><p>ICPC &gt; Regionals &gt; North America &gt; Southeast USA Regional &gt; 2017 Southeast USA Regional Programming Contest &gt; Division 2 E번</p><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Atlantic Regional &gt; 2017 Mid-Atlantic USA Regional Contest G번</p><ul><li>데이터를 추가한 사람: jh05013</li></ul></section>
+</article>

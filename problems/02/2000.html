@@ -1,0 +1,43 @@
+<article data-problem-id="2000" data-locale="ko">
+<h1 data-kind="title">2000. 책장제작</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상진이는 n개의 책을 담기 위한 책장을 만들려 한다. 그런데 상진이는 외관적인 문제 때문에 반드시 책장을 세개의 칸으로 구분하려 한다. 그런데 책장을 제작하는데는 많은 돈이 들기 때문에 책장의 크기를 최소화 하려 한다.</p>
+<p>그런데 책장은 반드시 직사각형의 모양으로 이루어 져야 한다. 그렇다고 하였을 때, 책장의 크기는 다음과 같이 구할 수 있을 것이다. i번째 책의 높이와 두께를 각각 h<sub>i</sub>와 t<sub>i</sub>라고 하고, 첫 번째 책장에 들어가는 책의 집합을 S<sub>1</sub>, 두 번째 책장을 S<sub>2</sub>, 세 번째 책장을 S<sub>3</sub> 라고 하였을 때, 책장의 크기는 다음과 같은 식으로 구할 수 있다.</p>
+<p>\[(\sum _{ j=1 }^{ 3 }{ max_{i\in S_{j} } h_{i} } )\times( max_{ j=1 }^{ 3 }{ \sum_{i\in S_{j} } t_{i} } )\]</p>
+<p>이 식은 직관적으로 쉽게 알 수 있다. 각 칸의 높이는 그 칸에 들어있는 책들의 높이 중 가장 큰 높이가 될 것이고, 책장의 전체 넓이는 각 칸의 너비들 중 가장 큰 너비가 될 것이다. 그런데 각 칸의 너비는 최소한 그 칸에 들어있는 책들의 너비의 합이 되어야 하므로 위와 같은 식이 나오게 된다.</p></section>
+<section data-kind="input"><p>첫째 줄에 책들의 개수 n이 주어진다. 그리고 두 번째 줄부터 n+1번째 줄까지 책들의 높이와 두께 h<sub>i</sub>, t<sub>i</sub>가 공백을 사이에 두고 주어진다.</p></section>
+<section data-kind="output"><p>첫째 줄에 책장의 최소 너비를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+220 29
+195 20
+200 9
+180 30
+</pre>
+<pre data-kind="sample-output">18000
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6
+256 20
+255 30
+254 15
+253 20
+252 15
+251 9
+</pre>
+<pre data-kind="sample-output">29796
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2006 E번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">The Bookcase</h1>
+<section data-kind="description"><p>No wonder the old bookcase caved under the massive piles of books Tom had stacked on it. He had better build a new one, this time large enough to hold all of his books. Tom finds it practical to have the books close at hand when he works at his desk. Therefore, he is imagining a compact solution with the bookcase standing on the back of the desk. Obviously, this would put some restrictions on the size of the bookcase, it should preferably be as small as possible. In addition, Tom would like the bookcase to have exactly three shelves for aesthetical reasons.</p>
+<p>Wondering how small his bookcase could be, he models the problem as follows. He measures the height hi and thickness ti of each book i and he seeks a partition of the books in three non-empty sets S<sub>1</sub>,S<sub>2</sub>,S<sub>3</sub> such that \((\sum _{ j=1 }^{ 3 }{ max_{i\in S_{j} } h_{i} } )\times( max_{ j=1 }^{ 3 }{ \sum_{i\in S_{j} } t_{i} } )\) is minimized, i.e. the area of the bookcase as seen when standing in front of it (the depth needed is obviously the largest width of all his books, regardless of the partition). Note that this formula does not give the exact area of the bookcase, since the actual shelves cause a small additional height, and the sides cause a small additional width. For simplicity, we will ignore this small discrepancy.</p>
+<p>Thinking a moment on the problem, Tom realizes he will need a computer program to do the job.</p></section>
+<section data-kind="input"><p>The input begins with a positive number on a line of its own telling the number of test cases (at most 20). For each test case there is one line containing a single positive integer N, 3 ≤ N ≤ 70 giving the number of books. Then N lines follow each containing two positive integers h<sub>i</sub>, t<sub>i</sub>, satisfying 150 ≤ h<sub>i</sub> ≤ 300 and 5 ≤ t<sub>i</sub> ≤ 30, the height and thickness of book i respectively, in millimeters.</p></section>
+<section data-kind="output"><p>For each test case, output one line containing the minimum area (height times width) of a three-shelf bookcase capable of holding all the books, expressed in square millimeters.</p></section>
+</section>
+</article>

@@ -1,0 +1,54 @@
+<article data-problem-id="32042" data-locale="en">
+<h1 data-kind="title">32042. Text editor</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Robert is competing in CEOI 2024. He has almost finished his solution to the hardest problem of the day, and not just that, he's pretty sure it will get 100 points! There is just one small issue: He made a typo! What's worse, his favorite computer mouse, which he had been using since 2008, seems to have finally broken and isn't responding at all. Therefore, he will have to navigate to the typo using the arrow keys on his keyboard.</p>
+<p>Robert's program has $N$ lines with lengths $l_1, l_2, \ldots, l_N$. Robert always ends his programs with an empty line, therefore $l_N = 0$. The cursor can be placed between two characters, as well as at the start or end of a line. As such, line $i$ has $l_i + 1$ possible cursor positions (called columns) numbered from $1$ to $l_i + 1$. For example, this is what a cursor placed on line 2 in column 6 would look like:</p>
+<p><img alt="" src="./assets/32042/9a3c9276-8890-4631-89f4-bf18c0716503"/></p>
+<p>Robert wants to move his cursor from line $s_l$ column $s_c$ to line $e_l$ column $e_c$. He would like to know the minimum number of key presses needed to do so.</p>
+<p>The horizontal arrow keys are quite simple. Pressing <em>left</em> will move the cursor to the previous column, unless the cursor was at the start of a line, in which case it will move to the end of the previous line. Similarly, pressing <em>right</em> will move the cursor to the next column, or to the start of the next line if the cursor was at the end of a line.</p>
+<p>For example, <em>left</em> presses can look like this:</p>
+<p><img alt="" src="./assets/32042/53eca744-f4f7-4eae-9a02-2d297126126f"/></p>
+<p>And <em>right</em> presses can look like this:</p>
+<p><img alt="" src="./assets/32042/165b965a-fb35-4829-945a-d4a81eee45ce"/></p>
+<p>Pressing <em>left</em> at the very start of the file or pressing <em>right</em> at the very end of the file will have no effect.</p>
+<p>The vertical arrow keys are slightly more complicated. Pressing <em>up</em>will move the cursor to the previous line and pressing <em>down</em> will move it to the next line, without changing the column number. However, if this would put the cursor past the end of the new line, the cursor will jump to the end of that line instead.</p>
+<p>For example, <em>up</em> presses can look like this:</p>
+<p><img alt="" src="./assets/32042/2f4bf412-def9-4d8d-9ccd-f52d9b1f33b6"/></p>
+<p>And <em>down</em> presses can look like this:</p>
+<p><img alt="" src="./assets/32042/f85e6749-7070-4609-89fd-f4f0f03a6d83"/></p>
+<p>If pressing <em>up</em> or <em>down</em> would put the cursor on a line that doesn't exist, the cursor won't move at all.</p></section>
+<section data-kind="input"><p>The first line of input contains the integer $N$ — the number of lines of Robert's solution. The second line contains two integers $s_l$ and $s_c$ separated by spaces — the initial cursor position. Similarly, the third line contains two integers $e_l$ and $e_c$ — the target cursor position. The fourth line contains $N$ space-separated integers $l_1, l_2, \ldots, l_N$ — the length of each line.</p></section>
+<section data-kind="output"><p>Your program should output a single line containing a single integer — the minimum number of key presses to move the cursor from $(s_l, s_c)$ to $(e_l, e_c)$.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 \leq N \leq 10^6$</li>
+<li>$0 \leq l_i \leq 10^9$ (for each $i$ such that $1 \leq i \leq N$)</li>
+<li>$l_N = 0$</li>
+<li>$1 \leq s_l, e_l \leq N$</li>
+<li>$1 \leq s_c \leq l_{s_l} + 1$</li>
+<li>$1 \leq e_c \leq l_{e_l} + 1$.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+3 1
+2 8
+7 10 9 9 0
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+1 20
+3 25
+25 10 40 35 0
+</pre>
+<pre data-kind="sample-output">16
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2024 &gt; Day 1 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

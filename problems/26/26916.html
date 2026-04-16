@@ -1,0 +1,97 @@
+<article data-problem-id="26916" data-locale="en">
+<h1 data-kind="title">26916. Fiskspelet</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Du spelar fiskspelet. Du är en fisk som ska äta mindre fiskar men aldrig får bli uppäten av större fiskar. Fiskarna ändrar aldrig storlek. Du får poäng för varje fisk du äter och självklart vill du ha så mycket poäng som möjligt.</p>
+<p>Spelplanen kan ses som ett rutnät med $H$ rader (numrerade från $1$ till $H$) men obegränsat antal kolumner. Du befinner dig i kolumnen $x=0$ och kan bara röra dig vertikalt (uppåt och nedåt). De andra fiskarna rör sig däremot aldrig vertikalt utan börjar i en viss kolumn $x&gt;0$ och flyter med konstant fart åt vänster (mot din kolumn). </p>
+<p>Alla fiskar (även du) har bredden $1$ ruta. Din höjd är $7$. Det finns tre andra sorters fiskar: "liten" med höjd $3$, "mellan" med höjd $5$ och "stor" med höjd $9$. Fiskarna har olika hastigheter. Varje sekund kan du röra dig en ruta uppåt eller nedåt (eller stå stilla). På samma tid rör sig en liten fisk $1$ ruta, en mellanfisk $2$ rutor och en stor fisk $3$ rutor åt vänster. Du väljer själv på vilken höjd-nivå din fisk ska börja, men observera att <em>hela</em> fisken alltid måste vara inom spelplanen. </p>
+<p>En fisk kan äta fiskar som är mindre än den själv. Du kan alltså äta fiskar av storlek $3$ och $5$, och får då $10$ respektive $20$ poäng. Men fiskar av höjd $9$ kommer att äta upp dig, och du måste akta dig för dem. Skulle du bli uppäten förlorar du. För att det inte ska bli orättvist vem som äter vem så har sjöjungfrun Arashiel bestämt att följande sker i varje diskret sekundsteg:</p>
+<ol>
+<li>Du gör ditt drag (flyttar upp, ner, eller stannar kvar).</li>
+<li>Stora fiskar avancerar tre steg, mellan-fiskar avancerar två steg och små fiskar avancerar ett steg.</li>
+<li>Stora fiskar äter mellan- och småfiskar (eller dig) om de är i samma kolumn och överlappar vertikalt (minst en ruta gemensam).</li>
+<li>Mellanfiskar som överlevt äter småfiskar om de är i samma kolumn och överlappar vertikalt.</li>
+<li>Du äter små- och mellanfiskar om de är i din kolumn ($x=0$) och överlappar vertikalt.</li>
+</ol></section>
+<section data-kind="input"><p>På första raden står två heltal, $N$ ($1 \leq N \leq 50\,000$), antalet fiskar, och $H$ ($20 \leq H \leq 1\,000$), höjden på banan. </p>
+<p>Sedan följer $N$ rader, en för varje fisk. På varje rad står först en bokstav, <code>L</code>/<code>M</code>/<code>S</code>, alltså om fisken är liten, mellan eller stor. Därefter följer kolumnen $x$ som fisken startar på ($2 \leq x \leq 10^{16}$), samt vilken rad $y$ som utgör fiskens mellersta ruta (alltid vald så att hela fisken får plats inom intervallet $[1, h]$). De tre värdena åtskiljs med blanksteg.</p>
+<p>Dessutom gäller att:</p>
+<ul>
+<li>Inga fiskar i indata kommer överlappa varken helt eller delvis (initialt).</li>
+<li>$x$-koordinaten för varje fisk kommer alltid att vara jämn. För den större fiskstorleken kommer den även alltid att vara delbar med 3. Detta eftersom vi vill att alla krockar ska ske på heltalskoordinater.</li>
+<li>Du kommer alltid kunna klara dig från att bli uppäten, dvs spelet har alltid en lösning.</li>
+</ul></section>
+<section data-kind="output"><p>Skriv ut en rad med ett enda heltal, antalet poäng du får om du spelar spelet optimalt.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 20
+L 4 2
+S 30 8
+M 20 18
+</pre>
+<pre data-kind="sample-output">20
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 20
+L 4 2
+S 42 8
+M 22 18
+</pre>
+<pre data-kind="sample-output">30 
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 20
+L 6 3
+L 6 12
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4 20
+L 10 6
+L 20 5
+L 30 7
+M 40 6
+</pre>
+<pre data-kind="sample-output">30
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">3 20
+L 18 3
+L 16 9
+M 20 6
+</pre>
+<pre data-kind="sample-output">20
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">3 20
+L 12345678901234 3
+L 12345678901234 9
+M 12345678901232 6
+</pre>
+<pre data-kind="sample-output">40
+</pre>
+</div>
+<div data-kind="sample" data-index="7">
+<pre data-kind="sample-input">3 20
+L 12345678901234 3
+L 12345678901234 9
+M 12345678901236 6
+</pre>
+<pre data-kind="sample-output">20
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/26916/c891d01b-bf89-477a-b21f-1fe46514f637"/></p>
+<p>Figure 1: Situationen i exempelfall 1</p>
+<p>En möjlig lösning till det första exemplet visas i figure 1. De heldragna färgade rektanglarna visar fiskarnas utgångspositioner och de streckade rektanglarna visar deras positioner efter $4$ respektive $8$ sekunder. Den svarta rektangeln visar en av flera optimala utgångspositioner för dig. I detta fall kan du helt enkelt stå stilla och invänta den gröna mellanfisken.</p>
+<p><img alt="" src="./assets/26916/275b0a5a-4ff1-4c8f-9438-aadf55f78d04"/></p>
+<p>Figure 2: Situationen i exempelfall 2</p>
+<p>En möjlig lösning till det andra exemplet visas i figure 2. Den svarta rektangeln visar var du måste befinna dig vid tiden $t=4$ sekunder när du äter den blå lilla fisken (det går bra att även ha detta som utgångsposition). Den delade rutan markerar att fiskarna överlappar på denna ruta. Sedan måste du röra dig i full fart uppåt för att kunna äta den gröna mellanfisken vid $t=11$ (din position visas då av den grå streckade rektangeln). Slutligen måste du fortsätta uppåt för att undkomma den röda stora fisken som når din kolumn vid $t=14$ (detta skulle bli för kladdigt att visa i figuren).</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2014 &gt; Final F번</p><ul><li>문제를 만든 사람: Arash Rouhani</li></ul></section>
+</article>

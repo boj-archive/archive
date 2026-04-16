@@ -1,0 +1,42 @@
+<article data-problem-id="17012" data-locale="en">
+<h1 data-kind="title">17012. Rule of Three</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A substitution rule describes how to take a sequence of symbols and convert it into a different sequence of symbols. For example, ABA → BBB, is a substitution rule which means that ABA can be replaced withBBB. Using this rule, the sequence A<strong>ABA</strong>A would be transformed into the sequence ABBBA (the substituted symbols are in bold).</p>
+<p>In this task, you will be given three substitution rules, a starting sequence of symbols and a final sequence of symbols. You are to use the substitution rules to convert the starting sequence into the final sequence, using a specified number of substitutions.</p>
+<p>For example, if the three substitution rules were:</p>
+<ol>
+<li>AA → AB</li>
+<li>AB → BB</li>
+<li>B → AA</li>
+</ol>
+<p>we could convert the sequence AB into AAAB in 4 steps, by the following substitutions:</p>
+<p><strong>AB</strong> → <strong>B</strong>B → AA<strong>B</strong> → AA<strong>AA</strong> → AAAB,</p>
+<p>where the symbols to be replaced are shown in bold. More specifically, from the initial sequence AB, substitute rule 2 starting at position 1, to get the result BB. From BB, substitute rule 3, starting at position 1, to get the result AAB. From AAB, substitute rule 3, starting at position 3, to get the result AAAA. From AAAA, substitute rule 1, starting at position 3, to get the result AAAB, which is the final sequence.</p></section>
+<section data-kind="input"><p>The first three lines will contain the substitution rules. Each substitution rule will be a sequence of A's and B's, followed by a space following by another sequence of A's and B's. Both sequences will have between one and five symbols.</p>
+<p>The next line contains three space separated values, S, I and F. The value S (1 ≤ S ≤ 15) is an integer specifying the number of steps that must be used, and the values I (the initial sequence) and F (the final sequence) are sequences of A's and B's, where there are at least one and at most 5 symbols in I and at least one and at most 50 symbols in F.</p>
+<p>For 7 of the 15 marks available, S ≤ 6.</p>
+<p>For an additional 7 of the 15 available marks, S ≤ 12.</p></section>
+<section data-kind="output"><p>The output will be S lines long and describes the substitutions in order.</p>
+<p>Line i of the output will contain three space-separated values, R<sub>i</sub>, P<sub>i</sub>, and W<sub>i</sub>:</p>
+<ul>
+<li>R<sub>i</sub> is the substitution rule number (either 1, 2 or 3) that will be used.</li>
+<li>P<sub>i</sub> is the starting position index of where the substitution rule will be applied in the sequence. Notice that the string is 1-indexed (i.e., the first character of the string is at index 1).</li>
+<li>W<sub>i</sub> is the sequence that results from this substitution. Specifically, W<sub>i</sub> is the sequence of symbols that results by applying substitution rule R<sub>i</sub> starting at position P<sub>i</sub> from the previous sequence of symbols, W<sub>i</sub>−1, where we define W<sub>0</sub> to be the initial sequence I. Note that W<sub>S</sub> = F, the final sequence.</li>
+</ul>
+<p>There will always be at least one sequence of S substitutions that will convert I into F. If there is more than one possible sequence of substitutions, any valid sequence will be accepted.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">AA AB
+AB BB
+B AA
+4 AB AAAB
+</pre>
+<pre data-kind="sample-output">2 1 BB
+3 1 AAB
+3 3 AAAA
+1 3 AAAB
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2019 &gt; CCC 2019 Junior Division 5번</p></section>
+</article>

@@ -1,0 +1,56 @@
+<article data-problem-id="9211" data-locale="ko">
+<h1 data-kind="title">9211. 타이밍</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>은하계의 충돌이 다가오고 있다.</p>
+<p>미스테리한 MdI가 다스리는 은하계는 지금 우리 은하를 무력으로 합병하려고 하고 있다. 하지만 은하계 정부는 상황을 반전시킬 계획을 가지고 있다. </p>
+<p>우리 정보국은 적의 본부에 잠입했고, 놀라운 지능을 얻게되었다. 적은 정해진 계획에 의해서 병력을 움직인다. 그 계획은 각 요새에 주둔하고 있는 병력의 일정 비율이 다른 요새로 매 시간마다 이동하는 것이다. (요새 사이를 이동하는 시간은 무시할 수 있다)</p>
+<p>자 이제 정부는 공격할 날짜를 정했다. 이제 적의 약점을 찾아야 한다. 하지만, 적의 은하는 매우 멀기 때문에 그 곳으로 날아가는데 1시간이 걸린다. 게다가 우리는 MdI가 우리의 목표를 알아채고 우리의 공격지점으로 갈 수 있는 모든 병력의 이동을 즉시 시작할 것을 알고 있다. (이 경우에는 방향에 상관 없이 이동 가능) 스파이는 당신에게 힘의 통계값을 알려 주었다.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 1 ≤ T ≤ 10가 주어진다. 각 테스트 케이스의 첫째 줄에는 적의 요새의 수 N (1 ≤ N ≤ 100)과 연결된 링크의 수 l (0 ≤ l ≤ (N - 1)<sup>2</sup>), 그리고 공격할 시간 t (0 ≤ t ≤ 5000)가 주어진다. 둘째 줄에는 N개의 double값 u<sub>i</sub> 가 주어진다. (0 ≤ u<sub>i</sub> ≤ 1000) u<sub>i</sub>는 각 요새에 있는 부대의 힘의 통계값이다. 다음 l개 줄에는 링크의 정보가 포함되어 있다. 각 링크의 정보의 첫 두 정수 s<sub>j</sub> (0 ≤ s<sub>j</sub> &lt; N)와 t<sub>j</sub> (0 ≤ t<sub>j</sub> &lt; N)는 링크의 출발장소와 도착장소이고, 다음에 주어지는 p<sub>j</sub> (0 &lt; p<sub>j</sub> ≤ 1)는 s<sub>j</sub>에서 t<sub>j</sub>로 이동하는 병력의 비율이다.</p></section>
+<section data-kind="output"><p>적의 은하에서 가장 약한 지점 (모일 수 있는 부대의 힘의 통계값이 가장 작은 곳)의 힘의 통계값을 출력한다. 소수점 오차는 10<sup>-6</sup>까지 허용한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+4 3 1
+100 200 10 305
+0 1 0.25
+1 2 0.1
+2 0 0.75
+4 3 1
+100 200 10 312
+0 1 0.25
+1 2 0.1
+2 0 0.75
+4 4 5
+100 200 300 400
+0 1 0.2
+1 2 0.2
+2 3 0.3
+3 0 0.2
+</pre>
+<pre data-kind="sample-output">305.000000000
+310.000000000
+659.879000000
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/9211/51e4696b-e350-4ca7-a9d1-1d1c3b783d5f.png"/></p>
+<p><strong>그림 3</strong> – 첫 번째 예제의 힘의 통계값 (왼쪽: 처음, 오른쪽: 1시간이 지난 후)</p>
+<p><img alt="" src="./assets/9211/044679b4-8214-4449-9634-d9c7d14eb5eb.png"/></p>
+<p><strong>그림 4</strong> – 공격을 시작한 시점에서 각 요새의 힘의 통계값 (이때, 링크는 양방향이 된다)</p></section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; German Collegiate Programming Contest &gt; GCPC 2013 J번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Timing</h1>
+<section data-kind="description"><p>A clash of galaxies is coming!</p>
+<p>A galaxy ruled by the mysterious MdI is trying to annex our milky way, but the galactical government has plans to turn things round.</p>
+<p>Our intelligence agency has infiltrated the enemy’s headquarter and gained surprising intelligence.</p>
+<p>The enemy is moving its units around according to a fixed scheme: for each fort a fraction of the units is moved to other forts in each time unit (the time of the flight is negligible).</p>
+<p>Now the government has fixed a time when to attack. Your order is to compute the weak points. But as the enemy’s galaxy is far, far away it takes one time unit to fly there. Furthermore, we are also certain that the MdI will recognize our target and immediately start all ships which can reach our attacking point (via one link, regardless of its direction). The spy informed you that these strengths are only statistical values, i.e. some sort of indicator as float.</p></section>
+<section data-kind="input"><p>The first line of the input contains the number of test cases (1 ≤ T ≤ 10). Each test case starts with one line containing three integers stating the number of enemy forts N (1 ≤ N ≤ 100), the number of links l (0 ≤ l ≤ (N - 1)<sup>2</sup>) and the time from now when to attack t (0 ≤ t ≤ 5000). The second line contains N doubles u<sub>i</sub> (0 ≤ u<sub>i</sub> ≤ 1000) specifying the strength of the stationed troops at each fort followed by l lines containing the links. Each link is described by two integers s<sub>j</sub> (0 ≤ s<sub>j</sub> &lt; N), t<sub>j</sub> (0 ≤ t<sub>j</sub> &lt; N) describing the source and the target of the link and one double p<sub>j</sub> (0 &lt; p<sub>j</sub> ≤ 1), the fraction of units transferred from s<sub>j</sub> to t<sub>j</sub> in each time unit.</p></section>
+<section data-kind="output"><p>Print the lowest indicator of the enemy galaxy with an absolute or relative error less than 10<sup>-6</sup>.</p></section>
+<section data-kind="hint"><p><img alt="" src="./assets/9211/51e4696b-e350-4ca7-a9d1-1d1c3b783d5f.png"/></p>
+<p><strong>Figure 3</strong> – The statistical strengths of the first sample before and after the ﬁrst time step.</p>
+<p><img alt="" src="./assets/9211/044679b4-8214-4449-9634-d9c7d14eb5eb.png"/></p>
+<p><strong>Figure 4</strong> – Strength of the forces to face at each fort. Note that links are used in both directions.</p></section>
+</section>
+</article>

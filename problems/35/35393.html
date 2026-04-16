@@ -1,0 +1,34 @@
+<article data-problem-id="35393" data-locale="en">
+<h1 data-kind="title">35393. Meetings</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The political situation at the founding of the Czechoslovak state in 1918 was, in principle, favorable — but extremely chaotic. Most of the high-ranking officials were burdened with additional duties abroad, and could be present in the government only for limited periods of time. Fortunately, the presidential office managed to compile a schedule in which each official was assigned a unique time interval during which he would be surely present in Prague.</p>
+<p>The Czechoslovak Minister of War, Milan Rastislav Štefánik, who was also an astronomer, stood out among the cabinet members thanks to his scientific background. It enabled him to seek more systematic ways of organizing the government’s schedule so that the cabinet could personally meet with as many officials as possible.</p>
+<p>The schedule spanned a long sequence of days, indexed $1, 2, 3, 4, \dots, 100000$.</p>
+<p>For each official, the first and the last day of his presence in Prague were recorded. The government was allotted a fixed number of meeting days. These days could be chosen freely, not necessarily in consecutive order, and meetings with officials were to be held during these days. Štefánik began by randomly selecting and marking the prescribed number of meeting days in the schedule. After that he determined the number of unavailable officials, that is, the number of those officials who would miss all the meeting days.</p>
+<p>Next, he would select one of the chosen meeting days and shift it to another date, making sure the new date did not overlap with any of the other chosen days. After each adjustment, he again recorded the number of unavailable officials. He repeated this procedure several times. During the repeated procedure the date of any particular meeting day could be shifted more times, or not shifted at all.</p>
+<p>To calculate the numbers, Štefánik relied on a rather imperfect mechanical calculator of the period that he had brought from his observations on Mont Blanc in the Alps.</p>
+<p>Today, we can repeat the Minister’s procedure, this time using an efficient computer program.</p></section>
+<section data-kind="input"><p>The first input line contains three numbers $N$, $C$, $Q$ ($1 \le N \le 10^5$, $1 \le C \le 10^5$, $1 \le Q \le 10^5$), the number of officials, the number of prescribed meeting days, and the number of queries. Each query represents a shift of the date of one planned meeting day to another date.</p>
+<p>Next, there are $N$ lines, each represents the interval $[x, y]$ in which an official was in Prague. Here, $x$ and $y$ are the indices in the schedule of the first and of the last day of the interval. It is guaranteed that $x \le y$ and $1 \le x, y \le 10^5$.</p>
+<p>Next, there is a line containing the $C$ distinct integers $C_i$ with $1 \le C_i \le 10^5$, describing the meeting days initially selected by the Minister.</p>
+<p>Next, there are $Q$ lines, each describing one query consisting of two integers, $f$ and $t$ with $1 \le f, t \le 10^5$. Here, $f$ and $t$ represent a move of a meeting day from index $f$ to index $t$ in the schedule. It is guaranteed, that at the time of query, there is a meeting day on $f$, and there is not a meeting day on $t$.</p></section>
+<section data-kind="output"><p>First, output a single line with the number of unavailable officials immediately after the initial choice of the meeting days. Next, for each query output a single line with the number of unavailable officials after the schedule change corresponding to the query. In total, the output must contain $Q + 1$ lines.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 1 3
+1 4
+2 7
+3
+3 5
+5 1
+1 10
+</pre>
+<pre data-kind="sample-output">0
+1
+1
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2025 M번</p></section>
+</article>

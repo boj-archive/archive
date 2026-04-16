@@ -1,0 +1,76 @@
+<article data-problem-id="16746" data-locale="en">
+<h1 data-kind="title">16746. Four-Coloring</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are given a planar embedding of a connected graph. Each vertex of the graph corresponds to a distinct point with integer coordinates. Each edge between two vertices corresponds to a straight line segment connecting the two points corresponding to the vertices. As the given embedding is planar, the line segments corresponding to edges do not share any points other than their common endpoints. The given embedding is organized so that inclinations of all the line segments are multiples of 45 degrees. In other words, for two points with coordinates (x<sub>u</sub>, y<sub>u</sub>) and (x<sub>v</sub>, y<sub>v</sub>) corresponding to vertices u and v with an edge between them, one of x<sub>u</sub> = x<sub>v</sub>, y<sub>u</sub> = y<sub>v</sub>, or |x<sub>u</sub> − x<sub>v</sub>| = |y<sub>u</sub> − y<sub>v</sub>| holds.</p>
+<p><img alt="" src="./assets/16746/877b73f4-8527-4d3e-a9b0-2420ffad15c0"/></p>
+<p>Figure H.1. Sample Input 1 and 2</p>
+<p>Your task is to color each vertex in one of the four colors, {1, 2, 3, 4}, so that no two vertices connected by an edge are of the same color. According to the famous four color theorem, such a coloring is always possible. Please find one.</p></section>
+<section data-kind="input"><p>The input consists of a single test case of the following format.</p>
+<pre>
+n m
+x<sub>1</sub> y<sub>1</sub>
+.
+.
+.
+x<sub>n</sub> y<sub>n</sub>
+u<sub>1</sub> v<sub>1</sub>
+.
+.
+.
+u<sub>m</sub> v<sub>m</sub></pre>
+<p>The first line contains two integers, n and m. n is the number of vertices and m is the number of edges satisfying 3 ≤ n ≤ m ≤ 10 000. The vertices are numbered 1 through n. Each of the next n lines contains two integers. Integers on the v-th line, x<sub>v</sub> (0 ≤ x<sub>v</sub> ≤ 1000) and y<sub>v</sub> (0 ≤ y<sub>v</sub> ≤ 1000), denote the coordinates of the point corresponding to the vertex v. Vertices correspond to distinct points, i.e., (x<sub>u</sub>, y<sub>u</sub>) ≠ (x<sub>v</sub>, y<sub>v</sub>) holds for u ≠ v. Each of the next m lines contains two integers. Integers on the i-th line, u<sub>i</sub> and v<sub>i</sub>, with 1 ≤ u<sub>i</sub> &lt; v<sub>i</sub> ≤ n, mean that there is an edge connecting two vertices u<sub>i</sub> and v<sub>i</sub>.</p></section>
+<section data-kind="output"><p>The output should consist of n lines. The v-th line of the output should contain one integer c<sub>v</sub> ∈ {1, 2, 3, 4} which means that the vertex v is to be colored c<sub>v</sub>. The output must satisfy c<sub>u</sub> ≠ c<sub>v</sub> for every edge connecting u and v in the graph. If there are multiple solutions, you may output any one of them.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 8
+0 0
+2 0
+0 2
+2 2
+1 1
+1 2
+1 3
+1 5
+2 4
+2 5
+3 4
+3 5
+4 5
+</pre>
+<pre data-kind="sample-output">1
+2
+2
+1
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6 10
+0 0
+1 0
+1 1
+2 1
+0 2
+1 2
+1 2
+1 3
+1 5
+2 3
+2 4
+3 4
+3 5
+3 6
+4 6
+5 6
+</pre>
+<pre data-kind="sample-output">1
+2
+3
+4
+2
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Yokohama Regional Contest 2018 H번</p><p>Camp &gt; Petrozavodsk Programming Camp &gt; Winter 2019 &gt; Day 3: Japanese Contest H번</p></section>
+</article>

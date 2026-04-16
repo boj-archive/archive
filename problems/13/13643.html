@@ -1,0 +1,60 @@
+<article data-problem-id="13643" data-locale="en">
+<h1 data-kind="title">13643. Integral</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Dado um inteiro positivo n, denotaremos por [n] o intervalo real {x : 0 ≤ x ≤ n}. Uma função f : [n] ⇒ R é parcialmente especificada, sendo fornecidos valores de f apenas em pontos de um subconjunto S de [n].</p>
+<p>O conjunto S satisfaz as seguintes propriedades:</p>
+<ol>
+<li>Os pontos em S são todos inteiros.</li>
+<li>Os extremos 0 e n de [n] estão ambos em S.</li>
+</ol>
+<p>A função f satisfaz as seguintes propriedades:</p>
+<ol>
+<li>Os valores de f nos pontos inteiros de [n] são inteiros.</li>
+<li>Para cada ponto inteiro x em [n] \ S (ou seja, nos pontos inteiros de [n] que não estão em S), a função f é monótona no intervalo [x − 1, x + 1]. Em outras palavras, pelo menos uma das desigualdades f(x − 1) ≤ f(x) ≤ f(x + 1) ou f(x − 1) ≥ f(x) ≥ f(x + 1) é satisfeita.</li>
+<li>Para cada ponto não inteiro x em [n], o valor de f(x) é dado pela interpolação linear de f(⌊x⌋) e f(⌈x⌉), isto é, f(x) = (x − ⌊x⌋)f(⌊x⌋) + (⌈x⌉ − x)f(⌈x⌉).</li>
+</ol>
+<p>Temos ainda a liberdade de especificar os valores de f nos pontos inteiros de [n]\S (note no entanto que S pode conter todos os pontos inteiros de [n]). Gostaríamos de utilizar essa flexibilidade para fazer com que  ∫<sub>n</sub><sup>0</sup> f(x)dx = y, isto é, a área sob f(x) entre os extremos 0 e n seja igual a y, um valor dado.</p>
+<p>Seu problema então é decidir se isso é possível ou não.</p></section>
+<section data-kind="input"><p>A primeira linha de um caso de teste contém três inteiros, N, M e Y , respectivamente a amplitude do intervalo, o tamanho do conjunto S e o valor de y. Cada uma das M linhas seguintes descreve a função em um ponto de S, contendo dois inteiros X e F, representando f(X) = F. Os valores de X não estão necessariamente em ordem crescente.</p>
+<p>Restrições</p>
+<ul>
+<li>1 ≤ N ≤ 10<sup>6</sup></li>
+<li>0 ≤ X ≤ N, X inteiro, ∀X ∈ S</li>
+<li>0 ≤ F ≤ 10<sup>6</sup>, F inteiro</li>
+<li>0 ≤ Y ≤ 10<sup>9</sup>, Y inteiro</li>
+<li>∫<sub>n</sub><sup>0</sup> f(x)dx ≤ 10<sup>9</sup> para qualquer atribuição de valores a f(x) para x ∈ [n] \ S satisfazendo as restrições do enunciado.</li>
+</ul></section>
+<section data-kind="output"><p>Para cada caso de teste, determine se existe atribuição de valores a f(x) para os pontos inteiros x ∈ [n] \ S tal que ∫<sub>n</sub><sup>0</sup> f(x)dx = y, isto é, a área sob f(x) entre os extremos 0 e n seja igual a y. Em caso negativo, seu programa deve imprimir uma linha contendo apenas o caractere ‘N’. Em caso afirmativo, seu programa deve imprimir uma linha contendo o caractere ‘S’, seguido dos valores de f(x) para os pontos inteiros x ∈ [n] \ S, em ordem crescente de valores de x. O caractere inicial e os valores seguintes, se houver, devem ser separados por um espaço em branco. Caso mais de uma solução seja possível, imprima aquela que for lexicograficamente menor.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 6 10
+0 2
+1 2
+5 2
+2 2
+3 2
+4 2
+5 2 10
+0 0
+5 10
+2 2 5
+0 1
+2 2
+10 3 18
+0 2
+6 4
+10 0
+2 2 1
+0 0
+2 1
+</pre>
+<pre data-kind="sample-output">S
+S 0 0 0 5
+N
+S 2 2 2 2 2 1 1 1
+N
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Sub-Regional Brasil do ACM ICPC &gt; A Primeira Fase da Maratona de Programação 2012 I번</p></section>
+</article>

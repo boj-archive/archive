@@ -1,0 +1,65 @@
+<article data-problem-id="7435" data-locale="en">
+<h1 data-kind="title">7435. Expression</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>It is known that Sheffer stroke function (NOT-AND) can be used to construct any Boolean function. The truth table for this function is given below:</p>
+<table>
+<caption><em>Truth table for Sheffer stroke function</em></caption>
+
+
+
+
+
+
+
+<thead>
+<tr>
+<th>x</th>
+<th>y</th>
+<th>x|y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Consider the problem of adding two binary numbers <em>A</em> and <em>B</em>, each containing <em>N</em> bits. The individual bits of <em>A</em> and <em>B</em> are numbered from 0 (the least significant) to <em>N</em>-1 (the most significant). The sum of <em>A</em> and <em>B</em> can always be represented by <em>N</em>+1 bits. Let's call most significant bit of the sum (bit number <em>N</em>) the <b>overflow</b> bit.</p>
+<p>Your task is to construct a logical expression using the Sheffer stroke function that computes the value of the overflow bit for arbitrary values of <em>A</em> and <em>B</em>. Your expression shall be constructed according to the following rules:</p>
+<ol>
+<li><code>A<em>i</em></code> is an expression that denotes value of <em>i</em><sup>th</sup> bit of number <em>A</em>.</li>
+<li><code>B<em>i</em></code> is an expression that denotes value of <em>i</em><sup>th</sup> bit of number <em>B</em>.</li>
+<li><code>(<em>x</em>|<em>y</em>)</code> is an expression that denotes the result of Sheffer stroke function for <em>x</em> and <em>y</em>, where <em>x</em> and <em>y</em> are expressions.</li>
+</ol>
+<p>When writing the index, <em>i</em>, for bits in <em>A</em> and <em>B</em>, the index shall be written as a decimal number without leading zeros. For example, bit number 12 of <em>A</em> must be written as <code>A12</code>. The expression should be completely parenthesized (according to the 3rd rule). No blanks are allowed inside the expression.</p></section>
+<section data-kind="input"><p>The input file contains a single integer <em>N</em> (1 ≤ <em>N</em> ≤ 100).</p></section>
+<section data-kind="output"><p>Write to the output file an expression for calculating overflow bit of the addition of two <em>N</em>-bit numbers <em>A</em> and <em>B</em> according to the rules given in the problem statement.</p>
+<p><b>Note:</b> The stroke symbol ( | ) is an ASCII character with code 124 (decimal).</p>
+<p>The output file size shall not exceed 50*<em>N</em> bytes.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+</pre>
+<pre data-kind="sample-output">((A1|B1)|(((A0|B0)|(A0|B0))|((A1|A1)|(B1|B1))))
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 1999 C번</p></section>
+</article>

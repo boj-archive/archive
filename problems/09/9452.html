@@ -1,0 +1,65 @@
+<article data-problem-id="9452" data-locale="en">
+<h1 data-kind="title">9452. J</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><blockquote>
+<p>The J programming language, developed in the early 1990s by Kenneth E. Iverson and Roger Hui, is a synthesis of APL (also by Iverson) and the FP and FL function-level languages created by John Backus.</p>
+<hr/>
+<p>Wikipedia. J (programming language)</p>
+</blockquote>
+<p>APL language family is famous for its support of advanced operations on vectors and arrays, and J is not an exception. For example, all unary and binary numeric operations in these languages by default are applicable to vectors and arrays of different dimensions. Plus operation (‘+’) can add not only scalars, like in other languages, but also scalars and vectors (the scalar is added to each component of the vector), or vectors and vectors (the vectors are added component-wise).</p>
+<p>The expressive power of J is amazing (as well as its cryptic syntax), but for this problem we need just a small subset of the language. We consider a single expression, where we may use one vector variable X, one scalar variable N — the length of the vector X, and the following operations:</p>
+<ul>
+<li>We can add (‘+’), subtract (‘-’) or multiply (‘*’) two vectors, vector and scalar, or two scalars.</li>
+<li>We can use unary minus (‘-’) and unary squaring operations (‘*:’) for scalars and vectors (component-wise).</li>
+<li>We can fold a vector with plus operation (‘+/’) — that is, compute the sum of a vector (unary operation).</li>
+</ul>
+<p>Operations are evaluated right-to-left, natural precedence of operations is ignored in J. The order of evaluation can be altered by parentheses. More precisely the syntax is specified in the following BNF.</p>
+<pre>
+⟨expression⟩ ::= ⟨term⟩ | ⟨term⟩ (‘+’ | ‘-’ | ‘*’) ⟨expression⟩ | (‘-’ | ‘*:’ | ‘+/’) ⟨expression⟩
+      ⟨term⟩ ::= ‘(’⟨expression⟩‘)’ | ‘X’ | ‘N’ | ⟨number⟩
+    ⟨number⟩ ::= (‘0’ | ‘1’ | . . . | ‘9’)<sup>+</sup></pre>
+<p>To correctly impose one more limitation on expression syntax, let us define complexity of an expression:</p>
+<ul>
+<li>complexity of scalars (numbers, ‘N’, and result of fold) is zero;</li>
+<li>complexity of ‘X’ is one;</li>
+<li>complexity of addition and subtraction is the maximum of their operands’ complexities;</li>
+<li>complexity of multiplication is the sum of its operands’ complexities;</li>
+<li>complexity of unary squaring is twice the complexity of its operand.</li>
+</ul>
+<p>For example, the complexity of expression “(3-+/*:*:X)-X**:X” is 3, while the complexity of its subexpression “*:*:X” is 4.</p>
+<p>Your program is given a scalar-valued expression and a value of the vector X, and it should compute the expression result modulo 10<sup>9</sup>. The complexity of each subexpression in the given expression does not exceed 10.</p></section>
+<section data-kind="input"><p>The first line contains one integer number N (1 ≤ N ≤ 10<sup>5</sup>) — the length of the vector X.</p>
+<p>The second line contains N integers — components of the vector X (0 ≤ X<sub>i</sub> &lt; 10<sup>9</sup>).</p>
+<p>The third line contains the expression to be computed, a non-empty string of not more than 105 symbols. Each number in the expression is less than 10<sup>9</sup>. The fold is never applied to a scalar.</p></section>
+<section data-kind="output"><p>Output a single integer number — the expression result modulo 10<sup>9</sup>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+1 2 3 4 5
++/*:X
+</pre>
+<pre data-kind="sample-output">55
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+1 2 3 4 5
+N++/X-X+1
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3
+11 56 37
++/(3-+/*:*:X)-X**:X
+</pre>
+<pre data-kind="sample-output">964602515
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The first expression computes squared length of the vector X in Euclidean metrics.</p>
+<p>The second expression result does not depend on X and always equals to zero.</p>
+<p>The actual result of the third expression is −35397485.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2013 J번</p></section>
+</article>

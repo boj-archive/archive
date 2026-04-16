@@ -1,0 +1,139 @@
+<article data-problem-id="25082" data-locale="en">
+<h1 data-kind="title">25082. Farm</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There is a farm that may be treated as two-dimensional Euclidean plane. There are $n$ trees numbered $1, 2, \dots, n$. Each tree may be treated as a point on the plane, and the $i$-th tree has coordinates $(x_i,y_i)$. The coordinates of trees are pairwise distinct.</p>
+<p>Mr. P will drive from the origin $(0,0)$. In one round, Mr. P will choose a direction from left, right, up, 45 degrees upper left, and 45 degrees upper right such that if driving in the selected direction Mr. P can arrive at a tree he has never visited. Mr. P will drive straight along the selected direction and will arrive at the nearest unvisited tree in that direction. If there is no available direction, Mr. P will stop. Mr. P will follow the optimal route in the sense Mr. P will visit the most trees possible. If the optimal route is not unique, Mr. P may choose any one of them.</p>
+<p>Unfortunately, Mr. S found that Mr. P's car will leave a rut on the farm. A rut may be treated as a line segment between two trees or between the origin and a tree.</p>
+<p>There are a lot of visitors to the farm besides Mr. P, and they will choose an optimal route when visiting the trees. Mr. S believes ruts in directions other than left and right (i.e. up, 45 degrees upper left, or 45 degrees upper right) are not beautiful. Therefore, he will rent some road rollers to reinforce areas that might have ruts not in the left or right direction. More formally, the area that might have ruts not in the left or right direction are segments on the farm such that each segment is contained in some optimal route. The road rollers work as follows:</p>
+<ul>
+<li>The road roller starts from the origin or any tree.</li>
+<li>The road roller may move upwards, 45 degrees upper left, or 45 degrees upper right. The road roller may only stop or change direction under a tree.</li>
+<li>The road roller may only pass through areas that may have ruts not in the left or right direction, but a given area may be passed by multiple road rollers.</li>
+</ul>
+<p>Mr. P and Mr. S asks the following question: (1) find an optimal route for Mr. P (2) tell Mr. S the minimum number of road rollers required.</p></section>
+<section data-kind="input"><p>The first line of the input contains an integer $n$ denoting the number of trees. In the following $n$ lines, the $(i+1)$-th line has two integers $x_i, y_i$ separated by a single space denoting the coordinate of $i$-th tree.</p></section>
+<section data-kind="output"><p>The output contains 3 lines. The first line is an input $m$ denoting the maximum number of trees Mr. P may visit. The second line contains $m$ integers separated by a single space denoting the trees Mr. P shall visit. The third line contains a single integer denoting the minimum number of road rollers required.</p></section>
+<section data-kind="constraint"><table>
+<tbody>
+<tr>
+<th>Test Case</th>
+<th>$n$</th>
+<th>$x_i, y_i$</th>
+<th>Additional Constraints</th>
+</tr>
+<tr>
+<td>1</td>
+<td>$n=5$</td>
+<td rowspan="2">$|x_i| \le 100$ $0 &lt; y_i \le 100$</td>
+<td rowspan="4"> </td>
+</tr>
+<tr>
+<td>2</td>
+<td>$n=10$</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$n=100$</td>
+<td rowspan="2">$|x_i| \le 10\,000$ $0 &lt; y_i \le 10\,000$</td>
+</tr>
+<tr>
+<td>4</td>
+<td>$n=1000$</td>
+</tr>
+<tr>
+<td>5</td>
+<td rowspan="2">$n=5000$</td>
+<td rowspan="3">$|x_i| \le 1\,000\,000$ $0 &lt; y_i \le 1\,000\,000$</td>
+<td rowspan="3">The optimal route is unique.</td>
+</tr>
+<tr>
+<td>6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>$n=50\,000$</td>
+</tr>
+<tr>
+<td>8</td>
+<td>$n=5000$</td>
+<td rowspan="3">$|x_i| \le 1\,000\,000$ $0 &lt; y_i \le 1\,000\,000$</td>
+<td rowspan="3">All $y_i$ are unique.</td>
+</tr>
+<tr>
+<td>9</td>
+<td rowspan="2">$n=50\,000$</td>
+</tr>
+<tr>
+<td>10</td>
+</tr>
+<tr>
+<td>11</td>
+<td rowspan="2">$n=5000$</td>
+<td rowspan="4">$|x_i| \le 1\,000\,000$ $0 &lt; y_i \le 1\,000\,000$</td>
+<td rowspan="4">For any integer $Y$, at most $1000$ trees satisfy $y_i = Y$. Additionally, there exists an optimal solution such that the road rollers won't pass through the same place twice.</td>
+</tr>
+<tr>
+<td>12</td>
+</tr>
+<tr>
+<td>13</td>
+<td rowspan="2">$n=50\,000$</td>
+</tr>
+<tr>
+<td>14</td>
+</tr>
+<tr>
+<td>15</td>
+<td rowspan="2">$n=10\,000$</td>
+<td rowspan="6">$|x_i| \le 1\,000\,000\,000$ $0 &lt; y_i \le 1\,000\,000\,000$</td>
+<td rowspan="6">For any integer $Y$, at most $1000$ trees satisfy $y_i = Y$.</td>
+</tr>
+<tr>
+<td>16</td>
+</tr>
+<tr>
+<td>17</td>
+<td rowspan="2">$n=30\,000$</td>
+</tr>
+<tr>
+<td>18</td>
+</tr>
+<tr>
+<td>19</td>
+<td rowspan="2">$n=50\,000$</td>
+</tr>
+<tr>
+<td>20</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+-1 1
+1 1
+-2 2
+0 8
+0 9
+0 10
+</pre>
+<pre data-kind="sample-output">3
+2 1 3
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+0 1
+-2 1
+2 1
+3 2
+</pre>
+<pre data-kind="sample-output">4
+1 2 3 4
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2015 6번</p></section>
+</article>

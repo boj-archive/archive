@@ -1,0 +1,169 @@
+<article data-problem-id="31203" data-locale="en">
+<h1 data-kind="title">31203. Square Grid Puzzle</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In this puzzle, you are given a $0$-indexed $N \times N$ square grid consisting of distinct integers from $0$ to $N \times N - 1$, inclusive. Your goal is to reach the ordered state where the number at the intersection of the $i$-th row and the $j$-th column is equal to $i \times N + j$ for each $0 ≤ i, j &lt; N$. You can achieve this goal using two types of moves:</p>
+<ul>
+<li><strong>D</strong>own move: "<strong>D</strong> $a[0]$ $a[1]$ $\dots$ $a[N - 1]$", where $a[0]$, $a[1]$, $\dots$, $a[N - 1]$ is some rearrangement of the numbers from the topmost row of the grid. With this move, the topmost row is removed and the new row created with the numbers $a[0]$, $a[1]$, $\dots$, $a[N - 1]$ from left to right is added to the bottom of the grid.</li>
+<li><strong>R</strong>ight move: "<strong>R</strong> $b[0]$ $b[1]$ $\dots$ $b[N - 1]$", where $b[0]$, $b[1]$, $\dots$, $b[N - 1]$ is some rearrangement of the numbers from the leftmost column of the grid. With this move, the leftmost column is removed and the new column created with the numbers $b[0]$, $b[1]$, $\dots$, $b[N - 1]$ from top to bottom is added to the right of the grid.</li>
+</ul>
+<p>Rearrangement refers to changing the order of the numbers without adding or removing any of them, and it may preserve the original order.</p>
+<p>For example, if the current grid is:</p>
+<table>
+<tbody>
+<tr>
+<th>Row/Column</th>
+<th>$0$</th>
+<th>$1$</th>
+<th>$2$</th>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$2$</td>
+<td>$4$</td>
+<td>$6$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$8$</td>
+<td>$1$</td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$7$</td>
+<td>$3$</td>
+<td>$0$</td>
+</tr>
+</tbody>
+</table>
+<p>By performing the move "<strong>D</strong> $6$ $2$ $4$", we will obtain the following grid:</p>
+<table>
+<tbody>
+<tr>
+<th>Row/Column</th>
+<th>$0$</th>
+<th>$1$</th>
+<th>$2$</th>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$8$</td>
+<td>$1$</td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$7$</td>
+<td>$3$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td><strong>$6$</strong></td>
+<td><strong>$2$</strong></td>
+<td><strong>$4$</strong></td>
+</tr>
+</tbody>
+</table>
+<p>However, if we instead execute move "<strong>R</strong> $2$ $8$ $7$", we would get:</p>
+<table>
+<tbody>
+<tr>
+<th>Row/Column</th>
+<th>$0$</th>
+<th>$1$</th>
+<th>$2$</th>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$4$</td>
+<td>$6$</td>
+<td><strong>$2$</strong></td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$1$</td>
+<td>$5$</td>
+<td><strong>$8$</strong></td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$3$</td>
+<td>$0$</td>
+<td><strong>$7$</strong></td>
+</tr>
+</tbody>
+</table>
+<p>For $N = 3$, the target grid would look like this:</p>
+<table>
+<tbody>
+<tr>
+<th>Row/Column</th>
+<th>$0$</th>
+<th>$1$</th>
+<th>$2$</th>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$0$</td>
+<td>$1$</td>
+<td>$2$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$3$</td>
+<td>$4$</td>
+<td>$5$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$6$</td>
+<td>$7$</td>
+<td>$8$</td>
+</tr>
+</tbody>
+</table>
+<p>You aim to solve the puzzle with fewer than $3 \times N$ moves. However, partial points may be awarded in case you use more moves or not solve the puzzle. Refer to the scoring section for details.</p></section>
+<section data-kind="input"><p>The first line contains a single integer: $N$.</p>
+<p>The following $N$ lines describe the initial grid, with $N$ numbers on each line.</p></section>
+<section data-kind="output"><p>The first line should contain a single integer, $M$, the number of moves. Each of the following $M$ lines should contain a single move.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 ≤ N ≤ 9$</li>
+<li>There is an equal number of cases for each $N$ from $2$ to $9$.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 4 2
+3 7 5
+6 8 0
+</pre>
+<pre data-kind="sample-output">4
+R 3 6 1
+D 2 3 4
+D 5 6 7
+R 2 5 8
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+2 1
+0 3
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+</section>
+<section data-kind="scoring"><p>Let’s denote $M$ as the amount of moves in your solution. Additionally, define $A = 3 \times N$ and $B = 2 \times N^2$.</p>
+<p>If your output is invalid, or if $M &gt; B$, you receive $0$ points. Otherwise, your score depends on the amount of numbers in the correct target positions (denoted as $C$).</p>
+<p>If $C &lt; N \times N$ the puzzle is not solved and you will only receive $\left(50 \times \frac{C}{N \times N} \right)\%$ of points for a test. Otherwise:</p>
+<ul>
+<li>If $M &lt; A$, you will receive $100\%$ of points for a test.</li>
+<li>If $A ≤ M ≤ B$, you will receive $\left(40 \times \left(\frac{B-M}{B-A}\right)^2 + 50\right)\%$ of points for a test.</li>
+</ul>
+<p>Each individual test is worth the same number of points. Your score is the sum of individual test scores, and your final score will be the best score among all submissions.</p></section>
+<section data-kind="source"><p>Olympiad &gt; European Junior Olympiad in Informatics &gt; eJOI 2023 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>100점 이상을 획득해야 <span></span>를 받는다.</li>
+</ul></section>
+</article>

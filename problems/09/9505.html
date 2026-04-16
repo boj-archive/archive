@@ -1,0 +1,55 @@
+<article data-problem-id="9505" data-locale="ko">
+<h1 data-kind="title">9505. 엔터프라이즈호 탈출</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>엔터프라이즈호가 클링온에게 포위되었다! 가장 빠른 시간 내에 나갈 수 있는 탈출 루트를 찾고 그 시간을 출력하라.</p>
+<p>직사각형의 평면이 입력으로 주어지며, 이는 엔터프라이즈호와 클링온 전투선들의 위치들을 의미한다. 클링온 전투선은 몇 가지의 클래스로 나누어지며, 각 클래스의 클링온 전투선을 엔터프라이즈호가 무력화 시키는 데에 걸리는 시간도 입력으로 주어진다. 엔터프라이즈호는 탈출하는 경로에 있는 모든 클링온 전투선을 무력화 시키며 입력된 평면의 가장자리로 탈출한다. 입력된 평면의 단위 사각형은 꼭짓점이 아닌 가장자리로만 연결된다. (즉, 각 단위 사각형은 4개의 이웃 단위 사각형을 갖는다.)</p></section>
+<section data-kind="input"><p>첫째 줄에 <strong>테스트 케이스의 개수 T</strong> (2 ≤ T ≤ 100)가 주어진다.</p>
+<p>각 케이스는 첫 줄에 세개의 숫자 <strong>K, W, H</strong>가 주어진다.</p>
+<p><strong>K</strong> (1 ≤ K ≤ 25)는 <strong>클링온 전투선의 클래스 개수</strong>를 의미한다.</p>
+<p><strong>W</strong> (1 ≤ W ≤ 1000)는 <strong>평면의 폭</strong>을 의미한다.</p>
+<p><strong>H</strong> (1 ≤ H ≤ 1000)는 <strong>평면의 높이</strong>를 의미한다.</p>
+<p> </p>
+<p>다음 <strong>K 줄</strong>에는 <strong>클링온 전투선의 클래스 이름</strong>과 <strong>무력화시키는 데에 걸리는 시간</strong>이 주어진다.</p>
+<p><strong>클링온 전투선의 클래스 이름</strong>은 알파벳 대문자로 주어지며, "E" 가될 수 없다. 클래스의 이름은 겹칠 수 없다.</p>
+<p><strong>무력화시키는 데에 걸리는 시간</strong>은 '분'을 나타내며 0 이상, 100,000 이하이다.</p>
+<p>다음 <strong>H 줄</strong>에는 <strong>W 개</strong>의 알파벳 대문자가 주어진다. (각 문자 사이에는 공백이 없다.)</p>
+<p>H 줄의 W 개 문자 중,</p>
+<p><strong>"E"</strong>는 <strong>엔터프라이즈호의 위치</strong>를 의미하며, <strong>반드시 하나만 주어진다.</strong></p>
+<p>"E"가 아닌 <strong>다른 모든 문자</strong>는 <strong>해당 단위 평면에 위치한 </strong><strong>클링온</strong><strong> 전투선</strong>의<strong> 클래스</strong>이고, 반드시 위 K 줄에서 무력화시키는 데에 걸리는 시간과 함께 주어진다.</p></section>
+<section data-kind="output"><p>엔터프라이즈호가 탈출하는 데에 걸리는 최소 시간을 정수로 출력하라.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+6 3 3
+A 1
+B 2
+C 3
+D 4
+F 5
+G 6
+ABC
+FEC
+DBG
+2 6 3
+A 100
+B 1000
+BBBBBB
+AAAAEB
+BBBBBB
+</pre>
+<pre data-kind="sample-output">2
+400
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Pacific Northwest Regional &gt; 2013 Pacific Northwest Region Programming Contest E번</p><ul><li>문제를 번역한 사람: jormal</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Enterprising Escape</h1>
+<section data-kind="description"><p>The Enterprise is surrounded by Klingons! Find the escape route that has the quickest exit time, and print that time.</p>
+<p>Input is a rectangular grid; each grid square either has the Enterprise or some class of a Klingon warship. Associated with each class of Klingon warship is a time that it takes for the Enterprise to defeat that Klingon. To escape, the Enterprise must defeat each Klingon on some path to the perimeter. Squares are connected by their edges, not by corners (thus, four neighbors).</p></section>
+<section data-kind="input"><p>The first line will contain T, the number of cases; 2 ≤ T ≤ 100. Each case will start with line containing three numbers k, w, and h. The value for k is the number of different Klingon classes and will be between 1 and 25, inclusive. The value for w is the width of the grid and will be between 1 and 1000, inclusive. The value for h is the height of the grid and will be between 1 and 1000, inclusive.</p>
+<p>Following that will be k lines. Each will consist of a capital letter used to label the class of Klingon ships followed by the duration required to defeat that class of Klingon. The label will not be “E”. The duration is in minutes and will be between 0 and 100,000, inclusive. Each label will be distinct.</p>
+<p>Following that will be h lines. Each will consist of w capital letters (with no spaces between them). There will be exactly one “E” across all h lines, denoting the location of the Enterprise; all other capital letters will be one of the k labels given above, denoting the class of Klingon warship in the square.</p></section>
+<section data-kind="output"><p>Your output should be a single integer value indicating the time required for the Enterprise to escape.</p></section>
+</section>
+</article>

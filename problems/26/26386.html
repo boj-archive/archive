@@ -1,0 +1,520 @@
+<article data-problem-id="26386" data-locale="pl">
+<h1 data-kind="title">26386. DeCSS 8</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Content Scramble System (CSS) je metoda kojom se kriptira sadržaj na DVD medijima kako bi mu mogli pristupati samo licencirani uređaji. U varijanti ovog sustava kojom se bavimo, ključ K je niz od točno 42 bita k<sub>1</sub>, k<sub>2</sub>, . . . , k<sub>42</sub>, dok je sadržaj niz od n byte-ova. Sadržaj se kriptira tako da se najprije na temelju ključa generira takozvani tok ključa T(K) – također niz od n byte-ova te se, zatim, primijeni operacija bitovni ekskluzivni ILI na odgovarajuće elemente sadržaja i toka ključa.</p>
+<p>Ako je poznat kriptirani tekst, te neki byte-ovi sadržaja, onda možemo odrediti odgovarajuće byte-ove toka ključa. Vaš je zadatak da na temelju djelomično poznatog toka ključa T(K) odredite jedan mogući ključ K.</p>
+<p>Funkcija T(K) koja generira tok ključa se zasniva logičkom sklopu Linear-feedback shift register (LFSR). Stanje LFSR-a se sastoji od m bitova b<sub>1</sub>, b<sub>2</sub>, . . . , b<sub>m</sub>, a funkcionalnost se definira tako da se odredi skup povratnih pozicija. U jednom ciklusu LFSR generira jedan bit izlaza te promjeni stanje na sljedeći način:</p>
+<ol>
+<li>Izračuna se izlazni bit b tako da se zbroje bitovi na povratnim pozicijama. Ako je rezultat paran onda je b jednak 0, a inače je jednak 1. Dakle, b je ekskluzivno ILI bitova na povratnim pozicijma.</li>
+<li>Svi bitovi stanja se pomiču ulijevo, bit b<sub>1</sub> se odbacuje, dok se bit b postavlja na zadnju poziciju. Dakle novo stanje je b<sub>2</sub>, b<sub>3</sub>, . . . , b<sub>m</sub>, b.</li>
+</ol>
+<p>Jedan korak LFSR-a se sastoji od 8 ciklusa, a rezultat je jedan byte koji čine izlazni bitovi ciklusa redom s desna nalijevo. Točnije, ako su izlazni bitovi ciklusa redom i<sub>1</sub>, i<sub>2</sub>, . . . , i<sub>8</sub>, onda je rezultat koraka cijeli broj između 0 i 255 čiji je binarni zapis (i<sub>8</sub>i<sub>7</sub>...i<sub>1</sub>)<sub>2</sub>.</p>
+<p>CSS koristi dva ovakva sklopa:</p>
+<ul>
+<li>LFSR17 veličine 17 bitova u kojem su pozicije 1 i 15 označene kao povratne, a početno stanje čine redom bitovi ključa k<sub>1</sub>, k<sub>2</sub>, . . . , k<sub>17</sub>.</li>
+<li>LFSR25 veličine 25 bitova u kojemu su pozicije 1, 4, 5, i 13 označene kao povratne, a početno stanje čine redom bitovi ključa k<sub>18</sub>, k<sub>19</sub>, . . . , k<sub>42</sub>.</li>
+</ul>
+<p><img alt="" src="./assets/26386/add0b651-83c9-41df-ab96-a19a8bc4bf35"/></p>
+<p>Slika 1: Generiranje toka ključa</p>
+<p>Tok ključa T(K) se generira na sljedeći način:</p>
+<ol>
+<li>Sklopovi LFSR17 i LFSR25 se postave u početno stanje pomoću ključa K na opisani način.</li>
+<li>Vrijednost varijable c se postavi na 0.</li>
+<li>Ponavlja se n puta:
+	<ol>
+<li>Izvede se jedan korak sklopa LFSR17, neka je x rezultat koraka.</li>
+<li>Izvede se jedan korak sklopa LFSR25, neka je y rezultat koraka.</li>
+<li>Izračuna se zbroj z = x + y + c</li>
+<li>Ukoliko je z ≥ 256, z se umanji za 256, a c se postavi na 1. Inače se c postavi na 0.</li>
+<li>Sljedeći byte toka ključa je upravo z.</li>
+</ol>
+</li>
+</ol>
+<p>Zadan je tok ključa u kojem su neki byte-ovi poznati, a neki su nepoznati. Odredite jedan mogući ključ K od kojeg se na opisani način može dobiti tok koji odgovara zadanom.</p></section>
+<section data-kind="input"><p>Prvi red sadrži prirodni broj n, duljinu zadanog toka ključa. Sljedeći red sadrži n cijelih brojeva t<sub>1</sub>, t<sub>2</sub>, . . . , t<sub>n</sub> – redom byte-ovi toka ključa. Ukoliko je k-t<sub>i</sub> byte nepoznat vrijedi t<sub>k</sub> = −1, a ukoliko je poznat vrijedi 0 ≤ t<sub>k</sub> ≤ 255.</p></section>
+<section data-kind="output"><p>U prvi red ispišite bitove traženog ključa k<sub>1</sub>, k<sub>2</sub>, . . . , k<sub>42</sub> bez razmaka.</p>
+<p>Napomena: Rješenje će uvijek postojati, iako ne mora biti jedinstveno.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+154 39 225 99 151 145 -1
+</pre>
+<pre data-kind="sample-output">011000110010100101100110000000000000111011
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Pojašnjenje prvog primjera: Sljedeća tablica sadrži detalje generiranja prva četiri byte-a toka ključa. Prvi redak tablice sadrži početno stanje, a svi ostali redci stanje neposredno nakon završetka određenog ciklusa odnosno koraka. U svakom LFSR-u su sivom bojom označene povratne pozicije te je podcrtan posljednji bit koji je ujedno bio i izlazni bit u tom ciklusu.</p>
+<table>
+<thead>
+<tr>
+<th>Korak</th>
+<th>Ciklus</th>
+<th>LFSR17</th>
+<th>LFSR25</th>
+<th>x</th>
+<th>y</th>
+<th>c</th>
+<th>z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2">Početno stanje</td>
+<td><code><span>0</span> 1100 0110 0101 0<span>0</span>10</code></td>
+<td><code><span>1</span> 10<span>01</span> 1000 000<span>0</span> 0000 0011 1011</code></td>
+<td> </td>
+<td> </td>
+<td>0</td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>1</td>
+<td><code><span>1</span> 1000 1100 1010 0<span>1</span>0<u>0</u></code></td>
+<td><code><span>1</span> 00<span>11</span> 0000 000<span>0</span> 0000 0111 011<u>0</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>2</td>
+<td><code><span>1</span> 0001 1001 0100 1<span>0</span>0<u>0</u></code></td>
+<td><code><span>0</span> 01<span>10</span> 0000 000<span>0</span> 0000 1110 110<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>3</td>
+<td><code><span>0</span> 0011 0010 1001 0<span>0</span>0<u>1</u></code></td>
+<td><code><span>0</span> 11<span>00</span> 0000 000<span>0</span> 0001 1101 101<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>4</td>
+<td><code><span>0</span> 0110 0101 0010 0<span>0</span>1<u>0</u></code></td>
+<td><code><span>1</span> 10<span>00</span> 0000 000<span>0</span> 0011 1011 011<u>0</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>5</td>
+<td><code><span>0</span> 1100 1010 0100 0<span>1</span>0<u>0</u></code></td>
+<td><code><span>1</span> 00<span>00</span> 0000 000<span>0</span> 0111 0110 110<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>6</td>
+<td><code><span>1</span> 1001 0100 1000 1<span>0</span>0<u>1</u></code></td>
+<td><code><span>0</span> 00<span>00</span> 0000 000<span>0</span> 1110 1101 101<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>7</td>
+<td><code><span>1</span> 0010 1001 0001 0<span>0</span>1<u>1</u></code></td>
+<td><code><span>0</span> 00<span>00</span> 0000 000<span>1</span> 1101 1011 011<u>0</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>8</td>
+<td><code><span>0</span> 0101 0010 0010 0<span>1</span>1<u>1</u></code></td>
+<td><code><span>0</span> 00<span>00</span> 0000 001<span>1</span> 1011 0110 110<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td>1</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>228</td>
+<td>182</td>
+<td>1</td>
+<td>154</td>
+</tr>
+<tr>
+<td> </td>
+<td>9</td>
+<td><code><span>0</span> 1010 0100 0100 1<span>1</span>1<u>1</u></code></td>
+<td><code><span>0</span> 00<span>00</span> 0000 011<span>1</span> 0110 1101 101<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>10</td>
+<td><code><span>1</span> 0100 1000 1001 1<span>1</span>1<u>1</u></code></td>
+<td><code><span>0</span> 00<span>00</span> 0000 111<span>0</span> 1101 1011 011<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>11</td>
+<td><code><span>0</span> 1001 0001 0011 1<span>1</span>1<u>0</u></code></td>
+<td><code><span>0</span> 00<span>00</span> 0001 110<span>1</span> 1011 0110 111<u>0</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>12</td>
+<td><code><span>1</span> 0010 0010 0111 1<span>1</span>0<u>1</u></code></td>
+<td><code><span>0</span> 00<span>00</span> 0011 101<span>1</span> 0110 1101 110<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>13</td>
+<td><code><span>0</span> 0100 0100 1111 1<span>0</span>1<u>0</u></code></td>
+<td><code><span>0</span> 00<span>00</span> 0111 011<span>0</span> 1101 1011 101<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>14</td>
+<td><code><span>0</span> 1000 1001 1111 0<span>1</span>0<u>0</u></code></td>
+<td><code><span>0</span> 00<span>00</span> 1110 110<span>1</span> 1011 0111 011<u>0</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>15</td>
+<td><code><span>1</span> 0001 0011 1110 1<span>0</span>0<u>1</u></code></td>
+<td><code><span>0</span> 00<span>01</span> 1101 101<span>1</span> 0110 1110 110<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>16</td>
+<td><code><span>0</span> 0010 0111 1101 0<span>0</span>1<u>1</u></code></td>
+<td><code><span>0</span> 00<span>11</span> 1011 011<span>0</span> 1101 1101 101<u>0</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td>2</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>203</td>
+<td>91</td>
+<td>1</td>
+<td>39</td>
+</tr>
+<tr>
+<td> </td>
+<td>17</td>
+<td><code><span>0</span> 0100 1111 1010 0<span>1</span>1<u>0</u></code></td>
+<td><code><span>0</span> 01<span>11</span> 0110 110<span>1</span> 1011 1011 010<u>0</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>18</td>
+<td><code><span>0</span> 1001 1111 0100 1<span>1</span>0<u>1</u></code></td>
+<td><code><span>0</span> 11<span>10</span> 1101 101<span>1</span> 0111 0110 100<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>19</td>
+<td><code><span>1</span> 0011 1110 1001 1<span>0</span>1<u>1</u></code></td>
+<td><code><span>1</span> 11<span>01</span> 1011 011<span>0</span> 1110 1101 001<u>0</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>20</td>
+<td><code><span>0</span> 0111 1101 0011 0<span>1</span>1<u>1</u></code></td>
+<td><code><span>1</span> 10<span>11</span> 0110 110<span>1</span> 1101 1010 010<u>0</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>21</td>
+<td><code><span>0</span> 1111 1010 0110 1<span>1</span>1<u>1</u></code></td>
+<td><code><span>1</span> 01<span>10</span> 1101 101<span>1</span> 1011 0100 100<u>0</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>22</td>
+<td><code><span>1</span> 1111 0100 1101 1<span>1</span>1<u>1</u></code></td>
+<td><code><span>0</span> 11<span>01</span> 1011 011<span>1</span> 0110 1001 000<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>23</td>
+<td><code><span>1</span> 1110 1001 1011 1<span>1</span>1<u>0</u></code></td>
+<td><code><span>1</span> 10<span>11</span> 0110 111<span>0</span> 1101 0010 001<u>0</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>24</td>
+<td><code><span>1</span> 1101 0011 0111 1<span>1</span>0<u>0</u></code></td>
+<td><code><span>1</span> 01<span>10</span> 1101 110<span>1</span> 1010 0100 010<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td>3</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>62</td>
+<td>162</td>
+<td>0</td>
+<td>225</td>
+</tr>
+<tr>
+<td> </td>
+<td>25</td>
+<td><code><span>1</span> 1010 0110 1111 1<span>0</span>0<u>0</u></code></td>
+<td><code><span>0</span> 11<span>01</span> 1011 101<span>1</span> 0100 1000 101<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>26</td>
+<td><code><span>1</span> 0100 1101 1111 0<span>0</span>0<u>1</u></code></td>
+<td><code><span>1</span> 10<span>11</span> 0111 011<span>0</span> 1001 0001 011<u>0</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>27</td>
+<td><code><span>0</span> 1001 1011 1110 0<span>0</span>1<u>1</u></code></td>
+<td><code><span>1</span> 01<span>10</span> 1110 110<span>1</span> 0010 0010 110<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>28</td>
+<td><code><span>1</span> 0011 0111 1100 0<span>1</span>1<u>0</u></code></td>
+<td><code><span>0</span> 11<span>01</span> 1101 101<span>0</span> 0100 0101 101<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>29</td>
+<td><code><span>0</span> 0110 1111 1000 1<span>1</span>0<u>0</u></code></td>
+<td><code><span>1</span> 10<span>11</span> 1011 010<span>0</span> 1000 1011 011<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>30</td>
+<td><code><span>0</span> 1101 1111 0001 1<span>0</span>0<u>1</u></code></td>
+<td><code><span>1</span> 01<span>11</span> 0110 100<span>1</span> 0001 0110 111<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>31</td>
+<td><code><span>1</span> 1011 1110 0011 0<span>0</span>1<u>0</u></code></td>
+<td><code><span>0</span> 11<span>10</span> 1101 001<span>0</span> 0010 1101 111<u>0</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>32</td>
+<td><code><span>1</span> 0111 1100 0110 0<span>1</span>0<u>1</u></code></td>
+<td><code><span>1</span> 11<span>01</span> 1010 010<span>0</span> 0101 1011 110<u>1</u></code></td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td>4</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>166</td>
+<td>189</td>
+<td>1</td>
+<td>99</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="scoring"><p>Ovo je zadatak samo s izlazom – ne šaljete izvorni kod na evaluaciju već je samo potrebno riješiti 10 test podataka koje možete preuzeti sa sustava za evaluaciju. Opisi test podataka su sadržani u sljedećoj tablici.</p>
+<table>
+<thead>
+<tr>
+<th>Podzadatak</th>
+<th>Ulazna datoteka</th>
+<th>Duljina toka ključa</th>
+<th>Broj poznatih byte-ova</th>
+<th>Broj bodova</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>decss.in.1 </code></td>
+<td>20</td>
+<td>20</td>
+<td>8</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>decss.in.2 </code></td>
+<td>25</td>
+<td>21</td>
+<td>8</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>decss.in.3 </code></td>
+<td>20</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>decss.in.4 </code></td>
+<td>30</td>
+<td>10</td>
+<td>8</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>decss.in.5 </code></td>
+<td>31</td>
+<td>8</td>
+<td>9</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>decss.in.6 </code></td>
+<td>30</td>
+<td>20</td>
+<td>9</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>decss.in.7 </code></td>
+<td>200</td>
+<td>9</td>
+<td>12</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>decss.in.8 </code></td>
+<td>300</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>decss.in.9 </code></td>
+<td>500</td>
+<td>12</td>
+<td>13</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>decss.in.10</code></td>
+<td>500</td>
+<td>12</td>
+<td>13</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2016 &gt; Final Exam #1 1-8번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

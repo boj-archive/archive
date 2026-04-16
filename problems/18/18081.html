@@ -1,0 +1,48 @@
+<article data-problem-id="18081" data-locale="en">
+<h1 data-kind="title">18081. Balanced Cut</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Professor Anna van Lier is preparing to give a lecture on balanced binary search trees. Recall that these are binary trees with two properties:</p>
+<ul>
+<li><em>Balanced tree</em>: For every node, the height of its left subtree and the height of its right subtree differ by at most 1. For instance in Figure B.1, the left and right subtrees of node 7 have heights 2 and 1, respectively. If a node does not have a left (or right) subtree then that subtree is considered to have height 0.</li>
+<li><em>Search tree</em>: Each node has a value. The value of a node is greater than all the values in the left subtree of the node, and smaller than all the values in the right subtree of the node. For instance in Figure B.1, the left subtree of node 7 contains the values 4, 5 and 6 which are all smaller than 7.</li>
+</ul>
+<p>Anna got a picture of such a tree from a colleague. This tree has n nodes with the values 1 to n. However, it turns out to be too big to fit on her slides so she would like to make it smaller. In particular, she would like to erase some nodes from the tree such that it has exactly k remaining nodes. Whenever she erases a node, she also erases the subtrees of that node. Of course, the resulting tree must still be a balanced binary search tree.</p>
+<p>For pedagogical purposes, Anna would like the node values in her final tree to be small. Therefore, she wants the list of the k remaining node values to be the lexicographically smallest possible. For example she would prefer a tree containing values 2, 5, 9 over a tree containing values 2, 6, 7.</p>
+<p>As Anna is far too busy doing more important things, the task of finding which nodes to erase falls upon one of her teaching assistants, i.e., you.</p>
+<p><img alt="" src="./assets/18081/2b4fe4f4-c6b8-440a-aae4-48ea97b85f55"/></p>
+<p>Figure B.1: Illustration of Sample Input 2 and its solution.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with two integers n and k (2 ≤ n ≤ 5 · 10<sup>5</sup>, 1 ≤ k ≤ n − 1), the number of nodes in the tree and the number of nodes to keep.</li>
+<li>n lines, the ith of which contains an integer p<sub>i</sub> (1 ≤ p<sub>i</sub> ≤ n or p<sub>i</sub> = −1), the parent of the node with value i or −1 if the node with value i is the root.</li>
+</ul>
+<p>It is guaranteed that the given tree is a balanced binary search tree.</p></section>
+<section data-kind="output"><p>Output a single line with a binary string of length n. The ith character should be ‘1’ if the node with value i should be kept, and ‘0’ if it should be erased.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 1
+2
+-1
+2
+</pre>
+<pre data-kind="sample-output">010
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8 5
+3
+1
+-1
+5
+7
+5
+3
+7
+</pre>
+<pre data-kind="sample-output">11101010
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2019 B번</p><ul><li>문제를 만든 사람: Alexander Dietsch</li></ul></section>
+</article>

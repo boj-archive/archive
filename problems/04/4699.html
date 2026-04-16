@@ -1,0 +1,54 @@
+<article data-problem-id="4699" data-locale="en">
+<h1 data-kind="title">4699. Collision Detection</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>As a preliminary step in developing an autonomous vehicle system, your team is seeking to prove that a central traffic controller can sound an alert when automobiles are likely to collide unless corrective actions are taken.</p>
+<p>The test course consists of a number of straight tracks that intersect at a variety of angles. As cars pass sensors mounted on the tracks, their position and speed is recorded and sent to the central controller. The controller remembers its two most recent sets of readings for each car.</p>
+<p>There is some built-in uncertainty in this process. The readings provided by the sensors are not exact. Also, simple automated sensors can’t tell us what the drivers are thinking and whether they are already alert to the presence of other traffic. The controller can almost never state that a collision is unavoidable, and if it could make such a statement, it would probably not be able to do so in time for the drivers to take evasive action.</p>
+<p>We therefore want the controller to sound the alert whenever two cars will pass“dangerously close” to one another any time within the next 30 seconds, assuming that they continue to behave as they have been recently observed to do. For this purpose, we will say that cars are dangerously close if they pass within 18 ft. of one another. Cars are considered safe if their closest approach is at least 20 ft. apart. A passage within 18. . . 20 ft. is considered ambiguous and may be treated either as dangerous or safe.</p>
+<p>Assume that</p>
+<ul>
+<li>the cars remain on their straight course</li>
+<li>the acceleration (change in speed per unit time) of each car remains constant over the time between observations and for the next 30 sec, with the two exceptions given below. Accelerations may be negative, indicating a car that is slowing down.</li>
+</ul>
+<p>If a car with initial speed s<sub>0</sub> has constant acceleration a, then its speed at the end of a time interval t is</p>
+<p>s<sub>t</sub> =at+s<sub>0</sub></p>
+<p>Over that same time interval, the car would travel a distance</p>
+<p>d = (a/2)t<sup>2</sup> + ts<sub>0</sub></p>
+<ul>
+<li>The two exceptions to the assumption that cars will maintain constant acceleration are:</li>
+</ul>
+<ol>
+<li>If the car is decelerating, it stops decelerating if its speed reaches zero (cars do not shift into reverse)</li>
+<li>If the car is accelerating, it stops accelerating when its speed reaches 80 feet per second (approx 55 m.p.h.)</li>
+</ol></section>
+<section data-kind="input"><p>The input may contain multiple data sets.</p>
+<p>Each data set consists of 4 observations, one observation per line. The first two observations are for car 1, the second two are for car 2.</p>
+<p>Each observation consists of four floating point numbers t, x, y, s, where</p>
+<ul>
+<li>t is the time of the observation (in seconds), 0 ≤ t ≤ 120.0</li>
+<li>x and y give the position of the car at the time of the observation (in feet), −5000 ≤ x, y ≤ 5000</li>
+<li>s is the speed in feet per second, 0 ≤ s ≤ 80.</li>
+</ul>
+<p>There will be no data sets in which the closest approach within the indicated timer interval falls in the ambiguous 18. . . 20 ft. range. The two observations for a given car will always occur at distinct times, and the first observation time for each car will be earlier than the second observation time for that car.</p>
+<p>Input is terminated by an observation consisting of 4 negative numbers.</p></section>
+<section data-kind="output"><p>For each data set, print a single line consisting of either “Dangerous” or “Safe”, depending on whether a dangerously close passage is predicted to occur within 30 seconds following the maximum of the 4 observation times.</p>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 0 0 10
+11 7.42 7.42 11
+11 41.0 106.0 16
+12 56 106 14
+0 0 0 50
+0.5 21.7 12.5 50.1
+0.25 39.0 22.5 50
+0.75 60.7 35.0 50.1
+-1 -1 -1 -1
+</pre>
+<pre data-kind="sample-output">Dangerous
+Safe
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Atlantic Regional &gt; 2012 Mid-Atlantic Regional Programming Contest C번</p><p>ICPC &gt; Regionals &gt; North America &gt; Southeast USA Regional &gt; 2012 Southeast USA Regional Programming Contest &gt; Division 1 B번</p><p>ICPC &gt; Regionals &gt; North America &gt; Southeast USA Regional &gt; 2012 Southeast USA Regional Programming Contest &gt; Division 2 B번</p></section>
+</article>

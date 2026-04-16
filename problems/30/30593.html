@@ -1,0 +1,40 @@
+<article data-problem-id="30593" data-locale="en">
+<h1 data-kind="title">30593. Snakes&amp;Snakes</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>У Вадима есть одномерная доска для игры в Snakes&amp;Snakes, состоящая из $N$ клеток, которые пронумерованы от $1$ до $N$ слева направо. Изначально в клетке $1$ стоит фишка. Цель игры --- попасть в клетку $N$. Каждой клетке (кроме клеток $1$ и $N$) соответствует некоторое целое неотрицательное число $p_i$. Если $p_i = 0$, то $i$-я клетка пустая. В противном случае в клетке стоит телепорт, отправляющий фишку влево. Гарантируется, что клетки $1$ и $N$ пустые.</p>
+<p>В Snakes&amp;Snakes ход совершается по следующему алгоритму.</p>
+<ol>
+<li>Игрок бросает шестигранный кубик. Если ему выпало число $k$, то он двигает фишку на $k$ клеток вправо, при этом фишка не может оказаться правее клетки $N$. Другими словами, если фишка стояла в клетке $i$, то она оказывается в клетке $min(i + k, N)$;</li>
+<li>Если фишка оказалась в клетке $N$, то игрок побеждает;</li>
+<li>Если фишка оказалась в $i$-й клетке, которая не содержит телепорт ($p_i = 0$), то происходит переход к шагу $4$. В противном случае фишка перемещается влево на $p_i$ клеток (в клетку с номером $i - p_i$), после чего повторяется шаг $3$;</li>
+<li>Если игрок на шаге $1$ выбросил на кубике $6$, то он может повторить все действия алгоритма, начиная с шага $1$, не прекращая текущий ход. В противном случае текущий ход игрока завершается.</li>
+</ol>
+<p>Марго интересуется у Вадима, за какое минимальное количество ходов можно победить в этой игре (даже если это маловероятно). Помогите Вадиму ответить на данный вопрос.</p></section>
+<section data-kind="input"><p>В первой строке дано число $N (2 \le N \le 2 \cdot 10^5)$ --- размер доски.</p>
+<p>Во второй строке даны $N - 2$ числа $p_i (0 \le p_i &lt; i, 1 &lt; i &lt; N)$ --- описание доски.</p></section>
+<section data-kind="output"><p>Выведите одно число --- минимальное число ходов, необходимое для победы. Если добраться до клетки $N$ нельзя, то выведите $-1$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10
+0 1 1 1 1 1 1 0
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10
+1 2 1 2 0 1 1 1
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10
+1 1 2 2 0 6 7 8
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; ICPC 2023-2024 Northwestern Russia Qualification J번</p></section>
+</article>

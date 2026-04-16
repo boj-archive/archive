@@ -1,0 +1,37 @@
+<article data-problem-id="17560" data-locale="en">
+<h1 data-kind="title">17560. Strings</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Gustave is an artist. His last project is to wrap the Eiffel Tower with a very long strip of fabric on which messages from people from all over the world are written. Obviously, the strip has to be very, very long and Gustave came up with the following way of building it. He starts with a string on which all the messages are written. Then he repeatedly builds other strings, either by concatenating copies of two strings, or by making a copy of a section of consecutive characters from another string.</p>
+<p>Once Gustave is happy with the final string he gets, he contacts a company to have the string printed on a strip of fabric. Being meticulous, Gustave does not want the company to make a single mistake. He thus computes a checksum out of his string and has the company do the same computation as a verification.</p></section>
+<section data-kind="input"><p>The input consists of the following lines:</p>
+<ul>
+<li>The first line contains an integer N.</li>
+<li>The next line contains a string S(0) of lowercase alphabetic characters between ‘a’ and ‘z’.</li>
+<li>The next N − 1 lines contain instructions to build strings S(1), ..., S(N − 1). The instruction to build string S(i) is either:
+	<ul>
+<li>“SUB x lo hi” with x, lo, hi integers such that 0 6 x &lt; i and 0 6 lo 6 hi 6 length(S(x)), or</li>
+<li>“APP x y” with x, y integers such that 0 6 x, y &lt; i.</li>
+</ul>
+</li>
+</ul>
+<p>Instruction “SUB x lo hi” means that S(i) is formed using (a copy of) characters of S(x) from index lo (inclusive) to hi (exclusive). Characters are numbered starting from 0. Instruction “APP x y” means that S(i) is formed by concatenating copies of strings S(x) and S(y) in that order, i.e., with S(x) coming first then S(y).</p></section>
+<section data-kind="output"><p>The output should consist of a single line, whose content is an integer, the sum of all ASCII codes of the characters of the final string S(N − 1), modulo 1 000 000 007.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ N ≤ 2 500;</li>
+<li>1 ≤ length(S(0)) ≤ 1 000;</li>
+<li>the length of any string S(i) will never exceed 2<sup>63</sup> − 1.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+foobar
+SUB 0 0 3
+APP 1 1
+</pre>
+<pre data-kind="sample-output">648
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2018 G번</p></section>
+</article>

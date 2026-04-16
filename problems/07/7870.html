@@ -1,0 +1,63 @@
+<article data-problem-id="7870" data-locale="en">
+<h1 data-kind="title">7870. Accountant notes</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You had an accountant, who recorded all your expenses. Each day you sent her notes on expenses and she appended them to a single big summary file. Each of your notes consisted of several rows, like the following:</p>
+<pre>
+bed = 100
+table = 150
+furniture = bed + table
+furniture = furniture + 10</pre>
+<p>which (probably) meant that you spent 250 on furniture and 10 on transport (probably). More generally, each row in your note was one of the following:</p>
+<pre>
+name = number
+name = item + item</pre>
+<p>where item was either <code>number</code> or <code>name</code>, <code>number</code> was a natural number not exceeding 10<sup>9</sup> (with no leading zeroes) and <code>name</code> was an arbitrary sequence of small and capital letters.</p>
+<p>While transferring your notes to the summary file, the accountant neither changed the order of rows of a note nor shuffled rows of different notes. But sometimes she changed names... She did it consistently though, changing all occurrences of the name in a single note to the same new one. Also, different names from the same note were rewritten as different names in the summary file. But there is no guarantee that it was consistent with your other notes — the name <em>beer</em> from one note could have been rewritten as <em>drink</em>, the name <em>tee</em> from the other note could have been rewritten as <em>drink</em> as well, while the <em>beer</em> from the next note could have been rewritten as <em>food</em>. Lets call her version of your note a <em>transcription</em> of it.</p>
+<p>The problem is that your accountant has just quit (and, as it turned out, took most of your savings) and you are left with the summary file and a huge unsorted pile of notes. You want to check if it is possible that some of your notes were not recorded in the summary, so for each note you are searching for a piece of summary that can be its transcription.</p></section>
+<section data-kind="input"><p>The input contains several test cases. The first line of the input contains a positive integer Z ≤ 15, denoting the number of test cases. Then Z test cases follow.</p>
+<p>The first line of an input instance contains an integer k, the number of notes (1 ≤ k ≤ 50000). The following lines first contain the descriptions of k notes, then the description of the summary file follows. The description of each note and the summary starts with a line consisting of a single integer d (1 ≤ d). Then d lines follow, each containing a single row of a note or the summary. The format of each row is as described in the problem statement above. You can assume that names, numbers, signs ”=” and ”+” are separated by single spaces and each line is at most 100 characters long. Both the length of the text and the sum of all patterns lengths will be at most 3 × 10<sup>6</sup>.</p></section>
+<section data-kind="output"><p>The output for a single instance should consist of k lines. In the i-th line there should be the answer for the i-th note. It should be the number of the first row in the summary file, where a possible transcription of the i-th note starts (the first row of the summary file has number 1) or word <code>NONE</code> if no fragment of the summary file could be such possible transcription.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3
+4
+bed = 100
+table = 150
+furniture = bed + table
+furniture = furniture + 10
+1
+beer = 100
+2
+a = a + a
+a = a + 10
+10
+furniture = 100
+table = 150
+furniture = furniture + table
+furniture = furniture + 10
+sofa = 100
+stol = 150
+meble = sofa + stol
+meble = meble + 10
+picie = 100
+drink = 0100
+2
+1
+a = 100 + 200
+1
+a = 100
+2
+x = 100 + 200
+y = 100
+</pre>
+<pre data-kind="sample-output">5
+1
+NONE
+1
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2009 A번</p></section>
+</article>

@@ -1,0 +1,55 @@
+<article data-problem-id="9215" data-locale="ko">
+<h1 data-kind="title">9215. 신나는 분수 계산</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>유리수는 두 정수의 비로 나타낼 수 있다. 분자(n)와 분모(d)가 주어지면 이 분수를 n/d으로 쓴다. 유리수의 표현 방법은 유일하지 않다. 예를 들어, 1/2과 2/4는 그 값이 같다. 어떤 유리수 표현법 n/d이 gcd(|n|, |d|) = 1이라면 이것이 "기약분수로 표현되었다"라고 한다. 따라서 1/2은 기약분수로 표현되었지만 2/4는 아니다.</p>
+<p>유리수의 덧셈은 다음과 같이 정의된다. 오른쪽 항이 기약분수로 표현되어 있다는 보장은 없음에 주목하라.</p>
+<p>\[\frac{n_1}{d_1} + \frac{n_2}{d_2} = \frac{n_1d_2 + n_2d_1}{d_1d_2}\]</p>
+<p>분자가 분모보다 크거나 같은 유리수는 대분수 꼴로 표현할 수 있는데, 이것은 정수부와 소수부로 이루어 진다. 예를 들어, $5 {{1}\over{3}}$은 16/3과 같은 값을 가지는 대분수 표현이다.</p>
+<p>당신이 할 일은 유리수열을 읽어 그 합을 출력하는 것이다.</p></section>
+<section data-kind="input"><p>입력은 몇 개의 테스트로 구성된다. 각 테스트의 정보는 첫 줄에 n(1 ≤ n &lt; 1000)을 포함한다. n = 0인 경우 입력이 끝난다.</p>
+<p>다음 n개의 줄은 공백이 없는 하나의 문자열이다. 각 문자열은 유리수 하나를 나타내며, 다음 세 형태 중 하나이고 기약분수로 표현되지 않을 수 있다 (w, n과 d는 정수이다: 0 ≤ w,n &lt; 1000, 1 ≤ d &lt; 1000).</p>
+<ul>
+<li>w,n/d: (w * d + n) / d와 값이 같은 대분수</li>
+<li>n/d: 정수부가 0인 유리수</li>
+<li>w: 소수부가 0인 정수</li>
+</ul></section>
+<section data-kind="output"><p>출력은 화면에 나온 대로 테스트 번호를 포함하여 합을 기약분수로 표현하여 출력한다. 만약 합의 정수부나 소수부가 없다면 각 부분을 생략하여 출력한다. 특수한 경우로, 정수부와 소수부가 모두 없다면 0을 출력해야 한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+1/2
+1/3
+3
+1/3
+2/6
+3/9
+3
+1
+2/3
+4,5/6
+0
+</pre>
+<pre data-kind="sample-output">Test 1: 5/6
+Test 2: 1
+Test 3: 6,1/2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; Australian Programming Contest &gt; AuPC 2013 C번</p><ul><li>문제를 번역한 사람: kipa00</li><li>잘못된 번역을 찾은 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Fun With Fractions</h1>
+<section data-kind="description"><p>A rational number can be represented as the ratio of two integers, referred to as the numerator (n) and the denominator (d) and written n/d. A rational number's representation is not unique. For example the rational numbers 1/2 and 2/4 are equivalent. A rational number representation is described as "in lowest terms" if the numerator and denominator have no common factors. Thus 1/2 is in lowest terms but 2/4 is not. A rational number can be reduced to lowest terms by dividing by the greatest common divisor of n and d.</p>
+<p>Addition of rational numbers is defined as follows. Note that the right hand side of this equality will not necessarily be in lowest terms.</p>
+<p>\[\frac{n_1}{d_1} + \frac{n_2}{d_2} = \frac{n_1d_2 + n_2d_1}{d_1d_2}\]</p>
+<p>A rational number for which the numerator is greater than or equal to the denominator can be displayed in mixed format, which includes a whole number part and a fractional part. For example, $5 {{1}\over{3}}$ is a mixed format representation of the rational number 16/3.</p>
+<p>Your task is to write a program that reads a sequence of rational numbers and displays their sum.</p></section>
+<section data-kind="input"><p>Input will consist of specifications for a series of tests. Information for each test begins with a line containing a single integer 1 &lt;= n &lt; 1000 indicating how many values follow. A count of zero terminates the input.</p>
+<p>The n following lines each contain a single string with no embedded whitespace . Each string represents a rational number, which could be in any of the following forms and will not necessarily be in lowest terms (w, n, and d are integers: 0 &lt;= w,n &lt; 1000, 1 &lt;= d &lt; 1000).</p>
+<ul>
+<li>w,n/d: a mixed number equivalent to the rational number (w*d + n) / d.</li>
+<li>n/d: a rational number with a zero whole number part</li>
+<li>w: a whole number with a zero fractional part</li>
+</ul></section>
+<section data-kind="output"><p>Output should consist of one line for each test comprising the test number (formatted as shown) followed by a single space and the sum of the input number sequence. The sum should be displayed in lowest terms using mixed number format. If either the whole number part or the fractional part is zero, that part should be omitted. As a special case, if both parts are zero, the value should be displayed as a single 0.</p></section>
+</section>
+</article>

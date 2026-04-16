@@ -1,0 +1,48 @@
+<article data-problem-id="20064" data-locale="en">
+<h1 data-kind="title">20064. Mechanical Doll</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>A mechanical doll is a doll which automatically repeats a specific sequence of motions. In Japan, many mechanical dolls have been created since ancient times.</p>
+<p>The motions of a mechanical doll are controlled by a <strong>circuit</strong> that consists of <strong>devices</strong>. The devices are connected with tubes. Each device has one or two <strong>exits</strong>, and can have arbitrarily many (possibly zero) <strong>entrances</strong>. Each tube connects an exit of a device to an entrance of the same or another device. Exactly one tube is connected to each entrance, and exactly one tube is connected to each exit.</p>
+<p>To describe how the doll makes motions, consider a <strong>ball</strong> that is placed on one of the devices. The ball travels through the circuit. At each step of the travel, the ball leaves the device using one of its exits, travels along the tube connected to the exit and enters the device at the other end of the tube.</p>
+<p>There are three types of devices: <strong>origin</strong>, <strong>trigger</strong>, and <strong>switch</strong>. There are exactly one origin, <em>M</em> triggers, and <em>S</em> switches (<em>S</em> can be zero). You must decide the value of <em>S</em>. Each device has a unique serial number.</p>
+<p>The origin is the device where the ball is initially placed. It has one exit. Its serial number is 0.</p>
+<p><img alt="" src="./assets/20064/ae1c4683-ee58-41a0-aa28-5dfe65be8203"/></p>
+<p>A trigger causes the doll to make a specific motion whenever the ball enters it. Every trigger has one exit. The serial numbers of the triggers are from 1 through <em>M</em>.</p>
+<p><img alt="" src="./assets/20064/66179232-6d6e-4bb4-a26b-4806cf49405d"/></p>
+<p>Each switch has two exits, which are called 'X' and 'Y'. The <strong>state</strong> of a switch is either 'X' or 'Y'. After the ball enters a switch, it leaves the switch using the exit given by the current state of the switch. After that, the switch changes its state to the opposite one. Initially, the state of every switch is 'X'. The serial numbers of the switches are from -1 through -<em>S</em>.</p>
+<p><img alt="" src="./assets/20064/3c6766f7-ce41-4367-b81e-f48c5f1d8f98"/></p>
+<p>You are given the number of triggers <em>M</em>. You are also given a sequence <em>A</em> of length <em>N</em>, each of whose element is a serial number of a trigger. Each trigger might appear some (possibly zero) times in the sequence <em>A</em>. Your task is to create a circuit that satisfies the following conditions:</p>
+<ul>
+<li>The ball returns to the origin after some steps.</li>
+<li>When the ball first returns to the origin, the state of every switch is 'X'.</li>
+<li>The ball first returns to the origin after entering triggers exactly <em>N</em> times. The serial numbers of the triggers, in the order that they are entered, are <em>A</em><sub>0</sub>, <em>A</em><sub>1</sub>, ..., <em>A</em><sub><em>N</em>-1</sub>.</li>
+<li>Let <em>P</em> be the total number of state changes of all switches caused by the ball before the ball first returns to the origin. The value of <em>P</em> doesn't exceed 20,000,000.</li>
+</ul>
+<p>At the same time, you don't want to use too many switches.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ <em>M</em> ≤ 100,000</li>
+<li>1 ≤ <em>N</em> ≤ 200,000</li>
+<li>1 ≤ <em>A<sub>k</sub></em> ≤ <em>M</em> (0 ≤ <em>k</em> ≤ <em>N</em> - 1)</li>
+</ul></section>
+<section data-kind="scoring"><p>For each test case, if your program is judged as <strong>Accepted</strong>, your score is calculated according to the value of <em>S</em>:</p>
+<ul>
+<li>If <em>S</em> ≤ <em>N</em> + log<sub>2</sub><em>N</em>, you gain the full score for the test case.</li>
+<li>For each test case in Subtasks 5 and 6, if If <em>S</em> ≤ <em>N</em> + log<sub>2</sub><em>N</em>, you gain a partial score. The score for the test case is 0.5 + 0.4 × ((2<em>N</em> - <em>S</em>)/(<em>N</em> - log<sub>2</sub><em>N</em>))<sup>2</sup>, multiplied by the score assigned to the subtask.</li>
+<li>Otherwise, the score is 0.</li>
+</ul>
+<p>Note that your score for each subtask is the minimum of the scores for the test cases in the subtask.</p></section>
+<section data-kind="attachment"><ul>
+<li>doll.h</li>
+<li>doll.cpp</li>
+<li>grader.cpp</li>
+<li>sample-01.txt</li>
+<li>sample-02.txt</li>
+<li>sample-03.txt</li>
+<li>sample-04.txt</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2018 &gt; Day 2 4번</p><ul><li>문제를 만든 사람: Tomasz Idziaszek</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

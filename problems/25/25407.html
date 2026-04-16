@@ -1,0 +1,188 @@
+<article data-problem-id="25407" data-locale="ko">
+<h1 data-kind="title">25407. 외곽 순환 도로</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="7" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>KOI 도시는 $N$ 개의 교차로와 $N - 1$ 개의 양방향 도로로 이루어져 있으며, 임의의 서로 다른 두 교차로를 도로만을 사용하여 오갈 수 있다. 즉, 도시의 도로망은 트리 구조를 이룬다. 도로는 2차원 평면 상에 있으며, 두 도로가 끝점을 제외한 위치에서 교차하지 않는다. 각 도로에는 $0$ 이상의 정수 가중치가 존재하며, 이 가중치는 각 도로를 이용하는 데 걸리는 시간을 의미한다.</p>
+<p>KOI 도시는 몇십년 전까지만 하여도 작은 마을이었지만, 사람이 유입되고 크기가 커지면서 급격히 팽창하기 시작하였다. 급격한 팽창 과정에서 시장은 행정 편의를 위해 교차로에 $1$ 이상 $N$ 이하의 번호를 매겼다. 이 때 번호 시스템은 다음과 같은 성질을 만족한다.</p>
+<ul>
+<li>$1$번 교차로는 도시의 중심으로, $2$개 이상의 도로와 인접함이 보장된다.</li>
+<li>교차로에 매겨진 번호는 $1$번 교차로를 루트로 한 트리의 전위 순회 순서 (Preorder) 중 하나이다.</li>
+<li>모든 교차로에 대해서, 인접한 (도로로 직접 연결된) 교차로 중 가장 번호가 작은 교차로를 생각해 보자. 이 교차로를 기준으로 시계 반대 방향으로 인접한 교차로의 번호를 나열했을 때, 번호는 증가한다.</li>
+</ul>
+<p>KOI 도시에 많은 사람들이 유입되면서, 교통 체증 문제가 심화되었다. 시장은 이를 해결하기 위해 교통 인프라가 가장 빈약한 도시들을 외곽 순환 도로로 이었다. KOI 도시에 있는 모든 교차로 중, 단 $1$개의 도로와 인접한 교차로들의 번호를 증가하는 순서대로 나열한 리스트를 ${v_1, v_2, \dots , v_k}$ 라고 하자. 시장은, 모든 $1 ≤ i ≤ k$ 에 대해서, $v_i$번 교차로와 $v_{(i \pmod k)+1}$번 교차로를 잇는 양방향 도로를 건설하였다. 각 도로의 가중치는 $0$ 이상의 정수 $w_i$ 이며, 이는 입력으로 주어진다. 번호 시스템의 특성상, 두 도로가 끝점을 제외한 위치에서 교차하지 않게끔 외곽 순환 도로를 이을 수 있음을 관찰하면 좋다.</p>
+<p>당신은 KOI 도시의 내비게이션 시스템을 구축하려고 한다. 내비게이션 시스템은, $Q$개의 질의 $u$, $v$가 주어졌을 때, $u$번 교차로에서 $v$번 교차로로 이동하는 데 걸리는 최소 시간을 출력해야 한다. $u$번 교차로에서 $v$번 교차로로 이동하는 데 걸리는 최소 시간은, $u$번 교차로와 $v$번 교차로를 잇는 경로들 중 가중치 합의 최솟값과 같다.</p>
+<p>도로망 구조가 주어졌을 때, $Q$개의 질의를 효율적으로 응답하는 프로그램을 작성하여라.</p>
+<ul>
+</ul></section>
+<section data-kind="input"><p>첫 번째 줄에 KOI 도시의 교차로 수 $N$이 주어진다.</p>
+<p>이후 $N - 1$개의 줄이 주어진다. 이 중 $i$번째 줄에는, 두 정수 $p_i$, $c_i$ 가 공백으로 구분되어 주어진다. 이는, 교차로 $p_i$와 교차로 $i + 1$를 잇는 가중치 $c_i$의 양방향 도로가 존재함을 뜻한다.</p>
+<p>외곽 순환 도로 건설 전 $1$개의 도로와 인접한 교차로의 수를 $k$라고 하고, $1$개의 도로와 인접한 교차로들의 번호를 증가하는 순서대로 나열한 리스트를 ${v_1, v_2, \dots , v_k}$ 라고 하자. 다음 줄에, $k$개의 정수 $w_1, w_2, \dots , w_k$가 공백으로 구분되어 주어진다. 이는, 외곽 순환 도로의 $v_i$번 교차로와 $v_{i \pmod k+1}$번 교차로를 잇는 양방향 도로의 가중치가 $w_i$임을 뜻한다.</p>
+<p>다음 줄에 질의의 수 $Q$가 주어진다.</p>
+<p>이후 $Q$개의 줄에 최소 시간을 알고 싶은 두 교차로의 번호 $u$, $v$가 주어진다.</p></section>
+<section data-kind="output"><p>$Q$개의 줄에 걸쳐, $u$번 교차로와 $v$번 교차로를 잇는 경로들 중 가중치 합의 최솟값을 하나의 정수로 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+1 9
+1 8
+1 0
+9 9 9
+6
+1 2
+1 3
+1 4
+2 3
+2 4
+3 4
+</pre>
+<pre data-kind="sample-output">9
+8
+0
+9
+9
+8
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">11
+1 9
+1 8
+3 0
+4 7
+4 1
+3 6
+1 0
+8 7
+8 1
+10 6
+0 0 0 0 0 0
+21
+1 2
+1 3
+1 4
+1 5
+1 6
+1 7
+1 8
+1 9
+1 10
+1 11
+7 1
+8 2
+9 3
+10 4
+11 5
+1 6
+2 7
+3 8
+4 9
+5 10
+6 11
+</pre>
+<pre data-kind="sample-output">7
+8
+8
+7
+7
+7
+0
+7
+1
+7
+7
+7
+1
+7
+0
+7
+0
+8
+1
+6
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">11
+1 9
+1 8
+3 0
+4 7
+4 1
+3 6
+1 0
+8 7
+8 1
+10 6
+1000000000000 1000000000000 1000000000000 1000000000000 1000000000000 1000000000000
+21
+1 2
+1 3
+1 4
+1 5
+1 6
+1 7
+1 8
+1 9
+1 10
+1 11
+7 1
+8 2
+9 3
+10 4
+11 5
+1 6
+2 7
+3 8
+4 9
+5 10
+6 11
+</pre>
+<pre data-kind="sample-output">9
+8
+8
+15
+9
+14
+0
+7
+1
+7
+14
+9
+15
+9
+22
+9
+23
+8
+15
+16
+16
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; 한국정보올림피아드 &gt; KOI 2022 2차대회 &gt; 고등부 4번</p><p>Camp &gt; Petrozavodsk Programming Camp &gt; Winter 2023 &gt; Day 4: KAIST+KOI Contest, Grand Prix of Korea A번</p><ul><li>문제를 만든 사람: koosaga</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Ring Road</h1>
+<section data-kind="description"><p>KOI City consists of $N$ intersections and $N - 1$ two-way roads. You can travel between two different intersections using only the given roads. In other words, the city's road network forms a tree structure. Roads are on a two-dimensional plane, and two roads do not intersect at locations other than the endpoints. Each road has an non-negative integer weight. This weight represents the time it takes to use the road.</p>
+<p>KOI City was a small town until a few decades ago but began to expand rapidly as people arrived. In the midst of rapid expansion, the mayor had numbered the intersections between $1$ and $N$ for administrative convenience. The number system satisfies the following properties.</p>
+<ul>
+<li>Intersection 1 is the center of the city and is incident to at least 2 roads.</li>
+<li>The numbers assigned to intersections form one of the pre-orders of the tree rooted at intersection~1: for any subtree, the number of its root is the least number in that subtree.</li>
+<li>For each intersection, consider the lowest-numbered intersection among all adjacent (directly connected by road) intersections. When you list all adjacent intersections in a counterclockwise order starting from this intersection, the numbers go in increasing order.</li>
+</ul>
+<p>With a large influx of people to KOI City, the traffic congestion problem has intensified. To solve this problem, the mayor connected the outermost cities with the <em>outer ring road</em>. Let $\{v_1, v_2, \ldots, v_k\}$ be the increasing sequence of numbers of all the intersections incident to exactly one road. For each $1 \le i \le k$, the mayor builds a two-way road between intersection $v_i$ and intersection $v_{(i \bmod k) + 1}$. The weight of each road is a nonnegative integer $w_i$. Due to the nature of the numbering system, you can observe that the outer ring road can be added in a two-dimensional plane in a way such that two roads do not intersect at any location except at the endpoint.</p>
+<p>You are trying to build a navigation system for KOI city. The navigation system should answer $Q$ queries of the form $(u, v)$. For each query, the navigation system should return the shortest time it takes to move from intersection $u$ to intersection $v$. The time to move through a path equals the sum of the weights of edges in the path.</p>
+<p>Given a road network structure, write a program that efficiently answers $Q$ queries.</p></section>
+<section data-kind="input"><p>The first line contains the number of intersections $N$ in the KOI City ($4 \le N \le 100\,000$).</p>
+<p>Each of the next $N - 1$ lines contains two space-separated integers $p_i$ and $c_i$. They indicate that there is a two-way road with weight $c_i$ connecting intersection $p_i$ and intersection $i + 1$ ($1 \le p_i \le i$, $0 \le c_i \le 10^{12}$).</p>
+<p>Let $k$ be the number of intersections incident to exactly one road in the original tree, and let $\{v_1, v_2, \ldots, v_k\}$ be the increasing sequence of their numbers. On the next line, $k$ space-separated integers $w_1, w_2, \ldots, w_k$ are given. This indicates that the weight of the outer ring road connecting the intersection $v_i$ and intersection $v_{(i \mod k) + 1}$ is $w_i$ ($0 \le w_i \le 10^{12}$).</p>
+<p>The next line contains the number of queries $Q$ ($1 \le Q \le 250\,000$).</p>
+<p>Each of the next $Q$ lines contains two integers $u$ and $v$ denoting the intersections of interest ($1 \le u, v \le N$ and $u \neq v$).</p></section>
+<section data-kind="output"><p>For each query, print a line with a single integer: the shortest time to move from $u$ to $v$.</p></section>
+</section>
+</article>

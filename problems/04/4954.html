@@ -1,0 +1,124 @@
+<article data-problem-id="4954" data-locale="en">
+<h1 data-kind="title">4954. A Broken Door</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There is a rectangular maze consisting of a number of square rooms arranged in grid. The maze is surrounded by walls except for its entry and exit. The entry to the maze is at the leftmost part of the upper side of the rectangular area, that is, the upper side of the uppermost leftmost room of the maze is open. The exit is located at the rightmost part of the lower side, likewise.</p>
+<p>There is a wall between each pair of vertically or horizontally adjacent rooms. Such a wall has either a door with a card key lock, or no door at all. If you insert a card to a door, the door opens and you can pass the door. The opened door will close immediately, and the inserted card won't return. You can open any door with any card. You cannot go through a wall that has no door.</p>
+<p>When a maze map is given, you can easily determine how many cards are needed to pass through the maze from the entry to the exit. In the maze in Figure G-1, you can pass through it with ten cards, following the path represented by the green arrows (<img alt="" src="./assets/4954/2357fcb6-c4d2-46da-a026-7e37b18f7133.png"/>) in Figure G-2.</p>
+<p><img alt="" src="./assets/4954/c1d4ef48-c939-4ffa-b49c-9f5f12220e81.png"/></p>
+<p>Figure G-1: A map of a maze</p>
+<p><img alt="" src="./assets/4954/2a7348bc-d5d3-42ab-bde4-87d5e375ee77.png"/></p>
+<p>Figure G-2: One of the shortest paths</p>
+<p>Now, you are informed that one of the doors is broken and can't be passed. But you don't know which door is broken. If you insert a card to a broken door, the inserted card immediately returns. However, you can't tell a broken door from a working door just by its appearance.</p>
+<p><img alt="" src="./assets/4954/ceb3fcc2-ac63-4308-8367-0e3cdea4b114.png"/></p>
+<p>Figure G-3: A maze that potentially can't be passed through</p>
+<p>If the door marked with a red X (<img alt="" src="./assets/4954/559e75e5-630e-4bf9-bfbe-b8581bcca911.png"/>) in Figure G-3 is broken, you have no way to pass through the maze from the entry to the exit. However, you can pass the maze in Figure G-1 whichever door is broken. When you intend to follow the shortest path in Figure G-2, and find that the door marked with a red X in Figure G-4 is broken, you might follow the path represented as green arrows. In this case, you need twenty cards.</p>
+<p><img alt="" src="./assets/4954/32530d80-02d3-4ef4-8e9e-e64980d6bdfb.png"/></p>
+<p>Figure G-4: A maze with a broken door</p>
+<p>However, you can pass through the maze with less cards. You should follow the path in Figure G-5, until you find the broken door. The path is not the shortest path because it needs twelve cards at least. After you've found a broken door on the path, you should follow the shortest path to the exit that doesn't use the broken door. With this strategy, you can pass the maze with sixteen cards whichever door is broken. Figure G-6 shows one of the worst cases of this strategy; it needs sixteen cards.</p>
+<p><img alt="" src="./assets/4954/92794263-7cf7-4f3e-bc49-379b2523b495.png"/></p>
+<p>Figure G-5: The path before you find the broken door</p>
+<p><img alt="" src="./assets/4954/f813d128-2e40-418b-9607-076f2fc5d678.png"/></p>
+<p>Figure G-6: One of the worst cases of the strategy</p>
+<p>You are requested to write a program that prints the minimum number of cards to pass the maze whichever door is broken.</p></section>
+<section data-kind="input"><p>The input consists of one or more datasets, each of which represents a maze. The number of datasets is no more than 100.</p>
+<p>The first line of a dataset contains two integer numbers, the height h and the width w of the rectangular maze, in this order. You may assume that 2 ≤ h, w ≤ 30. The following 2 × h − 1 lines of a dataset describe whether there are doors between rooms or not. The first line starts with a space and the rest of the line contains w − 1 integers, 1 or 0, separated by a space. These indicate whether doors connect horizontally adjoining rooms in the first row. An integer 0 indicates a door is placed, and 1 indicates no door is there. The second line starts without a space and contains w integers, 1 or 0, separated by a space. These indicate whether doors connect vertically adjoining rooms in the first and the second rows. An integer 0/1 indicates a door is placed or not. The following lines indicate placing of doors between horizontally and vertically adjoining rooms, alternately, in the same manner.</p>
+<p>The end of the input is indicated by a line containing two zeros.</p></section>
+<section data-kind="output"><p>For each dataset, output a line having an integer indicating the minimum number of cards needed. If there exists no path to pass through the maze when a certain door is broken, output a line containing −1. The line should not contain any character other than this number.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 8
+ 0 0 0 0 0 0 1
+0 0 0 0 0 0 0 1
+ 0 0 0 0 1 0 0
+0 1 1 1 1 0 0 0
+ 1 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+ 0 0 0 0 0 1 0
+4 8
+ 0 0 0 0 0 0 1
+0 0 0 0 0 0 0 1
+ 0 0 0 0 1 0 0
+0 1 1 1 1 0 0 0
+ 1 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 1
+2 2
+ 0
+0 0
+ 0
+3 3
+ 0 0
+0 1 0
+ 0 1
+0 0 0
+ 0 0
+2 4
+ 1 0 1
+0 0 0 0
+ 0 1 0
+6 12
+ 0 0 0 1 1 0 0 0 0 0 0
+0 1 1 0 0 0 0 0 0 1 1 0
+ 1 0 0 1 0 0 0 0 1 0 0
+0 0 0 0 0 0 0 0 0 0 0 0
+ 1 0 0 1 1 0 0 1 1 0 0
+0 0 0 0 0 0 0 0 0 0 0 0
+ 1 0 0 1 1 0 0 1 1 0 0
+0 0 0 1 0 0 0 0 0 0 0 0
+ 0 0 0 0 1 0 0 1 1 0 0
+0 0 0 0 0 1 1 0 0 1 0 0
+ 1 0 0 0 0 0 0 1 0 0 0
+20 20
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0
+</pre>
+<pre data-kind="sample-output">16
+-1
+4
+10
+-1
+32
+40
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2011 Japan Domestic Contest G번</p></section>
+</article>

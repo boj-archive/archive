@@ -1,0 +1,39 @@
+<article data-problem-id="16108" data-locale="en">
+<h1 data-kind="title">16108. Injecting DNA</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Last year, the Mountain Pine Beetles (Dendroctonus ponderosae) devastated the local forests. While studying the beetles, Debbie has made a big scientific discovery!</p>
+<p>Human DNA is made up of four primary nucleobases: adenine (A), cytosine (C), guanine (G) and thymine (T). Beetle DNA is made up of twentysix primary nucleobases, represented by the uppercase letters of the alphabet. A strand of DNA is a sequence of nucleobases, and can be represented as a string of corresponding characters. The amazing discovery that Debbie made is that certain strands of beetle DNA can be inserted into human DNA in such a way that the human becomes immune to the common cold!</p>
+<p>Unfortunately, there is a drawback. The beetle DNA is somewhat toxic to humans. After months of studying Debbie has concluded that the toxicity of a strand of DNA is related to the suffixes of the strand (note that we are only interested in nonempty suffixes). You must first take all suffixes of the strand and sort them in lexicographical order. Two suffixes are out of order if the longer suffix appears before the shorter suffix in this sorted order. The toxicity of any strand is 1 unit more than the number of (unordered) pairs of suffixes that are out of order. For example, consider this strand of beetle DNA: <code>BUBBLE</code>. Here are the suffixes of the strand in sorted order:</p>
+<pre>
+BBLE BLE BUBBLE E LE UBBLE</pre>
+<p>There are eight pairs of suffixes that are out of order, so the toxicity of <code>BUBBLE</code> is 9 (8 + 1). The out of order suffix pairs are (<code>BLE</code>, <code>E</code>), (<code>BLE</code>, <code>LE</code>), (<code>BBLE</code>, <code>E</code>), (<code>BBLE</code>, <code>LE</code>), (<code>BBLE</code>, <code>BLE</code>), (<code>BUBBLE</code>, <code>E</code>), (<code>BUBBLE</code>, <code>LE</code>) and (<code>BUBBLE</code>, <code>UBBLE</code>).</p>
+<p>There is a trade-off because the longer the strand is, the better it fights the common cold. Debbie has come up with a formula for the effectiveness of a strand of DNA. Let S be a DNA strand of length n.</p>
+<ul>
+<li>if toxicity(S) ≤ 10<sup>8</sup>, then effectiveness(S) = n(n-1)/toxicity(S)</li>
+<li>otherwise, effectiveness(S) = 0</li>
+</ul>
+<p>Debbie has extracted a piece of beetle DNA and has determined that any suffix of this strand is capable of fighting the common cold. Help Debbie decide which suffix of the strand has the highest effectiveness. If multiple suffixes have the same effectiveness, she will choose the longer one.</p></section>
+<section data-kind="input"><p>The input consists of a single line containing one string, which is the strand of DNA that Debbie has chosen. The string contains only uppercase letters and has length at least 1 and at most 200 000.</p></section>
+<section data-kind="output"><p>Display the length of the strand of DNA that Debbie will choose.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">ALGORITHM
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">SUFFIXARRAY
+</pre>
+<pre data-kind="sample-output">11
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">SOUTHPACIFICREGIONALFINALS
+</pre>
+<pre data-kind="sample-output">26
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; 2017 ACM South Pacific Programming Contest I번</p></section>
+</article>

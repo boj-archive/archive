@@ -1,0 +1,146 @@
+<article data-problem-id="31619" data-locale="ja">
+<h1 data-kind="title">31619. 買い物 2 (Shopping 2)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOI 商店には N 個の商品があり，商品には 1 から N までの番号が付けられている．</p>
+<p>それぞれの商品には，<strong>定価</strong>と<strong>種類</strong>が定められている．商品 i (1 ≦ i ≦ N) の定価は P<sub>i</sub> 円である．商品の種類は 1 以上 M 以下の整数で表され，商品 i (1 ≦ i ≦ N) の種類は A<sub>i</sub> である．</p>
+<p>JOI 商店は，セールを行うことにした．セールは M 日間続き，j 日目 (1 ≦ j ≦ M) には種類 j の商品をすべて定価の半額で買うことができる．</p>
+<p>セールの期間中に，Q 人の客が JOI 商店を訪れた．客には 1 から Q までの番号が付けられている．客 k (1 ≦ k ≦ Q) はセールの T<sub>k</sub> 日目に JOI 商店を訪れ，商品 L<sub>k</sub>, L<sub>k+1</sub>, …, R<sub>k</sub> を 1 つずつ買った．</p>
+<p>セールの効果を調査するため，それぞれの客が商品を買うのにかかった金額を知りたい．</p>
+<p>商品の情報と客の情報が与えられたとき，それぞれの客が商品を買うのにかかった金額を求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は以下の形式で与えられる．</p>
+<pre>
+N   M   Q
+P<sub>1</sub>   A<sub>1</sub>
+P<sub>2</sub>   A<sub>2</sub>
+︙
+P<sub>N</sub>   A<sub>N</sub>
+T<sub>1</sub>   L<sub>1</sub>   R<sub>1</sub>
+T<sub>2</sub>   L<sub>2</sub>   R<sub>2</sub>
+︙
+T<sub>Q</sub>   L<sub>Q</sub>   R<sub>Q</sub></pre></section>
+<section data-kind="output"><p>Q 行出力せよ．k 行目 (1 ≦ k ≦ Q) には，客 k が商品を買うのにかかった金額を，単位 (円) を省いて出力せよ．</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≦ N ≦ 200 000．</li>
+<li>1 ≦ M≦ 200 000．</li>
+<li>1 ≦ Q ≦ 200 000．</li>
+<li>2 ≦ P<sub>i</sub> ≦ 10<sup>9</sup> (1 ≦ i ≦ N)．</li>
+<li>P<sub>i</sub> は偶数である (1 ≦ i ≦ N)．</li>
+<li>1 ≦ A<sub>i</sub> ≦ M (1 ≦ i ≦ N)．</li>
+<li>1 ≦ T<sub>k</sub> ≦ M (1 ≦ k ≦ Q)．</li>
+<li>1 ≦ L<sub>k</sub> ≦ R<sub>k</sub> ≦ N (1 ≦ k ≦ Q)．</li>
+<li>入力される値はすべて整数である．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 1 3
+10 1
+40 1
+30 1
+20 1
+50 1
+1 2 4
+1 3 5
+1 1 5
+</pre>
+<pre data-kind="sample-output">45
+50
+75
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 3 3
+10 1
+40 3
+30 2
+20 1
+50 3
+1 2 4
+3 3 5
+2 1 5
+</pre>
+<pre data-kind="sample-output">80
+75
+135
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 5 3
+50 2
+70 4
+20 5
+30 1
+10 3
+4 2 4
+5 1 5
+2 3 4
+</pre>
+<pre data-kind="sample-output">85
+170
+50
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">10 5 4
+2 1
+2 5
+2 4
+2 3
+2 4
+2 2
+2 2
+2 4
+2 2
+2 1
+3 2 7
+1 1 7
+2 1 10
+5 5 8
+</pre>
+<pre data-kind="sample-output">11
+13
+17
+8
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">10 10 10
+741703628 7
+231838922 5
+920286164 3
+763741914 5
+246151406 7
+54109256 1
+966457488 5
+441379880 10
+458514202 2
+224373612 1
+5 5 10
+2 2 7
+1 9 9
+1 3 4
+9 4 6
+1 1 7
+9 4 7
+4 8 8
+7 5 9
+1 4 5
+</pre>
+<pre data-kind="sample-output">1907757100
+3182585150
+458514202
+1684028078
+1064002576
+3897234150
+2030460064
+441379880
+2043536529
+1009893320
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2023/2024 예선 2 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

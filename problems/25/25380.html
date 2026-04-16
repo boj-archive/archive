@@ -1,0 +1,73 @@
+<article data-problem-id="25380" data-locale="ko">
+<h1 data-kind="title">25380. 커다란 도시</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span></header>
+<section data-kind="description"><p>KOI시는 너무나 커다라서, 이동하려면 시간이 오래 걸린다. 그래서 KOI시는 도시를 관통하는 아주 긴 도로를 건설하였다. 도로는 남북 방향 또는 동서 방향으로 무한히 뻗어 나간다. 남북 방향의 도로는 총 N개이고, 동서 방향의 도로는 총 M개이다. 도로의 폭은 충분히 좁아 무시할 수 있다. KOI시의 시청을 원점으로 삼아 도시를 좌표평면 위에 그리면 남북 방향 도로는 x = a<sub>i</sub> (1 ≤ i ≤ N)인 직선으로, 동서 방향 도로는 y = b<sub>j</sub> (1 ≤ j ≤ M) 인 직선으로 표현할 수 있다. 아래는 x = 3인 도로와 y = 2인 도로의 예이다. 그림에서는 도로가 유한하지만, 실제로는 무한히 뻗어 나감에 주의하라.</p>
+<p><img alt="" src="./assets/25380/80198c0e-f110-48d5-b072-1bd4fd79a2e6"/></p>
+<p>N + M개의 도로 중 K개의 도로에는 과속을 단속하기 위해 담당 경찰을 정확히 한 명씩 배치하였다. k (1 ≤ k ≤ K)번째 경찰의 위치는 (p<sub>k</sub>, q<sub>k</sub>)이다. 담당 경찰은 반드시 자신이 담당하는 도로 위에 위치한다. 아래는 x = 3 도로의 (3, -2) 지점에 경찰이 배치되고, y = 2 도로의 (-4, 2) 지점에 경찰이 배치된 예이다. 경찰이 배치되지 않은 도로가 있을 수 있고, 어떤 도로에 경찰이 배치되었다면 반드시 한 명이라는 것에 주의하라.</p>
+<p><img alt="" src="./assets/25380/778dd8f1-e126-43ac-9761-a325cb54734a"/></p>
+<p>경찰은 도로 위를 이동할 수 있다. 경찰은 도로 위에서만 움직인다. 만약 두 도로가 교차한다면, 경찰은 그 지점에서 다른 도로로 옮겨갈 수 있다. 옮겨가는 데 드는 거리는 무시한다. 아래는 경찰이 다른 경찰의 위치로 움직이는 예시로, 이 경우에 경찰은 교점 (3, 2) 위에서 x = 3 직선을 나와 y = 2로 옮겨가게 된다. 총 11만큼 이동하였다.</p>
+<p><img alt="" src="./assets/25380/46457f91-234a-4662-b8de-1351cd954f40"/></p>
+<p>경찰들은 만약의 사태에 다른 경찰과 빠르게 만날 수 있어야 한다. 당신은 각 경찰이 다른 경찰과 만나는 모든 경우에 대해 경찰의 최소 이동 거리를 구하여 그 합을 계산해야 한다. 아래 예시를 보자.</p>
+<p><img alt="" src="./assets/25380/7592b272-b734-49af-ad59-682f237c5f71"/></p>
+<p>이 경우에는 총 3가지 경우가 있다.</p>
+<ul>
+<li>y = 2 도로의 담당 경찰과 x = -4 도로의 담당 경찰이 만난다. 이 경우 두 경찰은 최소 3만큼을 이동해야 만날 수 있다.</li>
+<li>y = 2 도로의 담당 경찰과 x = 3 도로의 담당 경찰이 만난다. 이 경우 두 경찰은 최소 11만큼을 이동해야 만날 수 있다.</li>
+<li>x = -4 도로의 담당 경찰과 x = 3 도로의 담당 경찰이 만난다. 이 경우 두 경찰은 최소 12만큼을 이동해야 만날 수 있다.</li>
+</ul>
+<p>따라서 총합은 26이 된다. x좌표가 -4인 경찰이 두 명 존재하지만, 경찰 (-4, 2)는 도로 y = 2에 있고 경찰 (-4, -1)은 도로 x = -4 위에 있으므로 유효한 입력임에 주의하라.</p>
+<p>KOI시의 도로와 경찰들의 위치가 주어질 때, 위와 같이 두 경찰이 만나는 모든 경우에 대해 최소 이동 거리의 합을 출력하는 프로그램을 작성하라.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 정수 N, M, K가 공백 하나씩을 사이에 두고 주어진다.</p>
+<p>두 번째 줄에 N개의 정수 a<sub>1</sub>, a<sub>2</sub>, · · ·, a<sub>N</sub>이 공백 하나씩을 사이에 두고 주어진다.</p>
+<p>세 번째 줄에 M개의 정수 b<sub>1</sub>, b<sub>2</sub>, · · ·, b<sub>M</sub>이 공백 하나씩을 사이에 두고 주어진다.</p>
+<p>그 다음 K개의 줄에는 경찰들의 위치가 주어지는데, 이 중 k (1 ≤ k ≤ K)번째 줄에는 두 정수 p<sub>k</sub>와 q<sub>k</sub>가 공백 하나를 사이에 두고 주어진다.</p></section>
+<section data-kind="output"><p>첫 번째 줄에 답을 출력한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>주어지는 모든 수는 정수이다.</li>
+<li>1 ≤ N ≤ 100 000</li>
+<li>1 ≤ M ≤ 100 000</li>
+<li>2 ≤ K ≤ N + M</li>
+<li>-100 000 ≤ a<sub>i</sub> ≤ 100 000 (1 ≤ i ≤ N)</li>
+<li>-100 000 ≤ b<sub>j</sub> ≤ 100 000 (1 ≤ j ≤ M)</li>
+<li>-100 000 ≤ p<sub>k</sub>, q<sub>k</sub> ≤ 100 000 (1 ≤ k ≤ K)</li>
+<li>같은 위치에 도로나 경찰이 여럿 존재하지 않는다. 즉:
+	<ul>
+<li>a<sub>1</sub>, a<sub>2</sub>, · · ·, a<sub>N</sub>는 서로 다르다.</li>
+<li>b<sub>1</sub>, b<sub>2</sub>, · · ·, b<sub>M</sub>는 서로 다르다.</li>
+<li>(p<sub>1</sub>, q<sub>1</sub>), (p<sub>2</sub>, q<sub>2</sub>), · · ·, (p<sub>K</sub>, q<sub>K</sub>)는 서로 다르다.</li>
+</ul>
+</li>
+<li>한 도로 위에는 한 명 이하의 경찰만 위치한다.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 2 3
+-4 3
+2 -4
+-4 2
+-4 -1
+3 -2
+</pre>
+<pre data-kind="sample-output">26
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 3 5
+-2 5
+5 -3 2
+-1 5
+0 2
+4 -3
+5 4
+-2 -2
+</pre>
+<pre data-kind="sample-output">88
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; 한국정보올림피아드 &gt; KOI 2022 1차대회 &gt; 중등부 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

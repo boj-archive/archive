@@ -1,0 +1,56 @@
+<article data-problem-id="11301" data-locale="en">
+<h1 data-kind="title">11301. Markleft</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are many markup notations – systems for annotating text with formatting instructions. Markleft is yet another such system. Your task is to implement it.</p>
+<p>Markleft takes text input in which punctuation characters are used as follows:</p>
+<ul>
+<li>Text between <code>^</code> characters should be converted to upper case<br/>
+	eg: <code>One^tWo^threE</code> will be converted to <code>OneTWOthreE</code></li>
+<li>Text between <code>\</code> characters should have all double quotes prefixed with <code>\</code> characters<br/>
+	eg: <code>Piglet \said "Hello"\</code> becomes <code>Piglet said \"Hello\"</code></li>
+<li>Text between <code>#</code> characters will have all embedded numbers (there will never be more than 6 digits in a number) converted to hexadecimal<br/>
+	eg: <code>#Text with 31 12 and 64#</code> becomes <code>Text with 1F C and 40</code></li>
+<li>Text between <code>&lt;</code> characters should be reversed<br/>
+	eg: <code>This &lt;be reversed&lt;odd</code> becomes <code>This desrever ebodd</code></li>
+<li>Text between <code>@</code> characters should be copied verbatim – ie: markup is ignored. Note that this means that there is no way of getting <code>@</code> characters into the output.<br/>
+	eg: <code>This is @\&lt;&lt;#@ verbatim</code> becomes <code>This is \&lt;&lt;# verbatim</code></li>
+</ul>
+<p>Markleft sections may be nested, but if so must be nested properly (like matching brackets).</p>
+<p><code>^aa&lt;bcd&lt;ee^</code> becomes <code>AADCBEE</code></p>
+<p>The following is illegal because the nesting is improper.</p>
+<p><code>One #reverse me ^uppercase me # and more^</code></p>
+<p>Markleft sections are closed by the first validly nested markleft character. There is no nesting in this example</p>
+<p><code>abc^def^ghi^jkl^mno</code> becomes <code>abcDEFghiJKLmno</code></p>
+<p>But nested marklefts of the same kind are possible sometimes. Usually they have little effect, but:</p>
+<p><code>ab&lt;cd^ef&lt;gh&lt;ij^kl&lt;mn</code> becomes <code>ablkJIGHFEdcmn</code></p>
+<p>The markleft application processes innermost nested sections first</p>
+<p><code>&lt;#31#&lt;</code> becomes <code>F1</code></p></section>
+<section data-kind="input"><p>Input consists of a number of lines of “marked left” text to be formatted. Lines of input are no longer than 100 characters. Each line should be formatted independently. You may assume that lines have valid markup. The end of input is signalled by a line with just a <code>#</code> character.</p></section>
+<section data-kind="output"><p>Lines of formatted text.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">One^tWo^threE
+Piglet \said &quot;Hello&quot;\
+#Text with 31 12 and 64#
+This &lt;be reversed&lt;odd
+This is @\&lt;&lt;#@ verbatim
+^aa&lt;bcd&lt;ee^
+abc^def^ghi^jkl^mno
+ab&lt;cd^ef&lt;gh&lt;ij^kl&lt;mn
+&lt;#31#&lt;
+#
+</pre>
+<pre data-kind="sample-output">OneTWOthreE
+Piglet said \&quot;Hello\&quot;
+Text with 1F C and 40
+This desrever ebodd
+This is \&lt;&lt;# verbatim
+AADCBEE
+abcDEFghiJKLmno
+ablkJIGHFEdcmn
+F1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; New Zealand Programming Contest &gt; NZPC 2015 J번</p></section>
+</article>

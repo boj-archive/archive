@@ -1,0 +1,68 @@
+<article data-problem-id="10251" data-locale="ko">
+<h1 data-kind="title">10251. 운전 면허 시험</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>아래와 같이 M행 N열 격자 그리드로 설계된 운전 면허 시험장에서 운전 면허 시험을 치르려 한다.</p>
+<p><img alt="" src="./assets/10251/ab2757bf-1e4d-4c15-9b93-929ecf817777.png"/></p>
+<p>시험의 규칙은 세 가지이다.</p>
+<ul>
+<li><strong>규칙 1</strong> : 응시자는 가장 왼쪽 위의 s지점에서 시작하여 동쪽(오른쪽), 남쪽(아래쪽)으로만 차를 몰아 가장 오른쪽 아래의 최종 도착지 t에 도착해야 한다.</li>
+<li><strong>규칙 2</strong> : 차를 아래로 모는 시간과 오른쪽으로 모는 시간은 격자 한 칸당 L로 동일해야 한다. (L은 시험 시작 전에 주어지는 상수이다). 또한, 방향을 바꾸는 데 걸리는 시간은 항상 1이다. 단, 시작점 s에서는 오른쪽이나 아래 방향 중 원하는 방향을 골라 출발할 수 있다. 즉, 시작점에서는 방향을 바꾸는 데 시간이 들지 않는다.</li>
+<li><strong>규칙 3</strong> : 시험을 시작하기 전 G만큼의 연료를 주입한다.(G는 시험 시작 전에 결정된다). 응시자는 G 이하의 연료를 사용한다는 조건 하에 가장 빨리 도착할 수 있는 방법으로 t에 도착해야 한다.</li>
+</ul>
+<p>규칙 2를 만족하기 위해, 응시자는 도로의 상태에 따라 알맞은 방법으로 차를 몰아야 한다. 따라서, 각 도로의 상태에 따라 소모되는 연료량이 다르다. 이에 따라 응시자는 G 이하의 연료만을 사용하여 t에 도착하는 경로를 찾아야 한다.</p>
+<p>위에 예시로 주어진 4*6 그리드에서 각 도로에 쓰여진 정수가 그 도로를 시간 L동안 주행하는 데에 드는 연료량이다. 방향을 바꿀 때는 연료가 사용되지 않는다.</p>
+<p><img alt="" src="./assets/10251/fa95c938-b053-46c0-a1c6-6bdce184f810.png"/></p>
+<p>위의 그림은 G=19이며 L=10일 때 가능한 두 가지 경로를 표시한 것이다.</p>
+<p>왼쪽의 경로는 17의 연료를 사용하여 83의 시간만에 아래에 도달하는 경로이다. 이 경로에는 8번의 직선 주행과 3번의 방향 변경이 있었다. 오른쪽의 경로는 연료를 덜 쓰는 경로이지만(16), 주행 시간의 합이 85로 더 오래 걸린다. 사실 위의 경로 외에도 19 이하의 연료 사용으로 83의 시간으로 도달할 수 있는 경로가 몇 가지 더 있다. 하지만, 19 이하의 연료를 사용하여 83보다 더 빠른 시간 내에 t에 도착하는 방법은 존재하지 않는다.</p>
+<p>이제 주행 시험이 시작된다. 그리드의 상태와 G, L이 주어질 때, 가장 빠르게 목적지 t에 도달하는 시간은 얼마일까?</p></section>
+<section data-kind="input"><p>첫 줄에 테스트 케이스의 수 T가 주어진다.</p>
+<p>각 테스트 케이스는 네 개의 정수 M, N, L, G로 이루어져 있으며 <span>M은 그리드의 행 수, N은 그리드의 열 수이다. L은 문제에서 설명한 한 격자를 직선 주행하는 데 걸리는 시간이며 G는 연료량이다. (2 ≤ M, N ≤ 100), (1 ≤ L ≤ 10), (1 ≤ G ≤ 1,000,000). </span><span>이어서 M줄에 걸쳐 N-1개의 정수가 주어진다. 각 정수는 그리드에서 대응되는 가로 경로를 주행할 때 드는 연료량이다. </span><span>그 이후 M-1줄에 걸쳐 N개의 정수가 주어진다. 각 정수는 그리드에서 대응되는 세로 경로를 주행할 때 드는 연료량이다.</span></p>
+<p>모든 단위 경로에서 소모되는 연료량은 1 이상 1000 이하의 값을 갖는다.</p></section>
+<section data-kind="output"><p>만일 G 이하의 연료량으로 s에서 t까지 가는 것이 가능하다면 가능한 한 빨리 도착했을 때 걸리는 시간을, 불가능하다면 -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+4 6 10 19
+4 3 6 7 9
+3 1 2 7 5
+2 2 6 1 9
+5 3 4 3 2
+1 5 4 4 4 2
+6 1 1 3 1 7
+2 2 3 2 3 5
+3 4 5 10
+4 5 6
+2 3 1
+5 7 8
+1 8 6 7
+4 6 9 1
+3 3 10 9
+2 2
+2 2
+2 2
+3 3 3
+3 3 3
+</pre>
+<pre data-kind="sample-output">83
+27
+-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Daejeon Nationalwide Internet Competition 2014 B번</p><ul><li>문제를 번역한 사람: portableangel</li><li>데이터를 만든 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Driving License</h1>
+<section data-kind="description"><p>Taking a driving test must make people nervous in almost every city in the world. People in Grid city in which road network looks like a grid should pass an interesting driving test in order to obtain a driver’s license. Information on an M × N grid-shaped road network is given to the applicant before he takes the test in the city. Using the given information, he has to comply with 3 rules, described below, to pass the test.</p>
+<p><strong><img alt="" src="./assets/10251/ab2757bf-1e4d-4c15-9b93-929ecf817777.png"/>Rule 1</strong>: He must drive a car eastward or downward from the starting point s, located at upper-left corner of the grid, to the ending point t, located at lower-right corner of the grid. </p>
+<p><strong>Rule 2</strong>: The driving time for each segment (either vertical or horizontal) of the grid must be exactly L (which is given before taking the test) and the turning time to change direction must be exactly 1. No turning time is assumed at the starting point s. </p>
+<p><strong>Rule 3</strong>: Using an amount of fuel, say G, given before taking the test, he has to reach t as soon as possible without consuming additional fuel. </p>
+<p>Note that he has to control the speed of the car considering the road condition to comply with the rule 2. So, the amount of fuel consumed to pass each segment could be different. Also note that he has to find a fastest route among several possible routes along which he can drive using as much fuel as G. </p>
+<p>Fig. 1 shows a 4 × 6 grid-shaped road network, which has 4 horizontal streets and 6 vertical streets. Numbers shown for each segment of the grid denote the required amount of fuel to pass it.</p>
+<p><img alt="" src="./assets/10251/fa95c938-b053-46c0-a1c6-6bdce184f810.png"/></p>
+<p>Suppose a road network as shown in Fig. 1 and G = 19 and L = 10 are given as input. Fig. 2 shows two possible routes. The route shown in the left figure consumes fuel as much as 17 and it takes driving time 83 since it passes 8 grid segments and changes direction 3 times. On the other hand, the route shown in the right figure consumes a bit less fuel but it takes driving time 85. Note that there are some other routes along which he can drive with fuel 19 within time 83. However, there is no route along which he can drive faster with fuel 19. </p>
+<p>You are to make a program which helps to find a route to pass the driving test in Grid city. You can assume that given a grid, the starting point locates at upper-left corner and the ending point at lower-right corner and that no fuel is consumed for turning direction. </p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case starts with 4 integers: M, N, L, and G, where M and N (2 ≤ M, N ≤ 100) denote the dimension of the grid, L (1 ≤ L ≤ 10) the driving time to pass each grid segment, and G (1 ≤ G ≤ 1, 000, 000) the amount of fuel given before testing. Each of the following M lines contains N - 1 integers, each of which denotes the amount of fuel consumed to pass the corresponding horizontal segment of the grid. Another M - 1 lines follow. Each of the following M - 1 lines contains N integers, each of which denotes the amount of fuel consumed to pass the corresponding vertical segment of the grid. Each integer used for the amount of fuel to pass each correspoing segment of the grid is within 1 and 1,000 inclusive. </p>
+<p>All the integers shown in a same line are separated by a blank.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case. The line should show the total elapsed time along the fastest route. If it is impossible to drive from s to t along any route with given amount of fuel G, print -1. </p></section>
+</section>
+</article>

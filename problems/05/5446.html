@@ -1,0 +1,62 @@
+<article data-problem-id="5446" data-locale="ko">
+<h1 data-kind="title">5446. 용량 부족</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>팀포2 덕후 연수는 팀포2를 다운받던 도중 하드 용량이 부족하다는 것을 알았다. 이때는 침착하게 팀포2를 하지 말거나 하드를 새로 사면 되지만 불가능했고, 결국 하드에서 쓸모없는 파일을 지워야만 한다.</p>
+<p>연수는 또한 턱스 덕후여서 리눅스를 사용중이다. 리눅스에서 현재 디렉토리의 특정 파일을 지우려면 "rm 파일명"의 형식을 갖춰 명령하면 된다. 그러나 파일 개수가 너무 많을 경우 일일이 다 칠 수 없기에, 와일드카드 '*'를 사용할 수도 있다. "rm 문자열*" 형식으로 명령하면 현재 디렉토리에서 파일 이름이 "문자열"이거나 "문자열"로 시작하는 모든 파일이 한번에 삭제된다! 그러나 지워서는 안 되는 파일들 또한 존재한다. rm 명령어를 잘못 사용하여 이러한 파일들을 지우지 않도록 조심해야 할 것이다. 때에 따라서 "rm *"도 사용할 수 있긴 하다. 현재 디렉토리의 모든 파일을 지우고 싶을 때만...</p>
+<p>모든 파일이 디렉토리 하나에 존재하고 연수가 그 디렉토리에 있을 때, 지우고 싶은 파일들을 모두 지우는 데 필요한 최소 rm 명령 횟수를 구하시오. 단, 사용할 수 있는 와일드카드는 '*' 뿐이며 반드시 제일 끝에만 사용해야 한다. 예를 들면 "rm *.txt"는 사용할 수 없다.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 주어지며, 첫째 줄에 테스트 케이스의 개수가 주어진다. 각 테스트 케이스는 다음과 같은 형식이다.</p>
+<ul>
+<li>첫째 줄에 지워야 하는 파일의 개수 N<sub>1</sub>이 주어진다. (1 ≤ N<sub>1</sub> ≤ 1000)</li>
+<li>이어서 N<sub>1</sub>개의 줄에 지워야 하는 파일명이 줄마다 하나씩 주어진다.</li>
+<li>이어서 지우면 안 되는 파일의 개수 N<sub>2</sub>가 주어진다. (0 ≤ N<sub>2</sub> ≤ 1000)</li>
+<li>이어서 N<sub>2</sub>개의 줄에 지우면 안 되는 파일명이 줄마다 하나씩 주어진다.</li>
+</ul>
+<p>파일 이름은 모두 1글자 이상 20글자 이하이며, 영문 대소문자, 숫자, 점(.)으로만 이루어져 있다. 하나의 테스트 케이스에 등장하는 모든 파일 이름은 서로 다르다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 한 줄에 걸쳐 문제의 정답을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+11
+BAPC.in
+BAPC.out
+BAPC.tex
+filter
+filename
+filenames
+clean
+cleanup.IN1
+cleanup.IN2
+cleanup.out
+problem.tex
+5
+BAPC
+files
+cleanup
+cleanup.IN
+cleaning
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>8번만에 원하는 파일만 삭제할 수 있는 예 중 하나는 다음과 같다.</p>
+<p>"BAPC.*", "filt*", "filename*", "clean", "cleanup.IN1", "cleanup.IN2", "cleanup.out", "p*"</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2010 Preliminaries E번</p><ul><li>문제를 번역한 사람: kks227</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">The Great Cleanup</h1>
+<section data-kind="description"><p>It happens to all of us. While you are happily downloading a movie or copying a file, a warning appears on your computer screen: “disk full,” or “disk quota exceeded.”</p>
+<p>There are several ways to deal with this. You may simply accept the fact that you will never watch the movie you were downloading, or that you have to live the rest of your life with a single copy of the file. You may also install a larger disk or try to acquire a larger disk quota.</p>
+<p>A third option is to create some space on the disk by removing files that you do not really need anymore. Under Linux, you can use the command rm for this. The syntax is simple: "rm filename" removes the file with name "filename". You may use a separate rm-command for every single file, but you may also use a wildcard ’*’ to remove multiple files in one step. For example, "rm BAPC*" removes all files that start with "BAPC". This way, you have to type fewer commands.</p>
+<p>Of course, you must not remove files that you want to keep. Hence, "rm *", which is allowed, and which removes all files in the current directory, is often not desirable.</p>
+<p>Now, given the names of the files you want to remove, and given the names of the files you want to keep, you have to determine the minimum number of rm-commands to get the job done. You may only use wildcards at the end of your commands. For example, "rm *.txt" (which would remove all ".txt" files) is not allowed.</p></section>
+<section data-kind="input"><p>The first line of the input file contains a single number: the number of test cases to follow. Each test case has the following format:</p>
+<ul>
+<li>One line with an integer N<sub>1</sub>, satisfying 1 ≤ N<sub>1</sub> ≤ 1000: the number of files that must be removed.</li>
+<li>N<sub>1</sub> lines, each with the name of one file that must be removed.</li>
+<li>One line with an integer N<sub>2</sub>, satisfying 0 ≤ N<sub>2</sub> ≤ 1000: the number of files that must not be removed.</li>
+<li>N<sub>2</sub> lines, each with the name of one file that must not be removed.</li>
+</ul>
+<p>Each filename is a string x with 1 ≤ Length(x) ≤ 20, consisting of alphabetic characters (upper case and lower case), digits and/or periods. That is, characters from the set { A, B, C, ... , Z, a, b, c, ... , z, 0, 1, 2, ..., 9,. }. All N<sub>1</sub> + N<sub>2</sub> file names for a test case are different.</p></section>
+<section data-kind="output"><p>For every test case in the input, the output should contain a single number, on a single line: the smallest number of rm-commands to remove exactly the right files.</p></section>
+</section>
+</article>

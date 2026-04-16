@@ -1,0 +1,54 @@
+<article data-problem-id="8609" data-locale="pl">
+<h1 data-kind="title">8609. Statystyki</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>W Bajtocji od niedawna wydawana jest nowa gazeta <i>BajtNews</i>. O dziwo, mieszkańcy Bajtocji wcale nie interesują się treścią publikowanych w niej artykułów, a jedynie statystykami, które ich dotyczą. Niektórzy z nich stali się już tak leniwi, że nie chcą sami tworzyć statystyk, dlatego poprosili Ciebie o napisanie programu, który będzie przygotowywał je automatycznie.</p>
+<p>Bajtocjanie chcą znać liczby wystąpień następujących obiektów w artykułach:</p>
+<ol>
+<li><b>spacji</b>, czyli pojedynczych odstępów;</li>
+<li><b>liczb</b>, czyli ciągłych (tzn. jednokawałkowych) fragmentów tekstu złożonych z cyfr (<code>0</code> - <code>9</code>), sąsiadujących z każdej strony ze znakiem niebędącym cyfrą lub z początkiem lub końcem tekstu;</li>
+<li><b>słów</b>, czyli ciągłych fragmentów złożonych z małych (<code>a</code> - <code>z</code>) lub wielkich (<code>A</code> - <code>Z</code>) liter alfabetu angielskiego, sąsiadujących z każdej strony ze znakiem niebędącym literą lub z początkiem lub końcem tekstu;</li>
+<li><b>zdań</b>, czyli spójnych fragmentów tekstu zakończonych kropką (i niezawierających innych kropek w środku), zawierających co najmniej jedno słowo; każde zdanie sąsiaduje z lewej strony albo z kropką, albo z początkiem tekstu;</li>
+<li><b>palindromów</b>, czyli słów symetrycznych - takich słów (gdzie słowo jest rozumiane w sensie punktu trzeciego), które czytane wprost i wspak mogą się różnić co najwyżej wielkością liter, np. <code>Abba</code>.</li>
+</ol>
+<p>Napisz program, który:</p>
+<ul>
+<li>wczyta ze standardowego wejścia artykuł oraz spis rodzajów obiektów, które mają zostać przeanalizowane,</li>
+<li>wyznaczy żądane statystyki,</li>
+<li>wypisze wynik na standardowe wyjście.</li>
+</ul></section>
+<section data-kind="input"><p>W pierwszym wierszu wejścia znajduje się jedna liczba całkowita $n$ ($1 ≤ n ≤ 5$) oznaczająca liczbę żądanych rodzajów statystyk. W drugim wierszu znajduje się $n$ liczb całkowitych $a_i$ ($1 ≤ a_i ≤ 5$), pooddzielanych pojedynczymi odstępami i oznaczających numery typów obiektów, które należy zliczyć. Numery odpowiadają kolejności, w jakiej różne rodzaje obiektów zostały opisane powyżej (np. $a_i = 3$ oznacza żądanie zliczenia słów w tekście). Możesz założyć, że liczby $a_i$ są parami różne.</p>
+<p>Trzeci wiersz wejścia zawiera całą treść artykułu. Może się ona składać z następujących znaków:</p>
+<ul>
+<li>cyfr: <code>0</code> - <code>9</code>;</li>
+<li>liter: <code>a</code> - <code>z</code> oraz <code>A</code> - <code>Z</code>;</li>
+<li>odstępów (spacji) oraz tabulacji;</li>
+<li>znaków interpunkcyjnych: '<code>,</code>' (przecinek), '<code>.</code>' (kropka), '<code>!</code>' (wykrzyknik), '<code>?</code>' (pytajnik).</li>
+</ul>
+<p>Liczba znaków w treści artykułu nie przekroczy $1\,000\,000$. Możesz również założyć, że:</p>
+<ul>
+<li>w co najmniej 20% przypadków testowych należy zliczać tylko statystyki pierwszego rodzaju (spacje),</li>
+<li>w co najmniej 40% przypadków testowych należy zliczać tylko statystyki pierwszego oraz drugiego rodzaju (spacje i liczby),</li>
+<li>w co najmniej 60% przypadków testowych należy zliczać tylko statystyki rodzajów od 1 do 3 (spacje, liczby i słowa),</li>
+<li>w co najmniej 80% przypadków testowych należy zliczać tylko statystyki rodzajów od 1 do 4 (spacje, liczby, słowa oraz zdania).</li>
+</ul></section>
+<section data-kind="output"><p>W pierwszym i jedynym wierszu wyjścia Twój program powinien wypisać $n$ liczb całkowitych pooddzielanych pojedynczymi odstępami, oznaczających kolejne żądane rodzaje statystyk.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+2 4 1 3 5
+domEk  K5k45. aLA.
+</pre>
+<pre data-kind="sample-output">2 2 3 4 3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>W przykładzie żądane są wszystkie rodzaje statystyk w następującej kolejności:</p>
+<ul>
+<li>(2.) liczby, które są dwie (<code>5</code> oraz <code>45</code>);</li>
+<li>(4.) zdania, które są dwa;</li>
+<li>(1.) spacje, które są trzy;</li>
+<li>(3.) słowa - jest ich cztery (<code>domEK</code>, <code>K</code>, <code>k</code> oraz <code>aLA</code>);</li>
+<li>(5.) palindromy - są trzy (<code>K</code>, <code>k</code> oraz <code>aLA</code>).</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; Junior Polish Olympiad in Informatics &gt; JPOI 2009 &gt; Stage 1 4번</p></section>
+</article>

@@ -1,0 +1,85 @@
+<article data-problem-id="34860" data-locale="en">
+<h1 data-kind="title">34860. Adventurer Dabi</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="interactive"></span></header>
+<section data-kind="description"><p><em>Dabi</em>, the galaxy-famous adventurer, has entered a long-forgotten underground city said to hide an ancient treasure. Within its pitch-black tunnels, she must find a key and reach the treasure chest before the city collapses.</p>
+<p>The entire city can be represented as an $h \times w$ grid ($3 ≤ h, w ≤ 16$). Each cell of this grid is one of the following types:</p>
+<ul>
+<li><strong>Empty cell</strong>, which is a traversable passage.</li>
+<li><strong>Wall cell</strong>, which is a solid block that cannot be entered.</li>
+<li><strong>Teleport cell</strong>, which is an ancient device that instantly connects two distant places.</li>
+</ul>
+<p>The following facts are known about this underground city:</p>
+<ul>
+<li>Every cell on the grid’s boundary (i.e., topmost/bottommost row, or leftmost/rightmost column) is a wall.</li>
+<li>All wall cells are connected through four directions: north (up), south (down), east (right), and west (left)—that is, they form a single $4$-directional connected component.</li>
+<li>All empty cells are connected, forming a single $4$-directional connected component surrounded by walls.</li>
+<li>For every teleport cell, all <strong>eight</strong> neighboring cells are empty cells.</li>
+<li>Every teleport cell belongs to exactly one teleport pair. If Dabi steps into a teleport cell from any direction, she is immediately transported to its paired cell and then moves one additional step in the same direction she entered the teleport cell. This process never triggers another teleportation.</li>
+<li>Each teleport pair is labeled with one of the uppercase letters <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, and <code>F</code>. Therefore, there are at most $6 \times 2 = 12$ teleport cells in total.</li>
+<li>There is exactly one <strong>key</strong> and one <strong>treasure chest</strong>, each placed on distinct empty cells, but neither is at Dabi’s initial position.</li>
+</ul>
+<p><img alt="" src="./assets/34860/7463c6b7-5062-40df-acef-1cd43cf18dac"/></p>
+<p><strong>Figure 1</strong>. An example configuration of the underground city ($h = 7$; $w = 9$) with two teleport pairs <code>A</code> and <code>B</code>.</p>
+<p>Dabi can perform the following two actions:</p>
+<ul>
+<li>Move to one of the <strong>four</strong> adjacent cells that is <strong>not</strong> a wall. Teleportation and the subsequent extra step are considered part of ‘entering a teleport cell’ and do not count as separate actions.</li>
+<li>Pick up the key if she is on the cell with the key.</li>
+</ul>
+<p>Dabi always stands on an empty cell before and after each action.</p>
+<p>Figure 1 illustrates an example of the underground city where $h = 7$ and $w = 9$. Teleport pair <code>A</code> connects the two cells marked with the letter <code>A</code>, and teleport pair <code>B</code> connects the two cells marked with the letter <code>B</code>. Note that Figure 1 corresponds to the city described in the attached <code>sample.in</code> file.</p>
+<p>As shown in Figure 2, the teleportation process works as follows. In Figure 2(a), Dabi is standing on the cell immediately east of teleport <code>A</code>. When she moves west, she steps into the teleport cell marked <code>A</code>, is instantly transported to its paired cell, and then moves one additional step to the west, resulting in the configuration shown in Figure 2(b).</p>
+<p><img alt="" src="./assets/34860/924e6699-685e-4b8c-b64f-87d25eaef549"/></p>
+<p><strong>Figure 2</strong>. Illustration of the teleportation process. <strong>(a)</strong> Dabi stands on the cell immediately east of teleport <code>A</code>. <strong>(b)</strong> After moving west, she steps into teleport cell <code>A</code>, is transported to its paired cell, and then moves one additional step to the west.</p>
+<p>When Dabi picks up the key, the city begins to collapse. From that moment, she must reach the treasure cell in the <strong>minimum</strong> possible number of actions. Any longer route causes the attempt to fail.</p>
+<p>Dabi carries a reliable compass and can always tell north, south, east, and west. By feeling the walls around her, she can sense for each of the <strong>four</strong> directions whether the adjacent cell is a <strong>wall</strong> or not. However, she does not initially know her coordinates or the overall layout of the city. At any moment, she can also sense whether her current cell contains the <strong>key</strong> or the <strong>treasure</strong>. She may stand on the key cell <strong>without</strong> immediately picking it up.</p>
+<p>Your task is to guide Dabi through the city to obtain the key and then reach the treasure chest, obeying all movement rules. Write a program to accomplish this by interacting with the interactor through a sequence of commands.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">101000
+
+000000
+
+000000
+
+010000
+
+010110
+
+010100
+
+000000
+
+010100
+
+000100
+
+correct
+</pre>
+<pre data-kind="sample-output">
+
+W
+
+W
+
+S
+
+W
+
+K
+
+N
+
+W
+
+N
+
+E
+
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; 2025 ICPC Asia Seoul Regional A번</p><ul><li>문제를 만든 사람: yclock</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

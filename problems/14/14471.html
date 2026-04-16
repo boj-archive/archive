@@ -1,0 +1,51 @@
+<article data-problem-id="14471" data-locale="ko">
+<h1 data-kind="title">14471. 포인트 카드</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOI 상점가에서는 포인트 카드 서비스를 실시하고 있다. 각 포인트 카드에는 도장을 찍을 수 있는 칸이 총 2N개 있어, 상품을 구매하면 뽑기를 해서 결과에 따라 '당첨' 또는 '꽝' 도장이 찍힌다. 한 칸에 두 번 이상 도장을 찍을 수는 없다. 2N개 중 N개 이상의 칸에 당첨 도장이 찍힌 포인트 카드는 경품과 교환할 수 있다. 또, 한 칸에 찍힌 도장을 1엔을 내고 다른 도장으로 바꿀 수 있다.</p>
+<p>JOI 군은 2N개 칸을 다 채운 포인트 카드를 M장 가지고 있다. i번째 포인트 카드에는 A<sub>i</sub>개의 당첨 도장과, B<sub>i</sub>개의 꽝 도장이 찍혀 있다.</p>
+<p>JOI 군은 M-1개 이상의 경품을 가지려고 한다. 이에 필요한 비용의 최솟값을 구하라.</p></section>
+<section data-kind="input"><p>입력은 M+1줄로 이루어진다.</p>
+<p>첫 줄에는 2개의 정수 N, M(1 ≤ N ≤ 1000, 1 ≤ M ≤ 1000)이 공백을 사이에 두고 주어진다. 이는 포인트 카드에 2N개의 칸이 있고, JOI 군이 M장의 포인트 카드를 가지고 있음을 나타낸다.</p>
+<p>다음 M개 줄 중 i번째(1 ≤ i ≤ M) 줄에는 각각 2개의 정수 A<sub>i</sub>, B<sub>i</sub> (0 ≤ A<sub>i</sub> ≤ 2N, 0 ≤ B<sub>i</sub> ≤ 2N, A<sub>i</sub> + B<sub>i</sub> = 2N)가 주어지며, 포인트 카드 i에 A<sub>i</sub>개의 당첨 도장과 B<sub>i</sub>개의 꽝 도장이 찍혀 있음을 나타낸다.</p></section>
+<section data-kind="output"><p>JOI 군이 M-1개 이상의 경품을 얻기 위해 필요한 비용의 최솟값을 엔 단위로 한 줄로 출력하라.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 5
+1 7
+6 2
+3 5
+4 4
+0 8
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 4
+5 5
+8 2
+3 7
+8 2
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>예제 입출력 1에서, 포인트 카드 1의 꽝 도장 3개와 포인트 카드 3의 꽝 도장 1개를 당첨 도장으로 바꾸면, 4엔으로 5-1=4장의 카드가 경품과 교환 가능하게 되어, 이것이 최소 비용이다.</p>
+<p>예제 입출력 2에서, 이미 4-1=3장의 카드가 경품과 교환 가능하므로 도장을 바꿀 필요가 없다.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2016/2017 예선 2번</p><ul><li>문제를 번역한 사람: paulsohn</li><li>문제의 오타를 찾은 사람: index</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">ポイントカード (Point Card)</h1>
+<section data-kind="description"><p>JOI 商店街ではポイントカードのサービスを行っている．各ポイントカードには 2N 個のマスがある．商品を購入すると，くじを引くことができ，結果によって「当たり」か「はずれ」の印がマスに押される．同じマスに印が 2 回押されることはない．2N 個のマスのうち N 個以上のマスに当たりの印が書かれたポイントカードは，景品と交換することができる． また，ポイントカードの印は，1 マスにつき 1 円で書き換えてもらうことができる．</p>
+<p>JOI 君は 2N 個のマスが全て埋まっているポイントカードを M 枚持っている．ポイントカード i (1 ≦ i ≦ M) には，A<sub>i</sub> 個の当たり印と，B<sub>i</sub> 個のはずれ印が押されている．JOI 君は M - 1 個以上の景品が欲しい．</p>
+<p>JOI 君が M - 1 個以上の景品を得るために必要な費用の最小値を求めよ．</p></section>
+<section data-kind="input"><p>入力は M + 1 行からなる．</p>
+<p>1 行目には，2 個の整数 N, M (1 ≦ N ≦ 1000, 1 ≦ M ≦ 1000) が空白を区切りとして書かれている．これは，ポイントカードには 2N 個のマスがあり，JOI 君が M 枚のポイントカードを持っていることを表す．</p>
+<p>続く M 行のうちの i 行目 (1 ≦ i ≦ M) には，それぞれ 2 個の整数 A<sub>i</sub>, B<sub>i</sub> (0 ≦ A<sub>i</sub> ≦ 2N, 0 ≦ B<sub>i</sub> ≦ 2N, A<sub>i</sub> + B<sub>i</sub> = 2N) が書かれており，ポイントカード i には A<sub>i</sub> 個の当たり印と B<sub>i</sub> 個のはずれ印が押されていることを表す．</p></section>
+<section data-kind="output"><p>JOI 君が M - 1 個以上の景品を得るために必要な費用の最小値を 1 行で出力せよ．</p></section>
+<section data-kind="hint"><p>入力例 1 においては，ポイントカード 1 のはずれ印を 3 つ当たり印に書き換えてもらい，ポイントカード 3 のはずれ印を 1 つ当たり印に書き換えてもらうと，4 円で 4 (= 5 - 1) 枚のカードが景品と交換可能になり，これが最小の費用である．</p>
+<p>入力例 2 においては，既に 3 (= 4 - 1) 枚のカードが景品と交換可能なので，書き換えてもらう必要ない．</p>
+<p>※各入出力例のデータは，右クリック等によりファイルに保存して利用可能です．</p></section>
+</section>
+</article>

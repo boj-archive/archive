@@ -1,0 +1,51 @@
+<article data-problem-id="15278" data-locale="en">
+<h1 data-kind="title">15278. Decisions, Decisions</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Let x<sub>0</sub>, . . . , x<sub>n−1</sub> denote n boolean variables (i.e., variables taking only values 0 and 1). A binary decision diagram (BDD) over these variables is a diagrammatic representation of a boolean function f(x<sub>0</sub>, . . . , x<sub>n−1</sub>) as inputs.</p>
+<p>A BDD is a rooted binary tree such that all internal vertices v have precisely two children. The edges connecting an internal vertex v with its children are labelled with a 0 or 1 (exactly one of each). Each leaf vertex is also labelled with a 0 or 1. We note that a BDD may consist of a single vertex, which is considered to be both the root and a leaf vertex.</p>
+<p><img alt="" src="./assets/15278/cfaab72b-1c19-4bf9-b8a6-eb9b9afd6075.png"/></p>
+<p>Given input (x<sub>0</sub>, . . . , x<sub>n−1</sub>), the boolean function represented by the BDD is evaluated as follows.</p>
+<ul>
+<li>let v be the root vertex</li>
+<li>let i ← 0</li>
+<li>while v is not a leaf do
+	<ul>
+<li>replace v with the child vertex of v by traversing the edge labelled x<sub>i</sub></li>
+<li>increase i by 1</li>
+</ul>
+</li>
+<li>output the label of leaf vertex v</li>
+</ul>
+<p>Consider the function f(x<sub>0</sub>, x<sub>1</sub>, x<sub>2</sub>) represented by the BDD above. To evaluate f(1, 0, 1), we start from the root, we descend along edges labelled 1, 0, and then 1. We reach a leaf vertex labelled 1, so f(1, 0, 1) = 1.</p>
+<p>A BDD is minimal if there is no way to replace any subtree of an internal vertex of the BDD by a single leaf vertex to get a new BDD defining the same boolean function. The BDD depicted above is minimal. It is a fact that for each boolean function f, there is a unique minimal BDD that represents the boolean function.</p>
+<p>In this problem, you are given an n-variable boolean function specified by a list of the 2<sup>n</sup> different values the function should take for various inputs. Compute the number of vertices in the minimal BDD representing this function.</p></section>
+<section data-kind="input"><p>The first line of input consists of a single integer 1 ≤ n ≤ 18. Then one more line follows that contains 2<sup>n</sup> values (either 0 or 1) describing an n-variable boolean function.</p>
+<p>We think of these values as being indexed from 0 to 2<sup>n</sup> − 1. The ith such value represents f(x<sub>0</sub>, . . . , x<sub>n−1</sub>) where x<sub>j</sub> is the jth least-significant bit of the binary representation of i. In other words, x<sub>j</sub> is the coefficient of 2 j in the binary expansion of i.</p>
+<p>The third sample input below corresponds to the BDD depicted above.</p></section>
+<section data-kind="output"><p>Output consists of a single integer m that is the number of vertices in the unique minimal BDD representing the boolean function from the input.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+1 1 0 1
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+0 0 0 0
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3
+1 0 1 0 1 1 1 0
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2017 Rocky Mountain Regional Contest G번</p></section>
+</article>

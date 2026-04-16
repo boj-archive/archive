@@ -1,0 +1,42 @@
+<article data-problem-id="15176" data-locale="en">
+<h1 data-kind="title">15176. Just Terraffic!</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The local council is recording traffic flow using a pressure pad laid across the road. The pressure pad tracks whenever the wheels on an axle of a vehicle cross the pressure pad. The only vehicles using the road are cars with two axles. Each vehicle may or may not have a single-axle trailer attached to it. When a car crosses the pressure pad, two times are recorded: one when the front wheels cross and another when the rear wheels cross. If the car is towing a trailer an additional time is recorded when the trailer wheels cross. Given a sequence of times from the recorder, the council wishes to know how many cars without trailers crossed the pad and how many cars with trailers crossed it.</p>
+<p>Obviously, there is some ambiguity. For example, a sequence of 6 recordings could be three cars without trailers or two cars with trailers. To reduce such ambiguity, we will make the following two assumptions:</p>
+<ol>
+<li>Any two successive times with a difference less than or equal to 1000 ms must belong to the same vehicle.</li>
+<li>Any two successive times with a difference greater than or equal to 2000 ms must be from different vehicles.</li>
+</ol>
+<p>Given a sequence of times, determine the number of cars with and without a trailer.</p></section>
+<section data-kind="input"><p>The first line of the input contains a single integer n (1 ≤ n ≤ 300 000), which is the number of times the pressure pad was triggered. The second line contains n distinct integers t<sub>1</sub>, . . . , t<sub>n</sub> (0 ≤ t<sub>i</sub> &lt; 2<sup>30</sup>) in increasing order, the times that the pressure pad was triggered. The times are in milliseconds.</p></section>
+<section data-kind="output"><p>Display the number of cars with and without trailers. If the number of cars of each type can be uniquely determined, then display two lines of the form</p>
+<pre>
+Cars without trailers: X
+Cars with trailers: Y</pre>
+<p>If there is no interpretation of the times that is consistent with the assumptions, then display Impossible.If there are multiple interpretations of the times that give different numbers of cars with and without trailers, then display Ambiguous.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+10 200 5000 6100 7200 8300 9400
+</pre>
+<pre data-kind="sample-output">Cars without trailers: 2
+Cars with trailers: 1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6
+0 1100 2200 3300 4400 5500
+</pre>
+<pre data-kind="sample-output">Ambiguous
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+0 1000 2000 3001
+</pre>
+<pre data-kind="sample-output">Impossible
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; 2016 ACM South Pacific Programming Contest J번</p></section>
+</article>

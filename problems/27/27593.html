@@ -1,0 +1,46 @@
+<article data-problem-id="27593" data-locale="en">
+<h1 data-kind="title">27593. Walking Boy</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>One of the SWERC judges has a dog named Boy. Besides being a good competitive programmer, Boy loves fresh air, so she wants to be walked at least twice a day. Walking Boy requires $120$ <strong>consecutive</strong> minutes. Two walks cannot overlap, but one can start as soon as the previous one has finished.</p>
+<p><img alt="" src="./assets/27593/ca2aad20-d326-4965-928c-f57fbcaa15ec"/></p>
+<p>Boy before and after getting ACCEPTED on this problem.</p>
+<p>Today, the judge sent $n$ messages to the SWERC Discord server. The $i$-th message was sent $a_i$ minutes after midnight. You know that, when walking Boy, the judge does not send any messages, but he can send a message right before or right after a walk. Is it possible that the judge walked Boy at least twice today?</p>
+<p>Note that a day has $1440$ minutes, and a walk is considered to happen <em>today</em> if it starts at a minute $s ≥ 0$ and ends right before a minute $e ≤ 1440$. In that case, it must hold that $e - s = 120$ and, for every $i = 1, 2, \dots , n$, either $a_i ≤ $s or $a_i ≥ e$.</p>
+<p> </p></section>
+<section data-kind="input"><p>Each test contains multiple test cases. The first line contains an integer $t$ ($1 ≤ t ≤ 100$) — the number of test cases. The descriptions of the $t$ test cases follow.</p>
+<p>The first line of each test case contains an integer $n$ ($1 ≤ n ≤ 100$) — the number of messages sent by the judge.</p>
+<p>The second line of each test case contains $n$ integers $a1_, a_2, \dots , a_n$ ($0 ≤ a_1 &lt; a_2 &lt; \cdots &lt; a_n &lt; 1440$) — the times at which the messages have been sent (in minutes elapsed from midnight).</p></section>
+<section data-kind="output"><p>For each test case, output one line containing <code>YES</code> if it is possible that Boy has been walked at least twice, and <code>NO</code> otherwise.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+14
+100 200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400
+12
+100 200 300 400 600 700 800 900 1100 1200 1300 1400
+13
+100 200 300 400 500 600 700 800 900 1100 1200 1300 1400
+13
+101 189 272 356 463 563 659 739 979 1071 1170 1274 1358
+1
+42
+5
+0 1 2 3 4
+</pre>
+<pre data-kind="sample-output">NO
+YES
+NO
+YES
+YES
+YES
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the <strong>first test case</strong>, the judge has sent a message at each time multiple of $100$ (excluding $0$). It is impossible that he has walked Boy even once.</p>
+<p>In the second test case, the times are the same as above, but $500$ and $1000$ are missing. The judge could have walked Boy, for instance, during the time intervals $[440, 560]$ and $[980, 1100]$. The situation is illustrated in the picture below, where the walks are represented by green intervals.</p>
+<p><img alt="" src="./assets/27593/423fad04-9d62-4e39-a44f-3f7db784acdd"/></p>
+<p>In the <strong>third test case</strong>, the times are the same as in the first test case, but $1000$ is missing. The judge could have walked Boy at most once.</p>
+<p>In the <strong>fourth test case</strong>, Boy could have been walked during the time intervals $[739, 859]$ and $[859, 979]$.</p>
+<p><img alt="" src="./assets/27593/835016a3-edcf-4fc0-adb6-6de63ed781f7"/></p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2022-2023 A번</p></section>
+</article>

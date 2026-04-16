@@ -1,0 +1,76 @@
+<article data-problem-id="3178" data-locale="ko">
+<h1 data-kind="title">3178. 코코스</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>2K개의 글자로 이루어진 단어 N개가 주어진다.</p>
+<p>코코스는 글자 하나를 포함하고 있는 정점으로 이루어진 유향 그래프(Directed graph)를 말한다. 이때, 모든 단어는 그래프 상의 경로가 존재해야 하며, 이 경로에 쓰여 있는 글자를 순서대로 적었을 때 단어와 일치해야 한다. </p>
+<p>또한, 경로 상의 모든 정점은 아래와 같은 네 가지 조건을 만족해야 한다.</p>
+<ul>
+<li>첫 정점의 in-degree는 0이다.</li>
+<li>다음 K-1개 정점의 in-degree는 1이다.</li>
+<li>다음 K-1개 정점의 out-degree는 1이다.</li>
+<li>마지막 정점의 out-degree는 0이다.</li>
+</ul>
+<p>위의 조건은 경로는 첫 K개 글자에서 나누어질 수 있고, 마지막 K개 글자에서 만날 수 있음을 의미한다.</p>
+<p>단어 N개가 주어진다. 이때, 정점의 수가 가장 적은 코코스를 구하는 프로그램을 작성하시오.</p>
+<p>아래 그림은 예제를 정점의 수가 가장 적은 코코스로 나타낸 것이다.</p>
+<p><img alt="" src="./assets/3178/d35b19a0-22ee-441a-874b-6751c8640c3d"/></p>
+<p>아래 그래프는 위의 그래프보다 정점의 수가 적지만, 코코스가 아니다.</p>
+<p><img alt="" src="./assets/3178/84111ec7-2be3-4704-b9ff-9f58371316ba"/></p>
+<p>위의 그래프가 코코스가 아닌 이유는 4번째 글자 D에서 경로가 만나고, 6번째 글자 E에서 경로가 갈라져 문제의 조건을 만족하지 않기 때문이다.</p></section>
+<section data-kind="input"><p>첫째 줄에 N과 K가 주어진다. (1 ≤ N ≤ 10,000, 1 ≤ K ≤ 100)</p>
+<p>다음 N개 줄에는 알파벳 대문자로만 이루어진 단어가 주어진다.</p></section>
+<section data-kind="output"><p>첫째 줄에 정점의 수가 가장 적은 코코스의 정점의 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 4
+ABCDEFGH
+EFGHIJKL
+</pre>
+<pre data-kind="sample-output">16
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 3
+XXZZXX
+XXYYZZ
+AABBCZ
+ABCZZZ
+</pre>
+<pre data-kind="sample-output">18
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4 4
+ABCDEFGH
+ACBDEFGH
+ABDCFEHG
+EFEFFEGH
+</pre>
+<pre data-kind="sample-output">23
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2006 &gt; Croatian Olympiad in Informatics 2006 2번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">kokos</h1>
+<section data-kind="description"><p>A set of N words is given with the length of each word being exactly 2K characters. </p>
+<p>A directed graph with each vertex containing a single letter is called a "kokos" if, for each word in the set, there exists a directed path in the graph such that the labels on the vertices along that path form the word. Additionally, for all vertices on that path the following conditions have to be satisfied: </p>
+<ul>
+<li>the in-degree of the first vertex is 0 </li>
+<li>the in-degrees of the next K-1 vertices is 1 </li>
+<li>the out-degrees of the next K-1 vertices is 1 </li>
+<li>the out-degree of the last vertex is 0 </li>
+</ul>
+<p>In other words, paths can fork only on the first K letters, and they can meet only on the last K letters.</p>
+<p>For the given set of the words, we say that the "kokos" is minimal if the total number of vertices is as small as possible. </p>
+<p>Write a program that will find the number of vertices in a minimal kokos. </p>
+<p>An example of a minimal kokos (the set of the words is from the third example):</p>
+<p><img alt="" src="./assets/3178/d35b19a0-22ee-441a-874b-6751c8640c3d"/></p>
+<p>It may seem that we can compact the graph like this:</p>
+<p><img alt="" src="./assets/3178/84111ec7-2be3-4704-b9ff-9f58371316ba"/></p>
+<p>However, this graph is not a kokos because paths meet on the 4th letter (D), and they fork on the 6th letter (E). </p></section>
+<section data-kind="input"><p>The first line of input contains two integers N and K, 1 ≤ N ≤ 10 000, 1 ≤ K ≤ 100. </p>
+<p>Each of the following N lines contains one word from the set. All letters will be uppercase letters of the English alphabet ('A'-'Z'). </p></section>
+<section data-kind="output"><p>The first and only line of output should contain the number of vertices in a minimal kokos.</p></section>
+</section>
+</article>

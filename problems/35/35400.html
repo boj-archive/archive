@@ -1,0 +1,23 @@
+<article data-problem-id="35400" data-locale="en">
+<h1 data-kind="title">35400. Displaying Decimals</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2.5" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>After the BRICS group introduced the International Common Payment Currency (ICPC), all currencies (like real, peso, dollar, etc.) are now defined by their values in ICPCs.</p>
+<p>To help people navigate this new world order, you decided to create a website to compute the conversion rates between currencies. The website handles $N$ currencies, numbered from $1$ to $N$. Each currency $i$ has an associated integer value $A_i$, indicating that one unit of currency $i$ is worth $A_i$ ICPCs.</p>
+<p>The website works as follows: the user selects a source currency $i$, then they select a target currency $j$ (it might be that $j = i$), and the website displays the conversion rate between them, that is, the exact decimal representation of $A_i / A_j$.</p>
+<p>To deal with repeating decimals, you decided to display only the first period (represented by a line above it, when it exists). Thus, the quotient $4/4 = 1$ requires $1$ digit to be displayed, $4/3 = 1.\overline{3}$ needs 2 digits, $41/4 = 10.25$ uses $4$ digits, and $3/14 = 0.\overline{2142857}$ takes $8$ digits.</p>
+<p>Your website has been running successfully for quite some time. As part of your performance analytics, you want to compute the expected display size of conversion rate pages.</p>
+<p>Given the values $A_1, A_2, ..., A_N$, you must compute the expected number of digits needed to display the quotient $A_i / A_j$, when i and j are chosen uniformly at random between $1$ and $N$.</p></section>
+<section data-kind="input"><p>The first line contains an integer $N$ ($1 \le N \le 10^5$) indicating the number of currencies.</p>
+<p>The second line contains $N$ integers $A_1, A_2, \dots , A_N$ ($1 \le A_i \le 10^5$ for $i = 1, 2, \dots , N$), where $A_i$ is the value of one unit of currency $i$ expressed in ICPCs.</p></section>
+<section data-kind="output"><p>The expected number of digits needed to display the quotient $A_i / A_j$, when $i$ and $j$ are chosen uniformly at random between $1$ and $N$, can be expressed as an irreducible fraction $P/Q$, with $Q$ and $M = 998\,244\,353$ coprime. Let $Q^{-1}$ be the modular multiplicative inverse of $Q$ modulo $M$, that is, $Q \cdot Q^{-1} \equiv 1 \pmod M$. Output a single line with the integer $P \cdot Q^{-1} \bmod M$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+15 36 14
+</pre>
+<pre data-kind="sample-output">332748121
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Latin America Regional Contests &gt; Latin America Regional Contests 2025 D번</p></section>
+</article>

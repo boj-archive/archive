@@ -1,0 +1,378 @@
+<article data-problem-id="10923" data-locale="ko">
+<h1 data-kind="title">10923. 정렬하기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>아이잔은 N개의 정수 S[0], S[1], ..., S[N-1]로 이루어진 수열 S를 가지고 있다. 수열은 0부터 N-1까지 서로 다른 N개의 정수로 이루어져있다. 아이잔은 두 수의 위치를 바꾸며 이 수열을 오름차순으로 정렬하려고 한다. 아이잔의 오랜 친구인 에르맥도 수열에서 두 수를 바꾸는데, 아이잔과는 다르게 정렬하려는 목적 없이 아무렇게나 바꾼다.</p>
+<p>아이잔과 에르맥은 라운드를 거치며 수열을 조작한다. 각 라운드마다, 에르맥이 먼저 위치 바꾸기를 하고 그 다음 아이잔이 위치 바꾸기를 한다. 위치 바꾸기에 대해서 좀 더 자세히 말하자면, 바꿀 두 위치를 정하고 그 위치에 있는 값을 맞바꾼다. 이때 정하는 두 위치가 다를 필요는 없다. 만약 정한 두 위치가 같으면 수열에 아무런 변화가 없다.</p>
+<p>아이잔은 에르맥이 수열 S를 정렬하려는 목적 없이 아무렇게나 바꾼다는 사실을 알고 있다. 더 나아가서 라운드를 시작하기 전부터 에르맥이 어떻게 위치 바꾸기를 할 건지 미리 다 알고 있다. 에르맥은 M 라운드에 대한 계획을 가지고 있다. 라운드의 번호를 순서대로 0 부터 M-1 까지 매겼을 때, i번 라운드에서 에르맥이 바꿀 두 위치는 X[i]와 Y[i]이다.</p>
+<p>아이잔은 수열 S를 오름차순으로 정렬하길 원한다. 각 라운드를 시작하기 전에 만약 수열이 이미 정렬되어 있다면 라운드를 더 이상 진행하지 않고 멈출 수 있다. 처음 수열 S에 대한 정보와 에르맥이 M 라운드 동안 어떻게 위치 바꾸기를 할지에 대한 정보가 주어졌을 때, 아이잔이 어떻게 위치 바꾸기를 해야할지 구하시오. 언제나 M 라운드 안에 정렬이 가능하도록 입력이 주어진다.</p>
+<p>만약 어떤 라운드에서 에르맥이 위치 바꾸기를 한 뒤 수열이 정렬되어 있다면, 아이잔은 같은 두 위치를 맞바꿔주면 된다 (예를 들어 0번 위치와 0번 위치). 그러면 이 라운드의 끝에서 수열 S는 정렬되고 아이잔은 멈출 수 있다. 또한 처음부터 수열 S가 정렬되어 있다면 필요한 라운드의 최소 수는 0 이다.</p>
+<p>예제 1</p>
+<ul>
+<li>처음 수열 S = 4, 3, 2, 1, 0</li>
+<li>에르맥은 M = 6라운드를 진행하려 한다.</li>
+<li>에르맥이 바꿀 위치에 대한 정보 X와 Y는 X = 0, 1, 2, 3, 0, 1이며, Y = 1, 2, 3, 4, 1, 2 이다. 다르게 얘기하면 에르맥은 (0, 1), (1,2), (2,3), (3,4), (0, 1) 그리고 (1, 2) 순서대로 위치를 바꿀 계획이다.</li>
+</ul>
+<p>이러한 상황에서 아이잔은 3 라운드 만에 수열 S를 0, 1, 2, 3, 4로 정렬할 수 있다. 아이잔은 (0, 4), (1, 3) 그리고 (3, 4) 순서대로 위치 바꾸기를 하면 된다.</p>
+<p>아래 표는 각 위치 바꾸기마다 수열 S의 내용이 어떻게 바뀌는지 나타내고 있다.</p>
+<table>
+<thead>
+<tr>
+<th>라운드</th>
+<th>사람</th>
+<th>바꿀 두 위치</th>
+<th>수열</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>초기</td>
+<td> </td>
+<td> </td>
+<td>4, 3, 2, 1, 0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>에르맥</td>
+<td>(0, 1)</td>
+<td>3, 4, 2, 1, 0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>아이잔</td>
+<td>(0, 4)</td>
+<td>0, 4, 2, 1, 3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>에르맥</td>
+<td>(1, 2)</td>
+<td>0, 2, 4, 1, 3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>아이잔</td>
+<td>(1, 3)</td>
+<td>0, 1, 4, 2, 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>에르맥</td>
+<td>(2, 3)</td>
+<td>0, 1, 2, 4, 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>아이잔</td>
+<td>(3, 4)</td>
+<td>0, 1, 2, 3, 4</td>
+</tr>
+</tbody>
+</table>
+<p>예제 2</p>
+<ul>
+<li>처음 수열 S = 3, 0, 4, 2, 1</li>
+<li>에르맥은 M = 5라운드를 진행하려 한다.</li>
+<li>에르맥은 (1, 1), (4, 0), (2, 3), (1, 4) 그리고 (0, 4) 순서대로 위치를 바꿀 계획이다.</li>
+</ul>
+<p>이러한 상황에서 아이잔은 3 라운드 만에 수열 S를 정렬할 수 있다. 아이잔은 (1, 4), (4, 2) 그리고 (2, 2) 순서대로 위치 바꾸기를 하면 된다.</p>
+<p>아래 표는 각 위치 바꾸기마다 수열 S의 내용이 어떻게 바뀌는지 나타내고 있다.</p>
+<table>
+<thead>
+<tr>
+<th>라운드</th>
+<th>사람</th>
+<th>바꿀 두 위치</th>
+<th>수열</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>초기</td>
+<td> </td>
+<td> </td>
+<td>3, 0, 4, 2, 1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>에르맥</td>
+<td>(1, 1)</td>
+<td>3, 0, 4, 2, 1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>아이잔</td>
+<td>(1, 4)</td>
+<td>3, 1, 4, 2, 0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>에르맥</td>
+<td>(4, 0)</td>
+<td>0, 1, 4, 2, 3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>아이잔</td>
+<td>(4, 2)</td>
+<td>0, 1, 3, 2, 4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>에르맥</td>
+<td>(2, 3)</td>
+<td>0, 1, 2, 3, 4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>아이잔</td>
+<td>(2, 2)</td>
+<td>0, 1, 2, 3, 4</td>
+</tr>
+</tbody>
+</table>
+<p>수열 S와 정수 M, 그리고 X, Y가 주어진다.</p>
+<p>아이잔이 수열 S를 정렬하기 위해 어떻게 위치를 바꿀지에 대해 계산하자.</p>
+<p>다음 함수 findSwapPairs를 구현해야 한다.</p>
+<ul>
+<li>findSwapPairs(N, S, M, X, Y, P, Q) — 이 함수는 단 한 번 그레이더에 의해 호출된다.
+	<ul>
+<li>N: 수열 S의 크기</li>
+<li>S: 처음 수열 S에 대한 정보를 가지고 있는 정수 배열</li>
+<li>M: 에르맥이 계획한 라운드 수</li>
+<li>X, Y: 크기가 M인 정수 배열들. 0 ≤ i ≤ M-1 인 i에 대해 i번 라운드에서 에르맥은 두 위치 X[i], Y[i]에 있는 수를 맞바꾼다.</li>
+<li>P, Q: 정수 배열들. 아이잔이 바꿀 위치에 대한 정보를 위해 필요한 배열이다. R이 여러분이 구한 정렬하기 위해 필요한 라운드 수라고 하자. 0과 R-1 사이의 i에 대해서 i번 라운드에 아이잔이 고른 맞바꿀 두 위치를 P[i]와 Q[i]에 저장한다. 배열 P와 Q는 이미 크기 M으로 메모리가 잡혀있다.</li>
+<li>이 함수는 위에 정의된 R 값을 리턴해야 한다.</li>
+</ul>
+</li>
+</ul>
+<p>M라운드 혹은 보다 더 일찍 정렬 가능하도록 입력이 주어진다.</p></section>
+<section data-kind="input"><ul>
+<li>1번 줄: N</li>
+<li>2번 줄: S[0] … S[N - 1]</li>
+<li>3번 줄: M</li>
+<li>4 ~ M + 3번 줄: X[i] Y[i]</li>
+</ul></section>
+<section data-kind="output"><p>findSwapPairs가 리턴한 값을 출력한다.</p>
+<p>다음 양식에 따라 출력한다:</p>
+<ul>
+<li>1번 줄: findSwapPairs의 리턴값 R</li>
+<li>2+i번 줄 (0 ≤ i &lt; R): P[i] Q[i]</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+4 3 2 1 0
+6
+0 1
+1 2
+2 3
+3 4
+0 1
+1 2
+</pre>
+<pre data-kind="sample-output">3
+0 4
+1 3
+3 4
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>서브태스크 1 (8점)</h3>
+<ul>
+<li>1 ≤ N ≤ 5</li>
+<li>M = N<sup>2</sup></li>
+<li>X[i] = Y[i] = 0 for all i</li>
+<li>R ≤ M</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>서브태스크 2 (12점)</h3>
+<ul>
+<li>1 ≤ N ≤ 100</li>
+<li>M = 30N</li>
+<li>X[i] = Y[i] = 0 for all i</li>
+<li>R ≤ M</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>서브태스크 3 (16점)</h3>
+<ul>
+<li>1 ≤ N ≤ 100</li>
+<li>M = 30N</li>
+<li>X[i] = 0, Y[i] = 1 for all i</li>
+<li>R ≤ M</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>서브태스크 4 (18점)</h3>
+<ul>
+<li>1 ≤ N ≤ 500</li>
+<li>M = 30N</li>
+<li>R ≤ M</li>
+</ul>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2015 &gt; Day 2 5-1번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Sorting</h1>
+<section data-kind="description"><p>Aizhan has a sequence of N integers S[0], S[1], ..., S[N-1]. The sequence consists of distinct numbers from 0 to N-1. She is trying to sort this sequence in ascending order by swapping some pairs of elements. Her friend Ermek is also going to swap some pairs of elements — not necessarily in a helpful way.</p>
+<p>Ermek and Aizhan are going to modify the sequence in a series of rounds. In each round, first Ermek makes a swap and then Aizhan makes another swap. More precisely, the person making a swap chooses two valid indices and swaps the elements at those indices. Note that the two indices do not have to be distinct. If they are equal, the current person swaps an element with itself, which does not change the sequence.</p>
+<p>Aizhan knows that Ermek does not actually care about sorting the sequence S. She also knows the exact indices Ermek is going to choose. Ermek plans to take part in M rounds of swapping. We number these rounds from 0 to M-1. For each between 0 and M-1 inclusive, Ermek will choose the indices X[i] and Y[i] in round i.</p>
+<p>Aizhan wants to sort the sequence S. Before each round, if Aizhan sees that the sequence is already sorted in ascending order, she will terminate the entire process. Given the original sequence S and the indices Ermek is going to choose, your task is to find a sequence of swaps, which Aizhan can use to sort the sequence S. In addition, in some subtasks you are required to find a sequence of swaps that is as short as possible. You may assume that it is possible to sort the sequence S in M or fewer rounds.</p>
+<p>Note that if Aizhan sees that the sequence S is sorted after Ermek’s swap, she can choose to swap two equal indices (e.g., 0 and 0). As a result the sequence S is also sorted after the entire round, so Aizhan reaches her goal. Also note that if the initialsequence S is already sorted, the minimal number of rounds needed to sort it is 0.</p>
+<p>Example 1</p>
+<p>Suppose that:</p>
+<ul>
+<li>The initialsequence is S = 4, 3, 2, 1, 0.</li>
+<li>Ermek is willing to make M = 6 swaps.</li>
+<li>The sequences and that describe the indices Ermek is going to choose are X = 0, 1, 2, 3, 0, 1 and Y = 1, 2, 3, 4, 1, 2. In other words, the pairs of indices that Ermek plans to choose are (0, 1), (1, 2), (2, 3), (3, 4), (0, 1), and (1, 2).</li>
+</ul>
+<p>In this setting Aizhan can sort the sequence S into the order 0, 1, 2, 3, 4 in three rounds. She can do so by choosing the indices (0, 4), (1, 3), and then (3, 4).</p>
+<p>The following table shows how Ermek and Aizhan modify the sequence.</p>
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Player</th>
+<th>Piar of swapped indices</th>
+<th>Sequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>beginning</td>
+<td> </td>
+<td> </td>
+<td>4, 3, 2, 1, 0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Ermek</td>
+<td>(0, 1)</td>
+<td>3, 4, 2, 1, 0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Aizhan</td>
+<td>(0, 4)</td>
+<td>0, 4, 2, 1, 3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Ermek</td>
+<td>(1, 2)</td>
+<td>0, 2, 4, 1, 3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Aizhan</td>
+<td>(1, 3)</td>
+<td>0, 1, 4, 2, 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ermek</td>
+<td>(2, 3)</td>
+<td>0, 1, 2, 4, 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Aizhan</td>
+<td>(3, 4)</td>
+<td>0, 1, 2, 3, 4</td>
+</tr>
+</tbody>
+</table>
+<p>Example 2</p>
+<p>Suppose that:</p>
+<ul>
+<li>The initialsequence is S = 3, 0, 4, 2, 1.</li>
+<li>Ermek is willing to make M = 5 swaps.</li>
+<li>The pairs of indices that Ermek plans to choose are (1, 1), (4, 0), (2, 3), (1, 4), and (0, 4).</li>
+</ul>
+<p>In this setting Aizhan can sort the sequence Sin three rounds, for example by choosing the pairs of indices (1, 4), (4, 2), and then (2, 2). The following table shows how Ermek and Aizhan modify the sequence.</p>
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Player</th>
+<th>Pair of swapped indices</th>
+<th>Sequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>초기</td>
+<td> </td>
+<td> </td>
+<td>3, 0, 4, 2, 1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Ermek</td>
+<td>(1, 1)</td>
+<td>3, 0, 4, 2, 1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Aizhan</td>
+<td>(1, 4)</td>
+<td>3, 1, 4, 2, 0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Ermek</td>
+<td>(4, 0)</td>
+<td>0, 1, 4, 2, 3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Aizhan</td>
+<td>(4, 2)</td>
+<td>0, 1, 3, 2, 4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ermek</td>
+<td>(2, 3)</td>
+<td>0, 1, 2, 3, 4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Aizhan</td>
+<td>(2, 2)</td>
+<td>0, 1, 2, 3, 4</td>
+</tr>
+</tbody>
+</table>
+<p>You are given the sequence S, the number M, and the sequences of indices X and Y. Compute a sequence of swaps, which Aizhan can use to sort the sequence S.</p>
+<p>You need to implement the function findSwapPairs:</p>
+<ul>
+<li>findSwapPairs(N, S, M, X, Y, P, Q) — This function will be called by the grader exactly once.
+	<ul>
+<li>N: the length of the sequence S.</li>
+<li>S: an array of integers containing the initial sequence S.</li>
+<li>M: the number of swaps Ermek plans to make.</li>
+<li>X, Y: arrays of integers of length M. For 0 ≤ i ≤ M-1, in round i Ermek plans to swap numbers at indices X[i] and Y[i].</li>
+<li>P, Q: arrays of integers. Use these arrays to report one possible sequence of swaps Aizhan can make to sort the sequence S. Denote by R the length of the sequence of swaps that your program has found. For each i between 0 and R-1 inclusive, the indices Aizhan should choose in round i should be stored into P[i] and Q[i]. You may assume that the arrays P and Q have already been allocated to M elements each.</li>
+<li>This function should return the value of R (defined above).</li>
+</ul>
+</li>
+</ul></section>
+<section data-kind="input"><ul>
+<li>line 1: N</li>
+<li>line 2: S[0] … S[N - 1]</li>
+<li>line 3: M</li>
+<li>lines 4, …, M + 3: X[i] Y[i]</li>
+</ul></section>
+<section data-kind="output"><p>The sample grader prints the following output:</p>
+<ul>
+<li>line 1: the return value R of findSwapPairs</li>
+<li>line 2+i, for 0 ≤ i &lt; R: P[i] Q[i]</li>
+</ul></section>
+</section>
+</article>

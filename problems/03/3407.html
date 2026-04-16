@@ -1,0 +1,217 @@
+<article data-problem-id="3407" data-locale="ko">
+<h1 data-kind="title">3407. 맹세</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>위대한 화학자 김선영은 그를 바라보며 굳은 맹세를 했다.</p>
+<blockquote>난 오늘부터 원소 기호로 이루어진 단어만을 말할 것이다.</blockquote>
+<p>선영이는 "I Am CLaRa"를 말할 수 있다. I 는 아이오딘, Am은 아메리슘, C는 탄소, La는 란타넘, Ra는 라듐이다. 또, 선영이는 "InTeRnAtIONAl"도 말할 수 있다. 하지만, "collegiate", "programming", "contest"는 원소 기호로 이루어진 단어가 아니기 때문에 말할 수 없다.</p>
+<p>단어가 주어졌을 때, 선영이가 말할 수 있는 단어 인지 (원소 기호가 연결된 단어) 아닌지를 구하는 프로그램을 작성하시오. (대소문자는 가리지 않는다)</p>
+<p>다음은 이 문제에서 사용하는 원소 주기율표이다.</p>
+<table>
+<tbody>
+<tr>
+<td>H</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>He</td>
+</tr>
+<tr>
+<td>Li</td>
+<td>Be</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>B</td>
+<td>C</td>
+<td>N</td>
+<td>O</td>
+<td>F</td>
+<td>Ne</td>
+</tr>
+<tr>
+<td>Na</td>
+<td>Mg</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>Al</td>
+<td>Si</td>
+<td>P</td>
+<td>S</td>
+<td>Cl</td>
+<td>Ar</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Ca</td>
+<td>Sc</td>
+<td>Ti</td>
+<td>V</td>
+<td>Cr</td>
+<td>Mn</td>
+<td>Fe</td>
+<td>Co</td>
+<td>Ni</td>
+<td>Cu</td>
+<td>Zn</td>
+<td>Ga</td>
+<td>Ge</td>
+<td>As</td>
+<td>Se</td>
+<td>Br</td>
+<td>Kr</td>
+</tr>
+<tr>
+<td>Rb</td>
+<td>Sr</td>
+<td>Y</td>
+<td>Zr</td>
+<td>Nb</td>
+<td>Mo</td>
+<td>Tc</td>
+<td>Ru</td>
+<td>Rh</td>
+<td>Pd</td>
+<td>Ag</td>
+<td>Cd</td>
+<td>In</td>
+<td>Sn</td>
+<td>Sb</td>
+<td>Te</td>
+<td>I</td>
+<td>Xe</td>
+</tr>
+<tr>
+<td>Cs</td>
+<td>Ba</td>
+<td>*</td>
+<td>Hf</td>
+<td>Ta</td>
+<td>W</td>
+<td>Re</td>
+<td>Os</td>
+<td>Ir</td>
+<td>Pt</td>
+<td>Au</td>
+<td>Hg</td>
+<td>Tl</td>
+<td>Pb</td>
+<td>Bi</td>
+<td>Po</td>
+<td>At</td>
+<td>Rn</td>
+</tr>
+<tr>
+<td>Fr</td>
+<td>Ra</td>
+<td>**</td>
+<td>Rf</td>
+<td>Db</td>
+<td>Sg</td>
+<td>Bh</td>
+<td>Hs</td>
+<td>Mt</td>
+<td>Ds</td>
+<td>Rg</td>
+<td>Cn</td>
+<td> </td>
+<td>Fl</td>
+<td> </td>
+<td>Lv</td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td colspan="3">* 란타넘족</td>
+<td>La</td>
+<td>Ce</td>
+<td>Pr</td>
+<td>Nd</td>
+<td>Pm</td>
+<td>Sm</td>
+<td>Eu</td>
+<td>Gd</td>
+<td>Tb</td>
+<td>Dy</td>
+<td>Ho</td>
+<td>Er</td>
+<td>Tm</td>
+<td>Yb</td>
+<td>Lu</td>
+</tr>
+<tr>
+<td colspan="3">** 악티늄족</td>
+<td>Ac</td>
+<td>Th</td>
+<td>Pa</td>
+<td>U</td>
+<td>Np</td>
+<td>Pu</td>
+<td>Am</td>
+<td>Cm</td>
+<td>Bk</td>
+<td>Cf</td>
+<td>Es</td>
+<td>Fm</td>
+<td>Md</td>
+<td>No</td>
+<td>Lr</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T가 주어진다. 다음 T개의 줄에는 알파벳 소문자로만 된 단어가 하나 주어진다. 단어의 길이는 50,000을 넘지 않으며 양수이다.</p></section>
+<section data-kind="output"><p>입력으로 주어진 단어가 선영이가 발음할 수 있는 단어라면 YES를, 아니라면 NO를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+international
+collegiate
+programming
+contest
+</pre>
+<pre data-kind="sample-output">YES
+NO
+NO
+NO
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2012 C번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: eric00513</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Chemist’s vows</h1>
+<section data-kind="description"><p>Chemist Clara swore a solemn vow—from now on, she can only speak atomic element symbols. Of course, this limits her ability to talk. She can say, for example, “I Am CLaRa” (as I is the symbol of iodine, Am is americium, C is carbon and so on). She can also say “InTeRnAtIONAl”, but she has a lot of trouble with “collegiate”, “programming” and “contest”.</p>
+<p>Given a word, determine whether Clara can speak it (i.e. if it is a concatenation of atomic symbols). Without your help, she might as well have taken silence vows!</p>
+<p>You may identify upper- and lowercase letters, as Clara cannot speak uppercase anyway. In case you forgot the elements’ symbols, here is the complete periodic table:</p>
+<p><img alt="" src="./assets/3407/60580508-5dbd-41ae-97f6-8c5e3e79c961.png"/></p></section>
+<section data-kind="input"><p>The ﬁrst line of the input contains the number of test cases T. The descriptions of the test cases follow:</p>
+<p>Each test case is a single lowercase word over the English alphabet. The length of the word is positive and does not exceed 50 000.</p></section>
+<section data-kind="output"><p>Print the answers to the test cases in the order in which they appear in the input. For each test case print a single line containing the word YES if Clara can say the given word, and NO otherwise.</p></section>
+</section>
+</article>

@@ -1,0 +1,45 @@
+<article data-problem-id="21037" data-locale="en">
+<h1 data-kind="title">21037. Polygonal Query</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Let S be a set of points on a 2-dimensional plane. Initially, S is an empty set. Let convexHull(S) be the subset of S, which is the vertices of the convex hull of S without any three collinear points.</p>
+<p>There are <em>Q</em> queries, each of the either following type:</p>
+<ol>
+<li>add(<em>x</em>, <em>y</em>) - Adding a point (<em>x</em>, <em>y</em>) to S. It is guaranteed that no two points share the same xcoordinate or the same y-coordinate.</li>
+<li>findHeavy(<em>x</em><sub>1</sub>, <em>y</em><sub>1</sub>, <em>x</em><sub>2</sub>, <em>y</em><sub>2</sub>) - Point (<em>x</em><sub>1</sub>, <em>y</em><sub>1</sub>) and point (<em>x</em><sub>2</sub>, <em>y</em><sub>2</sub>) are guaranteed to be distinct points in convexHull(S). It is also guaranteed that this query is called when convexHull(S) contains at least three points. Suppose a robot is located at (<em>x</em><sub>1</sub>, <em>y</em><sub>1</sub>) and the robot wants to go to (<em>x</em><sub>2</sub>, <em>y</em><sub>2</sub>). He can only traverse between the edges of the convex hull of S. Let cw be the number of points in convexHull(S) traversed by the robot if the robot moves in clockwise direction, and ccw be the number of points in convexHull(S) traversed by the robot if the robot moves in counter-clockwise direction. If cw ≥ ccw, output "CW", otherwise output "CCW".</li>
+</ol></section>
+<section data-kind="input"><p>The first line contains an integer: <em>Q</em> (1 ≤ <em>Q</em> ≤ 100,000) denoting the number of queries. The next <em>Q</em> following lines, each contains three or five integers.</p>
+<ul>
+<li>If the i-th query is an add(<em>x</em>, <em>y</em>) query, then the i-th line will be: 0 <em>x</em> <em>y</em> (0 ≤ <em>x</em>, <em>y</em> ≤ 1,000,000).</li>
+<li>If the i-th query is a findHeavy(<em>x</em><sub>1</sub>, <em>y</em><sub>1</sub>, <em>x</em><sub>2</sub>, <em>y</em><sub>2</sub>) query, then the i-th line will be: 1 <em>x</em><sub>1</sub> <em>y</em><sub>1</sub> <em>x</em><sub>2</sub> <em>y</em><sub>2</sub> (0 ≤ <em>x</em><sub>1</sub>, <em>y</em><sub>1</sub>, <em>x</em><sub>2</sub>, <em>y</em><sub>2</sub> ≤ 1,000,000).</li>
+</ul></section>
+<section data-kind="output"><p>For each findHeavy(<em>x</em><sub>1</sub>, <em>y</em><sub>1</sub>, <em>x</em><sub>2</sub>, <em>y</em><sub>2</sub>) query, output the answer of the query on its own line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">14
+0 0 2
+0 4 6
+0 5 1
+1 0 2 4 6
+1 4 6 0 2
+0 1 5
+0 6 4
+1 0 2 4 6
+1 0 2 5 1
+0 3 3
+1 0 2 6 4
+0 2 0
+1 0 2 6 4
+1 6 4 0 2
+</pre>
+<pre data-kind="sample-output">CCW
+CW
+CCW
+CW
+CW
+CW
+CW
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Indonesia National Contest &gt; INC 2017 C번</p></section>
+</article>

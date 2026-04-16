@@ -1,0 +1,57 @@
+<article data-problem-id="29903" data-locale="en">
+<h1 data-kind="title">29903. Lottery</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Jack spends a lot of time and money playing the lottery.</p>
+<p>The lottery machine consists of $N$ parallel ramps (as shown on the figure). Each ramp is divided into $M$ sections of equal lengths. Under the ramps are $M$ baskets, each labeled with an integer.</p>
+<p>The drawing works as follows. First some ramp sections from among the $N \cdot M$ are removed. For each section, a $B$-sided die (with the sides numbered $1, \ldots, B$) is rolled and if the result is at most $A$, the section is removed. After that, a ball is released from the top-left corner of the machine, above the topmost ramp. If the ball ends up in a basket, the player's prize is the amount written on the basket.</p>
+<p><img alt="" src="./assets/29903/0647f4d0-dcf0-4360-b7cf-489b45569cfd"/><img alt="" src="./assets/29903/8f2ce988-403e-499c-beb1-9317ffa88583"/></p>
+<p>You try to explain to Jack that in general, he always loses money in such games. To prove your point, you want to compute the expected average value of the prize of this game.</p>
+<p>It can be shown that the expected value can be expressed as $\frac{p}{q}$ where $p$ and $q$ are integers and $\frac{p}{q}$ is an irreducible fraction. Compute the value $pr \bmod (10^9 + 7)$ where $r$ is such an integer that $qr \bmod (10^9 + 7) = 1$.</p></section>
+<section data-kind="input"><p>The first line contains space-separated integers $N$ and $M$ ($2 \le N, M \le 5 \cdot 10^5$), the dimensions of the lottery machine. The second line contains space-separated integers $A$ and $B$ ($0 \le A \le B &lt; 10^9 + 7$, $B \ne 0$), the parameters of the die rolls.</p>
+<p>The third line contains $M$ space-separated integers $C_1, C_2, \ldots, C_M$ ($0 \le C_i \le 10^9$ for each $i$), the values of the baskets from left to right.</p></section>
+<section data-kind="output"><p>Output a single integer: the expected value of Jack's prize, in the format described above.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 2
+1 2
+10 100
+</pre>
+<pre data-kind="sample-output">500000031
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 4
+2 5
+1 2 3 4
+</pre>
+<pre data-kind="sample-output">483520005
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 3
+0 1
+1 2 3
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3 3
+1 1
+1 2 3
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">8 6
+17536540 365964399
+49 8 28 51 32 24
+</pre>
+<pre data-kind="sample-output">214402328
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>To format your output in this task, you need to compute $r$ such that $qr \equiv 1 \pmod{K}$ (in our case, $K = 10^9 + 7$). This number is called the <em>inverse of $q$ modulo $K$</em>; it can be shown that if $q \not\equiv 0 \pmod{K}$ and $K$ is prime, then $r$ can be computed as $r = q^{K - 2} \bmod K$.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2020-21 &gt; Final Round 4번</p></section>
+</article>

@@ -1,0 +1,89 @@
+<article data-problem-id="5923" data-locale="ko">
+<h1 data-kind="title">5923. 바이너리 스도쿠</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>바이너리 스도쿠 게임은 스도쿠의 변형 게임이다. 스도쿠와 비슷하게, 9*9칸으로 이루어져 있고, 이 칸은 각각 3*3 크기의 작은 칸으로 나누어져 있다. 스도쿠와 다른 점은 바이너리 스도쿠에서는 오직 0과 1만 이용해서 스도쿠 퍼즐을 푼다는 점이다.</p>
+<pre>
+000 000 000
+001 000 100
+000 000 000
+
+000 110 000
+000 111 000
+000 000 000
+
+000 000 000
+000 000 000
+000 000 000</pre>
+<p>바이너리 스도쿠의 목표는 최대한 적은 비트를 토글시켜서 각각의 행과 열, 그리고 3*3크기의 구간에 포함된 1의 개수가 짝수개가 되게 하는 것이다.</p>
+<p>위의 예제는 3번 만에 퍼즐을 풀 수 있다.</p>
+<pre>
+000 000 000
+001 000 100
+001 000 100
+
+000 110 000
+000 110 000
+000 000 000
+
+000 000 000
+000 000 000
+000 000 000</pre>
+<p>바이너리 스도쿠 퍼즐의 초기 상태가 주어졌을 때, 이 퍼즐을 풀기 위해 필요한 최소 토글의 수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄부터 아홉 번째 줄 까지 바이너리 스도쿠의 초기 상태가 주어진다.</p></section>
+<section data-kind="output"><p>바이너리 스도쿠를 풀기 위해 필요한 최소 토글의 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">000000000
+001000100
+000000000
+000110000
+000111000
+000000000
+000000000
+000000000
+000000000
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>토글이란 0-&gt;1, 1-&gt;0으로 바꾸는 연산이다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2011-2012 Season &gt; USACO November 2011 Contest &gt; Gold 2번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: cheetose</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Binary Sudoku</h1>
+<section data-kind="description"><p>Farmer John's cows like to play an interesting variant of the popular game of "Sudoku".  Their version involves a 9 x 9 grid of 3 x 3 subgrids, just like regular Sudoku.  The cows' version, however, uses only binary digits:</p>
+<pre>
+000 000 000
+001 000 100
+000 000 000
+
+000 110 000
+000 111 000
+000 000 000
+
+000 000 000
+000 000 000
+000 000 000
+</pre>
+<p>The goal of binary Sudoku is to toggle as few bits as possible so that each of the nine rows, each of the nine columns, and each of the nine 3 x 3 subgrids has even parity (i.e., contains an even number of 1s).  For the example above, a set of 3 toggles gives a valid solution:</p>
+<pre>
+000 000 000
+001 000 100
+001 000 100
+
+000 110 000
+000 110 000
+000 000 000
+
+000 000 000
+000 000 000
+000 000 000
+</pre>
+<p>Given the initial state of a binary Sudoku board, please help the cows determine the minimum number of toggles required to solve it.</p></section>
+<section data-kind="input"><p>* Lines 1..9: Each line contains a 9-digit binary string corresponding to one row of the initial game board.</p>
+<p> </p></section>
+<section data-kind="output"><p>* Line 1: The minimum number of toggles required to make every row, column, and subgrid have even parity.</p></section>
+<section data-kind="hint"><p>Three toggles suffice to solve the puzzle.</p>
+<p> </p></section>
+</section>
+</article>

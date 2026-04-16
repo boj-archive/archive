@@ -1,0 +1,53 @@
+<article data-problem-id="25950" data-locale="en">
+<h1 data-kind="title">25950. Longest Shortest Paths</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Consider $n$ axis-aligned rectangles and two vertical segments $S$ and $T$ in the plane. We assume that all corners of the rectangles and segments are in integer coordinates. We also assume that the rectangles and segments are disjoint each other, that is, no two of them intersect each other and no two of them share a boundary point. For a point $p$ in $S$ and a point $q$ in $T$, a <em>path</em> between $p$ and $q$ is a chain consisting of horizontal or vertical segments that connects $p$ and $q$ and does not intersect the interiors of the rectangles. The length of a path is the sum of the lengths of segments in the path. Thus, a shortest path between $p$ and $q$ is one whose length is the smallest among all paths between $p$ and $q$.</p>
+<p>For every pair of a point in $S$ and a point in $T$, there is a shortest path between them. Let $d(p, q)$ denote the length of a shortest path between a point $p$ in $S$ and a point $q$ in $T$. Our goal is to compute the length of the longest path among all shortest paths connecting a point in $S$ and a point in $T$, that is, $\displaystyle\max_{p ∈ S}\max_{q ∈ T}d(p,q)$.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/25950/f38223bd-aa7f-4db7-98ce-2d3973948282"/></td>
+<td><img alt="" src="./assets/25950/4b08760f-f383-488c-a79e-4c9eb4d2674e"/></td>
+</tr>
+<tr>
+<td>(a)</td>
+<td>(b)</td>
+</tr>
+</tbody>
+</table>
+<p>For example, consider the figures above. Figure (a) shows two vertical segments $S$ and $T$, and no rectangle in the plane. Every shortest path between a point in $S$ and a point in $T$ has length at most $9$. Since $d(s, t) = 9$, we have $\displaystyle\max_{p ∈ S}\max_{q ∈ T}d(p,q) = d(s, t) = 9$ for this example.</p>
+<p>Figure (b) shows an axis-aligned rectangle $A$ and two vertical segments $S$ and $T$ in the plane. There are two shortest paths between a point $s$ in $S$ and a point $t$ in $T$, one in red color and one in blue color. Then $d(s, t) = 11$. Observe that every shortest path between a point in $S$ and a point in $T$ has length smaller than or equal to $11$. Thus, we have $\displaystyle\max_{p ∈ S}\max_{q ∈ T}d(p,q) = d(s, t) = 11$ for this example.</p>
+<p>Given $n$ axis-aligned rectangles and two vertical segments $S$ and $T$ that do not intersect each other, write a program to compute the length of the longest path among all shortest paths connecting a point in $S$ and a point in $T$.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input starts with a line containing six integers. The first three integers represent the $x$-coordinate and the two $y$-coordinates of the endpoints of the vertical segment $S$, and the last three integers represent the $x$-coordinate and the two $y$-coordinates of the endpoints of the vertical segment $T$.</p>
+<p>The next line contains an integer $n$ ($0 ≤ n ≤ 5\,000$), where $n$ is the number of axis-aligned rectangles. The rectangles are numbered from $1$ to $n$. In the following $n$ lines, the $i$-th line contains four nonnegative integers. The first two integers represent the $x$-coordinate and $y$-coordinate of the top-left corner of the rectangle $i$, and the last two integers represent the $x$-coordinate and $y$-coordinate of the bottom-right corner of the rectangle $i$.</p>
+<p>All the coordinate values of endpoints of $S$ and $T$, and two corners of the rectangles are nonnegative integers no more than $10^8$.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line. The line should contain the length of the longest path among all shortest paths between a point a point in $S$ and a point in $T$.</p>
+<p>Sample input 1 corresponds to the case of Figure (a), and sample input 2 corresponds to the case of Figure (b).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">0 0 6 5 2 4
+0
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">0 0 6 5 2 4
+1
+2 6 3 0
+</pre>
+<pre data-kind="sample-output">11
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">0 10 30 5 10 30
+2
+2 50 3 12
+2 11 3 0
+</pre>
+<pre data-kind="sample-output">41
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Seoul Nationalwide Internet Competition 2022 H번</p></section>
+</article>

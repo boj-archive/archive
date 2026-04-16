@@ -1,0 +1,104 @@
+<article data-problem-id="9451" data-locale="en">
+<h1 data-kind="title">9451. Intellectual Property</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Erast Kopi is famous Sudoku puzzle designer. Resounding success of his puzzle compilations caused a number of imitations and plagiarisms. Prior to sending a lawsuit he decided to get more evidence.</p>
+<p>Sudoku puzzle is a table 9 × 9, divided into 3 × 3 subtables of 3 × 3 cells each. Each cell may contain a digit from 1 to 9. The task is to fill empty cells with digits in a way that each row, each column and each of the 9 subtables 3 × 3 contains each digit from 1 to 9 exactly once.</p>
+<p>Kopi has a database of Sudoku puzzles and he wants to check if it contains similar puzzles. The puzzle P is similar to the puzzle Q, if it is possible to transform the puzzle P into the puzzle Q using a sequence of the following operations:</p>
+<ul>
+<li>choose two digits x and y and replace all digits x with y and vice versa;</li>
+<li>swap two triples of rows: (1, 2, 3), (4, 5, 6), (7, 8, 9);</li>
+<li>swap two rows in one triple of rows;</li>
+<li>swap two triples of columns: (1, 2, 3), (4, 5, 6), (7, 8, 9);</li>
+<li>swap two columns in one triple of columns;</li>
+<li>flip along top-left — bottom-right axis. After this operation columns become rows and vice versa.</li>
+</ul>
+<p><img alt="" src="./assets/9451/877fb0e1-b23c-432e-99c8-7c636131f6dc.png"/></p>
+<p>Help Kopi to find similar puzzles in his database.</p></section>
+<section data-kind="input"><p>The first line of the input contains single integer n — the number of puzzles in the database (1 ≤ n ≤ 20).</p>
+<p>The rest of the input contains description of n puzzles: P1, P2, . . . , Pn. Each puzzle is described by nine lines that contain nine characters each. Each character is either a digit from 1 to 9, or a dot (‘.’) denoting an empty cell. An empty line separates consecutive puzzles in the database.</p>
+<p>There are no spaces in the input file.</p>
+<p>The puzzles are not guaranteed to be solvable.</p></section>
+<section data-kind="output"><p>Check if the puzzle P1 is similar to puzzles P2, P3, . . . , Pn (in this order), than check if the puzzle P2 is similar to puzzles P3, P4, . . . , Pn (in this order) and so on.</p>
+<p>If the puzzle Pi is similar to the puzzle Pj (1 ≤ i &lt; j ≤ n) output “Yes”, otherwise output “No”. If the answer is positive, the next line should contain an integer qij — the number of operations required to transform the puzzle Pi to the puzzle Pj . The number of operations is not required to be minimal, however it must not exceed 1000. In the following qij lines write the operations that transform the puzzle Pi to the puzzle Pj , one per line.</p>
+<p>Operations are encoded in the following way:</p>
+<ul>
+<li>“D x y” for swapping digits x and y;</li>
+<li>“R a b” for swapping triples of rows (3a − 2, 3a − 1, 3a) and (3b − 2, 3b − 1, 3b);</li>
+<li>“r a b” for swapping rows a and b, rows must belong to same triple of rows;</li>
+<li>“C a b” for swapping triples of columns (3a − 2, 3a − 1, 3a) and (3b − 2, 3b − 1, 3b);</li>
+<li>“c a b” for swapping columns a and b, columns must belong to same triple of columns;</li>
+<li>“F” for flipping along top-left — bottom-right axis.</li>
+</ul>
+<p>The columns are numbered from left to right and the rows are numbered from top to bottom as they are given in the input file, starting from one.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+.....1...
+1........
+.2.....8.
+.........
+8....9...
+.........
+....7....
+...2...1.
+2...4....
+
+....2....
+...7.4...
+8.......9
+.8...2..1
+..2......
+.........
+.........
+..1.8....
+.........
+
+1........
+.........
+.........
+.........
+.........
+.........
+.........
+.........
+.........
+
+.....1...
+1........
+.2.....8.
+.........
+8....9...
+.........
+....7....
+...2...1.
+2...4....
+</pre>
+<pre data-kind="sample-output">Yes
+7
+C 1 2
+D 5 3
+F
+r 7 9
+c 6 5
+C 2 3
+D 1 8
+No
+Yes
+0
+No
+Yes
+8
+R 1 2
+C 2 3
+c 4 5
+F
+r 5 6
+c 7 9
+D 1 8
+D 3 5
+No
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2013 I번</p></section>
+</article>

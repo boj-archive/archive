@@ -1,0 +1,72 @@
+<article data-problem-id="4536" data-locale="en">
+<h1 data-kind="title">4536. Schottkey 7th Path</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>With a typical operating system, a filesystem consists of a number of directories, in which reside files. These files generally have a canonical location, known as the absolute path (such as /usr/games/bin/kobodl), which can be used to refer to the file no matter where the user is on a system.</p>
+<p>Most operating system environments allow you to refer to files in other directories without having to be so explicit about their locations, however. This is often stored in a variable called PATH, and is an ordered list of locations (always absolute paths in this problem) to search for a given name. We will call these search paths.</p>
+<p>In the brand-new crash shell, paths are handled somewhat differently. Users still provide an ordered list of locations that they wish to search for files (their search paths); when a particular filename is requested, however, crash tries to be even more helpful than usual. The process it follows is as follows:</p>
+<ul>
+<li>If there is an exact match for the filename, it is returned. Exact matches in locations earlier in the list are preferred. (There are no duplicate filenames in a single location.)</li>
+<li>If there are no exact matches, a filename that has a single extra character is returned. That character may be at any point in the filename, but the order of the non-extra characters must be identical to the requested filename. As before, matches in locations earlier in the list are preferred; if there are multiple matches in the highest-ranked location, all such matches in that location are returned.</li>
+<li>If there are no exact matches or one-extra-character matches, files that have two extra characters are looked for. The same rules of precedence and multiple matches apply as for the one-extra-character case.</li>
+<li>If no files meet the three criteria above, no filenames are returned. Two characters is considered the limit of "permissiveness" for the crash shell.</li>
+</ul>
+<p>So, for example, given the two files bang and tang, they are both one character away from the filename ang and two from ag. (All characters in this problem will be lowercase.) In the sample data below, both cat and rat are one character away from at.</p>
+<p>Given a complete list of locations and files in those locations on a system, a set of users each with their own ordered lists of search paths, and a set of files that they wish to search for, what filenames would crash return?</p>
+<p>For the purposes of simplification, all locations will be described by a single alphabetic string, as will filenames and usernames. Real operating system paths often have many components separated by characters such as slashes, but this problem does not. Also note that users may accidentally refer to nonexistent locations in their search paths; these (obviously) contain no files.</p></section>
+<section data-kind="input"><p>All alphabetic strings in the input will have at least one and at most 20 characters, and will contain no special characters such as slashes or spaces; all letters will be lowercase.</p>
+<p>Input to this problem will begin with a line containing a single integer N (1 ≤ N ≤ 100) indicating the number of data sets. Each data set consists of the following components:</p>
+<ul>
+<li>A line containing a single integer F (1 ≤ F ≤ 100) indicating the number of files on the system;</li>
+<li>A series of F lines representing the files on the system, in the format "location filename", where location and filename are both alphabetic strings;</li>
+<li>A line containing a single integer U (1 ≤ U ≤ 10) indicating the number of users on the system;</li>
+<li>A series of U stanzas representing the users. Each stanza consists of the following components:
+	<ul>
+<li>A line containing a single alphabetic string which is the user'susername;</li>
+<li>A line containing a single integer L (1 ≤ L ≤ 10) representing the number of locations in the user's search path; and</li>
+<li>A series of L lines containing a single alphabetic string apiece listing the locations in the user's search path. The first one is the highest priority, the second (if present) is the second-highest priority, and so on.</li>
+</ul>
+</li>
+<li>A line containing a single integer S (1 ≤ S ≤ 200) indicating the number of file searches to run;</li>
+<li>A series of S lines representing the searches, in the format "username filename", where username is an alphabetic string that matches one of the users defined in the data set, and filename is an alphabetic string that represents the requested filename.</li>
+</ul></section>
+<section data-kind="output"><p>For each data set in the input, output the heading "DATA SET #k" where k is 1 for the first data set, 2 for the second, etc. Then for each of the S searches in the data set (and in the same order as read from the input) do the following:</p>
+<ul>
+<li>Print the line "username REQUESTED filename" where filename is the file requested by username.</li>
+<li>For each file (if any) that matches this search, print the line "FOUND filename IN location" where filename is the file that matched the user's request and that was found in location. The list of matching files must be sorted in alphabetical order by filename.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+4
+food oat
+food goat
+animal rat
+animal cat
+2
+bob
+2
+food
+animal
+bill
+1
+animal
+4
+bob at
+bob cat
+bill goat
+bill at
+</pre>
+<pre data-kind="sample-output">DATA SET #1
+bob REQUESTED at
+FOUND oat IN food
+bob REQUESTED cat
+FOUND cat IN animal
+bill REQUESTED goat
+bill REQUESTED at
+FOUND cat IN animal
+FOUND rat IN animal
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2007 South Central USA  Regional Programming Contest 7번</p></section>
+</article>

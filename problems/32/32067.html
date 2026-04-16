@@ -1,0 +1,54 @@
+<article data-problem-id="32067" data-locale="en">
+<h1 data-kind="title">32067. Game Show</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are hosting a game show. In your game show, there is a circular disk divided into $N$ regions, numbered from $1$ to $N$ in clockwise order. For each region $i$ ($1 ≤ i ≤ N - 1$), region $i + 1$ is located to the next of region $i$, and region $1$ is located to the next of region $N$.</p>
+<p>There are $Q$ independent rounds. In each round, the player starts from region $S$ and the target is at region $T$. For each $i$ such that $1 ≤ i ≤ N$, the player can move from region $i$ to region $i + 1$ (or to region $1$ if $i = N$) with a penalty of $A_i$. Similarly, the player can move from region $i + 1$ (or from region $1$ if $i = N$) to region $i$ with a penalty of $B_i$. Note that the penalty can be negative.</p>
+<p>The goal of each round is to find the minimum total penalty required to reach the target. However, you noticed that it is possible for the player to abuse the game to reach the target with a penalty of $-∞$. Such round is called <em>flawed</em>.</p>
+<p>For each round, determine if the round is flawed or not. If the round is not flawed, determine the minimum penalty to reach the target.</p></section>
+<section data-kind="input"><p>Input begins with two integers $N$ $Q$ ($3 ≤ N ≤ 200\, 000$; $1 ≤ Q ≤ 200\, 000$) representing the number of regions and the number of rounds, respectively.</p>
+<p>The next line contains $N$ integers $A_i$ ($-10^9 ≤ A_i ≤ 10^9$) representing the penalty to move from region $i$ to region $i + 1$, or to region $1$ if $i = N$. The next line contains $N$ integers $B_i$ ($-10^9 ≤ B_i ≤ 10^9$) representing the penalty to move from region $i + 1$, or from region $1$ if $i = N$, to region $i$.</p>
+<p>Each of the next $Q$ lines contains two integers $S$ $T$ ($1 ≤ S, T ≤ N$) representing the start region and target region of each round, respectively.</p></section>
+<section data-kind="output"><p>For each round, if the round is flawed, then output <code>flawed</code> in a single line. Otherwise, output an integer in a single line, representing the minimum penalty to reach the target.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 4
+2 3 -4 3
+1 2 7 -1
+1 3
+3 1
+1 4
+1 1
+</pre>
+<pre data-kind="sample-output">5
+-1
+-1
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 3
+1 2 -3 4
+4 -3 2 1
+1 1
+2 4
+3 1
+</pre>
+<pre data-kind="sample-output">flawed
+flawed
+flawed
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 2
+-6 8 -3 5 -9 4
+9 -2 8 -4 12 -1
+2 6
+3 3
+</pre>
+<pre data-kind="sample-output">flawed
+flawed
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Jakarta &gt; The 2022 ICPC Asia Jakarta Regional Contest M번</p><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Jakarta &gt; The 2023 ICPC Asia Jakarta Regional Contest Practice Session PB번</p></section>
+</article>

@@ -1,0 +1,83 @@
+<article data-problem-id="26119" data-locale="en">
+<h1 data-kind="title">26119. Superpiece</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are given an infinite chessboard. In this task, a chessboard is an infinite two-dimensional grid of squares, where each square is indexed by a pair of integers (r, c), denoting the row and the column respectively. The only piece currently present on the chessboard is the superpiece. You are given a list of valid moves of your superpiece, which will be specified as a non-empty string containing a subset of the characters in "QRBNKP". In each turn, the superpiece can move as one of the given chess pieces. The superpiece is initially positioned at square (a, b). Calculate the minimum number of moves needed to reach the square (c, d).</p>
+<p>The subset of the chess rules applicable for this problem are given below.</p>
+<p>There are six types of pieces: queen, rook, bishop, knight, king and pawn. They move the following way:</p>
+<ul>
+<li>The Queen (denoted by 'Q') can move to any square in the same row, column or diagonal as the square it is currently in. Formally, for any integer k ≠ 0, a queen can move from (a, b) to (a, b + k), (a + k, b), (a + k, b + k) and (a + k, b − k).</li>
+</ul>
+<p><img alt="" src="./assets/26119/7e4e1535-2e62-45ab-bd5b-7ea0f2128d7e"/></p>
+<ul>
+<li>The Rook (denoted by 'R') can move to any square in the same row or in the same column as the square it is currently in. Formally, for any integer k ≠ 0, a rook can move from (a, b) to (a + k, b) and (a, b + k).</li>
+</ul>
+<p><img alt="" src="./assets/26119/e7cf02ab-cb7f-424f-b045-4342ff0191bc"/></p>
+<ul>
+<li>The Bishop (denoted by 'B') can move to any square in the same diagonal as the square it is currently in. Formally, for any integer k ≠ 0, a bishop can move from (a, b) to (a + k, b + k), and (a + k, b − k).</li>
+</ul>
+<p><img alt="" src="./assets/26119/91a76207-7796-4cbd-a4db-2d205d459e92"/></p>
+<ul>
+<li>The kNight (denoted by 'N') can move in the shape of an 'L': that is, it first moves two squares in a particular direction followed by a move of one sqaure in an perpendicular direction. Formally, a knight can move from (a, b) to (a + 1, b + 2), (a + 1, b − 2), (a + 2, b + 1), (a + 2, b − 1), (a − 2, b + 1), (a − 2, b − 1) (a − 1, b + 2) and (a − 1, b − 2).</li>
+</ul>
+<p><img alt="" src="./assets/26119/76b2a5c4-c5ee-48de-83d5-62c22b875ef1"/></p>
+<ul>
+<li>The King (denoted by 'K') can move to any of the eight squares directly adjacent to the current square. Formally, a king can move from (a, b) to (a, b + 1), (a, b − 1), (a + 1, b), (a − 1, b), (a + 1, b + 1), (a + 1, b − 1), (a − 1, b + 1) and (a − 1, b − 1).</li>
+</ul>
+<p><img alt="" src="./assets/26119/fa99ded7-92f7-4b8b-9b6c-463f6548414f"/></p>
+<ul>
+<li>The Pawn (denoted by 'P') can move exactly one square up. Formally, a pawn can move from (a, b) to (a + 1, b).</li>
+</ul>
+<p><img alt="" src="./assets/26119/771a1ee9-a005-4013-b5ee-bdb39ab2f0a3"/></p>
+<p>Note that the other rules or moves that you might know about chess do not apply in this problem; please only use the ones listed above.</p>
+<p>Also, note that while the symbol denoting the chess piece is often the first letter of its name in English, it is the second letter for the "kNight" (to avoid confusion with the "King").</p></section>
+<section data-kind="input"><p>The first line of the input contains an integer q, representing the number of queries your program will be tested on. Each two of the following lines describe a query:</p>
+<ul>
+<li>The first line of a query contains a non-empty string specifying the set of chess pieces the superpiece can move as. This string contains a subset of the characters in the uppercase string "QRBNKP", with the contained characters appearing in the same order. In other words, it is in the form of a sub-sequence of "QRBNKP".</li>
+<li>The second line of a query contains four space-separated integers a, b, c, d - the original and the target position of the superpiece. It is guaranteed that (a, b) ≠ (c, d), that is, the original position is different from the target.</li>
+</ul></section>
+<section data-kind="output"><p>For each of the q queries, output a single line containing an integer m representing the minimum number of moves the superpiece needs to reach the target from its original position for that query. If it is not possible to reach the target from the original position for a query, output −1 instead.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ q ≤ 1000</li>
+<li>-10<sup>8</sup> ≤ a, b, c, d ≤ 10<sup>8</sup> for each query.</li>
+<li>The chess board is infinite in all directions.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+NKP
+3 3 5 1
+NKP
+2 6 5 3
+</pre>
+<pre data-kind="sample-output">2
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+B
+2 8 3 6
+B
+2 8 5 5
+</pre>
+<pre data-kind="sample-output">-1
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2
+Q
+3 3 4 5
+QR
+4 1 1 4
+</pre>
+<pre data-kind="sample-output">2
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2022 &gt; Day 2 B번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,64 @@
+<article data-problem-id="19618" data-locale="ko">
+<h1 data-kind="title">19618. 벽 칠하기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1.5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>성렬이는 자기가 사는 집의 벽을 칠한지 한참 되었기 때문에 다시 칠하려고 한다. 벽은 <em>N</em>개의 구간으로 되어 있는데, 0부터 <em>N</em> − 1까지 번호가 매겨져 있다. 이 문제에서, <em>K</em> 가지 다른 색깔이 있고 이 색을 각각 0 이상 <em>K</em> − 1 이하인 정수로 표현하자 (예를 들면, 붉은 색은 0, 파란 색은 1, 등등 같은 식으로) 성렬이는 벽의 <em>i</em> 번째 구간을 색깔 <em>C</em>[<em>i</em>]로 칠하려고 한다.</p>
+<p>성렬이는 벽 칠해주는 회사에 이 일을 맡기기로 했는데, 이 회사에는 <em>M</em> 명의 일꾼이 있고 각 일꾼은 0 부터 <em>M</em> − 1 까지 번호가 매겨져 있다. 불행히도, 일꾼들은 자기가 좋아하는 색만 칠하려고 한다. 구체적으로는, <em>j</em> 번 일꾼은 <em>A</em>[<em>j</em>] 개의 색을 좋아하고, 색 <em>B</em>[<em>j</em>][0], 색 <em>B</em>[<em>j</em>][1], …, 색 <em>B</em>[<em>j</em>][<em>A</em>[<em>j</em>] − 1] 중 하나로만 구간을 칠한다.</p>
+<p>성렬이는 벽 칠해주는 회사에 여러 번 지령을 보낼 수 있다. 성렬이가 회사에 보내는 지령 하나는 두 파라미터 <em>x</em>와 <em>y</em>로 이루어지는데, 0 ≤ <em>x</em> &lt; <em>M</em>이고 0 ≤ <em>y</em> ≤ <em>N</em> − <em>M</em>이다. 모든 0 ≤ <em>l</em> &lt; <em>M</em>에 대해서 회사는 ((<em>x</em> + <em>l</em>) mod <em>M</em>)번 일꾼 에게 (<em>y</em> + <em>l</em>) 번째 구간을 칠하게 시킨다. 만약 어떤 <em>l</em> 값에서 ((<em>x</em> + <em>l</em>) mod <em>M</em>)번 일꾼이 색 <em>C</em>[<em>y</em> + <em>l</em>]을 좋아하지 않는 경우가 있다면, 이 지령은 무효가 된다.</p>
+<p>성렬이는 지령 하나를 보낼 때마다 돈을 내야 하기 때문에, 가능하다면 벽의 모든 구간을 원하는 색깔로 칠하는 명령의 최소 횟수, 또는 원하는 색깔로 벽을 칠할 수 없다는 것을 알고 싶다. 동일한 구간을 여러번 칠할 수 있지만, 항상 원하는 색깔로 칠해야 한다.</p></section>
+<section data-kind="constraint"><p>For 0 ≤ <em>k</em> &lt; <em>K</em>, let <em>f</em>(<em>k</em>) be the number of <em>j</em> such that the <em>j</em>-th contractor likes colour <em>k</em>. For example, if <em>f</em>(1) = 2, then there are two contractors who like the colour 1.</p>
+<ul>
+<li>1 ≤ <em>N</em> ≤ 100000.</li>
+<li>1 ≤ <em>M</em> ≤ min(<em>N</em>, 50000).</li>
+<li>1 ≤ <em>K</em> ≤ 100000.</li>
+<li>0 ≤ <em>C</em>[<em>i</em>] &lt; <em>K</em>.</li>
+<li>1 ≤ <em>A</em>[<em>j</em>] ≤ <em>K</em>.</li>
+<li>0 ≤ <em>B</em>[<em>j</em>][0] &lt; <em>B</em>[<em>j</em>][1] &lt; … &lt; <em>B</em>[<em>j</em>][<em>A</em>[<em>j</em>] − 1] &lt; K.</li>
+<li>Sum of <em>f</em>(<em>k</em>)<sup>2</sup> ≤ 400000.</li>
+</ul></section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (12 Points)</h3>
+<ul>
+<li><em>f</em>(<em>k</em>) ≤ 1.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (15 Points)</h3>
+<ul>
+<li><em>N</em> ≤ 500.</li>
+<li><em>M</em> ≤ min(<em>N</em>, 200).</li>
+<li>Sum of <em>f</em>(<em>k</em>)<sup>2</sup> ≤ 1000.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3 (13 Points)</h3>
+<ul>
+<li><em>N</em> ≤ 500.</li>
+<li><em>M</em> ≤ min(<em>N</em>, 200).</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>Subtask 4 (23 Points)</h3>
+<ul>
+<li><em>N</em> ≤ 20000.</li>
+<li><em>M</em> ≤ min(<em>N</em>, 2000).</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="5">
+<h3>Subtask 5 (37 Points)</h3>
+<ul>
+<li>No additional constraints.</li>
+</ul>
+</section>
+<section data-kind="attachment"><p>The public grader, sample cases, and skeleton files for this problem is available here.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2020 A번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Painting Walls</h1>
+<section data-kind="description"><p>It has been a while since the last time Pak Dengklek painted the wall on his house, so he wants to repaint it. The wall consists of <em>N</em> segments, numbered from 0 to <em>N</em> − 1. For this problem, we assume that there are <em>K</em> different colours, represented by an integer from 0 to <em>K</em> − 1 (e.g., red is represented by 0, blue is represented by 1, and so on). Pak Dengklek wants to paint the <em>i</em>-th segment of his wall using the colour <em>C</em>[<em>i</em>].</p>
+<p>To paint the wall, Pak Dengklek hires a contractor company with <em>M</em> contractors, numbered from 0 to <em>M</em> - 1. Unfortunately for Pak Dengklek, contractors are only willing to paint the colours that they like. Specifically, the <em>j</em>-th contractor only likes <em>A</em>[<em>j</em>] colours and only wants to paint a segment to be coloured with either of the following colour: colour <em>B</em>[<em>j</em>][0], colour <em>B[j</em>][1], …, or colour <em>B</em>[j][<em>A</em>[<em>j</em>] - 1].</p>
+<p>Pak Dengklek can give several instructions to the contractor company. In a single instruction, Pak Dengklek will give two parameters <em>x</em> and <em>y</em>, where 0 ≤ <em>x</em> &lt; <em>M</em> and 0 ≤ <em>y</em> ≤ <em>N</em> − <em>M</em>. The contractor company will instruct the ((<em>x</em> + <em>l</em>) mod <em>M</em>)-th contractor to paint the (<em>y</em> + <em>l</em>)-th segment, for 0 ≤ <em>l</em> &lt; <em>M</em>. If there exists a value of <em>l</em> such that the ((<em>x</em> + <em>l</em>) mod <em>M</em>)-th does not like colour <em>C</em>[<em>y</em> + <em>l</em>], then the instruction is invalid.</p>
+<p>Pak Dengklek has to pay for each instruction he gives, thus he would like to know the minimum number of instructions he has to give to paint all segments with their intended colour or identify if it is impossible to do so. The same segment can be painted multiple times, but it must always be painted with its intended colour.</p></section>
+</section>
+</article>

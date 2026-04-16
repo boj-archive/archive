@@ -1,0 +1,49 @@
+<article data-problem-id="3650" data-locale="ko">
+<h1 data-kind="title">3650. 암호 해독</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이와 선영이는 메시지를 자주 주고 받는다. 하지만, 그들은 다른 사람이 자신이 작성한 메시지를 읽는 것을 매우 싫어한다. 정인이는 이 두 사람이 서로 보내는 메시지에 큰 관심을 가지고 있고, 메시지를 가로채고 있다. 하지만, 상근이와 선영이는 메시지를 암호화 하기 때문에 정인이는 메시지를 읽을 수 없다. 정인이가 가로채는 메시지는 암호화된 메시지(암호문)이다.</p>
+<p>최근에 정인이는 우연히 메시지 원본(평문)을 얻었다. 정인이는 다른 메시지도 해독하기 위해서 암호키를 찾기로 했다.</p>
+<p>상근이와 선영이는 메시지를 k개의 글자씩 블록으로 나눈 다음에 각 블록에 들어있는 글자의 순서를 바꾸는 것이다. 순서를 바꾸는 방법은 총 k!가지가 있으며, 이 중 한 순열을 골라서 모든 블록에 동일하게 적용한다. 이때 사용한 순열을 암호키라고 한다. 아래 그림은 secret을 암호키 (514362)를 이용해서 암호화한 것이고, 블록의 크기는 6이다.</p>
+<p><img alt="" src="./assets/3650/e96c0856-81a9-4245-be8f-1ec8df8027af.png"/></p>
+<p>정인이는 블록의 크기도 알고 있다. 또, 평문과 암호문의 길이는 같고, 길이는 항상 k로 나누어 떨어진다. 또, 모든 블록은 같은 암호키를 이용해서 암호화 한다.</p>
+<p>평문 M과 암호문 C, 그리고 블록의 크기 k가 주어졌을 때, M을 C로 암호화하는 암호키의 수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 세 줄로 이루어져 있고, 블록의 크기 k, 평문 M, 암호문 C가 한 줄에 하나씩 주어진다. k는 1보다 큰 양의 정수이고, M과 C는 알파벳 소문자로만 이루어져 있으며, 길이는 최대 100이다. M과 C의 길이는 같고, M의 길이는 k의 배수이다. </p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 가능한 암호키의 개수를 출력한다. 암호키의 수는 2<sup>63</sup>-1을 넘지 않는다. 만약, M에서 C를 만들 수 없다면 0을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+treewood
+ertedowo
+6
+secret
+etrcse
+1
+impossibru
+youdontsay
+</pre>
+<pre data-kind="sample-output">1
+2
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2012 K번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: doju</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Key Insight</h1>
+<section data-kind="description"><p>Alice and Bob love to send each other messages, but they don’t like it when other people read their messages. Your friend Charles is very interested in what Alice and Bob send to each other, but since Alice and Bob are encrypting their messages he is unable to read them, even though he is able to intercept the encrypted messages (called “ciphertext”).</p>
+<p>Recently, Charles has not only intercepted an encrypted message, he also knows the original content of this message (which is called “plaintext”). To help him decrypt future messages between Alice and Bob, you are asked to write a program that will help him look for the encryption key.</p>
+<p>Charles has informed you that he knows that Alice and Bob are using a transposition block cipher. This means that for each block of k characters in the message, the characters within the block are re-ordered into one of k! possible permutations during encryption. Each permutation is determined by its unique corresponding encryption key. The key corresponding to the permutation shown in Figure 1 would be some representation of (123456) -&gt; (514362). Since your only task is counting (possible) keys, the actual representation is not relevant.</p>
+<p><img alt="" src="./assets/3650/e96c0856-81a9-4245-be8f-1ec8df8027af.png"/></p>
+<p>Figure 1: Example of transposition</p>
+<p>Fortunately, Charles does know the block size k, and he knows that the plaintext and ciphertext that he intercepted consist of one or more full blocks of length k (i.e., no incomplete blocks) that have each been encrypted with the same key.</p>
+<p>Given the plaintext M and ciphertext C that Charles has intercepted, your program will compute the number of possible encryption keys.</p></section>
+<section data-kind="input"><p>For each test case, the input contains three lines:</p>
+<ul>
+<li>One line containing a positive integer k, the block size (k ≥ 1).</li>
+<li>One line containing M, the plaintext (1 ≤ |M| ≤ 100, |M| is a multiple of k).</li>
+<li>One line containing C, the ciphertext (|C| = |M|)</li>
+</ul>
+<p>Both plaintext and ciphertext consist only of lower-case letters.</p></section>
+<section data-kind="output"><p>For each test case, print one line containing the number of possible encryption keys of size k. This number will not exceed 2<sup>63</sup>-1. If it is impossible to obtain M from C by a transposition cipher of block size k, print ‘0’ (the number zero).</p></section>
+</section>
+</article>

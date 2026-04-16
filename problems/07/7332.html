@@ -1,0 +1,37 @@
+<article data-problem-id="7332" data-locale="ko">
+<h1 data-kind="title">7332. 편의점 알바</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>대구광역시 끄트머리에 편의점 하나가 새로 개업했다. 편의점 점주를 맡은 준이는 카운터를 볼 알바를 충분히 고용하려고 한다. 그런데 하루의 각 시간대마다 필요한 알바의 수가 다르다. 이를테면 밤에는 조금 필요하고, 낮에는 많이 필요하고, 그런 식이다. 준이는 최소한의 알바를 써서 최소한의 필요한 알바의 수를 모두 충족시키고 싶다.</p>
+<p>준이는 고민한 끝에 매 시간 필요한 알바의 수를 계산해내었다. 이 데이터는 R[0], R[1], ..., R[23]까지 주어진다. R[0]은 0시에서 1시, R[1]은 1시에서 2시, 그렇게 R[23]은 23시에서 다음날 0시 직전까지 필요한 알바의 수이다. <u>필요한 알바의 수는 매일 같다. 또한, 필요한 알바의 수보다 더 많은 알바가 일해도 상관없다.</u></p>
+<p>준이가 알바를 모집한 결과 N명의 지원자가 알바를 하겠다고 나섰다. 각 지원자 i는 매일 특정한 시간 T[i](0 ≤ T[i] ≤ 23)시부터 정확히 8시간동안 쉬지 않고 일하겠다고 했다. 알바들은 절대 서로 도와주거나, 교대하거나, 아파서 쉬거나, 야근을 하거나, 지각하거나, 사고를 당하지 않고 <u>무조건 제 시간에 매일 꼬박꼬박 나오고 시급을 챙겨간다.</u></p>
+<p>여러분이 할 일은 R[i]와 T[i]가 모두 주어졌을 때, 필요한 최소한의 알바의 수를 구하는 프로그램을 짜는 것이다.</p></section>
+<section data-kind="input"><p>입력의 첫째 줄에는 테스트 케이스의 개수가 주어진다. 테스트 케이스는 20개보다 많지 않다.</p>
+<p>각 테스트 케이스의 첫 줄에는 R[0] ~ R[23]을 나타내는 24개의 정수가 공백을 사이에 두고 주어진다. (i=0..23: 0 ≤ R[i] ≤ 1000) 그리고 둘째 줄에는 지원자의 수 N이 주어진다. (0 ≤ N ≤ 1000) 그리고 그 뒤로 N개의 줄에는 각 줄에 하나씩 T[i] (i=1..N: 0 ≤ t[i] ≤ 23) 가 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 한 줄로 최소한의 필요한 알바의 수를 출력한다.</p>
+<p>어떻게 해도 조건을 만족시키지 못하면 그 줄에 "No Solution"을 출력한다. 따옴표는 출력하지 않는다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+1 0 1 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1
+5
+0
+23
+22
+1
+10
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; Iran &gt; Tehran Site 2000 G번</p><ul><li>문제를 번역한 사람: junie</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Cashier Employment</h1>
+<section data-kind="description"><p>A supermarket in Tehran is open 24 hours a day every day and needs a number of cashiers to fit its need.  The supermarket manager has hired you to help him, solve his problem. The problem is that the supermarket needs different number of cashiers at different times of each day (for example, a few cashiers after midnight, and many in the afternoon) to provide good service to its customers, and he wants to hire the least number of cashiers for this job.</p>
+<p>The manager has provided you with the least number of cashiers needed for every one-hour slot of the day. This data is given as R(0), R(1), ..., R(23): R(0) represents the least number of cashiers needed from midnight to 1:00 A.M., R(1) shows this number for duration of 1:00 A.M. to 2:00 A.M., and so on. Note that these numbers are the same every day. There are N qualified applicants for this job. Each applicant i works non-stop once each 24 hours in a shift of exactly 8 hours starting from a specified hour, say t<sub>i</sub> (0 ≤ t<sub>i</sub> ≤ 23), exactly from the start of the hour mentioned. That is, if the ith applicant is hired, he/she will work starting from ti o'clock sharp for 8 hours. Cashiers do not replace one another and work exactly as scheduled, and there are enough cash registers and counters for those who are hired.</p>
+<p>You are to write a program to read the R(i) 's for i=0...23 and ti's for i=1..N that are all, non-negative integer numbers and compute the least number of cashiers needed to be employed to meet the mentioned constraints. Note that there can be more cashiers than the least number needed for a specific slot.</p></section>
+<section data-kind="input"><p>The first line of input is the number of test cases for this problem (at most 20). Each test case starts with 24 integer numbers representing the R(0), R(1), ..., R(23) in one line (R(i) can be at most 1000). Then there is N, number of applicants in another line (0 ≤ N ≤ 1000), after which come N lines each containing one t<sub>i</sub> (0 ≤ t<sub>i</sub> ≤ 23). There are no blank lines between test cases.</p></section>
+<section data-kind="output"><p>For each test case, the output should be written in one line, which is the least number of cashiers needed.</p>
+<p>If there is no solution for the test case, you should write No Solution for that case.</p></section>
+</section>
+</article>

@@ -1,0 +1,220 @@
+<article data-problem-id="6460" data-locale="ko">
+<h1 data-kind="title">6460. Pizza Anyone?</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are responsible for ordering a large pizza for you and your friends. Each of them has told you what he wants on a pizza and what he does not; of course they all understand that since there is only going to be one pizza, no one is likely to have all their requirements satisfied. Can you order a pizza that will satisfy at least one request from all your friends?</p>
+<p>The pizza parlor you are calling offers the following pizza toppings; you can include or omit any of them in a pizza:</p>
+<table>
+<thead>
+<tr>
+<th>Input Code</th>
+<th>Topping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Anchovies</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Black Olives</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Canadian Bacon</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Diced Garlic</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Extra Cheese</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Fresh Broccoli</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Green Peppers</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Ham</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Italian Sausage</td>
+</tr>
+<tr>
+<td>J</td>
+<td>Jalapeno Peppers</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kielbasa</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Lean Ground Beef</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Mushrooms</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Nonfat Feta Cheese</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Onions</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Pepperoni</td>
+</tr>
+</tbody>
+</table>
+<p>Your friends provide you with a line of text that describes their pizza preferences. For example, the line</p>
+<p>+O-H+P;</p>
+<p>reveals that someone will accept a pizza with onion, or without ham, or with pepperoni, and the line</p>
+<p>-E-I-D+A+J;</p>
+<p>indicates that someone else will accept a pizza that omits extra cheese, or Italian sausage, or diced garlic, or that includes anchovies or jalapenos.</p></section>
+<section data-kind="input"><p>The input consists of a series of pizza constraints.</p>
+<p>A pizza constraint is a list of 1 to 12 topping constraint lists each on a line by itself followed by a period on a line by itself.</p>
+<p>A topping constraint list is a series of topping requests terminated by a single semicolon.</p>
+<p>An topping request is a sign character (+/-) and then an uppercase letter from A to P.</p></section>
+<section data-kind="output"><p>For each pizza constraint, provide a description of a pizza that satisfies it. A description is the string "Toppings: " in columns 1 through 10 and then a series of letters, in alphabetical order, listing the toppings on the pizza. So, a pizza with onion, anchovies, fresh broccoli and Canadian bacon would be described by:</p>
+<p>Toppings: ACFO</p>
+<p>If no combination toppings can be found which satisfies at least one request of every person, your program should print the string</p>
+<p>"No pizza can satisfy these requests." on a line by itself starting in column 1. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">+A+B+C+D-E-F-G-H;
+-A-B+C+D-E-F+G+H;
+-A+B-C+D-E+F-G+H;
+.
++A+B+C+D;
++E+F+F+H;
++A+B-G;
++O+J-F;
++H+I+C;
++P;
++O+M+L;
++M-L+P;
+.
++A+B+C+D;
++E+F+F+H;
++A+B-G;
++P-O;
++O+J-F;
++H+I+C;
++P;
++O;
++O+M+L;
+-O-P;
++M-L+P;
+.
+</pre>
+<pre data-kind="sample-output">Toppings:
+Toppings: CELP
+No pizza can satisfy these requests.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 1997 South Central USA Regional Programming Contest 1번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Pizza Anyone?</h1>
+<section data-kind="description"><p>You are responsible for ordering a large pizza for you and your friends. Each of them has told you what he wants on a pizza and what he does not; of course they all understand that since there is only going to be one pizza, no one is likely to have all their requirements satisfied. Can you order a pizza that will satisfy at least one request from all your friends?</p>
+<p>The pizza parlor you are calling offers the following pizza toppings; you can include or omit any of them in a pizza:</p>
+<table>
+<thead>
+<tr>
+<th>Input Code</th>
+<th>Topping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Anchovies</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Black Olives</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Canadian Bacon</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Diced Garlic</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Extra Cheese</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Fresh Broccoli</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Green Peppers</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Ham</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Italian Sausage</td>
+</tr>
+<tr>
+<td>J</td>
+<td>Jalapeno Peppers</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kielbasa</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Lean Ground Beef</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Mushrooms</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Nonfat Feta Cheese</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Onions</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Pepperoni</td>
+</tr>
+</tbody>
+</table>
+<p>Your friends provide you with a line of text that describes their pizza preferences. For example, the line</p>
+<p>+O-H+P;</p>
+<p>reveals that someone will accept a pizza with onion, or without ham, or with pepperoni, and the line</p>
+<p>-E-I-D+A+J;</p>
+<p>indicates that someone else will accept a pizza that omits extra cheese, or Italian sausage, or diced garlic, or that includes anchovies or jalapenos.</p></section>
+<section data-kind="input"><p>The input consists of a series of pizza constraints.</p>
+<p>A pizza constraint is a list of 1 to 12 topping constraint lists each on a line by itself followed by a period on a line by itself.</p>
+<p>A topping constraint list is a series of topping requests terminated by a single semicolon.</p>
+<p>An topping request is a sign character (+/-) and then an uppercase letter from A to P.</p></section>
+<section data-kind="output"><p>For each pizza constraint, provide a description of a pizza that satisfies it. A description is the string "Toppings: " in columns 1 through 10 and then a series of letters, in alphabetical order, listing the toppings on the pizza. So, a pizza with onion, anchovies, fresh broccoli and Canadian bacon would be described by:</p>
+<p>Toppings: ACFO</p>
+<p>If no combination toppings can be found which satisfies at least one request of every person, your program should print the string</p>
+<p>"No pizza can satisfy these requests." on a line by itself starting in column 1. </p></section>
+</section>
+</article>

@@ -1,0 +1,58 @@
+<article data-problem-id="20347" data-locale="en">
+<h1 data-kind="title">20347. Dots and Boxes</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Tamta and Anna are sisters who like playing a game of Dots and Boxes.</p>
+<p>The game starts with an empty N + 1 by M + 1 grid of dots (and correspondingly, N by M grid of boxes). Players take turns adding a single horizontal or vertical edge between two <em>unjoined</em> adjacent dots (two dots are adjacent if the distance between them is 1). If a player completes the fourth side of a 1 × 1 box on her turn she claims it, earns one point and <strong>takes another turn</strong>, otherwise the turn switches to another player.</p>
+<p>The game ends when no more edges can be placed. Possible next three turns in a grid with N = 2, M = 3 (dotted lines are player moves):</p>
+<p><img alt="" src="./assets/20347/4622e4d7-8c70-4593-9520-39edcf84a287"/></p>
+<p><img alt="" src="./assets/20347/f842a088-c81a-4349-a7a9-772d80f173ee"/>Anna and Tamta have been playing for a while and you’ve noticed that in a current state <strong>each box has exactly zero or two unjoined sides and it's Anna's turn to move</strong>. (you can see an example in the image on the right. Note that image above does not fit this description).</p>
+<p>The score of this game will be calculated as S<sub>A</sub> − S<sub>T</sub> where S<sub>A</sub> is the number of points Anna earns from this point forward and S<sub>T</sub> is the number of points that Tamta earns. Obviously, Anna is trying to maximize the score while Tamta is trying to minimize it. You need to calculate the final score knowing both players act optimally.</p></section>
+<section data-kind="input"><p>The first line contains two integers N and M which are number of rows and number of columns in a grid of boxes.</p>
+<p>Each of the next N + 1 lines contain M digits, each being one or zero (without separating spaces), j-th number in the i-th row is one if and only if there is an <strong>horizontal</strong> edge between the dots with coordinates (i,j) and (i,j+1).</p>
+<p>Following N lines contain M + 1 digits in the same format, j-th number in i-th row is 1 if and only if there is a b edge between the dots with coordinates (i,j) and (i+1,j).</p></section>
+<section data-kind="output"><p>The only line should contain a single integer, the final score.</p></section>
+<section data-kind="constraint"><ul>
+<li>3 ≤ N, M ≤ 20</li>
+<li>each box has exactly zero or two unjoined sides</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+000
+111
+011
+110
+1010
+1000
+1001
+</pre>
+<pre data-kind="sample-output">-5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 5
+00100
+10100
+11010
+00100
+01000
+11100
+011111
+001011
+101011
+110111
+100111
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The first example and one of the possible optimal move orders are depicted below (numbers on edges indicate turn order, red colors used by Anna and blue used by Tamta).</p>
+<p>Second example is the one shown in the above pictures.</p>
+<p><img alt="" src="./assets/20347/b22ba390-efdb-4608-b69c-aec4eb831431"/></p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; European Junior Olympiad in Informatics &gt; eJOI 2020 F번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

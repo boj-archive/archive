@@ -1,0 +1,58 @@
+<article data-problem-id="28528" data-locale="en">
+<h1 data-kind="title">28528. Портальная пушка</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Рик прекрасно знает, что Морти нельзя доверять портальную пушку, но в последнее время Морти так надоел ему просьбами подарить ему собственную портальную пушку, что Рик сдался и сделал ему мини-версию.</p>
+<p>Однако, чтобы Морти при этом как-то развивался (или просто чтобы ему было сложнее ее использовать), Рик сделал ее устройство достаточно запутанным. Всего на портальной пушке Морти есть $n$ параметров, каждый из которых может принимать значения от '<code>a</code>' до '<code>z</code>'.  Обозначим параметр под номером $i$ за $p_i$.</p>
+<p>За одно действие Морти может:</p>
+<ul>
+<li>выбрать произвольный номер параметра $i$ от $1$ до $n$ и изменить его значение на произвольное другое $c$ от '<code>a</code>' до '<code>z</code>';</li>
+<li>выбрать два возможных значения $c_1$ и $c_2$ от '<code>a</code>' до '<code>z</code>' и заменить значение <strong>у всех</strong> параметров, текущее значение которых равно $c_1$, на $c_2$;</li>
+<li>проверить, можно ли создать порталы в локациях с идентификаторами $(l_1, r_1)$ и $(l_2, r_2)$ (где $l_1 \leqslant r_1$ и $l_2 \leqslant r_2$) --- для этого набор параметров на позициях $[l_1, r_1]$ должен поэлементно совпадать с набором параметров на позициях $[l_2, r_2]$, то есть должно выполняться</li>
+</ul>
+<p>$$\begin{cases} r_1 - l_1 = r_2 - l_2 \\ p_{l_1 + i} = p_{l_2 + i} &amp; \text{для всех } 0 \leqslant i \leqslant r_1 - l_1 \end{cases}\text{.}$$</p>
+<p>Поскольку Морти не шибко умный, ему сложно быстро проверять наборы параметров на равенство, а случайно сломать портальную пушку не хотелось бы. Помогите ему для каждого действия третьего типа понять, может ли он создать порталы в желаемых локациях, или нет.</p></section>
+<section data-kind="input"><p>В первой строке ввода дана строка $p$ длины $n$, состоящая из маленьких латинских букв --- изначальные значения параметров пушки ($1 \leqslant n \leqslant 2 \cdot 10^5$).</p>
+<p>В следующей строке дано единственное целое число $q$ --- количество действий, которые совершает Морти ($1 \leqslant q \leqslant 2 \cdot 10^5$).</p>
+<p>В следующих $q$ строках перечислены описания действий:</p>
+<ul>
+<li>&lt;&lt;<code>1</code> $i$ $c$&gt;&gt; --- присвоить $i$-му параметру значение $c$ ($1 \leqslant i \leqslant n$; $\text{'<code>a</code>'} \leqslant c \leqslant \text{'<code>z</code>'}$);</li>
+<li>&lt;&lt;<code>2</code> $c_1$ $c_2$&gt;&gt; --- заменить все значения всех параметров, равных $c_1$, на $c_2$ ($\text{'<code>a</code>'} \leqslant c_1, c_2 \leqslant \text{'<code>z</code>'}$);</li>
+<li>&lt;&lt;<code>3</code> $l_1$ $r_1$ $l_2$ $r_2$&gt;&gt; --- проверить возможность создания порталов в локациях $(l_1, r_1)$ и $(l_2, r_2)$ ($1 \leqslant l_1, r_1, l_2, r_2 \leqslant n$; $l_1 \leqslant r_1$; $l_2 \leqslant r_2$).</li>
+</ul></section>
+<section data-kind="output"><p>На каждое действие третьего типа выведите в отдельной строке &lt;&lt;<code>YES</code>&gt;&gt; (без кавычек), если Морти может его выполнить, и &lt;&lt;<code>NO</code>&gt;&gt; иначе.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">aaabc
+6
+3 1 2 2 3
+1 4 c
+2 c a
+3 1 4 2 5
+1 3 x
+3 1 4 2 5
+</pre>
+<pre data-kind="sample-output">YES
+YES
+NO
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">abracadabra
+7
+3 1 4 8 11
+1 7 r
+2 a c
+2 b c
+3 1 4 8 11
+3 1 4 5 8
+3 2 4 6 8
+</pre>
+<pre data-kind="sample-output">YES
+YES
+YES
+YES
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2022-2023 Season &gt; October 9, 2022 &gt; Advanced H번</p></section>
+</article>

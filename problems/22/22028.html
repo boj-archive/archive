@@ -1,0 +1,102 @@
+<article data-problem-id="22028" data-locale="ko">
+<h1 data-kind="title">22028. 렉</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="8" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>오래된 컴퓨터에서 그림판을 사용하고 있다. 그림판의 화면은 픽셀이라 부르는 칸을 가진 격자 모양이다. 가장 왼쪽 아래 픽셀의 좌표를 $(1, 1)$로 하고, 오른쪽으로 $a$번째 위쪽으로 $b$번째 픽셀의 좌표를 $(a, b)$로 한다. 초기 화면에는 수직, 수평 변을 가진  $N$개의 직사각형들이 그려져 있다. 직사각형은 이 구역안에 포함된 픽셀들로 표현된다. </p>
+<p>$N$개의 직사각형에 $M$개의 이동 명령이 수행될 것이다. 직사각형의 이동은 동, 서, 남, 북의 4방향과 북동, 북서, 남동, 남서(수평축과 45도 방향) 4방향으로 이루어진다. 또한 이동 거리 $d$가 주어진다. 다시 말해서, 이동 명령은 방향과 거리로 주어진다. 구체적으로, 직사각형의 가장 왼쪽, 아래 모서리 픽셀의 좌표가 $(a, b)$라 하면, 동, 북, 서, 남 방향으로 거리 $d$만큼의 이동은 모서리가 각각 $(a+d, b)$, $(a, b+d)$, $(a-d, b)$, $(a, b-d)$가 된다. 또한 북동, 북서, 남서, 남동 방향으로 거리 $d$만큼의 이동은 각각 $(a+d, b+d)$, $(a-d, b+d)$, $(a-d, b-d)$, $(a+d, b-d)$가 된다 (<strong>그림 1</strong>).</p>
+<p><img alt="" src="./assets/22028/fa5ba6e9-c708-4015-a644-7f0c286773f8"/>           <img alt="" src="./assets/22028/8b733d70-d83c-41b9-a113-548f94f8fd1d"/></p>
+<p><strong>그림 1</strong></p>
+<p>화면에서 직사각형 $R$의 거리 $d$만큼 이동은 초기 위치를 포함해서 $R$이 거리 1 만큼 이동할 때마다 $R$의 모습을 순서대로 빠르게 나타냄으로서 구현된다. 하지만 우리의 컴퓨터는 아주 오래 되어서 $R$의 이동 시 렉이 심하게 걸린다. 결과적으로 $R$의 이동에서 그리게 되는 모든 $R$의 모습이 화면에 그대로 남아있게 된다. 따라서 $R$이 거리 $d$만큼 이동하면, $d$개의 직사각형들이 새롭게 화면에 만들어진다. 예를 들어, 아래 <strong>그림 2</strong>에서 직사각형이 북동방향으로 거리 3만큼 이동하면, 3개의 직사각형들이 만들어져서 총 4개의 직사각형이 화면 위에 남게 된다. 물론, 이동 후에는 북동 방향 끝에 있는 직사각형이 $R$ 이 된다.</p>
+<p><img alt="" src="./assets/22028/b636719d-9a2d-45ab-bb91-5851d31ad32d"/></p>
+<p><strong>그림 2</strong></p>
+<p>$M$개의 이동 명령을 수행한 후 $Q$개의 질의가 주어질 것이다. 각 질의는 평면 상의 픽셀 $p$로 주어진다. 질의에 대한 대답으로 픽셀 $p$를 포함하는 직사각형들의 개수를 출력한다.  </p></section>
+<section data-kind="input"><p>첫째 줄에 공백으로 구분된 세 정수 $N$, $M$, $Q$가 주어진다.</p>
+<p>다음 $N$개의 줄에는 공백으로 구분된 네 개의 정수 $x_1$, $y_1$, $x_2$, $y_2$가 주어지며, 직사각형의 가장 왼쪽 아래 픽셀의 좌표가 $(x_1, y_1)$, 가장 오른쪽 위 픽셀의 좌표가 $(x_2, y_2)$임을 의미한다. 직사각형은 $1$부터 $N$의 정수로 나타내며, $1$번 직사각형부터 순서대로 주어진다.</p>
+<p>다음 $M$개의 줄에는 공백으로 구분된 세 개의 정수 $v_i$, $x_i$, $d_i$가 주어진다. $x_i$번째 직사각형이 $v_i$ 방향으로 $d_i$만큼 이동함을 나타낸다. $v_i$의 값은 다음과 같다.</p>
+<ul>
+<li>0: $(+1, 0)$</li>
+<li>1: $(+1, +1)$ </li>
+<li>2: $(0, +1)$</li>
+<li>3: $(-1, +1)$ </li>
+<li>4: $(-1, 0)$</li>
+<li>5: $(-1, -1)$ </li>
+<li>6: $(0, -1)$</li>
+<li>7: $(+1, -1)$ </li>
+</ul>
+<p>다음 $Q$개의 줄에는 공백으로 구분된 두 정수 $x$, $y$가 주어지며, 질의에 해당하는 평면 상의 픽셀 $p$의 좌표 $(x, y)$를 나타낸다.</p></section>
+<section data-kind="output"><p>각각의 질의마다 질의의 픽셀 $p$를 포함하는 직사각형들의 개수를 출력한다. $i$번째 줄에는 $i$번 질의의 결과를 출력해야 한다. ($0 ≤ i ≤ Q-1$)</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 \le N \le 250,000$</li>
+<li>$0 \le M \le 250,000$</li>
+<li>$1 \le Q \le 250,000$</li>
+<li>$1 \le x_1 \le x_2 \le 250,000$</li>
+<li>$1 \le y_1 \le y_2 \le 250,000$</li>
+<li>$0 \le v_i \le 7$</li>
+<li>$1 \le x_i \le N$</li>
+<li>$1 \le d_i \le 250,000$</li>
+<li>All coordinates are a positive integer from $1$ to $250\,000$. Any pixels contained in a rectangle at any time satisfies this constraints. Queried pixels also satisfies this constraints.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 8 3
+2 1 2 1
+0 1 1
+1 1 1
+2 1 1
+3 1 1
+4 1 1
+5 1 1
+6 1 1
+7 1 1
+1 1
+2 1
+4 2
+</pre>
+<pre data-kind="sample-output">0
+2
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 0 3
+3 3 7 7
+4 4 6 6
+5 5
+3 7
+8 8
+</pre>
+<pre data-kind="sample-output">2
+1
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Camp &gt; Petrozavodsk Programming Camp &gt; Winter 2022 &gt; Day 2: Grand Prix of Daejeon F번</p><p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2021 &gt; 1차 선발고사 3번</p><p>Contest &gt; Open Cup &gt; 2021/2022 Season &gt; Stage 11: Grand Prix of Daejeon F번</p><ul><li>문제를 만든 사람: koosaga</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Lag</h1>
+<section data-kind="description"><p><img alt="" src="./assets/22028/644dad69-8f4f-4bb2-a733-d5cb34404b63"/></p>
+<p>You are using Paint on an old computer. The screen of Paint is a grid with cells called pixels. Let the coordinates of the lower-left pixel be $(1, 1)$, and the coordinates of the $a$th pixel from the left and the $b$th pixel from the bottom are $(a, b)$. On the initial screen, $N$ rectangles with vertical and horizontal sides are drawn. A rectangle is represented by pixels contained within this area.</p>
+<p>$M$ move commands will be performed on $N$ rectangles. The movement of the rectangle are represented by the pair of direction and distance. The directions are one of the following: east, west, south, north, northeast, northwest, southeast, and southwest (45 degrees to the horizontal axis). The distance is a positive integer $d$. Suppose that the original coordinates of the pixels of the leftmost and bottom corners of the rectangle are $(a, b)$. the movement by a distance of $d$ in the east, north, west, and south directions causes the rectangle to move toward the coordinate $(a+d, b)$, $(a, b+d)$, $(a-d, b)$, $(a, b-d)$. In addition, the movement by a distance of $d$ in the northeast, northwest, southwest, and southeast directions causes the rectangle to move toward the coordinate $(a+d, b+d)$, $(a-d, b+d)$, $(a-d, b-d)$, $(a+d, b-d)$ </p>
+<p>Moving by distance $d$ of the rectangle $R$ on the screen is implemented by quickly displaying the shapes of $R$ every time when $R$ moves by distance 1. However, our computer is very old, so moving $R$ is very laggy. As a result, all of the $R$ drawn in the movement of $R$ remains on the screen. Therefore, if $R$ moves by the distance $d$, $d$ rectangles are newly created on the screen. For example, if the rectangle moves in the northeast direction by a distance of 3, 3 rectangles are created, leaving a total of 4 rectangles on the screen. Of course, after moving, the rectangle at the northeast end becomes $R$.</p>
+<p>After executing $M$ move commands, $Q$ queries will be given. Each query is given as a pixel $p$ on the plane. Print the number of rectangles containing the pixel $p$ as an answer to the query.</p></section>
+<section data-kind="input"><p>The first line contains three space-separated integers $N, M, Q$.</p>
+<p>The next $N$ lines contain four space-separated integers $x_1, y_1, x_2, y_2$, denoting a rectangle with lowest-leftmost pixel $(x_1, y_1)$ and highest-rightmost pixel $(x_2, y_2)$.</p>
+<p>The next $M$ lines contain three space-separated integers $v_i, x_i, d_i$, denoting that the $x_i$-th rectangle moved toward the direction $v_i$ by distance $d_i$. The directions are:</p>
+<ul>
+<li>0: $(+1, 0)$</li>
+<li>1: $(+1, +1)$ </li>
+<li>2: $(0, +1)$</li>
+<li>3: $(-1, +1)$ </li>
+<li>4: $(-1, 0)$</li>
+<li>5: $(-1, -1)$ </li>
+<li>6: $(0, -1)$</li>
+<li>7: $(+1, -1)$ </li>
+</ul>
+<p>The next $Q$ lines contain two space-separated integers $x, y$, denoting the query on pixel $(x, y)$.</p></section>
+<section data-kind="output"><p>For each query, print the single integer denoting the number of rectangles containing the given pixel.</p></section>
+</section>
+</article>

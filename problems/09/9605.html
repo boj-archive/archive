@@ -1,0 +1,68 @@
+<article data-problem-id="9605" data-locale="en">
+<h1 data-kind="title">9605. Longest Chain</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Let us compare two triples a = (x<sub>a</sub>, y<sub>a</sub>, z<sub>a</sub>) and b = (x<sub>b</sub>, y<sub>b</sub>, z<sub>b</sub>) by a partial order ≺ defined as follows.</p>
+<p>a ≺ b ⇐⇒ x<sub>a</sub> &lt; x<sub>b</sub> and y<sub>a</sub> &lt; y<sub>b</sub> and z<sub>a</sub> &lt; z<sub>b</sub></p>
+<p>Your mission is to find, in the given set of triples, the longest ascending series a<sub>1</sub> ≺ a<sub>2</sub> ≺ ··· ≺ a<sub>k</sub>.</p></section>
+<section data-kind="input"><p>The input is a sequence of datasets, each specifying a set of triples formatted as follows.</p>
+<pre>
+m n A B
+x<sub>1</sub> y<sub>1</sub> z<sub>1</sub>
+x<sub>2</sub> y<sub>2</sub> z<sub>2</sub>
+.
+.
+.
+x<sub>m</sub> y<sub>m</sub> z<sub>m</sub>
+</pre>
+<p>Here, m, n, A and B in the first line, and all of x<sub>i</sub>, y<sub>i</sub> and z<sub>i</sub> (i = 1, . . . , m) in the following lines are non-negative integers.</p>
+<p>Each dataset specifies a set of m + n triples. The triples p<sub>1</sub> through p<sub>m</sub> are explicitly specified in the dataset, the i-th triple p<sub>i</sub> being (x<sub>i</sub>, y<sub>i</sub>, z<sub>i</sub>). The remaining n triples are specified by parameters A and B given to the following generator routine.</p>
+<pre>
+int a = A, b = B, C = ~(1&lt;&lt;31), M = (1&lt;&lt;16)-1;
+int r() {
+  a = 36969 * (a &amp; M) + (a &gt;&gt; 16);
+  b = 18000 * (b &amp; M) + (b &gt;&gt; 16);
+  return (C &amp; ((a &lt;&lt; 16) + b)) % 1000000;
+}
+</pre>
+<p>Repeated 3n calls of r() defined as above yield values of x<sub>m+1</sub>, y<sub>m+1</sub>, z<sub>m+1</sub>, x<sub>m+2</sub>, y<sub>m+2</sub>, z<sub>m+2</sub>, ..., x<sub>m+n</sub>, y<sub>m+n</sub>, and z<sub>m+n</sub>, in this order.</p>
+<p>You can assume that 1 ≤ m + n ≤ 3 × 10<sup>5</sup>, 1 ≤ A, B ≤ 2<sup>16</sup>, and 0 ≤ x<sub>k</sub>, y<sub>k</sub>, z<sub>k</sub> &lt; 10<sup>6</sup> for 1 ≤ k ≤ m + n.</p>
+<p>The input ends with a line containing four zeros. The total of m + n for all the datasets does not exceed 2 × 10<sup>6</sup>.</p></section>
+<section data-kind="output"><p>For each dataset, output the length of the longest ascending series of triples in the specified set. If p<sub>i<sub>1</sub></sub> ≺ p<sub>i<sub>2</sub></sub> ≺ ··· ≺ p<sub>i<sub>k</sub></sub> is the longest, the answer should be k.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 0 1 1
+0 0 0
+0 2 2
+1 1 1
+2 0 2
+2 2 0
+2 2 2
+5 0 1 1
+0 0 0
+1 1 1
+2 2 2
+3 3 3
+4 4 4
+10 0 1 1
+3 0 0
+2 1 0
+2 0 1
+1 2 0
+1 1 1
+1 0 2
+0 3 0
+0 2 1
+0 1 2
+0 0 3
+0 10 1 1
+0 0 0 0
+</pre>
+<pre data-kind="sample-output">3
+5
+1
+3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2013 in Aizu G번</p></section>
+</article>

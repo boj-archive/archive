@@ -1,0 +1,64 @@
+<article data-problem-id="29245" data-locale="en">
+<h1 data-kind="title">29245. Javalhalla</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Немногие знают, что уже викинги имели дело с языками программирования. К сожалению, у них не было компьютеров, чтобы их запускать. Однако, некоторые их программы дошли до наших дней, и у нас наконец есть возможность их запустить. Вам необходимо исполнить одну из таких программ.</p>
+<p>В этой задаче мы опишем один из таких языков, дошедший до наших дней под именем &lt;&lt;Javalhalla&gt;&gt;. В этом языке присутствуют два типа данных: целые числа и списки целых чисел. Все операции в этом языке производятся только со списками. Числа в списках нумеруются целыми числами, начиная с единицы. В этом языке присутствуют следующие операции:</p>
+<ul>
+<li><code>List a = new List(x,y, ...,z)</code>. Создать новый список из чисел, перечисленных в скобках и присвоить ему имя $a$.</li>
+<li><code>List b = a.subList(from,to)</code>. Взять все числа из списка $a$, находяшиеся на позициях от $from$ до $to$ ($from \le to$) и составить из них список $b$. Все изменения списка $a$ отражаются в соответствующих позициях списка $b$, и наоборот. Обратите внимание на тестовые примеры и комментарии к ним.</li>
+<li><code>a.set(i,x)</code> Присвоить $i$ элементу списка $a$ значение $x$</li>
+<li><code>a.add(x)</code> Добавить число $x$ в конец списка $a$. Эта операция применима только в том случае, если список $a$ был создан так, как описано в первой операции (то есть список $a$ не был создан, как подсписок какого-либо другого списка).</li>
+<li><code>a.get(i)</code> Вывести $i$ элемент списка $a$ в отдельной строке</li>
+</ul></section>
+<section data-kind="input"><p>В первой строке находится целое число $n$ ($1 \le n \le 100{\,}000$) --- количество строк в программе. Каждая из следующих $n$ строк описывает очередную команду в формате, описанном выше. Гарантируется, что никакой список не будет объявлен дважды, все обращения к спискам по индексу не выходят за границы списка. Все названия списков являются строками из строчных латинских букв длиной не более 10. Слова &lt;&lt;<code>new</code>&gt;&gt;, &lt;&lt;<code>list</code>&gt;&gt;, &lt;&lt;<code>set</code>&gt;&gt;, &lt;&lt;<code>add</code>&gt;&gt; и &lt;&lt;<code>get</code>&gt;&gt; являются зарезервироваными и не могут быть названием списка. Внутри скобок между аргументами и запятыми пробелов нет. Все числа во входном файле целые, положительные и не превосходят $10^9$. Суммарная длина списков, созданных с помощью первой операции, не превосходит $100{\,}000$.</p></section>
+<section data-kind="output"><p>Для каждый операции $a.get(i)$ выведите $i$ элемент списка $a$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+List a = new List(2,3,5)
+List b = a.subList(2,3)
+b.get(1)
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+List p = new List(2,4,8,16)
+p.get(4)
+List q = new List(3,9,27)
+q.add(5)
+q.get(4)
+</pre>
+<pre data-kind="sample-output">16
+5
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">13
+List x = new List(1,2,5,14,42)
+List y = x.subList(1,4)
+List z = y.subList(2,4)
+y.set(1,7)
+x.get(1)
+z.get(1)
+z.set(2,100)
+x.get(3)
+y.get(3)
+x.add(132)
+x.set(5,43)
+x.get(5)
+y.get(4)
+</pre>
+<pre data-kind="sample-output">7
+2
+100
+100
+43
+14
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Обратите внимание, что в третьем тестовом примере четвертая операция изменила как список $y$, так и cписок $x$, а седьмая --- списки $x$, $y$ и $z$. </p></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2013-2014 Season &gt; November 16, 2013 &gt; Beginner B번</p><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2013-2014 Season &gt; November 16, 2013 &gt; Advanced E번</p></section>
+</article>

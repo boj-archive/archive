@@ -1,0 +1,56 @@
+<article data-problem-id="5551" data-locale="ko">
+<h1 data-kind="title">5551. 쇼핑몰</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이가 지배하는 나라에는 도시가 N개 있고, 도시는 M개의 양방향 도로로 연결되어 있다. 이 중 K개 도시에는 쇼핑몰이 있고, 국민은 도로를 통해서 쇼핑몰이 있는 마을로 가고, 쇼핑을 한다.</p>
+<p>쇼핑몰이 멀리 떨어져 있는 사람은 쇼핑몰로 가기 위해 긴 시간 운전을 해야 한다. 상근이는 실정을 파악하기 위해서 쇼핑몰과 집의 최단 거리가 집의 위치에 따라서 어떻게 달라지는지 구하기로 한다. 집은 도시에 있을 수도 있고, 도로 위에 있을 수도 있다.</p>
+<p>도로의 정보와 쇼핑몰이 있는 도시가 주어졌을 때, 쇼핑몰이 있는 도시와 가장 먼 거리에 있는 집까지의 거리를 구하는 프로그램을 작성하시오. 도시 속을 이동하는데 걸리는 시간은 0이다. 또, 사람들은 항상 최단 경로를 이용한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 도시의 수 N, 도로의 수 M, 쇼핑몰이 있는 도시의 수 K가 주어진다. 도시는 1번부터 N번까지 번호가 매겨져 있다. (2 ≤ N ≤ 3000, 1 ≤ M ≤ 10<sup>5</sup>, 1 ≤ K ≤ N)</p>
+<p>다음 M개 줄에는 도로의 정보 a, b, l이 주어진다. a와 b를 잇는 도로의 길이가 l(1 ≤ l ≤ 1000)임을 의미하며, a와 b가 같은 경우는 없다. 두 도시 p와 q에 대해서, 두 도시를 잇는 도로는 2개 이상 존재하지 않는다. 항상 도로를 이용해서 모든 도시로 이동할 수 있다.</p>
+<p>다음 K개 줄에는 쇼핑몰이 있는 도시의 번호가 주어진다. 한 도시에 쇼핑몰이 여러 개 있을 수는 없다.</p></section>
+<section data-kind="output"><p>쇼핑몰이 있는 곳에서 가장 멀리 떨어져 있는 집과의 거리(쇼핑몰과 집의 최단 거리의 최솟값)를 소수점 첫째자리에서 반올림해서 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3 1
+1 2 1
+2 3 1
+3 1 1
+1
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 5 2
+1 2 4
+1 3 1
+2 3 2
+2 4 2
+3 4 1
+2
+4
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>예제 1의 경우에 도로의 길이는 모두 1이고, 쇼핑몰은 1번 도시에만 있다. 쇼핑몰과 가장 먼 거리에 있는 집의 위치는 2번 도시와 3번 도시를 연결하는 도로에서 2번 도시와 거리가 0.5만큼 떨어져 있는 위치 위에 있는 곳이다. 이 집과 쇼핑몰의 거리는 1.5이다. 따라서, 반올림하면 2가 된다.</p>
+<p><img alt="" src="./assets/5551/b0fa9e83-2d43-4413-8be8-e7d3aef1f749"/></p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2010/2011 3번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">JOI 国の買い物事情 (Shopping in JOI Kingdom)</h1>
+<section data-kind="description"><p>JOI 国には N 個の町があり，それらの間は M 本の双方向に通行可能な道路で結ばれている．K 個の町にはショッピングモールがあり，国民は道路を通ってそれらの町のいずれかに行き買い物をする．</p>
+<p>家の場所によっては，買い物に行くために長い距離を移動する必要があり，それは非常に不便である．国王はこの実情を把握するため，ショッピングモールのある町までの最短距離が家の場所によってどれだけ長くなりうるのかを調べることにした．家は道路の途中に建てられることもあるので (入力例 1 の説明を参照)，この調査は非常に大変である．そこで国王は，優秀なプログラマーであるあなたに，調査を行うプログラムの作成を依頼した．</p>
+<p>道路の情報とショッピングモールのある町の情報が与えられるとき，ショッピングモールのある町からもっとも遠い道路上の点 (端点も含む) までの距離を求めるプログラムを作成せよ．町の中を移動するのにかかる距離は無視してよい．</p></section>
+<section data-kind="input"><p>標準入力から以下の入力を読み込め．</p>
+<ul>
+<li>1 行目には整数 N, M, K が空白区切りで書かれている．N は JOI 国の町の個数を，M は JOI 国の道路の本数を，K はショッピングモールがある町の個数をそれぞれ表す．町には 1, 2, ... , N の番号がつけられている．</li>
+<li>続く M 行は道路の情報を表す．i + 1 行目 (1 ≤ i ≤ M) には整数 a<sub>i</sub>, b<sub>i</sub>, l<sub>i</sub> (1 ≤ a<sub>i</sub> ≤ N, 1 ≤ b<sub>i</sub> ≤ N, 1 ≤ l<sub>i</sub> ≤ 1000) が空白区切りで書かれている．これは，i 本目の道路が町 a<sub>i</sub> と町 b<sub>i</sub> を結んでおり，長さがli であることを表す．道路の両端が同じ町であることはない．また，任意の 2 つの町 p, q に対し，pと q を結ぶ道路は 2 本以上存在しない．どの町からどの町へもいくつかの道路をたどって行くことができる．</li>
+<li>続く K 行はショッピングモールの情報を表す．i+M+1 行目 (1 ≤ i ≤ K) には 1 つの整数 s<sub>i</sub> (1 ≤ s<sub>i</sub> ≤ N)が書かれている．これは町 s<sub>i</sub> にショッピングモールがあることを表す．s<sub>1</sub>, ..., s<sub>K</sub> の中に同じ値が 2回以上現れることはない．</li>
+</ul></section>
+<section data-kind="output"><p>標準出力に，ショッピングモールのある町までの最短距離の最大値の小数点以下を四捨五入した整数 1つを出力せよ．</p></section>
+<section data-kind="hint"><p>入力例 1 は次のような町を表す．道路の長さはすべて 1 である．ショッピングモールは町 1 にしかない．ショッピングモールのある町までもっとも遠い点は，町 2 と町 3 を結ぶ道路上の，町 2 から距離 0.5 の位置にある点であり，ショッピングモールのある町までの距離は 1.5 である．よって，それを四捨五入した値である 2 を出力する．</p>
+<p><img alt="" src="./assets/5551/b0fa9e83-2d43-4413-8be8-e7d3aef1f749"/></p>
+<p>入力例 1 に対応する図</p></section>
+</section>
+</article>

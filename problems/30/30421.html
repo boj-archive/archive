@@ -1,0 +1,39 @@
+<article data-problem-id="30421" data-locale="en">
+<h1 data-kind="title">30421. Depth First Search</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="6" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Depth-first search is a common search algorithm. Using this algorithm, we can obtain a tree $T$ from an undirected connected graph $G = (V,E)$ with no self-loops nor parallel edges, and a certain starting point $s$.</p>
+<p>The algorithm can be described as follows:</p>
+<ul>
+<li>Set the stack $S$ to be empty, and let $T = (V, \emptyset)$, which means that the edge set of $T$ is initially empty.</li>
+<li>First, push the starting point $s$ into $S$.</li>
+<li>Visit the top vertex $u$ of the stack and mark u as "visited".</li>
+<li>If there is a vertex $v$ adjacent to u and not yet visited, arbitrarily select one from these vertices and let $(u, v)$ be added to the edge set of $T$. Then, push $v$ into the stack $S$, and go back to step $3$. If there is no such vertex, pop $u$ out of the stack.</li>
+</ul>
+<p>It can be proved that when $G$ is a connected graph, the algorithm will obtain a certain spanning tree $T$ of $G$. However, the tree $T$ obtained by the algorithm may not be unique, depending on the search order, i.e., the vertex selected in step 4. If a specific search order can be chosen so that the tree obtained by the algorithm is exactly $T$, then we call $T$ an $s$-dfs tree of $G$ with respect to the starting point $s$.</p>
+<p>Now, given a tree $T$ with $n$ vertices labeled from $1$ to $n$, and an additional $m$ edges, we guarantee that these $m$ edges are distinct and connect different vertices, and are different from the $n-1$ tree edges in $T$. We call these additional $m$ edges non-tree edges. Among these $n$ vertices, we specify exactly $k$ vertices as special vertices.</p>
+<p>Now, you want to know how many ways there are to select a subset of these $m$ non-tree edges (you can possibly select none) such that: after the tree edges of $T$ and the selected non-tree edges are combined to form a graph $G$, there exists a special vertex $s$ such that $T$ is an $s$-dfs tree of $G$.</p>
+<p>Since the answer may be very large, you only need to output the number of solutions modulo $(10^9+7)$.</p></section>
+<section data-kind="input"><p>The first line of input contains an integer $c$, which represents the test case number. $c = 0$ represents that this test case is a sample test.</p>
+<p>The second line of input contains three positive integers $n, m, k$, which represent the number of vertices, the number of non-tree edges, and the number of critical points, respectively.</p>
+<p>Then $n-1$ lines follow, each containing two positive integers $u, v$, representing a tree edge of $T$. It is guaranteed that these $n-1$ edges form a tree.</p>
+<p>Then $m$ lines follow, each containing two positive integers $a, b$, representing a non-tree edge. It is guaranteed that $(a, b)$ does not coincide with an edge on the tree and there are no duplicate edges.</p>
+<p>The last line of input contains $k$ positive integers $s_1, s_2, ..., s_k$, representing the labels of the $k$ special vertices. It is guaranteed that $s_1, s_2, ..., s_k$ are distinct from each other.</p></section>
+<section data-kind="output"><p>Output a line containing an integer, representing the number of solutions, taken modulo $(10^9+7)$.</p></section>
+<section data-kind="constraint"><p>For all test data, it is guaranteed that: $1 \leq k \leq n \leq 5\cdot 10^5,1\leq m\leq 5\cdot 10^5$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">0
+4 2 2
+1 2
+2 3
+3 4
+1 3
+2 4
+2 3
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2023 3번</p></section>
+</article>

@@ -1,0 +1,117 @@
+<article data-problem-id="31621" data-locale="ja">
+<h1 data-kind="title">31621. 庭園 2 (Garden 2)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOI 庭園は縦 N 行，横 N 列のマス目状に区切られた正方形の形をしている． 上から i 行目 (1 ≦ i ≦ N)，左から j 列目 (1 ≦ j ≦ N) のマスは区画 (i, j) と呼ばれている．</p>
+<p>JOI 庭園は土壌にあまり恵まれていないため，各区画には特定の 1 種類の色の花を，<strong>最大</strong> 1 本しか植えることができない． 具体的には，区画 (i, j) には A<sub>i, j</sub> = <code>R</code> のとき赤，A<sub>i, j</sub> = <code>Y</code> のとき黄，A<sub>i, j</sub> = <code>B</code> のとき青の色の花を最大 1 本しか植えることができない．</p>
+<p>ここで，この庭園の管理者である K 理事長は，航空写真を撮った時の見栄えを良くするため，次の手順で花を植えようと思っている．</p>
+<ol>
+<li><strong>大きさ</strong>を表す整数 r を決める．ただし 0 ≦ r ≦ (N-1) ÷ 2 を満たさなければならない．</li>
+<li><strong>中心</strong>を表す区画 (x, y) を決める．ただし r+1 ≦ x ≦ N-r，r+1 ≦ y ≦ N-r を満たさなければならない．</li>
+<li>色 c<sub>0</sub>, c<sub>1</sub>, c<sub>2</sub>, …, c<sub>r</sub> をそれぞれ赤・黄・青の中から選んで決める．</li>
+<li>それぞれの区画 (x', y') について，d = |x'-x| + |y'-y| に応じて以下の規則で花を植える．ただし，|t| は t の絶対値を表す．
+	<ul>
+<li>d ≦ r であるならば，区画 (x', y') には色 c<sub>d</sub> の花を植える．</li>
+<li>d &gt; r であるならば，区画 (x', y') には花を植えない．</li>
+</ul>
+</li>
+</ol>
+<p>庭園の大きさ，各区画に植えることができる花の色の情報が与えられたとき，K 理事長が植えることができる花の数の最大値を求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は以下の形式で与えられる．</p>
+<pre>
+N
+A<sub>1,1</sub>   A<sub>1,2</sub>   …   A<sub>1,N</sub>
+A<sub>2,1</sub>   A<sub>2,2</sub>   …   A<sub>2,N</sub>
+︙
+A<sub>N,1</sub>   A<sub>N,2</sub>   …   A<sub>N,N</sub></pre></section>
+<section data-kind="output"><p>K 理事長が植えることができる花の数の最大値を 1 行で出力せよ．</p></section>
+<section data-kind="constraint"><ul>
+<li>3 ≦ N ≦ 3 500．</li>
+<li>A<sub>i, j</sub> は <code>R</code>，<code>Y</code>，<code>B</code> のいずれかである (1 ≦ i ≦ N, 1 ≦ j ≦ N)．</li>
+<li>N は整数である．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+RYR
+YBY
+BYY
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">9
+YYRYBBBYR
+BYYRRBYBB
+RBRRBRBBY
+RYRBRYRBR
+YYBRYYYRB
+RRYBRYRBR
+RBYRBRBRB
+BRYYRBBBR
+RBBBYBRRY
+</pre>
+<pre data-kind="sample-output">25
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6
+RBYRBY
+BYRBYR
+YRBYRB
+RBYRBY
+BYRBYR
+YRBYRB
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">20
+RRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRR
+RRRRBRRRRRRRRRRRRYRR
+RRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRYRRRRRRRR
+RRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRR
+RRRRRYRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRBR
+RRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRR
+</pre>
+<pre data-kind="sample-output">85
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">10
+RRRRRRRRRR
+RYRRRRRRRR
+RRRRYRRRRR
+RBRRRRRRRR
+RRRRRRRRYR
+RBRRRRRRRR
+RRRRBRRRRR
+RBRRRRRRRR
+RRRRRRRRYR
+RRRRRRRRRR
+</pre>
+<pre data-kind="sample-output">25
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2023/2024 예선 2 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

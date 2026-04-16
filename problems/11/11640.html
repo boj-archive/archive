@@ -1,0 +1,94 @@
+<article data-problem-id="11640" data-locale="en">
+<h1 data-kind="title">11640. Scaling Recipes</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A recipe is a list of ingredients and a set of instructions to prepare a dish. It is often written for a particular number of portions. If you have a recipe for 4 portions and you want to make 6 portions, it turns out that simply multiplying the amounts for each ingredient by 1.5 is often wrong! The reason is that the original recipe may have been rounded to the nearest teaspoon, gram, etc., and the rounding errors magnify when a recipe is scaled.</p>
+<p>Some recipes are specifically written to ease the task of scaling. These recipes are developed using “Baker’s percentages.” Each ingredient is listed not only by weight (in grams), but also as a percentage relative to the “main ingredient.” The main ingredient will always have a 100% Baker’s percentage. Note that the sum of the Baker’s percentages from all ingredients is greater than 100%, and that the Baker’s percentages of some ingredients may exceed 100%.</p>
+<p>Table 1: Example Recipe</p>
+<table>
+<thead>
+<tr>
+<th>Ingredient</th>
+<th>Weight (g)</th>
+<th>Percentage (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Olive Oil</td>
+<td>50.9</td>
+<td>11.2</td>
+</tr>
+<tr>
+<td>Garlic</td>
+<td>12.0</td>
+<td>2.7</td>
+</tr>
+<tr>
+<td>Beef</td>
+<td>453.6</td>
+<td>100.0</td>
+</tr>
+<tr>
+<td>Onions</td>
+<td>1134.0</td>
+<td>250.0</td>
+</tr>
+<tr>
+<td>Raisins</td>
+<td>82.5</td>
+<td>18.2</td>
+</tr>
+<tr>
+<td>Bouillon</td>
+<td>10.0</td>
+<td>2.2</td>
+</tr>
+</tbody>
+</table>
+<p>To scale a recipe:</p>
+<ol>
+<li>determine the scaling factor by dividing the number of desired portions by the number of portions for which the recipe is written;</li>
+<li>multiply the weight of the main ingredient with a 100% Baker’s percentage by the scaling factor. This is the scaled weight of the main ingredient;</li>
+<li>calculate the scaled weight of every other ingredient by multiplying its Baker’s percentage by the scaled weight of the main ingredient.</li>
+</ol></section>
+<section data-kind="input"><p>The first line of input specifies a positive integer T ≤ 1000, consisting of the cases to follow. Each case starts with a line with three integers R, P, and D: 1 ≤ R ≤ 20 is the number of ingredients, 1 ≤ P ≤ 12 is the number of portions for which the recipe is written, and 1 ≤ D ≤ 1000 is the number of desired portions. Each of the next R lines is of the form</p>
+<pre>
+&lt;name&gt; &lt;weight&gt; &lt;percentage&gt;</pre>
+<p>where &lt;name&gt; is the name of the ingredient (an alphabetic string of up to 20 characters with no embedded spaces), &lt;weight&gt; is the weight in grams for that ingredient, and &lt;percentage&gt; is its Baker’s percentage. Both &lt;weight&gt; and &lt;percentage&gt; are floating-point numbers with exactly one digit after the decimal point. Each recipe will only have one ingredient with a Baker’s percentage of 100%.</p></section>
+<section data-kind="output"><p>For each case, print Recipe # followed by a space and the appropriate case number (see sample output below). This is followed by the list of ingredients and their scaled weights in grams. The name of the ingredient and its weight should be separated by a single space. Each ingredient is listed on its own line, in the same order as in the input. After each case, print a line of 40 dashes (’-’). Answers within 0.1g of the correct result are acceptable.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+6 4 20
+oliveoil 50.9 11.2
+garlic 12.0 2.7
+beef 453.6 100.0
+onions 1134.0 250.0
+raisins 82.5 18.2
+bouillon 10.0 2.2
+4 5 8
+Milk 265.0 93.0
+SodiumCitrate 11.0 4.0
+WhiteCheddar 285.0 100.0
+DryMacaroni 240.0 84.0
+</pre>
+<pre data-kind="sample-output">Recipe # 1
+oliveoil 254.0
+garlic 61.2
+beef 2268.0
+onions 5670.0
+raisins 412.8
+bouillon 49.9
+----------------------------------------
+Recipe # 2
+Milk 424.1
+SodiumCitrate 18.2
+WhiteCheddar 456.0
+DryMacaroni 383.0
+----------------------------------------
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2015 Rocky Mountain Regional Contest D번</p></section>
+</article>

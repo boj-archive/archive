@@ -1,0 +1,31 @@
+<article data-problem-id="32269" data-locale="en">
+<h1 data-kind="title">32269. Sphinx's Riddle</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1.5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>The Great Sphinx has a riddle for you. You are given a graph on $N$ vertices. The vertices are numbered from $0$ to $N - 1$. There are $M$ edges in the graph, numbered from $0$ to $M - 1$. Each edge connects a pair of distinct vertices and is bidirectional. Specifically, for each $j$ from $0$ to $M - 1$ (inclusive) edge $j$ connects vertices $X[j]$ and $Y [j]$. There is at most one edge connecting any pair of vertices. Two vertices are called <strong>adjacent</strong> if they are connected by an edge.</p>
+<p>A sequence of vertices $v_0 , v_1 , \dots , v_k$ (for $k ≥ 0$) is called a <strong>path</strong> if each two consecutive vertices $v_l$ and $v_{l+1}$ (for each $l$ such that $0 ≤ l &lt; k$) are adjacent. We say that a path $v_0 , v_1 , \dots , v_k$ <strong>connects</strong> vertices $v_0$ and $v_k$. In the graph given to you, each pair of vertices is connected by some path.</p>
+<p>There are $N + 1$ colours, numbered from $0$ to $N$. Colour $N$ is special and is called the <strong>Sphinx's colour</strong>. Each vertex is assigned a colour. Specifically, vertex $i$ ($0 ≤ i &lt; N$) has colour $C[i]$. Multiple vertices may have the same colour, and there might be colours not assigned to any vertex. No vertex has the Sphinx's colour, that is, $0 ≤ C[i] &lt; N$ ($0 ≤ i &lt; N$).</p>
+<p>A path $v_0 , v_1 , \dots , v_k$ (for $k ≥ 0$) is called <strong>monochromatic</strong> if all of its vertices have the same colour, i.e. $C[v_l ] = C[v_{l+1} ]$ (for each $l$ such that $0 ≤ l &lt; k$). Additionally, we say that vertices $p$ and $q$ ($0 ≤ p &lt; N$, $0 ≤ q &lt; N$) are in the same <strong>monochromatic component</strong> if and only if they are connected by a monochromatic path.</p>
+<p>You know the vertices and edges, but you do not know which colour each vertex has. You want to find out the colours of the vertices, by performing <strong>recolouring experiments</strong>.</p>
+<p>In a recolouring experiment, you may recolour arbitrarily many vertices. Specifically, to perform a recolouring experiment you first choose an array $E$ of size $N$, where for each $i$ ($0 ≤ i &lt; N$), $E[i]$ is between $-1$ and $N$ <strong>inclusive</strong>. Then, the colour of each vertex $i$ becomes $S[i]$, where the value of $S[i]$ is:</p>
+<ul>
+<li>$C[i]$, that is, the original colour of $i$, if $E[i] = -1$, or</li>
+<li>$E[i]$, otherwise.</li>
+</ul>
+<p>Note that this means that you can use the Sphinx's colour in your recolouring.</p>
+<p>Finally, the Great Sphinx announces the number of monochromatic components in the graph, after setting the colour of each vertex $i$ to $S[i]$ ($0 ≤ i &lt; N$). The new colouring is applied only for this particular recolouring experiment, so <strong>the colours of all vertices return to the original ones after the experiment finishes</strong>.</p>
+<p>Your task is to identify the colours of the vertices in the graph by performing at most $2\, 750$ recolouring experiments. You may also receive a partial score if you correctly determine for every pair of adjacent vertices, whether they have the same colour.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 ≤ N ≤ 250$</li>
+<li>$N - 1 ≤ M ≤ \frac{N \cdot (N-1)}{2}$</li>
+<li>$0 ≤ X[j] &lt; Y [j] &lt; N$ for each $j$ such that$ 0 ≤ j &lt; M$.</li>
+<li>$X[j] \ne X[k]$ or $Y [j] \ne Y [k]$ for each $j$ and $k$ such that $0 ≤ j &lt; k &lt; M$.</li>
+<li>Each pair of vertices is connected by some path.</li>
+<li>$0 ≤ C[i] &lt; N$ for each $i$ such that $0 ≤ i &lt; N$.</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2024 &gt; Day 2 6번</p><ul><li>문제를 만든 사람: Joshua Lau</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

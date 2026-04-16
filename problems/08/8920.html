@@ -1,0 +1,50 @@
+<article data-problem-id="8920" data-locale="ko">
+<h1 data-kind="title">8920. 음식점 개업</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 음식점을 개업하려고 한다. 상근이가 살고있는 도시는 크기가 M×M인 격자로 나타낼 수 있다. 따라서, 모든 도로는 수직 또는 수평이고, 각 도로는 0번부터 M-1번까지 번호가 매겨져 있다. 모든 음식점은 수익을 높이기 위해서 교차로에 있다.</p>
+<p>도시에는 큰 아파트가 두 개 있고, 두 아파트는 같은 수평 도로 위에 있다. 아래 그림은 도시의 크기가 11×11이며, 동그라미는 현재 있는 음식점, A 또는 B가 쓰여 있는 곳은 아파트를 나타낸다. 아파트에는 이미 레스토랑이 있다. 교차로는 수직 도로와 수평 도로의 쌍을 이용해 좌표로 나타낸다. 두 교차로 (x<sub>1</sub>, y<sub>1</sub>)과 (x<sub>2</sub>, y<sub>2</sub>)사이의 거리는 |x<sub>1</sub>-x<sub>2</sub>| + |y<sub>1</sub>-y<sub>2</sub>|이다. 아래 그림에서 A와 B의 좌표는 각각 (0, 5), (10, 5)이다.</p>
+<p><img alt="" src="./assets/8920/3d65d24e-4e25-40df-a5d7-282419632283.png"/></p>
+<p>상근이는 두 아파트에 사는 사람이 서로 자주 만난다는 것을 알고 있다. 따라서, 새 음식점을 두 아파트의 중간에 만들려고 한다. 하지만, 이미 있는 음식점과 임대비를 생각해보니 무조건 중간에 만든다고 이익이 가장 높은 것은 아니라는 생각이 들었다. 따라서, 아래 조건을 만족하는 "좋은 곳"을 찾으려고 한다. dist(p,q)는 p와 q 사이의 거리이다.</p>
+<blockquote>p가 "좋은 곳"이 되려면, 각각의 이미 있는 음식점 q에 대해서, dist(p,A) &lt; dist(q,A) 또는 dist(p,B) &lt; dist(q,B)를 만족해야 한다. 즉, dist(p,A) ≥ dist(q,A) 와 dist(p,B) ≥ dist(q,B)를 만족하는 음식점 q가 있는 경우에 p는 "좋은 곳"이 아니다.</blockquote>
+<p>위의 그림에서 (7,4)는 "좋은 곳"이다. 하지만, p=(4,6)은 q=(3,5) 때문에 좋은 곳이 아니다. (dist(p,A) = 5 ≥ dist(q,A) = 3, dist(p,B) = 7 ≥ dist(q,B) = 7) (0,0)도 (0,5) 때문에 좋은 곳이 아니다. </p>
+<p>음식점의 위치가 주어졌을 때, "좋은 곳"의 개수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T가 주어진다. 각 테스트 케이스의 첫째 줄에는 도시의 크기 M과 음식점의 수 N이 주어진다. (2 ≤ M ≤ 60,000, 2 ≤ n ≤ 50,000) 다음 줄에는 음식점의 좌표 x<sub>i</sub>, y<sub>i</sub> (0 ≤ x<sub>i</sub>, y<sub>i</sub> &lt; M)가 주어진다. 두 음식점의 좌표가 같은 경우는 없고, 아파트 A는 첫 번째 음식점, 아파트 B는 두 번째 음식점이 있는 곳에 있다. 또, A와 B는 같은 수평 도로 위에 있다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 "좋은 곳"의 개수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+6 3
+1 3
+4 3
+0 2
+11 11
+0 5
+10 5
+4 9
+2 8
+7 8
+5 6
+3 5
+5 3
+3 2
+7 2
+9 1
+</pre>
+<pre data-kind="sample-output">2
+16
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2010 I번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Restaurant</h1>
+<section data-kind="description"><p>Mr. Kim is planning to open a new restaurant. His city is laid out as a grid with size M×M. Therefore, every road is horizontal or vertical and the horizontal roads (resp., the vertical roads) are numbered from 0 to M-1. For profitability, all restaurants are located near road junctions. The city has two big apartments which are located on the same horizontal road. The figure below shows an example of a city map with size 11×11. A circle represents an existing restaurant and a circle labeled with ‘A’ or ‘B’ represents the location of an apartment. Notice that a restaurant is already located at each apartment. Each road junction is represented by the coordinate of the ordered pair of a vertical road and a horizontal road. The distance between two locations (x1, y1) and (x2, y2) is computed as |x1-x2| + |y1-y2|. In the figure below, the coordinates of A and B are (0, 5) and (10, 5), respectively. </p>
+<p><img alt="" src="./assets/8920/3d65d24e-4e25-40df-a5d7-282419632283.png"/></p>
+<p>Mr. Kim knows that the residents of the two apartments frequently have a meeting. So, he thinks that the best location of a new restaurant is halfway between two apartments. Considering lease expenses and existing restaurants, however, he can’t select the optimal location unconditionally. Hence he decides to regard a location satisfying the following condition as a good place. Let dist(p, q) be the distance between p and q. </p>
+<blockquote>A location p is a good place if for each existing restaurant’s location q, dist(p, A) &lt; dist(q, A) or dist(p, B) &lt; dist(q, B). In other words, p is not a good place if there exists an existing restaurant’s location q such that dist(p, A) ≥ dist(q, A) and dist(p, B) ≥ dist(q, B). </blockquote>
+<p>In the above figure, the location (7, 4) is a good place. But the location p = (4, 6) is not good because there is no apartment which is closer to p than the restaurant at q = (3, 5), i.e., dist(p, A) = 5 ≥ dist(q, A) = 3 and dist(p, B) = 7 ≥ dist(q, B) = 7. Also, the location (0, 0) is not good due to the restaurant at (0, 5). Notice that the existing restaurants are positioned regardless of Mr. Kim’s condition. </p>
+<p>Given n locations of existing restaurants, write a program to compute the number of good places for a new restaurant. </p></section>
+<section data-kind="input"><p>Your program is to read the input from standard input. The input consists of T test cases. The number of test T cases is given in the first line of the input. Each test case starts with a line containing two integers M and n (2 ≤ M ≤ 60,000 and 2 ≤ n ≤ 50,000), which represent the size of a city map and the number of existing restaurants, respectively. The (i+1)-th line of a test case contains two integers x<sub>i</sub> and y<sub>i</sub> (i = 1, 2, ... , n and 0 ≤ x<sub>i</sub>, y<sub>i</sub> &lt; M), which represents the coordinate of the i-th existing restaurant. Assume that all restaurants have distinct coordinates and that the two apartments A and B are positioned at the locations of 1-st restaurant and 2-nd restaurant. Notice that A and B are placed on the same horizontal line. </p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case. Print the number of good places which can be found in a given city map. </p></section>
+</section>
+</article>

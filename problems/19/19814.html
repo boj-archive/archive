@@ -1,0 +1,78 @@
+<article data-problem-id="19814" data-locale="en">
+<h1 data-kind="title">19814. Factory</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>It is suspected, that the military factory on the outskirts of the town is connected with a series of recent crimes. Public Safety Bureau sent inspector Akane to find out if that was the case.</p>
+<p>Akane has a rectangular map of the factory, which is a table of size $m \times n$. Each cell of the map is either empty, or contains one of the factory's workshops. Of course, all workshops are cell-connected. That is, it's possible to get from any workshop to any other workshop through several intermediate workshops, going only between workshops sharing a side. It's also guaranteed, that the factory doesn't enclose any area that doesn't belong to the factory. That is, it's possible to get from any non-workshop cell to the border of the map, going only through non-workshop cells sharing a side.</p>
+<p>Akane believes, that in case there are some clues to find, it's more likely that they are located in the corner of some workshop, rather than in it's center. For the above-mentioned map consider all grid nodes that are at the corner of at least one workshop. Akane calls such nodes important. It's easy to see, that the number of important nodes is at most $(m + 1) \cdot (n + 1)$. Akane also found out, that there are corridors on the border of each workshop cell connecting adjacent grid nodes at the corners of this cell.</p>
+<p>Akane wants to traverse all the important nodes and to do it in a most efficient way. More precisely, Akane wants to make a route going through the nodes of the grid, such that:</p>
+<ul>
+<li>the route starts and ends at the same node;</li>
+<li>between every two nodes Akane goes through a single corridor;</li>
+<li>each important node is visited at least once;</li>
+<li>route goes through important nodes only;</li>
+<li>Akane goes through every corridor at most once.</li>
+</ul>
+<p>Please help Akane find any valid route or determine, that it's impossible. Please note, that it's not required to minimize the length of the route.</p></section>
+<section data-kind="input"><p>The first line contains integers $m$ and $n$ ($1 \le m, n \le 20$) --- the size of the map with the factory.</p>
+<p>The following $m$ lines contain $n$ characters each and describe the factory's map. The character "<code>*</code>" denotes the workshop, while "<code>.</code>" denotes an empty cell.</p></section>
+<section data-kind="output"><p>In case it's impossible to traverse the factory, print "<code>No</code>".</p>
+<p>Otherwise print "<code>Yes</code>" and then the number of corridors Akane will go through.</p>
+<p>Then print the route itself, one grid node per line. Let's number all horizontal grid lines from $0$ to $m$ upside down and number all vertical grid lines from $0$ to $n$ from left to right. Each grid node is described with two integers $r_i$ and $c_i$ ($0 \le r_i \le m$, $0 \le c_i \le n$) --- the row number and the column number.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+***
+***
+.**
+</pre>
+<pre data-kind="sample-output">Yes
+16
+0 0
+0 1
+1 1
+1 2
+1 3
+0 3
+0 2
+1 2
+2 2
+2 3
+3 3
+3 2
+3 1
+2 1
+2 0
+1 0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 4
+****
+</pre>
+<pre data-kind="sample-output">Yes
+10
+0 0
+0 1
+0 2
+0 3
+0 4
+1 4
+1 3
+1 2
+1 1
+1 0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 2
+**
+**
+</pre>
+<pre data-kind="sample-output">No
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Akane's route in the first example is as follows:</p>
+<p><img alt="" src="./assets/19814/7cafe4e5-6c63-4d17-80b6-ba7a856bacac"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia Team High School Programming Contest &gt; Russia Team High School Programming Contest 2019 J번</p></section>
+</article>

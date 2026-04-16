@@ -1,0 +1,30 @@
+<article data-problem-id="2095" data-locale="ko">
+<h1 data-kind="title">2095. 티켓</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>N(1 ≤ N ≤ 30,000)개의 좌석으로 되어 있는 기차가 있다. 편의상 좌석에 1번부터 N번까지의 번호가 붙어있다고 하자. 철도 회사에서는 명절을 맞이하여 귀성하는 가족들에게 기차 티켓을 팔기로 하였다. 문제를 단순화하기 위해서, 편의상 모든 가족들은 L(1 ≤ L ≤ 100)명으로 이루어져 있다고 가정하자.</p>
+<p>각 가족들은 다들 자신이 원하는 좌석이 있다. 즉, 각 가족들은 기차의 특정 좌석부터 연달아 L개의 좌석 티켓을 구매하려 한다. 이와 같이 구매하더라도 기차 티켓의 가격에는 차이가 없지만, 서비스에 만족한 고객들이 추후에 다시 기차를 이용할 가능성이 있기 때문에, 잠재적인 이익이 2만큼 발생하는 것으로 간주한다. 만약 가족에게 기차 티켓을 팔지 못하면 잠재적인 이익이 발생하지 않으며, 기차 티켓을 팔되 원하는 자리가 아닌 경우에는 잠재적 이익이 1이 된다.</p>
+<p>각 가족들이 원하는 좌석이 주어졌을 때, 최대의 잠재적 이익을 구해내는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 세 정수 N, L, M(1 ≤ M ≤ 100,000)이 주어진다. 다음 줄에는 M개의 정수 z(1 ≤ z ≤ N-L+1)가 주어진다. 이는 그 가족이 z번 좌석부터 z+L-1번 좌석까지를 구매하기를 원한다는 의미이다.</p></section>
+<section data-kind="output"><p>첫째 줄에 최대 잠재적 이익을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">20 3 7
+4 2 10 9 16 15 17
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>1, 3, 5번 가족들에게 원하는 대로 판매하고, 4번 가족에게 1~3번을, 2번 가족에게 7~9번을, 6번 가족에게 13~15번을 판매하면 된다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2005 &gt; Day 2 6번</p><ul><li>문제의 오타를 찾은 사람: tjdwo5313</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Ticket Office</h1>
+<section data-kind="description"><p>A ticket office sells tickets for concerts. Instead of selling tickets for single seats it sells bunches of tickets for a fixed number of consecutive seats. The office has received a great number of purchase orders. A purchase order for one bunch of seats specifies the lowest seat number in the bunch. </p>
+<p>The office may not be able to fulfill all of the purchase orders. Moreover, if it only allocates seats exactly as requested in the purchase orders then a great number of seats could remain empty. Therefore, the office applies the following allocation and pricing strategy. If a purchase order is accepted and the allocated seats are exactly those that are requested then the purchaser pays full-price (2 petaks for the bunch). If a purchase order is accepted, but the allocated seats differ from the requested ones (on at least one position) then the purchaser pays half-price (1 petak for the bunch). </p>
+<p>The goal is to maximize the total income.</p>
+<p>You are to write a program that computes the maximal income that can be achieved (Subtask A) and allocates the seats to the selected orders (Subtask B) achieving this income. </p></section>
+<section data-kind="input"><p>The first line of the text file ticket.in contains three integers, M, L, and N. M (1 ≤ M ≤30 000) is the number of seats and L (1 ≤ L ≤ 100) is the number of consecutive seats in every bunch. Seats are numbered from 1 to M. N (1 ≤ N ≤100 000) is the number of purchase orders. The second line contains N integers, defining the purchase orders. The ith number in the line, z (1 ≤ z ≤ M-L+1), means that the ith purchaser requests the bunch of seats starting at seat z and ending at seat z+L-1. </p></section>
+<section data-kind="output"><p>The first line of the text file ticket.out contains an integer, S, the maximal income (Subtask A). The second line contains an integer, Q, the number of accepted orders. The next Q lines describe the seat allocations (Subtask B). Each line contains a pair of integers, x y. The pair x y means that the purchaser x gets the seats starting at seat number y. The lines must be written in the increasing order of seat numbers.</p>
+<p>If there are multiple possibilities, your program should output only one; it does not matter which one.</p></section>
+</section>
+</article>

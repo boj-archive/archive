@@ -1,0 +1,43 @@
+<article data-problem-id="13384" data-locale="en">
+<h1 data-kind="title">13384. Pry Sequence Transformation</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Having solved the edit distance problem years ago, the head of Pry oil has a plan to streamline their formula library. A pry sequence, used to describe a Pry formula, is a sequence of lower-case letters (a through z). Such a sequence is a closely guarded secret and is managed by a computer program written by Pure Evil.</p>
+<p>To record a new pry sequence, you have to start with an existing pry sequence and make edits. Pure Evil charges money for every alteration made. Each letter is priced differently:</p>
+<p>val('a') == 1, val('b')==2, val('c')==3,..., val('z')==26.</p>
+<p>Let A = a<sub>1</sub>a<sub>2</sub>...a<sub>n</sub> (1 ≤ n ≤ 20,000) be an existing pry sequence, and B = b<sub>1</sub>b<sub>2</sub>...b<sub>m</sub> (1 ≤ m ≤ 20,000) be a new sequence to be recorded. You can:</p>
+<ul>
+<li>Insert one symbol into any position: inserting a symbol x incurs a cost of 1 + val(x)/100</li>
+<li>Delete one symbol from any position: deleting a symbol y incurs a cost of 1.</li>
+<li>Replace one symbol at any position: replacing a symbol y for a symbol x incurs a cost of [val(x) + val(y)]/10</li>
+</ul>
+<p>For example: for a total cost of 3.21, you can turn 'ary' into 'tray' by (1) inserting 't' yielding 'tary' (cost: 1.2); (2) deleting 'a' yielding 'try' (cost: 1); and (3) inserting 'a' yielding 'tray' (cost: 1.01). However, you can do better. For a total cost of 3.11, you could instead (1) replace 'a' by 't' yielding 'try' (cost: 2.1); and (2) insert 'a' yielding 'tray' (cost: 1.01).</p>
+<p>YOUR TASK: For a given pair of A and B, you will determine the cheapest cost to record B starting from A in Pure Evil's program. The head of Pry oil doesn't want to record any sequence that Pure Evil charges strictly more than K (0 ≤ K ≤ 100). For sequences that exceed the budget, you will output "TOSS" instead.</p></section>
+<section data-kind="input"><p>The first line contains the number of test cases 1 ≤ T ≤ 20. Following that, there will be T sets of test cases, each containing three lines formatted as follows:</p>
+<ul>
+<li>The first line contains a single number K.</li>
+<li>The second line contains the pry sequence A (presented consecutively without any spaces or puncutation marks in between)</li>
+<li>The third line contains the pry sequence B (presented consecutively without any spaces or puncutation marks in between)</li>
+</ul></section>
+<section data-kind="output"><p>You are to produce T lines. The i-th line contains the answer for i-th test case, reporting a single number that indicates the cost (with exactly 4 digits of accuracy) to make the pry sequence B from the given pry sequence A. If the cost exceeds the budget K, output the word “TOSS”. Note: Use printf(“%.4f”) available in both C/C++ and Java to correctly format the output.</p>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+4
+ary
+tray
+5
+llllammpptp
+llllammpppt
+3
+bcabcabcabcabcabca
+abcbacabcabacbcabc
+</pre>
+<pre data-kind="sample-output">3.1100
+2.1600
+TOSS
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; Asia Thailand National Programming Contest &gt; 2015 ACM-ICPC Thailand National Programming Contest  H번</p></section>
+</article>

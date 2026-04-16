@@ -1,0 +1,105 @@
+<article data-problem-id="27546" data-locale="ja">
+<h1 data-kind="title">27546. タイピング大会 (Typing Contest)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2.5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOIG 国では JOIG 語が使用されており，JOIG 語では文字 <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, <code>F</code>, <code>G</code>, <code>H</code>, <code>I</code>, <code>J</code>, <code>K</code>, <code>L</code>, <code>M</code>, <code>N</code>, <code>O</code> の 15 種類の文字が用いられる．</p>
+<p>来月 JOIG 国で開催されるタイピング大会では，JOIG 語で用いられる 15 種類の文字からなる長さ N の文字列 S を入力するのにかかる時間を競う．この大会では，参加者は以下の条件でタイピングを行う．</p>
+<ul>
+<li>参加者は，1 本の指を使ってタイピングをする．</li>
+<li>参加者は，15 種類の文字のキー 1 つずつを 1 列に並べた，左右に細長いキーボードを使用する．なお，どの位置にどの文字のキーを配置するかは，各参加者が自由に決めることができる．</li>
+<li>参加者は，文字列 S の 1, 2, …, N 文字目のキーをこの順に打つことによって文字列 S を入力する．</li>
+</ul>
+<p>この大会には Q 人が参加する予定である．参加者によってタイピングの能力は様々である．i 番目 (1 ≦ i ≦ Q) の参加者は，タイピングに際して以下のような時間がかかる．</p>
+<ul>
+<li>指の真下にあるキーを 1 回打つのに A<sub>i</sub> ミリ秒かかる．</li>
+<li>指を 1 つ左のキーの上に移動させるのに L<sub>i</sub> ミリ秒かかる．</li>
+<li>指を 1 つ右のキーの上に移動させるのに R<sub>i</sub> ミリ秒かかる．</li>
+</ul>
+<p>文字列 S および各参加者の情報が与えられるので，各参加者に対して，文字列 S の最初の文字を打ち始めてから最後の文字を打ち終わるまでに最短何ミリ秒かかるかを求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は以下の形式で与えられる．</p>
+<pre>
+N
+S
+Q
+A<sub>1</sub> L<sub>1</sub> R<sub>1</sub>
+A<sub>2</sub> L<sub>2</sub> R<sub>2</sub>
+:
+A<sub>Q</sub> L<sub>Q</sub> R<sub>Q</sub></pre></section>
+<section data-kind="output"><p>Q 行出力せよ．i 行目 (1 ≦ i ≦ Q) には，参加者 i が文字列 S の最初の文字を打ち始めてから最後の文字を打ち終わるまでに最短何ミリ秒かかるかを出力せよ．</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≦ N ≦ 1 000 000．</li>
+<li>S は長さ N の文字列である．</li>
+<li>S の各文字は <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, <code>F</code>, <code>G</code>, <code>H</code>, <code>I</code>, <code>J</code>, <code>K</code>, <code>L</code>, <code>M</code>, <code>N</code>, <code>O</code> のいずれかである．</li>
+<li>1 ≦ Q ≦ 150 000．</li>
+<li>1 ≦ A<sub>i</sub> ≦ 10<sup>11</sup> (1 ≦ i ≦ Q)．</li>
+<li>1 ≦ L<sub>i</sub> ≦ 10<sup>11</sup> (1 ≦ i ≦ Q)．</li>
+<li>1 ≦ R<sub>i</sub> ≦ 10<sup>11</sup> (1 ≦ i ≦ Q)．</li>
+<li>N, Q, A<sub>i</sub>, L<sub>i</sub>, R<sub>i</sub> は整数である．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+ABAABB
+1
+100 150 210
+</pre>
+<pre data-kind="sample-output">1110
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6
+CBACAB
+1
+150 240 220
+</pre>
+<pre data-kind="sample-output">2260
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">20
+AAAAAAAAAAAAAAAAAAAA
+1
+230000000 80000000 80000000
+</pre>
+<pre data-kind="sample-output">4600000000
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">7
+EACHBAG
+5
+130 104 162
+107 219 45
+144 168 157
+213 79 257
+100000000000 100000000000 100000000000
+</pre>
+<pre data-kind="sample-output">2078
+1766
+2465
+2894
+1600000000000
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">19
+JOIGCODINGCHALLENGE
+5
+1 1 1
+100 200 200
+225 111 111
+123456789 987654321 987654321
+31415926535 27182818284 27182818284
+</pre>
+<pre data-kind="sample-output">48
+7700
+7494
+30987654300
+1385204334401
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics for Girls &gt; JOIG 2022/2023 6번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

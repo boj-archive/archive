@@ -1,0 +1,104 @@
+<article data-problem-id="22240" data-locale="en">
+<h1 data-kind="title">22240. CIRCUS</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1.5" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>A new circus performance involves using really long ropes, hanging from the flat ceiling of the circus hall. The circus hall entrance and all the ropes are positioned in a straight line. The ceiling is 10<sup>18</sup> units high and the ropes are hanging freely and they reach the ground. The circus performers must move from one rope to another, so that they can get at least M units away from the entrance.</p>
+<p>There are N ropes in total. The i-th rope is hanging from a location that is P<sub>i</sub> units from the entrance, as measured along the hall ceiling.</p>
+<p>The circus performers are careful and don’t jump crazily from one rope to another. Imagine a circus performer is holding the i-th rope at a distance of S units from the ceiling. The performer can swing on the rope she is holding. If swinging on a rope, the performer reaches a point not less than M units away from the entrance, we can consider her task accomplished. While swinging, the performer can grab another rope, which is hanging from a location that is at most S units away from the first rope. Formally, she can grab the j-th rope if |P<sub>i</sub> - P<sub>j</sub>|≤ S. Now, the performer holds both the i-th and j-th ropes. At this time, she would start climbing up the i-th rope, while still keeping in hands the j-th rope. When the performer reaches the point where the i-th rope touches the ceiling, she would make sure the j-th rope is pulled tightly along the ceiling. Only at this point, the performer can continue moving, holding on to the j-th rope, at distance from the ceiling based on how the rope was pulled along the ceiling. Formally, the performer continues her movement holding on to the j-th rope at a distance |P<sub>i</sub> - P<sub>j</sub>| from the ceiling.</p>
+<p><img alt="" src="./assets/22240/1ab788dc-ccb2-4b1c-83da-ce8c0dd41e5b"/>The circus manager wants to add an additional, temporary rope, hung on a position that is D units away from the entrance, measured on the ceiling. This is the rope where the performance will start. The performer’s task is to make her way from this rope to the far end of the circus hall: at least M units away from the entrance. During the moving from one rope to another, the temporary rope is indistinguishable from a regular rope. Your program should answer the question: what is the minimal distance from the ceiling that the performer should hold the temporary rope at, so that she can accomplish her task.</p>
+<p>Consider an example with 3 permanent ropes, positioned respectively 0, 3 and 6 units away from the entrance. The aim is to reach M = 8.</p>
+<p>Consider a temporary rope, 4 units away from the entrance. Imagine a circus performer holding the temporary rope (bold) 3 units away from the ceiling. The performer can reach the rope that is 6 units from the entrance by swinging.</p>
+<p>Once the performer grabs the rope that is 6 units away from the entrance, she starts climbing up the first rope (here – the temporary one).</p>
+<p>After climbing up the first rope, she is holding the second rope 6 - 4 = 2 units from its base. Now the performer is ready to swing and just able to reach the target that is 8 units away from the entrance.</p>
+<p>You need to implement two functions: <code>init</code>, which is called once at the beginning of your program’s execution and processes the initial input parameters, and <code>minLength</code>, which answers one query given a temporary rope’s location. Your function <code>minLength</code> will be called multiple times from the grader program.</p>
+<ul>
+<li><code>init(N, M, P[])</code>
+<ul>
+<li><code>N</code>: the number of ropes</li>
+<li><code>M</code>: the target distance in units</li>
+<li><code>P[]</code>: array of size N that holds the locations of all ropes, measured in units along the ceiling from the entrance</li>
+</ul>
+</li>
+<li><code>minLength(D)</code>
+<ul>
+<li><code>D</code>: distance in units along the ceiling from the entrance where the temporary rope will be located</li>
+</ul>
+</li>
+</ul>
+<p>You have to submit exactly one file, called circus.cpp. This file implements the <code>init</code>, and <code>minLength</code> functions as described above, using the following signatures.</p>
+<ul>
+<li>void init(int N, int M, int P[])</li>
+<li>int minLength(int D)</li>
+</ul>
+<p>File <code>circus.cpp</code> should NOT contain function <code>main()</code>, but can contain other declarations and functions, necessary for correct working of functions <code>init</code> and <code>minLength</code>. Your program should contain <code>#include "circus.h"</code> in the beginning</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ M ≤ 10<sup>9</sup></li>
+<li>0 ≤ P<sub>i</sub> &lt; M</li>
+<li>0 ≤ D &lt; M</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 8
+0
+3
+6
+2
+4
+5
+</pre>
+<pre data-kind="sample-output">2
+3
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (11 Points)</h3>
+<ul>
+<li>0 ≤ N ≤ 100 000</li>
+<li><code>minLength</code> calls = 1</li>
+<li>Only one minLength call with D = 0</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (17 Points)</h3>
+<ul>
+<li>0 ≤ N ≤ 100</li>
+<li><code>minLength</code> calls ≤ 100</li>
+<li>M ≤ 2000</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>Subtask 3 (23 Points)</h3>
+<ul>
+<li>0 ≤ N ≤ 2 000</li>
+<li><code>minLength</code> calls ≤ 1 000</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>Subtask 4 (9 Points)</h3>
+<ul>
+<li>0 ≤ N ≤ 2 000</li>
+<li><code>minLength</code> calls ≤ 1 000 000</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="5">
+<h3>Subtask 5 (31 Points)</h3>
+<ul>
+<li>0 ≤ N ≤ 100 000</li>
+<li><code>minLength</code> calls ≤ 1 000</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="6">
+<h3>Subtask 6 (9 Points)</h3>
+<ul>
+<li>0 ≤ N ≤ 100 000</li>
+<li><code>minLength</code> calls ≤ 1 000 000</li>
+</ul>
+</section>
+<section data-kind="attachment"><ul>
+<li>circus.h</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; Balkan Olympiad in Informatics &gt; BOI 2015 1번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

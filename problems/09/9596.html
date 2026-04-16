@@ -1,0 +1,49 @@
+<article data-problem-id="9596" data-locale="ko">
+<h1 data-kind="title">9596. 바이너리 트리</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>바이너리 트리는 트리 자료 구조로 각 노드가 최대 2개의 자식을 갖는다. 보통 두 자식은 왼쪽 자식과 오른쪽 자식으로 구분한다. 자식을 갖는 노드는 그 자식의 부모라고 한다.</p>
+<p>지시 문자열은 문자열 L, R, U로만 이루여져 있는 문자열이다. L은 왼쪽, R은 오른쪽, U는 위를 의미한다.</p>
+<p>어느 날 상현이는 무한 바이너리 트리를 그리고 있었다. 이 트리의 모든 노드는 두 개의 자식을 갖으며, 모든 노드는 부모를 갖는다. 루트의 부모는 루트 그 자신이 된다. 그 다음 김숭이 보내준 지시 문자열 S을 이용해 트리를 이동하려고 한다. L은 왼쪽 자식, R은 오른쪽 자식, U는 부모로 이동하는 것을 의미한다.</p>
+<p>김숭이 보내준 문자열 S를 이용해 트리를 이동하려고 하는 순간, 강수가 지시 문자열 T를 보내줬다. 상현이는 S를 이용해 트리를 이동한 후 그 즉시 T를 이용해 트리를 이동하려고 한다. 하지만, 상현이는 S를 이용해 이동하면 매우 지친 상태가 될 수 있기 때문에, T의 문자열 중 일부는 스킵할 수도 있다. 이때, 이동이 끝나는 노드의 개수를 구해보자.</p>
+<p>예를 들어, S = L, T = LU인 경우 답은 3이다. S를 이용해 이동하면 루트의 왼쪽 자식에서 이동을 마치게 되고, 이제 T를 이용하면 다음과 같은 4가지 경우가 생긴다.</p>
+<ol>
+<li>T의 모든 글자를 스킵하는 경우 루트의 왼쪽 자식에서 이동을 마치게 된다.</li>
+<li>L을 스킵하는 경우에는 루트에서 이동을 마치게 된다.</li>
+<li>U를 스킵하는 경우에는 루트의 왼쪽 자식의 왼쪽 자식에서 이동을 마치게 된다.</li>
+<li>L과 U를 모두 스킵하지 않는 경우에는 루트의 왼쪽 자식에서 이동을 마치게 된다.</li>
+</ol>
+<p>T를 이용해 이동을 마친 후 가능한 최종 노드의 수는 3개이다.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 N(≤15)가 주어진다. 각 테스트 케이스는 두 개의 문자열로 이루어져 있으며, 길이는 100000을 넘지 않는다. 첫째 줄에는 문자열 S, 둘째 줄에는 문자열 T가 주어지며, 모두 L, R, U로만 이루어져 있다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스 마다 이동을 마칠 수 있는 노드의 개수를 출력한다. 답이 매우 커질 수 있기 때문에 21092013으로 나눈 나머지를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+L
+LU
+L
+L
+</pre>
+<pre data-kind="sample-output">Case 1: 3
+Case 2: 2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2013 H번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Binary Tree</h1>
+<section data-kind="description"><p>Binary Tree is a tree data structure where each node has at most two children, usually they are distinguished as left and right child. And the node having the children are called parent of those children.</p>
+<p>An instruction string is a string consisting of the letters L, R and U. L stands for Left, R for Right and U for Up. Meaning of these will be clear shortly.</p>
+<p>One day I have drawn an inﬁnitely large Binary Tree. In this tree each node has exactly two children (left child and right child) and each of them has a parent. For this problem, we will consider the parent of the root is root itself. I put a pen in the root and follow the instruction string S. That is, we look at the ﬁrst character if it says L we go to left child, if it says R we go to right child and if it says U then to the parent. If we receive a U instruction at root we just end up at root since we assumed parent of the root is root itself.</p>
+<p>Now we have another instruction string T. Starting from the node where we are after following the instruction string S, we will follow the instruction string T. But this time, if we wish we may skip any instruction in the string T (possibly discarding all of them). You have to tell me how many diﬀerent nodes I can end up after following instruction string T (skipping as many instructions as I wish).</p>
+<p>For example:</p>
+<p>Suppose: S = L and T = LU. Our answer is 3. Following S we will end up at the left child of the root. Now, when we follow T, there may be 4 cases:</p>
+<ol>
+<li>Skipping all letters: we will be at the same node where we are.</li>
+<li>Skipping L and following U: we will be at the root.</li>
+<li>Following L and Skipping U: we will be at the left child of current node.</li>
+<li>Following both L and U: we will be at the same node as in case i.Since 3 diﬀerent nodes we can end up after following T, the answer is 3.</li>
+</ol></section>
+<section data-kind="input"><p>First line of the test ﬁle contains an integer N (&lt;= 15) denoting number of test cases. Hence follow N test cases. Each test case consists of two non empty strings. First line will contain instruction string S and the second line will contain the instruction string T. You may assume that there will not be any letter other than L, R or U in these strings. Length of the strings will not be greater than 100000.</p></section>
+<section data-kind="output"><p>For each test case print the case number followed by the number of nodes we can end up ﬁnally. Since the answer may be large, you have to give the answer modulo 21092013.</p></section>
+</section>
+</article>

@@ -1,0 +1,40 @@
+<article data-problem-id="13956" data-locale="en">
+<h1 data-kind="title">13956. Lost Logic</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Gustav is reading about 2-satisfiability, a well known problem of assigning truth values to boolean variables in order to satisfy a list of constraints — simple logical formulas involving two variables each.</p>
+<p>We are using n variables x<sub>1</sub>, x<sub>2</sub>, . . . , x<sub>n</sub> that can take on values 0 (false) and 1 (true). A constraint is a formula of the form a → b where both a and b are possibly negated variables. As usual, → denotes logical implication: a → b is 0 only when a is 1 and b is 0. The negation of variable a is denoted by !a.</p>
+<p>Given an assignment of values to variables, we say that the constraint is satisfied if it evaluates to 1. Gustav has constructed a list of constraints and correctly concluded that there are exactly three different assignments of values to variables that satisfy all the constraints. Gustav has wrote down all three assignments but has, unfortunately, lost the list of constraints.</p>
+<p>Given three assignments of n values to variables, find any list consisting of at most 500 constrains such that the three given assignments are the only assignments that satisfy all the constraints.</p></section>
+<section data-kind="input"><p>The first line contains an integer n (2 ≤ n ≤ 50) — the number of variables. Three lines follow, each describing one assignment. The k-th line contains n space-separated integers v<sub>1</sub><sup>k</sup> , v<sub>2</sub><sup>k</sup> , . . . , v<sub>n</sub><sup>k </sup>, where each v<sub>i</sub><sup>k</sup> is either 0 or 1 and denotes the value of the variable x<sub>i</sub> in the k-th assignment. All three assignments will be different.</p></section>
+<section data-kind="output"><p>If there is no solution output a single line containing the integer −1.</p>
+<p>Otherwise, the first line should contain an integer m where 1 ≤ m ≤ 500 — the number of constraints in your solution. The k-th of the following m lines should contain the k-th constraint. Each constraint should be a string constructed according to the following rules:</p>
+<ul>
+<li>A variable is a string of the form “xi” where i is an integer between 1 and n inclusive written without leading zeros.</li>
+<li>A literal is a string consisting of a variable possibly preceded by the “!” character.</li>
+<li>A constraint is a string of the form “a -&gt; b” where both a and b are literals. The implication sign consists of the “minus” character and the “greater-than” character and there is a single space character both before and after the implication sign.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+0 0 0
+0 1 0
+1 0 0
+</pre>
+<pre data-kind="sample-output">3
+x1 -&gt; !x2
+x3 -&gt; x1
+x3 -&gt; x2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+0 0 1 0
+1 0 0 0
+1 0 1 1
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2016 L번</p><p>Contest &gt; Open Cup &gt; 2016/2017 Season &gt; Stage 8: Grand Prix of Europe L번</p></section>
+</article>

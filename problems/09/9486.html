@@ -1,0 +1,258 @@
+<article data-problem-id="9486" data-locale="ko">
+<h1 data-kind="title">9486. 이름 남기기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="12" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>꿍이 자기가 좋아하는 게임에서 최고득점을 달성했다! 이제 이름만 입력하면 되는데 몇 가지 귀찮은 과정이 남아있다.</p>
+<ul>
+<li>입력할 수 있는 글자는 A부터 Z까지 26개의 대문자밖에 없다. 숫자도, 공백도, 소문자도, 그 어떠한 다른 문자도 없다.</li>
+<li>UP과 DOWN을 누르면 입력하려는 문자가 바뀐다. 처음 문자는 A로 설정되어 있으며 A에서 DOWN을 누르면 Z로, Z에서 UP을 누르면 A로 바뀐다. </li>
+<li>LEFT와 RIGHT를 누르면 커서를 한 칸씩 움직일 수 있다. 커서가 한 쪽 끝에 있다면 커서는 그 방향으로는 더이상 움직일 수 없다.</li>
+<li>FIRE를 누르면 입력하려는 문자가 입력된다.</li>
+</ul>
+<p>예를 들어, 'ALMA'라는 문자를 입력한다고 가정하자. 그렇다면 꿍은 다음과 같이 'ALMA'를 입력할 수 있다.</p>
+<table>
+<thead>
+<tr>
+<th>행동</th>
+<th>누른 횟수</th>
+<th>입력된 이름 (| = 커서)</th>
+<th>입력하려는 문자</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIRE</td>
+<td>1</td><td>A|</td>
+<td>A</td>
+</tr>
+<tr>
+<td>UP</td>
+<td>11</td>
+<td>A|</td>
+<td>L</td>
+</tr>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>AL|</td>
+<td>L</td>
+</tr>
+<tr>
+<td>UP</td>
+<td>1</td>
+<td>AL|</td>
+<td>M</td>
+</tr>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>ALM|</td>
+<td>M</td>
+</tr>
+<tr>
+<td>DOWN</td>
+<td>12</td>
+<td>ALM|</td>
+<td>A</td>
+</tr>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>ALMA|</td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
+<p>이렇게 하면 28번을 눌러 이름을 입력할 수 있다. 하지만 다음과 같은 경우를 생각해보자.</p>
+<table>
+<thead>
+<tr>
+<th>행동</th>
+<th>누른 횟수</th>
+<th>입력된 이름 (| = 커서)</th>
+<th>입력하려는 문자</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>A|</td>
+<td>A</td>
+</tr>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>AA|</td>
+<td>A</td>
+</tr>
+<tr>
+<td>LEFT</td>
+<td>1</td>
+<td>A|A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>UP</td>
+<td>11</td>
+<td>A|A</td>
+<td>L</td>
+</tr>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>AL|A</td>
+<td>L</td>
+</tr>
+<tr>
+<td>UP</td>
+<td>1</td>
+<td>AL|A</td>
+<td>M</td>
+</tr>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>ALM|A</td>
+<td>M</td>
+</tr>
+</tbody>
+</table>
+<p>이렇게 하면 17번만 눌러도 이름을 입력할 수 있다. 다른 이름을 입력할 때, 가장 적게 버튼을 눌러서 이름을 입력하려면 몇 번을 눌러야 할까? 입력하려는 문자는 A로 시작하며, 이름을 다 입력했을 때 커서의 위치는 상관없다고 하자.</p></section>
+<section data-kind="input"><p>각 테스트 케이스에 대해 길이가 1~18인 대문자로만 이루어진 한 줄의 이름이 주어진다. 입력의 마지막은 0 하나만 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해 각 줄에 이름을 입력할 때 가장 적게 버튼을 누르는 횟수가 몇번인지 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">ALMA
+YES
+0
+</pre>
+<pre data-kind="sample-output">17
+21
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Southeast USA Regional &gt; 2013 Southeast USA Regional Programming Contest &gt; Division 1 J번</p><ul><li>문제를 번역한 사람: seok9311</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">You Win!</h1>
+<section data-kind="description"><p>You just achieved the High Score on your favorite video game! Now, you get to enter your name! You have to use the controller to enter your name, which can be awkward. Here’s how it works:</p>
+<ul>
+<li>There are only the 26 capital letters A to Z, in order. There are no numbers, spaces, lower case letters, or any other characters.</li>
+<li>Pushing UP or DOWN changes the active letter one letter forward (UP) or backward (DOWN). The active letter starts at A. It will not reset when you move around in the name. It also wraps: UP from Z goes to A, DOWN from A goes to Z.</li>
+<li>Pushing LEFT or RIGHT moves the cursor one letter left or right in the current name. Note that once the cursor is at either end of the current name, it cannot move any further in that direction.</li>
+<li>Pushing the FIRE button adds the active letter to the name. </li>
+</ul>
+<p>For example, consider the name ‘ALMA’. One way you could enter ‘ALMA’ is like this:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th># of Pushes</th>
+<th>Name (| = Cursor)</th>
+<th>Active Letter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>A|</td>
+<td>A</td>
+</tr>
+<tr>
+<td>UP</td>
+<td>11</td>
+<td>A|</td>
+<td>L</td>
+</tr>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>AL|</td>
+<td>L</td>
+</tr>
+<tr>
+<td>UP</td>
+<td>1</td>
+<td>AL|</td>
+<td>M</td>
+</tr>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>ALM|</td>
+<td>M</td>
+</tr>
+<tr>
+<td>DOWN</td>
+<td>12</td>
+<td>ALM|</td>
+<td>A</td>
+</tr>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>ALMA|</td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
+<p>This would take 28 button pushes. However, consider entering ‘ALMA’ like this:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th># of Pushes</th>
+<th>Name (| = Cursor)</th>
+<th>Active Letter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>A|</td>
+<td>A</td>
+</tr>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>AA|</td>
+<td>A</td>
+</tr>
+<tr>
+<td>LEFT</td>
+<td>1</td>
+<td>A|A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>UP</td>
+<td>11</td>
+<td>A|A</td>
+<td>L</td>
+</tr>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>AL|A</td>
+<td>L</td>
+</tr>
+<tr>
+<td>UP</td>
+<td>1</td>
+<td>AL|A</td>
+<td>M</td>
+</tr>
+<tr>
+<td>FIRE</td>
+<td>1</td>
+<td>ALM|A</td>
+<td>M</td>
+</tr>
+</tbody>
+</table>
+<p>This takes only 17 button pushes. Given a name, what is the fewest number of button pushes needed to enter that name? Assume that the active letter starts at A, and that it doesn’t matter where the cursor ends up when you’re done.</p></section>
+<section data-kind="input"><p>There will be several test cases in the input. Each test case will consist of a single string on its own line, with from 1 to 18 capital letters, representing a name that must be entered into the High Score list. The input will end with a line with a single 0.</p></section>
+<section data-kind="output"><p>For each test case, output a single integer representing the smallest number of button pushes needed to enter the name. Output no spaces, and do not separate answers with blank lines.</p></section>
+</section>
+</article>

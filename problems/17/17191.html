@@ -1,0 +1,90 @@
+<article data-problem-id="17191" data-locale="en">
+<h1 data-kind="title">17191. Valleys</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Bessie likes sightseeing, and today she is looking for scenic valleys.</p>
+<p>Of interest is an $N \times N$ grid of cells, where each cell has a height. Every cell outside this square grid can be considered to have infinite height.</p>
+<p>A valley is a region of this grid which is contiguous, has no holes, and is such that every cell immediately surrounding it is higher than all cells in the region.</p>
+<p>More formally:</p>
+<ul>
+<li>A set of cells is called "edgewise-contiguous" if one can reach any cell of the set from any other by a sequence of moves up, down, left, or right.</li>
+<li>A set of cells is called "pointwise-contiguous" if one can reach any cell of the set from any other by a sequence of moves up, down, left, right, or diagonally.</li>
+<li>A "region" is a non-empty edgewise-contiguous set of cells.</li>
+<li>A region is called "holey" if the complement of the region (which includes the infinite cells outside the $N \times N$ grid) is not pointwise-contiguous.</li>
+<li>The "border" of a region is the set of cells orthogonally adjacent (up, down, left, or right) to some cell in the region, but which is not in the region itself.</li>
+<li>A "valley" is any non-holey region such that every cell in the region has height lower than every cell on the region's border.</li>
+</ul>
+<p>Bessie's goal is to determine the sum of the sizes of all valleys.</p>
+<p>Examples</p>
+<p>This is a region:</p>
+<pre>
+oo.
+ooo
+..o</pre>
+<p>This is not a region (the middle cell and the lower-right cell are not edgewise-contiguous):</p>
+<pre>
+oo.
+oo.
+..o</pre>
+<p>This is a non-holey region:</p>
+<pre>
+ooo
+o..
+o..</pre>
+<p>This is a holey region (the single cell within the "donut" shape is not pointwise-contiguous with the "outside" of the region):</p>
+<pre>
+ooo
+o.o
+ooo</pre>
+<p>This is another non-holey region (the single cell in the enter is pointwise-contiguous with the cell in the lower-right corner):</p>
+<pre>
+ooo
+o.o
+oo.</pre></section>
+<section data-kind="input"><p>First line contains integer $N$, where $1 \le N \le 750$.</p>
+<p>Next $N$ lines each contain $N$ integers, the heights of the cells of the grid. Each height $h$ will satisfy $1 \le h \le 10^6$. Every height will be a distinct integer.</p>
+<p>In at least 19% of the test cases, it is further guaranteed that $N \leq 100$.</p></section>
+<section data-kind="output"><p>Output a single integer, the sum of the sizes of all valleys.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 10 2
+20 100 30
+3 11 50
+</pre>
+<pre data-kind="sample-output">30
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In this example, there are three valleys of size 1:</p>
+<pre>
+o.o
+...
+o..</pre>
+<p>One valley of size 2:</p>
+<pre>
+...
+...
+oo.</pre>
+<p>One valley of size 3:</p>
+<pre>
+ooo
+...
+...</pre>
+<p>One valley of size 6:</p>
+<pre>
+ooo
+o..
+oo.</pre>
+<p>One valley of size 7:</p>
+<pre>
+ooo
+o.o
+oo.</pre>
+<p>And one valley of size 9:</p>
+<pre>
+ooo
+ooo
+ooo</pre>
+<p>Thus, the answer is 1 + 1 + 1 + 2 + 3 + 6 + 7 + 9 = 30.</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2018-2019 Season &gt; USACO 2019 US Open Contest &gt; Platinum 3번</p></section>
+</article>

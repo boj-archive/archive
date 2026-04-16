@@ -1,0 +1,99 @@
+<article data-problem-id="20657" data-locale="ko">
+<h1 data-kind="title">20657. 가챠를 돌려 동료를 늘리고 최강의 PS 군단을 만들자.</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>우주 최고의 프로그래머 교준이는 $N$명의 학생을 데리고 "최강의 PS 군단"을 만들고자 한다.</p>
+<p>$N$명의 학생 중에는 같이 있을 때 시너지 효과가 발생하는 학생 조합이 있다. $i$번 학생의 "시너지 동료" 집합을 $A_i$라 하자. 이는, $i$번 학생은, 모든 $j \in A_i$에 대하여, 자신이 $j$번 학생과 같이 있을 때 시너지 효과가 나온다고 생각함을 의미한다. 반대로, $j \not \in A_i$라면, $i$번 학생은 자신이 $j$번 학생과 같이 있어도 시너지 효과가 나온다고 생각하지 않음을 의미한다. $(0 \le i \le N-1)$</p>
+<p>교준이가 생각하는 "최강의 PS 군단"의 조건은 꽤 까다롭다. $N$명의 학생이 다음 조건을 모두 만족할 때, 교준이는 "이 $N$명의 학생이 최강의 PS 군단을 이룬다''고 말한다:</p>
+<ul>
+<li>$i$번 학생이 $j$번 학생의 "시너지 동료"라면, $j$번 학생 또한 $i$번 학생의 "시너지 동료"라야 한다$(0 \le i \le N-1, 0 \le j \le N-1)$.</li>
+<li>다음 조건을 모두 만족하도록 $N$명의 학생을 하나 혹은 여러 개의 그룹으로 나눌 수 있다:
+	<ul>
+<li>각 학생은 정확히 하나의 그룹에 속한다.</li>
+<li>각 그룹에 속한 학생의 수는 $1$ 이상 $B$ 이하다.</li>
+<li>자신과 다른 그룹에 속한 "시너지 동료"를 "외부 시너지 동료"라고 하자. 각 그룹에 대하여, 그 그룹에 속한 학생의 "외부 시너지 동료"의 수의 합은 $C$ 이하다.</li>
+</ul>
+</li>
+</ul>
+<p>$N$명의 학생은 교준이에게 있어 "최강의 PS 군단"인지 판별하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 세 정수 $N$, $B$, $C$가 주어진다.</p>
+<p>두 번째 줄부터 $N$개의 줄에 걸쳐, $N$명의 학생의 "시너지 동료"에 대한 정보가 주어진다.</p>
+<p>$(i+2)$번째 줄에는 정수 $|A_i|$와, 집합 $A_i$에 속한 $|A_i|$개의 정수가 주어진다 $(0 \le i \le N - 1)$.</p></section>
+<section data-kind="output"><p>만약, $N$명의 학생이 "최강의 PS 군단"을 이루지 않는다면, 첫 번째 줄에 "NO"(따옴표 제외)를 출력한다.</p>
+<p>만일, $N$명의 학생이 "최강의 PS 군단"을 이룬다면, 첫 번째 줄에 "YES"(따옴표 제외)를 출력한다. 여기서, $K$개의 집합 $P_1, P_2, \cdots, P_K$가 다음 조건을 모두 만족한다고 하자:</p>
+<ul>
+<li>$1 \le K \le N$</li>
+<li>$P_1 \cup P_2 \cup \cdots \cup P_K = \{ 0, 1, \cdots, N-1 \}$</li>
+<li>$P_i \cap P_j = \emptyset$ $(1 \le i &lt; j \le K)$</li>
+<li> $1 \le | P_i | \le B$ $(1 \le i \le K)$</li>
+<li>$\displaystyle \sum_{p \in P_i} \left| A_p \setminus P_i \right| \le C$ $(1 \le i \le K)$</li>
+</ul>
+<p>계속하여, 두 번째 줄에는 정수 $K$를 출력한다.</p>
+<p>또한, 세 번째 줄부터 $K$개의 줄에 걸쳐, $K$개의 집합 $P_1, P_2, \cdots, P_K$애 대한 정보를 출력한다. $(i+2)$번째 줄에는 정수 $| P_i |$와, 집합 $P_i$에 속한 $| P_i |$개의 정수를 오름차순으로 차례대로 출력한다 $(1 \le i \le K)$.</p>
+<p>위와 같은 조건을 만족하는 $(K, P_1, P_2, \cdots, P_K)$가 여러 가지라면, 그 중 아무거나 하나를 취해도 정답으로 인정된다.</p></section>
+<section data-kind="constraint"><p>We always have 1 ≤ n ≤ 2 500, and p + q ≤ 15. Furthermore, it is guaranteed that m<sub>0</sub> + m<sub>1</sub> + . . . + m<sub>n−1</sub> ≤ 30 000. A student never lists herself as one of her friends. For subcases, the inputs have these further restrictions.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 0 1
+0
+</pre>
+<pre data-kind="sample-output">NO
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 1 0
+0
+</pre>
+<pre data-kind="sample-output">YES
+1
+1 0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 1 1
+1 1
+1 0
+</pre>
+<pre data-kind="sample-output">YES
+2
+1 1
+1 0
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4 2 2
+3 1 2 3
+1 0
+2 0 3
+2 2 0
+</pre>
+<pre data-kind="sample-output">YES
+2
+2 0 1
+2 2 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2017 E번</p><ul><li>문제를 번역한 사람: yclock</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Friends</h1>
+<section data-kind="description"><p>High school is all about being in the coolest group of friends. Headmistress Umbridge knows this, and she also knows that knowledge is power. She has collected data on all of the n students at the school, asking each of them who they are friends with. Now she has a list of responses, but she is suspicious that some of the students might not have been entirely truthful during the questioning.</p>
+<p>From anonymous (but highly reliable) sources, Headmistress Umbridge knows that the friendships at her school satisfy the following properties:</p>
+<ul>
+<li>If a is friends with b then b is also friends with a.</li>
+<li>The set of students can be partitioned into groups, such that every student participates in exactly one group, where
+	<ul>
+<li>each group has at least one and at most p students, and</li>
+<li>for each group there are at most q pairs of friends with the first one in the group, and the second one outside of it.</li>
+</ul>
+</li>
+</ul>
+<p>Note that two students in the same group do not have to be friends.</p>
+<p>Umbridge has hired you to figure out whether it is possible that all students are telling the truth, or whether she can be sure that at least one student is lying, and that she therefore should put everyone in detention. Is this morally questionable? Probably.</p>
+<p>(In case the students may be telling the truth, you are worried that her suspicion might fall on you instead; thus you will also want to provide evidence of a valid partition if there is one.)</p></section>
+<section data-kind="input"><p>First a single line with three non-negative integers n, p and q as described above. Next follow n lines, one for each student, starting with student i = 0. Each such line starts with an integer m<sub>i</sub>, denoting the number of friends student number i claims that she has. Then follow m<sub>i</sub> distinct integers between 0 and n − 1, indicating who those friends are (the students are numbered from 0 to n − 1).</p></section>
+<section data-kind="output"><p>If Dolores can be certain someone did’t tell the truth, output “NO”. Otherwise, output “YES”. If you output home on the first line, then you should prove your claim by outputting a partition of the students into groups such that the requirements above hold (if there are several, any one will do): The second line should then contain a positive integer G, the number of groups. The following G lines should each begin with a positive integer g<sub>i</sub>, the number of students in the i-th group. Then on the same line, g<sub>i</sub> integers indicating the students in this group.</p></section>
+</section>
+</article>

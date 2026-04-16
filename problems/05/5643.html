@@ -1,0 +1,86 @@
+<article data-problem-id="5643" data-locale="en">
+<h1 data-kind="title">5643. Spelling Suggestion</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="12" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A spelling suggestion is a part of spelling correction program that generates a set of plausible replacements for words that are likely to be misspelled. One way to measure the plausibility of these replacements is to compute their edit distance against a given misspelled word. The edit distance between two words is the total number of edit operations that have to be done in order to transform one word into the other. Normally these edit operations are insertion, deletion and substitution of a single character including transposition of 2 consecutive characters.<br/>
+ <br/>
+For example, for a word wonder, if the deletion is applied at the character 'o', this word will transform into wnder. And if the substitution with 'a' is applied at 'o', it will become wander. And if the transposition is applied at er, it will become wondre.<br/>
+ <br/>
+In this edit distance strategy, the degree of similarity between two words is up to their minimum edit distance. If the minimum edit distance between word1 and word<sub>2</sub> is lower than the distance between word<sub>1</sub> and word<sub>3</sub>, then word1 is more similar to word<sub>2</sub> than to word<sub>3</sub>. So the word<sub>2</sub> is a better spelling suggestion for word1, comparing with word<sub>3</sub>.<br/>
+ <br/>
+Suppose that you are an employee of a software company which needs to build up a prototype of spelling suggestion program. This prototype tends to be a part of word processing software. The requirement is that it has to use the edit distance strategy for their spelling suggestion. But the substitution operation has to be redefined to match the behavior of mistyping. The cost of substitution of a character with another character depends on the position of them on the keyboard layout. If they are close to each other, the cost is only half of the normal one. For this purpose, the substitution is categorized into near-substitution and far-substitution. Their costs are defined as 1 and 2 respectively. And the costs for insertion, deletion and transposition are 2. In addition, this program must run fast enough to pass the time limit that is set by your manager. By the way for this prototype, an English QWERTY keyboard layout is chosen to be used.<br/>
+Goal<br/>
+To generate optimum spelling suggestions for each input word, where each optimum spelling suggestion is a word in dictionary that has the least minimum edit distance from the given input word. The time limit for 5,000 misspelled words is less than or equal to 5 minutes.</p></section>
+<section data-kind="input"><p>Input is a standard input which contains 3 parts of data. Each of these three parts ends with a blank line.<br/>
+The first part is a set of near-substitution rules, where each rule is kept in one line. Each line has two fields. Each filed is separated by a space. The total no. of rules is less than or equal to 150</p>
+<ul>
+<li>The first field is a character where it can be near-substituted with other characters.</li>
+<li>The second field is a sequence of characters which can be near-substituted for the character in the previous field. There is no space in this field.</li>
+<li>The characters that may be contained in this part are characters that can be typed in using a generic English keyboard layout, which are alpha-numeric characters and some punctuations without space or tab. They are listed as the following.</li>
+</ul>
+<p> <br/>
+abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789`~!@#\$%^&amp;*()-_=+\|[{]};:',&lt;.&gt;/?<br/>
+ <br/>
+The second part is a sequence of words in dictionary, where each word is kept in one line. The total no. of words is less than or equal to 150,000.</p>
+<ul>
+<li>The characters in dictionary are alphabetical characters with an apostrophe punctuation.</li>
+</ul>
+<p>         abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>
+The third part is a sequence of words that need to be checked for their spellings. Each of these words is also kept in one line. The total no. of words is less than or equal to 5,000.</p>
+<ul>
+<li>The characters that may be contained in this part are the same as characters in the first part, which are alpha-numeric characters and some punctuation. (See the first part.)</li>
+</ul>
+<p>Since each of these three parts end with a blank line, the third blank line is the termination of the input.</p></section>
+<section data-kind="output"><p>For each word in the third part, write a line which contains 3 parts of information, separated with a colon.<br/>
+The first part is the given input word.<br/>
+The second part is the minimum edit distance between the input word and suggestion word(s).<br/>
+The third part is an ascending sorted sequence of suggestion word(s), separated with a space. There is no space left after the last word.</p>
+<p> </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">a AqQsSzZ
+b BgGvVnN
+p P0);:oO[{
+r R4$fFeEtT
+z ZaAxX
+
+a
+A
+b
+B
+Z
+angel
+angle
+anger
+angry
+ABC
+
+x
+s
+z
+xx
+xxx
+angre
+angri
+angrt
+angel
+ACB
+BAC
+CAB
+</pre>
+<pre data-kind="sample-output">x:2:A B Z a b
+s:1:a
+z:1:A Z a
+xx:4:A B Z a b
+xxx:6:A ABC B Z a b
+angre:2:anger angle angry
+angri:2:angry
+angrt:2:anger angry
+angel:0:angel
+ACB:2:ABC
+BAC:2:ABC
+CAB:4:A ABC B
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; 2011 ACM-ICPC Asia Phuket Regional Programming Contest F번</p></section>
+</article>

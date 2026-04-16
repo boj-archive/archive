@@ -1,0 +1,107 @@
+<article data-problem-id="22841" data-locale="en">
+<h1 data-kind="title">22841. Trapezoids</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>If you are a computer user, you should have seen pictures drawn with ASCII characters. Such a picture may not look as good as GIF or Postscript pictures, but is much easier to handle. ASCII pictures can easily be drawn using text editors, and can convey graphical information using only text-based media. Programs extracting information from such pictures may be useful.</p>
+<p>We are interested in simple pictures of trapezoids, consisting only of asterisk ('<code>*</code>') characters and blank spaces. A trapezoid (trapezium in the Queen's English) is a four-sided polygon where at least one pair of its sides is parallel. Furthermore, the picture in this problem satises the following conditions.</p>
+<ol>
+<li>All the asterisks in the picture belong to sides of some trapezoid.</li>
+<li>Two sides of a trapezoid are horizontal and the other two are vertical or incline 45 degrees.</li>
+<li>Every side is more than 2 characters long.</li>
+<li>Two distinct trapezoids do not share any asterisk characters.</li>
+<li>Sides of two trapezoids do not touch. That is, asterisks of one trapezoid do not appear in eight neighbors of asterisks of a different trapezoid. For example, the following arrangements never appear.</li>
+</ol>
+<table>
+<tbody>
+<tr>
+<td>
+<pre>
+   ****
+   *  *
+   ****
+****
+*  *
+****</pre>
+</td>
+<td>
+<pre>
+****
+*   * ***
+******* *
+      ***</pre>
+</td>
+<td>
+<pre>
+******
+*   *
+****
+    ****
+    *  *
+    ****</pre>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Some trapezoids may appear inside others. For example, the following is a valid picture.</p>
+<pre>
+*********
+*       *
+* ***   *
+* *  *  *
+* ***** *
+*       *
+*********</pre>
+<p>Your task is to recognize trapezoids in the picture and to calculate the area of each trapezoid. The area of a trapezoid is the number of characters on or inside its four sides, including the areas of the trapezoids inside it, if any.</p></section>
+<section data-kind="input"><p>The input contains several descriptions of pictures. Each of them starts with a line containing an integer h (1 ≤ h ≤ 1000), where h is the height (number of lines) of the picture. Each line of the picture consists only of asterisk and space characters, and contains less than 80 characters. The lines of the picture do not necessarily have the same length and may contain redundant space characters at the end. After the last picture, an integer zero terminates the input.</p></section>
+<section data-kind="output"><p>For each picture, your program should produce output lines each containing two integers m and n in this order, which means there are n trapezoids of area m in the picture. Output lines for one picture should be in ascending order on m and count all the trapezoids in the picture.</p>
+<p>Output lines for two pictures should be separated by a line containing ten hyphen ('<code>-</code>') characters. This separator line should not appear before the output for the first picture nor after the output for the last.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+********
+*      *
+* ***  *
+* * *  *
+* ***  *
+*      *
+********
+9
+
+***
+*  *
+*****     *****
+          *   *
+    ***   *****
+   * *
+  * *
+ ***
+11
+    ****                                    *******************
+   *   *  *********                        *                  *
+  ******  *       *    ****               *  *********        *
+          * ***   *   *  *               *  *         *       *
+***       * *  *  *  ****  *******      *  *  *** ***  *      *
+* *       * ***** *         *   *      *  *   * *  * *  *     *
+***       *       *          ***      *  *    ***   ***  *    *
+          *********                  *  *                 *   *
+                                    *  *********************  *
+                                   *                          *
+                                  *****************************
+0
+</pre>
+<pre data-kind="sample-output">9 1
+56 1
+----------
+12 2
+15 1
+----------
+9 3
+12 2
+15 2
+63 1
+105 1
+264 1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 1999 in Kyoto D번</p></section>
+</article>

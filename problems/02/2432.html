@@ -1,0 +1,36 @@
+<article data-problem-id="2432" data-locale="ko">
+<h1 data-kind="title">2432. 순위 정렬</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 몇 달전에 대박의 꿈을 안고 아이폰 앱의 세계에 발을 들였다. 상근이는 게임을 하나 만들었는데, 이 게임에는 전체 사용자의 순위를 보여주는 기능이 있다. 상근이는 점수를 내림차순으로 정렬해 사용자의 순위를 보여주려고 한다.</p>
+<p>사용자의 점수를 저장하는데 사용한 자료구조는 오직 연산 하나만 수행할 수 있다. 이 연산은 i번째 사용자를 j번째로 옮기는데, 다른 사용자의 상대적인 순서를 바꾸지 않는다.</p>
+<p>예를 들어, i&gt;j인 경우에 j와 i-1번 사이의 사용자의 순위는 1씩 증가한다. 반대로 i&lt;j인 경우에는 i+1과 j 사이의 사용자의 순위가 1씩 감소한다.</p>
+<p>연산을 한 번 사용할 때, 이동시킬 사용자를 찾는데 i단계, 이동할 위치를 찾는데 j단계가 필요하기 때문에, i번째 사용자를 j번째로 옮기는데 드는 비용은 i+j이다. 순위는 1부터 시작한다.</p>
+<p>현재 자료구조에 저장된 점수가 주어졌을 때, 사용자를 내림차순으로 정렬하기 위해 필요한 비용의 최솟값을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 저장된 점수의 수 n (2 ≤ n ≤ 1000) 이 주어진다. 다음 줄에는 점수 s<sub>i</sub>가 현재 자료구조에 저장되어 있는 순서대로 주어진다. (0 ≤ s<sub>i</sub> ≤ 1,000,000) 두 점수가 같은 경우는 없다.</p></section>
+<section data-kind="output"><p>첫째 줄에 점수를 내림차순으로 정렬하기 위해 필요한 이동 횟수를 출력한다. 다음 줄에는 각 이동을 순서대로 출력한다. i번째 점수를 j번째로 옮긴 경우에는 i j를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+20
+30
+5
+15
+10
+</pre>
+<pre data-kind="sample-output">2
+2 1
+3 5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2007 2번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: onjo0127</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Ranklist Sorting</h1>
+<section data-kind="description"><p>You are given the scores of several players in a competition. Your task is to create a ranklist of the players, sorted in decreasing order by score.</p>
+<p>Unfortunately, the data structure used for the list of players supports only one operation, which moves a player from position i to position j without changing the relative order of other players. If i &gt; j, the positions of players at positions between j and i − 1 increase by 1, otherwise if i &lt; j the positions of players at positions between i + 1 and j decrease by 1.</p>
+<p>This operation takes i steps to locate the player to be moved, and j steps to locate the position where he or she is moved to, so the overall cost of moving a player from position i to position j is i + j. Here, positions are numbered starting with 1.</p>
+<p>Determine a sequence of moves to create the ranklist such that the sum of the costs of the moves is minimized.</p></section>
+<section data-kind="input"><p>The ﬁrst line contains n (2 ≤ n ≤ 1000), the number of players. Each of the following n lines contains one non-negative integer si (0 ≤ si ≤ 1,000,000), the scores of the players in the current order. You may assume that all scores are distinct.</p></section>
+<section data-kind="output"><p>In the ﬁrst line of the output print the number of moves used to create the ranklist. The following lines should specify the moves in the order in which they are applied. Each move should be described by a line containing two integers i and j, which means that the player at position i is moved to position j. The numbers i and j must be separated by a single space.</p></section>
+</section>
+</article>

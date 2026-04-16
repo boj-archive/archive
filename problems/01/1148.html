@@ -1,0 +1,53 @@
+<article data-problem-id="1148" data-locale="ko">
+<h1 data-kind="title">1148. 단어 만들기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>어떤 신문엔 이러한 퍼즐이 있다. 3x3의 표에 영문자가 하나씩 있으며, 이 영문자들을 사용해서 최대한 많은 영단어를 만드는 것이 목표이다. 예를 들면, 아래의 퍼즐판에서는 'LINT', 'TILL', 'BRILLIANT' 등을 만들 수 있다.</p>
+<p><img alt="" src="./assets/1148/f9c1d72e-1301-48e6-a40d-09435a29e053.png"/></p>
+<p><br/>
+단어는 최소 4글자 이상이어야 하며, 한 글자당 최대 1번만 사용할 수 있다. 따라서 10글자 이상의 단어는 만들 수 없다. 또한, 표의 정중앙에 있는 글자는 반드시 사용해야 한다. 위 퍼즐판의 경우 'I'는 반드시 사용해야 한다.</p>
+<p>따라서 어떤 글자가 가운데에 있느냐에 따라 퍼즐의 난이도는 천차만별일 것이다. 퍼즐 제작자 남규는 퍼즐판에 어떤 글자를 배치할지는 결정했으나 멍청해서 어떤 글자를 가운데에 놓을지까지는 정하지 못했다.</p>
+<p>보다 못한 조수 재혁이가 어떤 글자를 놓아야 퍼즐이 가장 쉬워지는지(즉, 만들 수 있는 단어의 개수가 가장 많음), 또 어떤 글자를 놓아야 퍼즐이 가장 어려워지는지(즉, 만들 수 있는 단어의 개수가 가장 적음)를 알려주려고 한다. 그러나 재혁이가 망각한 사실이 있으니 자신도 멍청하다는 것이었다. 따라서 당신이 이 문제를 대신 풀어주어야 한다.</p>
+<p>또한 문제 속 세상의 사람들은 우리보다도 멍청해서, 우리보다 훨씬 적은 수의 영단어를 사용한다. 이 단어들을 모두 담고 있는 사전과 퍼즐판에 배치할 9개의 문자가 주어졌을 때, 문제를 푸는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력의 처음에는 사전을 이루는 최대 20만 개의 단어가 주어진다. 각 단어는 4~9글자의 영어 대문자로 이루어져 있으며, 한 줄에 하나씩 주어진다. 또한 사전순으로 정렬되어 있다. 사전 입력의 끝에는 한 줄에 걸쳐 '-' 한 글자가 주어진다.</p>
+<p>그 다음부터 여러 개의 퍼즐판이 주어진다. 각 퍼즐판은 9개의 영어 대문자로 이루어져 있으며, 한 줄에 하나씩 주어진다. 입력의 맨 끝에는 한 줄에 걸쳐 '#' 한 글자가 주어진다.</p></section>
+<section data-kind="output"><p>각 퍼즐판마다 정답을 예제 형식에 맞게 한 줄에 하나씩 출력한다.</p>
+<p>각 문제마다 정답의 개수를 가장 적게 하기 위해 정중앙에 놓아야 할 문자들과 그때의 정답 개수, 정답의 개수를 가장 많게 하기 위해 정중앙에 놓아야 할 문자들과 그 때의 정답 개수를 공백으로 구분하여 출력한다.</p>
+<p>한 개 이상의 문자가 답을 만족할 경우 문자들을 알파벳순으로 정렬하여 출력하며, 중복된 문자는 출력하지 않는다. 첫 번째 예제 출력에서 보듯이 I나 L은 여러 번 등장하지만 한 번씩만 출력하였다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">APPLE
+BANANA
+BANE
+BRILLIANT
+LINT
+PALE
+PROBLEM
+TILL
+TRILL
+-
+LARBITNLI
+LEPAPBNNA
+LEPAPBNAM
+#
+</pre>
+<pre data-kind="sample-output">AB 1 ILT 4
+BN 1 AE 3
+M 0 AE 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; New Zealand Programming Contest &gt; NZPC 2006 I번</p><ul><li>문제를 번역한 사람: kks227</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Central Target</h1>
+<section data-kind="description"><p>Target is a common newspaper word puzzle in which you are given a grid containing nine letters and must find as many words as possible using those letters. For example, the letters in the following grid can be used to form the words ‘LINT’, ‘TILL’, and ‘BRILLIANT’, among others:</p>
+<p><img alt="" src="./assets/1148/f9c1d72e-1301-48e6-a40d-09435a29e053.png"/></p>
+<p>Words must be at least four letters in length, and may use each letter in the grid at most once. (Thus they can be no longer than nine letters.) Furthermore, they must contain the grid’s central letter, in this case ‘I’.</p>
+<p>Once the puzzle-maker has chosen the letters to put in the grid, the choice of which is to be the central letter makes a great difference to the number of words that can be made, and hence the difficulty of the puzzle.</p>
+<p>You are the puzzle-maker’s assistant. You have been given the puzzle-maker’s dictionary of valid words, and must analyse potential grids to see how many words from the dictionary can be formed from them. On each grid, the puzzle-maker has not yet decided which letter to put in the central position, and would like to know which choices would permit the smallest and largest numbers of words to be formed.</p>
+<p>Given a potential grid, you must find out which letter or letters, when placed in the central position, permit the fewest words from the dictionary to be formed according to the rules. And you must find out just how many words that is. And similarly you must find out which letter or letters placed centrally permit the most dictionary words to be formed.</p></section>
+<section data-kind="input"><p>The input file consists of a dictionary of up to 200,000 words followed by any number of grids to be analysed against that dictionary.</p>
+<p>The dictionary consists of words with between four and nine uppercase letters, one per line, given in alphabetical order. A single ‘-’ on a line by itself indicates the end of the dictionary.</p>
+<p>Subsequent lines each contain one grid to be analysed. Each of these lines consists of exactly nine uppercase letters. A single ‘#’ on a line by itself indicates the end of input.</p></section>
+<section data-kind="output"><p>For each input grid, output one line containing the central letter(s) that produce the smallest number of words and that number itself, and the central letter(s) that produce the greatest number of words and that number itself. Where there is more than one letter that produces the minimum or maximum, output all the appropriate letters in alphabetical order (without duplicates, even if a letter appears in the grid more than once—such as I or L in the grid pictured). Separate each number and group of letters with a single space.</p></section>
+</section>
+</article>

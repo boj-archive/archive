@@ -1,0 +1,68 @@
+<article data-problem-id="14110" data-locale="pl">
+<h1 data-kind="title">14110. Agresor</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mirko i Slavko su već tisuću puta odigrali igru Rizik, pa sad pokušavaju izmisliti novu igru zvanu Agresor koja se igra na istoj ploči u obliku zemljopisne karte. Ploča sadrži N zemalja označenih brojevima od 1 do N, te je poznato koji parovi zemalja su susjedi. Neke zemlje mogu biti susjedne čak i ako fizički ne dijele granicu.</p>
+<p>Prije početka igre, u svaku zemlju postavili su određen broj tenkića, te su neke zemlje proglasili “agresorima”, dok su preostale “miroljubive”. Kada to naprave, Mirko i Slavko će naizmjence igrati svaki po jedan potez. Igrač koji ne može odigrati svoj potez gubi igru. Mirko je prvi na potezu.</p>
+<p>Svaki put kada je igrač na potezu, bira jedan od dva tipa poteza:</p>
+<ol>
+<li>Napad:
+	<ul>
+<li>Igrač prvo bira zemlju agresora A u kojoj je TA tenkića, te njoj susjednu miroljubivu zemlju M u kojoj je T<sub>M</sub> tenkića.</li>
+<li>Da bi potez bio dozvoljen mora vrijediti T<sub>M</sub> &gt; 0.</li>
+<li>Zatim svaki tenkić iz zemlje A projektilom uništava po jedan tenkić iz zemlje M.</li>
+<li>Na kraju poteza u zemlji M ostati će T<sub>M</sub> - T<sub>A</sub> tenkića, ili 0 u slučaju da je T<sub>A</sub> &gt; T<sub>M</sub>.</li>
+</ul>
+</li>
+<li>Pomoć:
+	<ul>
+<li>Igrač bira dvije susjedne miroljubive zemlje M i O, u kojima je T<sub>M</sub> i T<sub>O</sub> tenkića.</li>
+<li>Da bi potez bio dozvoljen mora vrijediti T<sub>M</sub> &gt; 0.</li>
+<li>Ako je T<sub>M</sub> neparan, igrač prvo dodaje novi tenkić u zemlju M.</li>
+<li>Zatim se točno polovica tenkića iz zemlje M premješta u zemlju O.</li>
+</ul>
+</li>
+</ol>
+<p>Napomena: Zemlje ne pripadaju pojedinim igračima, tj. svaki igrač u svom potezu može odabrati bilo koje dvije susjedne zemlje, pod uvjetom da je potez dozvoljen.</p>
+<p>Pošto ploča sadrži N zemalja, postoji 2<sup>N</sup> načina da se zemlje raspodijele na agresore i miroljubive. Za svaku moguću raspodjelu, Mirko i Slavko će odigrati po jednu partiju igre. Zanima ih u koliko od tih 2<sup>N</sup> partija će pobijediti Mirko, a u koliko Slavko pod uvjetom da obojica igraju optimalno.</p>
+<p>Za neke raspodijele nijedan igrač ne može osigurati pobjedu. Na primjer, ako nijedna zemlja nije agresor, tada nije moguće uništiti nijedan tenkić, pa igra ne može završiti. </p></section>
+<section data-kind="input"><p>U prvom redu nalazi se cijeli broj N (2 ≤ N ≤ 40), broj zemalja.</p>
+<p>U drugom redu nalazi se N prirodnih brojeva manjih od 40000 koji označavaju brojeve tenkića u zemljama na početku partije, redom od zemlje s oznakom 1 do zemlje s oznakom N.</p>
+<p>U trećem redu nalazi se cijeli broj M (1 ≤ M ≤ 780), broj parova susjednih zemalja.</p>
+<p>U svakom od sljedećih M redova nalaze se po dva prirodna broja koji označavaju par susjednih zemalja. Nijedan par zemalja neće se pojaviti više od jednom na ovom popisu. </p></section>
+<section data-kind="output"><p>U prvi redak potrebno je ispisati ukupan broj partija u kojima pobjeđuje Mirko.</p>
+<p>U drugi redak potrebno je ispisati ukupan broj partija u kojima pobjeđuje Slavko. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+100 100
+1
+1 2
+</pre>
+<pre data-kind="sample-output">2
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+7 5 3 4 5
+5
+1 2
+2 3
+3 1
+3 4
+3 5
+</pre>
+<pre data-kind="sample-output">5
+8
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Četiri su partije od kojih Mirko pobjeđuje u dvije, a Slavko u jednoj:</p>
+<ol>
+<li>Zemlja 1 i zemlja 2 su agresori - Mirko ne može odigrat potez, pa Slavko pobjeđuje.</li>
+<li>Zemlja 1 je agresor, a zemlja 2 miroljubiva - Mirko može u jednom potezu uništit sve tenkiće u zemlji 2, nakon čega Slavko više ne može odigrati potez, pa Mirko pobjeđuje.</li>
+<li>Zemlja 1 je miroljubiva, a zemlja 2 agresor - Mirko pobjeđuje na isti način.</li>
+<li>Zemlja 1 i zemlja 2 su miroljubive - Broj tenkića se u potezu pomoći ne može smanjiti, pa kako nijedna zemlja nije agresor, uvijek će biti moguće odigrati potez pomoći kako god igrači igrali, pa igra nema pobjednika u ovom slučaju. </li>
+</ol></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; The Croatian Programming Contest &gt; CPC 2012 A번</p></section>
+</article>

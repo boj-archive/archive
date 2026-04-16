@@ -1,0 +1,193 @@
+<article data-problem-id="6901" data-locale="en">
+<h1 data-kind="title">6901. Jengaism</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Jenga is a popular game involving a tower constructed of $1 \times 1 \times 3$ blocks. Initially, this tower has $18$ levels, each consisting of three blocks laid side to side. The blocks on alternating levels are oriented at right angles. Thus, each block touches all three of the blocks in the levels above and below it. Here is a picture of the actual game:</p>
+<p><img alt="" src="https://upload.acmicpc.net/37e2f56f-3c36-417c-9d2b-2637692771b0/-/preview/"/></p>
+<p>Play involves each player removing a block from somewhere in the tower, and putting it in a new position on top. The goal is to do this without knocking over the tower. Blocks are always removed from below the highest complete level, and the top level is always completed before a new level is started (at right angles, of course).</p>
+<p>Write a program which reads sequential moves of a Jenga game and determines at what point the tower (or any part of it) falls or topples.</p>
+<p>Note that a structure will topple if its center of gravity, projected onto its base, lies outside the convex hull of its support points. If the center of gravity lies exactly on the edge of this hull, we will assume that the structure is stable.</p></section>
+<section data-kind="input"><p>The first line contains $N$, the number of moves. The next $N$ lines describe one move per line, with two locations separated by a single space. The first is the location of the block to be removed, and the second is where it will be put back. A location is specified as a number, specifying the level, and then a letter <code>A-C</code>, specifying its position in the level (left to right or front to back). For instance, the top level of the initial tower configuration consists of blocks at <code>18A</code>, <code>18B</code>, and <code>18C</code>. Below is a diagram of the pieces, labelled with a front and right side perspective.</p>
+<div>
+<div>
+<table>
+<caption>Front</caption>
+<tbody>
+<tr>
+<td colspan="3">18C</td>
+</tr>
+<tr>
+<td>17A</td>
+<td>17B</td>
+<td>17C</td>
+</tr>
+<tr>
+<td colspan="3">16C</td>
+</tr>
+<tr>
+<td>15A</td>
+<td>15B</td>
+<td>15C</td>
+</tr>
+<tr>
+<td colspan="3">14C</td>
+</tr>
+<tr>
+<td>13A</td>
+<td>13B</td>
+<td>13C</td>
+</tr>
+<tr>
+<td colspan="3">12C</td>
+</tr>
+<tr>
+<td>11A</td>
+<td>11B</td>
+<td>11C</td>
+</tr>
+<tr>
+<td colspan="3">10C</td>
+</tr>
+<tr>
+<td>9A</td>
+<td>9B</td>
+<td>9C</td>
+</tr>
+<tr>
+<td colspan="3">8C</td>
+</tr>
+<tr>
+<td>7A</td>
+<td>7B</td>
+<td>7C</td>
+</tr>
+<tr>
+<td colspan="3">6C</td>
+</tr>
+<tr>
+<td>5A</td>
+<td>5B</td>
+<td>5C</td>
+</tr>
+<tr>
+<td colspan="3">4C</td>
+</tr>
+<tr>
+<td>3A</td>
+<td>3B</td>
+<td>3C</td>
+</tr>
+<tr>
+<td colspan="3">2C</td>
+</tr>
+<tr>
+<td>1A</td>
+<td>1B</td>
+<td>1C</td>
+</tr>
+</tbody>
+</table>
+</div><div>
+<table>
+<caption>Right Side</caption>
+<tbody>
+<tr>
+<td>18A</td>
+<td>18B</td>
+<td>18C</td>
+</tr>
+<tr>
+<td colspan="3">17C</td>
+</tr>
+<tr>
+<td>16A</td>
+<td>16B</td>
+<td>16C</td>
+</tr>
+<tr>
+<td colspan="3">15C</td>
+</tr>
+<tr>
+<td>14A</td>
+<td>14B</td>
+<td>14C</td>
+</tr>
+<tr>
+<td colspan="3">13C</td>
+</tr>
+<tr>
+<td>12A</td>
+<td>12B</td>
+<td>12C</td>
+</tr>
+<tr>
+<td colspan="3">11C</td>
+</tr>
+<tr>
+<td>10A</td>
+<td>10B</td>
+<td>10C</td>
+</tr>
+<tr>
+<td colspan="3">9C</td>
+</tr>
+<tr>
+<td>8A</td>
+<td>8B</td>
+<td>8C</td>
+</tr>
+<tr>
+<td colspan="3">7C</td>
+</tr>
+<tr>
+<td>6A</td>
+<td>6B</td>
+<td>6C</td>
+</tr>
+<tr>
+<td colspan="3">5C</td>
+</tr>
+<tr>
+<td>4A</td>
+<td>4B</td>
+<td>4C</td>
+</tr>
+<tr>
+<td colspan="3">3C</td>
+</tr>
+<tr>
+<td>2A</td>
+<td>2B</td>
+<td>2C</td>
+</tr>
+<tr>
+<td colspan="3">1C</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></section>
+<section data-kind="output"><p>If the tower collapses after removing a block at location $L$, output <code>The tower collapses after removing L</code>.</p>
+<p>If the tower collapses after placing a block at location $L$, output <code>The tower collapses after placing L</code>.</p>
+<p>If all moves execute successfully (i.e., without causing the tower to fall), output <code>The tower never collapses</code>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+6B 19B
+7B 19A
+17B 19C
+17A 20B
+</pre>
+<pre data-kind="sample-output">The tower collapses after removing 17A
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+17C 19C
+17A 19A
+</pre>
+<pre data-kind="sample-output">The tower never collapses
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2004 &gt; CCO 2004 5번</p></section>
+</article>

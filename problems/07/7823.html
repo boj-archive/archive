@@ -1,0 +1,56 @@
+<article data-problem-id="7823" data-locale="en">
+<h1 data-kind="title">7823. Counting BST</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Binary Search Tree (BST) is a rooted binary tree data structure which has following properties:</p>
+<ul>
+<li>Left subtree contains only nodes with value less than the node's value.</li>
+<li>Right subtree contains only nodes with value greater than the node's value.</li>
+<li>All values in the nodes are unique.</li>
+<li>Both left and right subtrees are also binary search tree recursively.</li>
+</ul>
+<p>If there is a new node to be inserted, the following algorithm will be used:</p>
+<ol>
+<li>If the root is empty, then the new node becomes the root and quit, else continue to step 2.</li>
+<li>Set the root as current node.</li>
+<li>If the new node's value is less than current node's value:
+	<ul>
+<li>If current node's left is empty, then set the new node as current node's left-child and quit.</li>
+<li>else set current node's left-child as current node, and repeat step 3.</li>
+</ul>
+</li>
+<li>If the new node's value is greater than current node's value:
+	<ul>
+<li>If current node's right is empty, then set the new node as current node's right-child and quit.</li>
+<li>else set current node's right-child as current node, and repeat step 3.</li>
+</ul>
+</li>
+</ol>
+<p>BST structure depends on its data inserting sequence. Different sequence may yield a different structure though the data set is the same. For example:</p>
+<p>Insert sequence: 1 2 3, the BST will be:</p>
+<p><img alt="" src="./assets/7823/1a79f7c0-ee0e-45d9-9f94-375d417d1ee0.png"/></p>
+<p>If the data is inserted with sequence: 2 1 3, the tree will be:</p>
+<p><img alt="" src="./assets/7823/8d2d7da3-afdc-4efc-864a-0c062d1ba40f.png"/></p>
+<p>On the other hand, different data set may have a same BST structure. For example:</p>
+<p>Insert sequence 2 1 3 will have the same BST structure with 4 6 2, and the tree will be:</p>
+<p><img alt="" src="./assets/7823/0721854d-f90a-48d3-8c00-d91ca74a1ec5.png"/></p>
+<p>Given N nodes BST, calculate how many distinct insert data sequence which result in the same BST structure, assuming that data are taken from range 1..M.</p></section>
+<section data-kind="input"><p>The first line of input contains an integer T (T ≤ 100), the number of test cases. Each case begins with two integers N and M (1 ≤ N ≤ M ≤ 1,000), the number of nodes in BST and the maximum range respectively. The next line contains N integers Ai (1 ≤ Ai ≤ 1,000) the insert sequence that construct a BST.</p></section>
+<section data-kind="output"><p>For each case, output an integer denoting the number of distinct insert data sequence which result in the same BST structure, assuming that data are taken from range 1..M. Modulo this number with 1,000,003.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+3 4
+3 1 4
+3 5
+1 2 3
+4 4
+2 1 10 3
+</pre>
+<pre data-kind="sample-output">8
+10
+3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Jakarta &gt; ACM-ICPC Regional Jakarta 2010 B번</p></section>
+</article>

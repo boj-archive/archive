@@ -1,0 +1,84 @@
+<article data-problem-id="3812" data-locale="ko">
+<h1 data-kind="title">3812. 되팔렘</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/3812/b29dfb94-fcd0-480e-bb49-2b0341ea66c3.jpg"/></p>
+<p> </p>
+<p>되팔렘 민혁이는 매일 아침 물건 시세를 알아보기 위해 온갖 덕질 사이트들을 돌아다닌다. 평소와 같이 시세를 조사하던 민혁이는 손에 들린 핸드폰이 뜨거워짐을 느꼈지만 신경을 쓰지 않았고 이윽고 핸드폰이 폭발하고 말았다!</p>
+<p>정신을 차린 민혁이에게는 초능력이 생겼는데 중고로운 평화나라에 올라온 물건을 보면 내일 이 물건을 되팔 때 가격을 알 수 있게 된 것이다. 신이 난 민혁이는 이 초능력의 이름을 되팔렘의 눈이라고 불렀다.</p>
+<p>중고로운 평화나라의 탈덕 게시판에서는 덕질을 그만둔 사람들이 물건을 파는데 자신의 일부와도 같았던 덕질용품들을 한꺼번에 팔아 덕질과의 연을 끊도록 되어있다.</p>
+<p>진정한 되팔렘으로 거듭난 민혁이는 덕질을 그만둔 사람들에게서 그들의 덕질용품을 모두 사들여 비싼 값에 되팔려고 한다. 과연 어떤 사람들에게서 물건을 사들여야 엄청난 이득을 내는 되팔렘이 될 수 있을까?</p></section>
+<section data-kind="input"><p>첫 번째 줄에는 오늘 되팔렘이 가진 자본금 C가 입력된다. (0 &lt; C ≤ 2<sup>30</sup>)</p>
+<p>다음 줄에는 두개의 정수가 입력되는데 하나는 덕질용품의 개수 N과 물건들을 팔려고 하는 사람들의 수 P다. (0 &lt; N ≤ 500), (0 &lt; P ≤ 50000)</p>
+<p>이후 N개의 줄에서는 두 개의 정수가 입력되는데 각 줄에는 i 번째 덕질용품의 현재 가격인 a<sub>i</sub>와 되팔렘의 눈으로 알아낸 이 물건의 내일 가격 t<sub>i</sub> 이다.  (1 ≤ i ≤ N) (i는 품번이라고 부른다)</p>
+<p>마지막으로는 P개의 줄이 입력되는데 각 줄에는 사람이 파는 덕질용품들의 정보다. 처음에는 이 사람이 가진 덕질용품의 종류 수 R이 입력된다. 그 뒤로는 이 사람이 파는 덕질용품의 품번 s<sub>j</sub>와 갖고 있는 개수 q<sub>j</sub>가 입력된다. (1 ≤ j ≤ R)</p></section>
+<section data-kind="output"><p>되팔렘이 내일 낼 수 있는 최대의 이익을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">500
+4 6
+10 15
+8 6
+20 15
+12 12
+3 1 6 2 7 3 8
+3 3 8 1 10 2 4
+3 4 10 2 5 1 10
+2 1 4 2 4
+1 3 2
+2 4 3 2 1
+</pre>
+<pre data-kind="sample-output">52
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">200000000
+5 30
+2800 3500
+1400 4800
+2900 2800
+500 3800
+3300 4700
+2 2 13 4 15
+4 4 1 1 22 3 17 5 22
+1 3 2
+1 3 6
+4 1 11 2 5 3 7 5 15
+1 5 1
+4 2 26 1 21 3 8 5 26
+2 3 5 2 26
+4 2 30 4 12 3 7 5 14
+3 3 8 2 20 5 3
+1 5 30
+2 1 29 3 3
+5 3 3 1 20 5 26 4 9 2 25
+3 1 2 2 16 3 5
+2 5 5 4 26
+5 2 18 5 10 4 18 1 12 3 30
+3 2 5 3 27 5 4
+4 3 2 4 8 1 20 2 6
+3 2 14 1 1 4 22
+5 2 23 3 26 1 27 5 3 4 6
+1 2 16
+4 1 13 4 10 2 23 5 2
+1 1 14
+1 2 20
+1 3 14
+2 3 21 1 22
+1 2 27
+3 5 24 1 26 3 13
+5 4 15 3 3 2 21 1 5 5 16
+4 2 22 5 1 4 10 1 30
+</pre>
+<pre data-kind="sample-output">2168800
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2012 H번</p><ul><li>문제를 번역한 사람: Riddler</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Shares</h1>
+<section data-kind="description"><p>You are a successful business man who uses to invest some money in the shares market. As a successful man you manage a network of well prepared assistants that can assure you the values of the shares for the next day. Each day you have a capital that you can spend in the market according to your assistants suggestions. In addition, you can only buy packs of shares from several salesmen.</p>
+<p>Your goal is to select which packs should be bought in order to maximize the profits without exceeding the amount of capital you have. Obviously, you can buy each pack only once.</p></section>
+<section data-kind="input"><p>The first line contains the maximum capital C that you can invest (0 &lt; C ≤ 2<sup>30</sup>). The next line has two integers, the number of total shares N (0 &lt; N ≤ 500) and the number of packs P (0 &lt; P ≤ 50000). Each one of the following N lines describe the N shares. Each line contains two integers a<sub>i</sub> and t<sub>i</sub> representing the current price and the expected price for the next day of the ith share (1 ≤ i ≤ N), respectively. Finally, the following P lines contain the information of the packs, one per line. For each line, the first integer R represents the number of different shares that contains this pack. Then for each share type you have two integers s<sub>j</sub> and q<sub>j</sub> (1 ≤ j ≤ R), where s<sub>j</sub> is the id of the jth share and q<sub>j</sub> is the quantity of the jth share in this pack.</p></section>
+<section data-kind="output"><p>An integer that indicates the maximum expected profit for the next day.</p></section>
+</section>
+</article>

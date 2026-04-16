@@ -1,0 +1,84 @@
+<article data-problem-id="25017" data-locale="ko">
+<h1 data-kind="title">25017. 플래피 버드</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/25017/8fc74701-81e1-481c-aa8c-ded30f1d415e"/></p>
+<p>여러분은 2014년에 한때 유행한 <em>플래피 버드</em>라는 게임을 아는가? 앞으로 전진하는 새가 화면 밖으로 넘어가거나 파이프에 충돌하지 않도록 상승과 낙하를 반복하면서 최대한 멀리 나아가는 게임이다.</p>
+<p><em>플래피 버드</em> 게임에 등장하는 새는 사실 교준이가 키우는 애완새 '안나'이다.</p>
+<p>이차원 세계에 살고 있는 교준이와 새 안나는 오늘도 <em>플래피 버드</em> 게임과 비슷한 놀이를 하고 있다. 안나가 하늘을 날아다니면서 선분들을 지나면, 그 선분들의 가중치 합만큼 점수를 얻는 놀이이다.</p>
+<p>이 놀이를 엄밀하게 서술하면 다음과 같다.</p>
+<p>이차원 평면 위에 $x$축 또는 $y$축과 평행한 $N$개의 선분이 있다. $i$번 선분의 가중치는 $A_i$이고, 두 끝 점의 좌표는 $\left( X_{1, i}, Y_{1, i} \right)$, $\left( X_{2, i}, Y_{2, i} \right)$다. $(0 \le i \le N-1)$</p>
+<p>안나는 $x = 0$ 직선 위 원하는 점에서부터 $+x$ 방향으로 날기를 시작하고, $x = W$ 직선 위에 도달하면 날기를 종료한다. 그러나 안전상의 문제로, 안나는 $y = 0$보다 낮게 날거나 $y = H$보다 높게 날 수는 없다. 즉, 안나는 $0 \le x \le W$, $0 \le y \le H$ 영역에서만 날 수 있다.</p>
+<p>안나는 $x$축과 평행하게 날기 때문에 나는 도중에는 자신의 $y$ 좌푯값을 바꿀 수 없다. 그러나 단 한 번 교준이의 도움을 받아 나는 도중에 $y$축에 평행하게 상승 또는 낙하하여 $y$ 좌푯값을 바꿀 수 있다. 상승 및 낙하 과정에서 안나의 $x$ 좌푯값은 변하지 않으며, 상승과 낙하 둘 다 할 수는 없음에 유의하라.</p>
+<p>안나의 이동 경로와 하나 이상의 점을 공유하는 모든 선분의 가중치 합이 안나가 얻는 점수이다.</p>
+<p>예를 들어, $W = 5$, $H = 4$이고 $N = 7$개의 선분이 아래와 같이 놓여있다고 하자.</p>
+<p><img alt="" src="./assets/25017/98b30742-466c-43a1-bf4f-47a8378dc9a8"/></p>
+<p>파란색 실선은 선분을, 점선은 안나의 이동 경로를 나타낸다. 원 안의 수는 선분 번호, 부호가 있는 수는 가중치를 의미한다.</p>
+<p>만약 안나가 $(0, 1)$에서 날기 시작하고, $(2, 1)$에서 $(2, 4)$까지 상승한 다음, $(5, 4)$에서 날기를 마친다면, 0번, 1번, 2번, 4번, 6번 선분을 지나므로 $(-5)+(-1)+5+3+(-4) = -2$점의 점수를 얻는다.</p>
+<p>그러나 안나가 $(0, 3.4)$에서 날기 시작하여, $(1.6, 3.4)$에서 $(1.6, 0.5)$까지 낙하한 후, $(5, 0.5)$에서 날기를 마친다면, 0번, 2번, 5번 선분을 지나므로 $(-5)+5+1 = 1$점의 점수를 얻는다.</p>
+<p>$N$개의 선분에 대한 정보가 주어질 때, 안나가 얻을 수 있는 최대 점수를 구하는 프로그램을 작성하라.</p></section>
+<section data-kind="constraint"><ul>
+<li>입력에서 주어지는 모든 수는 정수이다.</li>
+<li>$2 \le W \le 100\,000$</li>
+<li>$1 \le H \le 100\,000$</li>
+<li>$1 \le N \le 250\,000$</li>
+<li>$1 \le X_{i, j} \le W-1$ $(i \in \{ 1, 2 \}, 0 \le j \le N-1)$</li>
+<li>$0 \le Y_{i, j} \le H$ $(i \in \{ 1, 2 \}, 0 \le j \le N-1)$</li>
+<li>$-1\,000\,000\,000 \le A_i \le 1\,000\,000\,000$ $(0 \le i \le N-1)$</li>
+<li>모든 $0 \le i \le N-1$에 대하여, $X_{1, i} = X_{2, i}$ 또는 $Y_{1, i} = Y_{2, i}$.</li>
+<li>모든 선분의 길이는 양수이다. 즉, 모든 $0 \le i \le N-1$에 대하여, $\left( X_{1, i}, Y_{1, i} \right) \ne \left( X_{2, i}, Y_{2, i} \right)$.</li>
+</ul></section>
+<section data-kind="subtask" data-index="1">
+<h3>서브태스크 1 (7점)</h3>
+<ul>
+<li>$W \le 50$</li>
+<li>$H \le 50$</li>
+<li>$N \le 50$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>서브태스크 2 (8점)</h3>
+<ul>
+<li>$W \le 50$</li>
+<li>$H \le 50$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>서브태스크 3 (10점)</h3>
+<ul>
+<li>$N \le 500$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>서브태스크 4 (14점)</h3>
+<ul>
+<li>$N \le 8\,000$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="5">
+<h3>서브태스크 5 (15점)</h3>
+<ul>
+<li>$X_{1, i} = X_{2, i}$ $(0 \le i \le N-1)$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="6">
+<h3>서브태스크 6 (10점)</h3>
+<ul>
+<li>$Y_{1, i} = Y_{2, i}$ $(0 \le i \le N-1)$</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="7">
+<h3>서브태스크 7 (36점)</h3>
+<ul>
+<li>추가적인 제약 조건이 없다.</li>
+</ul>
+</section>
+<section data-kind="attachment"><ul>
+<li>flappybird_public.zip</li>
+</ul></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; 국제정보올림피아드 대표학생 선발고사 &gt; 2022 &gt; 1차 선발고사 2번</p><ul><li>문제를 만든 사람: yclock</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

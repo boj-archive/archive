@@ -1,0 +1,73 @@
+<article data-problem-id="10065" data-locale="en">
+<h1 data-kind="title">10065. KRAVE</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mirko has bought himself a meadow in the coordinate system. The meadow is in the shape of a rectangle A meters wide and B meters high, whose sides are parallel to coordinate axes. The lower left edge of the meadow is located on point (0, 0) and the upper right on point (A, B).</p>
+<p>Mirko has decided to build horizontal and vertical fences on his meadow. He does this in the following way: first, he picks a point (X, Y ) through which no fence has passed so far and decides whether the new fence is going to be horizontal or vertical. After that, he builds the fence in the chosen direction until he bumps into another fence and connects them there, then goes back and finishes the other part of the fence in the same way.</p>
+<p><img alt="" src="./assets/10065/cde343b2-d61a-4fa0-a1a5-dec0c9a29109.png"/></p>
+<p>Slika 1: The image above shows the meadow’s layout after all the fences have been built from the first test case. The points where Mirko starts building and the order of building is marked.</p>
+<p>Notice that this procedure divides the meadow into a certain number of fields, where each field is a rectangle with fences on the sides and without fences in its interior. More specifically, every newly added fence divides an existing field into exactly two new fields.</p>
+<p>Write a programme that will, based on the descriptions of fences that are built starting from an empty meadow, after each built fence find the area of the two newly appeared fields. Output the areas of these two fields sorted in ascending order.</p></section>
+<section data-kind="input"><p>The first line of input contains two integers A and B (2 ≤ A, B ≤ 10<sup>5</sup>), the width and height of the meadow.</p>
+<p>The second line of input contains the integer N (1 ≤ N ≤ 10<sup>5</sup>), the number of fences being built.</p>
+<p>Each of the following N lines contains three integers X, Y, D (0 &lt; X &lt; A, 0 &lt; Y &lt; B, D ∈ {1, 2}), coordinates of the point where Mirko starts building the fence and the fence direction. Mirko builds a horizontal fence if D = 1 and a vertical one if D = 2.</p>
+<p>Regarding point (X, Y), up until that moment there won’t be a fence passing through it.</p></section>
+<section data-kind="output"><p>The output must consist of N lines. For each fence being built, you must output two space-separated integers in a single line, the area of the smaller newly appeared field and the area of the bigger field, respectively.</p>
+<p>Please note: The required areas may not fit into the 32-bit integer type. We advise you to use the 64-bit type, for example long long (C/C++) or int64 (Pascal).</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">9 7
+5
+3 3 2
+7 2 1
+6 3 2
+5 4 1
+1 4 1
+</pre>
+<pre data-kind="sample-output">21 42
+12 30
+15 15
+6 9
+9 12
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 4
+3
+2 2 2
+1 2 1
+3 2 1
+</pre>
+<pre data-kind="sample-output">8 8
+4 4
+4 4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">9 7
+10
+6 1 2
+2 6 2
+8 5 2
+5 2 2
+4 3 1
+1 2 1
+7 6 1
+3 4 1
+1 4 1
+7 2 1
+</pre>
+<pre data-kind="sample-output">21 42
+14 28
+7 14
+7 21
+9 12
+4 10
+2 12
+3 9
+4 6
+4 8
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2014 &gt; Final Exam #2 2번</p></section>
+</article>

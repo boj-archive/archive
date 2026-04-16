@@ -1,0 +1,42 @@
+<article data-problem-id="3185" data-locale="en">
+<h1 data-kind="title">3185. kviz</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In one very popular internet quiz, player has to give the answer to one very hard question. If player does not give the answer after some period of time, the quiz software will give him the first hint, after that the second hint, and in the end the third hint.</p>
+<p>The only characters that appear in the answer are letters and the following characters: '.' (dot), ',' (comma), ':' (colon), ';' (semi-colon), '!' (exclamation mark), '?' (question mark), '-' (dash) and space (there will be no leading or trailing spaces however). By LETTERS, we mean all letters of English alphabet 'a'-'z' and 'A'-'Z', and by VOWELS we mean letters 'aeiouAEIOU'.</p>
+<p>How do we generate hints?</p>
+<ul>
+<li>First hint is generated from the correct answer - we simply replace the letters with the character '.' (dot).</li>
+<li>Second hint is generated from the first hint - we reveal the first third of all the letters (if the number of letters is not divisible by 3, quotient should be rounded to the nearest integer).</li>
+<li>Third hint is generated from the second hint - we reveal all the remaining vowels. If there are no unrevealed vowels, then the third hint is generated from the first hint - we reveal first two-thirds of all the letters (if number of letters is not divisible by 3, quotient should be rounded to the nearest integer).</li>
+</ul>
+<p>Write a program that will generate all three hints from the given answer.</p></section>
+<section data-kind="input"><p>First and only line of input contains the correct answer from which we have to generate hints. The total number of characters will be at most 50.</p></section>
+<section data-kind="output"><p>First line of output should contain the first hint, second line should contain the second hint, and the third line should contain the third hint.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">Ante, Ante!
+</pre>
+<pre data-kind="sample-output">...., ....!
+Ant., ....!
+Ante, A..e!
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">Vi ste? -Hur. Ben-Hur.
+</pre>
+<pre data-kind="sample-output">.. ...? -.... ...-....
+Vi ste? -.... ...-....
+Vi ste? -.u.. .e.-.u..
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">Upomoc! Lpv s nm pkrl sv smglsnk.
+</pre>
+<pre data-kind="sample-output">......! ... . .. .... .. ........
+Upomoc! Lp. . .. .... .. ........
+Upomoc! Lpv s nm pkrl s. ........
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2005 &gt; Regional Competition - Seniors 1번</p></section>
+</article>

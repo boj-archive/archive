@@ -1,0 +1,81 @@
+<article data-problem-id="3660" data-locale="ko">
+<h1 data-kind="title">3660. 열차 지연</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>작년에 알고스팟 운영진들은 ACM-ICPC 대전 대회에 가기 위해 기차를 타고 이동했다. 하지만, 이것은 곧 엄청난 재앙으로 이어졌다. 대전으로 갈 때는 대전역에 발생한 불로 인해 열차가 지연되었고, 서울로 돌아올 때는 서울에 대한 테러 위협때문에 기차가 엄청나게 지연되었다. 이러한 엄청난 열차의 지연은 다른 열차도 지연되게 만든다. 느린 열차를 타는 것과 급행 열차를 기다리는 것 중 어떤 것이 열차가 지연될 확률이 적을까?</p>
+<p>올해 알고스팟 운영진들은 열차 스케줄을 분석하고 계획을 세우기로 했다. 그들은 기차가 얼마나 지연되고, 얼마나 자주 지연되는지를 조사했다. 이제 이 정보를 가지고 이동 시간의 기댓값이 가장 작은 열차를 타려고 한다.</p>
+<p>각각의 열차에 대해서 알고스팟 운영진은 출발 시간과 소요 시간을 정확하게 알고 있다. 또, 그 열차가 지연될 확률도 알고 있다. 열차가 지연될 확률은 독립이고, 가는 도중에 지연되는 열차가 발생하면, 그 지연을 반영해서 여행 계획을 바꿀 수 있다.</p>
+<p>열차는 항상 정시에 출발한다. 하지만, 도착 시간은 지연될 수 있다. 알고스팟 운영진은 열차가 지연될지 말지를 열차가 출발하기 전까지 알 수 없다. 알고스팟 운영진이 열차를 환승하는데 드는 시간은 0이다. 따라서, 열차가 도착한 시간과 동시에 출발하는 시간의 열차를 탈 수 있다.</p>
+<p>알고스팟 운영진은 첫 기차를 타는 시간을 마음대로 정할 수 있다. 기차를 타고 이동하는데 드는 시간의 기댓값의 최솟값을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수가 주어진다. 테스트 케이스의 개수는 100개를 넘지 않는다.</p>
+<p>각 테스트 케이스의 첫째 줄에는 출발 도시의 이름과 도착 도시의 이름이 주어진다. 출발 도시와 도착 도시의 이름이 같은 경우는 없다. 그 다음 줄에는 열차의 수 n (1 ≤ n ≤ 1000)이 주어진다. 다음 n개의 줄에는 한 줄에 하나씩 열차의 정보가 주어진다.</p>
+<p>열차의 정보는 다음과 같이 구성되어져 있다.</p>
+<ul>
+<li>출발 도시와 도착 도시. 두 도시의 이름이 같은 경우는 없다.</li>
+<li>열차의 출발 시간 m (0 ≤ m ≤ 59). 열차는 항상 1시간에 한 편씩 있으며, m분에 출발한다.</li>
+<li>열차의 소요 시간 t ( 1 ≤ t ≤ 300). 열차가 지연되지 않았을 때 걸리는 시간이다.</li>
+<li>열차가 지연될 퍼센트 확률 p (0 ≤ p ≤ 100).</li>
+<li>열차의 최대 지연 시간 d (1 ≤ d ≤ 120). d의 단위는 분이다.</li>
+</ul>
+<p>모든 도시의 이름은 알파벳 대문자와 소문자로만 이루어져 있으며, 길이는 20을 넘지 않는다. 열차는 항상 정수 분 만큼 지연되며, 확률은 구간 [1, d]에 균일하게 분포되어 있다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서 여행을 하는데 걸리는 시간의 기댓값의 최솟값을 출력한다.</p>
+<p>만약, 도착 도시에 갈 수 없는 경우에는 "IMPOSSIBLE"을 출력하며, 소수점 오차는 10<sup>-6</sup>까지 허용한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+Seoul Daejeon
+3
+Seoul Daejeon 15 68 10 5
+Seoul Daejeon 46 55 50 60
+Daejeon Busan 14 226 10 120
+Seoul Daejeon
+1
+Seoul Busan 10 22 5 10
+Seoul Daejeon
+9
+Seoul Gwangmyeong 15 10 0 1
+Seoul Gwangmyeong 45 10 0 1
+Seoul Cheonan 23 140 10 15
+Gwangmyeong Busan 44 51 60 70
+Busan Incheon 55 147 38 40
+Incheon Daejeon 24 15 30 15
+Incheon Daejeon 54 15 10 35
+Cheonan Anyang 45 140 5 10
+Anyang Incheon 46 96 10 20</pre>
+<pre data-kind="sample-output">68.3
+IMPOSSIBLE
+305.0532857
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>첫 번째 예제에서 서울에서 대전으로 이동할 때, 느린 열차를 타는 것이 더 좋다. 빠른 열차의 소요 시간의 기댓값은 70.25분이다.</p></section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2011 J번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: kipa00</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Train delays</h1>
+<section data-kind="description"><p>Last year, some of the judges tried to travel to NWERC’10 by train. This turned into a big disaster: on the way there, a ﬁre in a control room caused huge delays, while on the return trip, trains in Bremen were delayed due to a terrorist threat in Hamburg. Of course, these huge delays caused other delays in the train schedule, so the big question was which trains to take: would it be better to take this slow regional train now, or wait for that intercity train, which has a big chance of being delayed?</p>
+<p>This year, the judges have planned ahead and carefully analyzed the train schedule. They even kept track of how often trains were delayed and by how much. Now that they have all this information, they want to travel as quickly possible, minimizing the expected duration of the journey. Can you help them?</p>
+<p>For each train connection, the judges know exactly what its scheduled departure time and duration are, as well as the probability that its arrival at the destination will be delayed. You may assume that the probabilities of delays are independent and that the judges can adapt their itinerary as they go, depending on any delays which they might already have incurred. Trains always depart on time, but may arrive late and the judges do not know whether a train’s arrival will be delayed until they have boarded it. It takes judges no time to switch trains, so they can take a connecting train that departs at the same time as they arrive at a place.</p>
+<p>The judges can choose the time of their initial departure as they wish and they want to minimize the expected duration of their total trip.</p></section>
+<section data-kind="input"><p>On the ﬁrst line a positive integer: the number of test cases, at most 100. After that per test case:</p>
+<ul>
+<li>one line with the judges’ place of origin and destination, these are different.</li>
+<li>one line with an integer n (1 ≤ n ≤ 1 000): the number of train connections.</li>
+<li>n lines, each describing a train connection:</li>
+<li>the origin and destination of this connection, these are different.
+	<ul>
+<li>an integer m (0 ≤ m ≤ 59), the departure time in minutes after each full hour.</li>
+<li>an integer t (1 ≤ t ≤ 300), the standard journey time (assuming no delays).</li>
+<li>an integer p (0 ≤ p ≤ 100), the probability of delays as a percentage.</li>
+<li>an integer d (1 ≤ d ≤ 120), the maximum delay in minutes.</li>
+</ul>
+</li>
+</ul>
+<p>All place names are given as strings of upper and lower case alphabetical characters, of length at most 20. If a train is delayed, then the length of the delay will be a whole number of minutes, and will be uniformly distributed in the range [1, d].</p></section>
+<section data-kind="output"><p>Per test case:</p>
+<ul>
+<li>one line with a ﬂoating point number: the minimum expected duration of the total trip in minutes.</li>
+</ul>
+<p>This number should be accurate up to 10<sup>-6</sup> relative or absolute precision. Output IMPOSSIBLE instead if the destination is not reachable.</p></section>
+<section data-kind="hint"><p>ote in the ﬁrst example that it is better to take the slower train from Seoul to Daejeon, since the fast train would give an expected travel time of 70:25 minutes.</p></section>
+</section>
+</article>

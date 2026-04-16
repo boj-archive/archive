@@ -1,0 +1,70 @@
+<article data-problem-id="29058" data-locale="en">
+<h1 data-kind="title">29058. Слежка от президента</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Президент Сноу любит шпионить за своими друзьями и врагами. Чтобы узнать о чем переписывается Плутарх, президент приказал поставить на его компьютер программу, которая будет сообщать какие кнопки нажимает Плутарх.</p>
+<p>На компьютере Плутарха открыто $n$ текстовых окон, в каждом отображается текстовый файл. На момент начала работы шпионской программы все окна пустые. Также известно, что в окне отображаются последние $k$ символов текстового документа. Есть несколько кнопок, которые он нажимает:</p>
+<ul>
+<li>Латинские строчные буквы. В конец текущего текстового файла добавляется символ, соответсвующей нажатой кнопки.</li>
+<li><code>Backspace</code>. Из конца текущего текстового документа удаляется один символ. Если документ пустой, ничего не происходит.</li>
+<li><code>Copy</code>. Та часть текстового файла, которая видна на экране сохраняется в буффер обмена.</li>
+<li><code>Paste</code>. В конец текущего текстового файла добавляется то, что лежит в буффере обмена. Изначально буффер пуст.</li>
+<li><code>Next</code>. Открывает следующее окно. Порядок обхода окон всегда одинаковый. После последнего окна кнока открывает первое.</li>
+</ul>
+<p>Полученные данные нужно обработать. Наверняка все самое ценное будет написано на экране после нажатия всех кнопок. Президент не пожалеет для вас ни одну розу, если вы решите для него эту задачу.</p></section>
+<section data-kind="input"><p>В первой строке входного файла дано три натуральных числа $n$, $m$, $k$ ($1 \le n \le 10; 1 \le m, k \le 1000$) --- количество окон на компьютере Плутарха, количество нажатий клавиш и ограничение на количество отображаемых в окне символов.</p>
+<p>В следующих $n$ строках даны описания нажатых клавиш --- строчные латинские буквы, либо название клавиши из описанных выше.</p></section>
+<section data-kind="output"><p>В единственной строке выходного файла выведите информацию, которая будет отображена на экране компьютера после нажатия всех клавиш. Если текущий текстовый файл пустой выведите <code>Empty</code>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 7 10
+Next
+a
+b
+Copy
+Next
+Paste
+Paste
+</pre>
+<pre data-kind="sample-output">abab
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10 7 10
+a
+b
+Copy
+Backspace
+Paste
+Paste
+Backspace
+</pre>
+<pre data-kind="sample-output">aaba
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">1 7 3
+a
+Copy
+Paste
+Copy
+Paste
+Copy
+Paste
+</pre>
+<pre data-kind="sample-output">aaa
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3 5 10
+a
+b
+Next
+c
+Next
+</pre>
+<pre data-kind="sample-output">Empty
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2015-2016 Season &gt; November 21, 2015 &gt; Basic E번</p><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2015-2016 Season &gt; November 21, 2015 &gt; Advanced E번</p></section>
+</article>

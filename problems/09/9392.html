@@ -1,0 +1,52 @@
+<article data-problem-id="9392" data-locale="en">
+<h1 data-kind="title">9392. Conditional Statements</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Bonjol is given a new tassk in his company. He is given a piece of code written in Pascal programming language for controlling a set of lights, and his task is to refactor the code an minimize its size while keeping the program logic exactly the same as before. The code is made up of several conditional statements. Each conditional statement is a line of the form</p>
+<pre>
+if &lt;variable&gt; &lt;comparison-operator&gt; &lt;comparison-value&gt; then turnOn( &lt;light-number&gt; );</pre>
+<p>where</p>
+<ul>
+<li><code>&lt;variable&gt;</code> is a string of at most 255 lowercase English letters which is the name of a Pascal integer variable;</li>
+<li><code>&lt;comparison-operator&gt;</code> is either "&lt;", "&gt;", or "=";</li>
+<li><code>&lt;comparison-value&gt;</code> is a 32-bit integer constant to which the <code>&lt;variable&gt;</code> is compared;</li>
+<li><code>&lt;light-number&gt;</code> is another 32-bit integer constant which shows the number of the light which should be turned on if the condition "<code>&lt;variable&gt; &lt;comparison-operator&gt; &lt;comparison-value&gt;</code>" holds. (Nothing happens if the light is already turned on.)</li>
+</ul>
+<p>Here is an example of such a code:</p>
+<pre>
+if a &lt; 3 then turnOn( 5 );
+if bcq &gt; -43 then turnOn( -117 );
+if cc = 0 then turnOn( 200 );</pre>
+<p>The only code modification which Bonjol is allowed is to delete a complete line. He wants to delete as many lines as possible such that the modified program remains completely equivalent to its original version. You are to help him and calculate the maximum number of lines which could be deleted.</p></section>
+<section data-kind="input"><p>The input contains several test cases. Each test case starts with a line containing an integer n (1 ≤ n ≤ 500) which is the number of lines in the code. Each of the next n lines has a conditional statement. In each conditional statement, there is a single space after "<code>if</code>", the  <code>&lt;variable&gt;</code>, the  <code>&lt;comparison-operator&gt;</code>, the <code>&lt;comparison-value&gt;</code>, "<code>then</code>", "<code>turnOn(</code>", and the <code>&lt;light-number&gt;</code>. The input terminates with a line containing "0" which should not be processed as a test case.</p>
+<p> </p></section>
+<section data-kind="output"><p>Write the rest of the i-th case, on the i-th line of output. You should just write one integer indicating the maximum number of lines that Bonjol can delete.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+if aa &lt; 4 then turnOn( 3 );
+if aa &gt; 7 then turnOn( 3 );
+if aa = 7 then turnOn( 3 );
+if aa = -1 then turnOn( 3 );
+if aa &lt; 7 then turnOn( 3 );
+if b = 6 then turnOn( 4 );
+if b = 6 then turnOn( 3 );
+4
+if pq = 6 then turnOn( 7 );
+if pq = 6 then turnOn( 7 );
+if pq = 6 then turnOn( 1 );
+if pq = 2 then turnOn( 1 );
+4
+if pq = 6 then turnOn( 8 );
+if pq = 6 then turnOn( 8 );
+if pq = 6 then turnOn( 9 );
+if pq &lt; 8 then turnOn( 9 );
+0
+</pre>
+<pre data-kind="sample-output">3
+1
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; Iran &gt; Tehran Site 2010 F번</p></section>
+</article>

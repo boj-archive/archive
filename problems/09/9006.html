@@ -1,0 +1,51 @@
+<article data-problem-id="9006" data-locale="ko">
+<h1 data-kind="title">9006. 다리</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/9006/565d1dc9-44c7-40ba-9c44-b289111a4ec7.png"/></p>
+<p>도시의 북쪽에서 남쪽으로 흐르는 두 개의 강에 집이 그림처럼 각 강에 늘어서 있다. 여기에 양쪽의 각 집에 사는 사람들이 다른 곳으로 더 빨리 움직일 수 있게 하기 위해 다리를 놓을 생각이다.</p>
+<p>왼쪽 강은 정확히 \(x = -1\)의 세로선이고, 오른쪽 강은 정확히 \(x=1\)의 세로선이다. 다리는 두 강의 각각의 지점을 연결하는 \(x\)-축에 평행한 선으로 표시되어 있다. 집의 위치가 세로선 위에 표시되어 있다.</p>
+<p>다리의 최적 장소를 결정하기 위해 각각의 집이 \((-1, a_{i})\) 혹은 \((1, b_{j})\) (\(i=1,\cdots,n\), \(j=1,\cdots,m\))에 위치할 때,\[\sum_{\forall i,j}d(a_{i}, b_{j}) = \sum_{\forall i, j}\left(|a_{i}-h| + 2 + |h - b_{j}|\right)\]를 최소화하는 \(h\)에, 즉 (가능한) 왼쪽 집에서 오른쪽 집으로 가는 모든 거리의 합을 최소화하는 \(h\)에 다리를 놓는 것이 좋을 것이다. 이를 출력하는 프로그램을 작성하라.</p></section>
+<section data-kind="input"><p>첫째 줄에 T가 주어진다. 이는 입력이 T개의 테스트 케이스로 구성된다는 의미이다. 각각의 테스트 케이스의 첫째 줄에 n과 m이 주어진다. (1 ≤ n, m ≤ 10<sup>6</sup>) n은 왼쪽 강의 집 수를, m은 오른쪽 강의 집 수를 의미한다. 다음 n개의 줄에는 n개의 왼쪽 강의 집 위치인 a<sub>i</sub>가 주어지고, 그 다음 m개의 줄에는 m개의 오른쪽 강의 집 위치 b<sub>j</sub>가 주어진다. (|a<sub>i</sub>|, |b<sub>j</sub>| ≤ 10<sup>7</sup>) 이 (n+m)개의 줄에 주어지는 집의 위치는 모두 다른 정수값이다.</p></section>
+<section data-kind="output"><p>각각의 줄에 대해 문제의 조건을 만족하는 h를 소수점 한 자리까지 한 줄에 출력하라. 그런 h가 여러 개 존재한다면, 가장 작은 값을 출력하면 된다. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3 4
+30
+-16
+5
+-5
+25
+-20
+-10
+4 7
+18
+-15
+-3
+2
+8
+20
+12
+-3
+18
+9
+4
+</pre>
+<pre data-kind="sample-output">-5.0
+4.0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Daejeon Nationalwide Internet Competition 2012 A번</p><ul><li>문제를 번역한 사람: kipa00</li><li>문제의 오타를 찾은 사람: marona</li><li>데이터를 추가한 사람: raararaara</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Bridge</h1>
+<section data-kind="description"><p><img alt="" src="./assets/9006/565d1dc9-44c7-40ba-9c44-b289111a4ec7.png"/>A river runs from north to south in a city. Houses are located along each side of the river as illustrated in Figure 1. The city plans to construct a horizontal bridge across the river so that people in both sides can reach quickly each other through the bridge.</p>
+<p>Precisely, the left side of the river is the vertical line with the x-coordinate of -1, and the right side of the river is the vertical line with the x-coordinate of +1. The vertical strip between two sides represents the river. The bridge is represented as a horizontal segment which connects two points on both sides. The positions of the houses are given on the vertical lines.</p>
+<p>To determine the optimal location of the bridge, the city want to minimize the sum of the distances between pairs (a, b) of houses where a is in the left side and b is in the right side. The distance between a and b is the sum of the distance from a to the end of the bridge, the length of the bridge, and the distance from the end of the bridge to b. Thus we want to construct the bridge so that the sum of all the distances between houses in both sides is minimized.</p>
+<p>More formally, let a<sub>i</sub> and b<sub>j</sub> be the positions of houses in the left and the right side, respectively, i = 1, ..., n and j = 1, ..., m and let h be the position of the bridge. Then the goal is to minimize the following quantity:</p>
+<p>Σ<sub>i,j</sub>d(a<sub>i</sub>, b<sub>j</sub>) = Σ<sub>∀i,j</sub>(|a<sub>i</sub>-h| + 2 + |h-b<sub>j</sub>|).</p>
+<p>the positions of houses are given as integers on the vertical lines with the x-coorinates of -1 or +1. you should find the position of the bridge, that is, the y-coordinate of the horizontal segment representing the bridge, minimizing the sum of all the distances between the houses in both sides.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case starts with integer n and m, the number of houses of the left and the right side, respectively, where 1 ≤ n, m ≤ 1,000,000. Each of the following n lines contains an integer a, representing the y-coordinate of a house in the left side. Also each of the following m lines contains an integer b, representing the y-coordinate of a house in the right side. Note that all the y-coordinates of the houses on each side are distinct, and -10,000,000 ≤ a, b ≤ 10,000,000.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case. The line should contain a real value, the position of the bridge, that is, the y-coordinate of the horizontal segment minimizing the sum of all the distances between the houses of both sides; your output must contain the first digit after the decimal point, that is, simply ignore the ones from the 2nd digit after the decimal point. If there are multiple solutions, then print the smallest value of them.</p></section>
+</section>
+</article>

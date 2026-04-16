@@ -1,0 +1,59 @@
+<article data-problem-id="10436" data-locale="ko">
+<h1 data-kind="title">10436. 무한 유리수 트리</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>무한 유리수 트리는 완전 이진 트리이며, 다음과 같이 정의된다.</p>
+<ul>
+<li>루트는 1/1이다.</li>
+<li>p/q의 왼쪽 자식은 p/(p+q)이다.</li>
+<li>p/q의 오른쪽 자식은 (p+q)/q이다.</li>
+</ul>
+<p>트리의 첫 세 층은 아래와 같이 구성된다.</p>
+<p><img alt="" src="./assets/10436/4d8fa597-fe64-4f2a-a4de-186b39cfe8a7.png"/></p>
+<p>이 무한 유리수 트리를 레벨 오더로(그림에서는 화살표 방향) 순회하여 얻어지는 수들을 나열하면 유리수 수열 F(n)을 얻을 수 있다. 첫 몇 개의 항은 아래와 같다.</p>
+<p>F(1) = 1/1, F(2) = 1/2, F(3) = 2/1, F(4) = 1/3, F(5) = 3/2, F(6) = 2/3, …</p>
+<p>입력으로 기약분수 p/q가 주어지면 F(n)에서 주어진 유리수의 다음 수가 무엇인지 찾는 프로그램을 작성하여라.</p>
+<p>즉, F(n)=p/q일 때 F(n+1)을 찾으면 된다.</p></section>
+<section data-kind="input"><p>첫 줄에 테스트 케이스의 수 P가 주어진다. (1 ≤ P ≤ 1000)</p>
+<p>각 테스트 케이스마다 테스트 케이스의 번호와 기약분수 하나가 공백으로 구분되어 주어진다.</p>
+<p>기약분수는 항상 p/q꼴이며 공백은 주어지지 않는다. p는 분수의 분자이며 q는 분모이다.</p>
+<p>모든 테스트 케이스에서 p와 q는 서로소이며, 0 ≤ p, q ≤ 2147483647을 만족한다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 첫 줄에 테스트 케이스의 번호와 정답을 공백으로 구분하여 출력한다.</p>
+<p>답이 되는 기약분수는 입력 형식과 동일하게 분자/분모 형태로 출력하며, 사이에 공백을 두어선 안 된다.</p>
+<p>모든 테스트 케이스에서 답이 되는 분수의 분자와 분모는 32bit 정수 범위를 넘지 않는다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+1 1/1
+2 1/3
+3 5/2
+4 2178309/1346269
+5 1/10000000
+</pre>
+<pre data-kind="sample-output">1 1/2
+2 3/2
+3 2/5
+4 1346269/1860498
+5 10000000/9999999
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2014 Greater New York Programming Contest F번</p><ul><li>문제를 번역한 사람: portableangel</li><li>데이터를 추가한 사람: leehosu01</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">A Rational Sequence</h1>
+<section data-kind="description"><p>An infinite full binary tree labeled by positive rational numbers is defined by:</p>
+<ul>
+<li>The label of the root is 1/1.</li>
+<li>The left child of label p/q is p/(p+q).</li>
+<li>The right child of label p/q is (p+q)/q.</li>
+</ul>
+<p>The top of the tree is shown in the following figure:</p>
+<p><img alt="" src="./assets/10436/2f407c6a-c82d-4346-8c79-d3d6e4f255c4.png"/></p>
+<p>A rational sequence is defined by doing a level order (breadth first) traversal of the tree (indicated bythe light dashed line). So that:</p>
+<p>F(1) = 1/1, F(2) = 1/2, F(3) = 2/1, F(4) = 1/3, F(5) = 3/2, F(6) = 2/3, …</p>
+<p>Write a program which takes as input a rational number, p/q, in lowest terms and finds the nextrational number in the sequence. That is, if F(n) = p/q, then the result is F(n+1).</p></section>
+<section data-kind="input"><p>The first line of input contains a single integer P, (1 ≤ P ≤ 1000), which is the number of data setsthat follow. Each data set should be processed identically and independently.</p>
+<p>Each data set consists of a single line of input. It contains the data set number, K, which is thenfollowed by a space, then the numerator of the fraction, p, followed immediately by a forward slash(/), followed immediately by the denominator of the fraction, q. Both p and q will be relatively primeand 0 &lt;= p, q &lt;= 2147483647.</p></section>
+<section data-kind="output"><p>For each data set there is a single line of output. It contains the data set number, K, followed by asingle space which is then followed by the numerator of the fraction, followed immediately by aforward slash ('/') followed immediately by the denominator of the fraction. Inputs will be chosen suchthat neither the numerator nor the denominator will overflow a 32-bit integer.</p></section>
+</section>
+</article>

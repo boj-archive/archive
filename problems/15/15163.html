@@ -1,0 +1,24 @@
+<article data-problem-id="15163" data-locale="en">
+<h1 data-kind="title">15163. Intuidiff</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="7" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Nowadays, web applications let us compare revision history for posts and articles using some variant of the quintessential <code>diff</code> utility that finds a small set of insertions and deletions to transform one document into another.</p>
+<p><img alt="" src="./assets/15163/4f4d68f2-54dd-478e-83d9-7260c4c6987c.png"/></p>
+<p>Here is a typical problem with it. Suppose the original document is made up of two paragraphs, <code>P1</code> <code>P2</code>, and we edit it to become <code>P2</code> <code>P1</code>. Then <code>diff</code> might describe the changes as: delete <code>P1</code>, leave <code>P2</code>, insert some new text. The fact that the new text is equal to <code>P1</code> is not used. So, in some sense, <code>diff</code> is “linear” and does not work in the most convenient way possible when we re-order parts of the document.</p>
+<p>Can we do better? (More importantly, can it be finished today?) We will adopt this basic requirement: when a part of the new version of a document has appeared somewhere in the old version, it should be highlighted to reflect this fact.</p>
+<p>To capture this idea, define the Intuidiff distance from one document to another as the smallest integer N, such that the second document is the concatenation of N blocks, where each block is either a substring of the original document or a single new character. (Note that we do not need to worry about deletions because, unlike <code>diff</code>, we do not implicitly begin with the original document—instead, it starts off empty. Thus, the Intuidiff distance from a document to itself is 1. But this is the only counter-intuitive thing about it.)</p>
+<p>Given two strings, compute and print the Intuidiff distance from the first to the second.</p></section>
+<section data-kind="input"><p>The input consists of two lines. Each line contains a string whose length is between 1 and 500 000 inclusive. Each string only contains alphanumeric and underscore characters.</p></section>
+<section data-kind="output"><p>Display the Intuidiff distance from the first string in the input to the second string in the input.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">Paragraph_paragraph
+paragraph_edit3_Paragraph
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>An optimal Intuidiff concatenation for Sample Input 1 is:</p>
+<p><code>p + aragraph_ + e + d + i + t + 3 + _ + Paragraph</code></p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; ACM ICPC South Pacific Divisionals &gt; 2016 South Pacific Divisional Contest I번</p></section>
+</article>

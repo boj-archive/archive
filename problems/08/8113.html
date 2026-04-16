@@ -1,0 +1,68 @@
+<article data-problem-id="8113" data-locale="en">
+<h1 data-kind="title">8113. Disk Optimization</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A disk consists of N sectors numbered successively from 1 to N. Any nonempty sequence of sectors having consecutive numbers is called a block. A length of a block is the number of sectors in the block. Blocks are separate if they have no common sector.</p>
+<p>There are files written on a disk. A single file may be written on many sectors, which need not form a single block. To reconstruct a file correctly one needs to read those sectors in right order. This sequence of sectors determines a sequence of separate blocks - each of them contains one or more sectors. Sectors inside each block are read in order of their numbers.</p>
+<p>A description of a file distribution on a disk is a sequence of pairs of positive integers. Each of these pairs comprises the number of the starting sector of a block and the length of the block.</p>
+<p>The sequence of pairs:</p>
+<pre>
+7 3
+2 1
+5 2
+</pre>
+<p>informs that the contents of the file ought to be read successively from the sectors numbered: 7, 8, 9, next: 2, and next: 5, 6.</p>
+<p>Each sector on a disk may be either free or there may be written a part of only one file (or one whole file).</p>
+<p>Each file has a unique ID - a positive integer in the range of 1 to P, where P is the number of files on the disk.</p>
+<p>A disk is optimized when:</p>
+<ul>
+<li>each file is stored in one block (in consecutive sectors),</li>
+<li>a file with a smaller ID occupies sectors of lower numbers than every file with a greater ID,</li>
+<li>every free sector has a greater number than every occupied sector.</li>
+</ul>
+<p>One may perform the following operations on a disk:</p>
+<ul>
+<li>copying the contents of a block to a separate block of the same length,</li>
+<li>swapping the contents of two separate blocks of the same length.</li>
+</ul>
+<p>Copying a block of length t lasts t microseconds. Swapping contents of two blocks of length t lasts 2 · t microseconds.</p>
+<p>The instruction to copy a block has the form:</p>
+<pre>
+K start new_start length</pre>
+<p>The instruction to swap blocks has the form:</p>
+<pre>
+Z start1 start2 length</pre>
+<p><code>K</code> and <code>Z</code> are short forms of "<i>kopiowanie</i>" ("copying") and "<i>zamiana</i>" ("swapping"), and <code>start</code> is the number of the first sector of a block.</p>
+<p>Write a program that:</p>
+<ul>
+<li>reads from the standard input the number of sectors, the number of files and descriptions of their distributions on the disk,</li>
+<li>examines whether the disk is optimized. If so, the program writes only one word <code>NIC</code> ("<i>nothing</i>") to the standard output. If not, the program generates an appropriate sequence of instructions that optimizes the disk in the shortest time possible (the number of instructions is not important; only the collective time to perform all the instructions signifies); next the program writes the sequence of instructions to the standard output.</li>
+</ul></section>
+<section data-kind="input"><p>In the first line of the standard input there are written two positive integers: the number of sectors on the disk N, not greater than 10,000, and the number of files P.</p>
+<p>Next in the successive lines there are descriptions of file distributions on the disk.</p>
+<p>Each file description contains two numbers in the first line: the file's ID from the range of 1 to P and a positive number denoting the number of separate blocks the file is written in. In the next lines there is the description of the file distribution in a form of an appropriate sequence of pairs of positive integers, one pair per line.</p>
+<p>The numbers in lines are separated by single spaces.</p>
+<p>The data in the standard input are written correctly and your program need not verify that.</p></section>
+<section data-kind="output"><p>The standard output is to contain:</p>
+<ul>
+<li>either only one word <code>NIC</code>, when the disk is already optimized,</li>
+<li>or a sequence of instructions - one per line. Each instruction has to be written conforming to the format given above: first a capital letter <code>K</code> or <code>Z</code>, a single space, then three positive integers separated by single spaces.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">200 2
+2 2
+51 10
+41 10
+1 2
+71 20
+11 20
+</pre>
+<pre data-kind="sample-output">K 21 31 10
+K 11 21 10
+K 71 1 20
+Z 41 51 10
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 1994/1995 &gt; Stage 1 4번</p></section>
+</article>

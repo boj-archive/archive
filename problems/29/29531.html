@@ -1,0 +1,61 @@
+<article data-problem-id="29531" data-locale="en">
+<h1 data-kind="title">29531. Вася</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>В городе Флатбурге праздник! Наконец-то в городе появился собственный Кинг-Конг по имени Вася. В первую неделю жизни в Флатбурге Вася облюбовал одну из центральных улиц, все дома на которой расположены на одной прямой. Больше всего он любит бродить по крышам зданий вдоль улицы. Вася может перебраться с крыши здания высоты $h_1$ на соседнее здание меньшей или равной высоты $h_2$, если $0 \le h_1 - h_2 \le d$.</p>
+<p>А еще Вася всегда берет с собой огромный бамбуковый шест длиной $l$ метров, и используя его может залезать на соседние здания, даже если они выше того, на котором он стоит: если в текущий момент длина шеста $l$, то Вася может забираться на здания с высотами $h_2$, не более чем на $l$ превышающими высоту здания $h_1$, на котором он находится сейчас. Правда после этого от шеста всегда отламывается часть длиной $h_2 - h_1$.</p>
+<p>А еще иногда Вася прыгает на крышах. Если Вася прыгает на крыше $i$-го здания, то его высота уменьшается на $a_i$, а высота всех остальных зданий увеличивается на $b_i$. Если Вася полностью втоптал здание в землю (т.е. если его высота стала неположительной), то прыгать на нем дальше он не будет, потому что это неинтересно.</p>
+<p>Недавно жители Флатбурга подарили на день рождения Васе повесть об одной из его прогулок от крыши первого дома до крыши $n$-го дома. Однако Вася усомнился в документальности этого труда и попросил вас проверить, мог ли он добраться с крыши $1$ дома до крыши $n$ дома так, как написано в повести.</p></section>
+<section data-kind="input"><p>В первой строке входного файла находятся три целых числа: $n$ --- количество домов, $d$ и $l$, $1 \le n \le 2000$, $0 \le d,l \le 10^9$. В следующих $n$ строках находится по три целых числа: $h_i$ --- начальная высота $i$-го дома, $a_i$ и $b_i$, $0 &lt; h_i, a_i, b_i, \le 10^9$. Оставшиеся строки входного файла содержат рассказ о Васе в следующем формате:</p>
+<ul>
+<li>Если в отрывке рассказе описывается прыжок Васи на $i$-м здании, то отрывок содержит подстроку вида 'Vasya jumps on building $i$'.</li>
+<li>Если в отрывке рассказа описывается, как Вася переходит с $i$-го здания на $j$, то отрывок содержит подстроку вида 'Vasya moves from building $i$ to building $j$'. Гарантируется, что $|i - j| = 1$.</li>
+</ul>
+<p>Размер рассказа не превышает $100$ килобайт. Каждая строка содержит не более 1000 символов. В рассказе могут встречаться маленькие и большие латинские буквы и цифры. Гарантируется, что между любые двумя соседними словами есть ровно один пробел или переводы строки.</p></section>
+<section data-kind="output"><p>Если в рассказе содержится ошибка, и Вася не может выполнить какое-то описанное действие, выведите в первую строку выходного файла 'ERROR', в следующую строку выведите $i$ --- номер первого действия, которое Вася сделать не смог.</p>
+<p>Иначе выведите номер дома, на котором окажется Вася в конце повести.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 1 1
+1 1 1
+5 5 5
+Vasya moves from building 1
+to building 2
+</pre>
+<pre data-kind="sample-output">ERROR
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 1 10
+11 3 4
+21 7 2
+5 2 2
+That wonderful summer morning Vasya decided to have a walk
+After drinking a cup of tea Vasya moves from building 1
+to building 2 then Vasya jumps on building 2 then
+he jumps on building 2 Vasya jumps on building 2
+And he jumps and jumps and jumps
+Vasya moves from building 2 to building 3
+</pre>
+<pre data-kind="sample-output">ERROR
+4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 1 10
+11 3 4
+21 7 1
+5 2 2
+That wonderful summer morning Vasya decided to have a walk
+After drinking a cup of tea Vasya moves from building 1
+to building 2 then Vasya jumps on building 2 then
+he jumps on building 2 Vasya jumps on building 2
+And he jumps and jumps and jumps
+Vasya moves from building 2 to building 3
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2010-2011 Season &gt; December 25, 2010 B번</p></section>
+</article>

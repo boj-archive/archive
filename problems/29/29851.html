@@ -1,0 +1,58 @@
+<article data-problem-id="29851" data-locale="en">
+<h1 data-kind="title">29851. Internet Monopoly</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are $N$ cities in the Very Proud Kingdom, numbered $1, \ldots, N$.</p>
+<p>All the internet cables in the country are managed by <em>Internet Operations Incorporated</em>, or IOI. Internet service providers rent from IOI the right to use the cables.</p>
+<p>The price list of IOI has the following structure: the yearly rent for some cables is $100\,000$ Euros; for the remaining cables it's $200\,000$ Euros. Each service provider always rents cables in such a way that all cities are connected to each other (possibly indirectly) by the rented cables and the total amount of rent is the lowest possible. IOI would like all renters to rent the exact same set of cables; this would make it easier for IOI to manage its cable network.</p>
+<p>Every now and then, IOI lays new cables, and then the question arises: Is it possible to set the price list in such a way that exactly $K$ cables have the yearly rent equal to $100\,000$ Euros, and it's quaranteed that all the renters will rent access to the exact same set of cables?</p>
+<p>More formally, your program needs to process queries of the following types:</p>
+<ul>
+<li>Given cities $U$ and $V$. IOI lays a new cable between cities $U$ and $V$.</li>
+<li>Given $K$. Determine whether it is possible to set the price list according to the conditions above.</li>
+</ul>
+<p>In the beginning, before the first query, there are no cables in the country. You may assume that queries of the second type will only be given once all the cities in the country are connected to each other (possibly indirectly) by cables laid by IOI. You may also assume that IOI will never lay a cable between two cities where there already is a cable.</p></section>
+<section data-kind="input"><p>The first line contains space-separated integers $N$ and $Q$ ($1 \le N \le 3 \cdot 10^5$, $1 \le Q \le 4 \cdot 10^5$), the number of cities and the number of queries, respectively.</p>
+<p>The following $Q$ lines describe the queries. Each query of type 1 is given as '<code>+</code> $U$ $V$' ($1 \le U \le N$, $1 \le V \le N$, $U \ne V$), each query of type 2 as '<code>?</code> $K$' ($0 \le K \le M$ where $M$ is the number of cables laid by that time).</p></section>
+<section data-kind="output"><p>Output answers to the queries of type 2, each answer on a separate line. If it is possible to set the price list, print '<code>JAH</code>', otherwise print '<code>EI</code>'.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">9 22
++ 1 2
++ 1 3
++ 2 3
++ 2 4
++ 3 4
++ 4 5
++ 5 6
++ 6 7
++ 5 7
++ 7 8
++ 7 9
+? 0
+? 9
+? 3
+? 2
+? 6
+? 5
+? 7
+? 1
+? 10
+? 4
+? 11
+</pre>
+<pre data-kind="sample-output">EI
+EI
+EI
+EI
+JAH
+JAH
+JAH
+EI
+EI
+EI
+EI
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Estonian Informatics Olympiad &gt; 2021-22 &gt; Open Competition 5번</p></section>
+</article>

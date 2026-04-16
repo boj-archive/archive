@@ -1,0 +1,43 @@
+<article data-problem-id="7839" data-locale="en">
+<h1 data-kind="title">7839. Pizza schedule</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>PizzaSocks company makes and delivers pizza. Pizza is delivered on regular schedule. A schedule has a period of 1, 2, 3 or 4 weeks. Quantity of pizzas to be delivered is known for each day of the period. First day of a period is always the first day of the week.</p>
+<p>So formally pizza delivery schedule can be described by the following numbers: $L$ -- length of the schedule period (from 1 to 4), $A_1, A_2, \dots, A_{L \times 7}$ -- quantity of pizzas to be delivered for each day of the period ($A_i \ge 0$).</p>
+<p>Once an absent-minded PizzaSocks manager lost a schedule for one Very Big and Important Client. Only the history of past deliveries was preserved. Your task is to restore the schedule from the history.</p>
+<p>The problem is complicated by the fact that occasionally Very Big and Important Client changed his orders, ordering either more or less pizzas than scheduled, even sometimes cancelling the order competely or placing an unscheduled order.</p>
+<p>So it's often impossible to restore the original schedule exactly. That is why your task is to find an <i>optimal schedule</i> , i. e. to minimize the total number of days when historically ordered quantity is different from the quantity according to that schedule. The days before the first recorded order and after the last recorded one should not be taken into consideration.</p></section>
+<section data-kind="input"><p>Input file contains the following integer numbers:</p>
+<p>$N$ -- number of fulfilled orders in the delivery history $w_1, d_1, q_1, w_2, d_2, q_2, \dots, w_N, d_N, q_N$ -- description of historical orders: week number, day of the week, and quantity of pizzas delivered. For each day there is no more than one record. It's considered that on those days that are not explicitly mentioned in the input file, but fall between the earliest and the latest mentioned days, zero-quantity orders were fulfilled.</p></section>
+<section data-kind="output"><p>Output periodicity of the optimal schedule -- integer number $L$ from 1 to 4. Then output numbers $A_i$ for each $i$ from 1 to $L \times 7$. If several solutions exist, output any of them. However, make sure that the first week of your schedule corresponds to the earliest week mentioned in the input file.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 \le q_i \le 100, 1 \le w_i \le 52, 1 \le d_i \le 7$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+1 5 3  3 1 3  3 5 3
+5 1 3  5 5 3  7 5 3
+</pre>
+<pre data-kind="sample-output">2
+3 0 0 0 3 0 0
+0 0 0 0 0 0 0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">15
+1 3 1  1 5 2
+2 3 1  2 5 2
+3 3 1   
+4 3 1  4 5 3
+5 3 1  5 5 2
+6 3 1  6 5 2
+7 3 1  7 5 2
+8 3 1  8 5 2
+</pre>
+<pre data-kind="sample-output">1
+0 0 1 0 2 0 0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Far Eastern Russia Regional Contest &gt; NEERC Far-Eastern Subregional 2005 A번</p></section>
+</article>

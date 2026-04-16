@@ -1,0 +1,52 @@
+<article data-problem-id="3094" data-locale="ko">
+<h1 data-kind="title">3094. 강아지 기다리기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>루카(Luka)는 그의 강아지를 위해 금 목줄을 사고 공원을 나갔습니다. 루카는 공원에 들어서자 그의 강아지를 놓아주었고 루카는 자신이 가장 빠르게 갈 수 있는 출구로 갔습니다. 근데 그의 강아지는 T초 이후에 루카를 따라잡는다고 합니다. 근데 루카는 강아지가 목줄을 잃어버린 것을 보고 기분이 안 좋아졌습니다. 그래서 그는 어느 부분이 강아지의 목줄을 잃어버릴 수 있게 만들 수 있는지 알아보기로 했습니다.</p>
+<p>공원은 2차원 평면이고, 루카와 강아지는 점으로 표현합니다. 루카가 강아지를 놓아 주었을 때, 둘 다 (Ax, Ay)의 좌표에 위치해 있었습니다. 루카와 강아지는 전후좌우 4방향으로 움직일 수 있고, 속력은 정확히 1m/s 라고 합니다. 그들은 따로 움직이고, 언제나 방향을 틀 수 있습니다. 이 말은 0.37m는 위로, 0.63m는 오른쪽으로 1초동안 갈 수 있다는 것입니다.</p>
+<p>정확히 T초 후 루카는 출구에 가장 빠른 길로 왔고, 강아지는 그를 따라잡았습니다. 그때 그들은 같은 좌표 (Bx, By)에 있었습니다. 그리고 공원에는 네모난 정원이 중간중간 있고 그 곳에는 루카와 강아지 모두 못 들어가는 곳이지만 그 가장자리로는 갈 수 있다고 합니다. 정원은 다른 정원과 만나지 않고 직사각형으로 표현됩니다. </p>
+<p>노트 : 강아지는 가끔 멈출 수 있고, 루카는 출구에 도착하기 전까지는 1m/s의 속도로 항상 걸었습니다.</p></section>
+<section data-kind="input"><p>첫째 줄에는 공원에 있는 정원의 개수 N(0 ≤ N ≤ 100)이 주어집니다.</p>
+<p>둘째 줄에는 공원의 입구(루카가 강아지를 놓아준 곳)의 좌표 Ax, Ay(0 ≤ Ax, Ay ≤ 10000)가 주어집니다.</p>
+<p>셋째 줄에는 공원의 출구(루카와 강아지가 만난 곳)의 좌표 Bx, By(0 ≤ Bx, By ≤ 10000)가 주어지며, Ax, Ay 와 다릅니다.</p>
+<p>다음 N줄에서는 정수 4개 X1, Y1, X2, Y2 (0 ≤ X1 &lt; X2 ≤ 10000, 0 ≤ Y1 &lt; Y2 ≤ 10000)가 주어지며,    (X1, Y1)은 정원의 왼쪽 아래 좌표, (X2, Y2)는 오른쪽 위 좌표입니다. 이 정원들은 정원의 입구나 출구를 포함하고 있지 않습니다.</p>
+<p>마지막 줄에는 루카가 강아지를 기다린 시간인 T(0 ≤ T ≤ 10000)가 주어집니다.</p></section>
+<section data-kind="output"><p>목줄을 잃어버릴 수 있는 위치를 출력합니다.</p>
+<p>0.01의 오차까지는 정답으로 인정합니다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+1 1
+5 5
+2 2 3 6
+4 3 7 4
+0
+</pre>
+<pre data-kind="sample-output">7.000000
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">0
+1 1
+5 5
+2
+</pre>
+<pre data-kind="sample-output">34.000000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2011 &gt; Final Exam #2 2번</p><ul><li>문제를 번역한 사람: giwon1574</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">OGRLICA</h1>
+<section data-kind="description"><p>Luka had recently bought an expensive gold collar for his dog, and took him for a walk in the park. Entering the park Luka let the dog off the chain and went to the exit using one of the fastest path. His dog caught up with him exactly T seconds after Luka has reached the exit. However, Luka was very unhappy when he realized that his dog lost his collar. Now, he is interested in which park area his dog could lose the necklace. </p>
+<p>Park can be represented as a two-dimensional plane, while Luka and a dog as points in it. At the moment when the dog is set loose, they were at the same coordinates (Ax, Ay). Luka and the dog can move through the park only in 4 main directions (up, down, left and right) at speed of exactly 1 meterper second. They can move independently and are able to arbitrarily change the direction of movement during one second. For example, it is possible that one of them moves 0.37 meters up and then continues 0.63 meters to the right while other moves 1 meter to the left during one second. </p>
+<p>Exactly T seconds after Luka came through one of the fastest way to the exit, the dog caught up with him and once again they were at the same coordinates (Bx, By). Also in the park, there are rectangularfence enclosed gardens through which neither Luka nor the dog can move. These gardens are represented as rectangles in the plane that do not touch or intersect each other. Luka and the dog are able to move by the edges of the gardens. </p>
+<p>Note: it is possible that the dog stood for a while in one place. Luka, before he reached the exit, was constantly moving at a speed of exactly 1 meter per second. </p></section>
+<section data-kind="input"><p>First line of input contains integer N (0 ≤ N ≤ 100), which represents number of gardens inside the park. </p>
+<p>Second line contains two integers Ax and Ay (0 ≤ Ax, Ay ≤ 10000), coordinates where Luka and the dog are entering the park. </p>
+<p>Third line contains two integers Bx and By (0 ≤ Bx, By ≤ 10000), coordinates of exit of the park. These coordinates will allways be different than coordinates of park entering (Ax, Ay). </p>
+<p>In next N lines there will be four integers X1, Y1, X2, Y2 (0 ≤ X1 &lt; X2 ≤ 10000, 0 ≤ Y1 &lt; Y2 ≤ 10000), where (X1, Y1) defines lower-left, and (X2, Y2) upper-right corner of garden. These rectangleswill not contain or touch park entering or park exit </p>
+<p>Last line of input contains integer T (0 ≤ T ≤ 10000), number of seconds Luka waited for his dog at the park exit. </p></section>
+<section data-kind="output"><p>First and only line of output has to contain area of the park where the dog could have lost the necklace.</p>
+<p>Solution will be accepted if apsolute error is at most 0.01. </p></section>
+</section>
+</article>

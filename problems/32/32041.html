@@ -1,0 +1,92 @@
+<article data-problem-id="32041" data-locale="en">
+<h1 data-kind="title">32041. COVID tests</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="See Subtask" data-unit=""></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="interactive"></span></header>
+<section data-kind="description"><p>In Adam's school, there has been a new wave of the COVID epidemic. In order to prevent further spreading, the school has decided to test all the students using antigen tests with samples of the students' saliva.</p>
+<p>Since all teachers have forgotten how to use those a long time ago, Adam signed himself up as a volunteer to help with the tests.</p>
+<p>He received saliva samples from $N$ students (for privacy reasons, he is only allowed to know identifiers from $0$ to $N-1$) and his task is to determine which samples are positive. Unfortunately, it was too late when he realized that testing all students is an extremely long and boring task. However, he realized that he can do the testing process in a smarter way than by testing the samples one by one. If he mixes a subset of the samples and tests this mix, he will find out whether all of the samples in this mix are negative or if at least one of them is positive. He could use this to reduce the number of tests he needs to do!</p>
+<p>Since there is enough saliva in each sample, he can test a sample as many times as he wants. Furthermore, the tests are absolutely precise, so it never happens that different tests yield different results for the same sample.</p>
+<p>Under those conditions, he would like to optimize the process to use as few tests as possible. However, he's busy with the testing, so the optimization of the process is up to you.</p>
+<p>From local statistics, Adam was able to figure out that the probability that any given sample is positive is equal to $P$, and that one sample being positive or negative isn't influenced by the positivity or negativity of any other samples. Perhaps you can use this to optimize what tests he performs?</p></section>
+<section data-kind="input"><p>The judge for the task is not adaptive, which means that the positivity of individual samples is determined prior to running your program. Furthermore, whether any given sample is positive has been determined independently with a probability of $P$ using a fair random number generator.</p></section>
+<section data-kind="subtask" data-index="1">
+<h3>Subtask 1 (10 Points)</h3>
+<p>Time Limit: 5 seconds</p>
+<ul>
+<li>$N = 1\,000$</li>
+<li>$T = 1$</li>
+<li>$0 \le P \le 1$</li>
+</ul>
+<p>A solution is accepted if it answers correctly and uses at most $2 \cdot N$ queries on every test case.</p>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>Subtask 2 (90 Points)</h3>
+<p>Time Limit: 20 seconds</p>
+<ul>
+<li>$N = 1\,000$</li>
+<li>$T = 300$</li>
+<li>$0.001 \le P \le 0.2$</li>
+</ul>
+<p>This subtask uses partial scoring.</p>
+<p>If your answer on any scenario is wrong, you will receive zero points. Otherwise, the number of points for a given test case will be determined based on the average number of queries per scenario. In general, a smaller number of queries yields a larger number of points. Let $Q$ denote the average number of queries used by your program across all scenarios, rounded down to one decimal place. For each test case, we have computed a value $F$ (see below). The score on a given test case will be computed according to the following rules:</p>
+<ul>
+<li>If $Q &gt; 10 \cdot F$ you will receive 0 points (wrong answer).</li>
+<li>If $F &lt; Q \leq 10 \cdot F$, the number of points will be determined by the following formula: $$ 90 \cdot \frac{F}{F + 4 \cdot (Q-F)} $$</li>
+<li>If $Q \leq F$, you will receive the full 90 points.</li>
+</ul>
+<p>Your solution will be graded on several test cases with different values of $P$. The total number of points you'll receive will be the minimum number of points across all test cases (i.e., across all probabilities $P$).</p>
+<p>There are the following test cases:</p>
+<table>
+<thead>
+<tr>
+<th>$P$</th>
+<th>$F$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.001</td>
+<td>15.1</td>
+</tr>
+<tr>
+<td>0.005256</td>
+<td>51.1</td>
+</tr>
+<tr>
+<td>0.011546</td>
+<td>94.9</td>
+</tr>
+<tr>
+<td>0.028545</td>
+<td>191.5</td>
+</tr>
+<tr>
+<td>0.039856</td>
+<td>246.3</td>
+</tr>
+<tr>
+<td>0.068648</td>
+<td>366.2</td>
+</tr>
+<tr>
+<td>0.104571</td>
+<td>490.3</td>
+</tr>
+<tr>
+<td>0.158765</td>
+<td>639.1</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>731.4</td>
+</tr>
+</tbody>
+</table>
+<p>The judging system will provide feedback for every test case. This feedback will include the value of $Q$ of your solution on each test case where you obtain a non-zero score.</p>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2024 &gt; Day 1 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>100점 이상을 획득해야 <span></span>를 받는다.</li>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,39 @@
+<article data-problem-id="9150" data-locale="en">
+<h1 data-kind="title">9150. Tokeny</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Důležitou složkou přípravy na očekáváné demonstrace je pozorné sledování toho, co aktivisté chystají. V dnešní době již i odpůrci globalizace běžně používají globální Internet k tomu, aby proti globalizaci protestovali. Nepřekvapí, že i ostatní skupiny obyvatel, kteří svolávají veřejné shromáždění, často vytvářejí webovské stránky informující o chystaných aktivitách. Tento způsob je velmi výhodný k oslovení velkého počtu lidí, ale naštěstí zároveň také pomáhá Policii, aby si udělala předběžný obrázek o tom, co se chystá.</p>
+<p>Bohužel je však na současném Internetu stránek velmi mnoho, a tak není snadné nalézt takové, na kterých jsou podobné akce svolávány. Proto bylo rozhodnuto, že se pro Policii vytvoří speciální program využívající nejnovější poznatky z oblasti umělé inteligence. Úkolem tohoto programu bude procházet internetové stránky a automaticky detekovat ,,podezřelé'' texty. Ty jsou potom nahlášeny policistům k přezkoumání. Základní činností programu je rozbor anglického textu a pokus o určení jeho přibližného obsahu. K tomu je nutná podrobná analýza textu, nejprve lexikální (na úrovni slov a symbolů), poté syntaktická (na úrovni vět). V tomto příkladě budeme uvažovat pouze první, lexikální část.</p>
+<p>Jak jistě víte, lexikální analyzátor čte posloupnost znaků textu a vytváří posloupnost lexikálních elementů (tokenů). Když lexikální analyzátor přečte např. text <code>abc+123</code>, vytvoří (za předpokladu, že text je analyzován podle jazyka pro aritmetický výraz) tokeny [<code>abc</code>] [<code>+</code>] [<code>123</code>] .</p>
+<p><span>Podívejme se nyní podrobněji na proces čtení znaků. Poté, co jsou přečteny znaky </span>a<span>, </span>b<span> a </span>c<span>, je rozhodnuto o tom, že se vytvoří token [</span>abc<span>] , na základě toho, že za nimi následuje znak </span>+<span>, protože znak </span>+<span> nemůže být součástí identifikátoru. O vytvoření tokenu tedy v tomto případě rozhoduje první znak dosud nepřečtené části textu. Naproti tomu po přečtení znaku </span>+<span> víme s jistotou, že token může být ihned vytvořen, protože znaky za ním už na jeho vytvoření nemají vliv. Tokeny se tedy liší podle toho, kolik znaků dosud nepřečtené části textu rozhoduje o tom, jak budou vytvořeny.</span></p>
+<p><span>Problém je v tom, že internetové stránky se často mění a bylo by neefektivní po každé změně provádět analýzu celého textu znovu. Proto se vždy analyzuje pouze změněné místo a jeho okolí. Bohužel, kvůli výše uvedeným závislostem, pokud u nějakého tokenu dojde ke změně textu, může tato změna ovlivnit i tvorbu několika tokenů před ním. U každého tokenu </span>t<span> proto definujeme číslo </span>lookback<span>(</span>t<span>), které udává vzdálenost nejzazšího tokenu (ve směru od tokenu</span>t<span> k začátku textu), který je při svém vytváření ovlivněn textem tokenu </span>t<span>. Pokud takový token není, bude </span>lookback<span>(</span>t<span>)=0. Vzdálenost dvou tokenů chápeme intuitivně jako počet mezilehlých tokenů plus jedna.</span></p>
+<p>V našem příkladu jsou hodnoty lookbackjednotlivých tokenů rovny po řadě 0, 1 a 0. Vaším úkolem je napsat program, který pro zadanou posloupnost tokenů vypočte lookback každého tokenu.</p></section>
+<section data-kind="input"><p>Vstup se skládá z N zadání. Na prvním řádku vstupu je přirozené číslo N, N&gt;0. Dále následují jednotlivá zadání. Každé zadání je tvořeno posloupností tokenů. Každý token je popsán na samostatném řádku dvojicí čísel L, A, L &gt;= 1, A &gt;= 0, kde L je počet znaků tokenu,A je počet znaků dosud nepřečtené části vstupního textu, které rozhodují o okamžiku vytvoření tokenu. Posloupnost tokenů je zakončena dvojicí 0 0, která není popisem tokenu. Délka posloupnosti a celkový počet znaků vstupního textu se vejdou do pascalského typu<code>integer</code> nebo céčkového typu <code>int</code>, jinak však nejsou omezeny. Velikost hodnoty lookbacknepřesahuje u žádného tokenu 250000.</p></section>
+<section data-kind="output"><p>Pro každé zadání vypište nejprve na samostatný řádek text "<code>Zadani </code>X<code>:</code>", kde X je pořadové číslo zadání počítáno od jedničky. Dále vypište pro každý token (v pořadí podle vstupu) na samostatný řádek jediné číslo udávající lookback příslušného tokenu. Na konci každého zadání (včetně posledního) vytiskněte jeden prázdný řádek.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3 1
+1 0
+3 1
+0 0
+4 2
+1 5
+2 1
+2 1
+0 0
+</pre>
+<pre data-kind="sample-output">Zadani 1:
+0
+1
+0
+
+Zadani 2:
+0
+1
+2
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2000 T번</p></section>
+</article>

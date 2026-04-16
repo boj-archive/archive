@@ -1,0 +1,47 @@
+<article data-problem-id="9526" data-locale="ko">
+<h1 data-kind="title">9526. 꿍글리쉬</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>꿍은 영타속도를 높이기 위해 열심히 노력했고 덕분에 순식간에 많은 영어를 입력할 수 있다.</p>
+<p>하지만 영타속도만 높이다 보니 꿍이 입력하는 영어는 띄어쓰기와 문장부호가 전혀 없고 대소문자도 제멋대로인, 누구도 알아보기 힘든 '꿍글리쉬'가 되고 말았다. 예를 들어 영어로 "programming is great"과 같은 문장이 있다면 꿍은 "PrOgRAMmINgiSgrEAt"과 같이 꿍글리쉬로 만들어버린다.</p>
+<p>꿍은 자신이 얼마나 복잡한 꿍글리쉬를 만들었는지 알아보기 위해 다음과 같은 과정을 진행하기로 했다. 먼저 꿍은 임의의 단어 T를 선택한다. 그 다음, 꿍글리쉬 문장의 부분 문자열에서 대소문자를 신경쓰지 않고 T를 모두 찾고, 각 경우마다 T와 대소문자가 몇 개가 다른지 계산한다. 이 값들 중 가장 큰 값이 꿍글리쉬의 복잡도를 나타낸다.</p>
+<p>예를 들어, 꿍이 "GR"을 T로 선택하고 "PrOgRAMmINgiSgrEAt"에서 “PrOgRAM”을 부분 문자열로 선택했을 경우, T는 "gR"에서 한 번 나타나는데 이때 복잡도는 1이 된다. 같은 부분 문자열 "PrOgRAM"에서 "r"이 T로 선택된 경우 T는 "r"과 "R"에서 총 두 번 나타나는데 각각의 복잡도 후보는 0과 1이 되므로 이때의 복잡도는 1이 된다.</p>
+<p>인성이 안 좋은 꿍은 여러분을 더욱 화나게 하기 위해 이 복잡도 계산을 더 힘들게 하고자 또 다른 규칙을 고안했다. 여러분은 한 번의 복잡도를 계산하고 나서는 선택된 부분 문자열의 대소문자를 바꾼 후 그 다음 복잡도를 계산할 수 있다. 예를 들어, "PrOgRAMmINgiSgrEAt"에서 "PrOgRAM"을 부분 문자열로 선택한 후 복잡도를 계산했다면 다음 복잡도를 계산하기 위해서는 "PrOgRAM"의 대소문자를 뒤집은 “pRoGrammINgiSgrEAt” 에 대해 복잡도를 계산해야 한다. 이어서  “pRoGrammINgiSgrEAt”의 부분 문자열 “ammINgi”에 대해 복잡도를 계산했다면 다음 복잡도를 계산하기 위해선 “pRoGrAMMinGISgrEAt”에 대해 복잡도를 계산해야 한다.</p>
+<p>규칙을 만든 꿍 조차도 너무 헷갈린다. 그냥 여러분이 복잡도를 계산하는 프로그램을 만들자.</p>
+<p>입력으로는 꿍이 선택한 T와 꿍글리쉬 문장 한 개, 그리고 꿍이 선택할 부분 문자열이 순서대로 주어질 것이며 여러분은 이 정보들을 이용하여 각 경우의 복잡도를 계산하면 된다.</p></section>
+<section data-kind="input"><p>입력의 첫 번째 줄은 정수 N (1 ≤ N ≤ 10<sup>5</sup>)과 최대 5글자인 T가 공백을 사이에 두고 주어지며 N은 부분 문자열의 선택 횟수를 나타낸다.</p>
+<p>두 번째 줄은 공백이 없는 꿍글리쉬 문장 P가 주어지며 길이는 최대 100000이다.</p>
+<p>다음 각 N줄은 두 개의 정수 L, R (1 ≤ L ≤ R ≤ |P|) 이 주어지며 꿍글리쉬 문장 P의 L~R번째의 부분 문자열의 복잡도를 계산함을 의미한다. 꿍글리쉬 문장의 가장 왼쪽 문자가 1번째 문자이며 가장 오론쪽 문자는 N번째 문자다.</p></section>
+<section data-kind="output"><p>출력은 N줄로 이루어지며 각 줄은 하나의 정수를 포함한다.</p>
+<p>각 줄에는 꿍글리쉬의 복잡도를 출력하며 만약 T가 꿍글리쉬 문장에 나타나지 않는 경우 -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 gR
+PrOgRAMmINgiSgrEAt
+1 7
+4 18
+6 14
+</pre>
+<pre data-kind="sample-output">0
+2
+-1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>처음 꿍글리쉬 문장 : PrOgRAMmINgiSgrEAt</p>
+<p>1~7번째 부분 문자열 : PrOgRAM (복잡도 후보 : 0)</p>
+<p>바뀐 꿍글리쉬 문장 : pRoGrammINgiSgrEAt</p>
+<p>4~18번째 부분 문자열 : GrammINgiSgrEAt (복잡도 후보 : 2,1)</p>
+<p>바뀐 꿍글리쉬 문장 : pRogRAMMinGIsGReaT</p>
+<p>6~14번째 부분 문자열 : AMMinGIsG (복잡도 후보 : 없음)</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Latin America &gt; Latin America Regional Contests &gt; Latin America Regional Contests 2013 B번</p><ul><li>문제를 만든 사람: Fidel Schaposnik, Pablo Ariel Heiber, Rafael Garcia</li><li>문제를 번역한 사람: seok9311</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Blogger language</h1>
+<section data-kind="description"><p>Benjamin’s granddaughter Brenda has a blog where she posts articles about school, friends and other life issues. Intrigued by her opinions, Benjamin tried to read it, but very soon he realized it was too hard to read because of Brenda’s writing quirks.</p>
+<p>Brenda writes without spaces or punctuation marks, and moreover, she uses lower and uppercase letters in a liberal and strange way. For example, one of her posts is “PrOgRAMmINgiSgrEAt”. Benjamin has trouble noticing the words “programming”, “is” and “great” when they are written in this way.</p>
+<p>To improve his understanding Benjamin decided to do the following: he will first choose a particular string T and a blog post he is interested in; then he will select a contiguous substring of the post and search for T within the substring, in a case-insensitive way; for each occurrence of T within the substring, he will calculate the number of case mismatches, and finally he will obtain the maximum among all these values. For example, if Benjamin chooses “GR” as T and then selects the substring “PrOgRAM”, he would find a single occurrence “gR” for which the number of case mismatches is 1. For the same substring, if “r” was chosen as T, he would have found two occurrences, “r” with 0 mismatches and “R” with 1 mismatch, so the maximum number of mismatches would be 1.</p>
+<p>To complicate things further, Brenda included in the blog a script that, after operating with a substring selection, flips the case of all the selected letters. This means that after selecting “PrOgRAM” and proceeding as explained above, the sample post would read “pRoGrammINgiSgrEAt”. If Benjamin selects “ammINgi” as a second substring, after calculating his result the post would be left as “pRoGrAMMinGISgrEAt”, accumulating both flips.</p>
+<p>You will be given the string T and the original text of the blog post chosen by Benjamin. You will also be given a list of substring selections Benjamin made, in the order he made them. You need to calculate, for each selection, the maximum number of case mismatches of the occurrences of T in the selected part, considering all the case flips made by previous selections. Notice that the flipping of the case occurs after calculating the result for each selection.</p></section>
+<section data-kind="input"><p>The first line contains an integer N (1 ≤ N ≤ 10<sup>5</sup>) and a non-empty string T of at most 5 letters, representing respectively the number of substring selections and the string to search for. The second line contains a non-empty string P of at most 10<sup>5</sup> letters, indicating the original text of the blog post. Positions of the post are numbered with consecutive integers from left to right, being 1 the leftmost position and |P| the rightmost position. Each of the next N lines describes a substring selection with two integers L and R (1 ≤ L ≤ R ≤ |P|) indicating that the substring starts at position L and ends at position R, inclusive.</p></section>
+<section data-kind="output"><p>Output N lines, each of them containing an integer. In the i-th line write the maximum number of case mismatches of the occurrences of T in the i-th substring selection, considering all the case flips made by previous selections; if no such occurrence exists write the value -1.</p></section>
+</section>
+</article>

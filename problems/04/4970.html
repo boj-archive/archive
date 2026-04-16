@@ -1,0 +1,69 @@
+<article data-problem-id="4970" data-locale="ko">
+<h1 data-kind="title">4970. 디지털 회로 개론</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>3차 논리는 논리값이 "true", "false", "unknown"을 가지는 논리 체계이다. 이 체계에서는 "false"는 0의 값을 가지고, "unknown"은 1, "true"는 2의 값을 갖는다.</p>
+<p>"-"을 단항 연산자, "*"와 "+"는 이항 연산자라고 하자. 이 연산자는 각각 NOT, AND, OR을 의미한다. 3차 논리에서 3개 연산자는 다음과 같이 정의되어 있다.</p>
+<p><img alt="" src="./assets/4970/91283b6e-23c5-4543-9f9b-ad44ae9c7d70.png"/></p>
+<p>P, Q, R을 3차 논리값을 갖는 변수라고 하자. 이때, 식이 주어졌을 때, 식의 값을 2로 만드는 (P,Q,R)쌍의 개수를 구하는 프로그램을 작성하시오. 식은 다음 중 하나의 형태를 갖는다. (X와 Y는 식을 의미한다)</p>
+<ul>
+<li>상수: 0, 1, 2</li>
+<li>변수: P, Q, R</li>
+<li>NOT: -X</li>
+<li>AND: (X*Y)</li>
+<li>OR: (X+Y)</li>
+</ul>
+<p>AND와 OR은 항상 괄호로 둘러싸여 있다.</p>
+<p>예를 들어, (P*Q)가 주어졌을 때, 식의 값을 2로 만드는 (P,Q,R)쌍은 (2,2,0), (2,2,1), (2,2,2) 3가지이다.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 한 줄로 이루어져 있고, 식을 나타낸다. 식은 0, 1, 2, P, Q, R, -, *, +, (, )로만 이루어져 있다.</p>
+<p>식의 BNF형 문법은 다음과 같다.</p>
+<pre>
+&lt;formula&gt; ::= 0 | 1 | 2 | P | Q | R |
+              -&lt;formula&gt; | (&lt;formula&gt;*&lt;formula&gt;) | (&lt;formula&gt;+&lt;formula&gt;)</pre>
+<p>        </p>
+<p>입력은 80글자를 넘지 않는다. 마지막 줄에는 '.'이 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 입력으로 주어진 식의 값을 2로 만드는 (P,Q,R) 쌍의 개수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">(P*Q)
+(--R+(P*Q))
+(P*-P)
+2
+1
+(-1+(((---P+Q)*(--Q+---R))*(-R+-P)))
+.
+</pre>
+<pre data-kind="sample-output">3
+11
+0
+27
+0
+7
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2008 Japan Domestic Contest C번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: dlaud5379</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">How can I satisfy thee? Let me count the ways...</h1>
+<section data-kind="description"><p>Three-valued logic is a logic system that has, in addition to "true" and "false", "unknown" as a valid value. In the following, logical values "false", "unknown" and "true" are represented by 0, 1 and 2 respectively.</p>
+<p>Let "-" be a unary operator (i.e. a symbol representing one argument function) and let both "*" and "+" be binary operators (i.e. symbols representing two argument functions). These operators represent negation (NOT), conjunction (AND) and disjunction (OR) respectively. These operators in three-valued logic can be defined in Table C-1.</p>
+<p>Table C-1: Truth tables of three-valued logic operators </p>
+<p><img alt="" src="./assets/4970/91283b6e-23c5-4543-9f9b-ad44ae9c7d70.png"/></p>
+<p>Let P, Q and R be variables ranging over three-valued logic values. For a given formula, you are asked to answer the number of triples (P,Q,R) that satisfy the formula, that is, those which make the value of the given formula 2. A formula is one of the following form (X and Y represent formulas).</p>
+<ul>
+<li>Constants: 0, 1 or 2</li>
+<li>Variables: P, Q or R</li>
+<li>Negations: -X</li>
+<li>Conjunctions: (X*Y)</li>
+<li>Disjunctions: (X+Y)</li>
+</ul>
+<p>Note that conjunctions and disjunctions of two formulas are always parenthesized.</p>
+<p>For example, when formula (P*Q) is given as an input, the value of this formula is 2 when and only when (P,Q,R) is (2,2,0), (2,2,1) or (2,2,2). Therefore, you should output 3.</p></section>
+<section data-kind="input"><p>The input consists of one or more lines. Each line contains a formula. A formula is a string which consists of 0, 1, 2, P, Q, R, -, *, +, (, ). Other characters such as spaces are not contained. The grammar of formulas is given by the following BNF.</p>
+<pre>
+&lt;formula&gt; ::= 0 | 1 | 2 | P | Q | R |
+              -&lt;formula&gt; | (&lt;formula&gt;*&lt;formula&gt;) | (&lt;formula&gt;+&lt;formula&gt;)</pre>
+<p>All the formulas obey this syntax and thus you do not have to care about grammatical errors. Input lines never exceed 80 characters.</p>
+<p>Finally, a line which contains only a "." (period) comes, indicating the end of the input</p></section>
+<section data-kind="output"><p>You should answer the number (in decimal) of triples (P,Q,R) that make the value of the given formula 2. One line containing the number should be output for each of the formulas, and no other characters should be output.</p></section>
+</section>
+</article>

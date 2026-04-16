@@ -1,0 +1,51 @@
+<article data-problem-id="9923" data-locale="en">
+<h1 data-kind="title">9923. Triple</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>An ordered triple of ordered pairs is written as $&lt;(a,b), (c,d), (e,f)&gt;$.</p>
+<p>Rule 1.  A triple vanishes if two of its three ordered pairs are identical. That is</p>
+<p>$$\begin{align*}&lt; (a,b), (a,b), (a,b) &gt; = 0 \\ &lt; (a,b), (a,b), (e,f) &gt; = 0 \\ &lt; (a,b), (c,d), (a,b) &gt; = 0 \\ &lt; (a,b), (c,d), (c,d) &gt; = 0 \end{align*}$$</p>
+<p>A triple that vanishes is called a <strong>zero triple</strong>.</p>
+<p>Rule 2.  Two triples differ in sign if one can be transformed to another with an odd number of adjacent swaps.  Two triples are equal if one can be transformed to another with an even number of adjacent swaps.  Let “$\rightarrow$” mean the operation of adjacent swap.  Since</p>
+<p>$$&lt;(1,2), (3,4), (5,6)&gt;$$ $$\downarrow$$ $$&lt;(3,4),(1,2),(5,6)&gt;$$ $$\downarrow$$ $$&lt;(3,4),(5,6),(1,2)&gt;$$ $$\downarrow$$ $$&lt;(5,6),(3,4),(1,2)&gt;$$ $$\downarrow$$ $$&lt;(5,6),(1,2),(3,4)&gt;$$ $$\downarrow$$ $$&lt;(1,2),(5,6),(3,4)&gt;$$</p>
+<p>we have</p>
+<p>$$\begin{align*} &lt;(1,2),(3,4),(5,6) &amp; = -&lt;(3,4), (1,2), (5,6)&gt; \\ &amp; = &lt;(3,4), (5,6), (1,2)&gt; \\ &amp; = -&lt;(5,6), (3,4), (1,2)&gt; \\ &amp; = &lt;(5,6), (1, 2), (3,4)&gt;  \\ &amp; = -&lt;(1,2), (5,6), (3,4)&gt;\end{align*}$$</p>
+<p>Consider summing all the triples $&lt; (a,b), (c,d), (e,f) &gt;$ where</p>
+<p>$$ a_1 ≤ a ≤ a_2 , b_1 ≤ b ≤ b_2; \, c_1 ≤ c ≤ c_2 , d_1 ≤ d ≤ d_2 ; \, e_1 ≤ e ≤ e_2 , f_1 ≤ f ≤ f_2 \text{.}$$</p>
+<p>and all the values are integers.  After discarding zero triples (Rule 1) and cancelling pairs of triples that differ in sign (Rule 2), you are to determine the number of distinct non-zero triples in the sum.</p>
+<p>Example 1.  Let $1 ≤ a ≤ 1,$ $2 ≤ b ≤ 2$, $3 ≤ c ≤ 3$, $4 ≤ d ≤ 4$, $5 ≤ e ≤ 5$, $6 ≤ f ≤ 8$.  There are only $3$ triples in these ranges and none is zero and no two differ in sign, so there are $3$ distinct non-zero triples if we sum them:</p>
+<p>$$&lt; (1,2), (3,4), (5,6) &gt; + &lt; (1,2), (3,4), (5,7) &gt; + &lt; (1,2), (3,4), (5,8) &gt; \text{.}$$</p>
+<p>Example 2.  Now consider $1 ≤ a ≤ 1$, $2 ≤ b ≤ 2$, $4 ≤ c ≤ 5$, $7 ≤ d ≤ 8$, $5 ≤ e ≤ 5$, $6 ≤ f ≤ 8$.  There are $12$ triples in these ranges.  The $2$ triples $&lt; (1,2),(5,7),(5,7) &gt;$ and $&lt; (1,2), (5,8), (5,8) &gt;$ are zero by Rule 1.  The $2$ triples $&lt; (1,2),(5,7),(5,8) &gt;$ and $&lt; (1,2), (5,8), (5,7) &gt;$ cancel each other (they sum to zero) by Rule 2.  Thus the sum of the original $12$ triples has $8$ distinct non-zero triples:</p>
+<p>$$&lt; (1,2), (4,7), (5,6) &gt; + &lt; (1,2), (4,7), (5,7) &gt; + &lt; (1,2), (4,7), (5,8) &gt; +$$ $$&lt; (1,2), (4,8), (5,6) &gt; + &lt; (1,2), (4,8), (5,7) &gt; + &lt; (1,2), (4,8), (5,8) &gt; + $$ $$&lt; (1,2), (5,7), (5,6) &gt; + &lt; (1,2), (5,8), (5,6) &gt; \text{.}$$</p>
+<p>Example 3.  Let the ranges be $0 ≤ a ≤ 0$, $0 ≤ b ≤ 0$, $0 ≤ c ≤ 0$, $0 ≤ d ≤ 1$, $0 ≤ e ≤ 1$, $0 ≤ f ≤ 1$.  The six triples</p>
+<p>$$&lt; (0,0), (0,0), (0,0) &gt;, &lt; (0,0), (0,0), (0,1) &gt;, &lt; (0,0), (0,0), (1,0) &gt;,$$ $$&lt; (0,0), (0,0), (1,1) &gt;, &lt; (0,0), (0,1), (0,0) &gt;, &lt; (0,0), (0,1), (0,1) &gt;$$</p>
+<p>are zero by Rule 1.  Thus the sum of the original eight triples has $2$ distinct non-zero triples:</p>
+<p>$$&lt; (0,0), (0,1), (1,0) &gt; + &lt; (0,0), (0,1), (1,1) &gt;$$</p>
+<ol>
+<li>Read the input to obtain the ranges of $a$, $b$, $c$, $d$, $e$, $f$.  For each of $a$, $b$, $c$, $d$, $e$, $f$, the lowest value is $0$ and the highest value is $100$.</li>
+<li>Sum all the triples $&lt; (a,b), (c,d), (e,f) &gt;$ within the given ranges using Rule 1 and Rule 2.  Determine the number of non-zero distinct triples in the sum.  This number is between $0$ and $1000$ inclusively.</li>
+<li>Write the number of non-zero distinct triples in the sum to the output.</li>
+</ol></section>
+<section data-kind="input"><p>The input contains $12$ integers (there is a space between two adjacent integers) for the ranges on a single line.  The integers are given in the order of $$ a_1  \, a_2 \,  b_1 \,  b_2 \, c_1 \, c_2 \, d_1 \, d_2 \, e_1 \, e_2 \, f_1 \, f_2 $$</p></section>
+<section data-kind="output"><p>The output contains one integer which is the number of non-zero distinct triples in the sum of the original triples within the given ranges.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1 1 2 2 3 3 4 4 5 5 6 8
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1 1 2 2 4 5 7 8 5 5 6 8
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">0 0 0 0 0 0 0 1 0 1 0 1
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (Singapore) &gt; NOI 2000 5번</p></section>
+</article>

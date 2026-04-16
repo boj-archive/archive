@@ -1,0 +1,58 @@
+<article data-problem-id="24856" data-locale="en">
+<h1 data-kind="title">24856. Balanced Illumination</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Saint Bitsburg government is preparing a technical requirement for New Year city decoration.</p>
+<p>The governor thinks that there should be a garland of $n$ lights on the main square. The lights will turn on and off and entertain the residents of Saint Bitsburg.</p>
+<p>The chief designer decided that the garland would change its appearance each second. Every light in the garland can be in two states: on and off. Each second exactly one light will change its state from on to off, or from off to on. Also the chief designer wants all combination of lights in the garland to repeat with a period $2^n$ seconds. During the period of $2^n$ seconds all $2^n$ possible lights combinations in the garland have to be presented.</p>
+<p>The city's chief engineer, however, noted that frequently turning lights on and off would cause their malfunction. To minimize the chance of the lights malfunction it is required for every light to be turned on and off approximately the same number of times.</p>
+<p>So, the final technical requirement for you --- Chief Programmer of the Government Department of Information Technology --- is here.</p>
+<ul>
+<li>You need to make a plan of $2^n$ combinations of lights $a_0, a_1, \ldots, a_{2^n-1}$, where $a_k$ is a line of $n$ zeros and ones, $a_k[i]=1$ means, that the light $i$ in the combination $a_k$ is on, $a_k[i]=0$ means, that the light $i$ in the combination $a_k$ is off. </li>
+<li>All combinations in the plan have to be distinct.</li>
+<li>This plan will be launched in a cycle, each second the next combination is presented on the garland, in the $t$-th second the combination $a_{t\,\bmod\,2^n}$ is presented.</li>
+<li>Adjacent combinations have to differ in exactly one light's state. Combination $a_{2^n-1}$ and $a_0$ also have to differ in exactly one light's state.</li>
+<li>Let us denote by $c_i$ the number of state changes of the light $i$ during a complete cycle, including the final change from $a_{2^n-1}$ to $a_0$. Then for any $i \ne j$ values $c_i$ and $c_j$ have to differ by no more than $2$.</li>
+</ul>
+<p>Get to work!</p></section>
+<section data-kind="input"><p>Input contains one integer $n$ ($1 \le n \le 17$).</p></section>
+<section data-kind="output"><p>Output $2^n$ lines of $n$ characters --- sequence of combinations in the plan. It is guaranteed that a plan satisfying all requirements exists.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+</pre>
+<pre data-kind="sample-output">000
+010
+011
+111
+110
+100
+101
+001
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+</pre>
+<pre data-kind="sample-output">0000
+0010
+1010
+1011
+0011
+0111
+0110
+0100
+0101
+0001
+1001
+1101
+1111
+1110
+1100
+1000
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first sample test $c_1=c_2=2$, $c_3=4$.</p>
+<p>In the second sample test $c_1=c_2=c_3=c_4=4$.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russia Team High School Programming Contest &gt; Russia Team High School Programming Contest 2021 B번</p></section>
+</article>

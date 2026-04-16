@@ -1,0 +1,52 @@
+<article data-problem-id="9208" data-locale="ko">
+<h1 data-kind="title">9208. 링월드</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>링월드는 반지모양으로 이루어진 나라이다. 이 나라에는 도시가 m개 있고, 편의상 0, 1, 2, ... m-1로 번호가 매겨져 있다. 이 도시는 반지모양을 이루고 있으며, 0, 1, 2, m-1, 그리고 다시 0 순서이다.</p>
+<p>연속된 도시의 구간 n개가 주어진다. 각 구간은 도시 x에서 시작하며, x, x+1, x+2, ..., y 까지 도시를 포함한다. m = 5인 경우에 [3, 4, 0], [1], [2,3,4], [3,4,0,1,2]는 모두 올바른 도시 구간이다.</p>
+<p>각 구간에서 도시를 하나씩 고르려고 한다. 한 도시가 두 구간에서 선택될 수 없다. 즉, 한 구간에서 도시 i를 골랐으면, 다른 구간에서는 도시 i를 고를 수 없다. 각 구간에서 도시를 하나씩 고르는 것이 가능한지 불가능한지 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 1 ≤ T ≤ 20가 주어진다.</p>
+<p>각 테스트 케이스의 첫째 줄에는 도시의 수 1 ≤ m ≤ 10<sup>9</sup> 과 구간의 수 1 ≤ n ≤ 10<sup>5</sup>이 주어진다.</p>
+<p>다음 n개 줄에는 구간의 시작 도시 x<sub>i</sub>와 끝 도시 y<sub>i</sub>가 주어지며, 구간 [x<sub>i</sub>, x<sub>i</sub> + 1 mod m, ..., y<sub>i</sub>]를 나타낸다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 각 구간별로 서로 다른 도시를 선택하는 것이 가능하면 YES, 불가능하면 NO를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+3 3
+0 1
+1 2
+2 0
+200000 3
+100000 100000
+100001 100001
+100000 100001
+6 6
+0 1
+1 2
+2 3
+3 4
+4 5
+5 0
+6 6
+0 0
+1 2
+2 3
+4 4
+4 5
+5 0
+</pre>
+<pre data-kind="sample-output">YES
+NO
+YES
+NO
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; German Collegiate Programming Contest &gt; GCPC 2013 G번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: jh05013</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Ringworld</h1>
+<section data-kind="description"><p>The world is actually neither a disc or a sphere. It is a ring! There are m cities there, conveniently called 0, 1, 2,... , m - 1, and arranged on the ring in the natural order: first 0, then 1, then 2, ..., then m - 1, and then again 0 (as the world is a ring, remember?). You are given a collection of contiguous ranges of cities. Each of them starts at some city x, and contains also cities x + 1, x + 2, ..., y - 1, y, for some city y. Note that the range can wrap around, for instance if m = 5, then [3,4,0] is a valid range, and so are [1], [2,3,4], or even [3,4,0,1,2]. Your task is to choose a single city inside each range so that no city is chosen twice for two different ranges.</p></section>
+<section data-kind="input"><p>The input consists of several lines. The first line contains 1 ≤ T ≤ 20, the number of test cases. <span>Each test case consists of a number of lines. The first line contains two integers 1 ≤ m ≤ 10<sup>9</sup> and 1 ≤ n ≤ 10<sup>5</sup> denoting the number of cities and the number of requests, respectively. The next n lines define the ranges: the i-th row contains two integers 0 ≤ x<sub>i</sub>, y<sub>i</sub> &lt; m describing the i-th range [x<sub>i</sub>, x<sub>i</sub> + 1 mod m, ..., y<sub>i</sub>].</span></p></section>
+<section data-kind="output"><p>For each test case, output one line containing YES if it is possible to assign a unique city to each request, and NO otherwise.</p></section>
+</section>
+</article>

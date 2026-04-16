@@ -1,0 +1,203 @@
+<article data-problem-id="21286" data-locale="en">
+<h1 data-kind="title">21286. Brandvägg</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>On the Internet, there are many bad guys who always try to hack the computers of others. They steal cat pictures, bank logins and membership lists on programming dating sites. One of the first countermeasures against network-based attacks is the <em>firewall</em>. A firewall filters some network trafik based on different criteria, to shut out unauthorized access. In this problem, we are going to code the part of the firewall that determines of a certain message sent to a server over a network should be dropped or accepted.</p>
+<p>A firewall consists of a number of <em>rules</em> in a long list. A rule is on the form "if [list of conditions] are true, perform an action". These conditions are one of</p>
+<ul>
+<li><code>port=XYZ</code> - if the message was sent to port <code>XYZ</code>.</li>
+<li><code>ip=XYZ</code> - if the message was sent from the IP-address <code>XYZ</code>.</li>
+<li><code>limit=XYZ</code> - if at least <code>XYZ</code> of the last 1000 messages (including the one just received) was sent from this IP-address.</li>
+</ul>
+<p>and the actions are one of</p>
+<ul>
+<li><code>accept</code> - let the package through the firewall. Print <code>accept packet-ID</code>.</li>
+<li><code>log</code> - print <code>log packet-ID</code>.</li>
+<li><code>drop</code> - block the packet. Print <code>drop packet-ID</code>.</li>
+</ul>
+<p>Some examples of rules with explanations:</p>
+<ul>
+<li><code>accept</code> - always accept the packet.</li>
+<li><code>accept ip=127.0.0.1</code> - accept the packet if it comes from the IP-address <code>127.0.0.1</code>.</li>
+<li><code>drop port=22 ip=192.168.1.1</code> - drop the packet if its from the IP-address <code>192.168.1.1</code> and sent to port <code>22</code>.</li>
+<li><code>log port=80 limit=500</code> - log the packet if it was sent to port <code>80</code>, and at least half of the last 1000 messenges was sent from this IP-address.</li>
+</ul>
+<p>When a packet enters the firewall, it looks at every rule in the list, top to bottom, until it reaches a rule that matches the packet. The given firewall will always be constructed such that a packet will be accepted or dropped before the end of the list.</p></section>
+<section data-kind="input"><p>The first line of input contains an integer $1 \le N \le 100$, the number of rules in the firewall.</p>
+<p>The next $N$ lines contains the rules in the list, one rule on each line.</p>
+<p>The next row contains an integer $P \le 10\,000$, the number of packets arriving to the firewall. They are given in the order of arrival. A packet is on the form <code>IP:port</code>, for example <code>127.0.0.1:123</code>. The packet ID is just the position of the packet in this list. The first packet has id $1$ and the last ID $P$.</p>
+<p>A port is an integer $1 \le p \le 65535$.</p></section>
+<section data-kind="output"><p>For each packet, you are to run it through the firewall until it is accepted or dropped. Each action that is taken describes what to print. Note that since the action <code>log</code> doesn't stop the packet in the firewall, each packet could result in multiple lines of output.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+accept ip=127.0.0.1
+drop port=22
+accept limit=5
+accept port=80
+accept port=10 port=11
+drop
+16
+127.0.0.1:80
+127.0.0.1:22
+192.168.0.1:80
+192.168.0.1:11
+192.168.0.1:12
+192.168.0.1:13
+192.168.0.1:14
+192.168.0.1:15
+192.168.0.1:16
+192.168.0.1:22
+192.168.0.1:80
+154.135.0.5:22
+154.135.0.5:80
+127.0.0.1:8080
+215.215.5.8:5919
+215.215.5.9:5919
+</pre>
+<pre data-kind="sample-output">accept 1
+accept 2
+accept 3
+drop 4
+drop 5
+drop 6
+accept 7
+accept 8
+accept 9
+drop 10
+accept 11
+drop 12
+accept 13
+accept 14
+drop 15
+drop 16
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+accept ip=192.168.0.1
+log port=22
+accept
+drop
+16
+127.0.0.1:80
+127.0.0.1:22
+192.168.0.1:80
+192.168.0.1:11
+192.168.0.1:12
+192.168.0.1:13
+192.168.0.1:14
+192.168.0.1:15
+192.168.0.1:16
+192.168.0.1:22
+192.168.0.1:80
+154.135.0.5:22
+154.135.0.5:80
+127.0.0.1:8080
+215.215.5.8:5919
+215.215.5.9:5919
+</pre>
+<pre data-kind="sample-output">accept 1
+log 2
+accept 2
+accept 3
+accept 4
+accept 5
+accept 6
+accept 7
+accept 8
+accept 9
+accept 10
+accept 11
+log 12
+accept 12
+accept 13
+accept 14
+accept 15
+accept 16
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+log limit=1
+log limit=2
+log limit=3
+drop limit=1
+accept
+16
+127.0.0.1:80
+127.0.0.1:22
+192.168.0.1:80
+192.168.0.1:11
+192.168.0.1:12
+192.168.0.1:13
+192.168.0.1:14
+192.168.0.1:15
+192.168.0.1:16
+192.168.0.1:22
+192.168.0.1:80
+154.135.0.5:22
+154.135.0.5:80
+127.0.0.1:8080
+215.215.5.8:5919
+215.215.5.9:5919
+</pre>
+<pre data-kind="sample-output">log 1
+drop 1
+log 2
+log 2
+drop 2
+log 3
+drop 3
+log 4
+log 4
+drop 4
+log 5
+log 5
+log 5
+drop 5
+log 6
+log 6
+log 6
+drop 6
+log 7
+log 7
+log 7
+drop 7
+log 8
+log 8
+log 8
+drop 8
+log 9
+log 9
+log 9
+drop 9
+log 10
+log 10
+log 10
+drop 10
+log 11
+log 11
+log 11
+drop 11
+log 12
+drop 12
+log 13
+log 13
+drop 13
+log 14
+log 14
+log 14
+drop 14
+log 15
+drop 15
+log 16
+drop 16
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2016 &gt; Online Qualification B번</p><ul><li>문제를 만든 사람: Johan Sannemo</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

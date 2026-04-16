@@ -1,0 +1,50 @@
+<article data-problem-id="3805" data-locale="ko">
+<h1 data-kind="title">3805. 벌집들</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>벌은 가장 근면성실한 곤충들 중의 하나입니다. 꽃에서 꿀과 꽃가루를 수집하기위해, 벌들은 숲 속의 나무들을 의지할 수 밖에 없습니다. 벌들은 작업을 단순하게 하기 위하여 n 개의 나무에 0 부터 n - 1 까지의 번호를 붙였습니다. 숲 전체를 돌아다니는 대신에, 경로들을 모아놓은 특정한 목록을 이용합니다. 하나의 경로는 두 개의 나무로 구성되고, 벌들은 어느 방향으로든 이동할 수 있습니다 (하나의 나무에서 다른 나무까지 직선으로). 그 목록에 없는 경로는 이용하지 않습니다.</p>
+<p>기술이 꽤 발전하면서, 벌들은 일하는 전략 역시 변경했습니다. 숲 속에 있는 모든 나무들 위를 맴도는 대신에, 꽃들이 많은 특정 나무들을 목표로 삼고자 합니다. 그래서, 벌들은 목표한 몇몇 나무들에 새로운 벌집을 건설할 계획을 세웠습니다. 벌집이 모두 완성되면, 벌집이 있는 나무들에서만 식량을 모으려고 합니다. 그리고 벌집이 없는 나무에는 가지 않도록 하기 위해서 몇몇 경로들을 목록에서 지울 것 입니다. </p>
+<p>자 이제, 벌들은 벌집을 건설하려고 합니다. 이 벌집들은 여러 경로 중 하나에 문제가 발생하더라도 (해당 경로 상에서 새나 동물들이 벌들을 방해할 수 있습니다.) 존재하는 다른 경로들을 이용해서 모든 벌집 간의 이동이 가능해야 합니다.</p>
+<p>벌집 하나를 완성하는데는 많은 노력이 들기 때문에 벌들은 ,적어도 두 개 이상의 나무에, 가능한 적은 수의 벌집을 유지하고자 합니다. 이제 벌들이 이용하는 여러 경로와 나무를 이용해서, 새로운 벌집 군집를 제안해 봅시다.</p></section>
+<section data-kind="input"><p>입력은 테스트 케이스들의 수를 나타내는 정수 T (T ≤ 50) 와 시작하고, </p>
+<p>각각의 케이스는 하나의 빈 줄로 시작합니다. 다음 라인부터 두 개의 정수 n (2 ≤ n ≤ 500) 과 m (0 ≤ m ≤ 20000) 이 주어지고, n 은 나무들의 개수를 나타내고, m 은 경로들의 개수를 나타냅니다. 다음 m 라인은 두 개의 정수 u v (0 ≤ u, v &lt; n, u ≠ v) 이고, 나무 u 에서 나무 v 로의 하나의 경로를 의미합니다. 나무 u 에서 나무 v 의 경로는 하나의 경로만 있다고 가정합니다. 말할 필요가 없긴 하지만, 입력으로 주어진 하나의 경로는 다시 주어지지 않을 것입니다.</p></section>
+<section data-kind="output"><p>각각의 경우에 대해서, 문제 번호와 제안된 벌집 군집에서의 벌집의 개수를 출력하거나, 그러한 군집을 찾을 수 없다면 ‘impossible’을 출력합니다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+
+3 3
+0 1
+1 2
+2 0
+
+2 1
+0 1
+
+5 6
+0 1
+1 2
+1 3
+2 3
+0 4
+3 4
+</pre>
+<pre data-kind="sample-output">Case 1: 3
+Case 2: impossible
+Case 3: 3
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>입력데이터가 큽니다. 빠른 I/O 처리를 이용하세요.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2012 A번</p><ul><li>문제를 번역한 사람: sgchoi5</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Beehives</h1>
+<section data-kind="description"><p>Bees are one of the most industrious insects. Since they collect nectar and pollen from flowers, they have to rely on the trees in the forest. For simplicity they numbered the n trees from 0 to n − 1. Instead of roaming around all over the forest, they use a particular list of paths. A path is based on two trees, and they can move either way i.e. from one tree to another in straight line. They don’t use paths that are not in their list.</p>
+<p>As technology has been improved a lot, they also changed their working strategy. Instead of hovering over all the trees in the forest, they are targeting particular trees, mainly trees with lots of flowers. So, they planned that they will build some new hives in some targeted trees. After that they will only collect their foods from these trees. They will also remove some paths from their list so that they don’t have to go to a tree with no hive in it.</p>
+<p>Now, they want to build the hives such that if one of the paths in their new list go down (some birds or animals disturbs them in that path) it’s still possible to go from any hive to another using the existing paths.</p>
+<p>They don’t want to choose less than two trees and as hive-building requires a lot of work, they need to keep the number of hives as low as possible. Now you are given the trees with the paths they use, your task is to propose a new bee hive colony for them.</p></section>
+<section data-kind="input"><p>Input starts with an integer T (T ≤ 50), denoting the number of test cases.</p>
+<p>Each case starts with a blank line. Next line contains two integers n (2 ≤ n ≤ 500) and m (0 ≤ m ≤ 20000), where n denotes the number of trees and m denotes the number of paths. Each of the next m lines contains two integers u v (0 ≤ u, v &lt; n, u ≠ v) meaning that there is a path between tree u and v. Assume that there can be at most one path between tree u to v, and needless to say that a path will not be given more than once in the input.</p></section>
+<section data-kind="output"><p>For each case, print the case number and the number of beehives in the proposed colony or ‘impossible’ if its impossible to find such a colony.</p></section>
+<section data-kind="hint"><p>Dataset is huge. Use faster I/O methods.</p></section>
+</section>
+</article>

@@ -1,0 +1,67 @@
+<article data-problem-id="23374" data-locale="en">
+<h1 data-kind="title">23374. Kudzu Kniving</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You can't deny it anymore: the kudzu vines in your garden have grown out of control. Some years ago, you planted a single seedling which you received as a gift from your Mathematics teacher. You vaguely remember her explaining how it grows:</p>
+<ul>
+<li>It started as a single root vertex, labelled $0$.</li>
+<li>Every year, it grows some new vertices and edges: if at the start of the year it has $n$ vertices, then during this year, it will grow a new edge and vertex from each of the $n$ vertices. If an old vertex had index $v$, then the new vertex which grows from it will have index $v+n$.</li>
+<li>It can be shown that after $i$ years, your kudzu plant has exactly $2^i$ vertices, numbered $0$ to $2^i-1$.</li>
+</ul>
+<p>Today, it is time to get out your machete knife and remove a number of branches (subtrees) from the kudzu, one by one. You plan on pruning the tree in a fancy shape, which will probably not stay intact for a long time given how fast your kudzu is growing, but at least you promise yourself to keep pruning every year. After deciding which branches you want to cut off today, you call up the Branching And Pruning Company to ask if they can dispose of the plant waste. They want to know exactly how much they need to clean up. You feel like you should be able to compute that, but how?</p>
+<p>When a subtree rooted at some vertex $v$ is removed, this means that vertex $v$ will be removed, together with all vertices which have grown from it (and the vertices which have grown from those, and so on). Figure K.1 shows this process for the second sample case.</p>
+<p>Given the indices of the roots of the subtrees which you will remove, compute the number of vertices which will be removed for each of these removed subtrees. Since these numbers may be large, you should find them modulo $10^9 + 7$.</p>
+<p><img alt="" src="./assets/23374/4ffc7b62-e3d8-447a-a700-11d326b0a751"/></p>
+<p>Figure K.1: The tree of the second sample case. The different colours indicate in which removal the vertices are removed.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line containing two integers $a$ ($0 \leq a \leq 10^6$), the age of the tree in years, and $m$ ($1 \leq m \leq 10^5$), the number of subtrees which will be removed.</li>
+<li>$m$ lines, each with an integer $v$ ($0 \leq v \leq 10^9$), the index of a vertex to be removed from the tree. It is guaranteed that $v$ will not yet have been removed.</li>
+</ul></section>
+<section data-kind="output"><p>Output $m$ lines. The $i$th line should contain the number of vertices removed in the $i$th removal, modulo $10^9+7$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 1
+0
+</pre>
+<pre data-kind="sample-output">16
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 4
+4
+3
+1
+0
+</pre>
+<pre data-kind="sample-output">1
+2
+2
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 5
+6
+3
+1
+18
+2
+</pre>
+<pre data-kind="sample-output">4
+8
+8
+1
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">42 1
+0
+</pre>
+<pre data-kind="sample-output">46480318
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2021 Preliminaries K번</p><ul><li>문제를 만든 사람: Reinier Schmiermann</li></ul></section>
+</article>

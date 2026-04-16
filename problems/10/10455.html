@@ -1,0 +1,43 @@
+<article data-problem-id="10455" data-locale="en">
+<h1 data-kind="title">10455. Torus</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p><img alt="" src="./assets/10455/3ff24c8c-6045-4f6a-9cec-8e05d3c12ac4.png"/>As is well known, a regular polygon is a polygon having all sides of the same length and all equal angles. A regular tiling of the Euclidean plane is a covering of the entire plane with non-overlapping, identical regular polygons, in which the polygons are placed vertex-to-vertex. There exist only three types of polygons that admit a regular tiling: square, equilateral triangle and regular hexagon. A lattice is an infinite graph whose drawing on the plane forms a regular tiling. In Figure 1, three lattices are illustrated: square lattice, triangular lattice, and hexagonal lattice (from left to right).</p>
+<p><img alt="" src="./assets/10455/4749739f-32a0-4259-93f5-8033841b096b.png"/></p>
+<p>Figure 1. The square, triangular and hexagonal lattices.</p>
+<p>One day, Heechul, an eminent researcher in the community of graph theory, discovered the interesting fact that such lattices can be converted into finite graphs (graphs with finite numbers of vertices and edges), conveying their inherent characteristics, e.g. the beautiful symmetrical structures. In particular, the finite graphs allow effective drawings on the surface of a torus without edge crossings, also resulting in the tiles (i.e., the regions bounded by the minimum-length cycles) that are very similar in their shapes and sizes. So, he delightedly called such drawings toroidal lattices, which are now defined as follows (refer to Figure 2):</p>
+<p><strong>Definition 1</strong>. For two integers m, n ≥ 3, the m × n toroidal square lattice is a graph whose vertex set is {v<sub>j</sub><sup>i</sup> ∶ 0 ≤ i ≤ m − 1, 0 ≤ j ≤ n − 1} and edge set is {(v<sub>j</sub><sup>i</sup>, v<sub>j′</sub><sup>i′</sup>) ∶ (i′ = i and j′ ≡ j + 1 (mod n)) or (j′ = j and i′ ≡ i + 1 (mod m))}.</p>
+<p><strong>Definition 2</strong>. For two integers m, n ≥ 3 with m even, the m × n toroidal triangular lattice is the graph constructed from the m × n toroidal square lattice by adding edges of E<sub>0</sub> ∪ E<sub>1</sub> ∪ ⋯ ∪ E<sub>m−1</sub>, where </p>
+<p>E<sub>i</sub> =</p>
+<ul>
+<li>{(v<sub>j</sub><sup>i</sup>, v<sub>j′</sub><sup>i′</sup>) ∶ i′ ≡ i + 1 (mod m) and j′ ≡ j − 1 (mod n)} if i is even,</li>
+<li>{(v<sub>j</sub><sup>i</sup>, v<sub>j′</sub><sup>i′</sup>) ∶ i′ ≡ i + 1 (mod m) and j′ ≡ j + 1 (mod n)} if i is odd.</li>
+</ul>
+<p><strong>Definition 3</strong>. For two integers m, n ≥ 4 with both even, the m × n toroidal hexagonal lattice is the graph whose vertex and edge sets are {v<sub>j</sub><sup>i</sup> ∶ 0 ≤ i ≤ m − 1, 0 ≤ j ≤ n − 1} and {(v<sub>j</sub><sup>i</sup>, v<sub>j′</sub><sup>i′</sup>) ∶ (j′ = j and i′ ≡ i + 1 (mod m)) or (i′ = i and j′ ≡ j + 1 (mod n) and i + j ≡ 0 (mod 2))}, respectively.</p>
+<p>To celebrate the 60th birthday of Heechul, a project was initiated by his colleagues to build a C/C++ library for lattice-related graph algorithms. In order to help them, you are going to write a program that, given an m × n toroidal lattice, finds a cycle that visits every vertex exactly once. (Note that a cycle of a graph is represented as a sequence (u<sub>1</sub>, u<sub>2</sub>, … , u<sub>mn</sub>) of <sub>mn</sub> distinct vertices such that u<sub>k</sub> and u<sub>k+1</sub> are adjacent in the graph for all  k ∈ {1, … , mn − 1} and moreover, u<sub>mn</sub> and u<sub>1</sub> are also adjacent.) Since the toroidal square lattice is rather simple, we will only consider the toroidal triangular/hexagonal lattices in this coding.</p>
+<p><img alt="" src="./assets/10455/cf7d5b97-57e9-43f2-9056-9dc7fe322ab1.png"/></p>
+<p>Figure 2. The 4 × 6 toroidal square, triangular and hexagonal lattices.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Then, T lines are followed, where each line contains three integers, m, n and p, where 3 ≤ m, n ≤ 111 and p ∈ {3, 6}, indicating that the corresponding input graph is an m × n toroidal lattice of type triangular (if p = 3) or hexagonal (if p = 6). You are always given a well-defined toroidal lattice.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. The output consists of the results for the T test cases in the given order. For each test case, the first line must contain an integer indicating whether there exists a feasible solution. If yes, the integer must be 1; otherwise -1. When and only when the first line is 1, it must be followed by mn lines, describing the sequence of vertices of the found cycle, where the index of vertex v<sub>j</sub><sup>i</sup> is to be output as (i,j). In case multiple solutions are possible, just output any one of them. No whitespace characters (blanks and/or tabs) are allowed inside a line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+4 3 3
+</pre>
+<pre data-kind="sample-output">1
+(0,0)
+(1,0)
+(2,0)
+(3,0)
+(0,1)
+(1,1)
+(2,1)
+(3,1)
+(3,2)
+(2,2)
+(1,2)
+(0,2)
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2014 J번</p><ul><li>데이터를 만든 사람: baekjoon</li></ul></section>
+</article>

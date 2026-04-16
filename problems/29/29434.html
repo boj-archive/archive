@@ -1,0 +1,45 @@
+<article data-problem-id="29434" data-locale="en">
+<h1 data-kind="title">29434. Сокращение ссылок</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Вася решил написать свою социальную сеть. Идея этой социальной сети в том, что каждый может писать сообщения другому пользователю, но в сообщении должно быть не более $l$ символов. Одной из особенностей сайта является то, что каждый день ограничение на количество символов меняется.</p>
+<p>Вася уже полностью написал свой сайт и решил показать его своему другу Пете. Пете очень понравилась задумка Васи, поэтому он предложил для увеличения размера информации в сообщениях сокращать ссылки. Помогите Васе реализовать сжатие ссылок.</p>
+<p>Ссылкой назовем последовательность символов, начинающуюся с &lt;&lt;<code>http://</code>&gt;&gt; (без кавычек), за которой идёт последовательность из строчных латинских букв, цифр, знаков &lt;&lt;<code>/</code>&gt;&gt;, &lt;&lt;<code>:</code>&gt;&gt; или &lt;&lt;<code>.</code>&gt;&gt;, кроме того, есть как минимум один символ после &lt;&lt;<code>http://</code>&gt;&gt;. Для облегчения задачи, после ссылки идет либо пробел, либо конец строки. Перед ссылкой также идет либо пробел, либо начало строки.</p>
+<p>Сокращение ссылки производится для того, чтобы длина сообщения не превышала $l$ символов. Сокращенной ссылкой считается любая ссылка, состоящая из некоторого префикса (нуля или больше первых символов) исходной ссылки и дописанных в конец трех точек. Например, ссылки &lt;&lt;<code>http://pda.lenta.ru/news/2012/01/0...</code>&gt;&gt; и &lt;&lt;<code>...</code>&gt;&gt; являются сокращенными из ссылки &lt;&lt;<code>http://pda.lenta.ru/news/2012/01/09/sudoku/</code>&gt;&gt;. Однако, по Васиной задумке, для того чтобы по возможности сохранить суть сообщения, префикс исходной ссылки в сокращенной должен быть максимально возможной длины. Если ссылок в сообщении несколько, то сначала происходит сжатие первой ссылки до максимально возможного сжатия (если это надо), а лишь затем происходит сжатие следующей и так далее. Максимально ссылку можно сжать до &lt;&lt;<code>...</code>&gt;&gt;.</p></section>
+<section data-kind="input"><p>В первой строке входного файл дано одно число $l$ ($2 \le l \le 10000$) --- ограничение на размер сообщения. Вторая строка содержит текст сообщения $s$. Строка не пустая, содержит не более $10000$ символов и заканчивается переводом строки, который не входит в текст сообщения. Гаранируется, что в строке есть хотя бы одна ссылка.</p></section>
+<section data-kind="output"><p>В первой строке выходного файла выведите сжатый текст. Во второй строке выведите &lt;&lt;$0$&gt;&gt;, если сокращенное сообщение умещается в ограничение на длину сообщений. Иначе, выведите количество символов, на которое превышено ограничение на размер сообщения.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">67
+Visit http://olympiads.ru/zaoch/ and http://acm.timus.ru --- it's interesting.
+</pre>
+<pre data-kind="sample-output">Visit http://olymp... and http://acm.timus.ru --- it's interesting.
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">46
+Visit http://olympiads.ru/zaoch/ and http://acm.timus.ru --- it's interesting.
+</pre>
+<pre data-kind="sample-output">Visit ... and http://... --- it's interesting.
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">30
+Visit http://olympiads.ru/zaoch/ and http://acm.timus.ru --- it's interesting.
+</pre>
+<pre data-kind="sample-output">Visit ... and ... --- it's interesting.
+9
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">81
+This link is not valid http://iojury@gmail.com but this one is valid http://godzilla
+</pre>
+<pre data-kind="sample-output">This link is not valid http://iojury@gmail.com but this one is valid http://go...
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Internet Olympiads in Informatics &gt; 2011-2012 Season &gt; January 29, 2012 B번</p></section>
+</article>

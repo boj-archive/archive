@@ -1,0 +1,78 @@
+<article data-problem-id="3881" data-locale="ko">
+<h1 data-kind="title">3881. 말파티 원</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>삼각형 안에 세 개의 원을 각각의 원이 다른 두 원과 삼각형의 두 변에 접하게 그릴 수 있다. 이러한 원을 말파티 원(Malfatti Circles)이라고 한다. 많은 수학자들이 말파티 원을 두 세기 이상 연구하였다. 임의의 삼각형에 대해서 말파티 원은 항상 존재하고 유일하다는 것이 증명되어 있다.</p>
+<p>삼각형의 꼭짓점이 (20, 80), (-40, -20), (120,-20)일 때, 삼각형의 말파티 원은 다음과 같다.</p>
+<ul>
+<li>원의 중심이 (24.281677, 45.219486), 반지름이 21.565935</li>
+<li>원의 중심이 (3.110950, 4.409005), 반지름이 24.409005</li>
+<li>원의 중심이 (54.556724, 7.107493), 반지름이 27.107493</li>
+</ul>
+<p>또, 삼각형의 꼭짓점이 (20, -20), (120, -20), (-40, 80)일 때, 삼각형의 말파티 원은 다음과 같다.</p>
+<ul>
+<li>원의 중심이 (25.629089, -10.057956), 반지름이 9.942044</li>
+<li>원의 중심이 (53.225883, -0.849435), 반지름이 19.150565</li>
+<li>원의 중심이 19.701191, 19.203466), 반지름이 19.913790</li>
+</ul>
+<p><img alt="" src="./assets/3881/b040c16f-8f58-48b7-8677-efaa6e4cc2ff.png"/></p>
+<p>삼각형이 주어졌을 때, 말파티 원을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 여섯 정수 x1, y1, x2, y2, x3, y3이 공백으로 구분되어져 있다. 이 좌표는 삼각형의 각 꼭짓점이고 (x1, y1), (x2, y2), (x3, y3)이다. 입력으로 주어지는 삼각형의 꼭짓점은 반시계방향 순서이고 다음과 같은 조건을 만족한다.</p>
+<ol>
+<li>모든 꼭짓점의 좌표는 -1000보다 크고 1000보다 작다.</li>
+<li>반지름이 0.1보다 작은 말파티 원은 없다.</li>
+</ol>
+<p>입력의 마지막 줄에는 0이 여섯 개 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서 말파티 원의 반지름 r1, r2, r3를 소수점 여섯째 자리까지 출력한다. ri는 꼭짓점 (xi, yi)와 가장 가까운 원의 반지름이다.</p>
+<p>출력하는 반지름의 오차는 0.0001보다 크면 안 된다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">20 80 -40 -20 120 -20
+20 -20 120 -20 -40 80
+0 0 1 0 0 1
+0 0 999 1 -999 1
+897 -916 847 -972 890 -925
+999 999 -999 -998 -998 -999
+-999 -999 999 -999 0 731
+-999 -999 999 -464 -464 999
+979 -436 -955 -337 157 -439
+0 0 0 0 0 0
+</pre>
+<pre data-kind="sample-output">21.565935 24.409005 27.107493
+9.942044 19.150565 19.913790
+0.148847 0.207107 0.207107
+0.125125 0.499750 0.499750
+0.373458 0.383897 0.100456
+0.706768 0.353509 0.353509
+365.638023 365.638023 365.601038
+378.524085 378.605339 378.605339
+21.895803 22.052921 5.895714
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2009 in Tokyo G번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Malfatti Circles</h1>
+<section data-kind="description"><p>The configuration of three circles packed inside a triangle such that each circle is tangent to the other two circles and to two of the edges of the triangle has been studied by many mathematicians for more than two centuries. Existence and uniqueness of such circles for an arbitrary triangle are easy to prove. Many methods of numerical calculation or geometric construction of such circles from an arbitrarily given triangle have been discovered. Today, such circles are called the Malfatti circles.</p>
+<p>Figure 7 illustrates an example. The Malfatti circles of the triangle with the vertices (20, 80), (-40, -20) and (120, -20) are approximately</p>
+<ul>
+<li>the circle with the center (24.281677, 45.219486) and the radius 21.565935,</li>
+<li>the circle with the center (3.110950, 4.409005) and the radius 24.409005, and</li>
+<li>the circle with the center (54.556724, 7.107493) and the radius 27.107493</li>
+</ul>
+<p>Figure 8 illustrates another example. The Malfatti circles of the triangle with the vertices (20, -20), (120, -20) and (-40, 80) are approximately</p>
+<ul>
+<li>the circle with the center (25.629089, -10.057956) and the radius 9.942044</li>
+<li>the circle with the center (53.225883, -0.849435) and the radius 19.150565, and</li>
+<li>the circle with the center (19.701191, 19.203466) and the radius 19.913790.</li>
+</ul>
+<p>Your mission is to write a program to calculate the radii of the Malfatti circles of the given triangles.</p></section>
+<section data-kind="input"><p>The input is a sequence of datasets. A dataset is a line containing six integers x1, y1, x2, y2, x3 and y3 in this order, separated by a space. The coordinates of the vertices of the given triangle are (x1, y1), (x2, y2) and (x3, y3), respectively. You can assume that the vertices form a triangle counterclockwise. You can also assume that the following two conditions hold.</p>
+<ul>
+<li>All of the coordinate values are greater than -1000 and less than 1000.</li>
+<li>None of the Malfatti circles of the triangle has a radius less than 0.1.</li>
+</ul>
+<p>The end of the input is indicated by a line containing six zeros separated by a space</p></section>
+<section data-kind="output"><p>For each input dataset, three decimal fractions r1, r2 and r3 should be printed in a line in this order separated by a space. The radii of the Malfatti circles nearest to the vertices with the coordinates (x1, y1), (x2, y2) and (x3, y3) should be r1, r2 and r3, respectively.</p>
+<p>None of the output values may have an error greater than 0.0001. No extra character should appear in the output.</p></section>
+</section>
+</article>

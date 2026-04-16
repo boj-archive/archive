@@ -1,0 +1,36 @@
+<article data-problem-id="26907" data-locale="en">
+<h1 data-kind="title">26907. TV-tittande</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Johan älskar att titta på TV hela dagarna, men klarar inte av reklampauser. När det blir en reklampaus i programmet han tittar på byter han till nästa kanal, och upprepar detta ända tills han hittar en kanal utan reklam. Om han tittar på den sista kanalen när detta händer så börjar han istället om på den första kanalen. Sedan tittar han på denna kanal tills det blir reklam, och så vidare.</p>
+<p>Johan undrar i efterhand hur mycket han faktiskt tittade på varje kanal under en dag. Givet mellan vilka tider det var reklampauser på varje kanal, räkna ut detta åt honom. Han tittade mellan tiderna <code>00:00</code> och ett dygn framåt, och började titta på den första kanalen. Du kan anta att ett kanalbyte tar 1 minut, och att under kanalbytet sker inget tv-tittande (för varje kanalbyte så försvinner alltså en minut av tv-tittande).</p></section>
+<section data-kind="input"><p>Indata börjar med ett heltal $N$ ($1 \leq N \leq 1000$), antalet kanaler.</p>
+<p>Sedan följer en rad per kanal: varje rad börjar med ett heltal $r_i$, antalet reklampauser på kanalen. Sedan följer i kronologisk ordning $r_i$ ($0 \leq r_i \leq 1440$) reklampauser på samma rad, separerade av mellanslag. Varje reklampaus anges med sluttid och starttid på formen <code>HH:MM-HH:MM</code>, t.ex. betyder <code>05:24-22:23</code> att kanalen hade reklampaus från <code>05:24</code> fram till och med <code>22:23</code>, och den var exakt 17 timmar lång. Observera att under minut <code>22:23</code> så fortsätter reklamen, och den är slut först <code>22:24</code>. En reklampaus börjar tidigast vid midnatt och slutar senast vid midnatt (<code>00:00</code> och <code>23:59</code>, respektive). Inga reklampauser överlappar varandra på samma kanal.</p></section>
+<section data-kind="output"><p>Skriv ut $N$ rader. För varje rad $1 \leq k_i \leq N$ så ska du skriva ut ett enda heltal: antalet minuter Johan tittade på kanal $k_i$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 00:00-00:00
+1 00:01-00:01
+1 00:02-00:02
+</pre>
+<pre data-kind="sample-output">1437
+0
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+1 22:00-22:04
+3 06:00-06:04 12:00-12:04 18:00-18:04
+0
+</pre>
+<pre data-kind="sample-output">1320
+119
+0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Det finns tre kanaler som Johan tittar på. Han börjar direkt med att titta på den första kanalen klockan 00.00, och råkar direkt ut för en reklampaus Han byter då kanal (vilket tar en minut), och stöter oturligt på en reklampaus igen. Han byter därför kanal igen, och samma sak upprepar sig på den tredje kanalen. Johan byter efter tre minuter kanal till första kanalen igen, och kan nu äntligen börja räkna minuterna av kvalitets-TV. Han tittar nu resten av tiden på första kanalen, dvs 1437 minuter.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2014 &gt; Online Qualification C번</p><ul><li>문제를 만든 사람: Johan Sannemo</li></ul></section>
+</article>

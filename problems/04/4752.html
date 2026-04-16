@@ -1,0 +1,51 @@
+<article data-problem-id="4752" data-locale="ko">
+<h1 data-kind="title">4752. HTML 에디터</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>
+	백준이는 스마트폰용 HTML 에디터를 만들던 중 잘라내기/복사하기/붙여넣기 기능에서 막혔다. 간단해 보이는 기능이지만, 이 기능은 꽤 복잡한 기능이다. 그 이유는 선택한 구간의 서식을 유지해야 하기 때문이다. 하지만, 선택한 구간이 구간 밖의 태그에 영향을 받기 때문에 이 기능이 복잡한 기능이다.</p>
+<p>
+	HTML 문서가 주어졌을 때, 백준이는 B부터 E까지 구간을 선택했다. 그 다음, B부터 E까지 부분 문자열이 원래 있던 곳에서의 서식과 동일한 서식으로 만들기 위해서 부분 문자열의 앞과 뒤에 태그를 추가해야 한다.</p>
+<p>
+	모든 태그는 여는 태그("&lt;b&gt;")와 닫는 태그("&lt;/b&gt;")로 이루어져 있다. 여는 태그와 닫는 태그는 항상 쌍으로 주어진다. 또한, 두 태그 사이에 또다른 태그를 넣을 수 있다. 하지만, 아직 닫히지 않은 태그가 있다면, 닫는 태그를 작성할 수 없다. 예를 들어, &lt;i&gt;abc&lt;b&gt;def&lt;/i&gt;ghi&lt;/b&gt;는 올바르지 않은 HTML이다. 또한, 이미 여는 태그를 작성한 태그(아직 닫지 않은 태그)를 또 작성할 수 없다. 예를 들어, &lt;b&gt;&lt;b&gt;recursive b&lt;/b&gt;&lt;b/&gt;는 올바르지 않은 HTML이다.</p></section>
+<section data-kind="input"><p>
+	입력은 여러 개의 테스트 케이스로 이루어져 있고, 각 케이스는 한 줄로 이루어져 있고, B E TEXT와 같은 형식이다.</p>
+<p>
+	B는 부분 문자열의 시작 위치(포함), E는 끝 위치(포함하지 않음)이고, TEXT는 에디터에 있는 HTML 문서이다. B, E, TEXT는 모두 공백으로 구분되어 있다. (0 ≤ B ≤ E ≤ TEXT의 길이)</p>
+<p>
+	마지막 테스트 케이스 다음 줄에는 -1 -1이 주어진다. 또, TEXT는 200자를 넘지 않는다. TEXT는 아스키 값이 32보다 크거나 같고, 126보다 작거나 같은 문자로만 이루어져 있다. 여는 태그는 항상 "&lt;X&gt;"와 같은 꼴이고, X는 적어도 1글자 이상이다. 또한, 'a'~'z', 'A'~'Z', '0'~'9', '-'로만 이루어져 있다. '&lt;'는 항상 태그에서만 사용한다.</p>
+<p>
+	입력으로 주어지는 HTML 문서는 항상 올바르다. 즉, 여는 태그는 항상 그에 상응하는 닫는 태그가 있고, 모든 닫는 태그도 마찬가지이다. 부분 문자열이 태그를 중간에 끊는 경우는 없다. (예를 들어, &lt;B&gt;로 시작하는 문자열이 있을 때, B에서부터 시작하는 부분 문자열)</p></section>
+<section data-kind="output"><p>
+	각 입력에 대해서, B부터 E까지 부분 문자열을(E는 부분 문자열에 포함되지 않는다) 원래 위치에서와 동일한 서식으로 만들기 위해 추가해야 하는 태그를 앞과 뒤에 적절히 추가한 뒤 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">0 15 Testing&lt;b&gt;!&lt;/b&gt;
+18 23 &lt;big&gt;100, &lt;bigger&gt;1000, &lt;biggest&gt;10000&lt;/biggest&gt;&lt;/bigger&gt;&lt;/big&gt;
+4 4 &lt;b&gt;123&lt;/b&gt;
+0 16   :-/ :-&gt; :-) :-&lt;-&gt; &lt;/-&gt;
+-1 -1
+</pre>
+<pre data-kind="sample-output">Testing&lt;b&gt;!&lt;/b&gt;
+&lt;big&gt;&lt;bigger&gt;1000,&lt;/bigger&gt;&lt;/big&gt;
+&lt;b&gt;&lt;/b&gt;
+  :-/ :-&gt; :-) :-
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Atlantic Regional &gt; 2005 Mid-Atlantic Regional Programming Contest D번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Pasting Strings</h1>
+<section data-kind="description"><p>You are part of a team implementing an HTML editor and have been tasked with the problem of implementing the cut/copy/paste functions. One of your goals is to preserve the formatting of selected text, even though that formatting may be determined by HTML tags outside the range of the actual selected text.</p>
+<p>You will be provided with a block of formatted text, a starting position B, and an ending position E. Your program should output the text of the substring of that text from B (inclusive) to E (exclusive), prepending and appending formatting tags as necessary so that the output is well formed and has the same format as it had in its original position.</p>
+<p>For the purposes of this problem, format tags consist of an opening tag (such as ”&lt;b&gt;”), followed by some text, followed by a closing tag (such as ”&lt;/b&gt;”). Opening and closing tags are paired (”&lt;/whatever&gt;” closes ”&lt;whatever&gt;”) and are considered opened between the opening tag and the closing tag. A tag may not be closed unless it is the most recent unclosed tag (e.g., ”&lt;i&gt;abc&lt;b&gt;def&lt;/i&gt;ghi&lt;/b&gt;” is illegal). A tag may not be opened if it is already open (e.g.,”&lt;b&gt;&lt;b&gt;recursive b&lt;/b&gt;&lt;/b&gt;” is illegal).</p></section>
+<section data-kind="input"><p>Input data will consist of multiple test cases. Each test case will consist of one line of input of the form</p>
+<pre>B E TEXT</pre>
+<p>where B is an integer giving the (inclusive) beginning location of the substring, E is an integer giving the (exclusive) ending location of the substring, and TEXT contains the text from which to extract the substring. The TEXT begins after a single blank character immediately following E, and continues to the end of the line. B and E will be speciﬁed so that 0 ≤ B ≤ E ≤ length(TEXT).</p>
+<p>End of input will be signaled by the line ”-1 -1 ” with a single space following the second -1.</p>
+<p>No input line will be longer than 200 characters.</p>
+<p>The TEXT will be composed of characters with an ASCII value ≥ 32 (the ASCII space) and ≤ 126 (the ASCII ’ ’). Opening tags will be of the form ”&lt;X&gt;” where X contains at least 1 character and is composed entirely of the characters ’a’ to ’z’, ’A’ to ’Z’, ’0’ to ’9’, and ’-’. Closing tags will be of the form ”&lt;/X&gt;”. The character ’&lt;’ will only occur in the input as the ﬁrst character of an opening or closing tag.</p>
+<p>The input text will be well formed – all opening tags will be matched with a closing tag, all closing tags will match an opening tag, each closing tag will close the most recent unclosed tag, and tags will not be recursive (each tag must be closed prior to reopening).</p>
+<p>0 ≤ B ≤ E ≤ length(TEXT). Neither B nor E will reference a character that is part of an opening or closing tag except for the character ’&lt;’.</p></section>
+<section data-kind="output"><p>For each test case your program should print a single line containing the substring of TEXT from B (inclusive) to E (exclusive), prepending the substring with opening tags and appending the substring with closing tags as necessary so that the output line is well formed and has the same set of open tags as when it was included in the original TEXT.</p></section>
+</section>
+</article>

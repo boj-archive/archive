@@ -1,0 +1,38 @@
+<article data-problem-id="7937" data-locale="pl">
+<h1 data-kind="title">7937. Jaka data?</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Powszechnie wiadomo, w jaki sposób wyznaczany jest dzień tygodnia na Ziemi. Rok ma 365 dni, z wyjątkiem lat przestępnych, które mają 366 dni. Rok jest przestępny, jeżeli dzieli się przez 4, ale jednocześnie nie dzieli się przez 100, z wyjątkiem tych lat, które dzielą się przez 400, które zawsze są przestępne. Latami przestępnymi są na przykład 2000, 2004 i 2400, ale nie 2001 i 2100. Na Ziemi w zwykłym roku miesiące mają, kolejno, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30 oraz 31 dni. W roku przestępnym luty ma 29 dni.</p>
+<p>Znając liczbę dni w miesiącu, zasadę rządzącą latami przestępnymi oraz dzień tygodnia dowolnego dnia w historii (na przykład dzisiaj), można łatwo wyznaczyć, jaki dzień tygodnia przypada dowolnego innego dnia.</p>
+<p>Nie jest to jednak takie proste w niedawno odkrytym pierwszoplanetarnym układzie gwiezdnym. W układzie tym wokół centralnie umieszczonej gwiazdy krąży k planet. Na k-tej planecie kluczową rolę w funkcjonowaniu kalendarza odgrywa pewna liczba pierwsza p<sub>k</sub>. Dla każdej planety jest ona inna; im dalej planeta położona jest od gwiazdy, tym liczba pk jest większa. Na k-tej planecie rok składa się z p<sub>k</sub> miesięcy, a każdy miesiąc z p<sub>k</sub> tygodni. Tygodnie, co bardzo zdziwiło badaczy, mają najczęściej 7 dni. A może to nie jest jednak aż tak zaskakujące skoro 7 jest liczbą pierwszą?</p>
+<p>Lata przestępne na planetach pierwszoplanetarnego układu gwiezdnego, to lata podzielne przez p<sub>k</sub>, ale niepodzielne przez p<sub>k</sub> ∗ p<sub>k</sub>. Wyjątek stanowią lata podzielne przez p<sub>k</sub> ∗ p<sub>k</sub> ∗ p<sub>k</sub>, które są zawsze przestępne. Lata przestępne wyróżniają się tym, że ostatni tydzień każdego miesiąca, którego numer jest liczbą pierwszą, ma dwie następujące bezpośrednio po sobie niedziele. Wtedy ten wyjątkowy tydzień ma aż 8 dni. Oznacza to oczywiście, że rok przestępny jest dłuższy od roku zwykłego.</p>
+<p>Jak widać, działanie kalendarza na odkrytych planetach jest dość skomplikowane. Socjologów badających populacje je zamieszkujące interesuje następujący problem. Mając daną datę na Ziemi, chcą wiedzieć, jaki dzień tygodnia przypada tego dnia na Ziemi oraz na każdej z odkrytych planet. Jeśli pomożesz im rozwiązać ten problem, będą w stanie dokończyć pracę nad artykułem pt. „Wpływ dużej liczby niedziel na nastroje społeczne, czyli dlaczego wybory powinny odbywać się we wtorek?”.</p>
+<p>Wiadomo, że w dniu odpowiadającym 1 stycznia 2000 na Ziemi, na każdej planecie był pierwszy dzień, pierwszego miesiąca, pierwszego roku, a do tego poniedziałek. Na potrzeby zadania miesiące na Ziemi oznaczamy trzyliterowymi skrótami: sty, lut, mar, kwi, maj, cze, lip, sie, wrz, paz, lis, gru. Dni tygodnia również oznaczane są trzyliterowymi skrótami (takimi samymi na Ziemi i w nowo odkrytym układzie planetarnym): pon, wto, sro, czw, pia, sob, nie. Numeracja dni, miesięcy i lat zaczyna się od 1. Doba trwa wszędzie tyle samo.</p>
+<p>Liczba pierwsza to liczba większa od 1, podzielna tylko i wyłącznie przez 1 i samą siebie (np. 2, 3, 5, 7, 11, 13...).</p></section>
+<section data-kind="input"><p>W pierwszej linii wejścia znajduje się liczba naturalna d (1 ≤ d ≤ 100), określająca liczbę testów, których opisy znajdują się w kolejnych liniach.</p>
+<p>Każdy test składa się z dwóch linii. W pierwszej znajduje się liczba k oznaczająca liczbę planet (1 ≤ k ≤ 8), a następnie k liczb pierwszych p<sub>i</sub> (i = 1..k), charakteryzujących kalendarze na każdej z planet (2 ≤ p<sub>i</sub> &lt; p<sub>i+1</sub> ≤ 50). W drugiej linii znajduje się data według ziemskiego kalendarza w formacie d mmm yyyy, gdzie d jest numerem dnia w miesiącu (d jest liczbą jedno lub dwucyfrową), mmm trzyliterowym skrótem miesiąca, natomiast yyyy rokiem (2000 ≤ yyyy ≤ 3000).</p></section>
+<section data-kind="output"><p>Dla każdego testu należy w osobnej linii podać k + 1 trzyliterowych skrótów dni tygodnia oddzielonych spacjami. Powinny one oznaczać dzień tygodnia na Ziemi oraz na kolejnych k planetach.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+4 5 7 11 13
+1 sty 2000
+4 2 7 19 31
+10 lut 2084
+4 11 23 43 47
+25 lip 2987
+</pre>
+<pre data-kind="sample-output">sob pon pon pon pon
+czw sob czw sob sob
+sro pia czw pia pia
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Jeżeli jesteś roztargnionym informatykiem, który:</p>
+<ul>
+<li>nigdy nie zna aktualnej daty oraz dnia tygodnia bez swojego elektronicznego organizera lub laptopa lub</li>
+<li>nie ufa organizatorom — mogli zmienić datę na komputerze, na którym pracujesz oraz</li>
+<li>jest w drużynie z dwoma podobnymi do Ciebie informatykami,</li>
+</ul>
+<p>to dajemy Ci wskazówkę: dzisiaj, w dniu zawodów jest sobota, 8 listopada 2008 roku.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; Poland Collegiate Programming Contest &gt; AMPPZ 2008 J번</p></section>
+</article>

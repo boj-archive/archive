@@ -1,0 +1,123 @@
+<article data-problem-id="3826" data-locale="ko">
+<h1 data-kind="title">3826. 스타일리시</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>스타일리시는 프로그래밍 언어이다.</p>
+<p>스타일리시의 문법은 알파벳으로 이루어진 이름과 세 가지 유형의 괄호, 마침표 ('.'), 새 줄로 이루어져 있다.</p>
+<p>괄호는 소괄호 ('('와 ')'), 중괄호 ('{'와 '}'), 대괄호 ('['와 ']')로 총 세 가지이며, 항상 쌍을 이루도록 사용해야 한다. 또, 중첩될 수도 있다. 다른 프로그래밍 언어와 다르게, 스타일리시는 공백 대신에 마침표('.')를 사용한다. 다음은 스타일리시 프로그램의 예이다.</p>
+<pre>
+(Welcome.to
+.........Stylish)
+{Stylish.is
+.....[.(a.programming.language.fun.to.learn)
+.......]
+.....Maybe.[
+.......It.will.be.an.official.ICPC.language
+.......]
+.....}</pre>
+<p>위의 예제에서 볼 수 있듯이, 스타일리시 프로그램은 마침표를 사용해서 인덴트를 한다. 각 줄의 인덴트의 양이란, 줄의 앞에 있는 연속되는 마침표의 개수이다.</p>
+<p>잘 인덴트된 스타일리시 프로그램의 인덴트 양은 인덴트 스타일 (R,C,S)를 이용해서 결정한다. (1 ≤ R,C,S ≤ 20) 여기서 R은 소괄호, C는 중괄호, S는 대괄호에 해당하는 인덴트의 양이다.</p>
+<p>잘 인덴트된 프로그램의 각 줄의 인덴트의 양은 R(r<sub>o</sub> - r<sub>c</sub>) + C(c<sub>o</sub> - c<sub>c</sub>) + S(s<sub>o</sub> - s<sub>c</sub>)로 결정할 수 있다. 여기서 r<sub>o</sub>, c<sub>o</sub>, s<sub>o</sub>은 이전 줄까지 나온 여는 소괄호, 중괄호, 대괄호의 개수이고, r<sub>c</sub>, c<sub>c</sub>, s<sub>c</sub>는 닫는 소괄호, 중괄호, 대괄호의 개수이다. 잘 인덴트된 스타일리시 프로그램의 첫 줄에는 항상 인덴트가 없다.</p>
+<p>위에 나와있는 예제의 인덴트 스타일은 (R,C,S) = (9,5,2) 이다. 첫째 줄에는 소괄호만 하나 있다. 따라서, 두 번째 줄의 인덴트의 양은 9(1 - 0) + 5(0 - 0) + 2(0 - 0) = 9이다. 처음 네 줄에는 여는 소괄호가 두 개, 여는 중괄호와 대괄호가 각각 한 개, 닫는 소괄호가 두 개 있다. 따라서, 다섯 번째 줄의 인덴트의 양은 9(2 - 2) + 5(1 - 0) + 2(1 - 0) = 7이다.</p>
+<p>잘 인덴트된 스타일리시 프로그램 P와 그렇지 않은 프로그램 Q가 주어졌을 때, P의 인덴트 스타일을 구해 Q에 적용하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스의 첫째 줄에는 p와 q가 주어진다. (1 ≤ p, q ≤ 10)</p>
+<p>다음 p개 줄에는 스타일리시 마스터가 작성한 잘 인덴트된 프로그램 P가 주어지며, 그 다음 q개 줄에는 다른 프로그램 Q가 주어진다. 두 프로그램의 각 줄은 적어도 1글자 이상이며, 80글자를 넘지 않는다. Q의 모든 줄은 마침표로 시작하지 않는다.</p>
+<p>마지막 줄에는 0이 두 개 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, P의 인덴트 스타일을 구해 Q에 적용한 뒤, 각 줄의 인덴트의 양을 공백으로 구분해 출력한다. 만약, 인덴트의 양을 유일하게 결정할 수 없는 줄이 있다면, 그 줄은 -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 4
+(Follow.my.style
+.........starting.from.round.brackets)
+{then.curly.brackets
+.....[.and.finally
+.......square.brackets.]}
+(Thank.you
+{for.showing.me
+[all
+the.secrets]})
+4 2
+(This.time.I.will.show.you
+.........(how.to.use.round.brackets)
+.........[but.not.about.square.brackets]
+.........{nor.curly.brackets})
+(I.learned
+how.to.use.round.brackets)
+4 2
+(This.time.I.will.show.you
+.........(how.to.use.round.brackets)
+.........[but.not.about.square.brackets]
+.........{nor.curly.brackets})
+[I.have.not.learned
+how.to.use.square.brackets]
+2 2
+(Be.smart.and.let.fear.of
+..(closed.brackets).go)
+(A.pair.of.round.brackets.enclosing
+[A.line.enclosed.in.square.brackets])
+1 2
+Telling.you.nothing.but.you.can.make.it
+[One.liner.(is).(never.indented)]
+[One.liner.(is).(never.indented)]
+2 4
+([{Learn.from.my.KungFu
+...}])
+((
+{{
+[[
+]]}}))
+1 2
+Do.not.waste.your.time.trying.to.read.from.emptiness
+(
+)
+2 3
+({Quite.interesting.art.of.ambiguity
+....})
+{
+(
+)}
+2 4
+({[
+............................................................]})
+(
+{
+[
+]})
+0 0
+</pre>
+<pre data-kind="sample-output">0 9 14 16
+0 9
+0 -1
+0 2
+0 0
+0 2 4 6
+0 -1
+0 -1 4
+0 20 40 60
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2012 in Tokyo B번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Stylish</h1>
+<section data-kind="description"><p>Stylish is a programming language whose syntax comprises names, that are sequences of Latin alphabet letters, three types of grouping symbols, periods (`.'), and newlines. Grouping symbols, namely round brackets (`(' and `)'), curly brackets (`{' and `}'), and square brackets (`[' and `]'), must match and be nested properly. Unlike most other programming languages, Stylish uses periods instead of whitespaces for the purpose of term separation. The following is an example of a Stylish program.</p>
+<pre>
+(Welcome.to
+.........Stylish)
+{Stylish.is
+.....[.(a.programming.language.fun.to.learn)
+.......]
+.....Maybe.[
+.......It.will.be.an.official.ICPC.language
+.......]
+.....}</pre>
+<p>As you see in the example, a Stylish program is indented by periods. The amount of indentation of a line is the number of leading periods of it.</p>
+<p>Your mission is to visit Stylish masters, learn their indentation styles, and become the youngest Stylish master. An indentation style for well-indented Stylish programs is de ned by a triple of integers, (R, C, S), satisfying 1 ≤ R, C, S ≤ 20. R, C and S are amounts of indentation introduced by an open round bracket, an open curly bracket, and an open square bracket, respectively.</p>
+<p>In a well-indented program, the amount of indentation of a line is given by R(ro - rc) + C(co - cc) + S(so - sc), where ro, co, and so are the numbers of occurrences of open round, curly, and square brackets in all preceding lines, respectively, and rc, cc, and sc are those of close brackets. The first line has no indentation in any well-indented program.</p>
+<p>The above example is formatted in the indentation style (R, C, S) = (9, 5, 2). The only grouping symbol occurring in the fi rst line of the above program is an open round bracket. Therefore the amount of indentation for the second line is 9 · (1 - 0) + 5  · (0 - 0) + 2 · (0 - 0) = 9. The first four lines contain two open round brackets, one open curly bracket, one open square bracket, two close round brackets, but no close curly nor square bracket. Therefore the amount of indentation for the fth line is 9 · (2 - 2) + 5 · (1 - 0) + 2 · (1 - 0) = 7.</p>
+<p>Stylish masters write only well-indented Stylish programs. Every master has his/her own indentation style.</p>
+<p>Write a program that imitates indentation styles of Stylish masters.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets. The fi rst line of a dataset contains two integers p (1 ≤ p ≤ 10) and q (1 ≤ q ≤ 10). The next p lines form a well-indented program P written by a Stylish master and the following q lines form another program Q. You may assume that every line of both programs has at least one character and at most 80 characters. Also, you may assume that no line of Q starts with a period.</p>
+<p>The last dataset is followed by a line containing two zeros.</p></section>
+<section data-kind="output"><p>Apply the indentation style of P to Q and output the appropriate amount of indentation for each line of Q. The amounts must be output in a line in the order of corresponding lines of Q and they must be separated by a single space. The last one should not be followed by trailing spaces. If the appropriate amount of indentation of a line of Q cannot be determined uniquely through analysis of P, then output -1 for that line.</p></section>
+</section>
+</article>

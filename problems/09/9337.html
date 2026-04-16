@@ -1,0 +1,59 @@
+<article data-problem-id="9337" data-locale="en">
+<h1 data-kind="title">9337. Flood-It</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Flood-It is a popular one player game on many smart phones. The player is given an n × n board of tiles where each tile is given one of 6 colours (numbered 1–6). Each tile is connected to up to 4 adjacent tiles in the North, South, East, and West directions. A tile is connected to the origin (the tile in the upper left corner) if it has the same colour as the origin and there is a path to the origin consisting only of tiles of this colour.</p>
+<p>A player makes a move by choosing one of the 6 colours. After the choice is made, all tiles that are connected to the origin are changed to the chosen colour. The game proceeds until all tiles have the same colour. The goal of the game is to change all the tiles to the same colour, preferably with the fewest number of moves possible.</p>
+<p>It has been proven that ﬁnding the optimal moves is a very hard problem. For this problem, you will simulate a very simple greedy strategy to see how well it works:</p>
+<p>for each move, choose the colour that will result in the largest number of tiles connected to the origin;<br/>
+if there is a tie, break ties by choosing the lowest numbered colour.</p>
+<p>To illustrate this, we look at the ﬁrst test case in the sample input, the original board is:</p>
+<p><img alt="" src="./assets/9337/6cdbb91f-804c-485d-97ac-e4bc60394c07.png"/></p>
+<p>If we choose colour 3 for the ﬁrst move, the result will be:</p>
+<p><img alt="" src="./assets/9337/922c6563-7207-4c57-86d7-27bd6b907603.png"/></p>
+<p>where the tiles connected to the origin are shaded. In the next move, we choose colour 4 because we can increase the number of tiles connected to the origin by 5 tiles:</p>
+<p><img alt="" src="./assets/9337/4397a466-c843-42fd-a8e9-f498c53fb99c.png"/></p></section>
+<section data-kind="input"><p>The input consists of multiple test cases. The ﬁrst line of input is a single integer, not more than 20, indicating the number of test cases to follow. Each case starts with a line containing the integer n (1 ≤ n ≤ 20). The next n lines each contains n characters, giving the initial colours of the n × n board of tiles. Each colour is speciﬁed by a digit from 1 to 6.</p></section>
+<section data-kind="output"><p>For each case, display two lines of output. The ﬁrst line speciﬁes the number of moves needed to change all the tiles to the same colour. The second line speciﬁes 6 integers separated by a single space. The ith integer gives the number of times colour i is chosen as a move in the game.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+6
+123423
+334521
+433123
+543621
+324343
+234156
+5
+12121
+21212
+12121
+21212
+12121
+5
+12345
+12345
+12345
+12345
+12345
+5
+11131
+12211
+31311
+21111
+11111
+</pre>
+<pre data-kind="sample-output">12
+2 2 4 2 1 1
+8
+4 4 0 0 0 0
+4
+0 1 1 1 1 0
+4
+1 2 1 0 0 0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2013 Rocky Mountain Regional Contest I번</p></section>
+</article>

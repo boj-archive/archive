@@ -1,0 +1,107 @@
+<article data-problem-id="35352" data-locale="ja">
+<h1 data-kind="title">35352. 最悪の記者 5 (Worst Reporter 5)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>カワウソのウソ太郎は新聞記者であり，近くで開かれる大規模なマラソン大会を取材している．</p>
+<p>大会には N 人の選手が参加しており，選手には 1 から N までの番号が付けられている．ウソ太郎はこの大会の取材で，以下の情報をメモに記録した．</p>
+<ul>
+<li>大会の開始時点において，N 人の選手は 1 位から N 位までのいずれかの順位であり，それらは互いに相異なっていた．</li>
+<li>順位変動はちょうど M 回発生した．i 回目 (1 ≦ i ≦ M) の順位変動では，選手 A<sub>i</sub> と選手 B<sub>i</sub> の順位が入れ替わった．いずれの順位変動においても，入れ替わる 2 人の順位の差の絶対値は 1 であった．</li>
+<li>複数の順位変動が同時に発生することはなかった．</li>
+</ul>
+<p>ウソ太郎は，各選手の最終的な順位を表す<strong>順位表</strong>を新聞に載せたい．順位表は長さ N の数列であり，j 番目 (1 ≦ j ≦ N) の値は最終的に j 位になった選手の番号である．</p>
+<p>しかしウソ太郎は，順位表を記録していなかったどころか，各順位変動でどちらが順位を上げた側であったかも記録していなかった．そこでウソ太郎は，メモの情報に矛盾しないような順位表のうち，辞書順で最小のものを選んで報告することにした．</p>
+<p>数列 (a<sub>1</sub>, a<sub>2</sub>, …, a<sub>N</sub>) が数列 (b<sub>1</sub>, b<sub>2</sub>, …, b<sub>N</sub>) よりも<strong>辞書順で小さい</strong>とは，ある整数 k (1 ≦ k ≦ N) が存在し，以下の条件をともに満たすことをいう．</p>
+<ul>
+<li>整数 l (1 ≦ l ≦ k-1) に対し a<sub>l</sub> = b<sub>l</sub>．</li>
+<li>a<sub>k</sub> ＜ b<sub>k</sub>．</li>
+</ul>
+<p>選手の人数 N，およびメモに記録された各順位変動の情報が与えられたとき，メモの情報に矛盾しないような順位表が存在するか判定し，もし存在する場合はそのうち辞書順で最小のものを出力するプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は以下の形式で与えられる．</p>
+<blockquote>
+<p>N M</p>
+<p>A<sub>1</sub> B<sub>1</sub></p>
+<p>A<sub>2</sub> B<sub>2</sub></p>
+<p>︙</p>
+<p>A<sub>M</sub> B<sub>M</sub></p>
+</blockquote></section>
+<section data-kind="output"><p>メモの情報に矛盾しないような順位表が存在しない場合，1 行で <code>No</code> と出力せよ．</p>
+<p>メモの情報に矛盾しないような順位表が存在する場合，そのうち辞書順で最小のものを以下の形式で N+1 行で出力せよ．</p>
+<ul>
+<li>1 行目には <code>Yes</code> を出力せよ．</li>
+<li>1+j 行目 (1 ≦ j ≦ N) には，最終的に j 位になった選手の番号を出力せよ．</li>
+</ul></section>
+<section data-kind="constraint"><ul>
+<li>2 ≦ N ≦ 500 000．</li>
+<li>1 ≦ M ≦ 500 000．</li>
+<li>1 ≦ A<sub>i</sub> ＜ B<sub>i</sub> ≦ N (1 ≦ i ≦ M)．</li>
+<li>入力される値はすべて整数である．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5
+1 2
+4 5
+3 4
+3 5
+1 4
+</pre>
+<pre data-kind="sample-output">Yes
+2
+4
+1
+5
+3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 4
+1 3
+2 3
+1 3
+2 3
+</pre>
+<pre data-kind="sample-output">No
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">8 3
+1 8
+3 5
+4 7
+</pre>
+<pre data-kind="sample-output">Yes
+1
+8
+2
+3
+5
+4
+7
+6
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">6 5
+1 2
+1 3
+1 4
+1 5
+1 6
+</pre>
+<pre data-kind="sample-output">Yes
+1
+6
+5
+4
+3
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics for Girls &gt; JOIG 2024/2025 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

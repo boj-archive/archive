@@ -1,0 +1,54 @@
+<article data-problem-id="18006" data-locale="en">
+<h1 data-kind="title">18006. Glow, Pixel, Glow!</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>An LCD panel is composed of a grid of pixels, spaced 1 ALU (Arbitrary Length Unit) apart both horizontally and vertically. Wires run along each row and each column, intersecting at the pixels. Wires are numbered beginning with 1 and proceeding up to a panel-dependent maximum. The vertical wire numbered 1 lies along the left edge of the panel, and the horizontal wire numbered 1 lies along the bottom edge of the panel.</p>
+<p>For a period of time, pulses of current will be sent down selected wires. The current flows down the wires at a speed of one ALU per ATU (Arbitrary Time Unit). The pulses themselves have a length measured in ATUs. A pixel will activate, and glow, when current is passing through both intersecting wires at the same time. It will deactivate when either current is no longer present. If the leading edge of a pulse on one wire reaches the intersection at the exact same time that the trailing edge of a pulse on the other wire leaves that intersection, the pixel is not activated.</p>
+<p>All pulses in vertical wires start from the bottom of the grid. All pulses in horizontal wires start from the left of the grid. At most one pulse will travel along any one wire.</p>
+<p>Given the schedule of pulses to be sent through the wires, determine how many pixels will have been activated by the time all pulses have exited the top and right of the grid.</p></section>
+<section data-kind="input"><p>The first line of input contains a single integer <em>n</em> (1 ≤ <em>n</em> ≤ 2 ∙ 10<sup>5</sup>), which is the number of current pulses.</p>
+<p>Each of the next <em>n</em> lines consists of four space-separated parameters, describing a pulse:</p>
+<ul>
+<li><em>d</em> character (<em>d</em> = ’h’, or <em>d</em> = ’v’)</li>
+<li><em>t</em> integer (1 ≤ <em>t</em> ≤ 2 ∙ 10<sup>5</sup>)</li>
+<li><em>m</em> integer (1 ≤ <em>m</em> ≤ 10<sup>5</sup>)</li>
+<li><em>a</em> integer (1 ≤ <em>a</em> ≤ 2 ∙ 10<sup>5</sup>)</li>
+</ul>
+<p>where <em>d</em> indicates whether the pulse is horizontal (‘h’) or vertical (‘v’), <em>t</em> is the time at which it starts (i.e., when a horizontal [vertical] pulse crosses vertical [horizontal] wire #1), <em>m</em> is its length, and <em>a</em> is the wire (horizontal or vertical) along which the pulse will travel.</p></section>
+<section data-kind="output"><p>Output a single integer, which is the number of pixels that will have activated by the time the last pulse of current has left the grid.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+h 1 4 1
+v 2 4 2
+h 10 2 2
+v 11 2 3
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+h 1 10 1
+h 5 10 2
+v 1 10 1
+v 5 10 3
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">7
+v 1 3 1
+v 1 15 2
+h 4 5 1
+h 5 5 2
+h 6 5 3
+h 7 5 4
+h 8 5 5
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Southeast USA Regional &gt; 2019 Southeast USA Regional Programming Contest &gt; Division 2 G번</p><p>ICPC &gt; Regionals &gt; North America &gt; Pacific Northwest Regional &gt; 2019 ICPC Pacific Northwest Region &gt; Division 1 G번</p><p>ICPC &gt; Regionals &gt; North America &gt; Pacific Northwest Regional &gt; 2019 ICPC Pacific Northwest Region &gt; Division 2 T번</p></section>
+</article>

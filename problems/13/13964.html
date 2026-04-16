@@ -1,0 +1,45 @@
+<article data-problem-id="13964" data-locale="en">
+<h1 data-kind="title">13964. Pascal's Hyper-Pyramids</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>We programmers know and love Pascal's triangle: an array of numbers with 1 at the top and whose entries are the sum of the two numbers directly above (except numbers at both ends, which are always 1). For programming this generation rule, the triangle is best represented left-aligned; then the numbers on the left column and on the top row equal 1 and every other is the sum of the numbers immediately above and to its left. The numbers highlighted in bold correspond to the base of Pascal's triangle of height 5:</p>
+<p><img alt="" src="./assets/13964/b3a9c69e-6c20-4a0b-a802-1b11ee5e7a29.png"/></p>
+<p>Pascal's hyper-pyramids generalize the triangle to higher dimensions. In 3 dimensions, the value at position (x,y,z) is the sum of up to three other values:</p>
+<ul>
+<li>(x,y,z-1), the value immediately below it if we are not on the bottom face (z=0);</li>
+<li>(x,y-1,z), the value immediately behind if we are not on the back face (y=0);</li>
+<li>(x-1,y,z), the value immediately to the left if we are not on the leftmost face (x=0);</li>
+</ul>
+<p>The following figure depicts Pascal's 2D-pyramid of height 5 as a series of plane cuts obtained by fixing the value of the z coordinate.</p>
+<p><img alt="" src="./assets/13964/488cd13e-11b1-46df-b39f-a0648a948a67.png"/></p>
+<p>For example, the number at position x=1, y=2, z=1 is the sum of the values at (0,2,1), (1,1,1) and (1,2,0), namely, 6+3+3=12. The base of the pyramid corresponds to a plane of positions such that x+y+z=4 (highlighted on bold above).</p>
+<p>The size of each layer grows quadratically with the height of the pyramid, but there are many repeated values due to symmetries: numbers at positions that are permutations of one another must be equal. For example, the numbers at positions (0,1,2), (1,2,0) and (2,1,0) above are all equal to 3.</p>
+<p>Write a program that, given the number of dimensions D of the hyper-space and the height H of a hyper-pyramid, computes the set of numbers at the base.</p></section>
+<section data-kind="input"><p>A single line with two positive integers: the number of dimensions, D, and the height of the hyper-pyramid, H.</p></section>
+<section data-kind="output"><p>The set of numbers at the base of the hyper-pyramid, with no repetitions, one number per line, and in ascending order.</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≤ D &lt; 32 Number of dimensions</li>
+<li>1 ≤ H &lt; 32 Height</li>
+<li>D and H are such that all numbers in the hyper-pyramid are less than 2<sup>63</sup>.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 5
+</pre>
+<pre data-kind="sample-output">1
+4
+6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 5
+</pre>
+<pre data-kind="sample-output">1
+4
+6
+12
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2016 H번</p></section>
+</article>

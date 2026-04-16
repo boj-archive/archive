@@ -1,0 +1,75 @@
+<article data-problem-id="3871" data-locale="en">
+<h1 data-kind="title">3871. Test Case Tweaking</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are a judge of a programming contest. You are preparing a dataset for a graph problem to seek for the cost of the minimum cost path. You’ve generated some random cases, but they are not interesting. You want to produce a dataset whose answer is a desired value such as the number representing this year 2010. So you will tweak (which means ‘adjust’) the cost of the minimum cost path to a given value by changing the costs of some edges. The number of changes should be made as few as possible.</p>
+<p>A non-negative integer c and a directed graph G are given. Each edge of G is associated with a cost of a non-negative integer. Given a path from one node of G to another, we can define the cost of the path as the sum of the costs of edges constituting the path. Given a pair of nodes in G, we can associate it with a non-negative cost which is the minimum of the costs of paths connecting them.</p>
+<p>Given a graph and a pair of nodes in it, you are asked to adjust the costs of edges so that the minimum cost path from one node to the other will be the given target cost c. You can assume that c is smaller than the cost of the minimum cost path between the given nodes in the original graph.</p>
+<p>For example, in Figure G.1, the minimum cost of the path from node 1 to node 3 in the given graph is 6. In order to adjust this minimum cost to 2, we can change the cost of the edge from node 1 to node 3 to 2. This direct edge becomes the minimum cost path after the change. </p>
+<p>For another example, in Figure G.2, the minimum cost of the path from node 1 to node 12 in the given graph is 4022. In order to adjust this minimum cost to 2010, we can change the cost of the edge from node 6 to node 12 and one of the six edges in the right half of the graph. There are many possibilities of edge modification, but the minimum number of modified edges is 2.</p>
+<p><img alt="" src="./assets/3871/14152ba8-bac1-462c-9df1-19dbf1002cd0.png"/></p>
+<p>Figure G.1: Example 1 of graph</p>
+<p><img alt="" src="./assets/3871/3437e3cd-8a55-44ad-bab6-f7d722fbe454.png"/></p>
+<p>Figure G.2: Example 2 of graph</p></section>
+<section data-kind="input"><p>The input is a sequence of datasets. Each dataset is formatted as follows.</p>
+<pre>
+n m c
+f<sub>1</sub> t<sub>1</sub> c<sub>1</sub>
+f<sub>2</sub> t<sub>2</sub> c<sub>2</sub>
+.
+.
+.
+f<sub>m</sub> t<sub>m</sub> c<sub>m</sub></pre>
+<p>The integers n, m and c are the number of the nodes, the number of the edges, and the target cost, respectively, each separated by a single space, where 2 ≤ n ≤ 100, 1 ≤ m ≤ 1000 and 0 ≤ c ≤ 100000.</p>
+<p>Each node in the graph is represented by an integer 1 through n.</p>
+<p>The following m lines represent edges: the integers f<sub>i</sub>, t<sub>i</sub> and c<sub>i</sub> (1 ≤ i ≤ m) are the originating node, the destination node and the associated cost of the i-th edge, each separated by a single space. They satisfy 1 ≤ f<sub>i</sub>, t<sub>i</sub> ≤ n and 0 ≤ c<sub>i</sub> ≤ 10000. You can assume that f<sub>i</sub> ≠ t<sub>i</sub> and (f<sub>i</sub>, t<sub>i</sub>) ≠ (f<sub>j</sub>, t<sub>j</sub>) when i = j.</p>
+<p>You can assume that, for each dataset, there is at least one path from node 1 to node n, and that the cost of the minimum cost path from node 1 to node n of the given graph is greater than c.</p>
+<p>The end of the input is indicated by a line containing three zeros separated by single spaces. </p></section>
+<section data-kind="output"><p>For each dataset, output a line containing the minimum number of edges whose cost(s) should be changed in order to make the cost of the minimum cost path from node 1 to node n equal to the target cost c. Costs of edges cannot be made negative. The output should not contain any other extra characters.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3 3
+1 2 3
+2 3 3
+1 3 8
+12 12 2010
+1 2 0
+2 3 3000
+3 4 0
+4 5 3000
+5 6 3000
+6 12 2010
+2 7 100
+7 8 200
+8 9 300
+9 10 400
+10 11 500
+11 6 512
+10 18 1
+1 2 9
+1 3 2
+1 4 6
+2 5 0
+2 6 10
+2 7 2
+3 5 10
+3 6 3
+3 7 10
+4 7 6
+5 8 10
+6 8 2
+6 9 11
+7 9 3
+8 9 9
+8 10 8
+9 10 1
+8 2 1
+0 0 0
+</pre>
+<pre data-kind="sample-output">1
+2
+3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2010 in Tokyo G번</p></section>
+</article>

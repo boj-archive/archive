@@ -1,0 +1,48 @@
+<article data-problem-id="11771" data-locale="en">
+<h1 data-kind="title">11771. What’s on the Grille?</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The grille cipher is a technique that dates back to 1550 when it was first described by Girolamo Cardano. The version we’ll be dealing with comes from the late 1800’s and works as follows. The message to be encoded is written on an n × n grid row-wise, top to bottom, and is overlaid with a card with a set of holes punched out of it (this is the grille).</p>
+<p>The message is encrypted by writing down the letters that appear in the holes, row by row, then rotating the grille 90 degrees clockwise, writing the new letters that appear, and repeating this process two more times. Of course the holes in the grille must be chosen so that every letter in the message will eventually appear in a hole (this is actually not that hard to arrange).</p>
+<p>An example is shown below, where the message “Send more monkeys” is encrypted as “noeesrksdmnyemoj”, after adding a random letter to fill out the grid (this example corresponds to the first sample input.)</p>
+<p><img alt="" src="./assets/11771/af413805-a236-4d15-b15c-8c2c444351f1.png"/></p>
+<p>Figure I.1</p>
+<p>If the message is larger than the n × n grid, then the first n<sup>2</sup> letters are written in the grid and encrypted, then the next n<sup>2</sup> are encrypted, and so on, always filling the last grid with random letters if needed. Here, we will only be dealing with messages of length n<sup>2</sup>.</p>
+<p>Your job, should you choose to accept it, is to take an encrypted message and the corresponding grille and decrypt it. And we’ll add one additional twist: the grille given might be invalid, i.e., the holes used do not allow every location in the grid to be used during the encryption process. If this is the case, then you must indicate that you can’t decrypt the message.</p></section>
+<section data-kind="input"><p>The input starts with a line containing a positive integer n ≤ 10 indicating the size of the grid and grille. The next n lines will specify the grille, using ‘.’ for a hole and ‘X’ for a non-hole. Following this will be a line containing the encrypted message, consisting solely of lowercase alphabetic characters. The number of characters in this line will always be n<sup>2</sup>.</p></section>
+<section data-kind="output"><p>Output the decrypted text as a single string with no spaces, or the phrase “invalid grille” if the grille is invalid.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+XX.X
+X.X.
+XXXX
+.XXX
+noeesrksdmnyemoj
+</pre>
+<pre data-kind="sample-output">sendmoremonkeysj
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4
+.XX.
+XXXX
+XXXX
+.XX.
+abcdefghijklmnop
+</pre>
+<pre data-kind="sample-output">invalid grille
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2
+X.
+XX
+aybb
+</pre>
+<pre data-kind="sample-output">baby
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; East Central North America Regional &gt; 2015 East Central Regional Contest I번</p><ul><li>데이터를 추가한 사람: hello70825</li></ul></section>
+</article>

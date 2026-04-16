@@ -1,0 +1,69 @@
+<article data-problem-id="30900" data-locale="en">
+<h1 data-kind="title">30900. Chair Dance</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="8" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In a deterministic version of <em>Musical Chairs</em><sup>1</sup>, there are $n$ chairs placed in a circle. The chairs are numbered from $1$ to $n$ in clockwise order. Initially, the $i$th player sits on the $i$th chair. During the game, the game master gives commands to all players at once.</p>
+<p>The first type of command tells each player to move $x$ chairs farther in clockwise order, so they must move from chair $i$ to chair $i+x$.</p>
+<p>The second type of command tells each player to move from chair $i$ to chair $i\cdot{}x$. Both these calculations are done modulo $n$, where a remainder of $0$ corresponds to chair $n$.</p>
+<p>If two or more people want to move to the same chair, then the player needing to travel the least in clockwise direction to reach the chair gets to take the seat, and the other players trying to reach the same chair are out of the game. This is illustrated in Figure C.1, where the larger circles represent the chairs and their numbers are written on their inside. The smaller circles represent the players. The next command (<code>* 10</code>) tells player $10$ (now on seat $11$) and player $4$ (now on seat $5$) to move to chair $2$. However, since player $10$ needs to travel less, this player gets to take the seat. Note that the other $10$ players will also move to some other chairs, but this is omitted from the figure for the sake of readability.</p>
+<p><img alt="" src="./assets/30900/ac5497a2-2da0-4672-99f4-5f612caa7038"/></p>
+<p>Figure C.1: Illustration of Sample Input 1 at the fourth command, where players $4$ and $10$ need to move to chair $2$. Because player $10$ needs to travel less in clockwise direction, this player gets to take the seat.</p>
+<p>The jury wasted most of their free time designing this game and now need to go back to work. Fortunately, the game is deterministic, so you can play the game without the help of the jury.</p>
+<hr/>
+<p><sup>1</sup>You do not need to know the original game, but you can try to play it after the contest is over.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with two integers $n$ and $q$ ($2\leq n,q\leq5\cdot10^5$), the number of chairs and the number of commands.</li>
+<li>$q$ lines, each containing one of three command types:
+	<ul>
+<li>"<code>+</code> $x$": The player on chair $i$ moves to chair $i+x$.</li>
+<li>"<code>*</code> $x$": The player on chair $i$ moves to chair $i\cdot{}x$.</li>
+<li>"<code>?</code> $x$": Tell us the number of the player on chair $x$.</li>
+</ul>
+</li>
+<li>All of the values $x$ will satisfy $1 \leq x \leq n$.</li>
+</ul></section>
+<section data-kind="output"><p>For each command of type '<code>?</code>', output the number of the player on the requested chair. If the chair is currently empty, output $-1$ instead.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">12 10
+? 12
++ 1
+? 12
+* 10
+? 2
+* 5
+? 2
+* 6
+? 1
+? 12
+</pre>
+<pre data-kind="sample-output">12
+11
+10
+6
+-1
+11
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">32 11
+* 6
+? 8
+* 6
++ 31
+* 28
+? 4
++ 1
+* 2
++ 1
+* 3
+? 1
+</pre>
+<pre data-kind="sample-output">28
+32
+32
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2023 C번</p></section>
+</article>

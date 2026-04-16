@@ -1,0 +1,43 @@
+<article data-problem-id="19631" data-locale="en">
+<h1 data-kind="title">19631. Wrong Answer</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Troy made the following problem (titled WA) for a programming contest:</p>
+<blockquote>
+<p>There is a game with N levels numbered from 1 to N. There are two characters, both are initially at level 1. For i &lt; j, it costs A<sub>i,j</sub> coins to move a character from level i to level j. It is not allowed to move a character from level i to level j if i &gt; j. To win the game, every level (except level 1) must be visited by exactly one character. What is the minimum number of coins needed to win?</p>
+</blockquote>
+<p>JP is a contestant and submitted the following Python solution.</p>
+<pre>
+def Solve(N, A):
+  # A[i][j] is cost of moving from level i to level j
+  # N is the number of levels
+  x, y, sx, sy = 1, 1, 0, 0 # Initialize x and y to 1, sx and sy to 0
+  for i in range(2, N + 1): # loop from 2 to N
+    if sx + A[x][i] &lt; sy + A[y][i]:
+      sx += A[x][i]
+      x = i
+    else:
+      sy += A[y][i]
+      y = i
+  return sx + sy</pre>
+<p>Troy is certain that JP’s solution is wrong. Suppose for an input to WA, JP’s solution returns X but the minimum number of coins needed is Y. To show how wrong JP’s solution is, help Troy find an input N and A<sub>i,j</sub> such that X/Y is maximized.</p></section>
+<section data-kind="input"><p>There is no input.</p></section>
+<section data-kind="output"><p>Print an input to WA in the following format:</p>
+<p>On the first line, print one integer N (2 ≤ N ≤ 100). Then print N−1 lines; the i-th line should contain N−i integers A<sub>i,i+1</sub>, · · ·, A<sub>i,N</sub> (1 ≤ A<sub>i,j</sub> ≤ 100). If your output is not the correct format, it will get an incorrect verdict on the sample test in the grader and score 0 points.</p>
+<p>Otherwise, suppose that for your input, JP’s solution returns X but the minimum number of coins needed is Y. Then you will receive X/(4Y) points.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input"></pre>
+<pre data-kind="sample-output">5
+1 2 3 4
+10 9 8
+7 6
+5
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2018 &gt; CCO 2018 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>24점 이상을 획득해야 <span></span>를 받는다.</li>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

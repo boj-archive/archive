@@ -1,0 +1,61 @@
+<article data-problem-id="21303" data-locale="en">
+<h1 data-kind="title">21303. Magic Drone</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>For this problem, you’re finally going to get a chance to use the drone you won a few years ago at the ICPC contest. The FAA is still cracking down on limiting the functionality of unmanned aircraft systems (UAS) so the waypoints (▽) impose legal regulations on the maximum altitude at which it is permitted to fly.</p>
+<p><img alt="" src="./assets/21303/b5584935-3cb5-4bd4-ab3f-2316afbaa944"/></p>
+<p>To be specific, you will fly your drone over a straight-line sidewalk which extends from <strong>–∞</strong> to <strong>+∞</strong>. At position <em><strong>x<sub>i</sub></strong></em> feet, the regulation forbids flying at any altitude above <em><strong>y<sub>i</sub></strong></em> feet. As a result, you may be led to think that at each <em><strong>x<sub>i</sub></strong></em> you can fly up and take a picture of the city from altitude <em><strong>y<sub>i</sub></strong></em>. In reality, physical constraints may prevent you from doing so.</p>
+<p>You may start your drone at rest from any point on the ground (<strong>y</strong>=0). While it is in the air, it will always move at a horizontal speed of exactly <em><strong>V</strong></em> <em>mph</em>. Its vertical acceleration is controllable within the range [<em><strong>a<sub>min</sub></strong></em>, <em><strong>a<sub>max</sub></strong></em>] <em>mph/s</em>, with zero response time, regardless of current altitude. It must eventually land smoothly, meaning that the vertical velocity must be zero at both takeoff and landing.</p>
+<p>For each specified point <em><strong>x<sub>i</sub></strong></em>, compute the maximum reachable altitude <em><strong>y’<sub>i</sub></strong></em> that can be achieved in a flight that meets all of the physical and legal constraints. Note that it is not necessary to reach all of the maxima in one continuous flight. Of course, it must be the case that <em><strong>y’<sub>i</sub></strong></em> ≤ <em><strong>y<sub>i</sub></strong></em>.</p>
+<p>Note that the regulations are point constraints. The drone must be at or below <em><strong>y<sub>i</sub></strong></em> at <em><strong>x<sub>i</sub></strong></em> but may have non-zero vertical velocity at <strong><em>x<sub>i</sub></em></strong>.</p></section>
+<section data-kind="input"><p>The input consists of multiple lines. The first line contains four space separated values: the number of points, <em><strong>N</strong></em> (1 ≤ <em><strong>N</strong></em> ≤ 2000), the horizontal speed <em><strong>V</strong></em>, (0 &lt; <em><strong>V</strong></em> ≤ 10), in mph, and the vertical acceleration range, <em><strong>a<sub>min</sub></strong></em> and <em><strong>a<sub>max</sub></strong></em>, (-5 ≤ <em><strong>a<sub>min</sub></strong></em> &lt; 0 &lt; <em><strong>a<sub>max</sub></strong></em> ≤ 5) in mph/s.</p>
+<p>The next <em><strong>N</strong></em> lines each specify a point, (<em><strong>x<sub>i</sub></strong></em>, <em><strong>y<sub>i</sub></strong></em>), (<em><strong>x<sub>i</sub></strong></em> &lt; <em><strong>x<sub>i+1</sub></strong></em> and 0 ≤ <em><strong>y<sub>i</sub></strong></em> ≤ 400). (FAA <strong>Rule 14 CFR Part 107</strong> says that a UAS may not go higher than 400 feet.)</p></section>
+<section data-kind="output"><p>Output consists of <em><strong>N</strong></em> lines. Each line contains a single floating point value which is the implied maximum altitude <em><strong>y’<sub>i</sub></strong></em> in feet (to 3 decimal places) for the corresponding <em><strong>x<sub>i</sub></strong></em>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2 -2 2
+20 30
+70 400
+80 250
+</pre>
+<pre data-kind="sample-output">30.000
+284.316
+250.000
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 2 -2 2
+60 350
+70 400
+90 250
+</pre>
+<pre data-kind="sample-output">350.000
+350.758
+250.000
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 2 -1 1
+38 200
+60 400
+70 300
+</pre>
+<pre data-kind="sample-output">200.000
+287.500
+300.000
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3 1 -1 1
+21 300
+35 400
+40 150
+</pre>
+<pre data-kind="sample-output">300.000
+213.336
+150.000
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2020 Greater New York Programming Contest D번</p></section>
+</article>

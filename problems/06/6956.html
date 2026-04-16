@@ -1,0 +1,186 @@
+<article data-problem-id="6956" data-locale="en">
+<h1 data-kind="title">6956. Divided Fractals</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A fractal is a geometrical object with the property that subsections of the object appear identical to (but smaller than) the whole object. Here we consider a specific fractal, which we will approximate by iterating a construction process.</p>
+<p>Start with a filled square whose side length is $1$. For example:</p>
+<pre>
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *</pre>
+<p>Remove a square of side $\dfrac{1}{3}$ from the middle:</p>
+<pre>
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *</pre>
+<p>Note that this figure is equivalent to $8$ squares of size $\dfrac{1}{3}$, as illustrated below. The spaces between squares are for illustration only and do not appear in the fractal.</p>
+<pre>
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+
+* * * * * * * * *                       * * * * * * * * *
+* * * * * * * * *                       * * * * * * * * *
+* * * * * * * * *                       * * * * * * * * *
+* * * * * * * * *                       * * * * * * * * *
+* * * * * * * * *                       * * * * * * * * *
+* * * * * * * * *                       * * * * * * * * *
+* * * * * * * * *                       * * * * * * * * *
+* * * * * * * * *                       * * * * * * * * *
+* * * * * * * * *                       * * * * * * * * *
+
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *
+* * * * * * * * *   * * * * * * * * *   * * * * * * * * *</pre>
+<p>We can apply this process again to each of the squares. Thus after $2$ iterations of the construction process, we have:</p>
+<pre>
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * *       * * * * * *       * * * * * *       * * *
+* * *       * * * * * *       * * * * * *       * * *
+* * *       * * * * * *       * * * * * *       * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * *       * * *                   * * *       * * *
+* * *       * * *                   * * *       * * *
+* * *       * * *                   * * *       * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * *       * * * * * *       * * * * * *       * * *
+* * *       * * * * * *       * * * * * *       * * *
+* * *       * * * * * *       * * * * * *       * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *</pre>
+<p>Each of the eight squares is now a copy of the first iteration. Each of these contains eight filled squares, for a total of $64$. The process is applied to each of these squares. After $3$ iterations we have:</p>
+<pre>
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+*   * *   * *   * *   * *   * *   * *   * *   * *   *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * *       * * * * * *       * * * * * *       * * *
+*   *       *   * *   *       *   * *   *       *   *
+* * *       * * * * * *       * * * * * *       * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+*   * *   * *   * *   * *   * *   * *   * *   * *   *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * * * * *                   * * * * * * * * *
+*   * *   * *   *                   *   * *   * *   *
+* * * * * * * * *                   * * * * * * * * *
+* * *       * * *                   * * *       * * *
+*   *       *   *                   *   *       *   *
+* * *       * * *                   * * *       * * *
+* * * * * * * * *                   * * * * * * * * *
+*   * *   * *   *                   *   * *   * *   *
+* * * * * * * * *                   * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+*   * *   * *   * *   * *   * *   * *   * *   * *   *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+* * *       * * * * * *       * * * * * *       * * *
+*   *       *   * *   *       *   * *   *       *   *
+* * *       * * * * * *       * * * * * *       * * *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
+*   * *   * *   * *   * *   * *   * *   * *   * *   *
+* * * * * * * * * * * * * * * * * * * * * * * * * * *</pre>
+<p>The actual fractal is what we get when this process is iterated infinitely many times. As one might expect, each of the $8$ subsections of this fractal is an exact copy of the fractal, scaled by a factor of a third.</p>
+<p>Write a program to compute the specified function after $n$ iterations $(n \le 5)$. To do this, represent the figure as a $3^n$ by $3^n$ grid, with <code>*</code> to indicate filled areas and <code> </code> to indicate unfilled areas. The figure will be too large to print on a single screen or sheet of paper so the input will specify a small rectangular portion of the figure to be printed.</p></section>
+<section data-kind="input"><p>The first line of input contains a positive integer $d$, indicating the number of test data sets to follow. Each data set consists of five lines containing:</p>
+<ul>
+<li>$n$, the number of iterations $(0 \le n \le 5)$</li>
+<li>$b$, the bottom row of the rectangle to be printed $(1 \le b \le 3^n)$</li>
+<li>$t$, the top row of the rectangle to be printed $(b \le t \le 3^n)$</li>
+<li>$l$, the left column of the rectangle to be printed $(1 \le l \le 3^n)$</li>
+<li>$r$, the right column of the rectangle to be printed $(l \le r \le 3^n)$</li>
+</ul>
+<p>Note that rows are numbered from bottom to top and columns from left to right.</p></section>
+<section data-kind="output"><p>Compute the figure and print the specified rectangular portion, with one line of output per row. Print the top row first, and the bottom row last. To make the output appear square, leave a single horizontal space between row elements (as is done in the examples above). Leave a blank line in the output after every test case.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+3
+2
+10
+5
+27
+</pre>
+<pre data-kind="sample-output">* * * * *                   * * * * * * * * *
+* * * * * * * * * * * * * * * * * * * * * * *
+  * *   * *   * *   * *   * *   * *   * *   *
+* * * * * * * * * * * * * * * * * * * * * * *
+    * * * * * *       * * * * * *       * * *
+    *   * *   *       *   * *   *       *   *
+    * * * * * *       * * * * * *       * * *
+* * * * * * * * * * * * * * * * * * * * * * *
+  * *   * *   * *   * *   * *   * *   * *   *
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 1999 &gt; CCC 1999 3번</p></section>
+</article>

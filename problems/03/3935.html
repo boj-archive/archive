@@ -1,0 +1,106 @@
+<article data-problem-id="3935" data-locale="ko">
+<h1 data-kind="title">3935. 바람의 신</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>용태는 바람의 신이다.</p>
+<p>용태는 구름을 움직여서 날씨를 조정할 수 있다. 구름의 밑에 있는 지역에는 항상 비가 내리며, 그 이외의 지역은 항상 맑다.</p>
+<p>용태는 마음씨가 매우 좋기 때문에, 모든 마을에 비를 골고루 내리게 하려고 한다. 또, 축제나 시장이 열리는 날은 맑게 만들어 주려고 한다. </p>
+<p>용태가 맡은 나라는 창영제국이라는 매우 작은 나라이다. 이 나라는 4×4 크기의 정사각형으로 이루어져 있으며, 다음과 같이 번호가 매겨져 있다. 한 마을은 1×1 정사각형 하나를 차지한다.</p>
+<table>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+</tr>
+<tr>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+</tr>
+<tr>
+<td>13</td>
+<td>14</td>
+<td>15</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<p>구름의 크기는 2×2이며, 나라의 경계를 넘어갈 수 없다. 용태는 축제와 시장이 각 마을 별로 언제 열리는지를 알고 있다. 이 날은 그 마을에 비가 오면 안 된다.</p>
+<p>첫 날에 구름은 이 나라의 중심부에 있다. (6-7-10-11)</p>
+<p>그 다음 날 부터 하루가 시작하는 순간에 구름을 움직일 수 있다. 구름은 동서남북 중 한 방향으로 한 칸 또는 두 칸 움직일 수 있다. 구름을 전날과 같은 자리에 놔두는 것은 가능하다. 하지만, 대각선으로 움직이거나 서로 다른 방향으로 두 칸 움직이는 것은 불가능하다.</p>
+<p>어떤 마을을 비가 오지 않은 채로 일주일을 내버려 두면 안 된다. 최대 6일까지 비가 오지 않은채로 있을 수 있지만, 적어도 7일이 되는 날에는 비가 와야 한다. 또, 문제가 시작하기 바로 전 날에는 모든 마을에 비가 왔고, N일 이후의 일은 전혀 관여할 필요가 없다.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있으며, 마지막 줄에는 0이 하나 주어진다.</p>
+<p>테스트 케이스의 첫째 줄에는 마지막 날 N이 주어진다. 다음 N개 줄에는 각 마을의 축제와 시장 계획이 주어진다. 한 줄에는 16개의 숫자가 주어지며, 1번마을부터 16번마까지 차례대로 주어진다. 1이면 축제나 시장이 열리는 것이고, 0이면 없는 것이다.</p>
+<p>N은 365를 넘지 않는다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다, 문제의 조건을 만족시키면서 비를 내리게 할 수 잇으면 1을, 없으면 0을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0
+7
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+1 0 0 0 0 0 1 0 0 0 0 1 1 0 0 1
+0 0 0 0 0 0 0 0 1 0 0 0 0 1 0 1
+0 0 0 0 0 0 0 0 0 1 0 1 0 0 0 0
+0 1 0 1 0 0 0 0 0 0 0 0 0 0 0 0
+1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1
+0 0 0 0 0 1 0 0 1 0 0 0 0 0 0 0
+7
+0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0
+0 0 1 0 0 0 0 1 0 0 0 0 0 1 0 0
+0 0 0 1 0 0 0 0 0 0 1 0 1 0 0 0
+0 1 0 0 0 0 0 1 0 0 0 0 1 0 0 0
+0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 1 1 0 1 0 0 0 0 1
+0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0
+15
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0
+0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 1 1 0 1 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0
+0 0 1 1 0 0 0 0 0 1 0 0 0 0 0 0
+1 1 0 0 0 0 0 0 0 0 1 0 0 1 0 0
+0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0
+0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0
+1 0 0 1 1 0 0 0 0 1 0 1 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0
+0 0 0 0 0 1 0 1 0 1 0 0 0 0 0 0
+0
+</pre>
+<pre data-kind="sample-output">0
+1
+0
+1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2003 in Aizu D번</p><ul><li>문제의 오타를 찾은 사람: alsidnf</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Weather Forecast</h1>
+<section data-kind="description"><p>You are the God of Wind.</p>
+<p>By moving a big cloud around, you can decide the weather: it invariably rains under the cloud, and the sun shines everywhere else.</p>
+<p>But you are a benign God: your goal is to give enough rain to every ﬁeld in the countryside, and sun to markets and festivals. Small humans, in their poor vocabulary, only describe this as “weather forecast”.</p>
+<p>You are in charge of a small country, called Paccimc. This country is constituted of 4 × 4 square areas, denoted by their numbers.</p>
+<p><img alt="" src="./assets/3935/118d5116-29a0-429f-8d3f-ad04ab3c502c.png"/></p>
+<p>Your cloud is of size 2 × 2, and may not cross the borders of the country.</p>
+<p>You are given the schedule of markets and festivals in each area for a period of time.</p>
+<p>On the ﬁrst day of the period, it is raining in the central areas (6-7-10-11), independently of the schedule.</p>
+<p>On each of the following days, you may move your cloud by 1 or 2 squares in one of the four cardinal directions (North, West, South, and East), or leave it in the same position. Diagonal moves are not allowed. All moves occur at the beginning of the day.</p>
+<p>You should not leave an area without rain for a full week (that is, you are allowed at most 6 consecutive days without rain). You don’t have to care about rain on days outside the period you were given: i.e. you can assume it rains on the whole country the day before the period, and the day after it ﬁnishes.</p></section>
+<section data-kind="input"><p>The input is a sequence of data sets, followed by a terminating line containing only a zero.</p>
+<p>A data set gives the number N of days (no more than 365) in the period on a single line, followed by N lines giving the schedule for markets and festivals. The i-th line gives the schedule for the i-th day. It is composed of 16 numbers, either 0 or 1, 0 standing for a normal day, and 1 a market or festival day. The numbers are separated by one or more spaces.</p></section>
+<section data-kind="output"><p>The answer is a 0 or 1 on a single line for each data set, 1 if you can satisfy everybody, 0 if there is no way to do it.</p></section>
+</section>
+</article>

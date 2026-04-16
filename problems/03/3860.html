@@ -1,0 +1,68 @@
+<article data-problem-id="3860" data-locale="ko">
+<h1 data-kind="title">3860. 할로윈 묘지</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>오늘은 할로윈이다. 상근이와 친구들은 할로윈을 기념하기 위해 묘지를 방문했다. 상근이와 친구들은 한 명씩 묘지로 들어가고, 혼자서 묘지의 출구를 찾아야 한다. 이제, 상근이의 차례가 돌아왔다.</p>
+<p>상근이가 어렸을 적에 할머니는 상근이에게 할로윈 밤에 묘지에는 귀신 구멍이 나타난다고 말해주었다. 귀신 구멍으로 들어가면, 묘지의 다른 장소로 다시 나오게 된다. 이 구멍은 시간을 이동할 수 있는 구멍이다. 귀신 구멍에 떨어지면, 특정 시간이 지난 후(또는 이전)에 평행 우주의 다른 구멍에서 나오게 된다. </p>
+<p>묘지는 W × H 크기의 그리드로 나타낼 수 있다. 묘지의 입구는 (0, 0)이고, 출구는 (W-1, H-1)이다. 상근이는 겁이 많기 때문에, 최대한 빨리 묘지를 나가려고 한다. 그리고 상근이는 이동하던 도중 출구에 도달하면 뒤도 돌아보지 않고 그 즉시 묘지를 빠져나갈 생각이다. 상근이는 현재 있는 칸과 동, 서, 남, 북으로 인접한 칸으로 이동할 수 있다. 각 칸은 잔디, 묘비, 또는 귀신 구멍이다.</p>
+<ul>
+<li>묘비는 매우 높기 때문에, 묘비가 있는 칸으로는 이동할 수 없다.</li>
+<li>귀신 구멍이 있는 칸으로 이동하면, 특정 시간이 지난 후에 묘지의 다른 곳에서 상근이가 나타나게 된다. 시간은 귀신 구멍마다 다르며, 양수, 음수, 0 중 하나이다.</li>
+<li>잔디가 있는 칸으로는 자유롭게 이동할 수 있다.</li>
+</ul>
+<p>상근이는 묘지를 빨리 나가기 위해 귀신 구멍도 이용할 것이다. 묘지를 나갈 수 없는 경우나, 계속해서 과거로 이동하는 경우가 존재할 수도 있다.</p>
+<p><img alt="" src="./assets/3860/e3559b37-6153-424c-9cef-097604e9ebca.png"/></p>
+<p>묘지가 위와 같이 생긴 경우(문제의 두 번째 예제)를 살펴보자. 묘비는 (2,1)와 (3,1)에 있고, 귀신 구멍은 0초만에 (3,0)로 들어가서 (2,2)에서 나오는 구멍 하나가 있다. 묘지를 빠져나오는데 걸리는 가장 빠른 시간은 4초이며, 다음과 같다.</p>
+<p>(0,0) -&gt; 동(1초) (1,0) -&gt; 동(1초) (2,0) -&gt; 동(1초) (3,0) -&gt; 귀신구멍(0초) (2,2) -&gt; 동(1초) (3,2)</p>
+<p>귀신 구멍을 이용하지 않는다면 가장 빠른 시간은 5초이다.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다.</p>
+<p>각 테스트 케이스의 첫째 줄에는 묘지의 너비 W와 높이 H가 주어진다. (1 ≤ W, H ≤ 30) 다음 줄에는 묘비의 개수 G (G ≥ 0)가 주어진다. 다음 G개 줄에는 묘비의 위치를 나타내는 두 정수 X와 Y가 주어진다. (0 ≤ X &lt; W, 0 ≤ Y &lt; H)</p>
+<p>다음 줄에는 귀신 구멍의 수 E (E ≥ 0)가 주어진다. 다음 E개 줄에는 귀신 구멍의 정보를 나타내는 X1, Y1, X2, Y2, T 가 주어진다. (X1, Y1)은 귀신 구멍의 위치이고, (X2, Y2)는 그 귀신 구멍으로 들어갔을 때, 나오는 곳의 위치이다. (0 ≤ X1, X2 &lt; W, 0 ≤ Y1, Y2 &lt; H) (X1,Y1)과 (X2,Y2)가 같을 수도 있다. T는 귀신 구멍에서 나오는데 걸리는 시간이다. (-10,000 ≤ T ≤ 10,000) T가 양수인 경우에는 귀신 구멍을 들어간 이후에 나온다는 의미이다. 두 귀신 구멍이 같은 장소에 있거나, 구멍에서 나오는 지점이 묘비인 경우는 없다. 묘비와 귀신 구멍이 (0, 0)이나 (W-1, H-1)에 있는 경우는 없다.</p>
+<p>입력의 마지막 줄에는 0 0이 주어진다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스 마다 상근이가 과거로 계속해서 돌아간다면 "Never"를 출력하고, 출구를 빠져나올 수 없으면 "Impossible"을 출력한다. 그 외의 경우에는 묘지를 빠져나오는데 가장 빠른 시간을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+2
+2 1
+1 2
+0
+4 3
+2
+2 1
+3 1
+1
+3 0 2 2 0
+4 2
+0
+1
+2 0 1 0 -3
+0 0
+</pre>
+<pre data-kind="sample-output">Impossible
+4
+Never
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2009 F번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>잘못된 번역을 찾은 사람: heiler</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Haunted Graveyard</h1>
+<section data-kind="description"><p>Tonight is Halloween and Scared John and his friends have decided to do something fun to celebrate the occasion: crossing the graveyard. Although Scared John does not find this fun at all, he finally agreed to join them in their adventure. Once at the entrance, the friends have begun to cross the graveyard one by one, and now it is the time for Scared John. He still remembers the tales his grandmother told him when he was a child. She told him that, on Halloween night, "haunted holes" appear in the graveyard. These are not usual holes, but they transport people who fall inside to some point in the graveyard, possibly far away. But the scariest feature of these holes is that they allow one to travel in time as well as in space; i.e., if you fall inside a "haunted hole", you appear somewhere in the graveyard a certain time before (or after) you entered the hole, in a parallel universe otherwise identical to ours.</p>
+<p>The graveyard is organised as a grid of W × H cells, with the entrance in the cell at position (0,0) and the exit at (W-1, H-1).  Despite the darkness, Scared John can always recognize the exit, and he will leave as soon as he reaches it, determined never to set foot anywhere in the graveyard again. On his way to the exit, he can walk from one cell to an adjacent one, and he can only head to the North, East, South or West. In each cell there can be either one gravestone, one "haunted hole", or grass:</p>
+<ul>
+<li>If the cell contains a gravestone, you cannot walk over it, because gravestones are too high to climb.</li>
+<li>If the cell contains a "haunted hole" and you walk over it, you will appear somewhere in the graveyard at a possibly different moment in time. The time difference depends on the particular "haunted hole" you fell into, and can be positive, negative or zero.</li>
+<li>Otherwise, the cell has only grass, and you can walk freely over it.</li>
+</ul>
+<p>He is terriffied, so he wants to cross the graveyard as quickly as possible. And that is the reason why he has phoned you, a renowned programmer. He wants you to write a program that, given the description of the graveyard, computes the minimum time needed to go from the entrance to the exit. Scared John accepts using "haunted holes" if they permit him to cross the graveyard quicker, but he is frightened to death of the possibility of getting lost and being able to travel back in time indefinitely using the holes, so your program must report these situations.</p>
+<p><img alt="" src="./assets/3860/e3559b37-6153-424c-9cef-097604e9ebca.png"/></p>
+<p>Figure 3: Sample graveyard</p>
+<p>Figure 3 illustrates a possible graveyard (the second test case from the sample input). In this case there are two gravestones in cells (2,1) and (3,1), and a "haunted hole" from cell (3,0) to cell (2,2) with a difference in time of 0 seconds. The minimum time to cross the graveyard is 4 seconds, corresponding to the path:</p>
+<p>(0,0) → East 1 sec (1,0) → East 1 sec (2,0) → East 1 sec (3,0) → hole 0 sec (2,2) → East 1 sec (3,2)</p>
+<p>If you do not use the "haunted hole", you need at least 5 seconds.</p></section>
+<section data-kind="input"><p>The input consists of several test cases. Each test case begins with a line containing two integers W and H (1 ≤ W,H ≤ 30). These integers represent the width W and height H of the graveyard. The next line contains an integer G (G ≥ 0), the number of gravestones in the graveyard, and is followed by G lines containing the positions of the gravestones. Each position is given by two integers X and Y (0 ≤ X &lt; W and 0 ≤ Y &lt; H).</p>
+<p>The next line contains an integer E (E ≥ 0), the number of "haunted holes", and is followed by E lines. Each of these contains five integers X1, Y1, X2, Y2, T. (X1,Y1) is the position of the "haunted hole" (0 ≤ X1 &lt; W and 0 ≤ Y1 &lt; H). (X2,Y2) is the destination of the "haunted hole" (0 ≤ X2 &lt; W and 0 ≤ Y2 &lt; H). Note that the original and the destination of a "haunted hole" can be identical. T (-10 000 ≤ T ≤ 10 000) is the difference in seconds between the moment somebody enters the "haunted hole" and the moment he appears in the destination position; a positive number indicates that he reaches the destination after entering the hole. You can safely assume that there are no two "haunted holes" with the same origin, and the destination cell of a "haunted hole" does not contain a gravestone. Furthermore, there are neither gravestones nor "haunted holes" at position (0,0) and (W-1,H-1).</p>
+<p>The input will finish with a lines containing 0 0, which should not be processed.</p></section>
+<section data-kind="output"><p>For each test case, if it is possible for Scared John to travel back in time indefinitely, output Never. Otherwise, print the minimum time in seconds that it takes him to cross the graveyard from the entrance to the exit if it is reachable, and Impossible if not.</p></section>
+</section>
+</article>

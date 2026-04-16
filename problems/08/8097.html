@@ -1,0 +1,50 @@
+<article data-problem-id="8097" data-locale="en">
+<h1 data-kind="title">8097. Ali Baba</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>To open sesame one needs a set of tokens containing at least z gold tokens, s silver tokens and m copper tokens. Initially, Ali Baba has at his disposal a certain number of tokens of each kind. He can exchange them with the Guardian of sesame, according to given rules. Every rule is of the form:</p>
+<p>z<sub>1</sub>, s<sub>1</sub>, m<sub>1</sub> → z<sub>2</sub>, s<sub>2</sub>, m<sub>2</sub> (z<sub>i</sub>, s<sub>i</sub>, m<sub>i</sub> ∈ {0, 1, 2, 3, 4})</p>
+<p>Such a rule denotes that Ali Baba can exchange z<sub>1</sub> gold tokens, s<sub>1</sub> silver tokens and m<sub>1</sub> copper tokens for z<sub>2</sub> gold tokens, s<sub>2</sub> silver tokens and m<sub>2</sub> copper tokens. Tokens received in a transaction can be exchanged in the next transactions.</p>
+<p>Write a program that:</p>
+<ul>
+<li>reads sets of data from the standard input; each set of data contains:
+	<ul>
+<li>the number of gold, silver and copper tokens owned by Ali Baba initially,</li>
+<li>the description of the set of tokens needed to open sesame,</li>
+<li>the rules of transactions;</li>
+</ul>
+</li>
+<li>for each set of data, checks if there exists a finite sequence of transactions, after which Ali Baba can receive the set of tokens opening sesame and if so writes to the standard output the minimal length of such a sequence; if such a sequence does not exist writes the answer <code>NIE</code> (which means “no” in Polish).</li>
+</ul></section>
+<section data-kind="input"><p>In the first line of the standard input there is one positive integer d (d ≤ 10, which is the number of sets of data. Then the sets of data follow. Each set of data consists of many lines.</p>
+<p>In the first line there are three non-negative integers z<sub>p</sub>, s<sub>p</sub>, m<sub>p</sub> ∈ {0, 1, 2, 3, 4}. They are the numbers of gold, silver and copper tokens respectively, owned by Ali Baba initially. In the second line there are three integers z, s, m ∈ {0, 1, 2, 3, 4}. They are the numbers of gold, silver and copper tokens needed to open sesame. In the third line there is written the number of rules r, 1 ≤ r ≤ 10.</p>
+<p>In each of the following r lines there is a sequence of six numbers z<sub>1</sub>, s<sub>1</sub>, m<sub>1</sub>, z<sub>2</sub>, s<sub>2</sub>, m<sub>2</sub> from the set {0, 1, 2, 3, 4}. They describe a single rule: z<sub>1</sub>, s<sub>1</sub>, m<sub>1</sub> → z<sub>2</sub>, s<sub>2</sub>, m<sub>2</sub>.</p>
+<p>The numbers in each line are separated by single spaces.</p></section>
+<section data-kind="output"><p>In the i-th line of the standard output there should be written the result for the i-th set of data:</p>
+<ul>
+<li>one non-negative integer, i.e. the minimal number of transactions that Ali Baba has to carry out in order to receive the set of tokens opening sesame,</li>
+<li>or the word <code>NIE</code>.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+2 2 2
+3 3 3
+3
+0 1 1 2 0 0
+1 0 1 0 2 0
+1 1 0 0 0 2
+1 1 1
+2 2 2
+4
+1 0 0 0 1 0
+0 1 0 0 0 1
+0 0 1 1 0 0
+2 0 0 0 2 2
+</pre>
+<pre data-kind="sample-output">NIE
+9
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 1996/1997 &gt; Stage 3 5번</p></section>
+</article>

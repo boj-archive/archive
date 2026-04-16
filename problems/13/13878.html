@@ -1,0 +1,31 @@
+<article data-problem-id="13878" data-locale="en">
+<h1 data-kind="title">13878. FBI Universal Control Numbers</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The FBI has recently changed its Universal Control Numbers (UCN) for identifying individuals who are in the FBI’s fingerprint database to an eight digit base 27 value with a ninth check digit. The digits used are:</p>
+<p><code>0123456789ACDEFHJKLMNPRTVWX</code></p>
+<p>Some letters are not used because of possible confusion with other digits:</p>
+<p><code>B-&gt;8, G-&gt;C, I-&gt;1, O-&gt;0, Q-&gt;0, S-&gt;5, U-&gt;V, Y-&gt;V, Z-&gt;2</code></p>
+<p>The check digit is computed as:</p>
+<p><code>(2*D1 + 4*D2 + 5*D3 + 7*D4 + 8*D5 + 10*D6 + 11*D7 + 13*D8) mod 27 </code></p>
+<p>Where Dn is the nth digit from the left.</p>
+<p>This choice of check digit detects any single digit error and any error transposing an adjacent pair of the original eight digits.</p>
+<p>For this problem, you will write a program to parse a UCN input by a user. Your program should accept decimal digits and any capital letter as digits. If any of the confusing letters appear in the input, you should replace them with the corresponding valid digit as listed above. Your program should compute the correct check digit and compare it to the entered check digit. The input is rejected if they do not match otherwise the decimal (base 10) value corresponding to the first eight digits is returned.</p></section>
+<section data-kind="input"><p>The first line of input contains a single decimal integer P, (1 ≤ P ≤ 10000), which is the number of data sets that follow. Each data set should be processed identically and independently.</p>
+<p>Each data set consists of a single line of input. It contains the data set number, K, followed by a single space, followed by 9 decimal digits or capital (alphabetic) characters.</p></section>
+<section data-kind="output"><p>For each data set there is one line of output. The single output line consists of the data set number, K, followed by a single space followed by the string “Invalid” (without the quotes) or the decimal value corresponding to the first eight digits.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 12345678A
+2 12435678A
+3 12355678A
+</pre>
+<pre data-kind="sample-output">1 11280469652
+2 Invalid
+3 Invalid
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2016 Greater New York Programming Contest B번</p></section>
+</article>

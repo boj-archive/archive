@@ -1,0 +1,35 @@
+<article data-problem-id="21290" data-locale="en">
+<h1 data-kind="title">21290. Robotoptimering</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There's a robot in an $N \times M$ grid, where some unit squares are <strong>blocked</strong> so that the robot cannot walk on the square. Now she wants to move to another square, and have asked her owner to program her to do this. This owner happen to be you.</p>
+<p>To transfer the programming to a robot from your computer requires a lot of energy, so you want to make the program as short as possible - this means using as few commands as possible. As everyone knows, the robot programming language looks as follows:</p>
+<ul>
+<li><code>forward</code> Move the robot forward a single step in its current direction.</li>
+<li><code>right</code> Rotate $90\deg$ clockwise.</li>
+<li><code>left</code> Rotate $90\deg$ counterclockwise.</li>
+<li><code>for X { A1 A2 ... An </code>} Repeat the commands <code>A1</code>, <code>A2</code>, ..., <code>An</code> $X$ times.</li>
+<li><code>call X</code> Jump to the instruction with label <code>X</code>, and add it to the current position in the call stack.</li>
+<li><code>return</code> Jump to the last added position in the call stack, and remove it.</li>
+<li><code>gotoblocked X</code> Jump to the instruction with label <code>X</code>, if the square in front of the robot is blocked.</li>
+</ul>
+<p>A <em>label</em> has the syntax <code>labelnamn:</code>, and may only consist of small letters. A label cannot be inside a loop. The execution starts at the label called <code>main</code>.</p></section>
+<section data-kind="input"><p>Input consists of 10 different grids, which you can download here: robot.zip. Each grid is formatted as follows:</p>
+<p>The first line contains the testcase name.</p>
+<p>The next line contains two integers $1 \le R \le 1000$ and $1 \le C \le 1000$, the number of rows and columns in the grid.</p>
+<p>Each square is one of:</p>
+<ul>
+<li><code>.</code> free square</li>
+<li><code>#</code> blocked square</li>
+<li><code>M</code> goal square</li>
+<li><code>&lt;&gt;^v</code> start square, indicating the direction of the robot (in the order left, right, up, down).</li>
+</ul></section>
+<section data-kind="output"><p>It should consist of a program on the form described above, that moves the robot from its starting position to the end position.</p></section>
+<section data-kind="scoring"><p>The scoring is based on the length of your program. The length is the number of times you use one of the listed commands in the your program. Our example program has length 11. In particular, labels does not contribute to length.</p>
+<p>Assume your length on a test case is $L$, and that the shortest length on this case is $B$. Your score is then</p>
+<p>\[ 10 (1 - (\frac{L - B}{L})^2)\]</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2016 &gt; Online Qualification F번</p><ul><li>문제를 만든 사람: Anton Grensjö, Johan Sannemo</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>100점 이상을 획득해야 <span></span>를 받는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,42 @@
+<article data-problem-id="3652" data-locale="ko">
+<h1 data-kind="title">3652. 새트리</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>새트리는 무한 이진 트리이고, 첫 5레벨은 다음과 같이 생겼다.</p>
+<p><img alt="" src="./assets/3652/bccbda0b-5878-471f-9d86-2afa0e0e6fd4.png"/></p>
+<p>새트리의 각 노드는 다음과 같이 재귀적으로 정의할 수 있다.</p>
+<p><img alt="" src="./assets/3652/e18eb6d6-8ace-4e15-aeb7-0b2ac76a1eb7.png"/></p>
+<p>여기서 bird는 완전 트리를 의미하고, bird+1은 트리의 모든 분수에 1를 더하는 것을 의미하고, 1/bird는 트리의 모든 분수를 뒤집는 것을 의미한다.</p>
+<p>놀랍게도 트리에는 모든 유리수가 딱 한 번씩 등장한다. 따라서, 모든 기약분수는 유일한 경로가 있다. 경로는 왼쪽 자식노드로 갈 때는 L, 오른쪽으로 갈 때는 R로 표현한다. 예를 들어, 2/5는 LRR로 표현할 수 있다.</p>
+<p>기약분수가 주어졌을 때, 루트에서 그 노드까지의 경로를 L과 R로 표현하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 a와 b가 '/'로 구분되어 주어진다. a는 기약분수의 분자, b는 분모이며, a와 b가 동시에 1인 경우는 없다. 또한, gcd(a,b) = 1을 만족한다. (1 ≤ a,b ≤ 10<sup>9</sup>) 경로의 길이는 10,000을 넘지 않는다.</p></section>
+<section data-kind="output"><p>첫째 줄에 루트에서 입력으로 주어진 기약분수까지 가는 경로를 출력한다. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2/5
+</pre>
+<pre data-kind="sample-output">LRR
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2011 B번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Bird tree</h1>
+<section data-kind="description"><p>The Bird tree is an infinite binary tree, whose ﬁrst 5 levels look as follows:</p>
+<p><img alt="" src="./assets/3652/bccbda0b-5878-471f-9d86-2afa0e0e6fd4.png"/></p>
+<p>It can be defined as follows:</p>
+<p><img alt="" src="./assets/3652/e18eb6d6-8ace-4e15-aeb7-0b2ac76a1eb7.png"/></p>
+<p>This is a co-recursive definition in which both occurrences of bird refer to the full (infinite) tree.</p>
+<p>The expression bird + 1 means that 1 is added to every fraction in the tree, and 1/bird means that every fraction in the tree is inverted (so a/b becomes b/a).</p>
+<p>Surprisingly, the tree contains every positive rational number exactly once, so every reduced fraction is at a unique place in the tree. Hence, we can also describe a rational number by giving directions (L for left subtree, R for right subtree) in the Bird tree. For example, 2/5 is represented by LRR. Given a reduced fraction, return a string consisting of L’s and R’s: the directions to locate this fraction from the top of the tree.</p></section>
+<section data-kind="input"><p>On the first line a positive integer: the number of test cases, at most 100. After that per test case:</p>
+<ul>
+<li>one line with two integers a and b (1 ≤ a, b ≤ 10<sup>9</sup>), separated by a ’/’. These represent the numerator and denominator of a reduced fraction. The integers a and b are not both equal to 1, and they satisfy gcd(a, b) = 1.</li>
+</ul>
+<p>For every test case the length of the string with directions will be at most 10 000.</p></section>
+<section data-kind="output"><p>Per test case:</p>
+<ul>
+<li>one line with the string representation of the location of this fraction in the Bird tree.</li>
+</ul></section>
+</section>
+</article>

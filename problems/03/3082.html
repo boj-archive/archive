@@ -1,0 +1,84 @@
+<article data-problem-id="3082" data-locale="ko">
+<h1 data-kind="title">3082. 아름다운 제도</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이가 살고 있는 나라는 매우 많은 섬으로 이루어져 있다. 이 나라의 국민들은 나라가 매우 많은 섬으로 이루어져 있다는 사실을 자랑스러워 하고 있다. </p>
+<p>나라를 이루고 있는 섬 중 일부는 같은 모양이다. 한 섬을 이동시켜서 다른 섬과 완전히 일치하게 만들 수 있다면, 두 섬을 같은 모양이라고 한다. 이러한 사실 때문에, 많은 관광객은 나라의 아름다움을 측정한다. 나라의 아름다움이란 같은 모양을 가지는 섬의 쌍의 개수와 같다.</p>
+<p>하지만, 지구 온난화 때문에 해수면은 매년 상승하고 있다. 해수면의 상승은 아름다움을 매년 변하게 만든다.</p>
+<p>이 나라의 지도는 R×C개의 정사각형으로 나타낼 수 있다. 지도를 만든 시점에 해수면은 0이며, 섬의 높이는 모두 자연수이다. 해수면은 1년에 1씩 상승한다. T년이 지난 후에, T보다 낮은 높이를 가진 섬은 모두 물에 잠기게 된다. 섬을 이루고 있는 돌은 모두 구멍이 많다. 따라서, T보다 높이가 낮으면서 섬의 내부에 있는 곳도 모두 물에 잠기게 된다. 두 땅(정사각형)이 같은 섬에 포함되려면, 한 땅에서 출발해서 그 땅으로 왼쪽, 오른쪽, 위, 아래쪽 땅으로만 지나가서 도착할 수 있어야 한다.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/3082/b044f13e-327e-4ef1-90d8-55afc7104264"/></td>
+<td><img alt="" src="./assets/3082/17dafbab-53f8-416e-93f1-1038b87ffcc0"/></td>
+</tr>
+<tr>
+<td>초기 상태</td>
+<td>5년 후</td>
+</tr>
+</tbody>
+</table>
+<p>T년이 지난 후에 이 나라의 아름다움이 어떻게 변하는지 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 지도의 크기 R과 C가 주어진다. (3 ≤ R, C ≤ 1000)</p>
+<p>다음 R개 줄에는 C개의 음이 아닌 정수가 주어진다. 정수는 공백으로 구분되어져 있다. 각 값은 10<sup>9</sup>를 넘지 않고, 측정할 당시에 그 땅의 높이를 나타낸다.</p>
+<p>다음 줄에는 조사하려고 하는 연도의 수 Q가 주어진다. (1 ≤ Q ≤ 100 000)</p>
+<p>다음 줄에는 Q개의 자연수가 공백으로 구분되어 주어지며, 모두 10<sup>9</sup>를 넘지 않는다. 입력으로 주어진 값에 따라서 그 해가 지나면 아름다움이 어떻게 변하는지를 출력한다. 연도는 오름차순으로 주어진다.</p></section>
+<section data-kind="output"><p>총 Q개 줄에 걸쳐서, 입력으로 주어진 해만큼 지나면 나라의 아름다움이 몇 인지를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 6
+100 2 3 4 5 6 
+20 4 45 12 3 4 
+0 0 1 2 3 0 
+0 0 0 0 0 0
+0 0 1 2 3 0
+3
+1 4 10
+</pre>
+<pre data-kind="sample-output">0
+1
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7 6
+5 8 0 9 7 6
+7 0 0 9 2 6
+8 0 6 7 9 7
+0 0 8 7 0 0
+0 5 0 0 3 2
+0 9 0 0 6 0
+8 1 0 0 7 0
+1
+5
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2012 &gt; Final Exam #1 1번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: eric00513, jh05013, kipa00</li><li>잘못된 번역을 찾은 사람: myungwoo</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">ARHIPELAG</h1>
+<section data-kind="description"><p>One popular touristic country is situated on a sunny archipelago. Citizens of that country are very proud of their numerous islands. There are so many islands that some of them even have completely equal layout: two islands have equal layout if we can translate one so that his layout completely overlaps with the layout of the second island. This fact delights tourists so much that they decided to measure the beauty of the archipelago as the total number of pairs of islands with identical layouts. </p>
+<p>However, global warming has worried the citizens: elevation of the sea level results in the higher loss of the shore, which causes changes in the beauty of the archipelago.</p>
+<p>More precisely, the map of the archipelago is shown with R x C squares. In some moment for each square this elevation was measured: elevation is equal to 0 if there was sea on that square when the measurement was taken, else it's equal to some natural number - elevation of that square in meters. The sea level rises for 1 meter every year, and after T years it will flood all the squares which had their elevation smaller or equal to T when they were measured. Considering that the archipelago is rocky and porous in origin, the sea penetrates the inside of the island, flooding all the parts which are not above the sea level. Two ground squares belong to the same island if it's possible to go from one square to the other by doing consecutive moves on the contiguous left, right, lower or top ground square. </p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/3082/b044f13e-327e-4ef1-90d8-55afc7104264"/></td>
+<td><img alt="" src="./assets/3082/17dafbab-53f8-416e-93f1-1038b87ffcc0"/></td>
+</tr>
+<tr>
+<td>Archipelago in the moment the elevation is measured</td>
+<td>Archipelago after 5 years</td>
+</tr>
+</tbody>
+</table>
+<p>Citizens are interested in knowing how the beauty of their archipelago is going to change over the course of a few centuries. Write a program which will, for each of the given years, determine the beauty of the archipelago after that many years pass from the moment of measurement of elevation.</p></section>
+<section data-kind="input"><p>In the first line there are natural numbers R and C (3 ≤ R, C ≤ 1000), dimensions of the map. </p>
+<p>In each of the following R lines there are C nonnegative integers divided by space, of value at most 10<sup>9</sup>, which represent elevations of the squares in the moment of measurement. </p>
+<p>In the next line there is a natural number Q (1 ≤ Q ≤ 100 000), number of years for which we need to determine the beauty of the archipelago. </p>
+<p>In the next line there are Q natural numbers divided by space, of value at most 10<sup>9</sup>, which represent years for which we need to determine the beauty of the archipelago. Years are listed sorted, from less to greater. </p></section>
+<section data-kind="output"><p>You must output a total of Q lines. </p>
+<p>In every line output the beauty of the archipelago after the appropriate number of years in the input data, in the same order as listed there.</p></section>
+</section>
+</article>

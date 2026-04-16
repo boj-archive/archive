@@ -1,0 +1,60 @@
+<article data-problem-id="20909" data-locale="en">
+<h1 data-kind="title">20909. Impressive Integers</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Recently, Alice and her sister Clara learned about <em>adorable</em> numbers: A positive integer $n$ is called adorable if there exist some integers $a, b,$ and $c$ so that an equilateral triangle with side length $c$ can be tiled with $n$ smaller equilateral triangles, each having a side length of either $a$ or $b$. For instance, $6$ is an adorable number as shown in Figure I.1a below.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/20909/611f9c01-5a3d-4f26-be8a-730aedf712e9"/></td>
+<td><img alt="" src="./assets/20909/7151b522-1f2c-4849-b313-624233101d5e"/></td>
+</tr>
+</tbody>
+
+<tr>
+<th>(a) Visualization of the second sample output.</th>
+<th>(b) Coordinate system used for the output.</th>
+</tr>
+
+</table>
+<p>They decided to see who can come up with more adorable numbers, but it turns out that checking all the numbers manually is too cumbersome. Therefore, Alice asked you to help her check whether the numbers Clara listed are adorable or not. As she wants to be sure that every number claimed to be adorable really is adorable, she asked you to write a program that, given an integer $n$, determines if it is adorable and if so, outputs a valid tiling as shown in Figure I.1a.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>A single positive integer $n$ ($1 \leq n \leq 1\,000$).</li>
+</ul></section>
+<section data-kind="output"><p>If the given integer $n$ is adorable, output a valid tiling using the following format:</p>
+<ul>
+<li>Three integers $a, b, c$ ($1 \leq a, b \leq c \leq 10^9$), such that an equilateral triangle with side length $c$ can be tiled with $n$ equilateral triangles with side lengths $a$ and $b$.</li>
+<li>$n$ lines, each describing one of the triangles and consisting of:
+	<ul>
+<li>one of <code>A</code> and <code>B</code>, specifying if the side length of the triangle is $a$ or $b$;</li>
+<li>two integers $x, y$, giving the leftmost corner of the triangle;</li>
+<li>one of <code>U</code> and <code>D</code>, specifying whether the triangle is pointing upwards or downwards.</li>
+</ul>
+	These triangles must form a valid tiling of the equilateral triangle with corners at $(0, 0), (0, c),$ and $(c, 0)$, where all coordinates are given using the coordinate system in Figure I.1b.</li>
+</ul>
+<p>Otherwise, if $n$ is not adorable, output <code>impossible</code>.</p>
+<p>If your tiling consists of triangles that all have the same size, you may either use <code>A</code> or <code>B</code> exclusively for all of your triangles, or set $a = b$ and arbitrarily label each triangle with <code>A</code> or <code>B</code>.</p>
+<p>It can be shown that for every adorable number in the input range it is possible to construct a tiling according to the above set of rules. You may output any valid tiling.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+</pre>
+<pre data-kind="sample-output">impossible
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6
+</pre>
+<pre data-kind="sample-output">1 2 3
+B 0 1 U
+A 0 0 U
+A 0 1 D
+A 1 0 U
+A 1 1 D
+A 2 0 U
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; German Collegiate Programming Contest &gt; GCPC 2020 I번</p><ul><li>문제를 만든 사람: Nathan Maier</li></ul></section>
+</article>

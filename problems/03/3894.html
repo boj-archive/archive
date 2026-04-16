@@ -1,0 +1,134 @@
+<article data-problem-id="3894" data-locale="ko">
+<h1 data-kind="title">3894. 지그재그</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>평면 위에 점이 여러 개 주어진다. 이 점을 모두 지나는 지그재그 선을 찾으려고 한다. 이때, 전환점(turning point)의 개수를 가장 적게 하려고 한다. 또, 전환점의 개수가 같은 경우에는 선의 길이가 가장 작은 것을 찾으려고 한다.</p>
+<p>예를 들어, 아래와 같이 평면 위에 점이 9개가 있다고 하자.</p>
+<p><img alt="" src="./assets/3894/15b054fc-ba26-410b-9010-d318c6bbc000.png"/></p>
+<p>지그재그 선은 여러 선분으로 이루어져 있고, 각 선분은 점을 두 개 이상 지나야 한다.</p>
+<p>지그재그 선은 선이 꺽일 수 있는데, 이 꺽이는 지점을 전환점(turning point)라고 한다. 전환점은 주어진 점 위에 있을 수도 있고, 아닐 수도 있다.</p>
+<p><img alt="" src="./assets/3894/9942224f-f2c1-4055-8075-9c9b36a845d5.png"/></p>
+<p>왼쪽 지그재그 선의 길이: 8 + 3√2 ≃ 12.242641, 오른쪽 지그재그 선의 길이: 2√2 + (6 + 1/2) + 5√5/2 ≃ 14.918597</p>
+<p>위의 그림은 주어진 점을 지나는 지그재그 선이고 두 선 모두 전환점의 개수는 3개이다. 왼쪽 지그재그 선의 길이는 오른쪽 지그재그 선의 길이보다 짧다. 또, 왼쪽 지그재그 선은 주어진 아홉 개의 점을 지나는 가장 짧은 지그재그 선이다.</p>
+<p>전환점을 네 개 갖는 지그재그 선은 아래와 같다. 이 선의 길이는 위의 그림의 길이보다 짧지만, 전환점의 수가 더 많기 때문에 정답이 아니다.</p>
+<p><img alt="" src="./assets/3894/2b2133a0-c5c7-4e7e-a4fd-759db960a9ca.png"/></p>
+<p>아래와 같이 점이 7개 있고, 그 점을 잇는 두가지로 이었다고 하자. 이때, 왼쪽의 길이가 오른쪽보다 더 길지만, 정답은 왼쪽 그림이 된다. 그 이유는 지그재그 선의 모든 선분은 점을 두 개 이상 지나야 하기 때문이다.</p>
+<p><img alt="" src="./assets/3894/876a6edb-cff4-4ba5-93cc-0fb1ef9660e6.png"/></p>
+<p>점이 주어졌을 때, 지그재그 선을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스의 첫째 줄에는 점의 개수 n이 주어진다. 다음 n개의 줄에는 점의 좌표가 주어진다.</p>
+<p>모든 좌표는 음이 아닌 정수이고, 공백으로 구분되어 있다. n은 2이상 10이하의 자연수이고, x,y좌표는 0이상 10이하의 정수이다. 점의 순서는 별 의미가 없다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 가장 적은 전환점을 갖는 지그재그 선 중 가장 짧은 것의 전환점의 개수와 길이를 출력한다. 선의 길이는 정답과의 오차가 0.0001까지 허용된다.</p>
+<p>가장 적은 전환점의 개수는 최대 4개이며, 따라서 선분의 개수는 최대 5개가 된다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+0 0
+10 9
+4
+0 0
+3 1
+0 3
+3 3
+10
+2 2
+4 2
+6 2
+2 4
+4 4
+6 4
+2 6
+4 6
+6 6
+3 3
+10
+0 0
+2 0
+4 0
+0 2
+2 2
+4 2
+0 4
+2 4
+4 4
+6 8
+9
+0 0
+1 0
+3 0
+0 1
+1 1
+3 1
+0 2
+1 2
+2 2
+10
+0 0
+1 0
+0 1
+1 1
+9 9
+9 10
+10 9
+10 10
+0 2
+10 8
+10
+0 0
+0 10
+2 0
+2 1
+2 7
+2 10
+5 1
+6 7
+9 2
+10 9
+0
+</pre>
+<pre data-kind="sample-output">0 13.45362405
+1 18.48683298
+3 24.14213562
+4 24.94813673
+3 12.24264069
+3 60.78289622
+3 502.7804353
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>첫 번째 데이터: <img alt="" src="./assets/3894/a18dc0ef-8901-4a1c-a028-0e395849841c.png"/></p>
+<p>두 번째 데이터: <img alt="" src="./assets/3894/5b07cdd7-6fce-4506-82fd-ccc0627cb9f2.png"/></p>
+<p>세 번째 데이터: <img alt="" src="./assets/3894/086f2a64-75c2-4e62-992a-d1d73755e075.png"/></p>
+<p>네 번째 데이터: <img alt="" src="./assets/3894/497db549-0594-4314-a5e3-8b22d0916c64.png"/></p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2008 in Aizu J번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: blcld0502</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Zigzag</h1>
+<section data-kind="description"><p>Given several points on a plane, let’s try to solve a puzzle connecting them with a zigzag line. The puzzle is to find the zigzag line that passes through all the given points with the minimum number of turns. Moreover, when there are several zigzag lines with the minimum number of turns, the shortest one among them should be found.</p>
+<p>For example, consider nine points given in Figure 10.</p>
+<p><img alt="" src="./assets/3894/15b054fc-ba26-410b-9010-d318c6bbc000.png"/></p>
+<p>Figure 10: Given nine points</p>
+<p>A zigzag line is composed of several straight line segments. Here, the rule requests that each line segment should pass through two or more given points.</p>
+<p>A zigzag line may turn at some of the given points or anywhere else. There may be some given points passed more than once.</p>
+<p><img alt="" src="./assets/3894/8ad7481b-741f-430b-8057-68d8ecbef5a7.png"/></p>
+<p>Figure 11: Zigzag lines with three turning points.</p>
+<p>Two zigzag lines with three turning points are depicted in Figure 11 (a) and (b) for the same set of given points shown in Figure 10. The length of the zigzag line in Figure 11 (a) is shorter than that in Figure 11 (b). In fact, the length of the zigzag line in Figure 11 (a) is the shortest so that it is the solution for the nine points given in Figure 10.</p>
+<p>Another zigzag line with four turning points is depicted in Figure 12. Its length is shorter than those in Figure 11, however, the number of turning points is greater than those in Figure 11, and thus, it is not the solution.</p>
+<p><img alt="" src="./assets/3894/56f20c73-e9b2-4bf6-a214-ac20a1a92eb7.png"/></p>
+<p>Figure 12: Zigzag line with four turning points.</p>
+<p>There are two zigzag lines that passes another set of given points depicted in Figure 13 (a) and (b).</p>
+<p>Both have the same number of turning points, and the line in (a) is longer than that in (b). However, the solution is (a), because one of the segments of the zigzag line in (b) passes only one given point, violating the rule.</p>
+<p><img alt="" src="./assets/3894/a7e8dea0-0e70-4c12-af0a-ee237039d353.png"/></p>
+<p>Figure 13: Zigzag line with two turning points (a), and not a zigzag line concerned (b).</p>
+<p>Your job is to write a program that solves this puzzle.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, followed by a line containing one zero. Each dataset has the following format.</p>
+<pre>
+n
+x<sub>1</sub> y<sub>1</sub>
+...
+x<sub>n</sub> y<sub>n</sub></pre>
+<p>Every input item in a dataset is a non-negative integer. Items in a line are separated by a single space.</p>
+<p>n is the number of the given points. x<sub>k</sub> and y<sub>k</sub> (k = 1, ..., n) indicate the position of the k-th point. The order of the points is meaningless. You can assume that 2 ≤ n ≤ 10, 0 ≤ x<sub>k</sub> ≤ 10, and 0 ≤ y<sub>k</sub> ≤ 10.</p></section>
+<section data-kind="output"><p>For each dataset, the minimum number of turning points and the length of the shortest zigzag line with that number of turning points should be printed, separated by a space in a line. The length should be in a decimal fraction with an error less than 0.0001 (= 1.0 × 10<sup>−4</sup>).</p>
+<p>You may assume that the minimum number of turning points is at most four, that is, the number of line segments is at most five.</p>
+<p>The example solutions for the first four datasets in the sample input are depicted in Figure 14 and 15.</p></section>
+<section data-kind="hint"><p><img alt="" src="./assets/3894/a8744e91-5694-4128-bf56-7be49780298c.png"/></p></section>
+</section>
+</article>

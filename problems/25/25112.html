@@ -1,0 +1,29 @@
+<article data-problem-id="25112" data-locale="en">
+<h1 data-kind="title">25112. Single-track railway</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Trains running on a single-track railway can only meet at the stations. Suppose that a pair of trains simultaneously leave in the opposite directions, one from the initial and the other from the final station, i.e. the initial station in the opposite direction. It is likely that one of the trains will have to wait for the other one at one of the stations along the railway. To minimize the delays, the trains meet at the station such that the waiting time is minimized.</p>
+<p>We know the travel time between each two adjacent stations, equal in both directions. Unfortunately, the travel times constantly change because of the works along the railway. You are given the initial travel times and an updated travel time for the affected section after each change. Write a program that computes the shortest possible waiting time for a pair of trains leaving from the opposite ends of the railway after each of the changes.</p></section>
+<section data-kind="input"><p>The first line specifies the number of stations, $n$. In the second line, $n - 1$ numbers are given, corresponding to the initial travel times between the adjacent stations (the $i$-th number is the travel time between stations $i$ and $i + 1$). The third line specifies the number of changes, $k$. This is followed by $k$ lines, each containing two numbers: the first one, $j ∈ [1, n - 1]$, specifies the station, and the second gives the updated travel time between stations $j$ and $j + 1$. Keep in mind that the first station is numbered $1$ rather than $0$.</p></section>
+<section data-kind="output"><p>Output $n+1$ lines, where the $i$-th line will contain the shortest possible waiting time after $ i - 1$ changes (the first one should correspond to the situation before any changes).</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 ≤ n ≤ 200\,000$</li>
+<li>$0 ≤ k ≤ 200\,000$</li>
+<li>All travel times (both the initial and the updated ones) are integers from the interval $[1, 10^6]$.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+20 70 40 10 50
+2
+4 80
+2 30
+</pre>
+<pre data-kind="sample-output">10
+0
+40
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>At the beginning, the trains leaving in the opposite directions should meet at station $3$. The first train will reach that station in $90$ minutes, and the second will arrive there in $100$ minutes; the waiting time will thus be $10$ minutes. Following the first change, the optimal meeting point becomes station $4$. Both trains will take $130$ minutes to get there, so neither will have to wait. After the second change, they will also meet at station $4$. This time, however, the train that arrives first will have to wait for $40$ minutes.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2021 K번</p></section>
+</article>

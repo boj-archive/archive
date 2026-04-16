@@ -1,0 +1,47 @@
+<article data-problem-id="17155" data-locale="en">
+<h1 data-kind="title">17155. Directing Rainfall</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="15" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Porto and the nearby Douro Valley are famous for producing port wine. Wine lovers from all over the world come here to enjoy this sweet wine where it is made. The International Consortium of Port Connoisseurs (ICPC) is organizing tours to the vineyards that are upstream on the Douro River. To make visits more pleasurable for tourists, the ICPC has recently installed sun tarps above the vineyards. The tarps protect tourists from sunburn when strolling among the vines and sipping on a vintage port.</p>
+<p>Unfortunately, there is a small problem with the tarps. Grapes need sunlight and water to grow. While the tarps let through enough sunlight, they are entirely waterproof. This means that rainwater might not reach the vineyards below. If nothing is done, this year’s wine harvest is in peril!</p>
+<p>The ICPC wants to solve their problem by puncturing the tarps so that they let rainwater through to the vineyards below. Since there is little time to waste before the rainy season starts, the ICPC wants to make the minimum number of punctures that achieve this goal.</p>
+<p>We will consider a two-dimensional version of this problem. The vineyard to be watered is an interval on the x-axis, and the tarps are modeled as line segments above the x-axis. The tarps are slanted, that is, not parallel to the x- or y-axes (see Figure F.1 for an example). Rain falls straight down from infinitely high. When any rain falls on a tarp, it flows toward the tarp’s lower end and falls off from there, unless there is a puncture between the place where the rain falls and the tarp’s lower end—in which case the rain will fall through the puncture instead. After the rain falls off a tarp, it continues to fall vertically. This repeats until the rain hits the ground (the x-axis).</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/17155/0da3f966-3716-4ef2-919a-ba3f6d2cbbbb"/></td>
+<td><img alt="" src="./assets/17155/a5efe726-a2e7-4ee0-954d-6ad2c6ad1bd9"/></td>
+</tr>
+<tr>
+<td>(a) Tarps are shown as black slanted line segments and the vineyard as a green line segment at the bottom.</td>
+<td>(b) An optimal solution: by puncturing two tarps in the locations of the red circles, some rain (shown in blue) that starts above the vineyard will reach the vineyard.</td>
+</tr>
+</tbody>
+</table>
+<p>Figure F.1: Illustration of Sample Input 1.</p>
+<p>For legal reasons you have to ensure that at least some of the rain that reaches the vineyard originated from directly above the vineyard. This is to prevent any vineyard from stealing all their rain from neighboring vineyards (see the second sample input for an example).</p></section>
+<section data-kind="input"><p>The first line of input contains three integers ℓ, r and n, where (ℓ, r) (0 ≤ ℓ &lt; r ≤ 10<sup>9</sup>) is the interval representing the vineyard and n (0 ≤ n ≤ 5 · 10<sup>5</sup>) is the number of tarps. Each of the following n lines describes a tarp and contains four integers x<sub>1</sub>, y<sub>1</sub>, x<sub>2</sub>, y<sub>2</sub>, where (x<sub>1</sub>, y<sub>1</sub>) is the position of the tarp’s lower end and (x<sub>2</sub>, y<sub>2</sub>) is the position of the higher end (0 ≤ x<sub>1</sub>, x<sub>2</sub> ≤ 10<sup>9</sup>, x<sub>1</sub> ≠ x<sub>2</sub>, and 0 &lt; y<sub>1</sub> &lt; y<sub>2</sub> ≤ 10<sup>9</sup>).</p>
+<p>The x-coordinates given in the input (`, r, and the values of x<sub>1</sub> and x<sub>2</sub> for all tarps) are all distinct. The tarps described in the input will not intersect, and no endpoint of a tarp will lie on another tarp.</p></section>
+<section data-kind="output"><p>Output the smallest number of punctures that need to be made to get some rain falling from above the vineyard to the vineyard.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 20 5
+32 50 12 60
+30 60 8 70
+25 70 0 80
+15 30 28 40
+5 20 14 25
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 4 2
+3 2 0 3
+5 2 1 5
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; World Finals &gt; ICPC World Finals 2019 F번</p></section>
+</article>

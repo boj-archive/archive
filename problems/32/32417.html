@@ -1,0 +1,104 @@
+<article data-problem-id="32417" data-locale="en">
+<h1 data-kind="title">32417. Infiltration</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Ondrej and Edward are spies and they are going to take down the evil organization AQT. To do so, they will need to infiltrate into the AQT base. The base can be modelled as a tree with $N = 100$ rooms, labelled from $0$ to $N - 1$. Ondrej and Edward’s plan to infiltrate the base is to first get kidnapped and then meet up together before executing their plan. When kidnapped, the two will be placed into different rooms unknown to each other. Once they are placed into the rooms, they will both break free at midnight and try to meet up with each other before executing their plan.</p>
+<p>Their plan to meet up is as follows. At every odd minute, Ondrej can choose to stay at his current room or move to an adjacent room. At every even minute, Edward can choose to stay at his current room or move to an adjacent room.</p>
+<p>A strategy is defined as the following. Let $V(A, R, T)$ denote the room agent $A$ should be at assuming that they were at room $R$ at midnight and it is currently $T$ minutes after midnight. The strategy should match the conditions above. The agents are said to meet up at time $t(o, e)$, which is the first time where $V(\text{Ondrej}, o, t(o, e)) = V(\text{Edward}, e, t(o, e))$.</p>
+<p>Ondrej and Edward want to meet up as fast as possible, relative to the distance between their two starting rooms. The distance $d(o, e)$ is the minimum number of corridors that must be traversed to reach $o$ from $e$. Please help find a strategy that minimizes the maximum $\frac{t(o,e)}{d(o,e)}$ across all pairs of different rooms $o$ and $e$.</p></section>
+<section data-kind="input"><p>The first line of input will contain $N$ ($N = 100$). If the value of $N$ is anything other than $100$, exit the program immediately.</p>
+<p>The next $N - 1$ lines will each contain two space-separated integers, denoting the labels of two rooms with a bidirectional corridor between them.</p></section>
+<section data-kind="output"><p>First output a positive number $T$, the number of entries per starting room. Note that $T ≤ 1440$ must be satisfied, otherwise you will be awarded no points.</p>
+<p>Then, output Ondrej’s strategy, followed by Edward’s strategy.</p>
+<p>To output an agent’s strategy, output $N$ lines, where the $n$-th line (starting from $0$) represents the agent’s path if they start at room $n$. For each line, output $T$ spaced integers: The room label that the agent should be in at time $1, 2, \dots , T$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+0 2
+3 2
+1 4
+2 4
+</pre>
+<pre data-kind="sample-output">8
+2 2 4 4 1 1 1 1
+1 1 1 1 1 1 1 1
+3 3 2 2 3 3 2 2
+3 3 2 2 0 0 2 2
+4 4 4 4 2 2 2 2
+0 2 2 3 3 3 3 2
+1 4 4 2 2 0 0 0
+2 3 3 3 3 3 3 3
+3 3 3 3 3 3 3 3
+4 1 1 1 1 4 4 4
+</pre>
+</div>
+</section>
+<section data-kind="scoring"><p>If the output is invalid or there exists a test case and a pair of different rooms $o$ and $e$ where the agents do not meet at or before time $T$, then no points will be awarded.</p>
+<p>Otherwise, let $S$ be the maximum among all test cases and pairs of $o$ and $e$ ($o \ne e$) of the value of $\frac{t(o,e)}{d(o,e)}$. The following table shows how the available 25 marks are distributed:</p>
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Bounds on $S$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>$200 &lt; S ≤ 1440$</td>
+</tr>
+<tr>
+<td>6</td>
+<td>$100 &lt; S ≤ 200$</td>
+</tr>
+<tr>
+<td>8</td>
+<td>$50 &lt; S ≤ 100$</td>
+</tr>
+<tr>
+<td>10</td>
+<td>$40 &lt; S ≤ 50$</td>
+</tr>
+<tr>
+<td>12</td>
+<td>$30 &lt; S ≤ 40$</td>
+</tr>
+<tr>
+<td>15</td>
+<td>$25 &lt; S ≤ 30$</td>
+</tr>
+<tr>
+<td>17</td>
+<td>$20 &lt; S ≤ 25$</td>
+</tr>
+<tr>
+<td>18</td>
+<td>$19 &lt; S ≤ 20$</td>
+</tr>
+<tr>
+<td>19</td>
+<td>$18 &lt; S ≤ 19$</td>
+</tr>
+<tr>
+<td>20</td>
+<td>$17 &lt; S ≤ 18$</td>
+</tr>
+<tr>
+<td>21</td>
+<td>$16 &lt; S ≤ 17$</td>
+</tr>
+<tr>
+<td>22</td>
+<td>$15 &lt; S ≤ 16$</td>
+</tr>
+<tr>
+<td>25</td>
+<td>$S ≤ 15$</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2024 &gt; CCO 2024 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>25점 이상을 획득해야 <span></span>를 받는다.</li>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

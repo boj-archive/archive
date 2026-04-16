@@ -1,0 +1,53 @@
+<article data-problem-id="20695" data-locale="en">
+<h1 data-kind="title">20695. Token Distance</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are playing a board game with squares numbered from 0 to 10<sup>9</sup> (inclusive) and N tokens numbered from 1 to N. Each token is located in one of the squares, and multiple tokens might be located in the same square. Initially, token i is located in square Ti . The distance of the two tokens is the difference between the square number where the first token is located and the square number where the second token is located.</p>
+<p>For a set of tokens S, we would like to check whether the tokens are <strong>well-separated</strong> as follows.</p>
+<ul>
+<li>Let A be the list of tokens in S sorted by increasing order of square number where the token is located. If several tokens are located in the same square, then these tokens are sorted by increasing order of token number.</li>
+<li>If there are less than three tokens in A, then the tokens are well-separated.</li>
+<li>Otherwise, the tokens are well-separated if and only if the distance between two neighbouring tokens in A is the same. Two tokens are neighbouring if their indices in A differ by one.</li>
+</ul>
+<p>You would like to perform Q operations of either one of these types:</p>
+<ol>
+<li>Move token X to square Y.</li>
+<li>Report whether the set of tokens numbered from L to R (inclusive) are well-separated.</li>
+</ol></section>
+<section data-kind="input"><p>Input begins with a line containing two integers: N Q (2 ≤ N ≤ 100 000; 1 ≤ Q ≤ 100 000) representing the number of tokens and the number of operations, respectively. The next line contains N integers: T<sub>i</sub> (0 ≤ T<sub>i</sub> ≤ 10<sup>9</sup>) representing the initial square location of the tokens. The next Q lines each contains one of the following input format representing the operation you should perform.</p>
+<ul>
+<li>1 X Y (1 ≤ X ≤ N; 0 ≤ Y ≤ 10<sup>9</sup>)
+
+	<ul>
+<li>Move token X to square Y.</li>
+</ul>
+</li>
+<li>2 L R (1 ≤ L &lt; R ≤ N)​​​​
+	<ul>
+<li>Output whether the set of tokens numbered from L to R (inclusive) are well-separated.</li>
+</ul>
+</li>
+</ul>
+<p>There will be at least one operation of the second type.</p></section>
+<section data-kind="output"><p>For each operation of the second type in the same order as input, output in a line a string “<code>YES</code>” (without quotes) or “<code>NO</code>” (without quotes) whether the set of tokens numbered from L to R (inclusive) are well-separated.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 7
+1 1 1 10 1
+2 1 3
+2 1 5
+1 5 4
+1 3 7
+2 2 4
+2 2 5
+2 4 5
+</pre>
+<pre data-kind="sample-output">YES
+NO
+NO
+YES
+YES
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Jakarta &gt; The 2020 ICPC Asia Jakarta Regional Contest J번</p><ul><li>데이터를 추가한 사람: TAMREF</li></ul></section>
+</article>

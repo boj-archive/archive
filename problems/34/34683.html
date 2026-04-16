@@ -1,0 +1,182 @@
+<article data-problem-id="34683" data-locale="en">
+<h1 data-kind="title">34683. Magical Sort</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Once upon a time, there was a magician who had studied computer science for several years. One day, he was deeply impressed by the radix sort since it felt like real magic to him. He decided to use a similar mechanism to invent a new card shuffling magic trick. However, he had to make it more sophisticated so that no one would notice anything until the very end of the performance. Here’s the trick he wrote down in his notebook:</p>
+<ol>
+<li>There are a pile of cards and $n$ assistants.</li>
+<li>Let someone from the audience do the following:
+	<ol>
+<li>Choose any integer $K ≥ 1$.</li>
+<li>Take any number of cards from the pile and write down one $K$-digit binary number on the front side of each of the cards. The same binary number may be written on two or more cards.</li>
+<li>Distribute the cards to the $n$ assistants in any arbitrary way. Note that the assistants might receive a different number of cards, possibly even zero.</li>
+</ol>
+</li>
+<li>For $k = 1, \dots ,K$, repeat the following:
+	<ol>
+<li>The assistants pick up the pile of cards in front of themselves.</li>
+<li>I ask each assistant in the pre-specified “work order” to do the following:
+		<ol>
+<li>Divide the cards in his hand into two groups according to the $k$-th least significant bit, i.e., Group-$0$ for the cards with $0$-bit and Group-$1$ for those with $1$-bit, while preserving their original order.</li>
+<li>Stack the cards in front of other assistants (or possibly themselves) according to the “distribution table” which describes who gives which group of cards to whom (see, e.g., Table 1). The cards should be faced down so that the cards in front of each assistant can be collected in the work order of the assistants who gave the cards to them.
+			<table>
+<caption>Table 1. Example of a distribution table</caption>
+<tbody>
+<tr>
+<th>Assistant</th>
+<th>ADA</th>
+<th>BOB</th>
+<th>JOHN</th>
+<th>MAX</th>
+<th>ZOE</th>
+</tr>
+<tr>
+<td>Work order</td>
+<td>$5$</td>
+<td>$2$</td>
+<td>$3$</td>
+<td>$1$</td>
+<td>$4$</td>
+</tr>
+<tr>
+<td>Receiver of Group-$0$ cards</td>
+<td>JOHN</td>
+<td>MAX</td>
+<td>JOHN</td>
+<td>BOB</td>
+<td>JOHN</td>
+</tr>
+<tr>
+<td>Receiver of Group-$1$ cards</td>
+<td>ADA</td>
+<td>ZOE</td>
+<td>ZOE</td>
+<td>ZOE</td>
+<td>ZOE</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>After $K$ rounds, I collect the cards in the work order of assistants.</li>
+</ol>
+<p>Since the audience may choose any $K$ and write any length-$K$ binary numbers without control, the magician carefully designed the distribution table and the work order so that the binary numbers can always be sorted in non-decreasing lexicographical order at the end of the above procedure regardless of the initial configuration.</p>
+<p>The magician had a rehearsal with the distribution table in Table 1. At the beginning $K = 3$ was chosen each assistant received the cards as described in the first two rows in Table 2; note that the assistants are written in their work order, in which they perform Step-3b described above. The third and fourth rows of Table 2 show how the cards were divided at the first round. For example, MAX divided the cards into Group-$0$ $(010, 100)$ and Group-$1$ $(111, 011)$, after which he put Group-$0$ cards in front of BOB, and Group-$1$ cards in front of ZOE.</p>
+<table>
+<caption>Table 2. Round $1$ of the rehearsal</caption>
+<tbody>
+<tr>
+<th>Assistant</th>
+<th>MAX</th>
+<th>BOB</th>
+<th>JOHN</th>
+<th>ZOE</th>
+<th>ADA</th>
+</tr>
+<tr>
+<td>Cards (initial)</td>
+<td>$010, 111, 011, 100$</td>
+<td>$001, 000$</td>
+<td>-</td>
+<td>$000$</td>
+<td>$110, 111$</td>
+</tr>
+<tr>
+<td>Group-$0$ cards</td>
+<td>$010, 100$</td>
+<td>$000$</td>
+<td>-</td>
+<td>$000$</td>
+<td>$110$</td>
+</tr>
+<tr>
+<td>Group-$1$ cards</td>
+<td>$111, 011$</td>
+<td>$001$</td>
+<td>-</td>
+<td>-</td>
+<td>$111$</td>
+</tr>
+<tr>
+<td>Cards after Round $1$</td>
+<td>$000$</td>
+<td>$010, 100$</td>
+<td>$000, 110$</td>
+<td>$111, 011, 001$</td>
+<td>$111$</td>
+</tr>
+</tbody>
+</table>
+<p>The last row of Table 2 shows the stacked cards in front of each assistant at the end of the first round. For example, ZOE received three cards $(111, 011, 001)$: two cards $(111, 011)$ from MAX, and the other card $(001)$ from BOB. And they were collected in the work order of the assistants who gave the cards.</p>
+<p>The other two rounds were performed similarly, and the following table shows the cards stacked in front of each assistant at the end of the two rounds. Notice that after Round $3$, one can obtain the binary numbers in non-decreasing lexicographical order by collecting the cards in work order of the assistants.</p>
+<table>
+<tbody>
+<tr>
+<th>Assistant</th>
+<th>MAX</th>
+<th>BOB</th>
+<th>JOHN</th>
+<th>ZOE</th>
+<th>ADA</th>
+</tr>
+<tr>
+<td>Cards after Round $2$</td>
+<td>$100$</td>
+<td>$000$</td>
+<td>$000, 001$</td>
+<td>$010, 110, 111, 011$</td>
+<td>$111$</td>
+</tr>
+<tr>
+<td>Cards after Round $3$</td>
+<td>$000$</td>
+<td>-</td>
+<td>$000, 001, 010, 011$</td>
+<td>$100, 110, 111$</td>
+<td>$111$</td>
+</tr>
+</tbody>
+</table>
+<p>Once day, the magician noticed that there might exist more than one work orders for the same distribution table with which the above procedure always ends up with the binary numbers sorted correctly. For example, the procedure still works well even if BOB and MAX are swapped in the work order. The magician wants to know how many such work orders exist for his distribution table.</p>
+<p>Given a distribution table, write a program to find the number of work orders with which the procedure works correctly in every case, regardless of the value of $K$ and the binary numbers written on the cards. It is guaranteed that at least one such work order exists for the distribution table.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input starts with a line containing an integer $n$ ($2 ≤ n ≤10^5$), where $n$ is the number of assistants. Then the distribution table is given in the following $n$ lines. Each line contains the names of three assistants $X$, $Y$, $Z$, meaning that at each round $k$, $X$ gives the cards with $0$-bit at the $k$-th least significant bit to $Y$, and those with $1$-bit to $Z$. Each name is a non-empty string consisting of up to four English upper letters. Every assistant appears as a receiver at least once in the table.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one number $W$ modulo $101\,287$ where $W ≥ 1$ is the number of work orders with which it is always possible to sort equal-length binary numbers in non- decreasing lexicographical order using the described procedure with the given distribution table.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+ADA JOHN ADA
+BOB MAX ZOE
+JOHN JOHN ZOE
+MAX BOB ZOE
+ZOE JOHN ZOE
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+ADA BOB ADA
+BOB BOB ADA
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">8
+A A E
+B A G
+C A F
+D A H
+E A H
+F C H
+G B H
+H D H
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Seoul Nationalwide Internet Competition 2025 G번</p></section>
+</article>

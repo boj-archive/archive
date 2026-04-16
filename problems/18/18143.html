@@ -1,0 +1,51 @@
+<article data-problem-id="18143" data-locale="en">
+<h1 data-kind="title">18143. The League of Sequence Designers</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Consider the following sequence problem: given n integers a<sub>1</sub>, a<sub>2</sub>, . . . , a<sub>n</sub>, where |a<sub>i</sub>| ≤ 10<sup>6</sup> for all 1 ≤ i ≤ n and 1 ≤ n &lt; 2000, compute</p>
+<p>\[\max_{1 \le \ell \le r \le n}{(r - \ell + 1)} \cdot \sum_{\ell \le i \le r}{a_i}\text{.}\]</p>
+<p>As an attempt to solve the above problem, Natasha came up with a textbook greedy algorithm using the idea of computing heaviest segment via prefix sums as follows:</p>
+<pre>
+Function FindAnswer(a<sub>1</sub>, a<sub>2</sub>, . . . , a<sub>n</sub>)
+  result = 0
+  curMax = 0
+  left = 0
+  for i = 1 to n do
+    curMax = curMax + a<sub>i</sub>
+    if curMax &lt; 0 then
+      curMax = 0
+      left = i
+    end
+    result = max(result, (i - left) × curMax)
+  end
+  return result
+</pre>
+<p>As you can see, Natasha’s idea is not entirely correct. For example, when the input sequence is 6, −8, 7, −42, the function <code>FindAnswer</code> will return 7, but the correct answer is 3·(6−8+7) = 15.</p>
+<p>Bruce tries to tell Natasha that her solution is not correct, but she does not believe.</p>
+<p>Given an integer k and a lower bound of sequence length L, your task in this problem is to help Bruce design a sequence of n integers with n ≥ L such that the correct answer and the answer produced by Natasha’s algorithm differ by exactly k.</p>
+<p>Note that, the sequence you produce must follow the specification to the original problem. That is, 1 ≤ n &lt; 2000 and |a<sub>i</sub>| ≤ 10<sup>6</sup> for all 1 ≤ i ≤ n. Print -1 if it is impossible to form such a sequence.</p></section>
+<section data-kind="input"><p>The input file starts with an integer T, the number of testcases, in the first line.</p>
+<p>Then there are T lines, one for each testcase, each containing two integers k and L, separated by a space.</p></section>
+<section data-kind="output"><p>The output for each testcase consists of either one or two lines, depending on the result. The format is as follows.</p>
+<p>If there exists no such sequences, print the integer -1 in a line. Otherwise, print in the first line the integer n denoting the length of the sequence. In the second line, print the n integers a<sub>1</sub>, . . . , a<sub>n</sub> separated with a space.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ T ≤ 5</li>
+<li>1 ≤ k ≤ 10<sup>9</sup></li>
+<li>0 ≤ L ≤ 10<sup>9</sup></li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+8 3
+612 7
+4 2019
+</pre>
+<pre data-kind="sample-output">4
+6 -8 7 -42
+7
+30 -12 -99 123 -2 245 -300
+-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Taiwan &gt; 2019 ICPC Asia Taipei-Hsinchu Regional E번</p></section>
+</article>

@@ -1,0 +1,36 @@
+<article data-problem-id="7392" data-locale="en">
+<h1 data-kind="title">7392. Gunman</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Consider a 3D scene with $OXY\!Z$ coordinate system. Axis $OX$ points to the right, axis $OY$ points up, and axis $OZ$ points away from you. There is a number of rectangular windows on the scene. The plane of each window is parallel to $OXY$, its sides are parallel to $OX$ and $OY$. All windows are situated at different depths on the scene (different coordinates $z &gt; 0$).</p>
+<p><img alt="" src="./assets/7392/b97ca5ae-04f8-418c-a419-14d3a26d0418"/></p>
+<p>A gunman with a rifle moves along $OX$ axis ($y = 0$ and $z = 0$). He can shoot a bullet in a straight line. His goal is to shoot a single bullet through all the windows. Just touching a window edge is enough. </p>
+<p>Your task is to determine how to make such shot.</p></section>
+<section data-kind="input"><p>The first line of the input file contains a single integer number $n$ ($2 \le n \le 100$) --- the number of windows on the scene. The following $n$ lines describe the windows. Each line contains five integer numbers $x_{1i}$, $y_{1i}$, $x_{2i}$, $y_{2i}$, $z_i$ ($0 &lt; x_{1i}$, $y_{1i}$, $x_{2i}$, $y_{2i}$, $z_i &lt; 1000$). Here $(x_{1i}, y_{1i}, z_i)$ are coordinates of the bottom left corner of the window, and $(x_{2i}, y_{2i}, z_i)$ are coordinates of the top right corner of the window ($x_{1i} &lt; x_{2i}$, $y_{1i} &lt; y_{2i}$). Windows are ordered by $z$ coordinate ($z_i &gt; z_{i-1}$ for $2 \le i \le n$).</p></section>
+<section data-kind="output"><p>Output a single word "<code>UNSOLVABLE</code>" if the gunman cannot reach the goal of shooting a bullet through all the windows. </p>
+<p>Otherwise, on the first line output a word "<code>SOLUTION</code>". On the next line output $x$ coordinate of the point from which the gunman must fire a bullet. On the following $n$ lines output $x, y, z$ coordinates of the points where the bullet goes through the consecutive windows. All coordinates in the output file must be printed with six digits after decimal point.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 3 5 5 3
+1 2 5 7 5
+5 2 7 6 6
+</pre>
+<pre data-kind="sample-output">SOLUTION
+-1.000000
+2.000000 3.000000 3.000000
+4.000000 5.000000 5.000000
+5.000000 6.000000 6.000000
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+2 1 5 4 1
+3 5 6 8 2
+4 3 8 6 4
+</pre>
+<pre data-kind="sample-output">UNSOLVABLE
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 2004 G번</p></section>
+</article>

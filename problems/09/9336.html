@@ -1,0 +1,125 @@
+<article data-problem-id="9336" data-locale="ko">
+<h1 data-kind="title">9336. 아스키 아트 표</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>HTML에서 표를 그리려면 태그를 이용해야 한다. 표를 그리는 간단한 표현이 주어졌을 때, 표의 아스키 아트를 만드는 프로그램을 작성하시오.</p>
+<p>표는 m × n 그리드로 나타낼 수 있고, 각 칸의 너비는 두 글자, 높이는 한 글자이다. 2 × 3 그리드는 다음과 같이 나타낼 수 있다.</p>
+<pre>
+ -- -- --
+|11|12|13|
+ -- -- --
+|21|22|23|
+ -- -- --</pre>
+<p>출력은 2m + 1개의 행으로 이루어져 있고, 각 행은 3n + 1개의 글자로 이루어져 있다. (홀수 행의 앞과 뒤에 들어가는 공백도 포함)</p>
+<p>표는 행이나 열 여러 개를 합칠 수 있다. 예를 들어, 칸 11이 두 행을 합치고, 칸 22가 두 열을 합쳤을 때의 아스키 아트는 다음과 같다.</p>
+<pre>
+ -- -- --
+|11|12|13|
+    -- --
+|  |22   |
+ -- -- --</pre>
+<p>m과 각 칸이 합친 행과 열의 수가 주어졌을 때, 아스키 아트를 만드는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스의 첫째 줄에는 행의 수 m이 주어진다. 다음 m개 줄에는 각 칸이 합친 행의 수와 열의 수가 주어진다. 합친 정보는 한 번만 주어지며, 왼쪽 위 칸에서만 주어진다.</p>
+<p>한 행을 나타내는데 총 N개의 합친 정보가 필요한 경우, 다음과 같이 주어진다.</p>
+<pre>
+N RS<sub>1</sub> CS<sub>1</sub> ... RS<sub>N</sub> CS<sub>N</sub></pre>
+<p>RS<sub>k</sub> 와 CS<sub>k</sub> 는 1보다 크거나 같고, 9보다 작거나 같은 수이며, 그 칸에 합쳐진 행의 수와 열의 수를 나타낸다. 어떤 행에 이미 이전 행에 합쳐진 칸이 있는 경우에는, 그 행을 나타내는데 필요한 숫자가 더 적을 수도 있다.</p>
+<p>입력은 다음과 같은 조건을 만족한다.</p>
+<ul>
+<li>행의 수와 열의 수는 1보다 크거나 같고, 9보다 작거나 같다.</li>
+<li>모든 행의 열의 개수는 모두 같다.</li>
+<li>합치는 정보가 겹치는 경우가 없다.</li>
+<li>모든 칸은 어떤 칸에게 합쳐져 있다.</li>
+</ul>
+<p>최대 100개의 테스트 케이스가 주어지며, 입력의 마지막은 m = 0으로 나타낸다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스 마다, 입력으로 주어진 표의 아스키 아트를 출력한다. 모든 칸의 왼쪽 위 칸에는 행 번호와 열 번호를 출력한다. 모든 테스트 케이스 사이에는 빈 줄을 출력한다.</p>
+<p>아스키 아트를 출력할 때, 줄이 공백으로 끝나는 경우에는 그 공백을 모두 삭제하고 출력해야 한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+2 1 1 1 1
+2 1 1 1 1
+2 1 1 1 1
+3
+2 1 1 2 1
+1 1 1
+2 1 1 1 1
+3
+1 1 2
+2 1 1 1 1
+2 1 1 1 1
+3
+2 2 1 1 2
+1 2 2
+1 1 1
+0
+</pre>
+<pre data-kind="sample-output"> -- --
+|11|12|
+ -- --
+|21|22|
+ -- --
+|31|32|
+ -- --
+
+ -- --
+|11|12|
+ --
+|21|  |
+ -- --
+|31|32|
+ -- --
+
+ -- --
+|11   |
+ -- --
+|21|22|
+ -- --
+|31|32|
+ -- --
+
+ -- -- --
+|11|12   |
+    -- --
+|  |22   |
+ --
+|31|     |
+ -- -- --
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2013 Rocky Mountain Regional Contest H번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Tables</h1>
+<section data-kind="description"><p>HTML uses a simple tag format for table layout. You are to create ASCII-art tables based on a simpliﬁed notation.</p>
+<p>Logically, a table can be considered an m by n grid, each with a 2-character wide by 1-character high cell, for example a 2 × 3 grid would be as follows:</p>
+<pre>
+ -- -- --
+|11|12|13|
+ -- -- --
+|21|22|23|
+ -- -- --</pre>
+<p>The output consists of 2m + 1 rows, each having 3n + 1 characters (including leading and trailing spaces in odd-numbered rows).</p>
+<p>But some tables are not strictly grid-based, because the values for certain cells can span multiple rows and/or columns. Here is the layout if cell 11 has a row span of 2 and cell 22 has a column span of 2:</p>
+<pre>
+ -- -- --
+|11|12|13|
+    -- --
+|  |22   |
+ -- -- --</pre>
+<p>You are to create these ASCII-art tables given m, and the row span and column span values.</p></section>
+<section data-kind="input"><p>The input consists of multiple test cases. The ﬁrst line of each test case contains one integer m, the number of rows. Then, m lines follow, describing the row and column spans in the layout. Each of the next m lines gives the span information for a row. The span information is given only for the upper left cell in the span. If N row spans and column spans need to be speciﬁed for a given row, these would be speciﬁed as:</p>
+<pre>
+N RS<sub>1</sub> CS<sub>1</sub> ... RS<sub>N</sub> CS<sub>N</sub></pre>
+<p>where the values RS<sub>k</sub> and CS<sub>k</sub> are between 1 and 9, and specify how many rows and columns the next cell needing information in this row needs to occupy. Previous row spans or column spans may imply that fewer cells than the total number of columns need to be speciﬁed for a particular row.</p>
+<p>You may assume that the input is valid:</p>
+<ul>
+<li>the number of rows and columns are between 1 and 9;</li>
+<li>every row will have the same number of columns;</li>
+<li>there are no overlapping spans of cells;</li>
+<li>every cell is contained in some span of cells.</li>
+</ul>
+<p>There are at most 100 test cases and the end of input is indicated by m = 0.</p></section>
+<section data-kind="output"><p>For each case, display the ASCII-art table, with the row-column index displayed in the top left corner of every span of cells. Display a blank line after every case.</p></section>
+</section>
+</article>

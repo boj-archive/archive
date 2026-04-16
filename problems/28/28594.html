@@ -1,0 +1,71 @@
+<article data-problem-id="28594" data-locale="en">
+<h1 data-kind="title">28594. Padel Prize Pursuit</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are $N$ participants numbered $0$ to $N-1$ competing in a padel tournament held over $M$ days. Exactly one match is held each day. There are $M$ medals handed out in the tournament, a new one for each match. In the match on day $i$ $(0 \le i \le M-1)$, the two participants numbered $x_i$ and $y_i$ are participating. The following happens in the match:</p>
+<ol>
+<li>Participant $x_i$ beats participant $y_i$.</li>
+<li>A new medal is given to the winner $x_i$.</li>
+<li>All of the loser's current medals are given to the winner.</li>
+</ol>
+<p>On day $M$ (the day after the last match) the prize ceremony is held. At the ceremony, all medals are collected and then each medal is given to the participant that held that medal the longest. Formally, medal $i$ is given to the participant who held medal $i$ for the most nights (not necessarily in a row), as of day $M$. If two or more participants have held a medal for the same number of nights, the medal is given to the participant with the smallest index among them.</p>
+<p>Your goal is to determine how many medals each participant is awarded at the prize ceremony.</p></section>
+<section data-kind="input"><p>The first line of input contains the integers $N$ and $M$, the number of participants and number of matches.</p>
+<p>Then $M$ lines follow. The $i$th of these lines contains two integers $x_i$ and $y_i$, the participants competing on day $i$, where participant $x_i$ beats participant $y_i$.</p></section>
+<section data-kind="output"><p>On the single line of output print $N$ integers, the $k$th number denoting the number of medals that participant $k$ has after the prize ceremony.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 \leq N \leq 200\,000$.</li>
+<li>$1 \leq M \leq 200\,000$.</li>
+<li>$0 \le x_i, y_i \le N-1$ and $x_i \neq y_i$ (for all $0\le i \le M-1$).</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4
+0 1
+2 1
+1 0
+2 1
+</pre>
+<pre data-kind="sample-output">1 1 2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 7
+0 1
+0 2
+2 0
+0 1
+1 0
+2 0
+0 2
+</pre>
+<pre data-kind="sample-output">2 2 3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 10
+2 5
+3 0
+4 2
+0 1
+4 3
+2 4
+0 3
+0 2
+5 2
+5 0
+</pre>
+<pre data-kind="sample-output">5 0 1 1 1 2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>For the first sample test case, the following illustration shows who held which medals throughout the tournament. When participant 1 loses on the 3rd day, all her medals are given to participant 2.</p>
+<p><img alt="" src="./assets/28594/421c39bf-70fb-46dc-a4ae-432a94328498"/></p>
+<p>The second sample can be seen below.</p>
+<p><img alt="" src="./assets/28594/d0ab544a-f72f-420a-884f-71c80aff22bb"/></p>
+<p>After the prize ceremony, participant 0 is given medals 5 and 6, participant 1 is given medals 3 and 4, and participant 2 is given medals 0, 1 and 2.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2023 &gt; Day 1 B번</p><ul><li>문제를 만든 사람: Mladen Puzić, Pavle Martinović</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

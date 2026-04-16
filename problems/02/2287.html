@@ -1,0 +1,46 @@
+<article data-problem-id="2287" data-locale="ko">
+<h1 data-kind="title">2287. 모노디지털 표현</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>몇 개의 숫자 K(K는 1, 2, …, 9중 하나)와 사칙 연산(덧셈, 뺄셈, 곱셈, 나눗셈)만을 사용하여 어떤 자연수 X를 수식으로 표현한 것을 X의 K-표현이라 부른다. 수식에는 괄호가 포함될 수 있으며, 나눗셈은 나눈 몫만을 취한다.</p>
+<p>예를 들어 12의 5-표현을 몇 개 써 보면 5+5+(5/5)+(5/5), 55/5+5/5, (55+5)/5 등이 있다. K-표현의 길이를 사용한 K의 개수라 하면, 각각의 길이는 6, 5, 4가 된다.</p>
+<p>K가 주어졌을 때, 어떤 자연수의 K-표현 중 가장 짧은 길이를 알아보려 한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 K가 주어진다. 다음 줄에는 표현 식을 찾을 수의 개수 n(1 ≤ n ≤ 1,000)이 주어진다. 다음 줄에는 K-표현 중 가장 짧은 길이를 알아보려 하는 자연수 a(1 ≤ a ≤ 32,000)가 주어진다.</p></section>
+<section data-kind="output"><p>입력되는 순서대로 K-표현의 최소 길이를 n개의 줄에 출력한다. 만약 K-표현의 최소 길이가 8보다 크다면 “NO"를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+2
+12
+31168
+</pre>
+<pre data-kind="sample-output">4
+NO
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Polish Olympiad in Informatics &gt; POI 1998/1999 &gt; Stage 1 2번</p><ul><li>데이터를 추가한 사람: hijkl2e</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Monodigital Representations</h1>
+<section data-kind="description"><p>Let K be a decimal digit different from 0. We say that an arithmetic expression is a K-representation of the integer X if a value of this expression is X and if it contains only numbers composed of a digit K. (All the numbers are of course decimal). The following arithmetical operations are allowed in the expression: addition, subtraction, multiplication and division. Round brackets are allowed too. Division may appear only when a dividend is a multiple of a divisor.</p>
+<p>Each of the following expressions is the 5-representation of the number 12:</p>
+<ul>
+<li>5+5+(5/5)+(5/5)</li>
+<li>(5+(5))+5/5+5/5</li>
+<li>55/5+5/5</li>
+<li>(55+5)/5</li>
+</ul>
+<p>The length of the K-representation is the number of occurrences of digit K in the expression. In the example above the first two representations have the length 6, the third - 5, and the forth - 4.</p>
+<p>Write a program which:</p>
+<ul>
+<li>reads the digit K and the series of numbers from the standard input,</li>
+<li>verifies for each number from the series, whether it has a K-representation of length at most 8, and if it does, then the program finds the minimal length of this representation,</li>
+<li>writes results to the standard output.</li>
+</ul></section>
+<section data-kind="input"><p>The first line of the standard input contains digit K, K is an element of {1,...,9}. The second line contains number n, 1 ≤ n ≤ 10. In the following n lines there is the series of natural numbers a<sub>1</sub>,...,a<sub>n</sub>, 1 ≤ a<sub>i</sub> ≤ 32000 (for i=1,...,n), one number in each line.</p></section>
+<section data-kind="output"><p>The standard output composes of n lines. The i-th line should contain:</p>
+<ul>
+<li>exactly one number which is the minimal length of K-representation of a<sub>i</sub>, assuming that such a representation of length not grater then 8 exists,</li>
+<li>one word NIE (means 'no' in Polish), if the minimal length of the K-representation of the number a<sub>i</sub> is grater than 8.</li>
+</ul></section>
+</section>
+</article>

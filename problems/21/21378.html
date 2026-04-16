@@ -1,0 +1,122 @@
+<article data-problem-id="21378" data-locale="en">
+<h1 data-kind="title">21378. Email-parsing</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Nyckelorden <code>MÅSTE</code>, <code>MÅSTE INTE</code>, <code>KRÄVS</code>, <code>SKALL</code>, <code>SKALL INTE</code>, <code>BÖR</code>, <code>BÖR INTE</code>, <code>REKOMMENDERAS</code>, <code>FÅR</code>, <code>FRIVILLIGT</code> i denna uppgiftslydelse skall tolkas som beskriver i RFC 2119.</p>
+<p>För att lösa denna uppgift REKOMMENDERAS det att läsa följande specifikationer:</p>
+<ul>
+<li>RFC 20: https://www.ietf.org/rfc/rfc20.txt</li>
+<li>RFC 1866: https://www.ietf.org/rfc/rfc1866.txt</li>
+<li>RFC 2045: https://www.ietf.org/rfc/rfc2045.txt</li>
+<li>RFC 2046: https://www.ietf.org/rfc/rfc2046.txt</li>
+<li>RFC 2119: https://www.ietf.org/rfc/rfc2119.txt</li>
+<li>RFC 2616: https://www.ietf.org/rfc/rfc2616.txt</li>
+<li>RFC 2822: https://www.ietf.org/rfc/rfc2822.txt</li>
+<li>RFC 3676: https://www.ietf.org/rfc/rfc3676.txt</li>
+</ul>
+<p>Du kommer få email i formatet som beskrivs av RFC 2822.  Din uppgift är att hitta en föredragen del i detta email, vars innehåll är ett MIME-meddelande, som specifierat i RFC 2045 och RFC 2046. Texten i denna del SKALL du sedan skriva ut.</p>
+<p>Meddelandet kommer alltid vara av typen <code>multipart/alternative</code>. Den föredragna delen i meddelandet är antingen av typen <code>text/html</code>, som beskrivs i RFC 1866, eller typen <code>text/plain</code>, som beskrivs i RFC 3676. Teckenkodningen kommer att vara ASCII, som beskriven i RFC 20.</p>
+<p>För enkelhets skull kommer varje rad att termineras med en enkel LF i stället för en CRLF som i vanlig HTTP 1.1 (beskriven i RFC 2616).</p>
+<p>Till skillnad från en riktig email-klient FÅR du anta att saker och ting kommer att vara snälla. T.ex. kommer HTML-en i en <code>text/html</code>-del alltid validera.</p></section>
+<section data-kind="input"><p>Indata innehåller ett email, se exempel nedan.</p></section>
+<section data-kind="output"><p>Du SKALL skriva ut den extraherade texten och inget annat. Extra nyrader i början/slutet är FRIVILLIGT.</p></section>
+<section data-kind="constraint"><p>Endast i den tredje gruppen kommer kodningen vara "Content-Transfer-Encoding: quoted-printable". I de övriga kommer den att vara "7bit".</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">MIME-Version: 1.0
+Received: by 10.112.236.98 with HTTP; Thu, 28 Jan 2016 10:57:40 -0800 (PST)
+Date: Thu, 28 Jan 2016 19:57:40 +0100
+Delivered-To: simon.lindholm10@gmail.com
+Message-ID: &lt;CAK=Tff0+3K4tXGvYh+VG-qP6Ldz+q-+jaZW2Q01dkL4fDQxGkw@mail.gmail.com&gt;
+Subject: test
+From: Simon Lindholm &lt;simon.lindholm10@gmail.com&gt;
+To: simonlindholm@fastmail.fm
+Content-Type: multipart/alternative; boundary=001a11c269f42ab6b0052a697e72
+
+--001a11c269f42ab6b0052a697e72
+Content-Type: text/plain; charset=UTF-8
+
+a test
+
+--001a11c269f42ab6b0052a697e72--
+</pre>
+<pre data-kind="sample-output">a test
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">Delivered-To: simon.lindholm10@gmail.com
+Received: by 10.112.155.195 with SMTP id vy3csp710980lbb;
+        Thu, 28 Jan 2016 14:08:38 -0800 (PST)
+Return-Path: &lt;simonlindholm@fastmail.fm&gt;
+Received: from out3-smtp.messagingengine.com (out3-smtp.messagingengine.com. [66.111.4.27])
+        by mx.google.com with ESMTPS id wb3si19310522pab.114.2016.01.28.14.08.37
+        for &lt;simon.lindholm10@gmail.com&gt;
+        (version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 28 Jan 2016 14:08:37 -0800 (PST)
+Received: from compute2.internal (compute2.nyi.internal [10.202.2.42])
+        by mailout.nyi.internal (Postfix) with ESMTP id 965F620767
+        for &lt;simon.lindholm10@gmail.com&gt;; Thu, 28 Jan 2016 17:08:34 -0500 (EST)
+Received: from web5 ([10.202.2.215])
+  by compute2.internal (MEProxy); Thu, 28 Jan 2016 17:08:34 -0500
+Received: by web5.nyi.internal (Postfix, from userid 99)
+        id 26696A70216; Thu, 28 Jan 2016 17:08:34 -0500 (EST)
+Message-Id: &lt;1454018914.1678085.505620754.5295DB0C@webmail.messagingengine.com&gt;
+From: Simon Lindholm &lt;simonlindholm@fastmail.fm&gt;
+To: Simon Lindholm &lt;simon.lindholm10@gmail.com&gt;
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Type: multipart/alternative; boundary=&quot;_----------=_145401891416780850&quot;;
+  charset=&quot;utf-8&quot;
+Subject: Re: test
+Date: Thu, 28 Jan 2016 23:08:34 +0100
+In-Reply-To: &lt;CAK=Tff0+3K4tXGvYh+VG-qP6Ldz+q-+jaZW2Q01dkL4fDQxGkw@mail.gmail.com&gt;
+References: &lt;CAK=Tff0+3K4tXGvYh+VG-qP6Ldz+q-+jaZW2Q01dkL4fDQxGkw@mail.gmail.com&gt;
+
+This is a multi-part message in MIME format.
+
+--_----------=_145401891416780850
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
+
+a reply
+
+On Thu, 28 Jan 2016, at 07:57 PM, Simon Lindholm wrote:
+&gt; a test
+
+--_----------=_145401891416780850
+Content-Transfer-Encoding: 7bit
+Content-Type: text/html
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;div&gt;a reply&lt;br&gt;&lt;/div&gt;
+&lt;div&gt; &lt;/div&gt;
+&lt;div&gt;On Thu, 28 Jan 2016, at 07:57 PM, Simon Lindholm wrote:&lt;br&gt;&lt;/div&gt;
+&lt;blockquote type=&quot;cite&quot;&gt;&lt;div dir=&quot;ltr&quot;&gt;a test&lt;br&gt;&lt;/div&gt;
+&lt;/blockquote&gt;&lt;div&gt; &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+--_----------=_145401891416780850--
+
+</pre>
+<pre data-kind="sample-output">
+
+a reply
+
+On Thu, 28 Jan 2016, at 07:57 PM, Simon Lindholm wrote:
+a test
+
+
+
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2016 &gt; District Championships F번</p><ul><li>문제를 만든 사람: Simon Lindholm</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

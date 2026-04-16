@@ -1,0 +1,164 @@
+<article data-problem-id="11044" data-locale="en">
+<h1 data-kind="title">11044. Complex Paper Folding</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Dr. G, an authority in paper folding and one of the directors of Intercultural Consortium on Paper Crafts, believes complexity gives figures beauty. As one of his assistants, your job is to find the way to fold a paper to obtain the most complex figure. Dr. G defines the complexity of a figure by the number of vertices. With the same number of vertices, one with longer perimeter is more complex. To simplify the problem, we consider papers with convex polygon in their shapes and folding them only once. Each paper should be folded so that one of its vertices exactly lies on top of another vertex.</p>
+<p>Write a program that, for each given convex polygon, outputs the perimeter of the most complex polygon obtained by folding it once.</p>
+<p>Figure 1 (left) illustrates the polygon given in the first dataset of Sample Input. This happens to be a rectangle. Folding this rectangle can yield three different polygons illustrated in the Figures 1-a to c by solid lines. For this dataset, you should answer the perimeter of the pentagon shown in Figure 1-a. Though the rectangle in Figure 1-b has longer perimeter, the number of vertices takes priority.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/11044/a39bbb26-27e1-4cb7-8806-2961c53a5b04.png"/></td>
+<td><img alt="" src="./assets/11044/62201a33-bade-4b62-96d4-9c4e03710008.png"/></td>
+<td><img alt="" src="./assets/11044/af3cba0c-a46f-4ec0-90fe-2faea0a7e367.png"/></td>
+<td><img alt="" src="./assets/11044/a0070a39-a107-4dda-8c04-4e6bb0288c64.png"/></td>
+</tr>
+<tr>
+<td> </td>
+<td>(a)</td>
+<td>(b)</td>
+<td>(c)</td>
+</tr>
+</tbody>
+</table>
+<p>Figure 1: The case of the first sample input</p>
+<p>Figure 2 (left) illustrates the polygon given in the second dataset of Sample Input, which is a triangle. Whichever pair of its vertices are chosen, quadrangles are obtained as shown in Figures 2-a to c. Among these, you should answer the longest perimeter, which is that of the quadrangle shown in Figure 2-a.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/11044/c2edf7e2-6166-4f91-bceb-c84b7e6f7657.png"/></td>
+<td><img alt="" src="./assets/11044/fad65ee1-e35f-4db1-b112-19149abc45bb.png"/></td>
+<td><img alt="" src="./assets/11044/9e6ab04a-17c6-43a0-a2a4-58a4e680311a.png"/></td>
+<td><img alt="" src="./assets/11044/417b63bc-15b1-430c-a5e0-848d2e26a923.png"/></td>
+</tr>
+<tr>
+<td> </td>
+<td>(a)</td>
+<td>(b)</td>
+<td>(c)</td>
+</tr>
+</tbody>
+</table>
+<p>Figure 2: The case of the second sample input</p>
+<p>Although we start with a convex polygon, folding it may result a concave polygon. Figure 3 (left) illustrates the polygon given in the third dataset in Sample Input. A concave hexagon shown in Figure 3 (right) can be obtained by folding it, which has the largest number of vertices.</p>
+<table>
+<tbody>
+<tr>
+<td> </td>
+<td><img alt="" src="./assets/11044/5ddc8985-32c3-4b08-a310-183196dbf20c.png"/></td>
+<td><img alt="" src="./assets/11044/dd4480fa-dd9a-4f89-af00-abd435b7f31e.png"/></td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p>Figure 3: The case of the third sample input</p>
+<p>Figure 4 (left) illustrates the polygon given in the fifth dataset in Sample Input. Although the perimeter of the polygon in Figure 4-b is longer than that of the polygon in Figure 4-a, because the polygon in Figure 4-b is a quadrangle, the answer should be the perimeter of the pentagon in Figure 4-a.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/11044/5e03764d-f747-4a4e-a8a6-bee76df8ef80.png"/></td>
+<td><img alt="" src="./assets/11044/6bcbb81b-d5ef-4e49-99da-afd013ef46f5.png"/></td>
+<td><img alt="" src="./assets/11044/cffc8dbb-8cca-4b88-abc1-528c7ba562d1.png"/></td>
+</tr>
+<tr>
+<td> </td>
+<td>(a)</td>
+<td>(b)</td>
+</tr>
+</tbody>
+</table>
+<p>Figure 4: The case of the fifth sample input</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, each in the following format.</p>
+<pre>
+n 
+x<sub>1</sub> y<sub>1</sub> 
+... 
+x<sub>n</sub> y<sub>n</sub> </pre>
+<p>n is the number of vertices of the given polygon. n is a positive integer satisfying 3 ≤ n ≤ 20. (x<sub>i</sub>, y<sub>i</sub>) gives the coordinates of the i-th vertex. x<sub>i</sub> and y<sub>i</sub> are integers satisfying 0 ≤ x<sub>i</sub>, y<sub>i</sub> &lt; 1000. The vertices (x<sub>1</sub>, y<sub>1</sub>), ..., (x<sub>n</sub>, y<sub>n</sub>) are given in the counterclockwise order on the xy-plane with y axis oriented upwards. You can assume that all the given polygons are convex.</p>
+<p>All the possible polygons obtained by folding the given polygon satisfy the following conditions.</p>
+<ul>
+<li>Distance between any two vertices is greater than or equal to 0.00001.</li>
+<li>For any three consecutive vertices P, Q, and R, the distance between the point Q and the line passing through the points P and R is greater than or equal to 0.00001.</li>
+</ul>
+<p>The end of the input is indicated by a line with a zero.</p></section>
+<section data-kind="output"><p>For each dataset, output the perimeter of the most complex polygon obtained through folding the given polygon. The output value should not have an error greater than 0.00001. Any extra characters should not appear in the output.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+0 0
+10 0
+10 5
+0 5
+3
+5 0
+17 3
+7 10
+4
+0 5
+5 0
+10 0
+7 8
+4
+0 0
+40 0
+50 5
+0 5
+4
+0 0
+10 0
+20 5
+10 5
+7
+4 0
+20 0
+24 1
+22 10
+2 10
+0 6
+0 4
+18
+728 997
+117 996
+14 988
+1 908
+0 428
+2 98
+6 54
+30 28
+106 2
+746 1
+979 17
+997 25
+998 185
+999 573
+999 938
+995 973
+970 993
+910 995
+6
+0 40
+0 30
+10 0
+20 0
+40 70
+30 70
+0
+</pre>
+<pre data-kind="sample-output">23.090170
+28.528295
+23.553450
+97.135255
+34.270510
+57.124116
+3327.900180
+142.111776
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2015 Japan Domestic Contest G번</p></section>
+</article>

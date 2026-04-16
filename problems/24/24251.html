@@ -1,0 +1,43 @@
+<article data-problem-id="24251" data-locale="en">
+<h1 data-kind="title">24251. Miners</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1.5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There is a vertical mine with $N$ chambers, where each chamber has exactly one vertical tunnel that goes into it (from some other chamber which is closer to the surface). Chamber number one is connected directly to the outside. Formally, the mine is a <strong>tree</strong>, rooted in vertex number one.</p>
+<p>Every tunnel has some score associated with it (which depends on a lot of factors, but in this problem we’re given these scores directly). Unfortunately, sometimes going through a tunnel is risky, so these scores can also be <strong>negative</strong>.</p>
+<p>Currently we have some number of miners in each chamber. We want to create a mining assignment, which should include some of the miners (possibly none), and assign to each of them a vertical path. <strong>A vertical path can only go deeper</strong> - that is if a miner is in some chamber, he can only go to chambers which are further away from the surface. More formally, from a vertex in the tree, we can only go to its children. We define the score of such a path, as the sum of the scores in the tunnels we passed through. Similarly, the score of the assignment is the sum of the scores of the paths in it (if no miner was assigned a path, we consider the score being 0).</p>
+<p>However, we also have some additional constraints! We don’t want to have “crowded” chambers, that is, for each chamber we have a constraint on the maximal number of miners that can end their path there. The miners who weren’t assigned a path will just leave the mine and <strong>won’t be counted towards these constraints</strong>.</p>
+<p>We’re interested in the largest score of some mining assignment. Given the structure of the mine, the initial number of miners in each chamber, and the maximal number of miners that can end in each chamber, you should write a program, which computes this value.</p></section>
+<section data-kind="input"><p>From the first line of the standard input, your program should read a single integer $N$ - the number of chambers (we consider chamber 1 as being connected to the outside). The second line lines contains $s_1$, ⋯, $s_N$ - the initial number of miners for each chamber. The third line lines contains $e_1$, ⋯, $e_N$ - the maximal number of miners that can end in each chamber. Finally, the last $N - 1$ lines contain a description of the tunnel: the $i$<sup>th</sup> of these lines contains $p_{i+1}$ and $w_{i+1}$, which means that there is a vertical tunnel from chamber number $p_{i+1}$ to chamber number $i + 1$ with a score of $w_{i+1}$.</p></section>
+<section data-kind="output"><p>On a single line, your program should print the largest possible score of some mining assignment.</p></section>
+<section data-kind="constraint"><ul>
+<li>$2 ≤ N ≤ 5 × 10^5$</li>
+<li>$0 ≤ s_i, e_i ≤ 2000$, for all $1 ≤ i ≤ N$</li>
+<li>$1 ≤ p_i &lt; i$, for all $2 ≤ i ≤ N$</li>
+<li>$|w_i| ≤ 2000$, for all $2 ≤ i ≤ N$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+5 1 0 0 0
+100 1 1 2 4
+1 6
+1 1
+2 2
+2 -1
+</pre>
+<pre data-kind="sample-output">32
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>One possible solution is:</p>
+<ol>
+<li>1 → 2 → 4 with a score of 8</li>
+<li>1 → 2 → 4 with a score of 8</li>
+<li>1 → 2 with a score of 6</li>
+<li>1 → 2 → 5 with a score of 5</li>
+<li>1 → 2 → 5 with a score of 5</li>
+</ol></section>
+<section data-kind="source"><p>Olympiad &gt; International Autumn Tournament in Informatics &gt; 2021 &gt; Group A (Seniors) 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

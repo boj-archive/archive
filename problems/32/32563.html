@@ -1,0 +1,55 @@
+<article data-problem-id="32563" data-locale="en">
+<h1 data-kind="title">32563. Drone Control</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are designing a controller for an interesting aircraft called the <em>Single Copter</em>. It only has one propeller, but the outgoing air flow is further shaped by four <em>flaps</em> that control three Euler angles (pitch, roll and yaw) that help maintain the requested orientation of the craft. Each of these flaps can assume any angle requested by the flight controller, and the effects of the flaps being at certain angles should translate to exerting the requested forces on pitch, roll and yaw.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/32563/0fd02504-bed3-43d5-90e1-ddac7d08af7c"/></td>
+<td><img alt="" src="./assets/32563/4ac1eb49-95fc-40d7-b11c-b85f4a16a1d2"/></td>
+<td><img alt="" src="./assets/32563/de8ec987-4c93-488a-9c5d-a7c593e90722"/></td>
+</tr>
+<tr>
+<td>Pitch</td>
+<td>Roll</td>
+<td>Yaw</td>
+</tr>
+</tbody>
+</table>
+<p>Figure D.1: Pitch, roll and yaw on a <em>Single Copter</em></p>
+<p>Define the angles of the flaps to be $n$, $e$, $s$, and $w$ (for "north", "east", "south" and "west" respectively). The forces in the directions of pitch, roll and yaw are defined by the following equations:</p>
+<p>\begin{align*} p &amp;= e - w \\ r &amp;= n - s \\ y &amp;= n + e + s + w \end{align*}</p>
+<p>As there are four variables and three constraints, you decided that, from the perspective of aerodynamics, it makes sense to make the maximum of the flap angles as small as possible, that is, you additionally want to minimise $\max\{ |n|, |e|, |s|, |w| \}$.</p>
+<p>Find the best parameters to send to the <em>Single Copter</em> to achieve the desired pitch, yaw, and roll.</p></section>
+<section data-kind="input"><ul>
+<li>One line containing the number $q$, $1 \le q \le 10^4$, the number of requests to follow.</li>
+<li>$i$ further lines, each containing three real numbers $p_i$, $r_i$, $y_i$ ($-1 \le p_i, r_i, y_i \le +1$).</li>
+</ul></section>
+<section data-kind="output"><p>Output $q$ lines. In the $i$-th line, output the solution for the $i$-th request, four numbers $n_i$, $e_i$, $s_i$, $w_i$, separated by whitespace.</p>
+<p>Your answer will be considered correct if the resulting pitch, roll and yaw differ by at most $10^{-6}$ from the requested ones, and the maximum of the absolute values of flap outputs does not exceed the true value by more than $10^{-6}$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8
+0 0 0
+1 0 0
+0 1 0
+0 0 1
+1 1 0
+1 0 1
+0 1 1
+1 1 1
+</pre>
+<pre data-kind="sample-output">0.0 0.0 0.0 0.0
+0.0 0.5 0.0 -0.5
+0.5 0.0 -0.5 0.0
+0.25 0.25 0.25 0.25
+0.5 0.5 -0.5 -0.5
+0.5 0.5 0.5 -0.5
+0.5 0.5 -0.5 0.5
+0.75 0.75 -0.25 -0.25
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; The UK &amp; Ireland Programming Contest &gt; UKIEPC 2024 D번</p><ul><li>문제를 만든 사람: Maxim Buzdalov</li></ul></section>
+</article>

@@ -1,0 +1,36 @@
+<article data-problem-id="15433" data-locale="en">
+<h1 data-kind="title">15433. Umbral Decoding</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are planning a clever attack against a new encryption algorithm. To succeed, you need to find the key, which is a pair of integers (p, q). We can think of the key as a point on a two-dimensional integer lattice whose location is unknown. However, you know that (p, q) lies in the square spanned by the lattice points (0, 0) and (n, n) for a given n, i.e. 0 ≤ p, q ≤ n.</p>
+<p>Your attack has three stages:</p>
+<p>Identify safe points and their bounds.<br/>
+Eliminate as key candidates those points that lie in the “umbra” of any safe point.<br/>
+Test the remaining points to see which one is the key.</p>
+<p>Stage 1 has already been performed and you are given several safe points of the form (x, y, b) as input.</p>
+<p>In Stage 2 you eliminate a point (p, q) if it lies in the umbra of any safe point. Point (p, q) is in the umbra of safe point (x, y, b) if and only if</p>
+<p>|x − p|<sup>3</sup> + |y − q|<sup>3</sup> ≤ b.</p>
+<p>Your task in this problem is to count how many points will be left for testing in Stage 3 so that we have an estimate of the amount of work left to complete the attack.</p>
+<p><img alt="" src="./assets/15433/46a04f71-ebc7-4363-8c74-c2534cd23b25.png"/></p>
+<p>Figure M.1: Sample input safe points and umbra (red) and remaining points (blue).</p></section>
+<section data-kind="input"><p>Input begins with two integers n, k on a single line, separated by a space, with 2 ≤ n ≤ 100 000 000, and 0 ≤ k ≤ 100. Following that are k lines each containing three integers x, y, b separated by spaces, representing the safe points. The values of x and y are both in the range [0, n]. The bound b lies in the range [0, n].</p></section>
+<section data-kind="output"><p>Output the number of points (p, q), with 0 ≤ p, q ≤ n, that do not lie in the umbra of any safe point.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 1
+2 2 2
+</pre>
+<pre data-kind="sample-output">16
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">30 2
+20 20 30
+25 22 30
+</pre>
+<pre data-kind="sample-output">891
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; North America Qualification Contest &gt; ACM-ICPC North America Qualifier 2017 M번</p><ul><li>문제를 만든 사람: Robert Hochberg</li></ul></section>
+</article>

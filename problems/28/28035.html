@@ -1,0 +1,72 @@
+<article data-problem-id="28035" data-locale="en">
+<h1 data-kind="title">28035. Moo Language</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer John is interested in better interacting with his fellow cows, so he decided he will learn the moo language!</p>
+<p>Moo language is actually quite similar to English, but more minimalistic. There are only four types of words: nouns, transitive verbs, intransitive verbs, and conjunctions. Every two consecutive words must be separated by a space. There are also only two types of punctuation: periods and commas. When a period or comma appears after a word, it appears directly after the word, and is then followed by a space if another word appears next.</p>
+<p>A sentence needs to follow one of the following formats:</p>
+<ul>
+<li>Type 1: noun + intransitive verb.</li>
+<li>Type 2: noun + transitive verb + noun(s). Specifically, at least one noun must follow the transitive verb, and there must be a comma in front of every following noun besides the first following noun.</li>
+</ul>
+<p>Two sentences may be joined into a compound sentence if a conjunction is placed in between them. The resulting compound sentence cannot be further joined with other sentences or other compound sentences. Every sentence (or compound sentence, if two sentences are joined) must end with a period.</p>
+<p>Farmer John has a word bank of $N$ words, $C$ commas, and $P$ periods ($1 \leq P,C\le N \leq 10^3$). He may only use a word or punctuation mark as many times as it appears in the word bank. Help him output a sequence of sentences containing the maximum possible number of words.</p>
+<p>Each input file contains $T$ ($1\le T\le 100$) independent instances of this problem.</p></section>
+<section data-kind="input"><p>The first line contains $T$, the number of instances. Each instance is specified as follows:</p>
+<p>The first line consists of three integers, $N$, $C$, and $P$.</p>
+<p>The $N$ following lines will consist of two strings. The first string will be the word itself that FJ can use (a string of at least 1 and at most 10 lowercase letters), and the second string will be either one of the following: noun, transitive-verb, intransitive-verb, or conjunction, denoting the type of the word. It is possible the same word occurs more than once in FJ's word bank, but it will always have the same type each time it appears.</p></section>
+<section data-kind="output"><p>In the first line, output the maximum possible number of words.</p>
+<p>In the second line, output any sequence of sentences with the maximum possible number of words. Any valid sequence will be accepted.</p>
+<p><strong>The grader is sensitive to whitespace, so make sure not to output any extraneous spaces, particularly at the end of each line.</strong></p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 1 1
+bessie noun
+10 5 4
+bessie noun
+taught transitive-verb
+flew intransitive-verb
+elsie noun
+farmer noun
+john noun
+and conjunction
+and conjunction
+nhoj noun
+mooed intransitive-verb
+24 5 4
+but conjunction
+bessie noun
+taught transitive-verb
+flew intransitive-verb
+elsie noun
+farmer noun
+john noun
+and conjunction
+and conjunction
+nhoj noun
+mooed intransitive-verb
+bob noun
+impressed transitive-verb
+cow noun
+impressed transitive-verb
+leaped intransitive-verb
+elsie noun
+bella noun
+buttercup noun
+pushed transitive-verb
+mooed intransitive-verb
+envy noun
+john noun
+nhoj noun
+</pre>
+<pre data-kind="sample-output">0
+
+9
+nhoj mooed. farmer taught elsie, bessie and john flew.
+23
+nhoj mooed. nhoj impressed john, farmer, elsie, bessie and cow impressed bob. bella pushed elsie and buttercup flew. envy mooed but john leaped.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2022-2023 Season &gt; USACO 2023 US Open Contest &gt; Bronze 2번</p></section>
+</article>

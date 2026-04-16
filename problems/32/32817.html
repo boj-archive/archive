@@ -1,0 +1,84 @@
+<article data-problem-id="32817" data-locale="en">
+<h1 data-kind="title">32817. Smart Password Validation</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>People often make errors when entering passwords for one of their many accounts. This is becoming more of a problem with the rather lengthy passwords that many online portals require (the more characters in the password, the more chance there is of making a typing mistake). Practitioners of the "touch typing" technique are prone to make serious errors if one of their hands is not in the proper home row position when typing, since touch typists do not need to look at the keyboard as they type. This can cause all characters typed by a misplaced hand to be "one key off". E.g., on a QWERTY keyboard, "lion" might become "kuib" if the right hand is placed one key to the left of normal home position.</p>
+<p>The Frobozz Magic Security Company has decided to implement a new password validation algorithm that takes into account some common mistakes (but not all) made by folks when entering passwords on a QWERTY-style keyboard (see Figure M.1).</p>
+<p><img alt="" src="./assets/32817/103da325-904e-4ad3-b167-d5401497e2a1"/></p>
+<p>Figure M.1: QWERTY keyboard</p>
+<p>The effect of pressing CAPS LOCK is limited to alphabetic characters and toggles the effect of the shift key for those characters. In others words, when CAPS LOCK is not in effect, all letters are typed as lowercase unless one or both shift keys are pressed to produce an uppercase letter. The opposite behavior occurs when CAPS LOCK is on---uppercase is the default unless one or both shift keys are pressed, producing lowercase letters. The algorithm designers assume that the state of the CAPS LOCK key will not change in the middle of entering a password.</p>
+<p>Their algorithm looks for deviations from a correct sequence of keystrokes. For example, if the correct password is "<code>ALg*</code>", the correct sequence, using the keyboard above, is "SHIFT-A, SHIFT-L, G, SHIFT-8". If the user were to accidentally hit the CAPS LOCK key before entering the password, but then used the correct keystroke sequence, they would end up typing "<code>alG*</code>". Likewise, if a touch typist accidentally placed the fingers of the left hand one space to the right of the correct position, made no other errors, and attempted to follow the correct sequence (unaware of the shift in finger positions), they would type "<code>SLh*</code>". And if, in addition, they also accidentally activated the CAPS LOCK key before entering the password, they would type "<code>slH*</code>". Finally, a user might accidentally insert or delete a character. For example, the password "ALg*" might be mistyped as "AL*" or "ALLg*".</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Acronym</th>
+<th>Description</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left side off by one</td>
+<td>LS</td>
+<td>All characters on the left side of the keyboard are shifted right by one key. The left-shift key shifted right by one key is still the left-shift key.</td>
+<td><code>FlatHead</code> $\Rightarrow$ <code>GlsyHrsf</code></td>
+</tr>
+<tr>
+<td>Right side off by one</td>
+<td>RS</td>
+<td>All characters on the right side of the keyboard are shifted left by one key. The right-shift key shifted left by one key is still the right-shift key.</td>
+<td><code>FlatHead</code> $\Rightarrow$ <code>FkatGead</code></td>
+</tr>
+<tr>
+<td>Single extra character</td>
+<td>EC</td>
+<td>The entered password has an extra character</td>
+<td><code>Zorkmid</code> $\Rightarrow$ <code>Zorkmiid</code> (extra <code>i</code>)</td>
+</tr>
+<tr>
+<td>Single missing character</td>
+<td>MC</td>
+<td>The entered password is missing a character.</td>
+<td><code>FCD#3</code> $\Rightarrow$ <code>FCD3</code> (missing the <code>#</code>)</td>
+</tr>
+<tr>
+<td><strong>CAPS LOCK</strong> was in effect by mistake</td>
+<td>CL</td>
+<td>All lowercase letters appear as uppercase and all uppercase letters appear as lowercase</td>
+<td><code>WE do it!</code> $\Rightarrow$ <code>we DO IT!</code></td>
+</tr>
+</tbody>
+</table>
+<p>Figure M.2: Permitted Error Types</p>
+<p>The Frobozz Magic Security Company has decided to permit certain deviations, or combinations of deviations, from the correct sequence, as described in Figure M.2. At most one of the LS, RS, EC and MC errors is permitted, but any of these may occur in conjunction with a CL error.</p></section>
+<section data-kind="input"><p>There are multiple lines of input. The first line contains a string, $p$, which is the correct password ($2 \leq \textrm{length}(p) \leq 24$). The second line contains a single positive integer $n$ ($1 \leq n \leq 1\,000$), which is the number of lines that follow. Each of the following $n$ lines contains a single password to test, $t_i$ ($\textrm{length}(p)-1 \leq \textrm{length}(t_i) \leq \textrm{length}(p)+1$). The characters for all passwords come only from those that appear on the QWERTY keyboard picture above, as well as the lowercase letters.</p></section>
+<section data-kind="output"><p>Output consists of $n$ lines. For each $t_i$ the line should consist of the word <code>YES</code> if $t_i$ matches the password $p$ using Frobozz’s algorithm, <code>NO</code> if it does not.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">Password=`A:'
+9
+Password=`A:'
+pASSWORD=`a:'
+Psddeotf=1S:'
+oASSWIRD-`al;
+Password=`A:'x
+pASWORD=`a:'
+pASSWORD=`a:'X
+Osddeitf-1SL;
+Psdeotf=1S:'
+</pre>
+<pre data-kind="sample-output">YES
+YES
+YES
+YES
+YES
+YES
+YES
+NO
+NO
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; East Central North America Regional &gt; 2024 East Central NA Regional Contest M번</p><p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2024 Greater New York Regional Contest M번</p><p>ICPC &gt; Regionals &gt; North America &gt; Northeast North America Regional &gt; 2024 Northeast North America Regional Contest M번</p><ul><li>문제를 만든 사람: John Buck</li></ul></section>
+</article>

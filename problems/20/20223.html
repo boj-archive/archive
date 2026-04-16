@@ -1,0 +1,56 @@
+<article data-problem-id="20223" data-locale="en">
+<h1 data-kind="title">20223. Kangaroo Commotion</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="7" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Bushfires are threatening your habitat! Being a kangaroo, you must inform the other kangaroos in your troop as fast as possible and flee to a safe area.</p>
+<p>You are currently standing still, and you will jump to the other kangaroos' locations. You will visit the other kangaroos in a specific order so that all of them have sufficient time to escape. After visiting all other kangaroos you must continue jumping to the safe area, where you should come to a stop.</p>
+<p>With each jump you move a (possibly negative) integer distance north and/or east. Because of your limited muscle power, you are only able to accelerate or decelerate at most $1$ in each direction each jump. Formally, if jump $i$ moves you $v_{x,i}$ to the north and $v_{y, i}$ to the east, the next jump $i+1$ must satisfy $|v_{x, i+1} - v_{x, i}| \leq 1$ and $|v_{y, i+1} - v_{y, i}| \leq 1$.</p>
+<p>Find the minimal number of jumps needed to go from your current position to the safe area via all other kangaroos, without leaving the grid. It is very important to come to a full stop at the end, so the last jump must both start and end at the safe area.</p>
+<p>The first sample is shown in figure K.1.</p>
+<p><img alt="" src="./assets/20223/4289ab55-9ec3-409b-916f-813dd836d4ca"/></p>
+<p>Figure K.1: Visualisation of Sample 1 showing one possible way to get to the safe area using $9$ jumps.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>A line containing three integers $r$, $c$ ($1\leq r, c \leq 50$), the number of rows and columns of the grid, and $k$ ($1\leq k\leq 5$), the number of other kangaroos you need to warn.</li>
+<li>$r$ lines each consisting of $c$ characters. A "<code>.</code>" indicates an open space and a "<code>#</code>" indicates a bush where you can't jump. Your start position is indicated by a "<code>0</code>" and the characters "$1$" to $k$ indicate the positions of the other kangaroos you need to warn <em>in this order</em>. The position indicated by $k+1$ indicates the safe area where you should come to a stop.</li>
+</ul></section>
+<section data-kind="output"><p>If it is possible to reach the safe area, then output the minimal number of steps needed to reach the safe area. Otherwise, output "<code>impossible</code>".</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5 1
+0..2.
+.###.
+.....
+.....
+.#.#1
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 2 2
+03
+12
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">1 5 1
+.0#21
+</pre>
+<pre data-kind="sample-output">8
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3 4 1
+#0##
+#.#2
+1###
+</pre>
+<pre data-kind="sample-output">impossible
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2020 Preliminaries K번</p><ul><li>문제를 만든 사람: Abe Wits</li></ul></section>
+</article>

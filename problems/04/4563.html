@@ -1,0 +1,46 @@
+<article data-problem-id="4563" data-locale="ko">
+<h1 data-kind="title">4563. 리벤지 오브 피타고라스</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>피타고라스의 정리는 직각삼각형의 세 변의 관계를 나타내는 정리이다. 빗변의 길이를 C, 다른 두 변의 길이를 A, B라고 한다면 다음과 같은 식으로 쓸 수 있다.</p>
+<p>A<sup>2</sup> + B<sup>2</sup> = C<sup>2</sup></p>
+<p>세 변의 길이가 모두 자연수인 직각삼각형 중에 가장 유명한 삼각형은 아래와 같다.</p>
+<p><img alt="" src="./assets/4563/f6c2e626-86e6-45f8-b8a0-b21debb9c7bc.png"/></p>
+<p>A = 12인 경우에는 다음과 같이 두 개의 직사각형을 찾을 수 있다.</p>
+<p><img alt="" src="./assets/4563/730645c2-ce0d-4e42-9408-a3a248fb735a.png"/></p>
+<p>A가 주어졌을 때, 빗변의 길이 C가 자연수인 직각삼각형을 만드는 자연수 B (B &gt; A)는 몇 개가 있을까?</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스는 한 줄로 이루어져 있고, 자연수 A (2 ≤ A &lt; 2<sup>20</sup>)이 주어진다. 입력의 마지막 줄에는 0이 하나 주어진다.</p></section>
+<section data-kind="output"><p>입력으로 주어진 A에 대해서, 빗변의 길이가 자연수인 직각삼각형을 만드는 B(B&gt;A)의 개수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+12
+2
+1048574
+1048575
+0
+</pre>
+<pre data-kind="sample-output">1
+2
+0
+1
+175
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2012 Mid-Central Regional Programming Contest A번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Pythagoras's Revenge</h1>
+<section data-kind="description"><p>The famous Pythagorean theorem states that a right triangle, having side lengths A and B and hypotenuse length C, satisfies the formula</p>
+<p>A<sup>2</sup> + B<sup>2</sup> = C<sup>2</sup></p>
+<p>It is also well known that there exist some right triangles in which all three side lengths are integral, such as the classic: </p>
+<p><img alt="" src="./assets/4563/f6c2e626-86e6-45f8-b8a0-b21debb9c7bc.png"/></p>
+<p>Further examples, both having A=12, are the following: </p>
+<p><img alt="" src="./assets/4563/730645c2-ce0d-4e42-9408-a3a248fb735a.png"/></p>
+<p>The question of the day is, given a fixed integer value for A, how many distinct integers B &gt; A exist such that the hypotenuse length C is integral?</p></section>
+<section data-kind="input"><p>Each line contains a single integer A, such that 2 ≤ A &lt; 1048576 = 2<sup>20</sup>. The end of the input is designated by a line containing the value 0.</p></section>
+<section data-kind="output"><p>For each value of A, output the number of integers B &gt; A such that a right triangle having side lengths A and B has a hypotenuse with integral length.</p></section>
+<section data-kind="hint"><p>Our hint is that you need not consider any value for B that is greater than (A<sup>2</sup>-1)/2, because for any such right triangle, hypotenuse C satisfies B &lt; C &lt; B + 1, and thus cannot have integral length.</p>
+<p>Our warning is that for values of A ≈ 2<sup>20</sup>, there could be solutions with B ≈ 2<sup>39</sup>, and thus values of C<sup>2</sup> &gt; B<sup>2</sup> ≈ 2<sup>78</sup>.</p>
+<p>You can guarantee yourself 64-bit integer calculations by using the type long long in C++ or long in Java. But neither of those types will allow you to accurately calculate the value of C2 for such an extreme case. (Which is, after all, what makes this Pythagoras's revenge!)</p></section>
+</section>
+</article>

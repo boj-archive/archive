@@ -1,0 +1,38 @@
+<article data-problem-id="2254" data-locale="ko">
+<h1 data-kind="title">2254. 감옥 건설</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>소들의 반란이 있은 뒤, 이 소들은 포로로 잡은 인간들을 감시해야 했다. 소들은 (P<sub>x</sub>, P<sub>y</sub>)의 위치에 감옥을 짓고, 감옥 둘레에 가능한 한 여러 겹으로 담을 쌓아 포로들이 도망가기 힘들도록 하려 한다. 감옥은 하나의 점으로 표현된다.</p>
+<p>이러한 목적을 달성하기 위해, 소들은 감옥 주변에 N개의 담 기둥을 세웠다. 각각의 담은 감옥을 완전히 감싸야 하고, 담 안에 (부분적으로라도) 포함되는 담이 있다면 이러한 담도 완전히 감싸야 한다. 즉, 담벼락이 교차하거나 한 점에서 만나서는 안 된다. 감옥과 담 기둥 중 어느 세 점도 일직선상에 있지 않다.</p>
+<p>이러한 담 기둥들이 주어졌을 때, 겹치지 않는 최대의 중첩된 담의 겹 수를 구하는 프로그램을 작성하시오.</p>
+<p>담은 여러 개의 담벼락이 연결된, 닫힌 다각형을 의미하고, 각각의 담벼락의 두 끝 점은 담 기둥 이어야 한다. 이러한 담 사이에는 반드시 약간이라도 공간이 있어야 한다. 즉, 서로 다른 두 담이 하나의 담벼락이나 담 기둥을 공유해서는 안 된다.</p></section>
+<section data-kind="input"><p>첫째 줄에 N(1 ≤ N ≤ 1,000), P<sub>x</sub>, P<sub>y</sub> (-100,000 ≤ P<sub>x</sub>, P<sub>y</sub> ≤ 100,000)이 주어진다. 다음 N개의 줄에는 차례로 담 기둥의 좌표가 주어진다. 각각의 좌표는 절댓값이 100,000을 넘지 않는 정수이다.</p></section>
+<section data-kind="output"><p>첫째 줄에 최대 겹 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 -1 0
+2 2
+2 -2
+-2 2
+-2 -2
+0 10
+8 0
+-12 1
+1 -5
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2002-2003 Season &gt; USACO January 2003 Contest &gt; Green 3번</p><ul><li>잘못된 조건을 찾은 사람: cake_monotone, dotorya</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Captives of War</h1>
+<section data-kind="description"><p>After the Bovine Uprising of 2002, the cows must keep watch over the large number of human prisoners they captured.</p>
+<p>They have a prison at coordinate (Px, Py) (where -100,000 &lt;= Px &lt;= 100,000 and -100,000 &lt;= Py &lt;= 100,000) and they want to construct as many layers of fences as possible around the prison to make escape as difficult as possible. It is unfortunate that, for this problem, the prison is modeled as a single point.</p>
+<p>In order to accomplish this, they have placed N (3 &lt;= N &lt;= 1000) fence posts in the vicinity of the prison.  Each fence completely surrounds the prison and all fences inside it (i.e., no fence crossing). Among the set of all fence post locations and the prison location, no three points are collinear.  Given the locations of these fence posts, you must compute the maximum number of layers of non-intersecting nested fences the cows can construct around the prison by placing straight fence rails between the fence posts they have constructed.  A guard must be able to patrol between each pair of nested fences (and between the inner fence and the prison), so leave at least a small amount of space in the nestings (i.e., don't share a vertex between two nested fences).</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: Three space-separated integers: N, Px, and Py.</li>
+<li>Lines 2..N+1: Two space-separated integers, Xi and Yi (-100000 &lt;= Xi, Yi &lt;= 100000) specifying the coordinates of a fence post.</li>
+</ul></section>
+<section data-kind="output"><p>A single line with a single integer that is the maximum number of layers of fences.</p></section>
+</section>
+</article>

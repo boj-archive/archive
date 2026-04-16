@@ -1,0 +1,87 @@
+<article data-problem-id="10048" data-locale="ja">
+<h1 data-kind="title">10048. フクロモモンガ (Sugar Glider)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>フクロモモンガの JOI 君が住んでいる森にはユーカリの木が N 本生えており，それらの木には 1 から Nの番号がついている．木 i の高さは Hi メートルである．</p>
+<p>JOI 君が相互に直接飛び移ることのできる木の組が M 組あり，各組の木の間を飛び移るためにかかる時間が定まっている．JOI 君が木の間を飛び移っている間は，地面からの高さが 1 秒あたり 1 メートル下がる．すなわち，JOI 君の現在の地面からの高さが h メートル，木の間を飛び移るためにかかる時間が t 秒であるとき，飛び移った後の地面からの高さは h − t メートルとなる．ただし，h − t が 0 よりも小さくなる場合や行き先の木の高さよりも大きくなる場合は飛び移ることができない．</p>
+<p>さらに，JOI 君は木の側面を上下に移動することによって，地面からの高さを 0 メートルから今いる木の高さの範囲で増減させることができる．JOI 君が地面からの高さを 1 メートル増加または減少させるためには 1 秒の時間がかかる．</p>
+<p>JOI 君は，木 1 の高さ X メートルの位置から木 N の頂上 (高さ H<sub>N</sub> メートルの位置) に行こうとしており，そのためにかかる時間の最小値を知りたい．</p>
+<p>各木の高さと，JOI 君が直接飛び移ることができる木の組の情報と，最初 JOI 君がいる場所の高さが与えられる．木 N の頂上に行くためにかかる時間の最小値を求めるプログラムを作成せよ.</p></section>
+<section data-kind="input"><p>標準入力から以下のデータを読み込め．</p>
+<ul>
+<li>1 行目には，整数 N, M, X が空白を区切りとして書かれている．これは，木の本数が N 本，移動できる木の組が M 組あり，最初 JOI 君が木 1 の高さ X メートルの位置にいることを表す．</li>
+<li>続く N 行のうちの i 行目 (1 ≤ i ≤ N) には，整数 H<sub>i</sub> が書かれている．これは，木 i の高さが H<sub>i</sub> メートルであることを表す．</li>
+<li>続く M 行のうちの j 行目 (1 ≤ j ≤ M) には，整数 A<sub>j</sub>, B<sub>j</sub>, T<sub>j</sub> (1 ≤ A<sub>j</sub> ≤ N, 1 ≤ B<sub>j</sub> ≤ N, A<sub>j</sub> ≠ B<sub>j</sub>) が空白を区切りとして書かれている．これは，木 A<sub>j</sub> と木 B<sub>j</sub> の間を相互に T<sub>j</sub> 秒で飛び移ることができることを表している．また，1 ≤ j &lt; k ≤ M ならば，(A<sub>j</sub>, B<sub>j</sub>) ≠ (A<sub>k</sub>, B<sub>k</sub>) および (A<sub>j</sub>, B<sub>j</sub>) ≠ (B<sub>k</sub>, A<sub>k</sub>) を満たす．</li>
+</ul></section>
+<section data-kind="output"><p>標準出力に，木 1 の高さ X メートルの位置から木 N の頂上に行くためにかかる時間の最小値を秒単位で表す整数を 1 行で出力せよ．ただし，そのような方法がない場合は代わりに −1 を出力せよ．</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≤ N ≤ 100 000．</li>
+<li>1 ≤ M ≤ 300 000．</li>
+<li>1 ≤ H<sub>i</sub> ≤ 1 000 000 000 (1 ≤ i ≤ N)．</li>
+<li>1 ≤ T<sub>j</sub> ≤ 1 000 000 000 (1 ≤ j ≤ M)．</li>
+<li>0 ≤ X ≤ H<sub>1</sub>．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 5 0
+50
+100
+25
+30
+10
+1 2 10
+2 5 50
+2 4 20
+4 3 1
+5 4 20
+</pre>
+<pre data-kind="sample-output">110
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 1 0
+1
+1
+1 2 100
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4 3 30
+50
+10
+20
+50
+1 2 10
+2 3 10
+3 4 10
+</pre>
+<pre data-kind="sample-output">100
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>서브태스크 1 (25점)</h3>
+<ul>
+<li>N ≤ 1 000．</li>
+<li>M ≤ 3 000．</li>
+<li>H<sub>i</sub> ≤ 100 (1 ≤ i ≤ N)．</li>
+<li>T<sub>j</sub> ≤ 100 (1 ≤ j ≤ M)．</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>서브태스크 2 (25점)</h3>
+<ul>
+<li>X = 0．</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>서브태스크 3 (50점)</h3>
+<p>追加の制限はない．</p>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2013/2014 4번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

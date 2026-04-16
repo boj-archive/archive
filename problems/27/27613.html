@@ -1,0 +1,35 @@
+<article data-problem-id="27613" data-locale="en">
+<h1 data-kind="title">27613. Hilbert's Hedge Maze</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>David has elaborate hedge mazes in his garden. For each of his mazes of different sizes, he wonders how long it would take to walk between any pair of locations in and around that maze. A hedge maze of order $n\geq 1$ is constructed according to very specific instructions:</p>
+<ol>
+<li>Start with $S=A$.</li>
+<li>Repeat $n$ times:
+	<ol>
+<li>Create a new string $T$ by replacing each $A$ in $S$ with $LBFRAFARFBL$ and each $B$ with $RAFLBFBLFAR$.</li>
+<li>Set $S=T$.</li>
+</ol>
+</li>
+<li>Remove all $A$'s and all $B$'s from $S$.</li>
+</ol>
+<p>The resulting string gives the instructions for constructing the hedge maze. In the unbounded plane start at coordinates $(0,0)$, facing towards $(1,0)$ and for every $F$ move forward one unit, for every $R$ turn right $90$ degrees, and for every $L$ turn left $90$ degrees.</p>
+<p>After constructing the maze, identify position $(x,y)$ with the unit square cell bounded by coordinates $(x,y),(x+1,y),(x,y+1),(x+1,y+1)$. We can move directly between two positions $(x_1,y_1)$, $(x_2,y_2)$ if and only if either $|x_1-x_2|=1$ or $|y_1-y_2|=1$, but not both, and there is no hedge between these cells. The distance between these two positions is $1$.</p>
+<p>Given a number $n$ and a pair of positions, find the shortest distance between these positions.</p></section>
+<section data-kind="input"><p>Input starts with a positive integer $k$ $(1\leq k\leq 100)$, denoting the number of test cases. Each of the next $k$ lines consists of $5$ integers $n$, $x_1$, $y_1$, $x_2$, $y_2$, satisfying $1\leq n\leq 50$, and $-2^{52}\leq x_1,y_1,x_2,y_2\leq 2^{52}$. There is no interaction between the test cases. Each specifies a single hedge maze situated alone in the unbounded plane.</p></section>
+<section data-kind="output"><p>Output $k$ lines with one integer on each line, corresponding to the shortest distance between the two positions in each of the $k$ test cases.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3 5 3 4 0
+2 4 3 0 2
+</pre>
+<pre data-kind="sample-output">16
+11
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/27613/ff06cb01-ecab-430f-b564-7d7d8cba96b4"/></p>
+<p>The shortest path from the first case in the sample input.</p></section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; East Central North America Regional &gt; 2022-2023 East Central Regional Contest E번</p></section>
+</article>

@@ -1,0 +1,75 @@
+<article data-problem-id="10340" data-locale="en">
+<h1 data-kind="title">10340. L∞ Jumps</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Given two points (p, q) and (p′, q′) in the XY-plane, the L<sub>∞</sub> distance between them is defined as max(|p − p′|, |q − q′|). In this problem, you are given four integers n, d, s, t. Suppose that you are initially standing at point (0, 0) and you need to move to point (s, t). For this purpose, you perform jumps exactly n times. In each jump, you must move exactly d in the L<sub>∞</sub> distance measure. In addition, the point you reach by a jump must be a lattice point in the XY-plane. That is, when you are standing at point (p, q), you can move to a new point (p′, q′) by a single jump if p′ and q′ are integers and max(|p − p′|, |q − q′|) = d holds.</p>
+<p>Note that you cannot stop jumping even if you reach the destination point (s, t) before you perform the jumps n times.</p>
+<p>To make the problem more e interesting, suppose that some cost occurs for each jump. You are given 2n additional integers x<sub>1</sub>, y<sub>1</sub>, x<sub>2</sub>, y<sub>2</sub>, ... , x<sub>n</sub>, y<sub>n</sub> such that max(|x<sub>i</sub>|, |y<sub>i</sub>|) = d holds for each 1 ≤ i ≤ n. The cost of the i-th (1-indexed) jump is defined as follows: Let (p, q) be a point at which you are standing before the i-th jump. Consider a set of lattice points that you can jump to. Note that this set consists of all the lattice points on the edge of a certain square. We assign integer 1 to point (p + x<sub>i</sub> , q + y<sub>i</sub>). Then, we assign integers 2, 3, ... , 8d to the remaining points in the set in the counter-clockwise order. (Here, assume that the right direction is positive in the x-axis and the upper direction is positive in the y-axis.) These integers represent the costs when you perform a jump to these points.</p>
+<p>For example, Figure K.1 illustrates the points reachable by your i-th jump when d = 2 and you are at (3, 1). The numbers represent the costs for x<sub>i</sub> = −1 and y<sub>i</sub> = −2.</p>
+<p>Compute and output the minimum required sum of the costs for the objective.</p>
+<p><img alt="" src="./assets/10340/6f292d4e-84e2-4194-a22c-7d48ebb17172.png"/></p>
+<p>Figure K.1. Reachable points and their costs</p></section>
+<section data-kind="input"><p>The input consists of a single test case.</p>
+<pre>
+n d s t
+x<sub>1</sub> y<sub>1</sub>
+x<sub>2</sub> y<sub>2</sub>
+.
+.
+.
+x<sub>n</sub> y<sub>n</sub></pre>
+<p>The first line contains four integers. n (1 ≤ n ≤ 40) is the number of jumps to perform. d (1 ≤ d ≤ 10<sup>10</sup>) is the L<sub>∞</sub> distance which you must move by a single jump. s and t (|s|, |t| ≤ nd) are the x and y coordinates of the destination point. It is guaranteed that there is at least one way to reach the destination point by performing n jumps.</p>
+<p>Each of the following n lines contains two integers, x<sub>i</sub> and y<sub>i</sub> with max(|x<sub>i</sub>|, |y<sub>i</sub>|) = d.</p></section>
+<section data-kind="output"><p>Output the minimum required cost to reach the destination point.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2 4 0
+2 2
+-2 -2
+-2 2
+</pre>
+<pre data-kind="sample-output">15
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">4 1 2 -2
+1 -1
+1 0
+1 1
+-1 0
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 5 0 2
+5 2
+-5 2
+5 0
+-3 5
+-5 4
+5 5
+</pre>
+<pre data-kind="sample-output">24
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">5 91 -218 -351
+91 91
+91 91
+91 91
+91 91
+91 91
+</pre>
+<pre data-kind="sample-output">1958
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">1 10000000000 -10000000000 -2527532346
+8198855077 10000000000
+</pre>
+<pre data-kind="sample-output">30726387424
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2014 in Tokyo K번</p></section>
+</article>

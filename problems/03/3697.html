@@ -1,0 +1,42 @@
+<article data-problem-id="3697" data-locale="ko">
+<h1 data-kind="title">3697. 정상</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 큰 지도를 만드는 회사에서 일하고 있다. 상근이가 맡은 일은 풍경에서 산의 정상을 찾는 일이다. 정상을 찾는 일은 매우 어렵다. 다음과 같은 예제를 이용해서 입력 예제로 주어진 풍경에서 정상을 찾는 방법을 알아보자.</p>
+<p>입력으로 주어진 예제에서 높이가 3보다 높은 곳은 없기 때문에 높이가 3인 곳은 정상이다. 높이가 3인 정상의 왼쪽에는 높이가 2인 점이 있지만, 이 곳은 정상이 아니다. 그 이유는 땅 (높이 0)으로 내려가지 않고 다시 높이가 3인 곳으로 올라갈 수 있기 때문이다. 높이 3 정상의 오른쪽에 있는 높이가 2인 곳은 정상이다. 그 이유는 높이가 3인 곳으로 올라가기 위해서 높이가 0으로 내려갔다가 다시 올라가야 하기 때문이다.</p>
+<p>위의 예를 응용해서 상근이는 d-정상이라는 개념을 도입했다. 높이가 h인 어떤 점이 d-정상이 되려면, 그 점에서 출발해서 높이가 h-d보다 작거나 같은 곳을 방문하지 않고 더 높은 곳을 갈 수 없어야 한다.</p>
+<p>각 점의 높이가 주어졌을 때, d-정상의 수를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수가 주어지며, 테스트 케이스의 수는 100개를 넘지 않는다. 각 테스트 케이스의 첫째 줄에 지도의 크기 n, m와 d가 주어진다. (1 ≤ n, m ≤ 500, 1 ≤ d ≤ 1,000,000,000) 다음 n개 줄에는 (x, y)의 높이 h가 주어진다. (0 ≤ h ≤ 1,000,000,000)</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 d-정상의 수를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+6 10 2
+0 0 0 0 0 0 0 0 0 0
+0 1 2 1 1 1 1 0 1 0
+0 2 1 2 1 3 1 0 0 0
+0 1 2 1 3 3 1 1 0 0
+0 2 1 2 1 1 1 0 2 0
+0 0 0 0 0 0 0 0 0 0
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2007 G번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: adh0463, qwerty08</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Summits</h1>
+<section data-kind="description"><p>You recently started working for the largest map drawing company in the Netherlands. Part of your job is to determine what the summits in a particular landscape are. Unfortunately, it is not so easy to determine which points are summits and which are not, because we do not want to call a small hump a summit. For example look at the landscape given by the sample input.</p>
+<p>We call the points of height 3 summits, since there are no higher points. But although the points of height 2, which are to the left of the summit of height 3, are all higher than or equal to their immediate neighbours, we do not want to call them summits, because we can reach a higher point from them without going to low (the summits of height 3). In contrast, we do want to call the area of height 2 on the right a summit, since if we would want to walk to the summit of height 3, we ﬁrst have to descend to a point with height 0.</p>
+<p>After the above example, we introduce the concept of a d-summit. A point, with height h, is a d-summit if and only if it is impossible to reach a higher point without going through an area with height smaller than or equal to h − d.</p>
+<p>The problem is, given a rectangular grid of integer heights and an integer d, to ﬁnd the number of d-summits.</p></section>
+<section data-kind="input"><p>On the ﬁrst line one positive number: the number of testcases, at most 100. After that per testcase:</p>
+<ul>
+<li>One line with three integers 1 ≤ h ≤ 500, 1 ≤ w ≤ 500 and 1 ≤ d ≤ 1 000 000 000. h and w are the dimensions of the map. d is as deﬁned in the text.</li>
+<li>h lines with w integers, where the xth integer on the yth line denotes the height 0 ≤ h ≤ 1 000 000 000 of the point (x, y).</li>
+</ul></section>
+<section data-kind="output"><p>Per testcase:</p>
+<ul>
+<li>One line with the number of summits.</li>
+</ul></section>
+</section>
+</article>

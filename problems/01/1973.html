@@ -1,0 +1,43 @@
+<article data-problem-id="1973" data-locale="ko">
+<h1 data-kind="title">1973. 버스 노선</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>당신이 한 버스 정거장에 아침 9시에 도착했다. 그리고 9시부터 9시 59분까지 그 곳에 있었다. 그 동안 노선이 다른 여러 버스들이 이 정거장에 섰는데, 당신은 그 버스들이 도착하는 시각을 주의 깊게 관찰하였다.</p>
+<p>노선이 같은 버스는 9시 정각부터 9분까지 같은 시간 간격으로 규칙성 있게 도착한다. 버스를 관찰한 시간은 0부터 59분까지이다. 각 노선을 달리는 버스는 그 동안 적어도 두 번은 정거장에 서며, 시간은 정수 시간만을 계산한다. (최소 단위는 1분)</p>
+<p>노선이 다르더라도 어떤 버스 노선의 시간 스케줄은 최초 도착 시간이나 시간 간격 중 하나 이상이 다른 노선의 스케줄과 일치할 수 있다. 그런 이유로, 같은 시각에 노선이 다른 버스가 두 대 이상 도착하면 그 시각은 온 버스 수만큼 중복 기록한다. 즉, 만약 최초 도착 시간과 오는 간격이 완전히 같은 두 노선이 있더라도 그 노선을 다니는 버스들이 온 시각은 구분되어 따로 입력 파일에 기록된다는 뜻이다.</p>
+<p>버스가 도착한 시간 기록을 입력 받아서 이 간격대로 있을 수 있는 서로 다른 버스 노선들을 구해 이들의 시간 스케줄을 출력하는 프로그램을 작성하라. 그리고 찾아낸 버스 노선마다 그 노선의 첫 도착 시간과 다음 간격을 출력하라. 그러한 경우가 많다면, 버스 노선의 수가 가장 적은 경우를 찾아야 한다. (버스의 수는 25를 넘지 않는다)</p></section>
+<section data-kind="input"><p>첫째 줄에 버스가 선 횟수 n(2 ≤ n ≤ 300)이 주어진다. 다음 줄에는 버스가 온 시각 n개가 주어진다. 각각의 시각은 정수라 가정하자. 시각은 분 단위만 기록하며, 0이상 59이하의 값을 갖는다. 입력의 중간에는 공백 대신 엔터가 주어질 수도 있다.</p></section>
+<section data-kind="output"><p>첫째 줄에 버스 노선의 최소 개수 X를 출력한다. 다음 X개의 줄에는 각 노선의 첫 도착 시각과 간격을 출력한다. 최적해가 여러 개인 경우에는 임의의 하나만 출력하면 되며, 출력 순서는 상관이 없다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">17
+0 3 5 13 13 15
+21 26 27 29
+37 39 39 45 51 52 53</pre>
+<pre data-kind="sample-output">3
+0 13
+3 12
+5 8</pre>
+</div>
+</section>
+<section data-kind="hint"><pre>
+0 13    ← 0 . . 13  .  . 26  .  .  . 39  .  . 52  . (5번)
+3 12    ← . 3 .  . 15  .  . 27  .  . 39  . 51  .  . (5번)
+5 8     ← . . 5 13  . 21  .  . 29 37  . 45  .  . 53 (7번)</pre></section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 1994 &gt; Day 2 5번</p><ul><li>잘못된 조건을 찾은 사람: cscandkswon</li><li>빠진 조건을 찾은 사람: codingbug</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">The Buses</h1>
+<section data-kind="description"><p>A man arrives at a bus stop at 12:00. He remains there during 12:00-12:59. The bus stop is used by a number of bus routes. The man notes the times of arriving buses. The times when buses arrive are given.</p>
+<ul>
+<li>Buses on the same route arrive at regular intervals from 12:00 to 12:59 throughout the entire hour.</li>
+<li>Times are given in whole minutes from 0 to 59.</li>
+<li>Each bus route stops at least 2 times.</li>
+<li>The number of bus routes in the test examples will be &lt;=17.</li>
+<li>Buses from different routes may arrive at the same time.</li>
+<li>Several bus routes can have the same time of first arrival and/or time interval. If two bus routes have the same starting time and interval, they are distinct and are both to be presented.</li>
+</ul>
+<p>Find the schedule with the fewest number of bus routes that must stop at the bus stop to satisfy the input data. For each bus route, output the starting time and the interval.</p></section>
+<section data-kind="input"><p>The input contains a number n (n&lt;=300) telling how many arriving buses have been noted, followed by the arrival times in ascending order.</p>
+<p> </p></section>
+<section data-kind="output"><p>Write a table to the output with one line for each bus route. Each line in the file gives the time of arrival for the first bus and the time interval in minutes. The order of the bus routes does not matter. If there are several solutions, only one is required.</p></section>
+</section>
+</article>

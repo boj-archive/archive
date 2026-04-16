@@ -1,0 +1,53 @@
+<article data-problem-id="18396" data-locale="en">
+<h1 data-kind="title">18396. BNKQ</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The Xyz Bank in Afghanistan is having trouble with their customer. Around the end of each month when government employees' salaries are deposited into their accounts, too many will come to withdraw money from their accounts. The bank has a problem with managing the counter queues. They want their customers to stay less time waiting in the queue. Write a program and help the bank with their problem.</p>
+<p>Note:</p>
+<ul>
+<li>All counters work at the same speed.</li>
+<li>There is no delay other than the time gap between arrival of customers.</li>
+</ul></section>
+<section data-kind="input"><p>The first line contains the number of test cases (T): 0 &lt; T &lt; 100</p>
+<ul>
+<li>The next line contains the number of counters (C), and number of customers for the current test case (N) separated with space from each other: 0 &lt; C &lt; 10, 0 &lt; N &lt; 1000</li>
+<li>Each next N lines contains a number (D) which is the number of minutes that current customer arrives into the bank after the previous one, separated with a whitespace from (W) which is an approximate number of minutes that will take to process that customer: 0 &lt;= D &lt; 30, 0 &lt; W &lt; 20</li>
+</ul></section>
+<section data-kind="output"><p>For each test case, print the approximate number of minutes that it will take to process all customers.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+2 5
+0 1
+0 2
+0 3
+2 4
+1 5
+</pre>
+<pre data-kind="sample-output">9
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>There is only one test case, which has 2 counters and 5 customers. Each customer has an approximate estimation about how long it will take to process her/his request. If we enqueue all of them into the counters, we will have the following order:</p>
+<p><img alt="" src="./assets/18396/06d11ec0-5170-4875-9696-c482500dba09"/></p>
+<ul>
+<li>[min1] =&gt; 1,2,3 arrives
+	<ul>
+<li>1 =&gt; 1st counter</li>
+<li>2 =&gt; 2nd counter</li>
+<li>3 =&gt; waits 1 min in 1st counter</li>
+</ul>
+</li>
+<li>[min3] =&gt; 4 arrives (2 mins after 3)
+	<ul>
+<li>4 =&gt; 2nd counter</li>
+</ul>
+</li>
+<li>[min4] =&gt; 5 arrives (1 min after 4)
+	<ul>
+<li>5 =&gt; waits 1 min in 1st counter</li>
+</ul>
+</li>
+</ul>
+<p>Each time a customer arrives s/he is added to the smallest queue. It will take 9 minutes to process all customers (from the first moment the first customer arrives, until the last one is processed).</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; Afghanistan &gt; ICPC Asia Kabul Regional Contest 2019 5번</p></section>
+</article>

@@ -1,0 +1,87 @@
+<article data-problem-id="32895" data-locale="en">
+<h1 data-kind="title">32895. Glued Grid</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A sliding puzzle consists of square tiles on a rectangular grid. Exactly one of the grid positions is empty, so that you can move the tile above, below, to its left, or to its right into the empty square and back.</p>
+<p>Each tile is labelled with a unique number, as shown in Figure G.1. To solve a sliding puzzle, you need to find a sequence of moves that puts the tile numbers in ascending order, from left to right and top to bottom, such that the empty square ends up at the bottom right position in the grid, as shown in Figure G.2. Such a sequence of moves does not exist for all sliding puzzles.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/32895/5d730000-9c8d-4ffd-a8d6-c145241b763b"/></td>
+<td><img alt="" src="./assets/32895/e1ef8e51-8eec-4a16-ad86-9e6a2c97b28a"/></td>
+<td><img alt="" src="./assets/32895/07dec665-ef4c-4634-a303-3de55ac6e247"/></td>
+</tr>
+<tr>
+<td>Figure G.1: Example of a 3-by-4 sliding puzzle, corresponding to Sample Input 1.</td>
+<td>Figure G.2: The sliding puzzle of Figure G.1 after solving.</td>
+<td>Figure G.3: Example of a sliding puzzle with glued tiles, covered in green goo. This example is possible to solve, corresponding to Sample Input 3.</td>
+</tr>
+</tbody>
+</table>
+<p>While cleaning out your garage, you grapple with the garage goblins over a glowing box full of goodies. They offer a gamble: the box is yours if you can solve all their sliding puzzles. You accept to give it a go, only to find out that the garage goblins have glued some tiles in place! The glued tiles no longer move, as shown in Figure G.3.</p>
+<p>However, all sliding puzzles share the following properties:</p>
+<ul>
+<li>The empty square is at the bottom right position.</li>
+<li>Every glued tile is in its correct position.</li>
+<li>For each tile that can move, there is a sequence of moves that leaves the empty square in its position instead.</li>
+<li>From any glued tile, there is a path to the border of the sliding puzzle across glued tiles only, when stepping to the tile above, below, to the left, or to the right at each step. That is, no glued tiles are encircled by tiles that can move.</li>
+</ul>
+<p>Determine whether it is possible to solve a given sliding puzzle.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with two integers $h$ and $w$ ($1 \le h,w \le 500$), the height and width of the sliding puzzle's grid.</li>
+<li>$h$ lines with $w$ characters, each character being either '<code>.</code>' or '<code>#</code>'. The bottom right character, at the position of the empty square,</li>
+<li>is '<code>.</code>'. Otherwise, '<code>.</code>' denotes a tile that can move, and '<code>#</code>' denotes a glued tile.</li>
+<li>$h$ lines with $w$ integers $a_{i,j}$ ($1 \le i \le h$, $1 \le j \le w$, $0 \le a_{i,j} \le h \cdot w - 1$). The bottom right integer is $a_{h,w} = 0$, representing the empty square. Otherwise, $a_{i,j}$ is the label on the tile at position $(i,j)$.</li>
+</ul>
+<p>The set of all $a_{i,j}$ ($1 \le i \le h, 1 \le j \le w$) contains each of the numbers $0, 1, \dots, h \cdot w - 1$ once.</p></section>
+<section data-kind="output"><p>Output <code>possible</code> if the sliding puzzle can be solved, or <code>impossible</code> if not.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 4
+....
+....
+....
+10 8 2 3
+6 7 5 9
+11 1 4 0
+</pre>
+<pre data-kind="sample-output">possible
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 4
+....
+....
+2 1 3 4
+5 6 7 0
+</pre>
+<pre data-kind="sample-output">impossible
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 4
+..#.
+....
+#...
+5 1 3 4
+2 6 7 8
+9 10 11 0
+</pre>
+<pre data-kind="sample-output">possible
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3 4
+..#.
+....
+#...
+7 1 3 4
+5 6 2 8
+9 10 11 0
+</pre>
+<pre data-kind="sample-output">impossible
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2024 G번</p></section>
+</article>

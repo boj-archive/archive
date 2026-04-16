@@ -1,0 +1,155 @@
+<article data-problem-id="4633" data-locale="en">
+<h1 data-kind="title">4633. Permutation Code</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>As the owner of a computer forensics company, you have just been given the following note by a new client:</p>
+<p>I, Albert Charles Montgomery, have just discovered the most amazing cypher for encrypting messages. Let me tell you about it. </p>
+<p>To begin, you will need to decide on a set of symbols, call it S, perhaps with the letters RATE. The size of this set must be a power of 2 and the order of the symbols in S is important. You must note that R is at position 0, A at 1, T at 2, and E at 3. You will also need one permutation P of all those symbols, say TEAR. Finally you will need an integer, call it x. Together, these make up the key. Given a key, you are now ready to convert a plaintext message M of length n (M[0], M[1]... M[n-1]), that has some but not necessarily all of the symbols in S, into a cyphertext string C, also of length n (C[0], C[1],...C[n-1]), that has some but not necessarily all of the symbols in S. <br/>
+The encrypting algorithm computes C as follows:</p>
+<ol>
+<li>Calculate an integer d as the remainder after dividing the integer part of (n<sup>1.5</sup> + x) by n. This can be expressed more succinctly as d = (int)(n<sup>1.5</sup> + x) % n, where "%" is the remainder operator.</li>
+<li>Set C[d] to be the symbol in S whose position is the same as the position of M[d] in P.</li>
+<li>For each j ≠ d in 0..n-1, set C[j] to be the symbol in S whose position is the value obtained by xor-ing the position of M[j] in P with the position of M[(j+1) % n] in S. Note that the bitwise xor operator is "^" in C, C++, and Java.</li>
+</ol>
+<p>For example, consider this scenario where S=RATE, P=TEAR, x=102, M=TEETER, and n=6. To compute d, first calculate 61.5 + 102 = 116.696938, then take the remainder after dividing by 6. So d = 116 % 6 = 2. The following table shows the steps in filling in the cyphertext C. Note that the order of the steps is not important.</p>
+<table>
+<tbody>
+<tr>
+<td> </td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td> </td>
+</tr>
+<tr>
+<td><em>S</em> =</td>
+<td>R</td>
+<td>A</td>
+<td>T</td>
+<td>E</td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td><em>P</em> =</td>
+<td>T</td>
+<td>E</td>
+<td>A</td>
+<td>R</td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td><em>M</em> =</td>
+<td>T</td>
+<td>E</td>
+<td>E</td>
+<td>T</td>
+<td>E</td>
+<td>R</td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td><em>C</em> =</td>
+<td>E</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td><em>M</em>[0] is <span>T</span>, <span>T</span> is at <em>P</em>[0]. <em>M</em>[1] is <span>E</span>, <span>E</span> is at <em>S</em>[3]. <em>C</em>[0] = <em>S</em>[0 xor 3] = <em>S</em>[3]</td>
+</tr>
+<tr>
+<td> </td>
+<td>E</td>
+<td>T</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td><em>M</em>[1] is <span>E</span>, <span>E</span> is at <em>P</em>[1]. <em>M</em>[2] is <span>E</span>, <span>E</span> is at <em>S</em>[3]. <em>C</em>[1] = <em>S</em>[1 xor 3] = <em>S</em>[2]</td>
+</tr>
+<tr>
+<td> </td>
+<td>E</td>
+<td>T</td>
+<td>A</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td><em>2 is d. M</em>[2] is <span>E</span>, <span>E</span> is at <em>P</em>[1], so <em>C</em>[2] =  <em>S</em>[1]</td>
+</tr>
+<tr>
+<td> </td>
+<td>E</td>
+<td>T</td>
+<td>A</td>
+<td>E</td>
+<td> </td>
+<td> </td>
+<td><em>M</em>[3] is <span>T</span>, <span>T</span> is at <em>P</em>[0]. <em>M</em>[4] is <span>E</span>, <span>E</span> is at <em>S</em>[3]. <em>C</em>[3] = <em>S</em>[0 xor 3] = <em>S</em>[3]</td>
+</tr>
+<tr>
+<td> </td>
+<td>E</td>
+<td>T</td>
+<td>A</td>
+<td>E</td>
+<td>A</td>
+<td> </td>
+<td><em>M</em>[4] is <span>E</span>, <span>E</span> is at <em>P</em>[1]. <em>M</em>[5] is <span>R</span>, <span>R</span> is at <em>S</em>[0]. <em>C</em>[4] = <em>S</em>[1 xor 0] = <em>S</em>[1]</td>
+</tr>
+<tr>
+<td> </td>
+<td>E</td>
+<td>T</td>
+<td>A</td>
+<td>E</td>
+<td>A</td>
+<td>A</td>
+<td><em>M</em>[5] is <span>R</span>, <span>R</span> is at <em>P</em>[3]. <em>M</em>[0] is <span>T</span>, <span>T</span> is at <em>S</em>[2]. <em>C</em>[5] = <em>S</em>[3 xor 2] = <em>S</em>[1]</td>
+</tr>
+</tbody>
+</table>
+<p>I have included additional examples of encrypted messages at the end of this note for you to experiment with. However, first, I need to tell you about the decryption algorithm.</p>
+<p>Unfortunately, the next page of the note, with the decrypting algorithm, is completely unreadable because it is covered with huge, overlapping, messy ink blots. Given your considerable skill in unravelling puzzles, your task is to write the decoder based on your knowledge of the encoding algorithm.</p></section>
+<section data-kind="input"><p>The input for the decoder consists of one or more sets of {key, encrypted message} pairs. The key is on 3 separate lines. The first line contains the single integer x, 0 &lt; x &lt; 10,000; the second line contains the string S; and the third line contains the string P, which will be a permutation of S. The length of S (and therefore P) will always be one of the following powers of two: 2, 4, 8, 16, or 32. Following the key is a line containing the encrypted message string C, which will contain at least one and at most sixty characters. The strings S, P, and C will not contain whitespace, but may contain printable characters other than letters and digits. The end of the input is a line which contains the single integer 0.</p></section>
+<section data-kind="output"><p>For each input set print the decrypted string on a single line, as shown in the sample output.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">102
+RATE
+TEAR
+ETAEAA
+32
+ABCDEFGHIJKLMNOPQRSTUVWXYZ._!?,;
+;ABCDEFGHIJKLMNOPQRSTUVWXYZ._!?,
+MOMCUKZ,ZPD
+1956
+ACEHINT_
+ACTN_IHE
+CIANCTNAAIECIA_TAI
+0
+</pre>
+<pre data-kind="sample-output">TEETER
+HELLO_WORLD
+THE_CAT_IN_THE_HAT
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2004 Mid-Central Regional Programming Contest E번</p></section>
+</article>

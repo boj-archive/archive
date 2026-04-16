@@ -1,0 +1,35 @@
+<article data-problem-id="24869" data-locale="en">
+<h1 data-kind="title">24869. Изменённая ДНК</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Биологи обнаружили новый живой организм и решили изучить его ДНК. ДНК кодируется последовательностью символов &lt;&lt;<code>A</code>&gt;&gt;, &lt;&lt;<code>G</code>&gt;&gt;, &lt;&lt;<code>C</code>&gt;&gt; и &lt;&lt;<code>T</code>&gt;&gt;. </p>
+<p>Так как строка, кодирующая ДНК, часто очень длинная, для её хранения применяют RLE-кодирование. А именно, каждый блок, состоящий из двух или более идущих подряд одинаковых символов, заменяется на число, равное длине этого блока, после которого записывается соответствующий символ. Например, последовательность &lt;&lt;<code>AAAGGTCCA</code>&gt;&gt; в закодированной форме имеет вид &lt;&lt;<code>3A2GT2CA</code>&gt;&gt;.</p>
+<p>В результате экспериментов, проводимых в лаборатории, ДНК может мутировать. Каждая мутация --- это либо удаление одного символа из последовательности, либо добавление одного символа, либо замена одного символа на другой.</p>
+<p>Уходя вечером из лаборатории, учёный записал ДНК в закодированной форме. Когда он вернулся на работу утром, он обнаружил, что в ДНК произошла ровно одна мутация. Теперь ученых интересует, какая минимальная и максимальная длина может получиться у новой ДНК в закодированной форме.</p>
+<p>Требуется по заданной ДНК в закодированной форме определить, какая мутация может привести к тому, что у новой ДНК будет закодированная форма минимальной возможной длины, а какая --- к тому, что у новой ДНК будет закодированная форма максимальной возможной длины.</p></section>
+<section data-kind="input"><p>В единственной строке входа находится строка $s$, состоящая из цифр и букв &lt;&lt;<code>A</code>&gt;&gt;, &lt;&lt;<code>G</code>&gt;&gt;, &lt;&lt;<code>C</code>&gt;&gt; и &lt;&lt;<code>T</code>&gt;&gt; --- закодированная ДНК. </p>
+<p>Гарантируется, что это строка является корректной закодированной записью некоторой строки из символов &lt;&lt;<code>A</code>&gt;&gt;, &lt;&lt;<code>G</code>&gt;&gt;, &lt;&lt;<code>C</code>&gt;&gt; и &lt;&lt;<code>T</code>&gt;&gt;.</p></section>
+<section data-kind="output"><p>В первой строке выведите мутацию, после которой закодированная строка имеет минимальную длину. Выведите:</p>
+<ul>
+<li><code>1 $x$ Z</code>,  если надо вставить символ <code>Z</code> так, чтобы слева от него было ровно $x$ старых символов. Символ <code>Z</code> должен быть из множества {<code>A</code>, <code>C</code>, <code>G</code>, <code>T</code>}.</li>
+<li><code>2 $x$</code>, если надо удалить символ с номером $x$ из последовательности.</li>
+<li><code>3 $x$ Z</code>, если надо заменить символ с номером $x$ заменить на символ <code>Z</code>. Символ <code>Z</code> должен быть из множества {<code>A</code>, <code>C</code>, <code>G</code>, <code>T</code>}. При этом на этом месте до мутации обязательно должен был находиться символ, не равный <code>Z</code>. </li>
+</ul>
+<p>В следующей строке выведите мутацию, после которой закодированная строка имеет максимальную длину, в таком же формате.</p>
+<p>Если подходящих ответов несколько, можно вывести любой из них.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5AC5A2C
+</pre>
+<pre data-kind="sample-output">3 6 A
+1 2 C
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Исходная последовательность имела вид &lt;&lt;<code>AAAAACAAAAACC</code>&gt;&gt;. </p>
+<p>Первая операция превращает её в последовательность &lt;&lt;<code>AAAAAAAAAAACC</code>&gt;&gt;, которая кодируется как &lt;&lt;<code>11A2C</code>&gt;&gt;. Эта закодированная последовательность имеет минимальную возможную для этого теста длину, равную $5$. </p>
+<p>Вторая операция превращает её в последовательность &lt;&lt;<code>AACAAACAAAAACC</code>&gt;&gt;, которая кодируется как &lt;&lt;<code>2AC3AC5A2C</code>&gt;&gt;. Эта закодированная последовательность имеет максимальную возможную для этого теста длину, равную $10$.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russian Olympiad in Informatics Regional &gt; Russian Olympiad in Informatics Regional 2021 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

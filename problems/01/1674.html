@@ -1,0 +1,64 @@
+<article data-problem-id="1674" data-locale="ko">
+<h1 data-kind="title">1674. 성준이와 초콜릿</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>성준이는 카페인에 매우 약하다.</p>
+<p>아주 조금의 카페인이라도 섭취하면 성준이는 미쳐 날뛰기 시작하여 주변의 모든 것을 때려부순다.</p>
+<p>이와 같은 과민반응에 궁금증을 느낀 국과수는 성준이를 데려다 실험을 하기로 했다.</p>
+<p>힘든 연구 끝에 얻어낸 결론은 다음과 같다.</p>
+<ul>
+<li>성준이는 n의 초콜릿을 섭취한 뒤 t시간이 지나면 8*n - t/12의 반경 내에 있는 사람을 공격한다.</li>
+<li>성준이는 n의 커피를 섭취한 뒤 t시간이 지나면 2*n - t*t/79의 반경 내의 모든 물건을 때려부순다.</li>
+</ul>
+<p>모든 음식의 작용은 독립적이며, 시간 T일 때까지 성준이가 섭취한 모든 음식에 대한 효과 반경을 모두 더한 만큼을 시간 T에서의 성준이에 대한 안전 거리라 정의한다.</p>
+<p>만일 어떤 음식에 대한 효과 반경이 음수가 된다면, 그것은 성준이가 그 음식을 완벽히 소화했다는 것을 의미하며 효과 반경에는 영향을 미치지 않는다.</p>
+<p>또한, 성준이에 대한 안전 거리는 비상사태에 대비하여 항상 1 이상을 유지해야 한다.</p>
+<p>성준이가 섭취한 음식의 양과 섭취한 시각이 주어지고, 안전 거리를 알아내고 싶은 시간 T가 여러 개 주어진다. 이때, 각각의 시각 T에서의 성준이에 대한 안전 거리를 구하는 프로그램을 작성하라.</p></section>
+<section data-kind="input"><p>입력은 다음의 형태로만 구성되어 있다.</p>
+<ul>
+<li>Query T : 안전거리를 알아낼 시각 T (T는 음이 아닌 정수)</li>
+<li>Chocolate T N : 성준이가 시각 T에 초콜릿 N만큼을 섭취함 (T는 음이 아닌 정수, N은 음이 아닌 실수)</li>
+<li>Coffee T N : 성준이가 시각 T에 커피 N만큼을 섭취함 (T는 음이 아닌 정수, N은 음이 아닌 실수)</li>
+</ul>
+<p>입력은 시간 순으로 주어지지 않을 수도 있다.</p>
+<p>Query의 수는 1만 개 이하이며, 초콜릿과 커피를 섭취한 횟수는 합해서 100을 넘지 않는다.</p></section>
+<section data-kind="output"><p>입력에 주어진 모든 Query에 대해 시간의 오름차순으로 한 줄에 다음을 출력한다.</p>
+<p>T R : T는 시각, R은 안전거리 (소수 둘째 자리에서 반올림)</p>
+<p>Query에서 중복되어 입력된 시각이 있다면, 중복된 횟수만큼 여러 번 출력해야 한다.</p>
+<p>정답과 10<sup>-8</sup> 이하의 차이가 날 때는 반올림한 결과에 차이가 없는 데이터만이 입력으로 주어진다.</p></section>
+<section data-kind="constraint"><ul>
+<li>T ≤ 1,000,000</li>
+<li>N ≤ 2,000,000</li>
+<li>N은 소수점 셋째 자리까지 주어진다.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">Query 0
+Chocolate 1 1
+Query 2
+Coffee 3 1.5
+Query 3
+Query 10
+</pre>
+<pre data-kind="sample-output">0 1.0
+2 7.9
+3 10.8
+10 9.6
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; Alberta Collegiate Programming Contest &gt; ACPC 2000 E번</p><ul><li>문제를 번역한 사람: portableangel</li><li>잘못된 조건을 찾은 사람: doju</li><li>데이터를 추가한 사람: dotorya</li><li>빠진 조건을 찾은 사람: doju</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Tullia and Chocolate II</h1>
+<section data-kind="description"><p>It has been rumored that strange and unusual creatures inhabit exotic locations around the world. Edmonton features the Tullia, a person beyond any rational explanation. She has the peculiar ability to instantly become hyperactive at the mere mention of caffeine, endangering the safety of any unfortunate individuals in the vicinity.</p>
+<p>Your task involves taking data that was secretly observed by some acquaintances of the subject -- namely how much coffee and particularly chocolate she received -- and use it to determine her hyperactivity level. Her hyperactivity level is defined as the minimum safe distance from the subject, measured in metres.</p>
+<p>Extensive research has shown that the following formulae approximate the effects n units of coffee or chocolate have upon the subject at t time units (seconds) following consumption.</p>
+<p>Chocolate: H(t) = 8*n - t/12<br/>
+Coffee: H(t) = 2*n - t*t/79</p>
+<p>It appears also that the Tullia is able to instantaneously imbibe such substances, and their effects are additive. Negative numbers provided by these formulae indicate the substance's effects have worn off and should not be considered. A minimum one metre safe distance from the Tullia must be maintained at all times.</p></section>
+<section data-kind="input"><p>There are two types of lines that can appear in input.</p>
+<p>A data line will have the format Type Time Quantity, where Type is either the string Chocolate or Coffee, Time is a nonnegative integer, and Quantity is a positive real number indicating the number of units imbibed by the Tullia.</p>
+<p>A query line indicates a time the Tullia's hyperactivity level is requested. It consists of the string Query followed by a nonnegative integer indicating the time of the request.</p>
+<p>You should process all lines appearing in input. There will be at most 100 data lines (for the safety of the observers).</p></section>
+<section data-kind="output"><p>One line should be output for each query line appearing in input. Output lines should consist of the time of the request, and the subject's hyperactivity level at that time rounded to one decimal place. Output lines should be sorted in increasing order by request time.</p></section>
+</section>
+</article>

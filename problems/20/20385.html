@@ -1,0 +1,63 @@
+<article data-problem-id="20385" data-locale="en">
+<h1 data-kind="title">20385. Lost in Space</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>This program should search for strings in an N by N array of characters. In the context of this problem, a "character" is any printable ASCII character (ASCII values 32 thru 126, inclusive).</p></section>
+<section data-kind="input"><p>The input contains the following:</p>
+<ul>
+<li>line 1: the value of N (&lt;= 50),</li>
+<li>lines 2 to N+1: N-character-long strings, possibly including blanks, (However please note that since some PC editors automatically truncate trailing blanks, none of the lines in the file SPACE.IN will contain trailing blanks. That is, every line will end with some non-blank character. Leading &amp; imbedded blanks are permissible.)</li>
+<li>lines N+2 through end of file: strings 1 to N characters long, containing no blanks.</li>
+</ul>
+<p>Lines 2 through N+1 of the file represent the contents of the N by N array, line 2 for row 1, line 3 for row 2, etc.</p>
+<p>For Line N+2 and after, you are to determine each (and every) position at which the string appears in the array. "Appears" means that the first character of the string matches the character at the position, and that subsequent characters in the string match the characters in the array (skipping over any blanks in the array) going in any of the eight possible directions E (right), NE (diagonally up and right), N (up), NW (diagonally up and left), W (left), SW (diagonally down and left), S (down), and SE (diagonally down and right). The string you are looking for may not "wrap around" from one edge of the array to another.</p></section>
+<section data-kind="output"><p>The output for each string will be:</p>
+<ul>
+<li>the string itself</li>
+<li>Either the message "not found" OR A listing of every starting position and direction at which the string is found, using the format: (row,column) - dir [for example, (5,3) - NW]</li>
+<li>a blank line</li>
+</ul>
+<p>If the string appears more than once, you must report each occurrence. The order in which you report multiple occurrences is not important.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+LOST
+I  N
+SP A
+C  E
+ANT
+LOT
+S
+PT
+</pre>
+<pre data-kind="sample-output">ANT
+(3,4) - N
+
+LOT
+not found
+
+S
+(1,3) - N
+(1,3) - NE
+(1,3) - E
+(1,3) - SE
+(1,3) - S
+(1,3) - SW
+(1,3) - W
+(1,3) - NW
+(3,1) - N
+(3,1) - NE
+(3,1) - E
+(3,1) - SE
+(3,1) - S
+(3,1) - SW
+(3,1) - W
+(3,1) - NW
+
+PT
+(3,2) - NE
+
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 1993 Mid-Central Regional Programming Contest 3번</p></section>
+</article>

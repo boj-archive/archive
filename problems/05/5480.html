@@ -1,0 +1,48 @@
+<article data-problem-id="5480" data-locale="ko">
+<h1 data-kind="title">5480. 전함</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="6" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>홍준이는 대한민국의 자랑스러운 해군이다. 오늘은 전함을 타고 적과 싸우는 상황을 가정한 실전 연습을 하려고 한다. </p>
+<p>전장은 n × n 크기의 그리드로 나타낼 수 있다. 가장 왼쪽 아래 점의 좌표는 (1,1)이고, 가장 오른쪽 위 점의 좌표는 (n,n)이다. 적의 함대는 전함 k개로 이루어져 있다. 각 전함 i는 길이가 0보다 크고 양 끝점이 (x<sub>i</sub>,y<sub>i</sub>), (x'<sub>i</sub>,y'<sub>i</sub>)인 선분으로 나타낼 수 있다. 또, 전함의 무게는 w<sub>i</sub>이다. 홍준이는 전함을 부수기 위해 레이저 대포를 총 l번 발사한다. 대포는 수직이나 수평 방향으로 발사할 수 있다.</p>
+<p>대포를 수직으로 발사한다면, 레이저는 (a,1)과 (a,n)을 연결하는 선분으로 나타낼 수 있고, 이 선분과 만나는 전함을 모두 파괴한다. (끝점도 포함) 대포를 수평으로 발사하면, 레이저는 (1,a)와 (n,a)를 연결하는 선분으로 나타낼 수 있고, 이 선분과 만나는 전함도 모두 파괴한다.</p>
+<p>홍준이는 매번 레이저 캐논을 발사할 때마다, 파괴한 전함중 가장 무거운 전함을 대통령에게 보고해야 한다.</p>
+<p>아래 그림에는 5 × 5 크기의 그리드에 전함이 다섯 개 있다. 각 전함의 무게는 선분 옆에 쓰여 있다. 첫 번째 레이저를 (4,1)과 (4,5)를 연결하는 선분으로 수직 발사하면, 전함 두 개를 파괴할 수 있다. 파괴한 전함의 무게는 4와 5인데, 가장 무거운 전함은 5이므로 5를 보고한다. 그 다음, 레이저를 (1,4)와 (5,4)를 연결하는 선분으로 수평 발사하면, 두 전함을 파괴할 수 있다. 파괴한 전함의 무게는 1과 2이고, 무거운 전함은 2이므로 2를 보고한다. 두 번째 레이저를 발사했을 때, 무게가 4인 전함은 첫 번째 레이저에 의해서 파괴되었기 때문에 파괴되지 않는다.</p>
+<p><img alt="" src="./assets/5480/8fb25959-7144-4e16-951c-03f019adbac8.png"/></p>
+<p>모든 전함의 위치와 홍준이가 발사한 레이저의 정보가 주어진다. 레이저를 발사할 때마다, 파괴한 전함중 가장 무거운 전함의 무게를 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T가 주어진다. 각 테스트 케이스의 첫째 줄에는 그리드의 크기 n, 전함의 수 k, 대포를 발사한 횟수 l이 주어진다. 1 ≤ n ≤ 1,000,000,000, 1 ≤ k,l ≤ 100,000. 다음 k개 줄에는 다섯 정수 x, y, x', y', w가 주어진다. 이 숫자는 전함의 양 끝점 (x,y), (x',y') (1 ≤ x,y,x',y' ≤ n)와 무게 w를 나타낸다. (1 ≤ w ≤ 1,000,000) 다음 l개 줄에는 두 정수 a와 b가 주어진다. (1 ≤ a ≤ n, b = 0 또는 1) b가 0인 경우에는 대포를 (1,a)와 (n,a)를 연결하는 선분으로 수평 발사한 것이고, 1인 경우에는 (a,1)와 (a,n)을 연결하는 선분으로 수직 발사한 것이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 l줄을 출력한다. 매번 레이저를 발사할 때마다, 파괴한 전함 중 가장 무거운 전함의 무게를 출력한다. 만약, 파괴된 전함이 없는 경우에는 0을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+5 5 2
+1 2 2 5 1
+1 4 2 1 2
+3 5 5 4 4
+3 1 3 2 3
+3 3 5 3 5
+4 1
+4 0
+5 2 2
+3 1 1 3 2
+4 5 1 1 3
+4 1
+4 0
+</pre>
+<pre data-kind="sample-output">5
+2
+3
+0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Daejeon Nationalwide Internet Competition 2013 A번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: apink, jh05013</li><li>데이터를 추가한 사람: doju</li><li>데이터를 만든 사람: myungwoo</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Battleship</h1>
+<section data-kind="description"><p>You are a member of the prestigious ICPC (Inter-Continental Protecting Corps) and fighting against the evil enemy. The battlefield is represented by an n × n grid. The coordinate of the leftmost and lowest point is (1,1) and that of the rightmost and highest point is (n,n). The enemy has a fleet of k battleships. Each battleship i is represented by a line segment whose length is greater than 0 and its endpoints are (x<sub>i</sub>,y<sub>i</sub>) and (x'<sub>i</sub>,y'<sub>i</sub>). Also, its weight is w<sub>i</sub>. You can fire a laser cannon l times to destroy battleships. Each time you can fire it either horizontally or vertically. If you shoot it vertically, the laser is represented by a line linking (a,1) and (a,n) and all the battleships which meet the line (including the endpoints) are destroyed. If you shoot it horizontally, the laser is represented by a line linking (1,a) and (n,a) and those which meet the line (including the endpoints) are destroyed. While you are a brave soldier, due to the inefficiency of bureaucracy, you are asked to report the heaviest battleship you just destroyed each time you shoot the laser cannon. </p>
+<p>Consider the example in Figure 1. There are five battleships on a 5 × 5 grid. The weight of a battleship is written next to it. Assume that we first shoot the cannon vertically and the laser is a line linking (4,1) and (4,5). Then two battleships are destroyed: one with weight 4 and the other with weight 5, which is heavier. Therefore we report 5. Next we shoot the cannon horizontally and the laser is a line linking (1,4) and (5,4). Again two battleships are destroyed: one with weight 1 and the other with weight 2, which is heavier. We report 2. Note that the battleship with weight 4 is already destroyed at the first shooting. </p>
+<p><img alt="" src="./assets/5480/8fb25959-7144-4e16-951c-03f019adbac8.png"/></p>
+<p>Figure 1. An example of battlefield with five battleships.</p>
+<p>Given the locations of battleships and your shooting information, write a program which reports the heaviest battleship you destroyed each time you shoot the cannon. </p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case starts with integers n,k, and l, the size of the grid, the number of battleships, and the number of times you can shoot the laser cannon, respectively, where 1 ≤ n ≤ 1,000,000,000 and 1 ≤ k,l ≤ 100,000. Each of the following k lines contains five integers x,y,x',y' and w separated by a space which represent the endpoints of a battleship (x,y) and (x'y') (1 ≤ x,y,x',y' ≤ n) and its weight 1 ≤ w ≤ 1,000,000. Also each of the following l lines contains two integers a and b where 1 ≤ a  n. Either b = 0 or b = 1. If b = 0, you shoot the cannon horizontally and the laser is represented by a line linking (1,a) and (n,a). If b = 1, you shoot it vertically and the laser is represented by a line linking (a,1) and (a,n).</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly l lines for each test case. Each line should contain an integer value, the weight of the heaviest battleship you destroyed by shooting the laser cannon. If you destroyed nothing, print 0.</p></section>
+</section>
+</article>

@@ -1,0 +1,44 @@
+<article data-problem-id="3519" data-locale="ko">
+<h1 data-kind="title">3519. 계산왕 연산군</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>\(\odot : \left\{0, 1, \dots , 9 \right\} \times \left\{0, 1, \dots , 9 \right\} \rightarrow \left\{0, 1, \dots , 9 \right\} \) 인 연산자 \(\odot\)가 있다. 이 연산자는 \(0 \odot 0 = 0\) 을 만족한다고 한다.</p>
+<p>또다른 연산자 \(\otimes : \mathbb{Z}_{0+} \times \mathbb{Z}_{0+} \rightarrow \mathbb{Z}_{0+}\) 는 연산자 \(\odot\) 을 이용해서 정의가 가능한데, \(a \otimes b\) 는 각 자리수마다 (\(a\)의 i번째 자리 수) \(\odot\) (\(b\)의 i번째 자리 수) 의 결과값을 i번째 자리 수로 사용한 숫자가 결과값이 된다.</p>
+<p>예를 들어 \(a \odot b (a \times b) % 10\) 으로 정의되었다면 \(5566 \otimes 239\) 의 결과값을 구하는 과정은 아래와 같다.</p>
+<p>\( \begin{align*} 5566&amp; \\ \underline{\otimes \quad 239}&amp; \\ ????&amp; \end{align*} \) →  \( \begin{align*} 5566&amp; \\ \underline{\otimes \quad 0239}&amp; \\ ????&amp; \end{align*} \) → \(  \begin{align*} 5&amp; \\ \underline{\odot \quad 0}&amp; \\ 0&amp; \end{align*} \) \( \begin{align*} 5&amp; \\ \underline{\odot \quad 2}&amp; \\ 0&amp; \end{align*} \) \( \begin{align*} 6&amp; \\ \underline{\odot \quad 3}&amp; \\ 8&amp; \end{align*} \) \(\begin{align*} 6&amp; \\ \underline{\odot \quad 9}&amp; \\ 4&amp; \end{align*} \) → \(  \begin{align*} 5566&amp; \\ \underline{\otimes \quad 0239}&amp; \\ 0084&amp; \end{align*} \) → \(  \begin{align*} 5566&amp; \\ \underline{\otimes \quad 239}&amp; \\ 84&amp; \end{align*}  \)</p>
+<p>연산자 \(\odot\)의 내용과 두 음이아닌 정수 \(a\), \(b\)가 주어졌을 때 (\(a \le b\)), \(a \otimes (a + 1) \otimes (a + 2) \otimes \dots \otimes (b - 1) \otimes b\) 를 구하여라.</p>
+<p>\(\otimes\)연산자의 계산 순서는 왼쪽부터 계산한다. 즉, \(a \otimes b \otimes c\) = \((a \otimes b) \otimes c\)로 취급한다.</p></section>
+<section data-kind="input"><p>첫 10줄 각각에는 10개의 수가 주어진다. \(i\)번째 줄의 \(j\)번째 숫자는 \((i−1) \odot (j−1)\) 의 결과값을 나타낸다. \(0 \odot 0\) 은 항상 \(0\)이다.</p>
+<p>이어 11번째 줄에는 2개의 정수 \(a\) \(b\)가 주어진다. (0 ≤ \(a\) ≤ \(b\) ≤ 10<sup>18</sup>)</p></section>
+<section data-kind="output"><p>\(a\)부터 \(b\)까지 모든 수를 \(\otimes\) 연산한 결과값을 출력한다. 불필요한 0은 출력하지 않는다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">0 1 2 3 4 5 6 7 8 9
+1 2 3 4 5 6 7 8 9 0
+2 3 4 5 6 7 8 9 0 1
+3 4 5 6 7 8 9 0 1 2
+4 5 6 7 8 9 0 1 2 3
+5 6 7 8 9 0 1 2 3 4
+6 7 8 9 0 1 2 3 4 5
+7 8 9 0 1 2 3 4 5 6
+8 9 0 1 2 3 4 5 6 7
+9 0 1 2 3 4 5 6 7 8
+0 10
+</pre>
+<pre data-kind="sample-output">15
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northern Eurasia Finals &gt; NEERC 2010 B번</p><ul><li>문제를 번역한 사람: pichulia</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Binary Operation</h1>
+<section data-kind="description"><p>Consider a binary operation \(\odot\) defined on digits 0 to 9, \(\odot : \left\{0, 1, \dots , 9 \right\} \times \left\{0, 1, \dots , 9 \right\} \rightarrow \left\{0, 1, \dots , 9 \right\} \), such that \(0 \odot 0 = 0\).</p>
+<p>A binary operation \(\otimes\) is a generalization of \(\odot\) to the set of non-negative integers, \(\otimes : \mathbb{Z}_{0+} \times \mathbb{Z}_{0+} \rightarrow \mathbb{Z}_{0+}\). The result of \(a \otimes b\) is defined in the following way: if one of the numbers \(a\) and \(b\) has fewer digits than the other in decimal notation, then append leading zeroes to it, so that the numbers are of the same length; then apply the operation \(\odot\) digit-wise to the corresponding digits of \(a\) and \(b\).</p>
+<p>\( \begin{align*} 5566&amp; \\ \underline{\otimes \quad 239}&amp; \\ ????&amp; \end{align*} \) →  \( \begin{align*} 5566&amp; \\ \underline{\otimes \quad 0239}&amp; \\ ????&amp; \end{align*} \) → \(  \begin{align*} 5&amp; \\ \underline{\odot \quad 0}&amp; \\ 0&amp; \end{align*} \) \( \begin{align*} 5&amp; \\ \underline{\odot \quad 2}&amp; \\ 0&amp; \end{align*} \) \( \begin{align*} 6&amp; \\ \underline{\odot \quad 3}&amp; \\ 8&amp; \end{align*} \) \(\begin{align*} 6&amp; \\ \underline{\odot \quad 9}&amp; \\ 4&amp; \end{align*} \) → \(  \begin{align*} 5566&amp; \\ \underline{\otimes \quad 0239}&amp; \\ 0084&amp; \end{align*} \) → \(  \begin{align*} 5566&amp; \\ \underline{\otimes \quad 239}&amp; \\ 84&amp; \end{align*}  \)</p>
+<p>Let us define \(\otimes\) to be left-associative, that is, \(a \otimes b \otimes c\) is to be interpreted as \((a \otimes b) \otimes c\).</p>
+<p>Given a binary operation \(\odot\) and two non-negative integers \(a\) and \(b\), calculate the value of \(a \otimes (a + 1) \otimes (a + 2) \otimes \dots \otimes (b − 1) \otimes b\).</p></section>
+<section data-kind="input"><p>The first ten lines of the input file contain the description of the binary operation \(\odot\). The \(i\)-th line of the input file contains a space-separated list of ten digits — the \(j\)-th digit in this list is equal to \((i−1) \odot (j−1)\).</p>
+<p>The first digit in the first line is always 0.</p>
+<p>The eleventh line of the input file contains two non-negative integers \(a\) and \(b\) (0 ≤ \(a\) ≤ \(b\) ≤ 10<sup>18</sup>).</p></section>
+<section data-kind="output"><p>Output a single number – the value of \(a \otimes (a+ 1) \otimes (a+ 2) \otimes \dots \otimes (b−1) \otimes b\) without extra leading zeroes.</p></section>
+</section>
+</article>

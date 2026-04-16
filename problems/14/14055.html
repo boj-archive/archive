@@ -1,0 +1,84 @@
+<article data-problem-id="14055" data-locale="en">
+<h1 data-kind="title">14055. Pirates</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="10" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A group of N pirates found K gold coins. They must decide on a way to distribute the coins amongst themselves. They have agreed on the following rules:</p>
+<p>The oldest pirate proposes a distribution. (You can assume that all the pirates’ ages are distinct.) A distribution assigns an non-negative integer number of coins to each pirate such that the sum of these numbers equals K.</p>
+<p>Then, each pirate will vote either ‘yes’ or ‘no’ on the proposal. The number of ‘yes’ votes required for the proposal to pass depends on the number of pirates. If there are X pirates, then V [X] ‘yes’ votes are required for the proposal to pass. If the proposal passes, the coins are assigned according the proposed distribution and the process ends. Otherwise, the oldest pirate is thrown overboard and the process is repeated without him.</p>
+<p>The pirates act according to the following rules. The rules are given in order of priority; for example, rule 2 is only applied to distinguish between multiple options that are optimal according to rule 1.</p>
+<ol>
+<li>A pirate will act to prevent himself from being thrown overboard.</li>
+<li>A pirate will act to maximize the number of coins he receives.</li>
+<li>A pirate will act to maximize the number of pirates thrown overboard (excepting himself, because rule 1 takes priority).</li>
+<li>A pirate will act to maximize the number of coins received by the oldest pirate.</li>
+</ol>
+<p>If there are still multiple choices that fit these rules, he will maximize the gold received by the secondoldest pirate, then the third-oldest pirate, etc. If there are multiple options that are optimal according to these rules, then the pirate chooses an action arbitrarily. (You can assume that the answer to this problem does not depend on the pirate’s choice in this case.) Additionally, all the pirates are perfectly logical and know all the information contained in this problem statement. They cannot form agreements or coalitions because they do not trust each other.</p>
+<p>We will number the pirates from 1 to N, where these are numbered from the youngest (pirate 1) to the oldest (pirate N).</p>
+<p>If there were only i pirates (where i = 1, . . . , N), how many coins would the oldest of them get?</p></section>
+<section data-kind="input"><p>The first line of input will be the number N (2 ≤ N ≤ 10<sup>6</sup>).</p>
+<p>The second line of input will be the integer K (1 ≤ K ≤ 10<sup>18</sup>).</p>
+<p>The next N lines of input contain V [i] (1 ≤ V [i] ≤ i) indicating the number of ‘yes’ votes required for a proposal to pass if there are i pirates remaining (i = 1, . . . , N).</p></section>
+<section data-kind="output"><p>The output should consist of N integers, printed one per line. The ith line of output is the number of coins that the ith pirate would get if they were the oldest pirate; in other words, if only pirates 1, . . . , i existed. If the ith pirate is thrown overboard, output -1 on the ith line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+100
+1
+1
+2
+2
+3
+</pre>
+<pre data-kind="sample-output">100
+100
+99
+99
+98
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+100
+1
+2
+3
+4
+4
+</pre>
+<pre data-kind="sample-output">100
+-1
+-1
+-1
+100
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">4
+100
+1
+1
+2
+3
+</pre>
+<pre data-kind="sample-output">100
+100
+99
+97
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4
+2
+1
+1
+2
+3
+</pre>
+<pre data-kind="sample-output">2
+2
+1
+-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Canadian Computing Competition &amp; Olympiad &gt; 2016 &gt; CCO 2016 6번</p></section>
+</article>

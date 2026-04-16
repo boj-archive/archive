@@ -1,0 +1,67 @@
+<article data-problem-id="6625" data-locale="en">
+<h1 data-kind="title">6625. Bus Clock Display</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>When you travel to Egypt, you will probably want to enjoy the famous pyramids and possibly also to take a bus to Luxor to visit the Valley of the Kings. To overcome boredom during such a long trip, imagine you are trying to keep yourself occupied by observing a large clock above the driver’s seat. The clock is a digital one and uses the classical 7-segment display. Since the Egyptian buses are crowded and most local people use to carry strange things with them, your view may be obstructed and some segments possibly hidden.</p>
+<p>If you think about such situations, you will quickly notice that it is sometimes possible to read the time reliably even if some of the segments are not visible. For example, in Figure 1, the clock cannot show anything else than 12:04.</p>
+<p><img alt="" src="./assets/6625/2131162f-50b9-4c23-9490-d50812ef5f25.png"/></p>
+<p>In some other cases, there may be several possibilities and you cannot tell for sure what time is displayed. Figure 2 is a good example – the last digit may be 0, 5, 6, 8, or 9. But even if you cannot tell the time immediately, you do not lose hope. After a while, you take another look at the clock and see another “sample” of it. Meanwhile, the people moved a little bit, so you can see a different portion of the display now, as shown in Figure 3. The new picture is even more ambiguous if seen alone. But you are quite sure that no more than four minutes passed between the two samples. With this knowledge, you may not only say what time it is now, but also retroactively determine what time it was before.</p>
+<p>Your task is to write a program that automates this process. Given samples of the display (with some segments potentially hidden) and the estimate of the time elapsed between every two consecutive samples, you have to compute what time was displayed at the clock when the samples were taken.</p></section>
+<section data-kind="input"><p>The input contains several bus descriptions. Each description starts with a positive integer number S, which denotes the number of samples taken, 1 ≤ S ≤ 100. Then the individual samples follow. Each sample is represented by 28 characters that give states of all segments, in the order shown in Figure 4. The characters are separated by at least one space or new-line.Additional spaces may be used for better presentation in printed materials.</p>
+<p><img alt="" src="./assets/6625/7a75bae3-3bf5-48e1-b86a-44cc2acd0c58.png"/></p>
+<p>Each character is either a dash “-” when you see that a horizontal segment is lit, a pipe character “|” for a vertical segment lit, a dot “.” for a horizontal or vertical segment that you know is not lit, or a question mark “?” if the corresponding segment cannot be seen at all.</p>
+<p>Shapes of individual digits used by the display are shown in Figure 5. The clock uses the 24-hour format with values between 0:00 and 23:59. The first of four digit positions never displays zero, it will be blank if the number of hours is less than 10.</p>
+<p>Between each two consecutive samples, there are two integer numbers separated by a space, T<sub>min</sub> and T<sub>max</sub>, 0 ≤ T<sub>min</sub> ≤ T<sub>max</sub> ≤ 120, denoting the minimal and maximal number of minutes that may have elapsed between those two samples. The last bus description is followed by a line containing zero.</p></section>
+<section data-kind="output"><p>For each bus description, print one line for every sample taken in that bus. If the time shown by the clock can be determined uniquely, print the time as three or four digits with a colon between hours and minutes. If the time is ambiguous, print the sentence “ambiguous, P<sub>i</sub> possibilities”, where P<sub>i</sub> is the total number of different times that might have been displayed at that moment. Remember to always consider all those (and only those) possibilities that are consistent with all samples. Print one empty line after each bus.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+ -   -      .   -
+. | . |    | | | |
+ -   -      -   .
+| . . |    . | | |
+ -   -      .   -
+16 30
+ ?   ?      ?   -
+? ? ? ?    ? ? | .
+ ?   ?      ?   -
+? ? ? ?    ? ? . |
+ ?   ?      ?   -
+15 30
+ ?   ?      ?   ?
+? ? ? ?    ? ? ? |
+ ?   ?      ?   ?
+? ? ? ?    ? ? ? ?
+ ?   ?      ?   ?
+1
+ .   -      -   .
+. | . |    | | | ?
+ ?   ?      .   ?
+? ? ? .    | ? ? ?
+ ?   ?      ?   ?
+2
+ .   -      -   -
+. | . |    | | | ?
+ ?   ?      .   ?
+? ? ? .    | ? ? ?
+ ?   ?      ?   ?
+0 4
+ ?   ?      .   -
+? ? ? ?    ? | . |
+ ?   ?      ?   -
+? ? ? ?    ? ? ? |
+ ?   ?      ?   -
+0
+</pre>
+<pre data-kind="sample-output">23:40
+0:05
+ambiguous, 13 possibilities
+
+12:04
+
+12:09
+12:13
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2010 C번</p></section>
+</article>

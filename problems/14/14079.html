@@ -1,0 +1,96 @@
+<article data-problem-id="14079" data-locale="pl">
+<h1 data-kind="title">14079. R9K</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Mirko je nedavno otkrio IRC (engl. Internet Relay Chat) i vrlo se brzo probio do moderatorske pozicije na nekim popularnim kanalima. Međutim, velik problem stvaraju mu spammeri koji šalju veliku količinu istih poruka u kanal i tako onemogućavaju smislenu komunikaciju među ostalim korisnicima. Mirko je čuo za automatsku metodu moderiranja, znanu kao "R9K mod", pa vas je zamolio da mu je pomognete implementirati. Ideja R9K moda jest da se poruke koje se ponavljaju automatski zabrane, uz dodatan uvjet da treba zanemariti sve nadimke koji se pojavljuju u porukama.</p>
+<p>Preciznije, metoda funkcionira na sljedeći način:</p>
+<ul>
+<li>Nadimak je ime pod kojim je poznat korisnik u kanalu.
+	<ul>
+<li>Nadimak čini neprazan niz uzastopnih znamenaka, malih ili velikih slova engleske abecede.</li>
+<li>Razlikuju se velika i mala slova.</li>
+<li>Lista mogućih nadimaka poznata je unaprijed.</li>
+<li>Primjeri valjanih nadimaka su "Mirko", "Slavko", "0cool", "AcidBurn"...</li>
+</ul>
+</li>
+<li>U kanal redom dolaze poruke.
+	<ul>
+<li>Poruku čine razmaci, znamenke, mala i velika slova engleske abecede te neki znakovi interpunkcije (točka, crtica, zarez, točka zarez, upitnik i uskličnik).</li>
+<li>Poruka ne može počinjati ili završavati razmakom.</li>
+<li>Poruka može biti prazna.</li>
+<li>Primjeri valjanih poruka su "Mirko i Slavko ce biti na CERC-u.", "Puno srece na natjecanju zele vam organizatori!".</li>
+</ul>
+</li>
+<li>Iz svake se poruke prvo izbriše svako pojavljivanje svakog nadimka.
+	<ul>
+<li>Nadimak može biti odvojen razmakom, znakom interpunkcije te početkom ili krajem poruke.</li>
+<li>Na primjer, ako su nadimci "Mirko" i "Slavko", poruka "Mirko i Slavko ce biti na CERCu." postaje "_i__ce_biti_na_CERC-u." (donja crta je prikazana umjesto razmaka), dok će poruka "!Mirko.Slavko?" postati "!.?", ali iz poruke "MirkoSlavko" neće biti obrisano ništa.</li>
+</ul>
+</li>
+<li>Više od jednog uzastopnog razmaka zamijeni se jednim.
+	<ul>
+<li>Na primjer, "_i__ce_biti_na_CERC-u." postaje "_i_ce_biti_na_CERC-u." (donja crta je prikazana umjesto razmaka).</li>
+</ul>
+</li>
+<li>Razmaci na početku ili na kraju poruke se brišu.
+	<ul>
+<li>Na primjer, "_i_ce_biti_na_CERC-u." postaje "i_ce_biti_na_CERC-u." (donja crta je prikazana umjesto razmaka).</li>
+</ul>
+</li>
+<li>Za svaku poruku u redu kojem se pojavljuju, potrebno je ispisati
+	<ul>
+<li>"BRISI" ako se prije pojavila</li>
+<li>"OSTAVI" ako se nije prije pojavila </li>
+</ul>
+</li>
+</ul></section>
+<section data-kind="input"><p>U prvome retku nalaze se dva prirodna broja N i M, broj nadimaka i broj poruka.</p>
+<p>U idućem retku nalazi se N nadimaka odvojenih razmakom.</p>
+<p>U idućih M redaka nalazi se po jedna poruka, redom kojim su stizale u kanal.</p>
+<p>Ulazni podaci bit će takvi da će na ulazu biti ukupno manje od 2 milijuna znakova, a nadimci i poruke pridržavat će se ograničenja iz teksta zadatka. </p></section>
+<section data-kind="output"><p>Potrebno je ispisati M redaka, po jedan za svaku poruku. U svakom retku, potrebno je ispisati "BRISI" ili "OSTAVI", ovisno o tome treba li zadržati poruku. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 5
+Mirko Slavko
+mirko, Ovo je poruka bez nadimaka
+mirko, ovo je poruka bez nadimaka
+Slavko, ovo je poruka s nadimcima
+Mirko, ovo je poruka s nadimcima
+mirko slavko ovo je poruka bez nadimaka
+</pre>
+<pre data-kind="sample-output">OSTAVI
+OSTAVI
+OSTAVI
+BRISI
+OSTAVI
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 10
+Mirko Slavko Darko
+Mirko i Slavko se dopisuju.
+i se dopisuju.
+Mirko Slavko Darko
+
+Prethodne su dvije poruke bile prazne.
+Mirko!Slavko
+MirkoSlavko
+!
+Mirko!Slavko!
+!! 
+</pre>
+<pre data-kind="sample-output">OSTAVI
+BRISI
+OSTAVI
+BRISI
+OSTAVI
+OSTAVI
+OSTAVI
+BRISI
+OSTAVI
+BRISI
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; The Croatian Programming Contest &gt; CPC 2015 G번</p></section>
+</article>

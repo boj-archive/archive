@@ -1,0 +1,46 @@
+<article data-problem-id="3700" data-locale="ko">
+<h1 data-kind="title">3700. 걷기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>선영이는 상근이를 만나러 가려고 한다. 두 사람이 사는 곳은 언덕진 곳이다. 선영이는 언덕을 걷는 것을 매우 싫어한다.</p>
+<p>선영이는 두 사람이 살고있는 지역의 등고선 지도를 가지고 있다. 지도를 이용해 올라가야 하는 높이의 합과 내려가야 하는 높이의 합을 구해보려고 한다. 이때, 두 값을 최소로 해야 한다.</p>
+<p>지도는 xy평면으로 나타낼 수 있고, 선영이의 집은 (0,0), 상근이의 집은 (100 000, 0)에 있다. 등고선은 다각형으로 나타낼 수 있으며, 다각형이 자기 자신이 교차하거나, 다른 다각형과 교차하는 경우는 없다. 또, 선영이와 상근이가 등고선 위에 살고있는 경우는 없다.</p>
+<p><img alt="" src="./assets/3700/e9908581-7b0a-4dfd-b32c-71eb3dee33b1.png"/></p>
+<p>위의 그림은 두 번째 예제를 압축해서 그림으로 나타낸 것이다.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T (≤ 100)가 주어진다. 각 테스트 케이스의 첫째 줄에는 등고선의 수 0 ≤ N ≤ 2,500 이 주어지며, 다음 줄부터 N개 줄에는 등고선의 정보가 주어진다. 첫 번째 숫자 H<sub>i</sub>는 등고선의 높이 (1 ≤ H<sub>i</sub> ≤ 1000) 이며, 두 번째 숫자 P<sub>i</sub>는 다각형을 이루는 꼭짓점의 개수이다. (3 ≤ P<sub>i</sub> ≤ 2000) 다음 숫자는 x<sub>1</sub>, y<sub>1</sub>, ..., x<sub>P<sub>i</sub></sub>, y<sub>P<sub>i</sub></sub>로 다각형의 꼭짓점을 나타내며, -300,000 ≤ x<sub>i</sub>, y<sub>i</sub> ≤ 300,000 을 만족하는 정수이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 올라가야 하는 높이의 합과 내려가야 하는 높이의 합을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+2
+20 3 10 10 0 -10 -10 10
+25 3 20 20 0 -20 -20 20
+3
+100 4 -1 1 1 1 1 -1 -1 -1
+300 8 -2 2 2 2 2 -2 5 -2 5 1 6 1 6 -3 -2 -3
+50 8 3 3 100001 3 100001 -1 7 -1 7 2 4 2 4 -1 3 -1
+</pre>
+<pre data-kind="sample-output">5 0
+200 250
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; NWERC 2007 J번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Walk</h1>
+<section data-kind="description"><p>Alice would like to visit Bob. However, they live in a hilly landscape, and Alice doesn’t like to walk in hills. She has a map of the area, showing the height curves. You have to calculate the total altitude climbed, and the total altitude descended, for the route which minimizes these numbers. It does not matter how far she has to walk to achieve this.</p>
+<p>Since you don’t know what the landscape looks like in between the height curves, you cannot know exactly how much climb and descent she will actually get in practice, but you should calculate the minimum possible under optimal conditions based on what you can deduce from the map.</p>
+<p>The map is represented as an xy grid. Alice lives in (0, 0), and Bob lives in (100 000, 0). The height curves are represented as polygons, where a polygon cannot intersect itself or another polygon. Furthermore, neither Alice nor Bob lives exactly on a height curve.</p>
+<p><img alt="" src="./assets/3700/e9908581-7b0a-4dfd-b32c-71eb3dee33b1.png"/></p>
+<p>Second test case from sample input (compressed).</p></section>
+<section data-kind="input"><p>On the ﬁrst line one positive number: the number of testcases, at most 100. After that per testcase:</p>
+<ul>
+<li>One line with 0 ≤ N ≤ 2 500, the number of height curves.</li>
+<li>One line for each height curve, with 1 ≤ H<sub>i</sub> ≤ 1 000 being the height of the curve, 3 ≤ P<sub>i</sub> ≤ 2 000 the number of vertices in the polygon, and the vertices x<sub>1</sub>, y<sub>1</sub>, ..., x<sub>P<sub>i</sub></sub>, y<sub>P<sub>i</sub></sub> having integral values −300 000 ≤ x<sub>i</sub>, y<sub>i</sub> ≤ 300 000.</li>
+</ul>
+<p>There will be no more than 200 000 polygon vertices in total in all test cases.</p></section>
+<section data-kind="output"><p>Per testcase:</p>
+<ul>
+<li>One line with two numbers: the total altitude climbed and the total altitude descended.</li>
+</ul></section>
+</section>
+</article>

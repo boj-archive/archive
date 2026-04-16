@@ -1,0 +1,146 @@
+<article data-problem-id="11989" data-locale="ko">
+<h1 data-kind="title">11989. 단층</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>먼 옛날, IOI 문명이라는 고도의 문명이 번성했다. 그러나 화산 분화로 인해이 고도의 문명은 결국 망하고 말았다. IOI 문명은 직선 모양의 하천을 따라 번영하였고, IOI 문명이 멸망했을 때, 그 지표면은 평평했다. IOI 문명의 유적지는 좌표 평면의 x축으로 간주할 수있다. y축은 높이 방향을 나타낸다. 즉, 좌표 평면에서, 직선 y = 0 은 지표를, 영역 y &gt; 0 은 지상을, 영역 y &lt; 0 은 지하를 나타낸다. 또한 IOI 문명이 멸망했을 때, a 년전 (a ≧ 0) 지층은 직선 y = -a 의 위치에 있었다.</p>
+<p>IOI 문명이 멸망한 후 IOI 문명의 유적지에서는 Q 번의 지각 변동이 일어났다. i 번째 (1 ≦ i ≦ Q)의 지각 변동은 위치 X<sub>i</sub>, 방향 D<sub>i</sub>, 변동의 양 L<sub>i</sub>로 표현된다. D<sub>i</sub>는 1 또는 2이다. i번째의 지각 변동은 다음과 같이 일어난다.</p>
+<ul>
+<li>지층의 이동이 다음과 같이 일어난다.
+	<ul>
+<li>D<sub>i</sub> = 1 일 때, 단층이 점 (X<sub>i</sub>, 0)을 지나는 기울기 1의 직선을 따라 만들어져, 이 직선보다 위쪽의 영역에 있는 지층이, 직선을 따라 높이 L<sub>i</sub>만큼 이동한다. 즉, 이 직선보다 위쪽에 있는 점 (x, y)는 점 (x + L<sub>i</sub>, y + L<sub>i</sub>)로 이동한다.</li>
+</ul>
+<ul>
+<li>D<sub>i</sub> = 2 일 때, 단층이 점 (X<sub>i</sub>, 0)을 지나는 기울기 -1의 직선을 따라 만들어져, 이 직선보다 위쪽의 영역에 있는 지층이, 직선을 따라 높이 L<sub>i</sub>만큼 이동한다. 즉, 이 직선보다 위쪽에 있는 점 (x, y)는 점 (x - L<sub>i</sub>, y + L<sub>i</sub>)로 이동한다.</li>
+</ul>
+</li>
+<li>그 직후, 영역 y &gt; 0 의 지층이 풍화에 의해 모두 사라진다.</li>
+</ul>
+<p>시간이 흘러 현대에, 고고학자 JOI 박사는 IOI 문명의 유적을 발굴하기로했다. JOI 박사는 어느 위치의 표면의 지층이 IOI 문명이 멸망하기 몇 년전의 지층인지 알고 싶다. 그동안 어떤 지각 변동이 일어났는지는 알고 있다. 당신의 작업은 JOI 박사를 대신하여 1 ≦ i ≦ N 을 만족하는 각각의 정수 i에 대해, 점 (i-1, 0)과 점 (i, 0) 사이의 표면의 지층이 IOI 문명이 멸망하기 몇 년 전의 지층인가를 알아내는 것이다.</p>
+<p>IOI 문명의 유적지에 일어난 지각변동의 정보가 주어졌을 때, 모든 정수 i (1 ≦ i ≦ N)에 대해 점 (i - 1, 0)과 점 (i, 0) 사이의 표면의 지층 이 IOI 문명이 멸망하기 몇 년 전의 지층인가를 출력하라.</p></section>
+<section data-kind="input"><p>표준입력으로 아래의 정보를 읽어들여라.</p>
+<p>첫째 줄에는 두 개의 정수 N, Q가 공백을 사이에 두고 주어진다. 이는 답을 구해야 하는 지층의 수가 N, 지각변동의 수가 Q라는 것을 나타낸다.</p>
+<p>이어 Q개의 줄 중 i번째 줄 (1 ≦ i ≦ Q) 에는, 세 개의 정수 X<sub>i</sub>, D<sub>i</sub>, L<sub>i</sub>가 공백을 사이에 두고 주어진다. 이는 지각변동의 위치가 X<sub>i</sub>, 방향이 D<sub>i</sub>, 변동의 양이 L<sub>i</sub>이었다는 것을 나타낸다.</p></section>
+<section data-kind="output"><p>출력은 N개의 줄로 되어있다.</p>
+<p>표준출력의 i번째 줄 (1 ≦ i ≦ N) 에는, 점 (i − 1, 0) 과 점 (i, 0) 의 사이의 지표의 지층이 IOI 문명이 멸망하기 몇 년 전의 지층인가를 나타내는 정수를 출력한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≦ N ≦ 200 000．</li>
+<li>1 ≦ Q ≦ 200 000．</li>
+<li>−1 000 000 000 ≦ X<sub>i</sub> ≦ 1 000 000 000 (1 ≦ i ≦ Q)．</li>
+<li>1 ≦ D<sub>i</sub> ≦ 2 (1 ≦ i ≦ Q)．</li>
+<li>1 ≦ L<sub>i</sub> ≦ 1 000 000 000 (1 ≦ i ≦ Q)．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 2
+12 1 3
+2 2 2
+</pre>
+<pre data-kind="sample-output">3
+3
+5
+5
+5
+5
+5
+5
+2
+2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10 6
+14 1 1
+17 1 1
+-6 2 1
+3 2 1
+4 1 1
+0 2 1
+</pre>
+<pre data-kind="sample-output">5
+5
+4
+5
+5
+5
+5
+5
+4
+4
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">15 10
+28 1 7
+-24 2 1
+1 1 1
+8 1 1
+6 2 1
+20 1 3
+12 2 2
+-10 1 3
+7 2 1
+5 1 2
+</pre>
+<pre data-kind="sample-output">15
+14
+14
+14
+14
+12
+12
+12
+12
+12
+12
+12
+15
+15
+12
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>서브태스크 1 (18점)</h3>
+<ul>
+<li>N ≦ 100.</li>
+<li>Q ≦ 100.</li>
+<li>−100 ≦ X<sub>i</sub> ≦ 100 (1 ≦ i ≦ Q).</li>
+<li>L<sub>i</sub> = 1 (1 ≦ i ≦ Q).</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>서브태스크 2 (16점)</h3>
+<ul>
+<li>N ≦ 3 000.</li>
+<li>Q ≦ 3 000.</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>서브태스크 3 (66점)</h3>
+<p>추가적인 제약 조건이 없다.</p>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2015/2016 5번</p><ul><li>문제를 번역한 사람: namnamseo</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">断層 (Geologic Fault)</h1>
+<section data-kind="description"><p>遠い昔，IOI 文明という高度な文明が栄えていた．しかし，火山の噴火により，この高度な文明はついに滅んでしまった．IOI 文明は直線状の河川に沿って繁栄しており，IOI 文明が滅んだとき，その地表面は平らであった．IOI 文明の跡地は座標平面の x 軸と見なすことができる．y 軸は高さ方向を表す．すなわち，座標平面において，直線 y = 0 は地表を，領域 y &gt; 0 は地上を，領域 y &lt; 0 は地下を表す．また，IOI 文明が滅んだとき，a 年前 (a ≧ 0) の地層は，直線 y = −a の位置にあった．</p>
+<p>IOI 文明が滅んだ後，IOI 文明の跡地では Q 回の地殻変動が起きた．i 回目 (1 ≦ i ≦ Q) の地殻変動は，位置 X<sub>i</sub>，方向 D<sub>i</sub>，変動の量 L<sub>i</sub> で表される．D<sub>i</sub> は 1 または 2 である．i 回目の地殻変動は以下のように起きる．</p>
+<ul>
+<li>地層の移動が次のように起きる．
+	<ul>
+<li>D<sub>i</sub> = 1 のとき，断層が点 (X<sub>i</sub>, 0) を通る傾き 1 の直線に沿って造られ，この直線より上の領域にある地層が，直線に沿って高さ L<sub>i</sub> だけ移動する．すなわち，この直線より上の点 (x, y) は，点 (x + L<sub>i</sub>, y + L<sub>i</sub>) に移動する．</li>
+<li>D<sub>i</sub> = 2 のとき，断層が点 (X<sub>i</sub>, 0) を通る傾き −1 の直線に沿って造られ，この直線より上の領域にある地層が，直線に沿って高さ L<sub>i</sub> だけ移動する．すなわち，この直線より上の点 (x, y) は，点 (x − L<sub>i</sub>, y + L<sub>i</sub>) に移動する．</li>
+</ul>
+</li>
+<li>そのすぐ後に，領域 y &gt; 0 の地層が風化によってすべて消える．</li>
+</ul>
+<p>時は変わり現代，考古学者の JOI 博士は IOI 文明の遺跡を発掘することにした．JOI 博士はどの位置の地表の地層が，IOI 文明が滅ぶ何年前の地層であるかを知りたい．どのような地殻変動が起きたかは分かっている．あなたの仕事は，JOI 博士にかわって，1 ≦ i ≦ N を満たす各整数 i について，点 (i−1, 0) と点 (i, 0)の間の地表の地層が IOI 文明が滅ぶ何年前の地層であるかを求めることである．</p>
+<p>IOI 文明の跡地に起きたの情報が与えられたとき，すべての整数 i (1 ≦ i ≦ N) に対し，点 (i − 1, 0) と点 (i, 0) の間の地表の地層が IOI 文明が滅ぶ何年前の地層であるかを出力せよ．</p></section>
+<section data-kind="input"><p>標準入力から以下の入力を読み込め．</p>
+<p>1 行目には， 2 個の整数 N, Q が空白を区切りとして書かれている．これは，答えを求める地点の数が N，地殻変動の回数が Q であることを表す．<br/>
+続く Q 行のうちの i 行目 (1 ≦ i ≦ Q) には，3 個の整数 X<sub>i</sub>, D<sub>i</sub>, L<sub>i</sub> が空白を区切りとして書かれている．これは，i 回目の地殻変動の位置が X<sub>i</sub>，方向が D<sub>i</sub>，変動の量が L<sub>i</sub> であることを表す．</p></section>
+<section data-kind="output"><p>出力は N 行からなる．標準出力の i 行目 (1 ≦ i ≦ N) には，点 (i − 1, 0) と点 (i, 0) の間の地表の地層が IOI 文明が滅ぶ何年前の地層であるかを表す整数を出力せよ．</p></section>
+</section>
+</article>

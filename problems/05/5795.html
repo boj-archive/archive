@@ -1,0 +1,47 @@
+<article data-problem-id="5795" data-locale="en">
+<h1 data-kind="title">5795. Fridge lock</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>James-the-locksmith thought he had seen them all until he was called to unlock this one. It was a lock displayed on a screen mounted on the fridge door. </p>
+<p>The lock can be set to have K, 3 &lt; K &lt; 10, concentric rings with each ring having a set of N numbers displayed on it, where 2 &lt; N &lt; 50. The fridge door can be unlocked by selecting one number from each ring such that the K numbers satisfy K given clues. Each of the K clues is a relation between the numbers to be selected. </p>
+<p>Here is an example with K having a value of three:</p>
+<ul>
+<li>The outer ring has the numbers: 11 4 2 15 7 10 9 2</li>
+<li>The middle ring has the numbers: 4 8 1 12 7 11 6 5</li>
+<li>The inner ring has the numbers: 3 4 1 13 2 14 and the clues are</li>
+<li>the outer ring is twice the value of the middle ring</li>
+<li>the middle ring plus the inner ring is equal to seven</li>
+<li>three times the inner ring plus the middle ring is equal to the outer ring plus one.</li>
+</ul>
+<p>The selection of 10 in the outer ring, 5 in the middle ring, and 2 in the inner ring in order will unlock the door.</p>
+<p>Your task is to write a program that reads the numbers and the clues, and prints out the selection of numbers needed to unlock the door. Each clue will be given to you as a linear algebraic expression, described below, as we do not believe that you fancy parsing the clues yourself. The above clues would be written as:</p>
+<pre>
+  Router - 2 Rmiddle + 0 Rinner = 0
+0 Router +   Rmiddle +   Rinner = 7
+- Router +   Rmiddle + 3 Rinner = 1
+</pre></section>
+<section data-kind="input"><p>The input consists of many test cases. The description of each test case consists of:</p>
+<ul>
+<li>An integer K (3 &lt; K &lt; 10), on a line by itself, which indicates the number of rings in the lock and the number of clues.</li>
+<li>Each of the following K lines contains the numbers displayed on one ring starting with the outer ring and terminating with the inner-most ring. Each line contains a set of positive integers.</li>
+<li>Each of the following K lines contains a description of one clue. Each clue is described by the coefficients of the corresponding linear algebraic equations.</li>
+</ul>
+<p>The values of all numbers displayed on the rings and of all coefficients in the clues are between 1 and 99, inclusive. </p>
+<p>A zero on a line by itself indicates the end of input and should not be processed.</p></section>
+<section data-kind="output"><p>For each test case print the numbers from each ring needed to open the lock on a line by themselves. The answer is to be listed from the outer ring to the inner-most ring.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+11 4 2 15 7 10 9 2
+4 8 1 12 7 11 6 5
+3 4 1 13 2 14
+1 -2 0 = 0
+0 1 1 = 7
+-1 1 3 = 1
+0
+</pre>
+<pre data-kind="sample-output">10 5 2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; South Pacific &gt; South Pacific Region &gt; 2012 ACM South Pacific Programming Contest G번</p></section>
+</article>

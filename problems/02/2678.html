@@ -1,0 +1,116 @@
+<article data-problem-id="2678" data-locale="ko">
+<h1 data-kind="title">2678. 에드삭 데이터 디코딩하기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>EDSAC (ElectronicDelay Storage Automatic Calculator)은 프로그램을 주기억장치에 두고 실행할 수 있는 최초의 디지털 컴퓨터이다. EDSAC에는 가산기를 사용하는 명령어가 내장되어 있으며, 17비트 word 타입과 35비트 double word 타입을 기반으로 계산한다. 또한 입출력을 위해 5비트 텔레타이프 코드를 사용한다.</p>
+<p>EDSAC 프로그램은 매우 간단한 어셈블리어로 만들 수 있다. 이 어셈블리어의 각 명령어는 문자 하나와 음이 아닌 십진수 주소값, 그리고 F나 D로 이뤄져 있다. F는 full word타입, D는 double word타입을 의미한다. 예를 들어 명령어 "A 128 F"는 가산기에 메모리 상에서 128 주소에 있는 full word 타입 변수값을 더하라는 의미이다. 이 연산은 이진수로 11100000100000000으로 표현된다. 앞의 11100은 "add"를 의미하는 5비트의 opcode이고, 다음 11비트 00010000000(=128)은 피연산자를 나타내며, 마지막의 0은 full word타입을 연산한다는 것을 의미한다. (double word 타입이라면 마지막 자리는 1이 된다.)</p>
+<p>EDSAC 연산은 고정소수점 2의 보수 연산이지만, 단순한 정수 사칙연산이 아닌 현대 컴퓨터와 비슷한 방법으로 수를 연산한다. EDSAC의 연산 장치는 소수점이 가장 높은 자릿수(가장 왼쪽에 있는 자릿수)와 그 다음 자릿수(바로 오른쪽에 있는 자릿수) 사이에 있다고 가정한다. 따라서 17비트 word 타입 x의 표현 범위는 -1.0 ≤ x &lt; 1.0이다.</p>
+<table>
+<thead>
+<tr>
+<th>값</th>
+<th>이진수 표현</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-1.0</td>
+<td>10000000000000000</td>
+</tr>
+<tr>
+<td>1/2</td>
+<td>01000000000000000</td>
+</tr>
+<tr>
+<td>3/4</td>
+<td>01100000000000000</td>
+</tr>
+<tr>
+<td>-1/2</td>
+<td>11000000000000000</td>
+</tr>
+</tbody>
+</table>
+<p>따라서 가능한 가장 큰 양의 실수는 01111111111111111 = 0.9999847412109375이고, 가장 작은 양의 실수는 00000000000000001 = 2^(-16) = 0.0000152587890625이다.</p>
+<p>우연의 일치인지 의도적인 설계인지, opcode add 연산과 텔레타이프 코드 'A'는 11100으로 일치하며, subtract 연산과 'S' 역시 01100으로 일치한다. 또한 텔레타이프 코드로 표현할 수 있는 알파벳은 "PQWERTYUIOJ#SZK*?F@D!HNM&amp;LXGABCV"로 모두 32자인데, 5비트 opcode로 표현할 수 있는 수의 개수도 32개이다. (텔레타이프 코드로 P는 00000, Q는 00001로 위 순서대로 증가하여 V는 11111으로 표현된다.) 이 특성 덕분에 EDSAC 어셈블러를 만들기가 쉬워졌다.</p>
+<p>그러나 EDSAC 어셈블러에는 특별히 데이터 값을 표현하는 특별한 코드가 없다. 그래서 한 EDSAC 프로그래머는 일반 명령어를 데이터 값 표현에 쓰기로 했다. 예를 들어 상수 3/4(01100000000000000)는 “S 0 F로 표현되며, 1/3(약 00101010101010101)은 “T 682 D”로 표현된다. (T=00101, 682=010101010101)</p>
+<p>EDSAC 명령어가 주어졌을 때 이를 해당하는 십진수로 출력하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력의 첫 줄에 테스트 케이스의 수 P(1 ≤ P ≤ 1000)가 주어진다. 각 테스트 케이스는 "c d s" 형태의 EDSAC 명령어가 한 줄에 주어진다. c는 EDSAC 알파벳 문자 한 개이며, d는 부호 없는 십진수(0 &lt;= d &lt; 2^11), s는 'D' 또는 'F'이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 입력으로 주어진 EDSAC 명령어에 해당하는 하나의 십진수를 sb.ddd...의 형태로 출력한다. s는 마이너스 부호이며 음수일 경우에만 쓴다. b는 1 또는 0이며, d는 십진수 자리(0-9)이다. 소수점 아래 자리는 최소 1자리 이상, 최대 16자리 이하이다. 끝의 필요없는 0(Trailing zeros)은 출력하지 않는다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">13
+P 0 F
+I 0 F
+&amp; 0 F
+? 0 F
+Q 1228 D
+P 0 D
+V 2047 D
+* 2047 D
+? 0 D
+P 256 F
+V 1536 F
+T 682 D
+T 54 F
+</pre>
+<pre data-kind="sample-output">0.0
+0.5
+-0.5
+-1.0
+0.0999908447265625
+0.0000152587890625
+-0.0000152587890625
+0.9999847412109375
+-0.9999847412109375
+0.0078125
+-0.015625
+0.3333282470703125
+0.31414794921875
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Greater New York Region &gt; 2011 Greater New York Programming Contest D번</p><ul><li>문제를 번역한 사람: arine</li><li>잘못된 번역을 찾은 사람: bupjae</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">EDSAC 데이터 디코딩하기</h1>
+<section data-kind="description"><p>The world's first full-scale, stored-program, electronic, digital computer was the EDSAC (ElectronicDelay Storage Automatic Calculator). The EDSAC had an accumulator-based instruction set,operating on 17-bit words (and 35-bit double words), and used a 5-bit teletypewriter code for inputand output.</p>
+<p>The EDSAC was programmed using a very simple assembly language: a single letter opcodefollowed by an unsigned decimal address, followed by the the letter 'F' (for full word) or 'D' (for double word). For example, the instruction "A 128 F" would mean "add the full word at location 128 to the accumulator", and would be assembled into the 17-bit binary value, 11100000100000000,consisting of a 5-bit opcode (11100 = "add"), an 11-bit operand (00010000000 = 128), and a single 0 bit denoting a full word operation (a 1 bit would indicate a double word operation).</p>
+<p>Although arithmetic on the EDSAC was fixed point two's complement binary, it was not mere integer arithmetic (as is common with modern machines). The EDSAC hardware assumed a binary point between the leftmost bit and its immediate successor. Thus the hardware could handle only values in the range -1.0 &lt;= x &lt; 1.0. For example:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Binary Representation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-1.0</td>
+<td>10000000000000000</td>
+</tr>
+<tr>
+<td>1/2</td>
+<td>01000000000000000</td>
+</tr>
+<tr>
+<td>3/4</td>
+<td>01100000000000000</td>
+</tr>
+<tr>
+<td>-1/2</td>
+<td>11000000000000000</td>
+</tr>
+</tbody>
+</table>
+<p>As you can see, the largest possible positive value was:</p>
+<p>01111111111111111 = 0.9999847412109375</p>
+<p>and the smallest possible positive value was:</p>
+<p>00000000000000001 = 2<sup>-16</sup> = 0.0000152587890625</p>
+<p>(This also happens to be the increment between successive values on the EDSAC).</p>
+<p>By a curious coincidence (or an elegant design decision), the opcode for the add operation (11100) was the same as the teleprinter code for the letter 'A'. The opcode for subtract was the same as the teleprinter code for 'S' (01100), and so on. This simplified the programming for the assembler (which, incidentally, was a mere 31 instructions long). The EDSAC teleprinter alphabet was "PQWERTYUIOJ#SZK*?F@D!HNM&amp;LXGABCV" (with 'P' = 00000, 'Q' = 00001, and so on, up to 'V'= 11111).</p>
+<p>Unfortunately, the EDSAC assembler had no special directives for data values. On the other hand, there was no reason that ordinary instructions couldn't be used for this, thus, an EDSAC programmer desiring to reserve space for the constant 3/4 (represented as 01100000000000000) would use theinstruction "S 0 F" and for 1/3 (which is approximately represented as 00101010101010101) "T 682 D", and so on.</p>
+<p>Your job is to write a program that will translate EDSAC instructions into the appropriate decimal fractions.</p></section>
+<section data-kind="input"><p>The first line of input contains a single integer P, (1 ≤ P ≤ 1000), which is the number of data sets that follow. Each data set is a single line that contains N (the dataset number), followed by a space, followed by an EDSAC instruction of the form: cㅁdㅁs, where c is a single character in the EDSAC alphabet, d is an unsigned decimal number (0 &lt;= d &lt; 2<sup>11</sup>), and s is either a 'D' or 'F'. Note: ㅁ represents a single space.</p></section>
+<section data-kind="output"><p>For each data set there is one line of output. It contains the exact decimal fraction represented by the by the EDSAC instruction, including a minus sign (for negative values). The format for the decimal fraction is: sb.ddd…, where s is an optional minus sign, b is either a 1 or 0, and d is any decimal digit (0-9). There must be at least 1 and at most 16 digits after the decimal point. Trailing zeros in the fraction must be suppressed.</p></section>
+</section>
+</article>

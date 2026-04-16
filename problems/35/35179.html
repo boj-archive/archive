@@ -1,0 +1,79 @@
+<article data-problem-id="35179" data-locale="en">
+<h1 data-kind="title">35179. Dodgeball Diplomacy</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="30" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="interactive"></span></header>
+<section data-kind="description"><p>A region consists of $N$ cities, numbered from $1$ to $N$. These cities may establish treaties, which indicate their willingness to collaborate with each other.</p>
+<p>An <em>alliance</em> is a group of cities where each city is connected to every other city in the group through one or more treaties. The size of an alliance is the number of cities that belong to that alliance.</p>
+<p>Each treaty has a length, representing the number of pages used to draft it. To reduce bureaucracy, cities will occasionally remove the longest active treaty (i.e., the one with the highest page count).</p>
+<p>Beyond administrative matters, the cities also engage in dodgeball rounds between alliances. A dodgeball round follows the following rules:</p>
+<ul>
+<li>Each alliance forms a team.</li>
+<li>Alliances are paired up to play against each other.</li>
+<li>If the number of alliances is odd, one team will play against an empty alliance of size $0$.</li>
+<li>The unfairness score of a match between two alliances of sizes $A$ and $B$ is $|A-B|$.</li>
+<li>The total unfairness score for a round is the sum of unfairness scores across all matches.</li>
+</ul>
+<p>You must determine the minimum possible total unfairness score by optimally pairing the alliances.</p></section>
+<section data-kind="input"><p>The program should read:</p>
+<ul>
+<li>Line 1: $N$ $Q$</li>
+<li>Next $Q$ lines: one of
+<ul>
+<li><code>a</code> $u$ $v$ $p$</li>
+<li><code>r</code></li>
+<li><code>d</code></li>
+</ul>
+</li>
+</ul></section>
+<section data-kind="output"><p>For each query of type <code>d</code>, the program should immediately output the corresponding answer before processing further queries. You must also flush the output immediately, e.g.:</p>
+<ul>
+<li>C++: <code>std::cout &lt;&lt; std::endl;</code></li>
+<li>Python: <code>print("", flush=True)</code></li>
+</ul></section>
+<section data-kind="constraint"><ul>
+<li>$1 \leq N \leq 100000$</li>
+<li>$1 \leq Q \leq 500000$</li>
+<li>$1 \leq p \leq 10^9$</li>
+<li>$1 \leq u, v \leq N$</li>
+<li>$u \neq v$ for each <code>a</code> query</li>
+<li>No duplicate active treaty between $u$ and $v$</li>
+<li>All page counts $p$ are unique</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 5
+a 1 2 1
+a 2 3 2
+d
+r
+d
+</pre>
+<pre data-kind="sample-output">3
+1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6 10
+a 2 3 10
+a 1 2 5
+a 3 4 8
+d
+r
+d
+a 4 5 1
+a 3 6 7
+r
+d
+</pre>
+<pre data-kind="sample-output">4
+0
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Nordic Olympiad in Informatics &gt; 2025 A번</p><ul><li>문제를 만든 사람: David Rasmussen Lolck</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 3이다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,53 @@
+<article data-problem-id="1680" data-locale="ko">
+<h1 data-kind="title">1680. 쓰레기 수거</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>쓰레기장에서 출발한 쓰레기차가 여러 지점들을 방문하며 쓰레기를 모으고 있다. 쓰레기차는 쓰레기장에서 가까운 지점부터 방문하며, 쓰레기를 모으다가 다음과 같은 경우에 쓰레기장으로 돌아가 싣고 있는 쓰레기를 비운다.</p>
+<ol>
+<li>쓰레기의 양이 용량에 도달했을 때.</li>
+<li>그 지점의 쓰레기를 실었을 때 쓰레기차의 용량을 넘게 될 때.</li>
+<li>더 이상 쓰레기를 실을 지점이 없을 때.</li>
+</ol>
+<p>쓰레기 모으기는 쓰레기차가 모든 지점의 쓰레기를 수거하여 쓰레기장에 도달했을 때 끝난다. 또한, 쓰레기차가 특정 지점에서 쓰레기를 실을 때는 한 번에 모두 실어야 한다.(즉, 쓰레기의 일부를 싣고 쓰레기장에 다녀온 뒤 나머지를 싣는 것은 허용되지 않는다.)</p>
+<p>쓰레기차의 용량과 각 지점의 위치와 쓰레기의 양이 주어졌을 때, 위의 방법처럼 쓰레기차가 모든 쓰레기들을 쓰레기장에 수거했을 때 쓰레기차의 총 이동 거리를 구하자.</p></section>
+<section data-kind="input"><p>입력의 첫 번째 줄에는 테스트 케이스의 수 T가 주어진다.</p>
+<p>각 테스트 케이스의 첫 번째 줄에는 쓰레기차의 용량 W와 지점의 개수 N이 주어진다. <span>(1 &lt;= W &lt;= 1000, 1 &lt;= N &lt;= 1000)</span></p>
+<p>다음 N개의 줄에는 i번째 지점의 쓰레기장으로부터의 거리 x_i와 쓰레기의 양 w_i가 주어진다. 각 지점의 x_i는 서로 다르며 x_i가 작은 지점부터 순서대로 입력이 주어진다. <span>(0 &lt;= x_i &lt;= 100000, 1 &lt;= w_i &lt;= W) 모든 지점은 일직선 상에 있다.</span></p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대하여, 쓰레기차가 모든 쓰레기를 수거하여 쓰레기장에 도달할 때까지 움직인 거리를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+2 2
+1 1
+2 2
+6 3
+1 1
+2 2
+3 3
+3 3
+1 2
+2 2
+3 1
+</pre>
+<pre data-kind="sample-output">8
+6
+10
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; Alberta Collegiate Programming Contest &gt; ACPC 2012 G번</p><ul><li>문제를 번역한 사람: inhibitor</li><li>빠진 조건을 찾은 사람: lovinix</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Garbage Collection</h1>
+<section data-kind="description"><p>Garbage truck is collecting garbage on its route starting at the dump and collecting garbage from pick up points in order (closest first). Garbage truck returns to the dump and empties its contents if it either</p>
+<ol>
+<li>is full or</li>
+<li>cannnot load the garbage at the current point because it will put the load over the weight limit (the truck driver has no way of knowing the weight of the garbage at a particular pick up point until the truck reaches that point) or</li>
+<li>there are no more pick up points left</li>
+</ol>
+<p>The pick up run ends when the truck returns to the dump after the case #3. In the case where both rule #1 and rule #3 apply, we consider only the latter one (the run is over). Also note that there are no partial pick ups (e.g. this is not allowed: get a portion of garbage at some point until truck is full and come back for the rest).</p>
+<p>Given the weight limit that truck can carry and the list of pick up points with garbage weights, what is the distance that the truck will cover following the rules above?</p></section>
+<section data-kind="input"><p>Input starts with an integer T on the first line, the number of test cases. Each case starts with the line with two integers W and N, the weight limit and the number of pick up points, respectively.</p>
+<p>Then N lines follow, each containing integers x_i and w_i, the distance from the dump and the weight of the garbage at the pick up point respectively.</p>
+<p>Constraints are as given: 1&lt;=W&lt;=1000, 1&lt;=N&lt;=1000, 0&lt;x_i&lt;=100,000, 1&lt;=w_i&lt;=W. Distances are distinct and given in order, i.e. for each i&lt;j, x_i&lt;x_j.</p></section>
+<section data-kind="output"><p>For each test case output an integer on a line - the distance covered by the garbage truck.</p></section>
+</section>
+</article>

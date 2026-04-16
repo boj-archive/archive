@@ -1,0 +1,52 @@
+<article data-problem-id="19160" data-locale="en">
+<h1 data-kind="title">19160. Regular Forestation</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A forestation is an act of planting a bunch of trees to grow a forest, usually to replace a forest that had been cut down. Strangely enough, graph theorists have another idea on how to make a forest, i.e. by cutting down a tree!</p>
+<p>A tree is a graph of N nodes connected by N − 1 edges. Let u be a node in a tree U which degree is at least 2 (i.e. directly connected to at least 2 other nodes in U). If we remove u from U, then we will get two or more disconnected (smaller) trees, or also known as forest by graph theorists. In this problem, we are going to investigate a special forestation of a tree done by graph theorists.</p>
+<p>Let V (S) be the set of nodes in a tree S and V (T) be the set of nodes in a tree T. Tree S and tree T are <strong>identical</strong> if there exists a bijection f : V (S) → V (T) such that for all pairs of nodes (s<sub>i</sub>, s<sub>j</sub>) in V(S), s<sub>i</sub> and s<sub>j</sub> is connected by an edge in S if and only if node f(s<sub>i</sub>) and f(s<sub>j</sub>) is connected by an edge in T. Note that f(s) = t implies node s in S corresponds to node t in T.</p>
+<p>We call a node u in a tree U as a good cutting point if and only if the removal of u from U causes two or more disconnected trees, and all those disconnected trees are pairwise identical.</p>
+<p>Given a tree U, your task is to determine whether there exists a good cutting point in U. If there is such a node, then you should output the maximum number of disconnected trees that can be obtained by removing exactly one good cutting point.</p>
+<p>For example, consider the following tree of 13 nodes.</p>
+<p><img alt="" src="./assets/19160/296e2879-c043-400e-8885-11003c01319c"/></p>
+<p>There is exactly one good cutting point in this tree, i.e. node 4. Observe that by removing node 4, we will get three identical trees (in this case, line graphs), i.e. {5, 1, 7, 13}, {8, 2, 11, 6}, and {3, 12, 9, 10}, which are denoted by A, B, and C respectively in the figure.</p>
+<ul>
+<li>The bijection function between A and B: f(5) = 8, f(1) = 2, f(7) = 11, and f(13) = 6.</li>
+<li>The bijection function between A and C: f(5) = 3, f(1) = 12, f(7) = 9, and f(13) = 10.</li>
+<li>The bijection function between B and C: f(8) = 3, f(2) = 12, f(11) = 9, and f(6) = 10.</li>
+</ul>
+<p>Of course, there exists other bijection functions for those trees.</p></section>
+<section data-kind="input"><p>Input begins with a line containting an integer: N (3 ≤ N ≤ 4000) representing the number of nodes in the given tree. The next N − 1 lines each contains two integers: a<sub>i</sub> b<sub>i</sub> (1 ≤ a<sub>i</sub> &lt; b<sub>i</sub> ≤ N) representing an edge (a<sub>i</sub>, b<sub>i</sub>) in the given tree. It is guaranteed that any two nodes in the given tree are connected to each other by a sequence of edges.</p></section>
+<section data-kind="output"><p>Output in a line an integer representing the maximum number of disconnected trees that can be obtained by removing exactly one good cutting point, or output -1 if there is no such good cutting point.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">13
+1 5
+1 7
+2 4
+2 8
+2 11
+3 12
+4 7
+4 12
+6 11
+7 13
+9 10
+9 12
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6
+1 2
+1 3
+2 4
+3 5
+3 6
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Indonesia &gt; Jakarta &gt; The 2019 ICPC Asia Jakarta Regional Contest F번</p></section>
+</article>

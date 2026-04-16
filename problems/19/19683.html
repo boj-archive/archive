@@ -1,0 +1,49 @@
+<article data-problem-id="19683" data-locale="en">
+<h1 data-kind="title">19683. Spring cleaning</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Spring cleanings are probably the most boring parts of our lives, except this year, when Flóra and her mother found a dusty old tree graph under the carpet.</p>
+<p>This tree has <em>N</em> nodes (numbered from 1 to <em>N</em>), connected by <em>N</em> − 1 edges. The edges gathered too much dust, so Flóra’s mom decided to clean them.</p>
+<p>Cleaning the edges of an arbitrary tree is done by repeating the following process: She chooses 2 different leaves (a node is a leaf if it is connected to exactly one other node by an edge), and cleans every edge lying on the shortest path between them. If this path has <em>d</em> edges, then the cost of cleaning this path is <em>d</em>.</p>
+<p>She doesn’t want to harm the leaves of the tree, so she chooses every one of them <strong>at most once</strong>. A tree is cleaned when all of its edges are cleaned. The cost of this is the sum of costs for all cleaned paths.</p>
+<p>Flóra thinks the tree they found is too small and simple, so she imagines <em>Q</em> variations of it. In the <em>i</em>-th variation, she adds a total of <em>D<sub>i</sub></em> extra leaves to the <strong>original</strong> tree: for each new leaf, she chooses a node from the <strong>original</strong> tree, and connects that node with the new leaf by an edge. Note that some nodes may stop being leaves during this step.</p>
+<p>For all these <em>Q</em> variations, we are interested in the minimum cost that is required to clean the tree.</p></section>
+<section data-kind="input"><p>The first line contains two space-separated integers, <em>N</em> and <em>Q</em>.</p>
+<p>Each of the next <em>N</em> − 1 lines contains two space-separated integers <em>u</em> and <em>v</em>, denoting that nodes <em>u</em> and <em>v</em> are connected by an edge.</p>
+<p>The next <em>Q</em> lines describe the variations: the first integer in the <em>i</em>-th line is <em>D<sub>i</sub></em>. Then <em>D<sub>i</sub></em> space-separated integers follow: if the <em>j</em>-th number is <em>a<sub>j</sub></em>, it means that Flóra adds a new leaf to the node <em>a<sub>j</sub></em>. We may add more than one leaf to the same node.</p>
+<p>After each variation, Flóra restarts and adds extra leaves to the <strong>original</strong> tree.</p></section>
+<section data-kind="output"><p>You should print <em>Q</em> lines. In the <em>i</em>-th line print a single integer: the minimum cost required to clean the <em>i</em>-th variation of the tree. If the tree cannot be cleaned, print −1.</p></section>
+<section data-kind="constraint"><ul>
+<li>3 ≤ <em>N</em> ≤ 10<sup>5</sup></li>
+<li>1 ≤ <em>Q</em> ≤ 10<sup>5</sup></li>
+<li>1 ≤ <em>u</em>, <em>v</em> ≤ <em>N</em></li>
+<li>1 ≤ <em>D<sub>i</sub></em> ≤ 10<sup>5</sup> for all <em>i</em></li>
+<li>∑<em>D<sub>i</sub></em> ≤ 10<sup>5</sup> (1 ≤ <em>i</em> ≤ <em>Q</em>)</li>
+<li>1 ≤ <em>a<sub>j</sub></em> ≤ <em>N</em> for all <em>j</em> in every variation</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 3
+1 2
+2 4
+4 5
+5 6
+5 7
+3 4
+1 4
+2 2 4
+1 1
+</pre>
+<pre data-kind="sample-output">-1
+10
+8
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The following picture shows the second variation.</p>
+<p>A possible solution is to clean the path between leaves 1 − 6, A − 7 and B − 3.</p>
+<p><img alt="" src="./assets/19683/736ad6b9-c446-4318-a440-6c76354440dc"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2020 &gt; Day 2 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

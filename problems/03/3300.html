@@ -1,0 +1,49 @@
+<article data-problem-id="3300" data-locale="ko">
+<h1 data-kind="title">3300. 무어 기계</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>무어 기계는 상태에 의해서 출력이 결정되는 유한 상태 기계이다. 무어 기계는 이름은 미국의 수학자이자 컴퓨터 과학자 Edward F. Moore의 이름을 따서 지었다. 무어 기계의 상태 전이는 입력에 의해서 정해진다. 예를 들어, 입력이 "aabba"이면, 아래와 같은 무어 기계의 출력은 "PRETTY"가 된다.</p>
+<p><img alt="" src="./assets/3300/dea49e77-5c4d-4b34-bbf2-74c6a8a041d2.png"/></p>
+<p>위의 그림에서 동그라미는 상태를 나타내고, 화살표 위의 글자는 입력 심볼을 나타낸다. 상태 중 하나는 시작 상태로 디자인 되어져 있다. 이 상태는 출발 노드가 없는 화살표로 나타나 있다. 이 경우에 시작 상태는 1번 상태이다. 상태 N과 출력 심볼 S는 N/S로 나타낸다.</p>
+<p>대부분 경우에 무어 기계는 사이클을 가진다. 이 문제에서는 사이클이 전혀 없는 무어 기계를 다루며, 이런 종류의 기계를 직병렬 무어 기계라고 한다.</p>
+<p>직병렬 무어 기계의 한 출력 심볼이 지워져 있다. 기계의 출력이 주어졌을 때, 지워진 심볼을 찾는 프로그램을 작성하시오. 항상 지워진 심볼을 찾을 수 있는 것은 아니다.</p>
+<p>예를 들어, 아래 그림과 같은 직병렬 무어 기계가 있다.</p>
+<p><img alt="" src="./assets/3300/c23a35c1-067d-43ed-b4f0-e8f3b6ec2f99.png"/></p>
+<p>위의 그림에는 상태를 간단하게 나타내기 위해 출력 심볼만 나타나 있다. 빈 원은 출력 심볼이 지워진 상태이다. 예를 들어, 기계의 출력이 "ADC"인 경우에는, 지워진 심볼이 D임을 알 수 있다. 하지만, 출력이 "ABC" 라면, 주어진 심볼을 유일하게 결정할 수 없다. "ABD"는 이 기계에서 나올 수 없는 출력이기 때문에, 불가능한 경우이다.</p>
+<p>직병렬 무어 기계는 직병렬 그래프로 나타낼 수 있고, 간단히 표현할 수 있다. 상태가 하나이고, 출력이 S인 무어 기계는 'S' 로 나타낸다. 상태가 하나이고, 출력 심볼이 지워진 무어 기계는 '_'로 나타낸다. 여러 개의 부분 기계 M<sub>1</sub>, M<sub>2</sub>, ..., M<sub>k</sub>가 직렬로 연결된 무어 기계는 M<sub>1</sub>M<sub>2</sub>...M<sub>k</sub>로 나타낸다. 또, 부분 기계가 병렬로 연결된 무어 기계는 M<sub>1</sub>|M<sub>2</sub>|...|M<sub>k</sub>로 나타낸다. 한 무어 기계가 더 큰 무어 기계의 일부로 사용된다면, 그 부분을 괄호로 감싼다. 이 방법을 사용하면, 위의 무어 기계는 A(B|_)C로 나타낼 수 있다.</p>
+<p>직병렬 무어 기계와 그 기계의 출력이 주어졌을 때, 지워진 심볼을 구하는 프로그램을 작성하시오. 만약, 지워진 심볼을 유일하게 결정할 수 없다면, '_'를 출력한다. 또, 기계에서 나올 수 없는 출력이 주어진 경우에는 '!'를 출력한다.</p></section>
+<section data-kind="input"><p>첫째 줄에는 테스트 케이스의 개수 T가 주어진다. 각 테스트 케이스는 두 줄로 이루어져 있다. 첫째 줄에는 직병렬 무어 기계가 주어지고, 둘째 줄에는 기계의 출력이 주어진다. 출력 심볼은 알파벳 대문자로만 이루어져 있다. 무어 기계의 가장 바깥쪽 연결은 직렬이다. 또, 지워진 심볼의 개수는 하나이다. 각 줄의 길이는 100보다 작거나 같다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다, 지워진 심볼을 출력한다. 만약, 유일하게 결정할 수 없다면 '_'를 출력한다. 또, 입력으로 주어진 기계에서 만들 수 없는 경우에는 '!'를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+A(B|_)C
+ADC
+A(B|D|_)C
+ADC
+A(B|CD(E|_)G)E
+BOY
+</pre>
+<pre data-kind="sample-output">D
+_
+!
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Nationwide Internet Competition &gt; Daejeon Nationalwide Internet Competition 2013 G번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>데이터를 추가한 사람: sait2000</li><li>데이터를 만든 사람: myungwoo</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Moore Machine</h1>
+<section data-kind="description"><p>Moore Machine is a finite state machine of which the output is determined by the states of them. The Moore Machine is named after Edward F. Moore, an American mathematician and computer scientist. The state transition of a Moore Machine is directed by the given input. For example, if the input is given as “aabba,” the output of the following Moore Machine is “PRETTY.” </p>
+<p><img alt="" src="./assets/3300/dea49e77-5c4d-4b34-bbf2-74c6a8a041d2.png"/></p>
+<p>Figure 1. An example of a Moore Machine</p>
+<p>In Figure 1, a circle denotes each state and the label on the arrow denotes the input symbol. One of the states is designated as the start state, which is represented by an arrow with no origin pointing to the state. In this case, the start state is State 1. Each state N with output symbol S is depicted in label N/S. </p>
+<p>Generally, a Moore Machine can have cycles. However, we can think of a certain kind of Moore Machine which has no cycle at all. Let’s call this kind of Moore Machine a series-parallel Moore Machine. </p>
+<p>Unfortunately, one of the output symbols of a series-parallel Moore Machine is erased. The problem is to find the erased output symbol using the given output of the machine. Note that it is not always possible to find the erased symbol. For example, assume the following series-parallel Moore Machine is given. </p>
+<p><img alt="" src="./assets/3300/c23a35c1-067d-43ed-b4f0-e8f3b6ec2f99.png"/></p>
+<p>Figure 2. An example of a series-parallel Moore Machine</p>
+<p>In Figure 2, only the output symbols are shown as labels on states for simplicity. The white circle without any label denotes the state whose output symbol is erased. If the given output of the machine is “ADC,” then we can determine the erased symbol is D. However, if the output is “ABC,” we cannot uniquely determine the erased symbol. Or, if the output is given as “ABD,” it is not a valid output of this machine. Your program should also determine these impossible cases. </p>
+<p>Since the Moore Machine is reduced to a series-parallel graph, the representation of the machine itself can be defined in a straight-forward way. A Moore Machine consists of a single state, whose output is S, is denoted by S itself. A Moore Machine consists of a single state, whose output symbol is erased, is denoted by the underscore symbol ‘_’. The Moore Machine consists of a series of sub-machines, whose descriptions are M1, M2, ..., and Mk respectively, is denoted by M1M2...Mk The Moore Machine consists of a parallel connection sub-machines, whose descriptions are M1, M2, ..., and Mk respectively, is denoted by M1|M2|...|Mk. If a Moore Machine is used as a part of another bigger Moore Machine, the parentheses can be used for enclosing the part. Using this representation, the above Moore Machine can be given as A(B|_)C. </p>
+<p>Write a program determining the erased symbol for a given series-parallel Moore Machine and an output produced by the machine. If the erased symbol cannot be uniquely determined, print the underscore symbol ‘_’ instead. If the output cannot be produced from the given machine, print the exclamation mark ‘!’ instead. </p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. From the second line, each test case is given. A test case consists of two lines. The string in the first line of a test case contains the representation of the series-parallel Moore Machine. The second line contains an output of the machine. Only capital English alphabets are used for the output symbols. It is assumed that the outermost connection of the Moore Machine is serial. It is also assumed that there is only one erased symbol in the input machine. The lengths of the input lines of test cases are less than or equal to 100. </p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly one line for each test case. The line should contain the erased output symbol. If it cannot be determined, the underscore symbol should be printed. If the output cannot be produced from the machine, the exclamation mark symbol should be printed. </p></section>
+</section>
+</article>

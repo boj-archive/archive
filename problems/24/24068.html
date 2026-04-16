@@ -1,0 +1,77 @@
+<article data-problem-id="24068" data-locale="en">
+<h1 data-kind="title">24068. XCopy</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Today, at the end of the programming class, the teacher gave very difficult homework, so the children decided to cheat and copy it from one another. However, they have to work smart in order to not get caught cheating.</p>
+<p>The class has $N \times M$ students, placed in $N \times M$ benches on $N$ rows and $M$ columns. Two children are considered neighbours if one sits in a bench adjacent to the left, the right, above or below the bench in which the other one sits. The homework consists of finding a certain non-negative integer. In order for them to not get caught cheating, all these integers must be different. Also, the children are very lazy, therefore they will barely modify their answers when copying them from their neighbours. More precisely, each child’s answer differs by exactly one bit in base $2$ compared to any of his neighbours’ answers. For example $3$ and $2$ differ in exactly one bit, whereas $2$ and $4$ do not.</p>
+<p>The children don’t want to raise suspicion, therefore they want the largest answer that any of them gave to be as small as possible. Given $N$ and $M$, create a configuration of answers so that the teacher won’t find out the children cheated.</p></section>
+<section data-kind="input"><p>The input consists of $N$ and $M$ on a single line, separated by a single space.</p></section>
+<section data-kind="output"><p>The output consists of the optimal answers for the children. The output should have $N$ rows, each containing $M$ non-negative integers separated by a single space. These represent the answers for the children, according to where they sit in the class.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 ≤ N, M ≤ 2000$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+</pre>
+<pre data-kind="sample-output">5 4 6
+1 0 2
+9 8 10
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Within this section, a subscript after a number represents the base in which the number is written. For instance eight may be written as $8_{10} = 1000_2$.</p>
+<p>One set of optimal answers for the students are given in the following table:</p>
+<table>
+<tbody>
+<tr>
+<td>$0101_2 = 5_{10}$</td>
+<td>$0100_2 = 4_{10}$</td>
+<td>$0110_2 = 6_{10}$</td>
+</tr>
+<tr>
+<td>$0001_2 = 1_{10}$</td>
+<td>$0000_2 = 0_{10}$</td>
+<td>$0010_2 = 2_{10}$</td>
+</tr>
+<tr>
+<td>$1001_2 = 9_{10}$</td>
+<td>$1000_2 = 8_{10}$</td>
+<td>$1010_2 = 10_{10}$</td>
+</tr>
+</tbody>
+</table>
+<p>Observe that between any two adjacent benches the numbers differ with exactly one bit. The maximum value of the solution is $10$, which is the optimal answer. Clearly other solutions are optimal – such as the previous solution but flipped vertically or horizontally.</p>
+<p>Another possible partial solution in which the maximum is $15$ is:</p>
+<table>
+<tbody>
+<tr>
+<td>$0110_2$</td>
+<td>$0111_2$</td>
+<td>$0101_2$</td>
+</tr>
+<tr>
+<td>$1110_2$</td>
+<td>$1111_2$</td>
+<td>$1101_2$</td>
+</tr>
+<tr>
+<td>$1010_2$</td>
+<td>$1011_2$</td>
+<td>$1001_2$</td>
+</tr>
+</tbody>
+</table>
+<p>This solution would be scored, according to the scoring formula, with $59.1\%$ of the test case score.</p></section>
+<section data-kind="scoring"><p>This task accepts partial solutions, which will be scored partially depending on how close the answer is to the optimal answer, using the following scoring formula: $$S \cdot \max{\left(1 - \sqrt{\frac{\frac{G}{O}-1}{3}}, 0\right)}$$</p>
+<p>Where:</p>
+<ul>
+<li>$S$ is the test case’s score,</li>
+<li>$G$ is the given answer,</li>
+<li>$O$ is the optimal answer.</li>
+</ul>
+<p><strong>Warning!</strong> A solution that does not respect the output format (all numbers are distinct and any $2$ adjacent numbers differ by exactly $1$ bit in the base $2$ representation) will be scored with $0$ on that respective test case.</p></section>
+<section data-kind="source"><p>Olympiad &gt; European Junior Olympiad in Informatics &gt; eJOI 2021 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

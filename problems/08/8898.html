@@ -1,0 +1,41 @@
+<article data-problem-id="8898" data-locale="ko">
+<h1 data-kind="title">8898. 스포츠 전문 채널 GSK</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 자신의 이름을 딴 방송국 GSK를 만들었다. GSK는 스포츠 전문 방송국으로 곧 열리는 경기 N개를 모두 취재하려고 한다.</p>
+<p>각각의 스포츠 경기 E<sub>i</sub>(1 ≤ i ≤ n)의 시작 시간은 s<sub>i</sub>, 경기 시간은 d<sub>i</sub>, 경기장은 g<sub>i</sub>이다. g<sub>i</sub>에서 g<sub>j</sub>로 가는 이동 시간은 t<sub>i,j</sub>(1 ≤ i,j ≤ n)이며, t<sub>i,j</sub> = t<sub>j,i</sub>와 t<sub>i,j</sub> ≤ t<sub>i,k</sub> + t<sub>k,j</sub> (1 ≤ i,j,k ≤ n)을 만족한다.</p>
+<p>리포터는 경기가 열리는 동안 그 경기장에서 계속 취재를 해야 한다. 즉, 한 리포터가 두 경기 E<sub>i</sub>와 E<sub>j</sub>를 취재하려면, s<sub>i</sub> + d<sub>i</sub> + t<sub>i,j</sub> ≤ s<sub>j</sub> 나 s<sub>j</sub> + d<sub>j</sub> + t<sub>j,i</sub> ≤ s<sub>i</sub>를 만족해야 한다.</p>
+<p>경기 정보가 모두 주어졌을 때, 한 리포터가 동시에 취재할 수 없는 가장 큰 경기의 부분집합을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T가 주어진다. 각 테스트 케이스의 첫째 줄에는 경기의 수 n (1 ≤ n ≤ 1,000)이 주어진다. 둘째 줄에는 각 경기의 시작 시간 s<sub>i</sub>, 셋째 줄에는 경기 시간 d<sub>i</sub>가 주어진다. (1 ≤ s<sub>i</sub>, d<sub>i</sub> ≤ 1,000,000) 넷째 줄부터 총 n개 줄 중 i번째 줄에는 n-i+1개의 정수가 주어지며, t<sub>i,i</sub>, t<sub>i,i+1</sub>, ..., t<sub>i,n</sub>을 나타낸다. (0 ≤ t<sub>i,j</sub> ≤ 1,000,000) t<sub>i,i</sub>는 항상 0이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 두 줄을 출력한다. 첫째 줄은 한 리포터가 동시에 취재할 수 없는 가장 큰 경기의 부분집합의 크기 k이고, 둘째 줄에는 집합에 포함된 경기의 번호를 출력한다. (E<sub>i</sub>에서 i) 가능한 정답이 여러 가지인 경우에는 아무거나 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+3
+7 8 9
+1 1 1
+0 2 2
+0 1
+0
+2
+7 12
+3 2
+0 2
+0
+</pre>
+<pre data-kind="sample-output">3
+2 3 1
+1
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Daejeon 2012 K번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>잘못된 번역을 찾은 사람: pichulia</li><li>데이터를 만든 사람: myungwoo</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Sports Reporters</h1>
+<section data-kind="description"><p>A news agency wishes to cover sporting events that will take place soon. For each event E<sub>i</sub>, 1 ≤ i ≤ n, its starting time s<sub>i</sub>, duration time d<sub>i</sub>, and geographical site g<sub>i</sub> are known in advance. In addition, the travel time t<sub>i,j</sub> from g<sub>i</sub> to g<sub>j</sub> is also known for all 1 ≤ i,j ≤ n, where t<sub>i,j</sub> = t<sub>j,i</sub> and t<sub>i,j</sub> ≤ t<sub>i,k</sub> + t<sub>k,j</sub> for every 1 ≤ i,j,k ≤ n. In gathering news from an event, the news agency wants one reporter to fully take responsibility for the entire period of the event. This means that two events E<sub>i</sub> and E<sub>j</sub> may be assigned to the same reporter if s<sub>i</sub> + d<sub>i</sub> + t<sub>i,j</sub> ≤ s<sub>j</sub> or s<sub>j</sub> + d<sub>j</sub> + t<sub>j,i</sub> ≤ s<sub>i</sub>. <br/>
+ <br/>
+Under these constraints, a manager of the agency tries to identify a maximum subset of events such that no pair of events in the subset can be assigned to the same reporter. Write a program that solves the manager’s problem. </p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. Each test case is described by a number of lines. The first line of a test case contains an integer n, indicating the number of sporting events (1 ≤ n ≤ 1,000). Then, the second line n contains integers s<sub>1</sub>, s<sub>2</sub>, ..., s<sub>n</sub> separated by spaces, where s<sub>i</sub> is the starting time of event E<sub>i</sub> (1 ≤ s<sub>i</sub> ≤ 1,000,000). Similary, the third line contains n integers d<sub>1</sub>, d<sub>2</sub>, ..., d<sub>n</sub>, where d<sub>i</sub> is the duration time of E<sub>i</sub> (1 ≤ d<sub>i</sub> ≤ 1,000,000). In the following n lines, the i-th line contains n-i+1 integers t<sub>i,i</sub>, t<sub>i,i+1</sub>, ..., t<sub>i,n</sub>, where t<sub>i,j</sub> is the travel time from g<sub>i</sub> to g<sub>j</sub> (0 ≤ t<sub>i,j</sub> ≤ 1,000,000). You may assume t<sub>i,i</sub> = 0 for every i.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Print exactly two lines per each test case. The first line should contain the maximum number k of events in which no two can be assigned to the same reporter. Then, the second line should contain the indices of such k events (i.e., i for E<sub>i</sub>), separated by a space. If there are multiple solutions, just output any one of them.</p></section>
+</section>
+</article>

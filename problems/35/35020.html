@@ -1,0 +1,56 @@
+<article data-problem-id="35020" data-locale="en">
+<h1 data-kind="title">35020. Compact Encoding</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Binary formats often use compact representations for integers. Consider writing a 32-bit unsigned integer to a file: you must always reserve 4 bytes to represent it (remember, 8 bits make one byte). However, in many real-life applications, integer values tend to be small. Writing these small values using a fixed 4-byte representation results in files that are mostly filled with zero bytes.</p>
+<p>To make the representation more compact, we introduce the following encoding scheme. Each value is represented as a sequence of bytes $b_1, b_2, \ldots, b_k$, where each $b_i$ is an integer between $0$ and $255$, inclusive. The most significant bit of each byte serves as a continuation flag, and the lower $7$ bits carry the actual data. If the continuation flag is $1$, more bytes follow; for the last byte, it is $0$. The representation is <em>big-endian</em>, meaning that $b_1$ contains the most significant bits of the encoded value.</p>
+<p>For example, here's how to find the compact representation of $n = 112025$. First, we find its binary representation:</p>
+<p>$112025 = 11011010110011001_2$</p>
+<p>Next, we split it into 7-bit chunks, padding with zeros on the left if necessary:</p>
+<p>$0000110$ / $1101011$ / $0011001$</p>
+<p>The first two chunks have a following chunk, so the corresponding bytes have their most significant bit set to $1$. The last chunk has no following chunk, so its most significant bit is $0$. This gives us:</p>
+<p>$b_1 = 10000110_2 = 134$</p>
+<p>$b_2 = 11101011_2 = 235$</p>
+<p>$b_3 = 00011001_2 = 25$</p>
+<p>You are given an integer $n$, and your task is to find its compact representation.</p></section>
+<section data-kind="input"><p>The only line contains a single integer $n$ ($0 \le n \le 2^{31}-1$).</p></section>
+<section data-kind="output"><p>Print a sequence of integers between $0$ and $255$, inclusive, representing the compact encoding of $n$. The encoding must not contain leading bytes with zero data bits: that is, it may not start with $128$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">112025
+</pre>
+<pre data-kind="sample-output">134 235 25
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">128
+</pre>
+<pre data-kind="sample-output">129 0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">0
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">42
+</pre>
+<pre data-kind="sample-output">42
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">16384
+</pre>
+<pre data-kind="sample-output">129 128 0
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">2147483647
+</pre>
+<pre data-kind="sample-output">135 255 255 255 127
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; ICPC 2025-2026 Northwestern Russia Regional Contest C번</p></section>
+</article>

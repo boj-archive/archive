@@ -1,0 +1,97 @@
+<article data-problem-id="10049" data-locale="ja">
+<h1 data-kind="title">10049. 切り取り線 (Cutting)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>JOI 君はペーパークラフトが趣味である．今日も JOI 君はペーパークラフトの作品を作ろうとしている．</p>
+<p>まず，JOI 君は設計図にしたがって 1 枚の長方形の紙に N 本の切り取り線を印刷した．各切り取り線は，紙の縦または横の辺に平行な線分である．</p>
+<p>紙を切り出してできるすべての部分は作品の中で何らかの部品として用いられる．当然のことながら，部品数の多い作品は製作が大変である．JOI 君は，すべての切り取り線にしたがって紙を切り出したとき，紙がいくつの部分に分かれるかを知りたい．</p>
+<p>紙の大きさと，N 本の切り取り線の情報が与えられる．これらの切り取り線にしたがって紙を切り分けたとき，紙がいくつの部分に分かれるかを求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>標準入力から以下のデータを読み込め．</p>
+<ul>
+<li>1 行目には，整数 W, H, N が空白を区切りとして書かれている．W は紙の横の辺の長さを，H は紙の縦の辺の長さを，N は切り取り線の本数をそれぞれ表す．紙の左下，右下，左上，右上を，それぞれ座標 (0, 0), (W, 0), (0, H), (W, H) で表す．</li>
+<li>続く N 行のうちの i 行目 (1 ≤ i ≤ N) には，整数 A<sub>i</sub>, B<sub>i</sub>, C<sub>i</sub>, D<sub>i</sub> (0 ≤ A<sub>i</sub> ≤ C<sub>i</sub> ≤ W, 0 ≤ B<sub>i</sub> ≤ D<sub>i</sub> ≤ H) が空白を区切りとして書かれている．これは i 番目の切り取り線が (A<sub>i</sub>, B<sub>i</sub>) と (C<sub>i</sub>, D<sub>i</sub>) を結ぶ線分であることを表す．この線分は紙のいずれかの辺に平行な線分である．すなわち，A<sub>i</sub> = C<sub>i</sub> と B<sub>i</sub> = D<sub>i</sub> のうちのちょうど 1 つが成り立つ．また，ある切り取り線と，それに平行な他の切り取り線が共有点を持つことはなく，ある切り取り線と，それに平行な紙の辺が共有点を持つこともない．</li>
+</ul></section>
+<section data-kind="output"><p>標準出力に，紙がいくつの部分に分かれるかを表す整数を 1 行で出力せよ．</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ W ≤ 1 000 000 000．</li>
+<li>1 ≤ H ≤ 1 000 000 000．</li>
+<li>1 ≤ N ≤ 100 000．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10 10 5
+6 0 6 7
+0 6 7 6
+2 3 9 3
+2 3 2 10
+1 9 8 9
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">13 7 28
+1 1 4 1
+1 1 1 3
+2 2 3 2
+2 2 2 3
+1 3 2 3
+3 2 3 6
+4 1 4 6
+3 6 4 6
+5 1 8 1
+5 1 5 6
+6 2 7 2
+6 2 6 5
+7 2 7 5
+6 5 7 5
+8 1 8 6
+5 6 8 6
+9 1 12 1
+9 1 9 2
+9 2 10 2
+12 1 12 2
+11 2 12 2
+10 2 10 5
+9 5 10 5
+9 5 9 6
+11 2 11 5
+11 5 12 5
+12 5 12 6
+9 6 12 6
+</pre>
+<pre data-kind="sample-output">5
+</pre>
+</div>
+</section>
+<section data-kind="subtask" data-index="1">
+<h3>서브태스크 1 (5점)</h3>
+<ul>
+<li>W ≤ 1 000．</li>
+<li>H ≤ 1 000．</li>
+<li>N ≤ 1 000．</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="2">
+<h3>서브태스크 2 (5점)</h3>
+<ul>
+<li>N ≤ 1 000．</li>
+</ul>
+</section>
+<section data-kind="subtask" data-index="3">
+<h3>서브태스크 3 (20점)</h3>
+<p>共有点を持つような異なる 2 つの切り取り線の組の個数は，100 000 以下である．</p>
+</section>
+<section data-kind="subtask" data-index="4">
+<h3>서브태스크 4 (20점)</h3>
+<p>切り取り線上の任意の点から紙のある辺上の点まで，いくつかの切り取り線をたどって行くことができる．</p>
+</section>
+<section data-kind="subtask" data-index="5">
+<h3>서브태스크 5 (50점)</h3>
+<p>追加の制限はない．</p>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2013/2014 5번</p><ul><li>잘못된 데이터를 찾은 사람: imeimi2000</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

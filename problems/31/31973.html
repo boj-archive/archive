@@ -1,0 +1,44 @@
+<article data-problem-id="31973" data-locale="en">
+<h1 data-kind="title">31973. Flooding Wall</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>It's the 14th century and construction of the Trakai Island Castle is to begin soon. The first task on the chief architect's list is to plan the construction of the main castle wall.</p>
+<p>Building a wall that can protect the castle from any possible attack is quite tricky. To ensure the safety of the castle garrison, the chief architect has already narrowed the design space somewhat.</p>
+<p>Since attacks from the middle of the lake aren't as likely as attacks from the nearby shore, the wall does not need to form a closed loop. Instead, it will be in the shape of a straight line, and consist of $N$ segments arranged from one end to the other and numbered $1$ to $N$. What still remains is picking the height of each segment.</p>
+<p>The chief architect has already picked two possible heights for each segment. He decided that the height of the $i$-th segment will be either $a_i$ or $b_i$. Thus, $2^N$ possibilities remain.</p>
+<p>Having the castle on a small island in a lake has its difficulties. During stormy weather, the castle can get flooded. In such cases, water collects above wall segments if there are higher segments to each side of them, preventing the water from draining.</p>
+<p>For a particular choice of the segments’ heights, we are interested in the amount of water that will collect on the wall after a heavy storm. This is illustrated in the following figure, where the segments’ heights from left to right are $4$, $2$, $1$, $8$, $6$, $2$, $7$, $1$, $2$, $3$ and the level of water at each position is $4$, $4$, $4$, $8$, $7$, $7$, $7$, $3$, $3$, $3$.</p>
+<p><img alt="" src="./assets/31973/b49438b4-8916-45ab-b9f4-857d16fe0aca"/></p>
+<p>Formally, for every $i = 1, 2, \dots , N$, the level of water at position $i$ is at least $h$ if and only if there exist integers $l$ and $r$ such that $l ≤ i$ and $i ≤ r$ and the segment heights at positions $l$ and $r$ are at least $h$. In particular, the level of water at positions $1$ and $N$ is always equal to the heights of the corresponding segments, and the level of water at any position is always at least as large as the height of the corresponding segment. The amount of water that collects at position $i$ is equal to the difference between the level of water and the height of the segment. The total amount of water collected is just the sum of collected water at positions $1, 2, \dots , N$.</p>
+<p>Your task is to compute the sum, over all $2^N$ possible walls, of the total amount of collected water. You should output the answer modulo $10^9 + 7$.</p></section>
+<section data-kind="input"><p>The first line of the input contains one integer number $N$.</p>
+<p>The second line of the input contains $N$ integers $a_1 , a_2 , \dots , a_N$.</p>
+<p>The third line of the input contains $N$ integers $b_1 , b_2 , \dots , b_N$.</p></section>
+<section data-kind="output"><p>Your program should output a single integer, the sum of the total amount of water collected over all $2^N$ possible walls modulo $10^9 + 7$.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 ≤ N ≤ 5 \cdot 10^5$.</li>
+<li>$1 ≤ a_i , b_i ≤ 10^9$ and $a_i \ne b_i$ (for all $1 ≤ i ≤ N$).</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+1 1 1 1
+2 2 2 2
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">10
+1 2 3 4 5 6 7 8 9 10
+10 9 8 7 6 5 4 3 2 1
+</pre>
+<pre data-kind="sample-output">21116
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Baltic Olympiad in Informatics &gt; BOI 2024 F번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

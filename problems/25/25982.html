@@ -1,0 +1,73 @@
+<article data-problem-id="25982" data-locale="en">
+<h1 data-kind="title">25982. Cookbook Composition</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The world-famous chef Gordon Oliver is composing a new cookbook called "Becoming A Perfect Chef". He has a list of recipes that he wants to publish in the cookbook. Each recipe is in the form of a list of steps, where every step might depend on some previous steps (meaning a step cannot be started until all its dependencies have finished), and expected time per step.</p>
+<p>Gordon knows that, as an expert chef, he can multitask and do as many tasks simultaneously as needed. Meanwhile, a beginner can do one task at a time, so they need to execute them sequentially. He would like to order the recipes for the cookbook by accessibility, where the lowest $\frac{\text{beginner time}}{\text{expert time}}$ ratio recipes come first.</p>
+<p>As an example, consider the first sample case. For the oven dish, an expert chef like Gordon Oliver can prepare the tomatoes, eggplants, and sauce all at the same time (with the sauce taking the longest: $5$ time), and followed by arranging ($1$) and baking ($30$) the dish, this takes $5+1+30=36$ time. On the other hand, a beginner needs $2+2+5+1+30=40$ time to make the oven dish. This makes the accessibility ratio of the oven dish $40/36\approx 1.11$. The accessibility ratio of the ice cream is $1$ (because beginner and expert chefs both require $5+5+5+240=255$ time to prepare it), so it comes before the oven dish in the cookbook.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with an integer $n$ ($2\leq n\leq 500$), the number of recipes.</li>
+<li>Then, for every recipe:
+	<ul>
+<li>One line with the name of the recipe and an integer $s$ ($1\leq s\leq 50$), the number of steps in the recipe.</li>
+<li>$s$ lines, one for every step in the recipe, with the step name, an integer $t$ ($1\leq t\leq 10^6$), the step duration, an integer $d$ ($0\leq d\leq 49$), the number of dependencies, followed by a list of step names that this step depends on. A step only appears once all the steps that it depends on have been listed.</li>
+</ul>
+</li>
+</ul>
+<p>The recipe and step names consist of at most $10$ English lowercase letters (<code>a-z</code>).</p>
+<p>The recipe names are unique and the step names are unique per recipe.</p></section>
+<section data-kind="output"><p>Output the names of the recipes in the cookbook, ordered by accessibility.</p>
+<p>If there are multiple valid solutions, you may output any one of them.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+ovendish 5
+tomatoes 2 0
+eggplants 2 0
+sauce 5 0
+arrange 1 3 tomatoes eggplants sauce
+bake 30 1 arrange
+icecream 4
+mix 5 0
+heat 5 1 mix
+churn 5 1 heat
+freeze 240 1 churn
+</pre>
+<pre data-kind="sample-output">icecream
+ovendish
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+recipea 4
+stepa 5 0
+stepb 5 1 stepa
+stepc 2 0
+stepd 2 1 stepc
+recipeb 4
+stepa 1 0
+stepb 2 1 stepa
+stepc 2 1 stepa
+stepd 1 2 stepb stepc
+</pre>
+<pre data-kind="sample-output">recipea
+recipeb
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2
+recipea 2
+stepa 2 0
+stepb 2 1 stepa
+recipeb 2
+stepa 5 0
+stepb 5 1 stepa
+</pre>
+<pre data-kind="sample-output">recipeb
+recipea
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2022 Preliminaries C번</p><ul><li>문제를 만든 사람: Timon Knigge</li></ul></section>
+</article>

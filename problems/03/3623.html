@@ -1,0 +1,66 @@
+<article data-problem-id="3623" data-locale="ko">
+<h1 data-kind="title">3623. 상범이의 액자</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="64" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상범이는 수상한 것들을 모으는 취미가 있다. 이 상범이는 최근에 엄청 이상한 것을 발견했다. 그 이상한 물건은 철제 구조물로, 몇 개의 철 막대가 구슬과 납땜되어진 물건이었다. 이를테면 다음 그림과 같은 모양으로:</p>
+<p><img alt="" src="./assets/3623/88a65ee6-3d10-4137-b33b-21587d27b7f3"/></p>
+<p>상범이는 이 구조물을 보자마자 자신의 남자친구에게 줄 사진 액자를 만들 재료로 딱!이라고 생각했다.</p>
+<p>상범이가 원하는 액자는 반드시 철제 막대로 이루어진 닫힌 고리여야 한다. 이를 위해서 상범이는 몇 개의 구슬을 떼어내서 고리의 끝을 분리하고, 그런 막대들을 다시 납땜하는 식으로 고치기 시작했다.</p>
+<p>여기서 흥미로운 사실은, 상범이가 구슬을 떼어낼 때 막대를 어떤 식으로 분리할 지 마음대로 고를 수 있다는 것이다. 그러니까, 한 개의 구슬에 여러 개의 막대가 납땜되어있을 경우, 이 구슬을 제거하면서 일부 막대끼리는 붙여놓고, 어떤 건 분리하는 것이 가능하다.</p>
+<p>예를 들어, 위의 그림에 나온 구조물을 상범이가 남자친구에게 줄 액자로 만들기 위해서는 A번 구슬을 떼어내면서 막대 1번을 분리한다. 그 다음 D번 구슬을 떼어내면서 막대 4-5번 쌍과 3-7번 쌍을 분리하고(4번과 5번은 여전히 납땜되어진 채로 두고, 3-7번도 납땜되어진 채로 둔다), E번 구슬을 떼어내면서 막대 7번을 분리한다. 마지막으로 끝이 연결되지 않은 1번과 7번 막대를 연결하면 상범이가 남자친구에게 선물할 액자인 1-7-3-2-4-5-6-8이란 이름의 구조물이 완성된다.</p>
+<p><img alt="" src="./assets/3623/51813a2d-7496-4794-a4d7-6e729ff2f613"/></p>
+<p>상범이는 의외로 게으르기 때문에 최소한의 동작(구슬을 떼어내는 것, 두 개의 막대를 연결하는 것)을 통해 액자를 완성하고싶다.</p>
+<p>철제 구조물의 초기 상태가 주어졌을 때, 이 구조물은 얼마나 많은 동작을 통해야 액자가 될 수 있을지 구해보자.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 구슬의 수 N(0 ≤ N ≤ 1000)과 막대의 수 M(2 ≤ M ≤ 50,000)이 주어진다.</p>
+<p>구슬의 번호는 1번부터 N번으로 매겨지며, 이어지는 M개의 줄에는 막대의 양 끝이 연결된 구슬의 번호를 나타내는 두 개의 정수가 주어진다.</p>
+<p>철제 구조물의 초기 상태는 연결된 상태가 아닐 수도 있으며(즉, 여러 개의 구조물 조각으로 이루어져있을 수도 있다). 구슬 하나에 막대가 하나만 연결되어있을 수도 있는데, 이런 경우, 구슬은 연결된 막대가 다른 막대와 연결되기 전에 떼어내지 않아도 된다.</p>
+<p>또한, 막대가 하나도 연결되지 않은 구슬도 있을 수 있다. 상범이는 구슬이 아닌 막대기에만 관심이 있으므로, 그런 구슬은 붙여도 되고 붙이지 않아도 된다.</p></section>
+<section data-kind="output"><p>상범이가 남자친구에게 줄 액자를 만들기 위해 행해야 하는 동작의 최소 횟수를 나타내는 정수 한 개를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 8
+1 2
+1 3
+3 4
+1 4
+4 6
+5 6
+4 5
+1 5
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">0 2
+0 0
+0 0
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3 3
+0 1
+0 0
+2 2
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2006 I번</p><ul><li>문제를 번역한 사람: slrkskfzz</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Ideal Frame</h1>
+<section data-kind="description"><p>Peter is fond of collecting various funny things. He can spend hours restoring and polishing some useless item he had found in a garbage heap.</p>
+<p>Recently he has found a really nice thing. It is a small metal construction that consists of several iron rods soldered together with little tin beads. An example of such construction is shown on the picture below.</p>
+<p><img alt="" src="./assets/3623/88a65ee6-3d10-4137-b33b-21587d27b7f3"/></p>
+<p>Peter has immediately understood that these nice rods are exactly what he needs for the frame around the photo of his girlfriend. The frame must have a form of a closed chain of rods. To do the transformation Peter would unsolder some beads, releasing the rods ends, and after that solder some free rod ends together again. When unsoldering a bead, Peter can separate the ends of the rods connected at that bead, in arbitrary way — that is, he can choose an arbitrary partition of rods connected to the bead into non-empty groups, so that once the bead is unsoldered only the rods belonging to the same group remain connected to each other.</p>
+<p>For example, to turn the construction on the picture above to a frame, he could unsolder the bead A, separating the end of rod 1, unsolder the bead D, separating pairs or rods 4–5 and 3–7 (but keeping the rods in pairs connected), and unsolder the bead E, separating the end of the rod 7. After that he needs to solder the free ends of rods 1 and 7 to get the frame 1–7–3–2–4–5–6–8.</p>
+<p><img alt="" src="./assets/3623/51813a2d-7496-4794-a4d7-6e729ff2f613"/></p>
+<p>Now help Peter to ﬁnd the way to create the frame from the construction he has got by making as few operations as possible. There are two types of operations: unsoldering a bead, and soldering two free ends of rods together. Unsoldering is counted as one operation no matter how many rods were connected in a bead and how they were rearranged.</p></section>
+<section data-kind="input"><p>The ﬁrst line of the input ﬁle contains two integer numbers n and m — the number of beads and the number of rods, respectively (0 ≤ n ≤ 1000, 2 ≤ m ≤ 50 000). Let the beads be numbered from 1 to n. The following m lines contain two integer numbers each — the numbers of the beads connected by the corresponding rod. If the end of the rod is not connected to any bead, 0 is used.</p>
+<p>The construction may be not connected (i.e. it can consist of several pieces). There can be beads that have only one rod soldered into it. These beads need not be unsoldered before the corresponding end of the rod is soldered to another one.</p>
+<p>There can also be beads that have no rods soldered into it. Since Peter is only interested in rods, these beads need not be soldered/unsoldered.</p></section>
+<section data-kind="output"><p>Output one integer number — the number of operations Peter needs to create the frame from the construction described in the input ﬁle.</p></section>
+</section>
+</article>

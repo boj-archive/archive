@@ -1,0 +1,43 @@
+<article data-problem-id="6612" data-locale="ko">
+<h1 data-kind="title">6612. 개미의 이동</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>개미 N마리가 나무 판자 위에서 행진을 하고 있다. 개미는 1초에 1cm씩 앞으로 전진한다. 두 개미가 같은 곳에서 만나게 되면, 즉시 방향을 바꾸고 반대 방향으로 전진하게 된다. 개미가 나무의 끝에 도착하게 되면, 개미는 땅으로 떨어지고, 다른 개미에게 영향을 끼칠 수 없게 된다. (개미의 크기는 무시할 수 있다)</p>
+<p><img alt="" src="./assets/6612/88391511-daa9-47bf-9fc4-6cd7b56a7b75.png"/></p>
+<p>위의 그림은 시간이 0인 순간이다. 1초가 지난 후에 E와 A는 2에서 만나고, 두 개미는 방향을 바꾸게 된다. 1.5초가 지난 후에는 A와 B가 만나게 되고 동시에 C와 D도 만나게 된다. 네 개미는 모두 방향을 바꾼다. 0.5초가 지난 후 (3초)에는 E가 땅으로 떨어지게 된다.</p>
+<p>개미의 움직임을 시뮬레이트하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>입력은 여러 개의 테스트 케이스로 이루어져 있다. 각 테스트 케이스의 첫째 줄에는 나무의 길이 L (단위: cm, 1 ≤ L ≤ 99,999)과 개미의 수 A (1 ≤ A ≤ L+1)가 주어진다.</p>
+<p>다음 A개 줄에는 개미의 위치 X<sub>i</sub> (0 ≤ X<sub>i</sub> ≤ L)와 개미가 바라보고 있는 방향 (L: 왼쪽, R: 오른쪽)이 주어진다. 두 개미가 같은 위치에 있는 경우는 없다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스 마다, "The last ant will fall down in T seconds - started at P."를 출력한다.</p>
+<p>T는 마지막 개미가 떨어진 시간, P는 그 개미가 시간 0 때 있었던 위치이다. 두 개미가 동시에 떨어지는 경우에는 "started at P and Q"를 출력한다. (P &lt; Q)</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">90000 1
+0 R
+10 1
+0 L
+14 5
+3 L
+6 L
+13 L
+8 R
+1 R
+</pre>
+<pre data-kind="sample-output">The last ant will fall down in 90000 seconds - started at 0.
+The last ant will fall down in 0 seconds - started at 0.
+The last ant will fall down in 13 seconds - started at 6 and 8.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CERC 2007 Practice Session PA번</p><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; CTU Open Contest &gt; CTU Open Contest 2012 A번</p><ul><li>문제를 번역한 사람: baekjoon</li><li>문제의 오타를 찾은 사람: pichulia</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Andrew the Ant</h1>
+<section data-kind="description"><p>Andrew the Ant is fascinated by the behavior of his friends. Thousands of them are marching their paths on and on. They can build highly organized ant-hills. Sometimes, however, they act a little bit stupidly.</p>
+<p>Recently, Andrew watched his fellow ants marching on top of a long piece of wood. He noticed their behavioral pattern is very simple: Each ant walks slowly forward with a constant speed of 1 cm per second. Whenever it meets another ant, both of them only touch with their antennae and immediately turn around and walk the opposite direction. If an ant comes to the end of the wood, it falls down and does not aﬀect other ants anymore.</p>
+<p><img alt="" src="./assets/6612/88391511-daa9-47bf-9fc4-6cd7b56a7b75.png"/></p>
+<p>The picture above shows an example of moving ants in time 0 s. In one second, the ants E and A meet at position 2 and change their directions. The ant A then meets B in the next 1.5 seconds. At the same time (2.5 seconds after the start), the ants C and D will meet too. All four of them change their directions. In the next 0.5 second (time 3 s), the ﬁrst ant (E) falls down oﬀ the left end, etc.</p>
+<p>Your task is to simulate the movement of ants. For simplicity, suppose that the ants have zero size (although the picture could suggest something else).</p></section>
+<section data-kind="input"><p>ists of several scenarios. Each scenario starts with a line containing two integer numbers L and A, separated by a space. L is the length of the wood in cms (1 ≤ L ≤ 99 999), and A is the number of ants at the beginning of the simulation (1 ≤ A ≤ L+ 1).</p>
+<p>Then there are A lines, each containing a positive integer X<sub>i</sub>, one space, and an uppercase letter. The number (0 ≤ X<sub>i</sub> ≤ L) speciﬁes the position of the i-th ant and the letter its initial direction: either “L” for left (towards zero) or “R” for right. No two ants will start at the same position.</p></section>
+<section data-kind="output"><p>For each scenario, you should print a single line containing the text “The last ant will fall down in T seconds - started at P.”, where T is the exact time when the last ant (or two) reaches the end of the wood, and P is the position where that particular ant has originally started in time 0. If two last ants fall down at the same time, print “started at P and Q”, indicating both of their positions, P &lt; Q.</p></section>
+</section>
+</article>

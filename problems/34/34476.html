@@ -1,0 +1,56 @@
+<article data-problem-id="34476" data-locale="en">
+<h1 data-kind="title">34476. A-Skew-ed Reasoning</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The following is based on a true story – the names have been changed because. . . well, because you always change names in stories like this one.</p>
+<p>Professor Taylor Swift is grading a homework assignment on integer skew heaps. A skew heap is a binary tree with an integer stored in each node such that the value in any node is less than or equal to the values in any of its children. Note that the skew heap need not be a perfect binary tree; that is, the left and/or right subtree of any node may be empty.</p>
+<p>Inserting a value $x$ into a skew heap $H$ is done using the following recursive procedure:</p>
+<ul>
+<li>If $H$ is empty, make $H$ a skew heap consisting of a single node containing $x$.</li>
+<li>Otherwise, let $y$ be the value in the root of $H$.
+	<ul>
+<li>If $y &lt; x$, swap the two children of the root and recursively insert $x$ into the new left subtree.</li>
+<li>If $y ≥ x$, create a new node with value $x$ and make $H$ the left subtree of this node.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="" src="./assets/34476/36ba334e-d877-4316-9af1-893cb1579e7c"/></p>
+<p>Figure A.1: Example of inserting the value $7$ into a skew heap. The nodes storing $4$ and $5$ (marked in blue) have their children swapped, while the node storing $11$ becomes the left child of the newly inserted node (marked in red).</p>
+<p>Now, back to Professor Swift. The homework problem she has assigned asks the students to show the heap that results from inserting a given permutation of the numbers from $1$ to $n$, in the given order, into an empty heap. Surprisingly, some of the students have wrong answers! That got Professor Swift wondering: For a given heap, is there an input permutation that would have produced this heap? And if so, what are the lexicographically minimal and maximal such input permutations?</p></section>
+<section data-kind="input"><p>The first line of input contains an integer $n$ ($1 ≤ n ≤ 2 \cdot 10^5$), the number of nodes in the tree. These nodes contain the numbers from $1$ to $n$ exactly. This is followed by $n$ lines, the $i$<sup>th</sup> of which contains two integers $ℓ_i$ and $r_i$ ($i &lt; ℓ_i ≤ n$ or $ℓ_i = 0$; $i &lt; r_i ≤ n$ or $r_i = 0$), describing the values of the left and right children of the node storing $i$, where a value of $0$ is used to indicate that the corresponding child does not exist. It is guaranteed that this data describes a binary tree.</p></section>
+<section data-kind="output"><p>Output the lexicographically minimal input permutation that produces the given tree under the insertion method for skew heaps, followed by the lexicographically maximal such input permutation. These permutations may coincide, in which case you still need to output both. If no input permutation producing the given tree exists, output <code>impossible</code>.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7
+2 3
+4 5
+6 7
+0 0
+0 0
+0 0
+0 0
+</pre>
+<pre data-kind="sample-output">1 3 2 7 5 6 4
+7 1 5 3 2 6 4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+0 2
+0 0
+</pre>
+<pre data-kind="sample-output">impossible
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3
+2 0
+3 0
+0 0
+</pre>
+<pre data-kind="sample-output">2 3 1
+3 2 1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; World Finals &gt; ICPC World Finals 2025 A번</p></section>
+</article>

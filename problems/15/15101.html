@@ -1,0 +1,52 @@
+<article data-problem-id="15101" data-locale="en">
+<h1 data-kind="title">15101. Faulty Robot</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>As part of a CS course, Alice just finished programming her robot to explore a graph having n nodes, labeled 1, 2, . . . , n, and m directed edges. Initially the robot starts at node 1.</p>
+<p>While nodes may have several outgoing edges, Alice programmed the robot so that any node may have a forced move to a specific one of its neighbors. For example, it may be that node 5 has outgoing edges to neighbors 1, 4, and 6 but that Alice programs the robot so that if it leaves 5 it must go to neighbor 4.</p>
+<p>If operating correctly, the robot will always follow forced moves away from a node, and if reaching a node that does not have a forced move, the robot stops. Unfortunately, the robot is a bit buggy, and it might violate those rules and move to a randomly chosen neighbor of a node (whether or not there had been a designated forced move from that node). However, such a bug will occur at most once (and might never happen).</p>
+<p>Alice is having trouble debugging the robot, and would like your help to determine what are the possible nodes where the robot could stop and not move again.</p>
+<p>We consider two sample graphs, as given in Figures G.1 and G.2. In these figures, a red arrow indicate an edge corresponding to a forced move, while black arrows indicate edges to other neighbors. The circle around a node is red if it is a possible stopping node.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/15101/8b7dced0-cb5d-43cd-b319-f93db5493e54.png"/></td>
+<td><img alt="" src="./assets/15101/a0da69d4-6993-4562-833f-a6dbb654ecda.png"/></td>
+</tr>
+<tr>
+<td>Figure G.1: First sample graph.</td>
+<td>Figure G.2: Second sample graph.</td>
+</tr>
+</tbody>
+</table>
+<p>In the first example, the robot will cycle forever through nodes 1, 5, and 4 if it does not make a buggy move. A bug could cause it to jump from 1 to 2, but that would be the only buggy move, and so it would never move on from there. It might also jump from 5 to 6 and then have a forced move to end at 7.</p>
+<p>In the second example, there are no forced moves, so the robot would stay at 1 without any buggy moves. It might also make a buggy move from 1 to either 2 or 3, after which it would stop.</p></section>
+<section data-kind="input"><p>The first line contains two integers n and m, designating the number of nodes and number of edges such that 1 ≤ n ≤ 10<sup>3</sup>, 0 ≤ m ≤ 10<sup>4</sup>. The next m lines will each have two integers a and b, 1 ≤ |a|, b ≤ n and |a| ≠ b. If a &gt; 0, there is a directed edge between nodes a and b that is not forced. If a &lt; 0, then there is a forced directed edge from −a to b. There will be at most 900 such forced moves. No two directed edges will be the same. No two starting nodes for forced moves will be the same.</p></section>
+<section data-kind="output"><p>Display the number of nodes at which the robot might come to a rest.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">7 9
+1 2
+2 3
+-1 5
+2 6
+5 1
+-4 1
+5 6
+-6 7
+-5 4
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 2
+1 2
+1 3
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2017 Mid-Central Regional Programming Contest G번</p><p>ICPC &gt; Regionals &gt; North America &gt; South Central USA Regional &gt; 2017 South Central USA Regional Programming Contest C번</p></section>
+</article>

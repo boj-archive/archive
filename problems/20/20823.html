@@ -1,0 +1,29 @@
+<article data-problem-id="20823" data-locale="en">
+<h1 data-kind="title">20823. Glasspelet</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Kirderf och Slin har kommit tidigt till en stor fest där glass serveras till alla. Just nu är de ensamma i festlokalen där alla $N$ glassar är uppställda på en lång rad på ett bord. Den finns $K$ olika slags glassar, där varje sort representeras av ett heltal mellan $0$ och $K-1$.</p>
+<p>Slin och Kirderf är väldigt sugna på glass och tänker därför spela ett spel där de äter av glassarna. De gör vartannat drag, där ett drag går ut på att äta exakt en glass. När som helst kan festens organisatörer komma in i rummet, och då får det inte vara för uppenbart att Kirderf och Slin har ätit av glassarna. Därför kan de endast välja att äta glassen längst till vänster eller längst till höger, så att det inte blir några mellanrum i raden med glassar. Dessutom måste det alltid finnas minst en av varje glassort kvar, annars är det ju uppenbart att någon har ätit. Den som inte kan göra något drag förlorar.</p>
+<p>Kirderf vill absolut inte förlora mot Slin, därför har han bett dig skriva ett program som avgör vem som har en vinnande strategi vid olika tillstånd av spelet. Du kommer få $Q$ st frågor, där varje fråga är ett intervall $[L,R]$, och ditt program ska avgöra vem som har en vinnande strategi om bara glass nummer $L, L+1, \dots, R$ är kvar (glassarna är numrerade från $1$ till $N$ från vänster till höger).</p>
+<p>Att en spelare har en vinnande strategi innebär att den spelaren alltid kan se till att vinna spelet, oavsett vilka drag motståndaren gör. Det går att bevisa att någon av Kirderf eller Slin alltid har en vinnande strategi.</p></section>
+<section data-kind="input"><p>Den första raden innehåller tre heltal $N$, $K$, $Q$ ($1 \le K \le N \le 2 \times 10^5$, $1 \le Q \le 10^5$), Den andra raden innehåller $N$ heltal, alla mellan $0$ och $K-1$. Dessa beskriver hur raden med glassar ser ut. Varje glassort förekommer minst en gång. De följande $Q$ raderna innehåller två heltal $L_i$ och $R_i$ ($1 \le L_i \le R_i \le N$).</p></section>
+<section data-kind="output"><p>Skriv ut $Q$ rader med ett heltal för varje fråga. Om den spelare som börjar vid tillståndet $[L_i, R_i]$ har en vinnande strategi, skriv ut $1$. Om den andra spelaren har en vinnande strategi, skriv ut $2$. Om tillståndet inte är giltigt, dvs om varje glassort inte finns i intervallet, skriv ut $0$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 3 3
+0 0 1 2 0
+1 5
+1 4
+1 3
+</pre>
+<pre data-kind="sample-output">2
+1
+0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>I tillståndet $[1,5]$ (dvs alla $5$ glassar är kvar) har den andra spelaren en vinnande strategi. Oavsett vad den första spelaren gör har den andra spelaren ett möjligt drag, och efter det finns bara $3$ glassar kvar vilket innebär att den första spelaren förlorar.</p>
+<p>I tillståndet $[1,4]$ har den första spelaren en vinnande strategi, nämligen att ta bort glass nummer $1$.</p>
+<p>Tillståndet $[1,3]$ är inte giltigt eftersom ingen glass av sort $2$ finns bland de tre första.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2020 &gt; Online Qualification G번</p><ul><li>문제를 만든 사람: Fredrik Ekholm, Nils Gustafsson</li></ul></section>
+</article>

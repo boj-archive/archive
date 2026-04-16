@@ -1,0 +1,101 @@
+<article data-problem-id="35246" data-locale="en">
+<h1 data-kind="title">35246. Hybrid Search</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are the proud owner of a newly built house in the Efficient Residences complex, so effectively built that there are no redundant streets in it, looking like a tree from higher up. Rumor has it that the constructor will start connecting houses to the sewage network. You know in which order will the constructor go through the houses. Since you want yours connected as soon as possible, you count up a bribe to change a small part of the ordering process in your favour.</p>
+<p>You are given a tree with $N$ nodes that is rooted in the node with index $1$. You are also given the index of a node $K$, $1 \leq K \leq N$. We can do the following types of tree searches:</p>
+<ul>
+<li>Start with a BFS from $1$, and at some point change into a DFS (possibly immediately in $1$). We don't necessarily have to change into DFS during the search.</li>
+<li>Start with a DFS from $1$, and at some point change into a BFS (possibly immediately in $1$). We don't necessarily have to change into BFS during the search.</li>
+</ul>
+<p>After we change the search type (e.g. in node $z$), we will only visit the nodes from $z$'s subtree further on. We suppose that $z$ was already visited in the first search.</p>
+<p>You must compute for each of the two types of hybrid searches what is the smallest position in which the node with index $K$ can appear.</p>
+<p><strong>The tree neighbours are considered in the Breadth/Depth-First Searches in the order given in the input.</strong> You can consult below the exact implementations we use for DFS and BFS:</p>
+<p><strong>Algorithm 1</strong> Depth-First Search (DFS) / Breadth-First Search (BFS)</p>
+<pre>
+<strong>function</strong> traversal(<em>adj_lists</em>, <em>type</em>):
+    <em>p</em> ← empty list {will contain the traversal nodes}
+    <em>waiting</em> ← empty list {behaves as either a stack or a queue, depending on type}
+    <strong>append</strong> (1, <em>None</em>) to <em>waiting
+    </em><strong>while</strong> <em>waiting</em> is not empty:
+        (<em>node</em>, <em>father</em>) ← <strong>assign and pop rightmost if</strong> <em>type</em> = <strong>DFS else leftmost</strong> from <em>waiting
+</em>        <strong>append</strong> <em>node</em> to <em>p
+</em>        <strong>for each</strong> <em>neigh</em> in <strong>reversed</strong>(<em>adj_lists[node]</em>) <strong>if</strong> <em>type</em> = <strong>DFS else</strong> <em>adj_lists[node]</em>: {we need to reverse to enforce the input ordering for DFS}
+            <strong>if</strong> <em>neigh</em> ≠ <em>father</em>:
+                <strong>append</strong> (<em>neigh</em>, <em>node</em>) to <em>waiting
+</em>traversal(<em>adj_lists</em>, <em>type</em> ← <strong>DFS</strong> or <strong>BFS</strong>)
+</pre></section>
+<section data-kind="input"><p>The first line contains two numbers, $N$ and $K$ ($1 \leq N \leq 10^5$).</p>
+<p>The next $N - 1$ lines contain two numbers each, $A$ and $B$ ($1 \leq A, B \leq N$). There is an edge in the tree between the nodes indexed $A$ and $B$.</p>
+<p><strong>If $Y$ and $Z$ are children of $X$ and the edge $X$ $Y$ (or $Y$ $X$) appears before the edge $X$ $Z$ (or $Z$ $X$) in the input, then $Y$ will appear before $Z$ in any DFS or BFS from a node whose subtree contains $X$.</strong></p></section>
+<section data-kind="output"><p>Write on the first line the smallest position in the hybrid search the node indexed $K$ may be found (counting from $1$), if we start with a BFS.</p>
+<p>Write on the second line the analog if we start with a DFS.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">16 13
+1 2
+1 3
+1 4
+1 5
+2 6
+2 7
+3 11
+4 15
+4 16
+7 8
+7 9
+11 12
+11 13
+9 10
+12 14
+</pre>
+<pre data-kind="sample-output">7
+11
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">15 10
+1 2
+1 3
+2 4
+2 5
+3 6
+3 7
+4 8
+4 9
+5 10
+5 11
+6 12
+6 13
+7 14
+7 15
+</pre>
+<pre data-kind="sample-output">6
+7
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">11 10
+1 2
+1 3
+3 4
+4 5
+4 6
+5 7
+7 8
+6 9
+6 10
+1 11
+</pre>
+<pre data-kind="sample-output">9
+9
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/35246/358eece4-a6f8-4cbc-a1f7-49725007f95a"/></p>
+<p>Figure H.1: For the first example, if we start with BFS, it is optimal to switch to DFS in node $3$, $K = 13$ being the seventh visited node. If we switched in node $11$ instead, we would have needed $11$ positions instead. If we start with DFS, we could optimally change in either node $3$ or node $11$.</p>
+<p><img alt="" src="./assets/35246/553ac1a7-1a0d-4449-b07e-ca0be61d6f23"/></p>
+<p>Figure H.2: For the second example, if we start with DFS, it is also possible to achieve $7$ if we never change to BFS.</p>
+<p><img alt="" src="./assets/35246/4e1bee64-2d50-408d-954c-50971328853b"/></p>
+<p>Figure H.3: For the third example, it doesn't matter with which search we begin, as both hybrid strategies have an optimal answer of $9$. Note that if we instead only used one of the two basic searches, we would have gotten both times an answer of $10$.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; The UK &amp; Ireland Programming Contest &gt; UKIEPC 2025 H번</p></section>
+</article>

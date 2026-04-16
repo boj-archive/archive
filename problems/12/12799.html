@@ -1,0 +1,90 @@
+<article data-problem-id="12799" data-locale="en">
+<h1 data-kind="title">12799. Dijamant</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>We are observing class declarations in an object-oriented programming language similar to C++. Each class declaration is of the form “<em>K</em> : <em>P<sub>1</sub></em> <em>P<sub>2</sub></em> . . . <em>P<sub>k</sub></em> ;” where <em>K</em> is the name of the new class being declared, and <em>P<sub>1</sub></em>, <em>P<sub>2</sub></em>, . . . , <em>P<sub>k</sub></em> the names of classes being inherited by class <em>K</em>. For example, “<code>shape : ;</code>” is a declaration of class “<code>shape</code>” that does not inherit any other class, whereas “<code>square : shape rectangle ;</code>” is a declaration of class “<code>square</code>” that inherits classes “<code>shape</code>” and “<code>rectangle</code>”.</p>
+<p>If class <em>K<sub>1</sub></em> inherits class <em>K<sub>2</sub></em>, class <em>K<sub>2</sub></em> inherits class <em>K<sub>3</sub></em>, and so on, up to class <em>K<sub>m−1</sub></em> that inherits class <em>K<sub>m</sub></em>, then we say that all classes <em>K<sub>1</sub></em>, <em>K<sub>2</sub></em>, . . . , <em>K<sub>m−1</sub></em> are derived from class <em>K<sub>m</sub></em>. The rules of the programming language forbid circular definitions, so it is not allowed to have a class derived from itself. In other words, the class hierarchy forms a directed acyclic graph. Additionally, it is not allowed for a so-called diamond to appear in the class hierarchy. A diamond consists of four different classes <em>A</em>, <em>B</em>, <em>X</em>, <em>Y</em> such that it holds:</p>
+<ul>
+<li>Classes <em>X</em> and <em>Y</em> are derived from <em>A</em>.</li>
+<li>Class <em>B</em> is derived from both <em>X</em> and <em>Y</em>.</li>
+<li>Neither is class <em>X</em> derived from <em>Y</em>, nor is class <em>Y</em> derived from <em>X</em>.</li>
+</ul>
+<p><img alt="" src="./assets/12799/7371d43a-1ca1-42a8-8bbc-7336e8294b87.png"/></p>
+<p>Figure 1: A diamond</p>
+<p><img alt="" src="./assets/12799/2438bb50-48f2-45ce-bba2-9d35398e5e7e.png"/></p>
+<p>Figure 2: The hierarchy after processing all declarations from the first sample test</p>
+<p>You are given a series of class declarations to be processed sequentially, and determine for each one whether it is correctly declared. The correctly declared classes are added to the hierarchy, while the incorrect ones are discarded. Declaration “<em>K</em> : <em>P<sub>1</sub></em> <em>P<sub>2</sub></em> . . . <em>P<sub>k</sub></em> ;” is correctly declared if the following holds:</p>
+<ol>
+<li>Class <em>K</em> hasn’t been declared yet.</li>
+<li>All classes <em>P<sub>1</sub></em>, <em>P<sub>2</sub></em>, . . . , <em>P<sub>k</sub></em> have been previously declared. Notice that this condition ensures that a class can never be derived from itself, or that cycles cannot exist in the class hierarchy.</li>
+<li>By adding class <em>K</em> that inherits <em>P<sub>1</sub></em>, <em>P<sub>2</sub></em>, . . . , <em>P<sub>k</sub></em> the class hierarchy remains in order, that is, not a single diamond is formed.</li>
+</ol>
+<p>Write a programme that will process the declarations respectively as described above and determine the correctness of each one of them.</p></section>
+<section data-kind="input"><p>The first line of input contains the integer <em>n</em> – the number of declarations. Each of the following <em>n</em> lines contains a single declaration in the form of “<em>K</em> : <em>P<sub>1</sub></em> <em>P<sub>2</sub></em> . . . <em>P<sub>k</sub></em> ;” where <em>P<sub>1</sub></em>, <em>P<sub>2</sub></em>, . . . , <em>P<sub>k</sub></em> is a series of zero, one or more classes that class <em>K</em> inherits. All class names in a single declaration <em>K</em>, <em>P<sub>1</sub></em>, <em>P<sub>2</sub></em>, . . . , <em>P<sub>k</sub></em> are mutually different. Each class name is a string of at most 10 lower case letters of the English alphabet. All the elements of a declaration (the class names and characters “<code>:</code>” and “<code>;</code>”) are separated by exactly one space. In each specific declaration, for the number of classes <em>k</em> it holds 0 ≤ <em>k</em> ≤ 1 000.</p></section>
+<section data-kind="output"><p>You must output <em>n</em> lines. The <em>i</em><sup>th</sup> line must contain “<code>ok</code>” if the <em>i</em><sup>th</sup> declaration is correct, and “<code>greska</code>” if it isn’t.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">10
+shape : ;
+rectangle : shape ;
+circle : shape ;
+circle : ;
+square : shape rectangle ;
+runnable : object ;
+object : ;
+runnable : object shape ;
+thread : runnable ;
+applet : square thread ;
+</pre>
+<pre data-kind="sample-output">ok
+ok
+ok
+greska
+ok
+greska
+ok
+ok
+ok
+greska
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">9
+a : ;
+x : ;
+b : a x ;
+c : b ;
+d : a b c ;
+e : d a ;
+f : c e ;
+y : x ;
+g : c y e ;
+</pre>
+<pre data-kind="sample-output">ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+greska
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Clarification of the first example:</p>
+<ul>
+<li>The fourth declaration is incorrect because class “circle” has already been defined in the third row.</li>
+<li>The sixth declaration is incorrect because class “object” hasn’t been defined yet.</li>
+<li>The eighth declaration is correct because class “object” has now been declared, and the sixth declaration was discarded, so class “runnable” hasn’t been defined yet.</li>
+<li>The tenth declaration is incorrect because otherwise the following diamond forms: “shape”, “applet”, “square”, “runnable”.</li>
+</ul>
+<p>Clarification of the second example:</p>
+<p><img alt="" src="./assets/12799/33d3b456-f1ce-444f-90ab-38f66a86518e.png"/></p>
+<ul>
+<li>The tenth declaration is incorrect because otherwise the following diamond forms: “x”, “g”, “y”, “d” (and many other).</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2016 &gt; Croatian Olympiad in Informatics 2016 1번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

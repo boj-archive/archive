@@ -1,0 +1,107 @@
+<article data-problem-id="16365" data-locale="en">
+<h1 data-kind="title">16365. Square Root</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The square <em>T</em><sup>2</sup> of a tree <em>T</em> is defined as a simple undirected graph with the same vertex set as <em>T</em> and the edge set that is augmented in such a way that two vertices of <em>T</em><sup>2</sup> are adjacent if and only if there exists a path of length at most two in <em>T</em> joining them. That is, its vertex set is equal to that of <em>T</em> and its edge set is equal to {(<em>u</em>, <em>v</em>) : <em>d<sub>T</sub></em>(<em>u</em>, <em>v</em>) ≤ 2}, where <em>d<sub>T</sub></em>(<em>u</em>, <em>v</em>) denotes the distance between <em>u</em> and <em>v</em> in <em>T</em>. Figure I.1 shows a tree and its square.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/16365/a0fe23d9-e2a0-4b12-b882-a2ec161a79c5"/></td>
+<td><img alt="" src="./assets/16365/31dd5a1e-9788-4ff6-86d1-fc4126df4a67"/></td>
+</tr>
+<tr>
+<td>(a) a tree <em>T</em></td>
+<td>(b) its square <em>T</em><sup>2</sup></td>
+</tr>
+</tbody>
+</table>
+<p>Figure I.1: A tree <em>T</em> and its square <em>T</em><sup>2</sup>. An edge of <em>T</em><sup>2</sup> that joins vertices <em>u</em> and <em>v</em> with <em>d<sub>T</sub></em>(<em>u</em>, <em>v</em>) = 2 is shown by a dotted curve.</p>
+<p>If a graph <em>G</em> is the square of some tree <em>T</em>, i.e. <em>G</em> = <em>T</em><sup>2</sup>, then <em>T</em> is said to be a square root of <em>G</em>. For a given tree <em>T</em>, computing the square <em>T</em><sup>2</sup> is trivial; for a given graph <em>G</em>, however, deciding if there exists a tree <em>T</em> such that <em>T</em><sup>2</sup> = <em>G</em> is not trivial. Your job is to write an efficient running program for deciding whether or not there exists a tree that is a square root of an input graph <em>G</em>.</p></section>
+<section data-kind="input"><p>Your program is to read from standard input. The first line contains two positive integers <em>n</em> and <em>m</em>, respectively, representing the numbers of vertices and edges of the input graph <em>G</em>, where 2 ≤ <em>n</em> ≤ 100,000 and <em>m</em> ≤ 1,000,000. It is followed by <em>m</em> lines, each contains two positive integers <em>u</em> and <em>v</em> representing an edge between the vertices <em>u</em> and <em>v</em> of <em>G</em>. It is assumed that <em>G</em> is a simple undirected graph whose vertices are indexed from 1 to <em>n</em>.</p></section>
+<section data-kind="output"><p>Your program is to write to standard output. The first line must contain an integer indicating whether there exists a tree that is a square root of the input graph. If yes, the integer must be 1; otherwise -1. When and only when the first line is 1, it must be followed by the description of an arbitrary tree that is a square root of the input graph. A tree is described by a single line containing an integer <em>n</em>, representing the number of vertices, followed by <em>n</em> − 1 lines, each contains two positive integers <em>u</em> and <em>v</em> representing an edge between the vertices <em>u</em> and <em>v</em> of the tree.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">8 15
+1 2
+1 3
+1 7
+2 3
+2 4
+2 6
+2 7
+2 8
+3 4
+3 7
+5 6
+5 7
+6 7
+6 8
+7 8
+</pre>
+<pre data-kind="sample-output">1
+8
+1 2
+2 3
+3 4
+7 2
+5 6
+6 7
+7 8
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8 14
+1 2
+1 3
+1 7
+2 3
+2 4
+2 6
+2 7
+2 8
+3 4
+3 7
+5 6
+5 7
+6 7
+6 8
+</pre>
+<pre data-kind="sample-output">-1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5 7
+1 2
+2 3
+3 4
+4 5
+5 3
+4 2
+3 1
+</pre>
+<pre data-kind="sample-output">1
+5
+1 2
+2 3
+3 4
+4 5
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">4 6
+1 2
+2 3
+3 4
+4 1
+4 2
+3 1
+</pre>
+<pre data-kind="sample-output">1
+4
+2 1
+3 1
+4 1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Seoul 2018 I번</p></section>
+</article>

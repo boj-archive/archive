@@ -1,0 +1,85 @@
+<article data-problem-id="4578" data-locale="en">
+<h1 data-kind="title">4578. Crash and Go(relians)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>The Gorelians are a warlike race that travel the universe conquering new worlds as a form of recreation. Generally, their space battles are fairly one-sided, but occasionally even the Gorelians get the worst of an encounter. During one such losing battle, the Gorelians’ space ship became so damaged that the Gorelians had to evacuate to the planet below. Because of the chaos (and because escape pods are not very accurate) the Gorelians were scattered across a large area of the planet (yet a small enough area that we can model the relevant planetary surface as planar, not spherical). Your job is to track their efforts to regroup. Fortunately, each escape pod was equipped with a locator that can tell the Gorelian his current coordinates on the planet, as well as with a radio that can be used to communicate with other Gorelians. Unfortunately, the range on the radios is fairly limited according to how much power one has.</p>
+<p>When a Gorelian lands on the alien planet, the first thing he does is check the radio to see if he can communicate with any other Gorelians. If he can, then he arranges a meeting point with them, and then they converge on that point. Once together, they are able to combine the power sources from their radios, which gives them a larger radio range. They then repeat the process—see who they can reach, arrange a meeting point, combine their radios—until they finally cannot contact any more Gorelians.</p>
+<p>Gorelian technology allows two-way communication as long as <em>at least one of them</em> has a radio with enough range to cover the distance between them. For example, suppose Alice has a radio with a range of 40 km, and Bob has a range of 30 km, but they are 45 km apart (Figure 1). Since neither has a radio with enough range to reach the other, they cannot talk. However, suppose they were only 35 km apart (Figure 2). Bob’s radio still does not have enough range to reach Alice, but that does not matter—they can still talk because Alice’s radio has enough range to reach Bob.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/4578/18c01b28-27e2-4939-b6ca-a9fc26a07b11.png"/></td>
+<td><img alt="" src="./assets/4578/1d6f3105-64ef-4190-bb0c-1530055b339c.png"/></td>
+</tr>
+<tr>
+<td>Figure 1: Alice and Bob can <strong>not</strong> talk</td>
+<td>Figure 2: Alice and Bob can talk</td>
+</tr>
+</tbody>
+</table>
+<p>If a Gorelian successfully contacts other Gorelians, they will meet at the point that is the average of all their locations. In the case of Alice and Bob, this would simply be the midpoint of A and B (Figure 3). Note that the Gorelians turn off their radios while traveling; they will not attempt to communicate with anyone else until they have all gathered at the meeting point. Once the Gorelians meet, they combine their radios to make a new radio with a larger range. In particular, the <em>area</em> covered by the new radio is equal to the sum of the <em>areas</em> covered by the old radio. In our example, Alice had a range of 40 km, so her radio covered an area of 1600π km. Bob’s radio covered an area of 900π km. So when they combine their radios they can cover 2500π km—meaning they have a range of 50 km. At this point they will try again to contact other Gorelians.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/4578/7ea1a7fa-4ae9-427f-ae01-23567c5334f1.png"/></td>
+<td><img alt="" src="./assets/4578/07b8ef08-7a9f-4ee3-b913-d2e856768d7c.png"/></td>
+</tr>
+<tr>
+<td>Figure 3: Alice and Bob agree to meet at the midpoint</td>
+<td>Figure 4: Alice and Bob combine their radios</td>
+</tr>
+</tbody>
+</table>
+<p>This process continues until no more Gorelians can be contacted. As an example, suppose the following Gorelians have all landed and all have a radio range of 30 km:  Alice (100, 100), Bob (130, 80), Cathy (80, 60), and Dave (120, 150). At this point, none of the Gorelians can contact anyone else (Figure 5). Now Eddy lands at position (90, 80) (Figure 6). Eddy can contact Alice and Cathy, so they arrange to meet at (90, 80), which is the average of their locations. Combining their radios gives them a range of √2700 ≈ 51.96 km (Figure 7).</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/4578/fb800b62-ea47-4a6a-ab00-1b0a2edbaeb4.png"/></td>
+<td><img alt="" src="./assets/4578/7e56c90b-9cfd-497d-b9c1-1c3fd550d16f.png"/></td>
+</tr>
+<tr>
+<td>Figure 5: Nobody can talk</td>
+<td>Figure 6: Eddy joins the group</td>
+</tr>
+</tbody>
+</table>
+<p>Now they check again with their new improved range and find that they can reach Bob. So they meet Bob at (110, 80) and combine their radios to get a new radio with a range of 60 (Figure 8). Unfortunately, this is not far enough to be able to reach Dave, so Dave remains isolated.</p>
+<table>
+<tbody>
+<tr>
+<td><img alt="" src="./assets/4578/6f886855-6ad8-4039-b167-fe4679aeb6eb.png"/></td>
+<td><img alt="" src="./assets/4578/560ec804-3975-4a7a-8efe-03129fc13ff2.png"/></td>
+</tr>
+<tr>
+<td>Figure 7: Alice, Cathy, and Eddy team up</td>
+<td>Figure 8: Bob joins the group</td>
+</tr>
+</tbody>
+</table>
+<p>Next will come N lines each containing three integers X, Y, and R representing the x- and y-coordinate where the Gorelian lands and the range of the radio (0 ≤ X ≤ 1000, 0 ≤ Y ≤ 1000, and 1 ≤ R ≤ 1000). Note that only the Gorelians' <em>initial</em> coordinates/range will be integral; after merging with other Gorelians they may no longer be integral. <em>You should use double-precision arithmetic for all computations.</em></p>
+<p>The Gorelians land in the order in which they appear in the input file. When a Gorelian lands, he merges with any Gorelians he can contact, and the process keeps repeating until no further merges can be made. The next Gorelian does not land until all previous merges have been completed.</p></section>
+<section data-kind="input"><p>The input will consist of one or more data sets. Each data set will begin with an integer N representing the number of Gorelians for this dataset (1 ≤ N ≤ 100). A value of N = 0 will signify the end of the input.</p></section>
+<section data-kind="output"><p>The output will be one line per data set, reporting the number of independent groups of Gorelians that remain at the end of the process.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+100 100 30
+130 80 30
+80 60 30
+120 150 30
+90 80 30
+6
+100 100 50
+145 125 10
+60 140 15
+160 145 20
+130 135 25
+80 80 30
+0
+</pre>
+<pre data-kind="sample-output">2
+3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Mid-Central Regional &gt; 2011 Mid-Central Regional Programming Contest H번</p></section>
+</article>

@@ -1,0 +1,49 @@
+<article data-problem-id="17966" data-locale="en">
+<h1 data-kind="title">17966. Graph and Cycles</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There is an undirected weighted complete graph of n vertices where n is odd.</p>
+<p>Let’s define a <em>cycle-array</em> of size k as an array of edges [e<sub>1</sub>, e<sub>2</sub>, . . . , e<sub>k</sub>] that has the following properties:</p>
+<ul>
+<li>k is greater than 1.</li>
+<li>For any i from 1 to k, an edge e<sub>i</sub> has exactly one common vertex with edge e<sub>i−1</sub> and exactly one common vertex with edge e<sub>i+1</sub> and these vertices are distinct (consider e<sub>0</sub> = e<sub>k</sub>, e<sub>k+1</sub> = e<sub>1</sub>).</li>
+</ul>
+<p>It is obvious that edges in a cycle-array form a cycle.</p>
+<p>Let’s define f(e<sub>1</sub>, e<sub>2</sub>) as a function that takes edges e<sub>1</sub> and e<sub>2</sub> as parameters and returns the maximum between the weights of e<sub>1</sub> and e<sub>2</sub>.</p>
+<p>Let’s say that we have a cycle-array C = [e<sub>1</sub>, e<sub>2</sub>, . . . , e<sub>k</sub>]. Let’s define the <em>price of a cycle-array</em> as the sum of f(e<sub>i</sub>, e<sub>i+1</sub>) for all i from 1 to k (consider e<sub>k+1</sub> = e<sub>1</sub>).</p>
+<p>Let’s define a <em>cycle-split</em> of a graph as a set of non-intersecting cycle-arrays, such that the union of them contains all of the edges of the graph. Let’s define the <em>price of a cycle-split</em> as the sum of prices of the arrays that belong to it.</p>
+<p>There might be many possible cycle-splits of a graph. Given a graph, your task is to find the cycle-split with the minimum price and print the price of it.</p></section>
+<section data-kind="input"><p>The first line contains one integer n (3 ≤ n ≤ 999, n is odd) — the number of nodes in the graph.</p>
+<p>Each of the following n·(n−1)/2 lines contain three space-separated integers u, v and w (1 ≤ u, v ≤ n, u ≠ v, 1 ≤ w ≤ 10<sup>9</sup>), meaning that there is an edge between the nodes u and v that has weight w.</p></section>
+<section data-kind="output"><p>Print one integer — the minimum possible price of a cycle-split of the graph.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1 2 1
+2 3 1
+3 1 1
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+4 5 4
+1 3 4
+1 2 4
+3 2 3
+3 5 2
+1 4 3
+4 2 2
+1 5 4
+5 2 4
+3 4 2
+</pre>
+<pre data-kind="sample-output">35
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Let’s enumerate each edge in the same way as they appear in the input. I will use ei to represent the edge that appears i-th in the input.</p>
+<p>The only possible cycle-split in the first sample is S = {[e<sub>1</sub>, e<sub>2</sub>, e<sub>3</sub>]}. f(e<sub>1</sub>, e<sub>2</sub>)+f(e<sub>2</sub>, e<sub>3</sub>)+f(e<sub>3</sub>, e1) = 1+1+1 = 3.</p>
+<p>The optimal cycle-split in the second sample is S = {[e<sub>3</sub>, e<sub>8</sub>, e<sub>9</sub>], [e<sub>2</sub>, e<sub>4</sub>, e<sub>7</sub>, e<sub>10</sub>, e<sub>5</sub>, e<sub>1</sub>, e<sub>6</sub>]}. The price of [e<sub>3</sub>, e<sub>8</sub>, e<sub>9</sub>] is equal to 12, the price of [e<sub>2</sub>, e<sub>4</sub>, e<sub>7</sub>, e<sub>10</sub>, e<sub>5</sub>, e<sub>1</sub>, e<sub>6</sub>] is equal to 23, thus the price of the split is equal to 35.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southeastern European Regional Contest &gt; SEERC 2019 J번</p><p>Contest &gt; Open Cup &gt; 2019/2020 Season &gt; Stage 6: Grand Prix of Southeastern Europe J번</p></section>
+</article>

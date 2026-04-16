@@ -1,0 +1,47 @@
+<article data-problem-id="17332" data-locale="en">
+<h1 data-kind="title">17332. Plants vs. Zombies</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Plants vs. Zombies (PvZ) is currently a very popular video game. Plants and Zombies are the main roles of the game. In the game, plants defend while zombies attack. This game contains many types of different challenge modes, including "Protect Your Brains", "Bowling", etc. The most classic of them all involves the player controlling the plants to defend the attack of the zombies, or contrarily to have the player control the attack of the zombies on the plants.</p>
+<p>Now, our problem will concern the attack of the zombies on the plants. Please note, <b>the rules used in this problem are not identical to those in the actual game.</b> There are two roles, plants and zombies. Each plant has a set of attackable positions and will be able to provide defense to these positions. Each zombie's attack method is to walk to the positions where plants are located and eat them up.</p>
+<p>The game's map can be represented as an N row by M column grid. The rows are numbered 0 to N−1 from top to bottom. The columns are numbered 0 to M−1 from left to right. A plant will be positioned at every cell on the grid for simplicity's sake, and we shall refer to the plant in row r, column c by P<sub>r, c</sub>.</p>
+<p>There are many types of plants, including attack types, defense types, money producing types, and so forth. To simplify the description of each plant, we define Score and Attack as follows:</p>
+<table>
+<tbody>
+<tr>
+<td>Score[P<sub>r, c</sub>]</td>
+<td>Zombies can destroy plant P<sub>r, c</sub> to obtain energy. If Score[P<sub>r, c</sub>] is a nonnegative integer, then that means Score[P<sub>r, c</sub>] of energy is obtained from destroying P<sub>r, c</sub>. Otherwise if this is a negative integer, then that means destroying P<sub>r, c</sub> will cost −Score[P<sub>r, c</sub>] of energy.</td>
+</tr>
+<tr>
+<td>Attack[P<sub>r, c</sub>]</td>
+<td>The set of positions that plant P<sub>r, c</sub>'s attack range spans for defense against zombie attacks.</td>
+</tr>
+</tbody>
+</table>
+<p>Zombies <b>must enter from the right side of the map</b>, and can only walk horizontally across it. The only way that zombies can attack is to <b>walk to the locations of the plants</b> and eat them. Thus, Zombies will always start attacking from the right side. In other words, for attacks in row r, zombies must first attack P<sub>r, M−1</sub>. To attack plant P<sub>r, c</sub>, they must first attack and destroy plants P<sub>r, M−1</sub>, P<sub>r, M−2</sub>, …, P<sub>r, c</sub>. Only until they travel to position (r, c) can they start the attack on the plant there.</p>
+<p>For the purposes of this problem, the attack power of plants is infinitely large. As soon as zombies enter the attack range of a plant, they will be instantly wiped out, and <b>will not be given any time to perform any attack operations</b>. Thus if a zombie were to enter a position occupied by a plant, but that position intersects with the attack range of some other plant(s), then the zombie will be instantly destroyed, leaving the plant at this position completely unharmed (in our setup, the attack range of a plant does not include its own position, or else no plants can ever be destroyed).</p>
+<p>The objective of zombies is to attack plants on the field to obtain the greatest energy income. At each step, you can select an existing plant and initiate an attack. The objective of this problem is, design a zombie attacking scheme by selecting the order of specific plants to attack, such that the final energy income is as large as possible.</p></section>
+<section data-kind="input"><p>The first line contains two integers N and M, representing the number of rows and columns in the map, respectively.</p>
+<p>The next N×M lines will provide information about the plant at each position on the grid.</p>
+<p>Line r×M + c + 1 of the input will give information about plant P<sub>r, c</sub> in the following format: The first integer on the line is Score[P<sub>r, c</sub>], the second integer w is the number of positions in the set Attack[P<sub>r, c</sub>]. On the same line, w pairs of numbers (r', c') will follow, each indicating that the attack range of P<sub>r, c</sub> includes the position at row r', column c'.</p></section>
+<section data-kind="output"><p>Output a single integer, the maximum energy income that can be obtained by the zombies. Note: you may also choose to not initiate any attacks, which will result in an energy income of 0.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ N ≤ 20</li>
+<li>1 ≤ M ≤ 30</li>
+<li>−10000 ≤ Score ≤ 10000.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 2
+10 0
+20 0
+-10 0
+-5 1 0 0
+100 1 2 1
+100 0
+</pre>
+<pre data-kind="sample-output">25
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2009 4번</p></section>
+</article>

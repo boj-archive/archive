@@ -1,0 +1,89 @@
+<article data-problem-id="8935" data-locale="en">
+<h1 data-kind="title">8935. Cycle</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="preparing"></span></header>
+<section data-kind="description"><p>A small computer of Von Neumann architecture named ICPC is used for the BDN Programming Contest. ICPC is a 16-bit integer machine. There is a sufficient number of instruction memory cells in ICPC but it has only one data memory cell. ICPC has 6 registers: R1, R2, R3, R4, R5, and PC. The Rn registers are general purpose but PC is the program counter storing the address of the next instruction to be executed. The PC value can be changed only by a group of control-flow instructions. This machine follows the usual fetch-decodeexecute cycles. The PC value is normally increased automatically except for the cases of the control flow instructions. ICPC has only two addressing modes, immediate value and register, but PC cannot be used as an operand. The whole set of instructions of ICPC is shown in Table 1. In Table 1, r denotes a register, v denotes a register or an integer value, and M denotes the data memory cell. </p>
+<p>Table 1: The instruction set of ICPC </p>
+<table>
+<tbody>
+<tr>
+<td>ICPC Instruction</td>
+<td>The meaning of the instruction in C </td>
+</tr>
+<tr>
+<td><code>load</code> r</td>
+<td>r = M;</td>
+</tr>
+<tr>
+<td><code>store</code> v</td>
+<td>M = v;</td>
+</tr>
+<tr>
+<td><code>move</code> r v</td>
+<td>r = v;</td>
+</tr>
+<tr>
+<td><code>add</code> r v</td>
+<td>r += v;</td>
+</tr>
+<tr>
+<td><code>sub</code> r v</td>
+<td>r -= v</td>
+</tr>
+<tr>
+<td><code>loop</code> r<br/>
+			  instructions<br/>
+<code>pool</code></td>
+<td><code>while </code>(r &gt; 0) <code>{</code><br/>
+			  execute the instructions<br/>
+			 }</td>
+</tr>
+<tr>
+<td><code>cond</code> r<br/>
+			  instructions<br/>
+<code>dnoc</code></td>
+<td><code>if</code> (r &gt; 0) {<br/>
+			  execute the instructions<br/>
+			 }</td>
+</tr>
+</tbody>
+</table>
+<p>Every step of the fetch-decode-execute cycle is called “cycle.” Therefore every instruction consumes three cycles at least and every ICPC instruction, except for dnoc, consumes exactly three cycles. The instruction dnoc is just used for denoting the end of cond and not executed at all. This kind of instruction is called a pseudo instruction; dnoc is the only pseudo instruction in ICPC. The instruction pool denotes the end of loop, just like dnoc, but it is executed indeed for the control flow should return the beginning of the loop at the end of a loop.</p>
+<p>To minimize the execution time of programs, pipelining is usually adopted in modern computer architectures and ICPC also adopts it. Assuming that three instructions, namely A, B, and C, are to be executed in sequence, the decode cycle of A can overlap the fetch cycle of B and the execute cycle of A can overlap the decode cycle of B and also can overlap the fetch cycle of C. Therefore, it takes only 4 cycles for one move and one add instruction in sequence rather than 6 cycles, as shown in the first two instructions of Fig. 1(a). In Fig. 1, we used F for fetch, D for decode, and E for execute cycle.</p>
+<p>Pipelining is stalled if the PC encounters a control flow instruction because we do not know the next instruction to be executed. The next instruction can be determined only after the control flow instruction is executed. The cond instruction in Fig. 1(a) shows this fact. Note that dnoc is not executed at all since it is a pseudo instruction and it takes 9 cycles to execute all the instructions in Fig. 1(a). </p>
+<p>However the instruction pool, similar to dnoc, is really a control flow instruction. For example, in Figure 1(b), not only the instruction loop but also the instruction pool stalls the pipelining. </p>
+<p><img alt="" src="./assets/8935/ae1704cc-7765-4a0a-ad67-8aaaa2c57d7e.png"/></p>
+<p>Figure 1: Example programs and the corresponding cycle counts </p></section>
+<section data-kind="input"><p>Your program is to read the input from standard input. The input consists of T test cases. The number of test cases T is given in the first line of the input. The first line of each test case contains the number of lines L of ICPC instructions (L &gt; 0) and the remaining L lines contain the sequence of ICPC instructions of the test case. Every instruction line contains exactly one ICPC instruction. The input may be indented according to the nesting of control structures. The loop and cond should contain at least one instruction, i.e. there is no empty loop or empty branch. The maximum number of characters in an input line is 100. Immediate values are 16-bit two’s complement integers, i.e. an immediate value N is in -32768 ≤ N ≤ +32767. The op code and the operands are separated with at least one blank character. There is no infinite loop in the test cases. </p></section>
+<section data-kind="output"><p>Your program is to write to standard output. Your program should count the number of cycles when executing the ICPC program given in standard input. The initial contents of the data memory cell and the registers are assumed to be 0. When overflow or underflow occurs in any of the registers or the data memory cell, your program should write “error” rather than a cycle count.</p>
+<p>The following shows sample input and output for three test cases. </p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+7
+move R1 0
+move R2 10
+loop R2
+  add R1 R2
+  sub R2 1
+pool
+store R1
+4
+move R1 1
+loop R1
+  add R1 1
+pool
+5
+move R1 1
+cond R1
+  add R1 2
+dnoc
+add R1 5
+</pre>
+<pre data-kind="sample-output">88 
+error 
+8
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Korea &gt; Asia Regional - Seoul 2008 D번</p></section>
+</article>

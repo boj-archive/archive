@@ -1,0 +1,35 @@
+<article data-problem-id="25266" data-locale="en">
+<h1 data-kind="title">25266. Game</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="language-restrict"></span><span data-kind="tag" data-tag="func"></span></header>
+<section data-kind="description"><p>After discovering $n$ planets, numbered from $0$ to $n-1$, the Pharaohs have started to build a transportation system between them by <strong>one-way teleporters</strong>. Each teleporter has a starting planet and an ending planet. When a tourist uses a teleporter in the starting planet, the tourist is teleported to the ending planet. Note that the starting and ending planet of a teleporter may be the same. A teleporter with its starting planet $u$ and ending planet $v$ is denoted by $(u,v)$.</p>
+<p>To encourage widespread use of the teleportation system, the Pharaohs have created a game that can be played by tourists while travelling with the transportation system. A tourist can start the game from any planet. The planets $0, 1, \ldots, k-1$ ($k \leq n$) are called <strong>special planets</strong>. Every time a tourist enters a special planet, the tourist gets an stamp.</p>
+<p>Currently, for each $i$ ($0 \leq i \leq k-2$), there is a teleporter $(i, i+1)$. These $k-1$ teleporters are called <strong>starting teleporters</strong>.</p>
+<p>New teleporters are added one by one. As new teleporters are added, it may become possible for a tourist to get infinite number of stamps. To be precise, this happens when there is a sequence of planets $w[0], w[1], \ldots, w[t]$ satisfying the following conditions:</p>
+<ul>
+<li>$1 \leq t$</li>
+<li>$0 \leq w[0] \leq k-1$</li>
+<li>$w[t] = w[0]$</li>
+<li>For each $i$ ($0 \leq i \leq t-1$), there is a teleporter $(w[i], w[i+1])$.</li>
+</ul>
+<p>Note that a tourist can use starting teleporters and <strong>any</strong> teleporters that have been added so far.</p>
+<p>Your task is to help the Pharaohs verify, after the addition of each teleporter, whether a tourist can get infinite number of stamps or not.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 \leq n \leq 300\,000$</li>
+<li>$1 \leq m \leq 500\,000$</li>
+<li>$1 \leq k \leq n$</li>
+</ul>
+<p>For each call to the <code>add_teleporter</code> procedure:</p>
+<ul>
+<li>$0 \leq u \leq n-1$ and $0 \leq v \leq n-1$</li>
+<li>There is no teleporter from the planet $u$ to the planet $v$ before adding the teleporter $(u,v)$.</li>
+</ul></section>
+<section data-kind="attachment"><ul>
+<li>compile_cpp.sh game.cpp game.h grader.cpp run_cpp.sh</li>
+<li>sample-01.in sample-01.out sample-02.in sample-02.out sample-03.in sample-03.out</li>
+</ul></section>
+<section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2022 B번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

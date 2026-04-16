@@ -1,0 +1,54 @@
+<article data-problem-id="25744" data-locale="en">
+<h1 data-kind="title">25744. Drinking Water</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There is an array of $n$ real numbers. The $i$-th real number is $h_i$. It is guaranteed that initially $h_i$s are distinct.</p>
+<p>In each operation, you may choose an arbitray number of $h_i$s and set the value of each chosen $h_i$ to be the average of the chosen numbers. The chosen numbers do <strong>not</strong> need to be consecutive (i.e. you can choose $h_1$ and $h_3$ but not $h_2$). You may apply the operation for at most $k$ times.</p>
+<p>Compute the maximum possible $h_1$ in this case.</p></section>
+<section data-kind="input"><p>The first line of the input consists of three positive integers $n,k,p$ denoting the length of the array, the maximum number of operations, and the required precision.</p>
+<p>The next line consists of $n$ positive integers. The $i$-th integer denotes $h_i$. It is guaranteed that $h_i$s are distinct. $1 \leq h_i \leq 10^5$.</p></section>
+<section data-kind="output"><p>Output a line with a real number denoting the maximum $h_1$ using at most $k$ operations.</p>
+<p>The answer can only contain a non-negative integer part, the decimal point, and the decimal part. The non-negative integer part is required, and it is unnecessary to add signs before the output. If there is a decimal part, the integral part and the decimal part is separated by a decimal point. If there is no decimal part, there shall be no decimal points.</p>
+<p>In your output, there can be <strong>at most</strong> $2p$ digits after the decimal point. It is recommended that you should keep at least $p$ digits in the decimal part. It is guaranteed that the absolute difference between the reference answer and the true answer is at most $10^{-2p}$.</p>
+<p>Your output is considered to be correct if and only if the <strong>absolute</strong> difference between your output and the reference answer is less than $10^{-p}$.</p>
+<p>If the absolute difference between your output and the reference answer is at least $10^{-p}$ but less than $10^{-5}$, you may get $40\%$ of the points of the test case.</p></section>
+<section data-kind="constraint"><p>For all test cases, it is guaranteed that $3 \leq p \leq 3\,000$, $1 \leq n \leq 8\,000$, and $1 \leq k \leq 10^9$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 1 3
+1 4 3
+</pre>
+<pre data-kind="sample-output">2.666667
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 2 3
+1 4 3
+</pre>
+<pre data-kind="sample-output">3.000000
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>To guarantee precision, we need to keep more than $p$ digits after the decimal point if possible when performing arithmetic operations. It can be shown that the reference solution to each subtask can guarantee the absolute difference between the output of the solution to the subtask and the reference answer is less than $10^{-p}$ when each arithmetic operation keeps at most $\frac{6}{5}p$ digits after the decimal point.</p>
+<p>A library for high-precision floating number operations is provided library.zip.</p>
+<p>Using the library is optional.</p>
+<p>The <code>Decimal</code> library supports high-precision floating point addition, subtraction, multiplication, division, comparisons, and conversions to and from <code>double</code>, integers, and strings. <strong>Note</strong>: Here, one operand for multiplication and division must be an integer. You cannot multiply a <code>double</code> or a <code>Decimal</code> with another <code>Decimal</code>.</p>
+<p>The library defines a constant $P$, which says the absolute error of each opeartion is at most $10^{-P}$. If you are using the C++ version, in the 9-th line of <code>drink_sample.cpp</code>, <code>const int PREC = 2100;</code> defines the constant $P$. If you are using the C version of the liberary, the line <code>#define PREC 2100</code> in the 9-th line of <code>drink_sample.c</code> defines the constant $P$. If you are using Pascal, <code>2100</code> in the 8-th and the 14-th lines of <code>drink_sample.pas</code> is the constant $P$. If you need to modify $P$, please change both occurences to the same value.</p>
+<p>The time compelxity of any arithmetic operation provided by the library is bounded above by $O(P)$.</p>
+<p>The space complexity of any instance of the <code>Decimal</code> class is bounded above by $O(P)$. More precisely, each instance should take at most $\frac{4P}{9} + 16$ bytes of space.</p>
+<p>When calling a function provided by the <code>Decimal</code> class, the following conditions must be satisfied:</p>
+<ul>
+<li>In each intermediate step, a <code>Decimal</code> number has an absolute value of at most $10^{18}$.</li>
+<li><code>int/longint</code> parameters have absolute values of at most $10^9$.</li>
+<li><code>long long/int64</code> parameters have absolute values of at most $10^{18}$.</li>
+<li>A <code>double</code> parameter must be a valid real number and has an absolute value of at most $10^9$.</li>
+<li>An argument of type <code>string</code> must represent a valid real number. In other words, the string should begin with the sign part (a negative number has a minus sign, and a non-negative number has no signs), then a string consisting of digits representing the integer part, a decimal point, and a string consisting of digits representing the decimal part. The decimal part and the decimal point can be omitted simultaneously. The string should not represent a real number with absolute value greater than $10^9$.</li>
+<li>You cannot divide by zero.</li>
+<li>When converting a <code>Decimal</code> to a string, the number of digits after the decimal point must be greater than zero. If you are using C, please make sure you've allocated enough space to store the string returned by <code>to_string_d(Decimal, char*, int)</code>.</li>
+</ul>
+<p>The programs <code>drink_sample.cpp/c/pas</code> are empty programs except the library. You may work directly on the samples, but this is optional.</p>
+<p>The programs <code>decimal_test.cpp/c/pas</code> are example programs for the <code>Decimal</code> library. You can use the program to learn more about the interfaces and the implementation of the library, as well as how to use each function of the library.</p></section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2016 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>100점 이상을 획득해야 <span></span>를 받는다.</li>
+</ul></section>
+</article>

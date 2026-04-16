@@ -1,0 +1,71 @@
+<article data-problem-id="1277" data-locale="ko">
+<h1 data-kind="title">1277. 발전소 설치</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>엄청난 벼락을 맞아 많은 전선들이 끊어져 현재 전력 공급이 중단된 상태이다. 가장 심각한 문제는 1번 발전소에서 N번 발전소로 가는 중간의 전선이 끊어진 것이기에 일단 이 두 발전소를 다시 연결하는게 현재 해결해야할 첫 번째 과제이다.</p>
+<p>발전소는 1번부터 N번까지 번호로 매겨져 2차원 격자 좌표 위에 있다. 그리고 몇몇 전선은 보존된 채 몇몇 발전소를 잇고 있다. 문제는 현재 전선과 발전소의 위치가 주어졌을 때 최소의 전선 길이를 추가로 사용하여 1번 발전소와 N번 발전소를 연결짓는 것이다. 물론 연결 짓는 중간에 다른 발전소를 거쳐갈 수 있다. 단, 안정성 문제로 어떠한 두 발전소 사이의 전선의 길이가 M을 초과할 수는 없다. 아래에 이에 대한 예를 그려놓았다.</p>
+<pre>
+         연결 전                          연결 후
+
+3  . . . 7 9 . . . . .          3  . . . 7 9 . . . . .
+                                          /
+2  . . 5 6 . . . . . .          2  . . 5 6 . . . . . .
+                                        /
+1  2-3-4 . 8 . . . . .          1  2-3-4 . 8 . . . . .
+   |                               |
+0  1 . . . . . . . . .          0  1 . . . . . . . . .
+
+   0 1 2 3 4 5 6 7 8 9             0 1 2 3 4 5 6 7 8 9
+</pre></section>
+<section data-kind="input"><p>첫 줄에는 발전소의 수 N(1 ≤ N ≤ 1,000)과 현재 남아있는 전선의 수 W(1≤ W ≤ 10,000)가 주어진다. 두 번째 줄에는 제한 길이 M(0.0 &lt; M &lt; 200,000.0)가 주어진다. 다음 N개의 줄에는 1번 발전소부터 N번 발전소까지 각각의 발전소의 X좌표와 Y좌표(-100,000 ≤ xi,yi  ≤ 100,000)가 차례대로 주어진다. 다음 W개의 줄에 대해 각 줄에는 두 개의 정수가 입력되어지는데 이는 현재 남아있는 전선이 잇고 있는 두 발전소를 의미한다.</p></section>
+<section data-kind="output"><p>첫 줄에 1번 발전소와 N번 발전소를 잇는데 필요한 추가 전선 길이의 최솟값을 1000배하여 출력한다. (단, 1000배하고 난 후 나머지 소수는 반올림이 아닌 버림을 한다)</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">9 3
+2.0
+0 0
+0 1
+1 1
+2 1
+2 2
+3 2
+3 3
+4 1
+4 3
+1 2
+2 3
+3 4
+</pre>
+<pre data-kind="sample-output">2828
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2008-2009 Season &gt; USACO October 2008 Contest &gt; Gold 6번</p><ul><li>문제를 번역한 사람: author6</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Power Failure</h1>
+<section data-kind="description"><p>A vicious thunderstorm has destroyed some of the wires of the farm's electrical power grid! Farmer John has a map of all N (2 &lt;= N &lt;= 1,000) of the powerpoles, which are conveniently numbered 1..N and located on integer plane coordinates x_i,y_i (-100,000 &lt;= x_i &lt;= 100000; -100,000 &lt;= y_i &lt;= 100,000).</p>
+<p>Some W (1 &lt;= W &lt;= 10,000) power wires connect pairs of power poles Pi and Pj (1 &lt;= Pi &lt;= N; 1 &lt;= Pj &lt;= N).</p>
+<p>He needs to get power from pole 1 to pole N (which means that some series of wires can traverse from pole 1 to pole N, probably through some intermediate set of poles).</p>
+<p>Given the locations of the N poles and the list of remaining power wires, determine the minimum length of power wire required to restore the electrical connection so that electricity can flow from pole 1 to pole N.  No wire can be longer than some real number M (0.0 &lt; M &lt;= 200,000.0).</p>
+<p>As an example, below on the left is a map of the 9 poles and 3 wires after the storm. For this task, M = 2.0. The best set of wires to add would connect poles 4 and 6 and also poles 6 and 9.</p>
+<pre>
+      After the storm              Optimally reconnected
+
+3  . . . 7 9 . . . . .          3  . . . 7 9 . . . . .
+                                          /
+2  . . 5 6 . . . . . .          2  . . 5 6 . . . . . .
+                                        /
+1  2-3-4 . 8 . . . . .          1  2-3-4 . 8 . . . . .
+   |                               |
+0  1 . . . . . . . . .          0  1 . . . . . . . . .
+
+   0 1 2 3 4 5 6 7 8 9             0 1 2 3 4 5 6 7 8 9
+</pre>
+<p>The total length is then 1.414213562 + 1.414213562 = 2.828427124 .</p></section>
+<section data-kind="input"><p>* Line 1: Two space-separated integers: N and W</p>
+<p>* Line 2: A single real number: M</p>
+<p>* Lines 3..N+2: Each line contains two space-separated integers: x_i and y_i</p>
+<p>* Lines N+3..N+2+W: Two space-separated integers: Pi and Pj</p></section>
+<section data-kind="output"><p>* Line 1: A single integer on a single line.  If restoring connection is impossible, output -1. Otherwise, output a single integer that is 1000 times the total minimum cost to restore electricity. Do not perform any rounding; truncate the resulting product.</p>
+<p> </p></section>
+</section>
+</article>

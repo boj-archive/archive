@@ -1,0 +1,89 @@
+<article data-problem-id="7462" data-locale="en">
+<h1 data-kind="title">7462. Drawing Windows</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>aAndrew writes portable mailer KittenMail for FTN technology networks. This mailer uses text-mode windowed interface like well-known Norton-style shells do.</p>
+<p>Now Andrew wants to write a version of his mailer for the new famous operating system Mycrowslowed Widows Not-Tested 0.4. It’s easy because there is no so much system-dependent code in the mailer. But the windowing subsystem is based on the module providing system-independent interface to the screen buffer functions.</p>
+<p>Andrew wrote the trivial code for Mycrowslowed Widows displaying the contents of the window buffer on the screen. It was easy because the functions are the same as in other operating systems. But he was so surprised when he ran the mailer! Clearing the screen took about a second! Oops. . .What’s wrong?</p>
+<p>Andrew started to investigate this problem. Few minutes later, he discovered that any Mycrowslowed Widows system call accessing the screen buffer works a huge amount of time — 1/6000 second or more. It’s so awful! What can he do?</p>
+<p>After hours of thinking, Andrew decided to make some improvements to his code. Now he wants to use Widows-specific function that draws a rectangle of characters instead of subsequent calls that display only one character. They perfectly work under other operating systems but are very slow under Mycrowslowed Widows. The evident task has arisen. The procedure which redraws window must display its visible parts using the minimal possible number of non-overlapping operations.</p>
+<p>It is your task to write the corresponding code for one visible part of the window. Given the part of the rectangular window, write a program which determines the minimal number of non-overlapping rectangles covering this part and finds the optimal way of covering.</p></section>
+<section data-kind="input"><p>The visible part of the window is given by its edge containing only horizontal and vertical segments with integer vertex coordinates. The part does not contain holes and its edge does not intersect or touch itself.</p>
+<p>Each segment has length of at least one character.</p>
+<p>The first line of the input contains the number n of vertices on the edge of the visible part. The next n lines contain coordinates of vertices in counter-clockwise order (y coordinates grow downwards on the screen).</p>
+<p>Horizontal and vertical segments alternate in the input. The last segment is drawn between the last and the first vertices. n does not exceed 400 and absolute values of coordinates are limited to 200.</p></section>
+<section data-kind="output"><p>In the first line output m — the minimal number of rectangular regions covering the visible part of the window.</p>
+<p>The next m lines must contain one rectangle description each. The rectangle is specified by four numbers: minimal x, minimal y, maximal x and maximal y.</p>
+<p>If there are several optimal solutions, output any of them.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+0 0
+0 1
+1 1
+1 0
+</pre>
+<pre data-kind="sample-output">1
+0 0 1 1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">8
+0 0
+0 1
+1 1
+1 2
+2 2
+2 -1
+1 -1
+1 0
+</pre>
+<pre data-kind="sample-output">2
+0 0 1 1
+1 -1 2 2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">12
+0 0
+0 1
+1 1
+1 2
+2 2
+2 1
+3 1
+3 0
+2 0
+2 -1
+1 -1
+1 0
+</pre>
+<pre data-kind="sample-output">3
+0 0 1 1
+1 -1 2 2
+2 0 3 1
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">12
+0 0
+0 3
+1 3
+1 2
+3 2
+3 3
+4 3
+4 0
+3 0
+3 1
+1 1
+1 0
+</pre>
+<pre data-kind="sample-output">3
+0 0 1 3
+1 1 3 2
+3 0 4 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2004 D번</p></section>
+</article>

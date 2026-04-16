@@ -1,0 +1,62 @@
+<article data-problem-id="27351" data-locale="en">
+<h1 data-kind="title">27351. Gardening</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="0.2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Azusa, the witch of the highlands, wants to do a fun activity with her friend Laika: gardening. They want to make a rectangular garden $N$ meters tall by $M$ meters wide. The garden is divided into 1 meter by 1 meter squares. The question is: what flowers should they plant?</p>
+<p>Laika has found $K$ different types of flowers. Azusa and Laika will plant one type of flower in each 1 meter by 1 meter square. Furthermore, for aesthetic reasons, the garden must satisfy the following constraints:</p>
+<ol>
+<li>Each flower type must appear at least once in the garden.</li>
+<li>For any two squares where the same flower type is planted, a path between them where all the intermediate squares have the same type of flower must exist. For example, the following gardens are <strong>not</strong> allowed:</li>
+</ol>
+<p><img alt="" src="./assets/27351/3b3c76d2-acf2-4e2f-afe1-7beda6cdc33c"/></p>
+<ol start="3">
+<li>Any square must have exactly two adjacent squares planted with the same type of flower. For example, the following gardens are not allowed:</li>
+</ol>
+<p><img alt="" src="./assets/27351/a3fefc61-a3cd-4083-82fe-7abeca92bf19"/></p>
+<p>Note that, in the previous constraints, two squares are “adjacent” if and only if they share a common edge (not merely a corner); and a path is a sequence of adjacent squares.</p>
+<p>You are given $T$ different values for $N$, $M$ and $K$. Help Azusa and Laika create gardens that satisfy the conditions for each test case — or, tell them that it is impossible to do this.</p></section>
+<section data-kind="input"><p>The first line of the input contains the integer $T$. Afterwards, $T$ lines follow, each describing a test case. Each test case consists of three integers $N$, $M$ and $K$.</p></section>
+<section data-kind="output"><p>Output the answers for each test case in order. For a test case, if no solution exists, output <code>NO</code> on a single line. Otherwise, first output <code>YES</code> on a single line, and then output $N \times M$ integers arranged in $N$ lines and $M$ columns describing the required garden. The lines and columns of the output correspond to the lines and columns of the garden, with each integer corresponding to a 1 meter by 1 meter square. The integers represent the types of flowers planted in the squares, where the types are indexed from $1$ to $K$. If there are multiple correct solutions you may output any of them.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 ≤ N, M ≤ 200\,000$.</li>
+<li>$1 ≤ K ≤ N \times M$.</li>
+<li>Let $S$ equal the sum of $N \times M$ for all the test cases in a file for which an answer exists (i.e. where the output is not <code>NO</code>).</li>
+<li>$S ≤ 200\,000$.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+2 2 2
+2 2 1
+4 4 4
+4 4 2
+4 6 3
+</pre>
+<pre data-kind="sample-output">NO
+YES
+1 1
+1 1
+YES
+1 1 2 2
+1 1 2 2
+3 3 4 4
+3 3 4 4
+YES
+1 1 1 1
+1 2 2 1
+1 2 2 1
+1 1 1 1
+YES
+1 1 1 1 1 1
+1 2 2 3 3 1
+1 2 2 3 3 1
+1 1 1 1 1 1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>For the first test case, we note that no 2 by 2 garden with 2 types of flowers is possible. Thus we output <code>NO</code>. The other gardens are pictured below:</p>
+<p><img alt="" src="./assets/27351/59c2b395-8465-4560-824b-8d8d0920b1ed"/></p></section>
+<section data-kind="source"><p>Olympiad &gt; Romanian Master of Informatics &gt; Romanian Master of Informatics 2021 1번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

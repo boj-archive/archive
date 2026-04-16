@@ -1,0 +1,181 @@
+<article data-problem-id="9114" data-locale="ko">
+<h1 data-kind="title">9114. 킹과 폰</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>킹과 폰은 체스판에서 진행하는 간단한 게임이다.</p>
+<p>흰색은 킹을, 검은색은 폰을 갖고 시작한다. 킹은 판의 아래에서 시작하며 매 차례마다 아래, 위, 대각선 등 8방향으로 한 칸 움직일 수 있다. 검정색은 폰을 갖고 시작하며 매 차례마다 아래로 한칸만 움직일 수 있다. 매 차례마다 양 측은 무조건 자신의 말을 움직여야한다.(두 차례 연속으로 같은 자리에 머물 수 없다)</p>
+<p>흰색의 승리 조건은 검은색의 폰을 잡을 경우이고, 검은 폰은 판의 맨 아래 무사히 도착하면 승리한다. 하지만! 게임에는 위 조건 이외에도 승리 조건들이 있다.</p>
+<p>이 게임에는 금지 칸과, 위험 칸이 존재하는데, 금지 칸의 경우 양 측 모두 지나서는 안되며, 위험 칸은 오직 검은 폰만 지나갈 수 있다. 일반적인 위험 칸들은 게임 도중에 위치가 바뀌지 않지만, 이 위험 칸들에 더해 최대 2개의 움직이는 위험 칸들이 있다. 이 위험 칸들은 검은 폰의 위치에 따라 좌표가 바뀌는데,  검은 폰에 인접한 왼쪽 아래와 오른쪽 아래에 위치한다. 이 움직이는 위험칸들은 판 밖에 벗어나거나, 금지 칸과 겹치지 않는 이상 유효하다. 위 칸들을 제외한 판 위의 모든 칸들은 열린 칸으로 양 측 모두 드나들 수 있다.</p>
+<p>아래의 판을 보자. 금지 칸은 'F', 위험 칸은 'D', 열린 칸은 '.'이고 폰과 킹은 'P'와 'K'이다.</p>
+<pre>
+........
+..P....D
+.D.D..K.
+.....F..
+..DDD...
+..DFDD..
+..DDD...
+........
+</pre>
+<p>위의 판에서 폰과 킹이 위치한 칸이 열린 칸인지 위험 칸인지는 알수 없으며, 폰 아래의 위험 칸들이 고정되어 있는지, 폰과 함께 움직이는 위험 칸들인지 역시 알 수 없다.</p>
+<p>검은 폰의 움직임으로 흰색 킹이 위험 칸에 위치할 수도 있지만, 킹의 경우는 그저 도망쳐버리면 되기에 문제가 되지 않는다.(즉, 폰은 킹을 움직이는 위험 칸으로 잡는 것으로 승리하지 않는다) 하지만, 킹의 폰의 바로 아래 칸에 위치해 길을 막아버릴 경우 폰은 움직일 수 없다.</p>
+<p>게임의 승리 조건들은 다음과 같다:</p>
+<ul>
+<li>흰색 킹이 검은 폰의 좌표로 올라가 폰을 잡을 경우; 흰색 킹의 승리;</li>
+<li>흰색 킹이 움직여야할 차례지만 갈 수 있는 열린 칸이 없는 경우; 검은 폰의 승리;</li>
+<li>검은 폰이 움직여야 하는데 열린 칸 혹은 위험 칸으로 움직일 수 없는 경우; 폰이 체스 판의 맨 밑에 칸에 위치할 경우 검은 폰의 승리; 아닌 경우 흰색 킹의 승리;</li>
+</ul>
+<div>게임의 선공은 항상 흰색 킹이며, 매 턴마다 킹은 최선의 위치로 말을 이동한다는 가정하에 주어진 판으로부터 누가 이길지 구하라.</div></section>
+<section data-kind="input"><p>첫째 줄에는 총 테스트케이스의 개수가 주어진다.</p>
+<p>이어지는 여덟줄에는 현재 판의 상태가 주어진다. 'F'는 금지 칸, 'D'는 위험 칸, '.'은 열린 칸을 의미한다. 여기서 주어지는 위험 칸의 좌표들은 검은 폰으로써 움직이는 위험 칸들을 제외한 순수 판의 상태이다.</p>
+<p>그 다음 두 줄에는 흰색 킹의 좌표(1 ≤ x<sub>k</sub>, y<sub>k</sub> ≤ 8)와 검은색 폰의 좌표(1 ≤ x<sub>p</sub>, y<sub>p</sub> ≤ 8)가 순서대로 주어진다. 흰색 킹의 최초 좌표는 금지 칸과 고정 된 위험 칸일 수 없으며, 검은 폰의 최초 좌표는 금지 칸일수 없으며, 흰색 킹의 최초 좌표와 다르다.</p>
+<p>x는 왼쪽에서부터 세고, y는 아래에서부터 센다.</p></section>
+<section data-kind="output"><p>매 테스트케이스마다 각 줄에 흰색 킹의 승리일 경우 "White"를 검은색 폰의 승리일 경우 "Black"을 출력하라.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+........
+.......D
+........
+.....F..
+..DDD...
+..DFDD..
+..DDD...
+........
+7 6
+3 7
+........
+........
+........
+........
+........
+........
+........
+........
+3 1
+6 3
+</pre>
+<pre data-kind="sample-output">Black
+White
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Benelux Algorithm Programming Contest &gt; BAPC 2006 Qualification A번</p><ul><li>문제를 번역한 사람: josephwon0310</li><li>빠진 조건을 찾은 사람: dhnam2211</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Cheesy Chess</h1>
+<section data-kind="description"><p>Any similarity of this problem to the game Chess is completely coincidental.</p>
+<p>Cheesy Chess is a simple two-person game. It is played on an 8 × 8 board. Each player has one piece. The players take turns in moving their respective pieces.</p>
+<p>The first player, say White, has a king. In one move, it can move one position in any of the eight directions, horizontally, vertically or diagonally, as long as it stays on the board. The second player, say Black, has a pawn. In one move, it can move exactly one position downwards. In fact, the pieces have to make such moves. They may not stay at their positions.</p>
+<p>The White king is said to capture the Black pawn, if it moves onto the position currently occupied by the pawn. The aim of the White king is to do exactly this. The aim of the Black pawn is to reach the bottom line of the board safely. As we will see later, however, there are also other ways for White and Black to win.</p>
+<p>The game is complicated by the presence of forbidden fields and dangerous fields. A forbidden field is a position on the board where neither the White king, nor the Black pawn may come. A dangerous field is a position where the Black pawn may come, but where the White king may not move onto.</p>
+<p>In addition to the fixed dangerous fields, which are dangerous for the entire game, there are (at most) two other, floating dangerous fields, which depend on the position of the Black pawn. They are adjacent to the pawn’s position: the position to the bottom left and bottom right of the pawn, for as far as these positions exist within the boundaries of the board and are not forbidden. All other positions are called open fields, even if they are occupied by either of the pieces.</p>
+<p>For example, we may have the following situation, where forbidden fields, dangerous fields and open fields are denoted by 'F', 'D' and '.', respectively, the White king is denoted by 'K' and the Black pawn is denoted by 'P'.</p>
+<table>
+<tbody>
+<tr>
+<td>.  </td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+</tr>
+<tr>
+<td>.</td>
+<td>.</td>
+<td>P</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>D</td>
+</tr>
+<tr>
+<td>.</td>
+<td>D</td>
+<td>.</td>
+<td>D</td>
+<td>.</td>
+<td>.</td>
+<td>K</td>
+<td>.</td>
+</tr>
+<tr>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>F</td>
+<td>.</td>
+<td>.</td>
+</tr>
+<tr>
+<td>.</td>
+<td>.</td>
+<td>D</td>
+<td>D</td>
+<td>D</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+</tr>
+<tr>
+<td>.</td>
+<td>.</td>
+<td>D</td>
+<td>F</td>
+<td>D</td>
+<td>D</td>
+<td>.</td>
+<td>.</td>
+</tr>
+<tr>
+<td>.</td>
+<td>.</td>
+<td>D</td>
+<td>D</td>
+<td>D</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+</tr>
+<tr>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+<td>.</td>
+</tr>
+</tbody>
+</table>
+<p><br/>
+This illustration does not reveal whether the positions occupied by the White king and the Black pawn are dangerous or open, and whether the dangerous fields adjacent to the position of the pawn are fixed dangerous fields or not.</p>
+<p>Due to a move of the Black pawn, the White king’s position may become dangerous. This is not a problem: in the next move, the White king has to move to another, open field anyway. The White king blocks the Black pawn, if Black is to move, but the position below the pawn is occupied by the White king. In this case, the pawn cannot move.</p>
+<p>The game ends, when</p>
+<ul>
+<li>the White king captures the Black pawn; in this case, White wins;</li>
+<li>the White king is to move, but cannot move to an open field; in this case, Black wins;</li>
+<li>the Black pawn is to move, but cannot move to an open field or a dangerous field; if the pawn is at the bottom line of the board, then Black wins, otherwise White wins.</li>
+</ul>
+<p>You have to find out which player will win, given that White is the first player to move and given that White plays optimally.</p></section>
+<section data-kind="input"><p>The first line of the input file contains a single number: the number of test cases to follow. Each test case has the following format:</p>
+<ul>
+<li>A description of the board, consisting of 8 lines, corresponding to the 8 lines of the board, from top to bottom. Each line contains a string of 8 characters from {'F', 'D', '.'}. Here, 'F' denotes a forbidden field, 'D' denotes a fixed dangerous field and '.' (a period) denotes an open field.</li>
+</ul>
+<p>Of course, an open field may become dangerous due to the position of the Black pawn.</p>
+<ul>
+<li>One line with two integers x<sub>K</sub> and y<sub>K</sub> (1 ≤ x<sub>K</sub>, y<sub>K</sub> ≤ 8), separated by a single space, specifying the initial position of the White king. Here, x<sub>K </sub>denotes the column (counted from the left) and y<sub>K</sub> denotes the row (counted from below).</li>
+</ul>
+<p>This initial position is neither a forbidden field, nor a fixed dangerous field.</p>
+<ul>
+<li>One line with two integers x<sub>P</sub> and y<sub>P</sub> (1 ≤ x<sub>P</sub>, y<sub>P</sub> ≤ 8), separated by a single space, specifying the initial position of the Black pawn. Here, x<sub>P</sub> denotes the column (counted from the left) and y<sub>P</sub> denotes the row (counted from below).</li>
+</ul>
+<p>This initial position is not a forbidden field, and is different from the initial position of the White king.</p></section>
+<section data-kind="output"><p>For every test case in the input file, the output should contain a single line containing the string "White" (if White wins) or "Black" (if Black wins).</p></section>
+</section>
+</article>

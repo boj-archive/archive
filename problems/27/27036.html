@@ -1,0 +1,35 @@
+<article data-problem-id="27036" data-locale="en">
+<h1 data-kind="title">27036. Automatic Fence Gate</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Farmer John recently installed an electronic gate between his two fields.  He can control the gate from his home computer by sending it commands such as "raise 10 inches" and "lower 5 inches".</p>
+<p>The gate is considered to be open when it is raised up as high as possible and it is closed when it is lowered to the ground level. FJ had carefully planned the sequence of gate raising and lowering instructions to be sent over the course of the day, but unfortunately a lightning storm scrambled the contents of FJ's computer.  His list of N (1 ≤ N ≤ 1000) instructions now appear out of order, for example like the following:</p>
+<ul>
+<li>11:30pm raise the gate 5 inches</li>
+<li>10:05am lower the gate 3 inches</li>
+<li>12:03pm raise the gate 6 inches</li>
+<li>04:01am lower the gate 2 inches</li>
+<li>... and so on.</li>
+</ul>
+<p>FJ had planned to execute these instructions in chronological order starting at midnight (12:00am) and ending at 11:59pm the same day. He remembers that his instructions would have caused the gate to completely close at least once.  Help him determine the total number of minutes the gate would have been closed if he were to execute his instructions in the order he originally planned.</p></section>
+<section data-kind="input"><ul>
+<li>Line 1: The single integer N</li>
+<li>Lines 2..1+N: Each line corresponds to an instruction and contains two space-separated fields.  The first is a 7-digit timestamp of the form HH:MMxx where HH denotes hours, MM denotes minutes, and xx is either am or pm. The second entry in each line is an integer indicating the number of inches to raise the gate (negative numbers mean lowering the gate).</li>
+</ul></section>
+<section data-kind="output"><ul>
+<li>* Line 1: A single integer, giving the number of minutes during the day that the  gate is completely closed.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+1:30pm 1
+1:30am -10
+1:00am 5
+</pre>
+<pre data-kind="sample-output">720
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>At 1:00am the gate is raised 5 inches, then it is lowered 10 inches at 1:30am, and finally it is raised 1 inch at 1:30pm.</p>
+<p>Since we know the gate is closed at some point in time, this must have been the interval from 1:30am to 1:30pm, which lasted for 12 hours (720 minutes).</p></section>
+<section data-kind="source"><p>Olympiad &gt; USA Computing Olympiad &gt; 2003-2004 Season &gt; USACO February 2004 Contest &gt; Blue 3번</p></section>
+</article>

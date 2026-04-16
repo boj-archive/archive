@@ -1,0 +1,54 @@
+<article data-problem-id="35235" data-locale="en">
+<h1 data-kind="title">35235. Isaac’s Queries</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="interactive"></span></header>
+<section data-kind="description"><p>You have reached the final level of the popular roguelike game “Isaac’s Keybindings”. Instead of a boss, you encounter a shopkeeper who holds a hidden array of integers $a_1, a_2, \dots , a_n$, where $0 ≤ a_i &lt; 2^{30}$ for each $i$ in $[1, n]$.</p>
+<p>It is guaranteed that <strong>the array is generated randomly</strong>, i.e., $a_i$ is a uniformly random integer in $[0, 2^{30})$ for each $i$ in $[1, n]$, in all the tests excluding the example.</p>
+<p>Let $f(u, v) = a_u ⊕ a_{u+1} ⊕ \dots ⊕ a_v$, where $⊕$ is the bitwise <code>XOR</code>.</p>
+<p>You can ask queries of the following form: <code>?</code> $u$ $v$, with $1 ≤ u ≤ v ≤ n$.</p>
+<p>The answer to the query is:</p>
+<ul>
+<li>$−1$, if $f(u, v) = 0$;</li>
+<li>$\lfloor \log_2 (f(u, v)) \rfloor$ otherwise.</li>
+</ul>
+<p>Each query has a cost of $\frac{1} {v−u+1}$ robocoins. You initially have $35$ robocoins and if your balance ever becomes negative you lose. Note that your robocoin balance does not need to be an integer at any moment.</p>
+<p>Find the answer to all possible $\frac{n(n+1)} {2}$ queries without losing.</p></section>
+<section data-kind="input"><p>Each test contains multiple test cases. The first line contains the number of test cases $t$ ($1 ≤ t ≤ 30$). The description of the test cases follows.</p>
+<p>The first line of each test case contains one integer $n$ ($1 ≤ n ≤ 100$) — the length of the array $a_1, a_2, \dots , a_n$. It is guaranteed that the array is generated randomly in all the tests excluding the example.</p>
+<p>There are exactly $50$ tests in this problem (including the example). The example has $t = 1$ and $n = 3$, and all the other tests have $t = 30$ and $n = 100$.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+3
+
+2
+
+-1
+
+1
+
+
+
+
+</pre>
+<pre data-kind="sample-output">
+
+
+? 1 2
+
+? 1 3
+
+? 2 3
+
+!
+1 2 -1
+2 1
+2
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2025 I번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

@@ -1,0 +1,92 @@
+<article data-problem-id="9154" data-locale="en">
+<h1 data-kind="title">9154. 77377</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>At the risk of its future, International Cellular Phones Corporation (ICPC) invests its resources in developing new mobile phones, which are planned to be equipped with Web browser, mailer, instant messenger, and many other advanced communication tools. Unless members of ICPC can complete this stiff job, it will eventually lose its market share.</p>
+<p>You are now requested to help ICPC to develop intriguing text input software for small mobile terminals. As you may know, most phones today have twelve buttons, namely, ten number buttons from "0" to "9" and two special buttons "*" and "#". Although the company is very ambitious, it has decided to follow today's standards and conventions. You should not change the standard button layout, and should also pay attention to the following standard button assignment.</p>
+<table>
+<thead>
+<tr>
+<th>button</th>
+<th>letters</th>
+<th>button</th>
+<th>letters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>a, b, c</td>
+<td>6</td>
+<td>m, n, o</td>
+</tr>
+<tr>
+<td>3</td>
+<td>d, e, f</td>
+<td>7</td>
+<td>p, q, r, s</td>
+</tr>
+<tr>
+<td>4</td>
+<td>g, h, i</td>
+<td>8</td>
+<td>t, u, v</td>
+</tr>
+<tr>
+<td>5</td>
+<td>j, k, l</td>
+<td>9</td>
+<td>w, x, y, z</td>
+</tr>
+</tbody>
+</table>
+<p>This means that you can only use eight buttons for text input.</p>
+<p>Most users of current ICPC phones are rushed enough to grudge wasting time on even a single button press. Your text input software should be economical of users' time so that a single button press is sufficient for each character input. In consequence, for instance, your program should accept a sequence of button presses "77377" and produce the word "press". Similarly, it should translate "77377843288866" into "press the button".</p>
+<p>Ummm... It seems impossible to build such text input software since more than one English letter is represented by a digit! For instance, "77377" may represent not only "press" but also any one of 768 (= 4 x 4 x 3 x 4 x 4) character strings. However, we have the good news that the new model of ICPC mobile phones has enough memory to keep a dictionary. You may be able to write a program that filters out false words, i.e., strings not listed in the dictionary.</p></section>
+<section data-kind="input"><p>The input consists of multiple data sets, each of which represents a dictionary and a sequence of button presses in the following format.</p>
+<pre>
+n
+word<sub>1</sub>
+...
+word<sub>n</sub>
+sequence
+</pre>
+<p>n in the first line is a positive integer, representing the number of words in the dictionary. The next n lines, each representing a word in the dictionary, only contain lower case letters from 'a' to 'z'. The order of words in the dictionary is arbitrary (not necessarily in the lexicographic order). No words occur more than once in the dictionary. The last line, sequence, is the sequence of button presses, and only contains digits from '2' to '9'.</p>
+<p>You may assume that a dictionary has at most one hundred words and that the length of each word is between one and fifty, inclusive. You may also assume that the number of input digits in the sequence is between one and three hundred, inclusive.</p>
+<p>A line containing a zero indicates the end of the input.</p></section>
+<section data-kind="output"><p>For each data set, your program should print all sequences that can be represented by the input sequence of button presses. Each sequence should be a sequence of words in the dictionary, and should appear in a single line. The order of lines does not matter.</p>
+<p>Two adjacent words in a line should be separated by a single space character and the last word should be followed by a single period ('.').</p>
+<p>Following those output lines, your program should also print a terminating line consisting solely of two hyphens ("--"). If there are no corresponding sequences of words, your program should only print the terminating line.</p>
+<p>You may assume that for each data set the number of output lines is at most twenty, excluding the terminating line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+push
+press
+the
+button
+bottom
+77377843288866
+4
+i
+am
+going
+go
+42646464
+3
+a
+b
+c
+333
+0
+</pre>
+<pre data-kind="sample-output">press the button.
+--
+i am going.
+i am go go i.
+--
+--
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Asia Regional Contest 2001 in Hakodate D번</p></section>
+</article>

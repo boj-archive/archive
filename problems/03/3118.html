@@ -1,0 +1,81 @@
+<article data-problem-id="3118" data-locale="ko">
+<h1 data-kind="title">3118. 과학자</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>상근이는 실험용 쥐를 이용해서 실험을 하고 있다. 상근이는 쥐를 N×N개의 정사각형 칸으로 이루어진 우리에 가두었다. 각각의 칸은 빨간색이거나 흰색이다. 행은 위에서부터 1번부터 N번이며, 열은 왼쪽에서부터 1번이다.</p>
+<p>쥐는 네 방향(왼쪽, 오른쪽, 위, 아래)으로 이동한다. 하지만, 빨간색을 무서워하기 때문에, 절대로 빨간 칸에는 들어가지 않는다.</p>
+<p>이제 쥐를 크기가 K×K인 박스안에 가둔다. 박스의 변은 모두 우리의 변에 평행하다. 박스 안은 매우 어둡지만 쥐는 어디가 빨간색 칸인지 정확하게 알고 있기 때문에 빨간 칸에 들어가지 않는다.</p>
+<p>상근이는 박스 안에 있는 쥐의 위치를 볼 수 없고, 박스의 움직임만 밖에서 볼 수 있다. 쥐가 박스의 가장자리를 미는 경우에 박스가 그 방향으로 움직이게 된다.</p>
+<p><img alt="" src="./assets/3118/b8de456b-84ef-4b0c-ae31-1bf14171049e"/></p>
+<p>위의 그림은 예제를 나타낸 것이다. 검정 동그라미는 쥐, 회색 직사각형은 박스를 나타낸다.</p>
+<p>박스의 처음 위치와 박스가 움직인 방향이 모두 주어졌을 때, 그러한 움직임을 만들려면 쥐가 최소 몇 번 이동해야 하는지 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 우리의 크기 N과 박스의 크기 K가 주어진다. (2 ≤ K ≤ 10, K &lt; N ≤ 100)</p>
+<p>다음 N개 줄에는 우리의 각 칸이 빨간 칸('r')인지 흰 칸('w')인지 주어진다.</p>
+<p>다음 줄에는 박스의 처음 위치 R과 C가 주어지며, 이 좌표는 박스의 왼쪽 위 꼭짓점이다. (1 ≤ R, C ≤ N-K+1)</p>
+<p>다음 줄에는 박스가 움직인 횟수 M (1 ≤ M ≤ 1,00,000)이 주어진다.</p>
+<p>마지막 줄에는 박스가 움직인 방향이 순서대로 주어진다. (L, R, U, D)</p></section>
+<section data-kind="output"><p>첫째 줄에 쥐가 최소 몇 번 움직이면 입력으로 주어진 방향대로 움직이는지 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 3
+wwwww
+wrwrw
+wwwww
+wrrrw
+wwwww
+3 3
+2
+LU
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5 3
+wwwww
+wwrrw
+wrrww
+wwwww
+wwwww
+3 1
+4
+URRU
+</pre>
+<pre data-kind="sample-output">10
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">6 4
+wwwwwr
+wwwrrr
+wrwwww
+wrrrrw
+wwwwrw
+wwwwww
+1 1
+4
+DRUR
+</pre>
+<pre data-kind="sample-output">18
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2009 &gt; National Competition #2 - Seniors 3번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">STAKOR</h1>
+<section data-kind="description"><p>Mad scientist Matija is experimenting with lab rats. He put one lab rat into a cage, the bottom of which is a grid of N×N square cells. Each square is coloured white or red. The rows are numbered 1 through N from top to bottom; columns are numbered left to right. </p>
+<p>The rat can move in the four basic directions (left, right, up and down), but is afraid of red, so it will never step into a red cell. </p>
+<p>After having spent some time in the cage and learned where it can move, Matija covered the rat in a box of size K×K, with sides of the box parallel to the sides of the cage. Even though it is now walking in the dark, thanks to its astounding memory, the rat still only enters white cells. </p>
+<p>While the rat moves under the box, it is not possible to see it. From outside you can only see when the box moves, which happens when the rat pushes against an edge of the box. When that happens, the box moves in the direction in which the rat pushes. </p>
+<p><img alt="" src="./assets/3118/b8de456b-84ef-4b0c-ae31-1bf14171049e"/></p>
+<p>The solution to the example. The black circle is the rat, while the grey rectangle represents the box. </p>
+<p>Matija made note of the initial position of the box and the directions in which it moved. Write a program that calculates the smallest number of times the rat might have moved to cause the box to move like it did. </p></section>
+<section data-kind="input"><p>The first line contains two integers N and K (2 ≤ K ≤ 10, K &lt; N ≤ 100) – the dimensions of the cage and of the box. </p>
+<p>Each of the following N lines contains a string of N characters, each of them either 'w' or 'r', the colour of one cell. </p>
+<p>The next line contains two integers R and C (1 ≤ R, C ≤ N−K+1), the row and column of the upper-left corner of the box in its initial position. </p>
+<p>The next line contains an integer M (1 ≤ M ≤ 1 000 000), the number of times the box moves. </p>
+<p>The next line contains a string of P letters, the directions in which the box moved. Each letter is one of 'L', 'R', 'U' and 'D'. </p></section>
+<section data-kind="output"><p>Output the smallest possible number of times the rat might have moved. </p></section>
+<section data-kind="hint"><p>In the second example, the rat could have initially been in cell (3, 1) and then moved up, down, down, right, right, right, up, right, up, up.</p>
+<p>In the third example, the rat could have initially been in cell (4, 1) and then moved down, up, up, up, right, right, down, right, right, left, left, up, up, down, down, right, right, right.</p></section>
+</section>
+</article>

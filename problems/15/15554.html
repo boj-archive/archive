@@ -1,0 +1,141 @@
+<article data-problem-id="15554" data-locale="ko">
+<h1 data-kind="title">15554. 전시회</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>승원이는 미술품 N개를 가지고 있다. 각각의 미술품은 1번부터 N번까지 번호가 매겨져 있다. i번 미술품의 크기는 A<sub>i</sub>, 가치는 B<sub>i</sub>로 나타낸다.</p>
+<p>오늘은 승원이의 저택 1층에서 미술품을 전시하려고 한다. 승원이는 아래 조건을 만족하는 미술품을 골라서 전시하려고 한다.</p>
+<ul>
+<li>전시할 미술품 중에서 가장 큰 크기를 A<sub>max</sub>, 가장 작은 크기를 A<sub>min</sub> 이라고 한다. 전시할 미술품의 가치의 합을 S라고 한다.</li>
+<li>이때, S − (A<sub>max</sub> − A<sub>min</sub>) 가 가장 커야 한다.</li>
+</ul>
+<p>승원이가 가지고 있는 미술품 N개의 크기와 가치가 주어졌을 때, S − (A<sub>max</sub> − A<sub>min</sub>) 의 최댓값을 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 승원이가 가지고 있는 미술품의 개수 N (2 ≤ N ≤ 500,000)이 주어진다.</p>
+<p>둘째 줄부터 N개의 줄에 미술품의 크기 A<sub>i</sub>와 가치 B<sub>i</sub>가 1번 미술품 부터 순서대로 주어진다. (1 ≤ A<sub>i</sub> ≤ 1,000,000,000,000,000 = 10<sup>15</sup>, 1 ≤ B<sub>i</sub> ≤ 1,000,000,000)</p></section>
+<section data-kind="output"><p>첫째 줄에  S − (A<sub>max</sub> − A<sub>min</sub>) 의 최댓값을 출력한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≤ N ≤ 500 000.</li>
+<li>1 ≤ A<sub>i</sub> ≤ 1 000 000 000 000 000 = 10<sup>15</sup> (1 ≤ i ≤ N).</li>
+<li>1 ≤ B<sub>i</sub> ≤ 1 000 000 000 (1 ≤ i ≤ N).</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3
+2 3
+11 2
+4 5
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6
+4 1
+1 5
+10 3
+9 1
+4 2
+5 3
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">15
+1543361732 260774320
+2089759661 257198921
+1555665663 389548466
+4133306295 296394520
+2596448427 301103944
+1701413087 274491541
+2347488426 912791996
+2133012079 444074242
+2659886224 656957044
+1345396764 259870638
+2671164286 233246973
+2791812672 585862344
+2996614635 91065315
+971304780 488995617
+1523452673 988137562
+</pre>
+<pre data-kind="sample-output">4232545716
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>예제 1의 경우에 승원이는 3개의 미술품을 가지고 있고, 크기와 가치는 다음과 같다.</p>
+<ul>
+<li>1번 미술품의 크기는 2, 가치는 3.</li>
+<li>2번 미술품의 크기는 11, 가치는 2.</li>
+<li>3번 미술품의 크기는 4, 가치는 5</li>
+</ul>
+<p>이때는, 1번과 3번을 전시하면 S − (A<sub>max</sub> − A<sub>min</sub>) = 6가 되고, 가장 큰 값이다.</p>
+<ul>
+<li>크기가 가장 큰 미술품은 3번이다. 따라서, A<sub>max</sub> = 4.</li>
+<li>크기가 가장 작은 미술품은 1번이다. 따라서, A<sub>min</sub> = 2.</li>
+<li>전시할 미술품 가치의 합은 3 + 5 = 8 이다.</li>
+</ul>
+<p>따라서, S = 8 이고,  S − (A<sub>max</sub> − A<sub>min</sub>) 는 6이다.</p></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2017/2018 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Art Exhibition</h1>
+<section data-kind="description"><p>An art exhibition will be held in Republic of JOI. Many artworks from all over the country will be displayed in the art exhibition.</p>
+<p>There are N artworks which are candidates for the exhibition. The artworks are numbered from 1 to N. Two integers are defined for each artwork: its size and its value. The size of the artwork i (1 ≤ i ≤ N) is A<sub>i</sub>, and the value of the artwork i is B<sub>i</sub>.</p>
+<p>In the art exhibition, at least one artwork will be chosen and displayed. Since the exhibition hall is large enough, it is possible to display all of the N artworks. However, due to the aesthetic sense of people in Republic of JOI, we want to choose artworks for the exhibition so that the difference between the sizes of the displayed artworks is not too large. On the other hand, we want to display many artworks with large value. We decided to choose the artworks for the exhibition by the following rule:</p>
+<ul>
+<li>Among chosen artworks for the exhibition, let A<sub>max</sub> be the largest size of the chosen artworks, and A<sub>min</sub> be the smallest size of the chosen artworks. Let S be the total value of the chosen artworks.</li>
+<li>Then, we want to maximize S − (A<sub>max</sub> − A<sub>min</sub>).</li>
+</ul>
+<p>Given the number of candidates of artworks for the exhibition, and the size and the value of each artwork, write a program which calculates the maximum of S − (A<sub>max</sub> − A<sub>min</sub>).</p></section>
+<section data-kind="input"><p>Read the following data from the standard input.</p>
+<ul>
+<li>The first line contains an integer N, the number of candidates of artworks for the exhibition.</li>
+<li>The i-th line (1 ≤ i ≤ N) of the following N lines contains two space separated integers A<sub>i</sub>, B<sub>i</sub>. This means the size of the artwork i is A<sub>i</sub>, and the value of the artwork i is B<sub>i</sub>.</li>
+</ul></section>
+<section data-kind="output"><p>Write one line to the standard output. The output should contain the maximum of S − (A<sub>max</sub> − A<sub>min</sub>).</p></section>
+<section data-kind="hint"><p>In this sample input 1, there are 3 candidates of artworks for the exhibition. The size and the value of each artwork are as follows:</p>
+<ul>
+<li>The artwork 1 has size 2, and value 3.</li>
+<li>The artwork 2 has size 11, and value 2.</li>
+<li>The artwork 3 has size 4, and value 5.</li>
+</ul>
+<p>In this case, if we choose the artwork 1 and the artwork 3 for the exhibition, we have S − (A<sub>max</sub> − A<sub>min</sub>) = 6 by the following way:</p>
+<ul>
+<li>Among the chosen artworks, the artwork 3 has the largest size. Therefore, A<sub>max</sub> = 4.</li>
+<li>Among the chosen artworks, the artwork 1 has the smallest size. Therefore, A<sub>min</sub> = 2.</li>
+<li>The total value of the chosen artworks is 3 + 5 = 8.</li>
+</ul>
+<p>Therefore, S = 8. Since S − (A<sub>max</sub> − A<sub>min</sub>) cannot be greater than 7, output 6.</p></section>
+</section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">美術展</h1>
+<section data-kind="description"><p>JOI 国で美術展が行われることになった．美術展では，国中から集まった様々な美術品が展示される予 定である．</p>
+<p>展示される美術品の候補として，N 点の美術品が集まった．これらの美術品には 1, 2, . . . , N の番号が付 けられている．それぞれの美術品には大きさと価値と呼ばれる値が定まっている．美術品 i (1 ≦ i ≦ N) の 大きさは A<sub>i</sub>，価値は B<sub>i</sub> である．</p>
+<p>美術展では，これらの美術品のうちから 1 点以上を選んで展示する．美術展の会場は十分に広く，N 点 の美術品すべてを展示することも可能である．しかし，JOI 国の人々の美的感覚のため，美術品の間で大 きさの差があまり大きくならないように展示する美術品を選びたい．一方，できるだけ価値の大きい美術 品を多く展示したい．そのため，次の条件を満たすように展示する美術品を選ぶことにした：</p>
+<ul>
+<li>選んだ美術品の中で，大きさが最大のものの大きさを A<sub>max</sub>，最小のものの大きさを A<sub>min</sub> とする．ま た，選んだ美術品の価値の総和を S とする．</li>
+<li>このとき，S − (Amax − Amin) を最大化する．</li>
+</ul>
+<p>展示される美術品の候補の個数と，それぞれの美術品の大きさと価値が与えられたとき，S − (A<sub>max</sub> − A<sub>min</sub>) の最大値を求めよ．</p></section>
+<section data-kind="input"><p>標準入力から以下の入力を読み込め．</p>
+<ul>
+<li>1 行目には，整数 N が書かれている．これは，展示される美術品の候補の個数を表す．</li>
+<li>続く N 行のうちの i 行目 (1 ≦ i ≦ N) には，2 個の整数 A<sub>i</sub>, B<sub>i</sub> が空白を区切りとして書かれている．こ れらは，美術品 i の大きさが A<sub>i</sub>，価値が B<sub>i</sub> であることを表す．</li>
+</ul></section>
+<section data-kind="output"><p>標準出力に，S − (A<sub>max</sub> − A<sub>min</sub>) の最大値を 1 行で出力せよ．</p></section>
+<section data-kind="hint"><p>この入力例1では，展示される美術品の候補が 3 点ある．それぞれの美術品の大きさ，価値は次の通りで ある．</p>
+<ul>
+<li>美術品 1 の大きさは 2，価値は 3 である．</li>
+<li>美術品 2 の大きさは 11，価値は 2 である．</li>
+<li>美術品 3 の大きさは 4，価値は 5 である</li>
+</ul>
+<p>この場合，美術品 1 と美術品 3 を展示するために選ぶと，次のようにして S − (A<sub>max</sub> − A<sub>min</sub>) = 6 となる．</p>
+<ul>
+<li>選んだ中で大きさが最大の美術品は，美術品 3 である．よって，A<sub>max</sub> = 4 である．</li>
+<li>選んだ中で大きさが最小の美術品は，美術品 1 である．よって，A<sub>min</sub> = 2 である．</li>
+<li>選んだ美術品の価値の総和は 3 + 5 = 8 であるから，S = 8 である．</li>
+</ul>
+<p>S − (A<sub>max</sub> − A<sub>min</sub>) を 7 以上にすることは不可能なので，6 を出力する．</p></section>
+</section>
+</article>

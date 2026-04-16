@@ -1,0 +1,73 @@
+<article data-problem-id="28595" data-locale="en">
+<h1 data-kind="title">28595. Find the Box</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="interactive"></span></header>
+<section data-kind="description"><p>Maj is a robotics researcher who works at Lund University. She has learned about a valuable treasure in the cellar of the university. The treasure is in a box located in an empty room deep underground. Unfortunately, Maj cannot just go and look for the box. It is very dark in the cellar and going there with a light would raise suspicion. Her only way to find the treasure is to remotely control a robot vacuum cleaner that inhabits the cellar.</p>
+<p>The cellar is represented as an $H \times W$ grid, where the rows are numbered from $0$ to $H-1$ (top to bottom) and the columns are numbered from $0$ to $W-1$ (left to right), meaning that the top left cell is $(0, 0)$ and the bottom right cell is $(H-1, W-1)$. The box with the treasure is in some unknown cell, other than the cell $(0,0)$. Every night, the robot vacuum cleaner starts in the top left corner and moves around the cellar.</p>
+<p>Each night, Maj can give the robot a sequence of instructions on how it should move in the form of a string consisting of characters '<code>&lt;</code>', '<code>&gt;</code>', '<code>^</code>' and '<code>v</code>'. Formally, if the robot is standing on cell $(r, c)$ that is unblocked on all sides, '<code>&lt;</code>' moves the robot left to cell $(r, c-1)$, '<code>&gt;</code>' moves the robot right to cell $(r, c+1)$, '<code>^</code>' moves the robot up to cell $(r-1, c)$, and '<code>v</code>' moves the robot down to cell $(r+1, c)$.</p>
+<p>The cellar walls are solid, so if the robot attempts to move outside the grid, nothing will happen. The box is also solid, and cannot be pushed. At the end of each night, the robot will report its location, and go back to the top left corner.</p>
+<p>Time is of the essence, so Maj decides to find the box in as few nights as possible.</p></section>
+<section data-kind="constraint"><ul>
+<li>$1 \leq H,W \leq 50$.</li>
+<li>The box will never be located at $(0, 0)$. This means that $H+W \geq 3$.</li>
+<li>Each query can consist of at most $20\,000$ instructions.</li>
+<li>You can issue at most $2\,500$ queries (printing the final answer does not count as a query).</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 5
+
+0 2
+
+3 4
+
+</pre>
+<pre data-kind="sample-output">
+
+? vv&gt;&gt;&gt;&gt;&gt;&gt;&lt;^^^^^&gt;
+
+? &gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;vvvvvvvvvv
+
+! 2 3
+</pre>
+</div>
+</section>
+<section data-kind="scoring"><p>Your solution will be tested on a number of test cases. If your solution fails on <em>any</em> of these test cases (e.g. by reporting the wrong box position (Wrong Answer), crashing (Runtime Error), exceeding the time limit (Time Limit Exceeded), etc.), you will receive 0 points and the appropriate verdict.</p>
+<p>If your program successfully finds the position of the box in <em>all</em> test cases, you will get the verdict Accepted, and a score calculated as follows: \[\text{score} = \mathrm{min}\left(\frac{100\sqrt{2}}{\sqrt{Q}}, 100\right)\text{ points},\] where $Q$ is the maximum number of queries used on any test case. Printing the final answer does not count as a query. The score will be rounded to the nearest integer.</p>
+<p>In particular, to receive $100$ points, your program must solve every test case using at most $Q=2$ queries. The table below shows some values of $Q$ and the associated score.</p>
+<table>
+<tbody>
+<tr>
+<th>$Q$</th>
+<th>$2$</th>
+<th>$3$</th>
+<th>$4$</th>
+<th>$5$</th>
+<th>$\ldots$</th>
+<th>$20$</th>
+<th>$\ldots$</th>
+<th>$50$</th>
+<th>$\ldots$</th>
+<th>$2500$</th>
+</tr>
+<tr>
+<td>Score</td>
+<td>$100$</td>
+<td>$82$</td>
+<td>$71$</td>
+<td>$63$</td>
+<td>$\ldots$</td>
+<td>$32$</td>
+<td>$\ldots$</td>
+<td>$20$</td>
+<td>$\ldots$</td>
+<td>$3$</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; European Girls' Olympiad in Informatics &gt; EGOI 2023 &gt; Day 1 C번</p><ul><li>문제를 만든 사람: Nils Gustafsson</li></ul></section>
+<section data-kind="judge-info"><ul>
+<li>100점 이상을 획득해야 <span></span>를 받는다.</li>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

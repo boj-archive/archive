@@ -1,0 +1,45 @@
+<article data-problem-id="33881" data-locale="en">
+<h1 data-kind="title">33881. Минимизация инверсий</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Дана таблица $a$, состоящая из $r$ строк и $c$ столбцов, в которой записаны в произвольном порядке все различные числа от $1$ до $r \cdot c$. Элементы этой таблицы переносятся в изначально пустой массив $b$.</p>
+<p>Пока таблица непустая, над ней выполняется одно из двух действий:</p>
+<ul>
+<li>Дописать в конец массива элементы первой строки таблицы в порядке от элемента в первом столбце до элемента в последнем и удалить первую строку из таблицы.</li>
+</ul>
+<p><img alt="" src="./assets/33881/99d25e8c-2169-453b-a230-b52781dff781"/></p>
+<ul>
+<li>Дописать в конец массива элементы первого столбца таблицы в порядке от элемента в первой строке до элемента в последней и удалить первый столбец из таблицы.</li>
+</ul>
+<p><img alt="" src="./assets/33881/dc5f063a-bd22-442f-9e39-50eb0388367d"/></p>
+<p>Порядок действий требуется выбирать таким, чтобы количество инверсий в полученном массиве после применения всех операций было минимальным.</p>
+<p>Инверсией называется такая пара индексов элементов массива $1 \le i &lt; j \le r\cdot c$, что $b_i &gt; b_j$.</p></section>
+<section data-kind="input"><p>Первая строка содержит два целых числа $r$ и $c$ ($r \le c$, $1 \le r \cdot c \le 2\,000\,000$) --- количество строк и столбцов в таблице соответственно.</p>
+<p>В следующих $r$ строках содержится описание таблицы $a$. В $i$-й из них содержится $c$ целых чисел $a_{i1}$, $\ldots$, $a_{ic}$ ($1 \le a_{ij} \le r \cdot c$) --- элементы матрицы $a$.</p>
+<p>Гарантируется, что все числа в таблице $a$ различны.</p></section>
+<section data-kind="output"><p>Выведите одно число --- минимально возможное количество инверсий в массиве $b$ после применения всех операций.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2 3
+3 4 1
+5 6 2
+</pre>
+<pre data-kind="sample-output">6
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 3
+2 3 4
+1 6 5
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>В первом примере минимальное число инверсий достигается при двукратном удалении первой строки. В результате массив $b$ будет равен $[3, 4, 1, 5, 6, 2]$. Такой массив содержит $6$ инверсий.</p>
+<p>Во втором примере для достижения минимального числа инверсий можно сначала удалить первый столбец, а потом два раза удалить первую строку. В результате массив $b$ будет равен $[2, 1, 3, 4, 6, 5]$. Такой массив содержит $2$ инверсии.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Russian Olympiad in Informatics &gt; Russian Olympiad in Informatics 2025 7번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

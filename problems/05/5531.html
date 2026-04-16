@@ -1,0 +1,92 @@
+<article data-problem-id="5531" data-locale="ko">
+<h1 data-kind="title">5531. 버블 정렬</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>버블 정렬은 다음과 같은 의사 코드를 가지는 가장 간단한 정렬 방법 중 하나이다.</p>
+<pre>
+void bubble_sort(int *a, int n) {
+    int i, j;
+    for (i = 0; i &lt; n - 1; ++i) {
+        for (j = 0; j &lt; n - 1; ++j) {
+            if (a[j] &gt; a[j + 1]) {
+                /* 순서가 틀린 쌍이라면, 두 쌍을 교환한다. */ 
+                /* 이때 두 쌍의 교환 횟수는 1 증가한다. */
+                int x = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = x;
+            }
+        }
+    }
+}
+</pre>
+<p>길이 n인 배열 A에 대해서 A*를 정의하고자 한다. A*는 배열 A의 i번째 원소와 j번째 원소를 한번만 바꿔놓은 배열이다. (1 ≤ i &lt; j ≤ n).</p>
+<p>모든 배열 A* 중, 교환 횟수가 최소인 배열 A*의 교환 횟수를 출력하라.</p></section>
+<section data-kind="input"><p>첫 번째 줄에 정수 N이 주어지며, 이후 N개의 줄에 배열 A가 A<sub>1</sub>, ..., A<sub>N</sub> 순서로 주어진다.</p></section>
+<section data-kind="output"><p>배열 A* 중 교환 횟수가 최소인 배열의 교환 횟수를 출력한다.</p></section>
+<section data-kind="constraint"><ul>
+<li>1 ≤ N ≤ 100,000</li>
+<li>1 ≤ A<sub>i</sub> ≤ 1,000,000,000</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+10
+3
+6
+8
+1
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">5
+3
+1
+7
+9
+5
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">3
+1
+2
+3
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; JOI 2012/2013 5번</p><ul><li>문제를 번역한 사람: baekjoon, koosaga</li></ul></section>
+<section data-kind="translation" lang="ja" hidden>
+<h1 data-kind="title">バブルソート (Bubble Sort)</h1>
+<section data-kind="description"><p>バブルソートとは，列をソートするアルゴリズムの 1 つである．長さ N の数列 A を昇順にソートしたいとしよう．バブルソートは，隣り合う 2 つの数で大小関係が崩れているものがあれば，それらの位置を交換する．これを，数列を前から順に走査しながら行う．すなわち，A<sub>i</sub> &gt; A<sub>i+1</sub> となっている場所があれば，その 2 数を交換するということを，i = 1, 2, . . . , N − 1 に対してこの順で行うのが 1 回の走査である．この走査を N − 1 回繰り返すことで，数列を昇順にソートできることが知られている．</p>
+<p>数列 A のバブルソートによる交換回数とは，数列 A に上記のアルゴリズムを適用した時に，整数の交換が行われる回数である．（バブルソートとして知られるアルゴリズム及び実装には，ループの順番や範囲，及び終了条件など，細かな差異がある場合がある．ただし，同じ数列に適用した際の整数の交換回数はそれらの差異により変化しないことが知られている．）</p>
+<p>例えば，以下のプログラムは長さ <code>n</code> の整数の配列 <code>a</code> をバブルソートによりソートする関数を C 言語で記述したものである．</p>
+<pre>
+void bubble_sort(int *a, int n) {
+    int i, j;
+    for (i = 0; i &lt; n - 1; ++i) {
+        for (j = 0; j &lt; n - 1; ++j) {
+            if (a[j] &gt; a[j + 1]) {
+                /* 以下 3 行が 1 回の整数の交換に相当 */
+                int x = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = x;
+            }
+        }
+    }
+}
+</pre>
+<p>長さ N の数列 A が与えられる．数列 A の任意の場所の 2 つの整数を 1 回だけ交換した数列 A′ を作るとする．数列 A′ のバブルソートによる交換回数の最小値を求めるプログラムを作成せよ．（最初に交換する 2つの整数は必ずしも隣り合っている必要はないことに注意せよ．）</p></section>
+<section data-kind="input"><p>標準入力から以下のデータを読み込め．</p>
+<ul>
+<li>1 行目には，整数 N が書かれている．N は数列 A の長さを表す．</li>
+<li>続く N 行のうちの i 行目 (1 ≤ i ≤ N) には，整数 A<sub>i</sub> が書かれている．これは数列 A の i 番目の整数を表す．</li>
+</ul></section>
+<section data-kind="output"><p>標準出力に，数列 A′ のバブルソートによる交換回数の最小値を表す整数を 1 行で出力せよ．</p></section>
+</section>
+</article>

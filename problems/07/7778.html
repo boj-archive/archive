@@ -1,0 +1,38 @@
+<article data-problem-id="7778" data-locale="en">
+<h1 data-kind="title">7778. Intelligent Design</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You probably know about artiﬁcial neural networks and their learning algorithms. Sometimes people even believe that neural networks can magically solve any problem “by themselves”. However, in this problem we will treat neural networks as a simple computation model. You are asked to write a program, intelligently designing a neural network computing a given logical formula.</p>
+<p>The logical formula may contain input variables from A to L, constants 0 and 1, combined with logical  operators: equivalence (⇔), implication (→), disjunction (∨), conjunction (∧), and negation (¬) according to the following grammar:</p>
+<pre>
+⟨expression⟩ ::= {⟨implication⟩ ⇔}<sup>∗</sup> ⟨implication⟩
+⟨implication⟩ ::= ⟨disjunction⟩ | ⟨disjunction⟩ → ⟨implication⟩
+⟨disjunction⟩ ::= ⟨conjunction⟩ | ⟨disjunction⟩ ∨ ⟨conjunction⟩
+⟨conjunction⟩ ::= ⟨term⟩ | ⟨conjunction⟩ ∧ ⟨term⟩
+⟨term⟩ ::= A ... L | 0 | 1 | ¬ ⟨term⟩ | (⟨expression⟩)
+
+Here {X}<sup>∗</sup> means repetition of X zero or more times.
+</pre>
+<p>The semantics of operations is traditional, except for equivalence. Equivalence of several arguments written in a row inside the same expression is 1 when and only when all arguments have equal values.</p>
+<p>For this problem we will use the following neural network model. The signals are binary (either 0 or 1). Each network node is a majority element — its axon (output) is 1 then and only then, when more than a half of its dendrites (inputs) are 1. For example, if some node has four dendrites, then its axon switches to 1 when at least three dendrites are set to 1. Each node may be programmed to negate some of its dendrites before computing majority function.</p>
+<p>The network must contain two layers. If ƒ is the number of its nodes, then ƒ − 1 nodes (indexed from 1 to ƒ − 1) must belong to the ﬁrst layer and the last node (number ƒ) — to the second layer. The function inputs may be connected to the ﬁrst layer dendrites only, the ﬁrst layer axons may be connected to the second layer dendrites only, the second layer axon is the network output. Any dendrite may also be connected to constant 0.</p>
+<p><img alt="" src="./assets/7778/194db4de-0294-4614-b4da-e0f2c669051c.png"/></p>
+<p>This fragment of some neural network demonstrates various connection types. Here input A is connected to nodes 1 and ƒ −1, inputs B and L are connected to all ﬁrst layer nodes, while input C connected only to node ƒ − 1. Constant zero is connected to node 2 twice, so this node has four dendrites; similarly, node 2 is connected to node ƒ three times. Axon of node ƒ − 1 is not connected. Connections of input L to node ƒ − 1, node 1 to node ƒ, and constant zero to node ƒ are negated.</p></section>
+<section data-kind="input"><p>The only line of the input contains a logical formula (not longer than 300 000 symbols). Logical operations are represented by ‘&lt;=&gt;’ (equivalence), ‘-&gt;’ (implication), ‘|’ (disjunction), ‘&amp;’ (conjunction), and ‘~’ (negation). The variables ‘A’ ... ‘L’ and constants ‘0’ and ‘1’ stand for themselves. The formula contains no spaces or other symbols not mentioned in the grammar.</p></section>
+<section data-kind="output"><p>The ﬁrst line of the output must contain ƒ — the number of nodes (2 ≤ ƒ ≤ 5000). The following ƒ lines describe connections of the network, a line per node, in the order of the node’s indexes.</p>
+<p>Each node description line contains the number of the node dendrites D<sub>k</sub> (1 ≤ D<sub>k</sub> ≤ 5000), followed by D<sub>k</sub> values, explaining connection of each dendrite. Each value is either 0 (for zero constant), or input variable name, or integer from 1 to ƒ − 1 (standing for axon of the corresponding 1st layer node). The value may be preceded with tilde (‘~’), standing for negation of the corresponding dendrite signal.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">(B&amp;C|E)&amp;(F&lt;=&gt;(F)&lt;=&gt;F)
+</pre>
+<pre data-kind="sample-output">3
+2 B C
+2 E E
+3 1 2 ~0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The solution is visualized in the picture below.</p>
+<p><img alt="" src="./assets/7778/d28fedb1-bf29-4935-80e2-1b34118f49b5.png"/></p>
+<p>Here two dendrites of node 2 are connected to the same input E. Node 3 is connected to two ﬁrst layer nodes 1 and 2 and to constant zero. The zero connection is negated. Input F is not connected to any node.</p></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; NEERC Northern Subregional 2012 I번</p></section>
+</article>

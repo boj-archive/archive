@@ -1,0 +1,72 @@
+<article data-problem-id="28369" data-locale="en">
+<h1 data-kind="title">28369. Adolescent Architecture 2</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Three years ago, you helped little Peter stack his toy blocks into a tower. Since then, he has extended his collection of toy blocks, which now features the following base shapes:</p>
+<ul>
+<li><code>circle</code> $a$ -- a circle of radius $a$;</li>
+<li><code>square</code> $a$ -- a square with side length $a$;</li>
+<li><code>triangle</code> $a$ -- an equilateral triangle with side length $a$.</li>
+</ul>
+<p>Here, $a$ may be any positive integer. The top shapes of each block are the same as their bottom shapes, so the blocks are cuboids, cylinders, and triangular prisms, respectively. Peter has an infinite supply of blocks of each shape and size.</p>
+<p><img alt="" src="./assets/28369/45f1c0fa-e25e-4f2d-8f4a-7cfbefd35994"/></p>
+<p>Figure A.1: A game in progress.</p>
+<p>Peter and his friend Amy are playing a two-player game, where the blocks need to be stacked on top of each other. Initially, some blocks are already placed on the floor. In each move, the current player must take a toy block from the infinite supply and put it on top of one of the existing stacks of blocks. The block may be rotated around its vertical axis before placing it. The outline of the new block must be strictly within the outline of the old block; the outlines are not allowed to touch. The first player who is unable to make a move loses the game.</p>
+<p>Given the initial configuration, determine the number of winning moves for the first player.</p></section>
+<section data-kind="input"><p>The input consists of:</p>
+<ul>
+<li>One line with an integer $n$ ($1 \le n \le 1000$), the number of initial stacks.</li>
+<li>$n$ lines, each with a string $s$ ($s$ is one of "<code>circle</code>", "<code>square</code>" or "<code>triangle</code>") and an integer $a$ ($1 \le a \le 10^9$), giving the topmost blocks of the initial stacks as described above.</li>
+</ul></section>
+<section data-kind="output"><p>Output the number of winning moves for the first player.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+circle 2
+triangle 2
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+circle 1
+circle 2
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">5
+circle 123
+triangle 456
+square 789
+square 789
+triangle 555
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">3
+circle 299303201
+square 79724391
+triangle 437068198
+</pre>
+<pre data-kind="sample-output">3
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">3
+square 539715887
+circle 518408351
+triangle 348712924
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p><img alt="" src="./assets/28369/875ce130-20a5-4c1f-8d0d-23648f96ed01"/></p>
+<p>Figure A.2: Illustration of Sample Input 2, showing all possible end configurations of the game when Peter went first and played optimally to win. The blue blocks are the initial configuration. Peter needs to put one of <code>circle 1</code>, <code>square 2</code> or <code>triangle 3</code> on top of <code>circle 2</code> in order to win. Each of these options corresponds to one row of the figure. Blocks placed by Peter are coloured in red, and blocks placed by Amy are coloured in yellow. As the last two blocks are always of type <code>triangle 1</code>, they are shown in grey. If, for instance, Peter first puts <code>circle 1</code> (as depicted in the first row), then Peter can win by mirroring the following moves by Amy.</p></section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; German Collegiate Programming Contest &gt; GCPC 2023 A번</p><ul><li>문제를 만든 사람: Paul Wild</li></ul></section>
+</article>

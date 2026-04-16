@@ -1,0 +1,42 @@
+<article data-problem-id="35011" data-locale="en">
+<h1 data-kind="title">35011. Competition Results</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>There are $n$ runners participating in a race. Each runner is assigned a unique number from $1$ to $n$. They have arrived at the finish line in some specific order, with no ties. Let us say that runner $i$ has performed an <em>upset</em> of runner $j$ if $i$ finished before $j$ and $i &lt; j$.</p>
+<p>For each $i$ from $1$ to $n$, it is known that runner $i$ has performed exactly $a_i$ upsets of other runners. Your task is to restore the competition results: the number of the runner that took first place, the number of the runner that took second place, \ldots, the number of the runner that took the $n$-th place. It can be shown that the answer is always unique, assuming that it exists.</p></section>
+<section data-kind="input"><p>The first line of the input contains an integer $n$ from $1$ to $1000$: the number of runners.</p>
+<p>The second line contains $n$ space-delimited integers $a_1, a_2, \ldots, a_n$, where $a_i$ is the number of upsets performed by runner $i$.</p>
+<p>The given data is consistent with some possible results of the competition: for every $i$, it is true that $a_i \le n - i$. In particular, $a_n = 0$.</p></section>
+<section data-kind="output"><p>Print $n$ space-separated integers: the numbers of runners who took first, second, \ldots, $n$-th place.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5
+3 0 2 1 0
+</pre>
+<pre data-kind="sample-output">3 1 4 5 2
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1
+0
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2
+0 0
+</pre>
+<pre data-kind="sample-output">2 1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Let us check that the answer to the first example is consistent with the given numbers $a_i$.</p>
+<ol>
+<li>Runner $1$ has upset runners $2$, $4$, and $5$.</li>
+<li>Runner $2$ took the last place and, therefore, has not outperformed anyone. Hence, runner $2$ has performed no upsets.</li>
+<li>The runner with the number $3$ took the first place and, therefore, has upset both runners with larger numbers.</li>
+<li>The runner with the number $4$ has upset a single other runner: runner $5$.</li>
+<li>There are no runners with numbers larger than $5$. Therefore, runner $5$ has performed no upsets.</li>
+</ol></section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Northern Eurasia &gt; Northwestern Russia Regional Contest &gt; ICPC 2025-2026 Northwestern Russia Qualification H번</p></section>
+</article>

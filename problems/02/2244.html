@@ -1,0 +1,66 @@
+<article data-problem-id="2244" data-locale="ko">
+<h1 data-kind="title">2244. 민코프스키 합</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>다각형은 그 경계 위에 놓인 모든 점과 그 안의 모든 영역으로 구성되어 있다. 이러한 다각형 중에서 앞으로 이 문제에서 다룰 다각형은 다음과 같은 특성을 만족하는 것으로 한다.</p>
+<ol>
+<li>다각형 안의 임의의 두 점을 잇는 선분이 완전히 그 다각형 안에 속해 있다.</li>
+<li>세 개 이상의 꼭짓점으로 이루어져 있다.</li>
+<li>세 꼭짓점이 한 직선 위에 있는 경우는 없다.</li>
+</ol>
+<p>이러한 특성을 만족하는 두 다각형 A, B가 있을 때, 이들의 민코프스키(Minkowski) 합은, A에 속하는 모든 영역의 좌표 (x<sub>1</sub>, y<sub>1</sub>)와 B에 속하는 모든 영역의 좌표 (x<sub>2</sub>, y<sub>2</sub>)에 대해, 있을 수 있는 모든 (x<sub>1</sub> + x<sub>2</sub>, y<sub>1</sub> + y<sub>2</sub>) 조합이 나타내는 영역의 도형이다. 다음은 두 삼각형과 이들의 민코프스키 합을 그림으로 나타낸 것이다.</p>
+<p><img alt="" src="./assets/2244/40301753-6cd8-4612-8ee5-5de470247f90.PNG"/></p>
+<p>두 다각형이 주어졌을 때, 두 다각형의 민코프스키 합을 구하는 프로그램을 작성하시오. 만약 민코프스키 합이 여러 개의 다각형으로 이루어진다면 다음의 우선순위에 따라 하나의 다각형만을 구하도록 한다. 번호가 작은 것이 우선순위가 높은 것이다.</p>
+<ol>
+<li>꼭짓점의 개수가 가장 작은 것</li>
+<li>면적이 가장 작은 것</li>
+<li>다각형을 이루는 모든 좌표들 중 최소 x좌표가 가장 작은 것</li>
+<li>다각형을 이루는 모든 좌표들 중 최소 y좌표가 가장 작은 것</li>
+</ol></section>
+<section data-kind="input"><p>첫째 줄에 두 다각형 A와 B의 꼭짓점 개수 N과 M이 주어진다. (3 ≤ N, M ≤ 1,000) 다음 N개의 줄에는 다각형 A를 이루는 꼭짓점의 좌표가, 그 다음 M개의 줄에는 다각형 B를 이루는 꼭짓점의 좌표가 주어진다. 좌표는 x좌표와 y좌표가 빈칸을 사이에 두고 순서대로 주어지며, 반시계 방향으로 입력된다. 모든 좌표는 100,000,000을 넘지 않는 음이 아닌 정수이다.</p></section>
+<section data-kind="output"><p>첫째 줄에 우리가 구하고자 하는 다각형의 꼭짓점의 개수를 출력한다. 다음 줄부터는 다각형을 이루는 꼭짓점의 x좌표와 y좌표를 한 줄에 한 쌍씩 반시계 방향으로 출력한다. 출력되는 첫 번째 꼭짓점은 x좌표가 가장 작은 점으로 하며, x좌표가 가장 작은 점이 여러 개 있을 경우 y좌표가 가장 작은 점으로 한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 3
+0 0
+1 0
+1 1
+0 1
+0 0
+1 0
+</pre>
+<pre data-kind="sample-output">5
+0 0
+2 0
+2 1
+1 2
+0 1
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>민코프스키(Minkowski, Hermann. 1864~1909)는 독일에서 활동한 러시아 수학자로 기하학에 공리계를 도입한 것으로 잘 알려진 힐베르트(Hilbert, David. 1862~1943)와 친교를 맺고 함께 괴팅켄 대학을 세계 수학의 중심지로 만들었다. 괴팅겐 대학은 20세기 들어 노벨상 수상자인 막스 보른, 제임스 프랑크, 베르너 하이젠베르크, 막스 폰 라우에 등 현대물리학의 대가들을 배출한 바 있으며 실제로 민코프스키 또한 &lt;공간과 시간&gt; 등의 저서에서 4차원적 시공간에 대해 논하며 아인슈타인의 상대성이론의 형성에도 공헌한 것으로 알려져 있다.</p></section>
+<section data-kind="source"><p>Olympiad &gt; International Olympiad in Informatics &gt; IOI 2004 &gt; Day 1 3번</p><ul><li>잘못된 데이터를 찾은 사람: pjsdream</li><li>잘못된 조건을 찾은 사람: doju</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Polygon</h1>
+<section data-kind="description"><p>A polygon consists of all points on or enclosed by its border. A convex polygon has the property that for any two points X and Y of the polygon, the line segment connecting X and Y is inside the polygon. All polygons in this task are convex polygons with at least two vertices, and all vertices in a polygon are different and have integer coordinates. No three vertices of the polygon are collinear. The word "polygon" below always refers to such polygons. </p>
+<p>Given two polygons A and B, the Minkowski sum of A and B consists of all the points of the form (x1+x2, y1+y2) where (x1, y1) is a point in A and (x2, y2) is a point in B. It turns out that the Minkowski sum of polygons is also a polygon. The figure below shows an example: two triangles and their Minkowski sum.</p>
+<p><img alt="" src="./assets/2244/0563de4e-c831-4517-8d96-d33d5b864851.jpg"/></p>
+<p>We study a reverse operation to the Minkowski sum. For a given polygon P, we are looking for two polygons A and B such that: </p>
+<ul>
+<li>P is the Minkowski sum of A and B,</li>
+<li>A has from 2 to 4 different vertices, i.e. it is a segment (2 vertices), a triangle (3 vertices) or a quadrilateral (4 vertices),</li>
+<li>A should have as many vertices, as possible, i.e.:
+	<ul>
+<li>A should be a quadrilateral, if possible,</li>
+<li>if A cannot be a quadrilateral, it should be a triangle, if possible,</li>
+<li>otherwise it should be a segment.</li>
+</ul>
+</li>
+</ul>
+<p>Clearly, neither A nor B can be equal to P because then the other summand would have to be a point, which is not a valid polygon. </p>
+<p>You are given a set of input files, each containing a description of a polygon P. For each input file you should find the polygons A and B, as required above, and create an output file containing descriptions of A and B. For the given input files such polygons A and B can always be found. If there are many correct results, you should find and output one of them. You should not submit any programs, just the output files. </p></section>
+<section data-kind="input"><p>You are given 10 problem instances in the text files named polygon1.in to polygon10.in, where the number after polygon is the input number. Each input file is organized as follows. The first line contains one integer N: the number of vertices of the polygon P. The following N lines describe the vertices in a counter-clockwise order, one vertex per line. Line I+1 (for I = 1, 2, ..., N) contains two integers XI and YI, separated by a space: coordinates of the Ith vertex of the polygon. All input coordinates are non-negative integers.</p></section>
+<section data-kind="output"><p>You are to submit 10 output files corresponding to the given input files which describe the required polygons A and B. The first line is to contain the text: #FILE polygon I where integer I (1≤ I ≤10)is the number of the respective input file. </p>
+<p>The output format is similar to the input format. The second line is to contain one integer NA: the number of vertices in A (2 ≤NA ≤4). The following NA lines describe the vertices of A in the counter-clockwise order, one vertex per line. Line I+2 (for I = 1, 2, ..., NA) contains two integers X and Y, separated by a space: coordinates of the Ith vertex of the polygon A. </p>
+<p>Line NA+3 should contain one integer NB: the number of vertices in B, (2 ≤NB). The following NB lines describe the vertices of B in the counter-clockwise order, one vertex per line. Line NA+J+3 (for J = 1, 2, ..., NB) contains two integers X and Y, separated by a space: coordinates of the Jth vertex of the polygon B. </p></section>
+</section>
+</article>

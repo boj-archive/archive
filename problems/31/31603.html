@@ -1,0 +1,32 @@
+<article data-problem-id="31603" data-locale="en">
+<h1 data-kind="title">31603. Tree Quiz</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="4" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Your friend wants to quiz you. You are given a <em>rooted tree</em> with $n$ nodes, numbered from $1$ to $n$. For every node $i$, its parent is node $p_i$, except for the <em>root</em> (the node without a parent) which has $p_i = 0$. Node $u$ is an ancestor of node $v$ if either $u = v$, or node $u$ is an ancestor of the parent of node $v$ (if it exists).</p>
+<p>We say that node $z$ is a <em>common ancestor</em> of nodes $x$ and $y$ if node $z$ is an ancestor of both nodes $x$ and $y$. We say that node $z$ is the <em>lowest common ancestor</em> of nodes $x$ and $y$ if it is a common ancestor of nodes $x$ and $y$, and every common ancestor of nodes $x$ and $y$ is also an ancestor of node $z$. We denote the lowest common ancestor of nodes $x$ and $y$ by $LCA(x, y)$. In particular, $LCA(x, x) = x$.</p>
+<p>Your friend would like to run the following pseudocode:</p>
+<pre>
+let L be an empty array
+for x = 1 to n
+  for y = 1 to n
+    append ((x - 1) * n * n + (LCA(x, y) - 1) * n + (y - 1)) to L
+sort L in non-decreasing order
+</pre>
+<p>Your friend has $q$ questions, numbered from $1$ to $q$. In question $j$, you are given an integer $k_j$ and asked to find the $k_j$-th element of the array $L$. Note that $L$ is $1$-indexed, so the indices range from $1$ to $n^2$, inclusive. To pass the quiz, you have to answer all of the questions.</p></section>
+<section data-kind="input"><p>The first line of input contains two integers $n$ and $q$ ($1 ≤ n ≤ 100\, 000$; $1 ≤ q ≤ 100\, 000$). The second line contains $n$ integers $p_1, p_2, \dots , p_n$ ($0 ≤ p_i ≤ n$ for all $i$). It is guaranteed that the given values represent a rooted tree. Each of the next $q$ lines contains an integer. The $j$-th line contains $k_j$ ($1 ≤ k_j ≤ n^2$).</p></section>
+<section data-kind="output"><p>For each question in order, output an integer representing the answer to the question.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 3
+3 0 2 2 3
+1
+18
+25
+</pre>
+<pre data-kind="sample-output">0
+82
+124
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Asia Pacific Championship &gt; The 2024 ICPC Asia Pacific Championship K번</p><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Asia Pacific Championship &gt; The 2025 ICPC Asia Pacific Championship Practice Session D번</p></section>
+</article>

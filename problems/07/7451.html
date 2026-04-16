@@ -1,0 +1,77 @@
+<article data-problem-id="7451" data-locale="en">
+<h1 data-kind="title">7451. On Storing Clothes</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In the laundry next to my flat, clothes are stored on coat hangers that are put on hooks fixed on a circular rail moved electrically by a computer. Hooks are numbered so that finding a cloth is easy. The rail moves in front of a mark.</p>
+<p>We model the rail as an array of dimension N, referenced in a circular way, that is indices are to be considered modulo N. When a batch of n clothes must be stored, the launderer types the number n on a keyboard. The computer then looks for the first location of n+2 free hooks, from the current position of the rail to the right, yielding zone k..k + n + 1 (all indices considered modulo N). Once this is done, the rail moves so that hook numbered k + n + 1 arrives on the mark, and the launderer puts the n clothes on the hooks k + 1..k + n. Hooks k and k + n + 1 are not used to store clothes, but are used as “separators” between batches of clothes. The launderer then gives the ticket number k to the customer. Hooks used to hang the clothes of some customer are assigned to the customer, even during the actual cleaning of the batch of clothes.</p>
+<p>When the customer comes back with the ticket number k, the launderer types k on the keyboard and the computer makes the rail moves so that the separating hook k of the corresponding batch is in front of the mark. The launderer takes the batch back (during this operation, the rail does not move) and gives it back to the customer. When a cloth is handed back to a customer, the corresponding hook is then free. Note that, when both its left and right neighbors are empty, a separating hook can be used for any purpose (either to hang a cloth or to become a separating hook again)</p>
+<p>The aim of the program is to model deposits and withdrawals of batches of clothes. An input file has the following format. The first line contains the number N of hooks, (1 ≤ N ≤ 300). We then have the number l of lines in the file after the current one. Follow l lines with two different possible formats. The first one is:</p>
+<pre>
+D n</pre>
+<p>to deposit n clothes. The second one is:</p>
+<pre>
+W k</pre>
+<p>to indicate that clothes corresponding to ticket k must be withdrawn (0 ≤ k &lt; N).</p>
+<p>When the customer makes a deposit of clothes, the program looks for an empty place for the whole batch. If this cannot be found, the program’s output is</p>
+<pre>
+No space left, please come back later.</pre>
+<p>If ticket k can be issued, the program’s output is</p>
+<pre>
+The launderer gives ticket k.</pre>
+<p>When ticket k is given back, the program’s output is</p>
+<pre>
+The launderer gives back batch k.</pre>
+<p>and all hooks used to hang the clothes of the corresponding customer are made free. Moreover, a separating hook of a batch that has been removed is also made free if both its right and left neighbors are free.</p>
+<p>Whenever hooks h, . . . ,h+q become free, the program should output</p>
+<pre>
+i is freed.</pre>
+<p>for all i between h and h+q.</p>
+<p>We assume that at the beginning of the reading, the rail is empty and that hook 0 is in front of the mark. Only clothes that have been deposited can be withdrawn.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">22
+5
+D 1
+D 3
+W 0
+D 3
+D 11
+</pre>
+<pre data-kind="sample-output">The launderer gives ticket 0.
+The launderer gives ticket 2.
+The launderer gives back batch 0.
+0 is freed.
+1 is freed.
+The launderer gives ticket 6.
+The launderer gives ticket 10.
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">7
+7
+D 2
+D 1
+W 0
+D 4
+D 1
+W 5
+D 1
+</pre>
+<pre data-kind="sample-output">The launderer gives ticket 0.
+The launderer gives ticket 3.
+The launderer gives back batch 0.
+0 is freed.
+1 is freed.
+2 is freed.
+The launderer gives ticket 5.
+No space left, please come back later.
+The launderer gives back batch 5.
+6 is freed.
+0 is freed.
+1 is freed.
+2 is freed.
+The launderer gives ticket 5.
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Europe &gt; Southwestern European Regional Contest &gt; SWERC 2005 C번</p></section>
+</article>

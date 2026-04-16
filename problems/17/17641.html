@@ -1,0 +1,73 @@
+<article data-problem-id="17641" data-locale="en">
+<h1 data-kind="title">17641. Cubeword</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1.1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>A cubeword is a special type of a crossword. When building a cubeword, you start by choosing a positive integer a: the side length of the cube. Then, you build a big cube consisting of a × a × a unit cubes. This big cube has 12 edges. Then, you discard all unit cubes that do not touch the edges of the big cube. The figure below shows the object you will get for a = 6.</p>
+<p><img alt="" src="./assets/17641/f1b59b43-ba43-465a-a97a-da68d345e7d4"/></p>
+<p>Finally, you assign a letter to each of the unit cubes in the object. You must get a meaningful word along each edge of the big cube. Each edge can be read in either direction, and it is sufficient if one of the two directions of reading gives a meaningful word.</p>
+<p>The figure below shows the object for a = 6 in which some unit cubes already have assigned letters. You can already read the words ‘<code>SUBMIT</code>’, ‘<code>ACCEPT</code>’ and ‘<code>TURING</code>’ along three edges of the big cube.</p>
+<p><img alt="" src="./assets/17641/bdd75580-2724-4ec4-8e99-c5ee287de3e7"/></p>
+<p>You are given a list of valid words. Each word from the wordlist may appear on arbitrarily many edges of a valid cubeword. Find and report the number of different cubewords that can be constructed, modulo 998, 244, 353.</p>
+<p>If one cubeword can be obtained from another by rotation or mirroring, they are considered distinct.</p></section>
+<section data-kind="input"><p>The first line contains a single integer n (1 ≤ n ≤ 100, 000) – the number of words.</p>
+<p>Then, n lines follow. Each of these lines contains one word that can appear on the edges of the big cube. The length of each word is between 3 and 10, inclusive.</p>
+<p>It is guaranteed that all words are different.</p></section>
+<section data-kind="output"><p>Output a single integer, the number of distinct cubewords for the given list of valid words modulo 998, 244, 353.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+radar
+</pre>
+<pre data-kind="sample-output">1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">1
+robot
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2
+FLOW
+WOLF
+</pre>
+<pre data-kind="sample-output">2
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">2
+baobab
+bob
+</pre>
+<pre data-kind="sample-output">4097
+</pre>
+</div>
+<div data-kind="sample" data-index="5">
+<pre data-kind="sample-input">3
+TURING
+SUBMIT
+ACCEPT
+</pre>
+<pre data-kind="sample-output">162
+</pre>
+</div>
+<div data-kind="sample" data-index="6">
+<pre data-kind="sample-input">3
+MAN1LA
+MAN6OS
+AN4NAS
+</pre>
+<pre data-kind="sample-output">114
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first sample, the only possibility is for the word “<code>radar</code>” to be on each edge of the cube.</p>
+<p>In the second sample, there are two cubes, which are just rotations of each other – the word “<code>robot</code>” is on every edge, and the difference between the two cubes is whether the lower left front corner contains ‘<code>r</code>’ or ‘<code>t</code>’.</p>
+<p>The third sample is similar to the second one. The fact that we can read the word on each edge in both directions does not affect the answer.</p>
+<p>In the fourth sample, there is one cube with the word “<code>bob</code>” on each edge. There are also 212 = 4096 cubes with the word “<code>baobab</code>” on each edge. (For each of the 12 edges, we have two possible directions in which the word “<code>baobab</code>” can appear.)</p></section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2019 &gt; Day 1 2번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

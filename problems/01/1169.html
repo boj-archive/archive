@@ -1,0 +1,33 @@
+<article data-problem-id="1169" data-locale="ko">
+<h1 data-kind="title">1169. 정사각형 진열</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>크기가 서로 다른 N개의 정사각형이 있다. 모든 정사각형의 한 변의 길이는 자연수이다. 이제 이 정사각형들을 아래와 같이 45도 기울여서 진열하려고 한다.</p>
+<p><img alt="" height="149" src="./assets/1169/e14e815b-b33c-460b-ae36-502d9e2284d0.JPG" width="236"/></p>
+<p>먼저, 첫 번째 정사각형 S1을 x축과 y축에 접하게 놓는다. 이럴 때 x축과 정사각형이 만나는 위치를 b1이라고 생각한다.</p>
+<p>이어서 S2부터 정사각형을 하나씩 순서대로 놓는데, i번째 정사각형 Si를 놓을 때, bi는 bi-1보다는 커야 하되 다른 정사각형과 겹치지 않으면서 최대한 bi가 작게 놓아야 한다.</p>
+<p>이렇게 정사각형들을 진열하고 난 뒤에, 우리는 y축 방향에서 보이는 정사각형들을 구하고 싶다. 정사각형 위의 임의의 한 점에서 y축 방향으로 반직선을 그렸을 때, 다른 정사각형들과 만나지 않는 반직선이 존재하는 경우 "y축 방향에서 보이는 정사각형"으로 정의한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 정사각형의 개수 N(1 ≤ N ≤ 100)이 주어진다. 이어서 둘째 줄에 각 정사각형의 한 변의 길이를 나타내는 N개의 자연수가 순서대로 주어진다. 각 정사각형의 길이는 1,000을 넘지 않는다.</p></section>
+<section data-kind="output"><p>첫째 줄에 y축 방향에서 보이는 정사각형의 번호를 빈 칸을 사이에 두고 증가하는 순서로 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4
+3 5 1 4
+</pre>
+<pre data-kind="sample-output">1 2 4 </pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia West Continent &gt; Iran &gt; Tehran Site 2006 I번</p><ul><li>문제를 번역한 사람: author5</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Kadj Squares</h1>
+<section data-kind="description"><p>In this problem, you are given a sequence S<sub>1</sub>, S<sub>2</sub>,..., S<sub>n</sub> of squares of different sizes. The sides of the squares are integer numbers. We locate the squares on the positive x - y quarter of the plane, such that their sides make 45 degrees with x and y axes, and one of their vertices are on y = 0 line. Let b<sub>i</sub> be the x coordinates of the bottom vertex of S<sub>i</sub> . First, put S<sub>1</sub> such that its left vertex lies on x = 0 . Then, put S<sub>i</sub> , (i &gt; 1) at minimum b<sub>i</sub> such that</p>
+<ol>
+<li>b<sub>i</sub> &gt; b<sub>i-1</sub> and</li>
+<li>the interior of S<sub>i</sub> does not have intersection with the interior of S<sub>1</sub>...S<sub>i-1</sub> .</li>
+</ol>
+<p><img alt="" src="./assets/1169/e14e815b-b33c-460b-ae36-502d9e2284d0.JPG"/></p>
+<p>The goal is to find which squares are visible, either entirely or partially, when viewed from above. In the example above, the squares S<sub>1</sub> , S<sub>2</sub> , and S<sub>4</sub> have this property. More formally, S<sub>i</sub> is visible from above if it contains a point p , such that no square other than S<sub>i</sub> intersect the vertical half-line drawn from p upwards.</p></section>
+<section data-kind="input"><p>The input consists of multiple test cases. The first line of each test case is n (1 ≤ n ≤ 50) , the number of squares. The second line contains n integers between 1 to 30, where the i-th number is the length of the sides of S<sub>i</sub> . The input is terminated by a line containing a zero number.</p>
+<p> </p></section>
+<section data-kind="output"><p>For each test case, output a single line containing the index of the visible squares in the input sequence, in ascending order, separated by blank characters.</p></section>
+</section>
+</article>

@@ -1,0 +1,38 @@
+<article data-problem-id="1870" data-locale="ko">
+<h1 data-kind="title">1870. 지붕 제작</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>동원이는 지붕을 제작하는 한 건축가이다. 그리고 민균이는 지붕을 디자인하는 디자이너이다. 동원이는 민균이가 제작한 지붕의 디자인을 받아 지붕을 만들려 한다.</p>
+<p>그런데 민균이가 제작한 디자인은 미적 효과에만 치중하였기 때문에 볼록다각형의 모양이 아니다. 그렇게 되면 비가 오거나 눈이 오면 밑으로 흘러내리지 않는 문제점이 생기게 된다. 그래서 동원이는 민균이가 준 지붕의 디자인을 조금 개선하여 볼록다각형 모양으로 지붕을 새로 만들려 한다.</p>
+<p>민균이는 지붕을 디자인할 때 몇 개의 점을 가지고 디자인 하였다. 동원이는 이 점들을 가지고 다시 디자인을 하는데 제약 조건이 있다. 먼저 민균이가 디자인한 점은 모두 지붕의 아래에 있어야 한다. 그리고 지붕의 변의 개수는 K개 이하가 되어야 한다.</p>
+<p>당신이 하여야 할 일은 다음과 같다. 동원이가 새로 디자인 한 지붕이 민균이가 디자인 한 것과 너무 많이 차이가 나면 민균이가 불만이 많기 때문에 차이를 최소로 하려 한다. 단, 디자인의 차이는 아래 그림으로 설명을 할 것이다.</p>
+<p><img alt="" height="225" src="./assets/1870/7998a385-b97e-458b-88df-b7af2a7d090d.PNG" width="291"/></p>
+<p><img alt="" height="225" src="./assets/1870/9cf48708-0a53-4249-85e6-8a28be273f7a.PNG" width="594"/> </p>
+<p><br/>
+  K=2이며 위의 그림이 민균이가 한 디자인이고 밑에 두 그림이 동원이가 새로 디자인한 그림이라고 하자. 여기서 동원이가 만든 지붕과 민균이가 디자인한 지붕의 차이는 그림의 max를 의미한다. 즉 민균이가 만든 점에서 동원이가 디자인한 지붕과의 세로축 차이 중 최댓값을 의미한다는 말이다.</p>
+<p>민균이가 디자인한 점들과 K가 주어져 있을 때, 동원이가 디자인한 지붕과 민균이가 디자인한 지붕과의 차이의 최솟값을 구하는 프로그램을 작성하여라.</p></section>
+<section data-kind="input"><p>첫째 줄에 점의 개수 N과 변의 개수 k (1≤N≤100, 1≤k≤N) 가 주어진다. 그리고 두 번째 줄부터 N+1번째 줄까지 N개의 줄에 걸쳐서 점의 좌표 (x,y)가 주어진다. 단, x와 y는 0부터 10000 사이의 소수이다.</p></section>
+<section data-kind="output"><p>첫째 줄에 최소 차이를 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 2
+0.0 0.0
+1.0 3.0
+3.0 6.0
+6.0 9.0
+8.0 10.0
+17.0 12.0
+</pre>
+<pre data-kind="sample-output">1.500
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; East Central North America Regional &gt; 2006 East Central Regional Contest F번</p><ul><li>문제를 번역한 사람: author10</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Roofing It</h1>
+<section data-kind="description"><p>Bill Eaves owns the Shingle Minded rooﬁng company which is a sub-contracting ﬁrm specializing in putting roofs on buildings. Often, Bill will receive a design for a roof from some young hot-shot architect which, though it may have some aesthetic appeal, is totally impractical. In these cases, Bill will begin negotiations with the architect and the client to ﬁnd a simpler design. Bill’s only concern is that the roof be convex, to allow rain, snow and frisbees to roll oﬀ easily. The architect’s main concern is that the maximum height between his original roof and the compromise roof be as small as possible. The client’s main concern is to get out of this meeting as soon as possible and get back to watching TV.</p>
+<p>The architect’s plans for the roof come in the form of a series of n points (x<sub>i</sub>, y<sub>i</sub>) specifying the outline of the roof as seen from the side of the house. The roofs are always symmetrical, so the architect only shows the front side of the roof (from its start at the front of the house to its peak). Once Bill gets these plans and a decision is made on how many sections the convex roof should have, he must decide how to place the sections so as to 1) make sure that all the original (x<sub>i</sub>, y<sub>i</sub>) points lie on or below the new roof, and 2) to minimize the maximum vertical distance between any of the original (x<sub>i</sub>, y<sub>i</sub>) points and the new roof. All sections must lie on at least two of the initial points speciﬁed by the architect. An example is shown below. On the left are the initial points from the architect. The next two pictures show an approximation of the roof using only two sections. While both of these are convex, the second of the two is the one which minimizes the maximum distance.</p>
+<p><img alt="" src="./assets/1870/18a66ba7-1c2d-472c-8409-e215ed396441.png"/></p></section>
+<section data-kind="input"><p>Input will consist of multiple test cases. Each case will begin with two positive integers n and k (2 ≤ n ≤ 100, 1 ≤ k &lt; n) indicating the number of points used in the original roof plan and the number of sections used in the compromise roof. These will be followed by n lines each containing two ﬂoating points numbers x<sub>i</sub> y<sub>i</sub>, specifying the n points in the roof plan. These values will be given in increasing order of x, and the last point will be guaranteed to have the highest y value of any of the points. All values will be between 0.0 and 10000.0. The last case is followed by a line containing 0 0 which indicates end-of-input and should not be processed.</p></section>
+<section data-kind="output"><p>For each test case, output the maximum distance between the best compromise roof and the initial points, rounded to the nearest thousandth.</p></section>
+</section>
+</article>

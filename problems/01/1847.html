@@ -1,0 +1,39 @@
+<article data-problem-id="1847" data-locale="ko">
+<h1 data-kind="title">1847. 볼록다각형 만들기</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>하나의 큰 원에 1부터 N까지 숫자가 적힌 점이 시계방향으로 차례로 있다. 그리고 각 점은 서로 다른 두 점과 연결이 되어있다. (즉, 모든 점의 차수는 2라는 뜻이다.)</p><p>그런데 이 점을 연결하는 과정에서 연결하는 선이 서로 엉켜있다면 이것은 볼록다각형이 되지 못할 것이다. 그래서 원 위에 있는 점을 적절한 곳으로 옮겨서 선이 서로 엉키는 것을 푸려고 한다. 다음 그림을 보자.</p>
+<p><img alt="" height="130" src="./assets/1847/7047515a-48a8-4088-bdaf-91b367d967f9.PNG" width="263"/></p>
+<p>처음에 왼쪽 그림과 같이 연결이 되어 있다고 하자. 그리고 4번 점을 빨간색 화살표와 같이 이동하면 오른쪽과 같이 될 것이다. 오른쪽 그림은 서로 엉킨 것이 없어 볼록다각형이 될 것이다.</p>
+<p><img alt="" height="108" src="./assets/1847/8df8230e-bb69-4556-b973-73b5dd19f69e.PNG" width="276"/></p>
+<p>위의 그림도 마찬가지로 가장 왼쪽에 있는 상태에서 위의 빨간색 화살표를 따라 두 번의 이동을 하면 가장 오른쪽과 같이 서로 엉키는 부분이 없어지게 된다.</p>
+<p>1부터 N번까지의 점이 연결된 상태들의 정보가 주어져 있을 때, 엉킨 것을 모두 풀어서 볼록 N각형이 되게 하려면 최소한 몇 번의 점의 이동이 있어야 하는지 구하는 프로그램을 작성하여라.</p></section>
+<section data-kind="input"><p>첫째 줄에 점들의 개수 N(1≤N≤500)이 주어진다. 그리고 두 번째 줄부터 N+1번째 줄까지 점들의 연결 상태가 주어진다. 각 정보는 두 개의 정수로 이루어 져 있는데 i번째 줄에 a와 b 두 정수가 주어져 있다면 i번 점과 a, b가 연결이 되어 있다는 것을 의미한다.</p></section>
+<section data-kind="output"><p>첫 줄에 최소 이동 회수를 출력한다. 만약에 볼록 N각형을 만드는 것이 불가능 한 경우에는 -1을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+4 5
+3 5
+2 6
+1 6
+1 2
+3 4</pre>
+<pre data-kind="sample-output">2</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; North America &gt; Rocky Mountain Regional &gt; 2006 Rocky Mountain Regional Contest D번</p></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Human Knot</h1>
+<section data-kind="description"><p>A classic ice−breaking exercise is for a group of n people to form a circle and then arbitrarily join hands with one another. This forms a "human knot" since the players' arms are most likely intertwined. The goal is then to unwind the knot to form a circle of players with no arms crossed.</p>
+<p>We now adapt this game to a more general and more abstract setting where the physical constraints of the problem are gone. Suppose we represent the initial knot with a 2−regular graph inscribed in a circle (i.e., we have a graph with n vertices with exactly two edges incident on each vertex). Initially, some edges may cross other edges and this is undesirable. This is the "knot" we wish to unwind.</p>
+<p>A "move" involves moving any vertex to a new position on the circle, keeping its edges intact. Our goal is to make the fewest possible moves such that we obtain one n−sided polygon with no edge−crossings remaining.</p>
+<p>For example, here is a knot on 4 vertices inscribed in a circle, but two edges cross each other. By moving vertex 4 down to the position between 2 and 3, a graph without edge−crossings emerges. This was achieved in a single move, which is clearly optimal in this case.</p>
+<p><img alt="" src="./assets/1847/b1e40ea1-57b1-4ddd-94e7-d3408be18b2f.png"/></p>
+<p>When n is larger, things may not be quite as clear. Below we see a knot on 6 vertices. We might consider moving vertex 4 between 5 and 6, then vertex 5 between 1 and 2, and finally vertex 6 between 3 and 4; this unwinds the knot in 3 moves.</p>
+<p><img alt="" src="./assets/1847/ed973322-5325-4a72-b5ef-a3a269332469.png"/></p>
+<p>But clearly we can unwind the same knot in only two moves:</p>
+<p><img alt="" src="./assets/1847/77665d5c-ef24-4394-9e7d-afae9558e771.png"/></p></section>
+<section data-kind="input"><p>THe input starts with a line containing the integer n (3 ≤ n ≤ 500), giving the number of vertices of the graph. The vertices are labelled clockwise from 1 to n. Each of the next n lines gives a pair of neighbors, where line i (1 ≤ i ≤ n) specifies the two vertices adjacent to vertex i.</p></section>
+<section data-kind="output"><p>If there is no solution, print "-1." on a line by itself. If there is a solution, print "Knot solvable." on a line by itself, followed by the minimum number of moves required to solve the problem, on a line by itself.</p></section>
+</section>
+</article>

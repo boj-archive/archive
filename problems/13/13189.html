@@ -1,0 +1,66 @@
+<article data-problem-id="13189" data-locale="en">
+<h1 data-kind="title">13189. Trick</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="20" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="partial"></span><span data-kind="tag" data-tag="multilang"></span><span data-kind="tag" data-tag="two-steps"></span></header>
+<section data-kind="description"><p>A group of tourists that was visiting Bran castle has been captured by Count Dracula! Among the tourists there is a magician and he made the following deal with the Count: he will perform an exquisite magic trick, and if he succeeds, Dracula will free all the tourists.</p>
+<p>To perform the trick, the magician needs two assistants. After the trick begins, he is no longer allowed to communicate with the assistants, and neither the assistants with each other. The magician will give the Count a deck of 2N + 1 cards on which there are written each of the numbers from 0 to 2N. The Count will pick a card which he will keep hidden. Then, from the remaining 2N cards, the Count will choose N cards which will be given to the first assistant. The remaining N cards will be given to the second assistant. Then, each assistant will choose two cards from the received ones and will show them, in order, to the magician (but not to the other assistant). Knowing only those four cards, the magician will guess Dracula's hidden card!</p>
+<p>Help the magician and don't let the tourists become the vampire's dinner!</p>
+<p>Your program will be run three times for each test. On the first run, it will play the role of the first assistant. On the second run, it will play the role of the second assistant. On the third run, it will play the role of the magician.</p></section>
+<section data-kind="input"><p>The first line of the input will contain an integer T representing the number of test cases (the number of times the trick will be performed for this test). The second line will contain an integer R belonging to the set {1, 2, 3}, representing the role your program will play for all the test cases in this file.</p>
+<p>If R = 1, then your program will play the role of the first assistant. If R = 2, then your program will play the role of the second assistant. In these two cases, line number 2i + 1 (1 ≤ i ≤ T) will contain an integer N<sub>i</sub>, meaning that, for the i-th test case, the deck will contain 2Ni + 1 cards. Line number 2i + 2 (1 ≤ i ≤ T) will contain Ni integers representing the cards received by the current assistant in the i-th test case.</p>
+<p>If R = 3, then your program will play the role of the magician. Line number 2i + 1 (1 ≤ i ≤ T) will contain an integer N<sub>i</sub> with the same meaning as in the previous roles. Line number 2i + 2 (1 ≤ i ≤ T) will contain four integers representing the two cards printed by your program for the i-th test case in the run with R = 1 followed by the two cards printed by your program for the i-th test case in the run with R = 2. The cards in both pairs will be given in the same order as they were printed by your program in the corresponding run.</p></section>
+<section data-kind="output"><p>If R = 1 or R = 2, then your program must print on the i-th line (1 ≤ i ≤ T) of the output two integers separated by a single space representing the two cards you will show the magician in the i-th test case. These two numbers must be distinct and must exist among the N<sub>i</sub> cards given in the input file.</p>
+<p>If R = 3, then your program must print on the i-th line (1 ≤ i ≤ T) a single integer representing Dracula's hidden card for the i-th test case.</p></section>
+<section data-kind="constraint"><ul>
+<li>6 ≤ N<sub>i</sub> ≤ 1 234 567 (1 ≤ i ≤ T)</li>
+<li>S<sub>N</sub> ≤ 1 234 567, where S<sub>N</sub> = N<sub>1</sub> + N<sub>2</sub> + ... + N<sub>T</sub></li>
+<li>For tests worth 29 points, N<sub>i</sub> = 6 (1 ≤ i ≤ T)</li>
+<li>For tests worth another 19 points, 6 ≤ N<sub>i</sub> ≤ 30 (1 ≤ i ≤ T) and S<sub>N</sub> ≤ 123 456</li>
+<li>For tests worth another 30 points, 6 ≤ N<sub>i</sub> ≤ 500 (1 ≤ i ≤ T), S<sub>N</sub> ≤ 123 456 and there will be at most 10 test cases with N<sub>i</sub> &gt; 50</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+1
+6
+6 1 2 5 7 10
+6
+9 8 2 0 4 6
+</pre>
+<pre data-kind="sample-output">1 2
+8 4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+2
+6
+3 0 4 9 12 8
+6
+7 1 11 10 3 5
+</pre>
+<pre data-kind="sample-output">4 3
+1 3
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2
+3
+6
+1 2 4 3
+6
+8 4 1 3
+</pre>
+<pre data-kind="sample-output">11
+12
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>The three samples represent the three runs.</p>
+<p>The trick is performed twice. For the first test case, the first assistant receives the cards 1, 2, 5, 6, 7 and 10 and shows the magician, in order, the cards 1 and 2. The second assistant receives the cards 0, 3, 4, 8, 9 and 12 and shows the magician, in order, the cards 4 and 3. After he saw the four cards, the magician uses his magical abilities and guesses that Dracula's hidden card is 11.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Central European Olympiad in Informatics &gt; CEOI 2016 &gt; Day 1 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>100점 이상을 획득해야 <span></span>를 받는다.</li>
+<li>예제는 채점하지 않는다.</li>
+<li>이 문제의 채점 우선 순위는 2이다.</li>
+</ul></section>
+</article>

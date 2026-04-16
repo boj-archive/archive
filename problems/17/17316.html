@@ -1,0 +1,64 @@
+<article data-problem-id="17316" data-locale="en">
+<h1 data-kind="title">17316. Calligrapher</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="512" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Little E really likes calligraphy. He heard that NOI2013 has started, and would like to give a calligraphic design of "NOI" to everyone.</p>
+<p>Little E has one sheet of magical paper. The paper can be represented as a two-dimensional grid with n rows and m columns. We consider the coordinates of the bottom-left corner to be (1, 1) and the coordinates of the top-right corner to be (m, n). Each cell of the grid contains an integer "luckiness" value. Writing on a cell can increase everyone's luckiness. The overall luckiness just happens to be the sum of the luckiness values across all cells that have been written on. Now, you need to write the three letters '<i>N</i>', '<i>O</i>', and '<i>I</i>' onto the paper.</p>
+<p>The three calligraphic letters are defined as follows:</p>
+<ol>
+<li>The '<i>N</i>' is made up of some number (≥ 3) of rectangles which are parallel to the grid's axes. Let K be the number of rectangles (numbered from 1 to K), then the i-th rectangle's bottom-left corner will have coordinates (L<sub>i</sub>, B<sub>i</sub>), and its top-right corner will have coordinates (R<sub>i</sub>, T<sub>i</sub>). These values will satisfy:
+
+	<ol>
+<li>L<sub>i</sub> ≤ R<sub>i</sub>,  B<sub>i</sub> ≤ T<sub>i</sub>;</li>
+<li>For all 1 &lt; i ≤ K, it will hold true that L<sub>i</sub> = R<sub>i−1</sub> + 1;</li>
+<li>For all 3 ≤ i &lt; K, it will hold true that B<sub>i−1</sub> − 1 ≤ T<sub>i</sub> ≤ T<sub>i−1</sub>,  B<sub>i</sub> ≤ B<sub>i−1</sub>;</li>
+<li>B<sub>2</sub> &gt; B<sub>1</sub>,  T<sub>2</sub> = T<sub>1</sub>,  B<sub>K−1</sub> = B<sub>K</sub>,  T<sub>K−1</sub> &lt; T<sub>K</sub>.</li>
+</ol>
+</li>
+<li>The '<i>O</i>' is made up of a bigger rectangle A, with a smaller rectangle B carved out of it. The two rectangles both have sides parallel to the grid's axes. Let (u, v) represent the coordinates of the bottom-left corner of rectangle A, and W and H represent its width and height respectively. Then, the smaller rectangle B will have bottom-left corner at (u + 1, v + 1), a width of W − 2, and a height of H − 2. These values will satisfy:
+	<ol>
+<li>W ≥ 3,  H ≥ 3;</li>
+<li>u &gt; R<sub>K</sub> + 1.</li>
+</ol>
+</li>
+<li>The '<i>I</i>' is made up of 3 rectangles with sides parallel to the grid's axes, numbered 1, 2, and 3 from bottom to top. Let (P<sub>i</sub>, Q<sub>i</sub>) represent the coordinates rectangle i's bottom-left corner, and (G<sub>i</sub>, H<sub>i</sub>) represent the coordinates of its top-right corner. These values will satisfy:
+	<ol>
+<li>P<sub>i</sub> ≤ G<sub>i</sub>,  Q<sub>i</sub> ≤ H<sub>i</sub>;</li>
+<li>P<sub>1</sub> = P<sub>3</sub> &gt; u + W,  G<sub>1</sub> = G<sub>3</sub>;</li>
+<li>Q<sub>1</sub> = H<sub>1</sub> = Q<sub>2</sub> − 1,   H<sub>2</sub> + 1 = Q<sub>3</sub> = H<sub>3</sub>;</li>
+<li>P<sub>1</sub> &lt; P<sub>2</sub> ≤ G<sub>2</sub> &lt; G<sub>1</sub>;</li>
+</ol>
+</li>
+</ol>
+<p>The following depicts an example of a valid calligraphic design of the letters '<i>N</i>', '<i>O</i>', and '<i>I</i>'.</p>
+<p><img alt="" src="./assets/17316/a7519189-c324-4947-8518-cc3519204046"/></p>
+<p>Also, shapes drawn in the design must not extend beyond the boundaries of the grid. Little E would like to determine the maximum possible luckiness that his design could produce.</p></section>
+<section data-kind="input"><p>The first line of input will contain two positive integers n and m, respectively representing the number of rows and columns in the grid.</p>
+<p>The next n lines will each contain m integers. The j-th integer on line i + 1 of the input represents the luckiness value of the grid cell at (j, n− i + 1).</p></section>
+<section data-kind="output"><p>Output a single integer T, representing the maximum total luckiness that his design could produce.</p></section>
+<section data-kind="constraint"><ul>
+<li>3 ≤ n ≤ 150</li>
+<li>3 ≤ m ≤ 500</li>
+<li>Range of luckiness is an integer in [-200, 200].</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 13
+1 1 -1 -1 1 -1 1 1 1 -1 1 1 1
+1 -1 1 -1 1 -1 1 -1 1 -1 -1 1 -1
+1 -1 -1 1 1 -1 1 1 1 -1 1 1 1
+</pre>
+<pre data-kind="sample-output">24
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 13
+-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+</pre>
+<pre data-kind="sample-output">-20
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2013 5번</p></section>
+</article>

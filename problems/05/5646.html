@@ -1,0 +1,49 @@
+<article data-problem-id="5646" data-locale="ko">
+<h1 data-kind="title">5646. 트리 경로</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>간선에 방향성이 있는 트리(사이클이 없는 연결 그래프)가 주어진다. 트리에 특별 경로를 가능한 적게 추가해서, 모든 노드에서 다른 노드로 이동할 수 있게 하는 프로그램을 작성하시오.</p>
+<p>특별 경로는 아래와 같은 규칙을 지켜야 한다.</p>
+<ol>
+<li>특별 경로는 연속된 간선과 정점으로 이루어져 있어야 한다.</li>
+<li>특별 경로의 모든 간선은 원래 트리에 있던 간선과 반대 방향이어야 한다.</li>
+<li>특별 경로에서 모든 노드와 간선은 최대 1번 방문할 수 있다.</li>
+<li>두 개 이상의 특별 경로가 같은 노드나 간선을 공유할 수 있다.</li>
+</ol>
+<p>아래 트리를 살펴보자. 검정 간선은 원래 트리의 간선을 나타내고, 동그라미는 노드를 나타낸다. 그 다음, 두 개의 특별 경로 2-1-0(초록색)과 3-1(파란색)를 추가한다. 3-1대신에 3-1-0을 추가해도 된다. 하지만, 1-3이나 0-1-2는 규칙 2 때문에 추가할 수 없고, 0-2와 2-3-0은 규칙 1 때문에 추가할 수 없다.</p>
+<p><img alt="" src="./assets/5646/f1b08c6e-3858-4078-a5e3-d140200fb9b6.png"/></p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T(≤30)이 주어진다.</p>
+<p>각 테스트 케이스의 첫째 줄에는 노드의 수 N이 주어진다. (2 ≤ N ≤ 20000) 노드는 0번부터 N-1번까지 번호가 매겨져 있다. 다음 N-1줄에는 간선 정보를 나타내는 u와 v가 주어진다. (0 ≤ u, v &lt; N, u ≠ v) u에서 v로 향하는 간선이라는 뜻이다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스에 대해서, 케이스 번호와 모든 노드가 서로 연결될 수 있게 하기 위해서 추가해야 하는 특별 경로 개수의 최솟값을 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+4
+0 1
+1 2
+1 3
+5
+0 1
+1 2
+1 3
+0 4
+</pre>
+<pre data-kind="sample-output">Case 1: 2
+Case 2: 3
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; 2011 ACM-ICPC Asia Phuket Regional Programming Contest I번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Paths in a Tree</h1>
+<section data-kind="description"><p>You are given a tree (a connected graph with no cycles), and the edges of the tree which are for some reason directed; your task is to add minimum number of special paths in the tree such that it's possible to go from any node to another. The rules for the special paths are noted below: </p>
+<p>A special path consists of some continuous edges (from the tree) and nodes. <br/>
+In a special path, the edges should be in opposite directions as they are in the tree. <br/>
+A node or an edge can be visited at most once in a special path. <br/>
+Multiple special paths may have common nodes or edges. </p>
+<p>For example, in the picture below, a tree is drawn, the black arrows represent the edges and their directions, circles represent nodes. Then we need two special paths. One path is 2-1-0 (green arrow), another is 3-1 (blue arrow). Instead of the path 3-1 we can add 3-1-0. You cannot add a path like 1-3 or 0-1-2 because of rule 2. You cannot add 0-2 or 2-3-0 because of rule 1. </p>
+<p><img alt="" src="./assets/5646/f1b08c6e-3858-4078-a5e3-d140200fb9b6.png"/></p></section>
+<section data-kind="input"><p>Input starts with an integer T (≤ 30), denoting the number of test cases.</p>
+<p>Each case starts with a line containing an integer N (2 ≤ N ≤ 20000), where N denotes the number of nodes. The nodes are numbered from 0 to N-1. Each of the next N-1 lines contains two integers u v (0 ≤ u, v &lt; N, u ≠ v) meaning that there is an edge from u to v. </p></section>
+<section data-kind="output"><p>For each case, print the case number and the minimum number of special paths required such that it's possible to go from any node to another. </p></section>
+</section>
+</article>

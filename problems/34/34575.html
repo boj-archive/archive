@@ -1,0 +1,71 @@
+<article data-problem-id="34575" data-locale="pl">
+<h1 data-kind="title">34575. SCOREBOARD</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Za nešto manje od četiri sata završit će stresna Juniorska hrvatska informatička olimpijada ili popularni JHIO.</p>
+<p>Svi natjecatelji će užurbano “refreshati” svoje ekrane čekajući scoreboard, no on se nažalost neće pojaviti. Osoba koja je zadužena za siguran i točan rad Evaluatora uživa u Las Vegasu ostavivši nam poruku:</p>
+<p>"Što će im scoreboard kada ga mogu sami implementirati, neka im to bude jedan od zadataka."</p>
+<p>Tvoj zadatak je napraviti program koji će, na temelju unesenih podataka o natjecateljima, ispisati ranglistu s jasno definiranim formatom.</p>
+<p>Znamo broj natjecatelja na natjecanju označen brojem $N$, njihova imena, prezimena i broj bodova koje su osvojili. Program treba ispisati konačne rezultate u obliku tablice, gdje su natjecatelji poredani na poseban način. Prvo se sortiraju po <strong>broju osvojenih bodova od najvećeg prema najmanjem</strong>, pa po <strong>imenu</strong>, a zatim po <strong>prezimenu</strong>. Tablica sadrži tri glavna stupca:</p>
+<ol>
+<li><strong>Ostvareno mjesto</strong> - redni broj mjesta koje je natjecatelj ostvario računa se kao <strong>broj natjecatelja sa strogo većim osvojenim brojem bodova + 1</strong></li>
+<li><strong>Ime i prezime</strong></li>
+<li><strong>Broj osvojenih bodova od ukupnih $400$.</strong></li>
+</ol>
+<p>Svaki redak tablice započinje <strong>uspravnom crtom tj. znakom ‘<code>|</code>’</strong>(ASCII vrijednost 124) i razmakom iza, a završava <strong>znakom ‘<code>|</code>’</strong> i razmakom prije. Glavni stupci su između sebe odvojeni uspravnom crtom i po <strong>jednim</strong> razmakom lijevo i desno. Uspravne crte koje odvajaju stupce <strong>moraju biti poravnate</strong> s ostalima, tj. ovise o duljini imena i prezimena natjecatelja, njihovim ostvarenim mjestima i brojevima bodova. Također, brojevi u svim glavnim stupcima moraju biti <strong>poravnati</strong> tako da se znamenke jedinica, desetica i stotica nalaze u <strong>istim</strong> stupcima. Početni i završni redci tablice sastoji se samo od <strong>znakova minus ‘<code>-</code>’</strong> te su jednake duljine kao i ostali. U treći glavni stupac ispisujemo broj osvojenih bodova, <strong>znak ‘<code>/</code>’</strong> (ASCII vrijednost 47) s po jednim razmakom prije i poslije te ukupan broj mogućih bodova tj. $400$. <strong>Vidi probne primjere.</strong></p></section>
+<section data-kind="input"><p>U prvom je retku prirodan broj $N$ ($1 ≤ N ≤ 100$), broj iz teksta zadatka. U sljedećih $N$ redaka nalaze se dvije riječi, ime i prezime natjecatelja te cijeli broj $X$ ($0 ≤ X ≤ 400$), broj osvojenih bodova zadanog natjecatelja na natjecanju. Riječi sadrže do $20$ velikih slova engleske abecede.</p></section>
+<section data-kind="output"><p>Ispiši kako scoreboard izgleda nakon što je natjecanje završilo.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+FRAN BABIC 347
+</pre>
+<pre data-kind="sample-output">------------------------------
+| 1 | FRAN BABIC | 347 / 400 |
+------------------------------
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2
+PETAR SRUK 350
+BARTOL MARKOVINOVIC 8
+</pre>
+<pre data-kind="sample-output">---------------------------------------
+| 1 | PETAR SRUK          | 350 / 400 |
+| 2 | BARTOL MARKOVINOVIC |   8 / 400 |
+---------------------------------------
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">10
+LUKAS DUKCIC 246
+MARIO MIHALJEVIC 234
+LUKA RANCIC 400
+GABRIEL KOS 269
+NIKOLA VLASIC 309
+IVO PAVICIC 341
+GITA RADIKOVIC 278
+LAV MLINAR 258
+BORNA GUDAC 332
+LEONARDO STARESINCIC 246
+</pre>
+<pre data-kind="sample-output">-----------------------------------------
+|  1 | LUKA RANCIC          | 400 / 400 |
+|  2 | IVO PAVICIC          | 341 / 400 |
+|  3 | BORNA GUDAC          | 332 / 400 |
+|  4 | NIKOLA VLASIC        | 309 / 400 |
+|  5 | GITA RADIKOVIC       | 278 / 400 |
+|  6 | GABRIEL KOS          | 269 / 400 |
+|  7 | LAV MLINAR           | 258 / 400 |
+|  8 | LEONARDO STARESINCIC | 246 / 400 |
+|  8 | LUKAS DUKCIC         | 246 / 400 |
+| 10 | MARIO MIHALJEVIC     | 234 / 400 |
+-----------------------------------------
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>Opis trećeg probnog primjera: Natjecatelji su sortirani po broju bodova. Nalijevo od njihovih imena piše njihovo ostvareno mjesto na natjecanju, a nadesno osvojen broj bodova. Tablica je ispisana sukladno s pravilima o razmacima iz teksta zadatka. Natjecatelji LEONARDO STARESINCIC i LUKAS DUKCIC imaju jednak broj bodova pa dijele $8$. mjesto. Ime LEONARDO je abecednim redom prije imena LUKAS pa je LEONARDO STARESINCIC prije ispisan na scoreboardu.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Croatian Highschool Competitions in Informatics &gt; 2025 &gt; Junior Croatian Olympiad in Informatics 2025 3번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

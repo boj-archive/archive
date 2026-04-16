@@ -1,0 +1,61 @@
+<article data-problem-id="15766" data-locale="en">
+<h1 data-kind="title">15766. New Home</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="5" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Wu-Fu Street is an incredibly straight street that can be described as a one-dimensional number line, and each building’s location on the street can be represented with just one number. Xiao-Ming the Time Traveler knows that there are <em>n</em> stores of <em>k</em> store-types that had opened, has opened, or will open on the street. The <em>i</em>-th store can be described with four integers: <em>x<sub>i</sub></em>, <em>t<sub>i</sub></em>, <em>a<sub>i</sub></em>, <em>b<sub>i</sub></em>, representing the store’s location, the store’s type, the year when it starts its business, and the year when it is closed.</p>
+<p>Xiao-Ming the Time Traveler wants to choose a certain year and a certain location on Wu-Fu Street to live in. He has narrowed down his preference list to <em>q</em> location-year pairs. The i-th pair can be described with two integers: <em>l<sub>i</sub></em>, <em>y<sub>i</sub></em>, representing the location and the year of the pair. Now he wants to evaluate the life quality of these pairs. He defines the inconvenience index of a location-year pair to be the inaccessibility of the most inaccessible store-type of that pair. The inaccessibility of a location-year pair to store-type <em>t</em> is defined as the distance from the location to the nearest type-<em>t</em> store that is open in the year. We say the <em>i</em>-th store is open in the year <em>y</em> if <em>a<sub>i</sub></em> ≤ <em>y</em> ≤ <em>b<sub>i</sub></em>. Note that in some years, Wu-Fu Street may not have all the <em>k</em> store-types on it. In that case, the inconvenience index is defined as −1.</p>
+<p>Your task is to help Xiao-Ming find out the inconvenience index of each location-year pair.</p></section>
+<section data-kind="input"><p>The first line of input contains integer numbers <em>n</em>, <em>k</em>, and <em>q</em>: number of stores, number of types and number of queries (1 ≤ <em>n</em>, <em>q</em> ≤ 3 · 10<sup>5</sup>, 1 ≤ <em>k</em> ≤ <em>n</em>).</p>
+<p>Next <em>n</em> lines contain descriptions of stores. Each description is four integers: <em>x<sub>i</sub></em>, <em>t<sub>i</sub></em>, <em>a<sub>i</sub></em>, and <em>b<sub>i</sub></em> (1 ≤ <em>x<sub>i</sub></em>, <em>a<sub>i</sub></em>, <em>b<sub>i</sub></em> ≤ 10<sup>8</sup>, 1 ≤ <em>t<sub>i</sub></em> ≤ <em>k</em>, <em>a<sub>i</sub></em> ≤ <em>b<sub>i</sub></em>).</p>
+<p>Next <em>q</em> lines contain the queries. Each query is two integers: <em>l<sub>i</sub></em>, and <em>y<sub>i</sub></em> (1 ≤ <em>l<sub>i</sub></em>, <em>y<sub>i</sub></em> ≤ 10<sup>8</sup>).</p></section>
+<section data-kind="output"><p>Output <em>q</em> integers: for each query output its the inconvenience index.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">4 2 4
+3 1 1 10
+9 2 2 4
+7 2 5 7
+4 1 8 10
+5 3
+5 6
+5 9
+1 10
+</pre>
+<pre data-kind="sample-output">4
+2
+-1
+-1
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">2 1 3
+1 1 1 4
+1 1 2 6
+1 3
+1 5
+1 7
+</pre>
+<pre data-kind="sample-output">0
+0
+-1
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">1 1 1
+100000000 1 1 1
+1 1
+</pre>
+<pre data-kind="sample-output">99999999
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>In the first example there are four stores, two types, and four queries.</p>
+<ul>
+<li>First query: Xiao-Ming lives in location 5 in year 3. In this year, stores 1 and 2 are open, distance to store 1 is 2, distance to store 2 is 4. Maximum is 4.</li>
+<li>Second query: Xiao-Ming lives in location 5 in year 6. In this year, stores 1 and 3 are open, distance to store 1 is 2, distance to store 3 is 2. Maximum is 2.</li>
+<li>Third query: Xiao-Ming lives in location 5 in year 9. In this year, stores 1 and 4 are open, they both have type 1, so there is no store of type 2, inconvenience index is −1.</li>
+<li>Same situation in fourth query.</li>
+</ul>
+<p>In the second example there are two stores, one type, and three queries. Both stores have location 1, and in all queries Xiao-Ming lives at location 1. In first two queries at least one of stores is open, so answer is 0, in third query both stores are closed, so answer is −1.</p>
+<p>In the third example there is one store and one query. Distance between locations is 99999999.</p></section>
+<section data-kind="source"><p>Olympiad &gt; Asia-Pacific Informatics Olympiad &gt; APIO 2018 A번</p></section>
+</article>

@@ -1,0 +1,94 @@
+<article data-problem-id="9617" data-locale="ko">
+<h1 data-kind="title">9617. SSD</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>세븐 세그먼트 디스플레이는 다양한 곳에서 사용된다. 이 디스플레이는 세븐 세그먼트를 이용해서 숫자를 화면에 표시한다.</p>
+<p>아래 그림은 전형적인 세븐 세그먼트 디스플레이가 사용하는 모든 세그먼트를 묘사한 그림이다. (앞으로 세븐 세그먼트 디스플레이를 SSD로 줄여서 쓴다)</p>
+<p><img alt="" src="./assets/9617/53f24260-67e4-4817-9e62-b88a17e6f0a3.png"/></p>
+<p>그림 1. SSD에서 사용하는 세그먼트 (DP는 소수점을 나타낸다. 이 문제에서는 사용하지 않는다)</p>
+<p>SSD에서 0부터 9까지 숫자를 표현하는 방법은 아래와 같다.</p>
+<p><img alt="" src="./assets/9617/6ed71694-5140-45d2-992f-b9bc95996ff1.png"/></p>
+<ul>
+<li>0은 세그먼트 A, B, C, D, E, F를 사용한다.</li>
+<li>1: B, C</li>
+<li>2: A, B, G, E, D</li>
+<li>3: A, B, C, D, G</li>
+<li>4: B, C, F, G</li>
+<li>5: A, C, D, F, G</li>
+<li>6: A, C, D, E, F, G</li>
+<li>7: A, B, C</li>
+<li>8: A, B, C, D, E, F, G</li>
+<li>9: A, B, C, D, F, G</li>
+</ul>
+<p>SSD에서 숫자의 표현을 그래프로 생각할 수가 있다. 세그먼트의 양 끝점을 노드로, 세그먼트를 간선으로 표현하면 숫자는 아래와 같이 나타낼 수 있다.</p>
+<p><img alt="" src="./assets/9617/d84bb95d-a623-49d3-b8c4-ff6b2fe8d621.png"/></p>
+<p>위의 그래프를 차수가 0인 SSD 그래프라고 한다. 차수가 k(k &gt; 0)인 SSD그래프는 차수가 0인 SSD 그래프의 각 간선을 k+1개의 간선으로 나누고, 그 사이에 노드 k개를 삽입해 만들 수 있다.</p>
+<p>차수가 1인 SSD 그래프에서 모든 숫자를 나타내는 방법은 아래와 같다. 어두운 노드는 새로 생긴 노드이다.</p>
+<p><img alt="" src="./assets/9617/19548a5d-43a7-4e75-a9b0-bb0d8b2a8c01.png"/></p>
+<p>노드 n개와 간선 m개로 이루어진 그래프가 주어진다. 입력으로 주어진 그래프가 나타낼 수 있는 숫자와 그래프의 차수를 모두 구하는 프로그램을 작성하시오.</p></section>
+<section data-kind="input"><p>첫째 줄에 테스트 케이스의 개수 T (1 ≤ T ≤ 20)가 주어진다. 각 테스트 케이스의 첫째 줄에 n (1 ≤ n ≤ 500)과 m (1 ≤ m ≤ 1000)이 주어진다. 다음 m개 줄에는 간선의 정보 (u, v)가 주어진다. 노드는 1번부터 n번까지 번호가 매겨져 있으며, 중복되는 간선이나 u와 v가 같은 간선은 입력으로 주어지지 않는다.</p></section>
+<section data-kind="output"><p>각 테스트 케이스마다 Case X: Y를 첫째 줄에 출력한다. X는 테스트 케이스의 번호이고, Y는 가능한 (숫자, 차수) 쌍의 개수이다. 그 다음 줄부터 한 줄에 하나씩 가능한 숫자와 차수를 공백으로 구분해 출력한다. 숫자가 작은 순서대로, 같은 경우에는 차수가 작은 순서대로 출력한다. 테스트 케이스 사이에는 빈 줄을 하나 출력한다.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">2
+16 15
+1 2
+2 3
+3 4
+4 5
+5 6
+6 7
+7 8
+8 9
+9 10
+10 11
+11 12
+12 13
+13 14
+14 15
+15 16
+4 3
+1 2
+1 3
+1 4
+</pre>
+<pre data-kind="sample-output">Case 1: 3
+2 2
+5 2
+7 4
+
+Case 2: 0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Thailand &gt; 2013 ACM-ICPC Asia Phuket Regional Programming Contest D번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Seven Segment Display</h1>
+<section data-kind="description"><p>Seven segment numeric displays are ubiquitous. It uses seven segments to display numbers. </p>
+<p>Here is a figure which depicts all the segments used in a typical seven segment display (We’ll be using the acronym SSD for convenience from now on). </p>
+<p><img alt="" src="./assets/9617/53f24260-67e4-4817-9e62-b88a17e6f0a3.png"/></p>
+<p>Figure 1: Segments used for SSD representation.</p>
+<p>Here, DP represents decimal place which is not necessary in the context of this problem. </p>
+<p>And here are the numbers from 0 to 9 represented in SSD. </p>
+<p><img alt="" src="./assets/9617/6ed71694-5140-45d2-992f-b9bc95996ff1.png"/></p>
+<ul>
+<li>0 uses segments A, B, C, D, E, F </li>
+<li>1: B, C </li>
+<li>2: A, B, G, E, D </li>
+<li>3: A, B, C, D, G </li>
+<li>4: B, C, F, G </li>
+<li>5: A, C, D, F, G </li>
+<li>6: A, C, D, E, F, G </li>
+<li>7: A, B, C </li>
+<li>8: A, B, C, D, E, F, G </li>
+<li>9: A, B, C, D, F, G </li>
+</ul>
+<p>Now, imagine the SSD representation of a digit as a graph. The endpoints of the segments are the nodes and segments are edges. So, the digits will look like: </p>
+<p><img alt="" src="./assets/9617/d84bb95d-a623-49d3-b8c4-ff6b2fe8d621.png"/></p>
+<p>We call this representation a 0-degree SSD graph. A k-degree (k &gt; 0) SSD graph is made by dividing each edge of a 0-degree graph into k+1 edges and introducing k nodes in between them. </p>
+<p>To explain more, 1-degree graphs of all digits are shown below. The darker nodes are the newly introduced nodes. </p>
+<p><img alt="" src="./assets/9617/19548a5d-43a7-4e75-a9b0-bb0d8b2a8c01.png"/></p>
+<p>You’ll be given a graph with n nodes and m edges. You’ll need to print all the (degree, digit) pairs for which the given graph is valid. </p></section>
+<section data-kind="input"><p>The first line of the input contains an integer which denotes the number of test cases T (1 ≤ T ≤ 20). T sets of case will follow. Each case will start with a couple of numbers n (1 ≤ n ≤ 500) and m (1 ≤ m ≤ 1000)- the number of nodes and the number of edges respectively. Each of the next m lines will contain a pair of numbers (u, v) meaning that there is an edge from node u to node v. Nodes are numbered from 1 to n. It’s guaranteed that there is no duplicate or self-edges in the input. </p></section>
+<section data-kind="output"><p>For each set of inputs, output one set of output. First line of a set should be of the format, Case X: Y (here, X is the serial of the input and Y is the number of (digit, degree) pairs) in a line. Then print each (digit, degree) pair - one pair in each line. The pairs should be sorted according to digit first then degree. Each number in a pair should be separated with a space. Print a blank line between consecutive test cases. </p></section>
+</section>
+</article>

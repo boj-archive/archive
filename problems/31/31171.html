@@ -1,0 +1,43 @@
+<article data-problem-id="31171" data-locale="en">
+<h1 data-kind="title">31171. Jungle Trail</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="spj"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>In the mobile game "Jungle Trail", you are given a rectangular $n \times m$ board divided into $n \cdot m$ squares. Each square is either empty, blocked (impassable) or contains a den of snakes, either poisonous or benign (not poisonous). If a square contains a den of snakes, then either all the snakes on a given field are poisonous, or all are benign.</p>
+<p>The game allows you to tap any column or any row of the board. If you tap a column, all poisonous snakes in this column are turned to benign, and vice versa. Similarly, if you tap any row, all snakes in the row change their state. You can tap each row/column only once. If a den is in a tapped row as well as in a tapped column, its state returns to the original one.</p>
+<p>After performing all those operations, you must find a trail through the jungle: a path which starts at the top left corner, in every move goes either one square down or one to the right, ends at the bottom right corner and never passes through a den of poisonous snakes or a blocked field.</p></section>
+<section data-kind="input"><p>The first line of input contains the number of test cases $z$ ($1 \le z \le 500$). The descriptions of the test cases follow.</p>
+<p>The first line contains two integers $n$ and $m$ ($2 \le n, m \le 2\,000$).</p>
+<p>Each of the following $n$ lines contains $m$ characters <code>.</code>, <code>#</code>, <code>O</code> (capital o) and <code>@</code> (at sign), meaning an empty square, blocked square, den of benign snakes and den of poisonous snakes, respectively. You may assume that the top left corner and the bottom right corner are not blocked.</p>
+<p>Neither the sum of $n$ values over all test cases nor the sum of all $m$ values exceed $15\,000$.</p></section>
+<section data-kind="output"><p>For every test case output the solution in the following format:</p>
+<p>The first line should contain <code>TAK</code> if a jungle trail is possible or <code>NIE</code> if it isn't.</p>
+<p>If the answer is <code>TAK</code>, in the next three lines output:</p>
+<ul>
+<li>A sequence of $n$ characters $T$ or $N$, the $i$-th character being $T$ if the $i$-th row should be tapped, $N$ if not;</li>
+<li>A sequence of $m$ characters $T$ or $N$, determining in the same way whether the columns should be tapped;</li>
+<li>A sequence of $n + m - 2$ characters $P$ or $D$ denoting the trail: $P$ means a move right, $D$ means a move down.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">1
+4 5
+..#..
+@@O@@
+##@#O
+..@.@
+</pre>
+<pre data-kind="sample-output">TAK
+NTNN
+NNTNT
+DPPDDPP
+</pre>
+</div>
+</section>
+<section data-kind="hint"><p>After tapping the rows and columns described on the output, the board is in the following state:</p>
+<pre>
+..#..
+OOOO@
+##O#@
+..O.O</pre>
+<p>Now the given path goes only through <code>.</code> and <code>O</code> squares.</p></section>
+<section data-kind="source"><p>Contest &gt; Open Cup &gt; 2021/2022 Season &gt; Stage 8: Grand Prix of Poland J번</p><p>ICPC &gt; Regionals &gt; Europe &gt; Central European Regional Contest &gt; Poland Collegiate Programming Contest &gt; AMPPZ 2021 J번</p></section>
+</article>

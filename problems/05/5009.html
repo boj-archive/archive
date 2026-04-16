@@ -1,0 +1,53 @@
+<article data-problem-id="5009" data-locale="ko">
+<h1 data-kind="title">5009. 유치원</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="1" data-unit="s"></span><span data-kind="memory-limit" data-value="128" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>홍은 유치원에 근무하는 선생님은 총 세 명이다. 새 학기가 시작될 때, 선생님은 학생들의 반을 나눠야 한다.</p>
+<p>선생님은 학생들의 친구 관계를 반 배정에 포함시킨다. 모든 아이들은 자신이 좋아하는 순서대로 다른 아이의 이름을 적어서 선생님께 제출했다. 좋아하는 순서는 같은 반이 되길 원하는 순서와 같다.</p>
+<p>반의 크기가 같지 않아도 상관없다. 유치원에는 매년 새 학생이 들어오기 때문에, 그 아이들로 반을 채우면 된다. 하지만, 선생님은 작년에 맡았던 학생을 절대로 다시 맡지 않을 것이다.</p>
+<p>뛰어난 컴퓨터 프로그래머 출신인 김상근 선생님은 모든 학생을 작년과 다른 반에 배정하면서, 각 반에 있는 모든 학생이 그 반에 속하는 학생이 제출한 순서에서 모두 상위 T위 안에 드는 방법을 찾으려고 한다. 이때, T는 가능한 작아야 한다.</p></section>
+<section data-kind="input"><p>첫째 줄에 학생의 수 n ≤ 200 이 주어진다. 아이들의 번호는 1번부터 n번이다.</p>
+<p>다음 n개 줄에는 각 학생들의 정보가 주어진다. 첫 번째 숫자는 작년 선생님을 나타내며 0, 1, 2중 하나이다. 다음 n-1개 숫자는 {1, 2, ..., i-1, i+1, ..., n} 이며, 주어지는 순서대로 i번 학생이 좋아하는 순서이다.</p></section>
+<section data-kind="output"><p>가장 작은 음이 아닌 정수 T를 출력한다. T는 다음 조건을 만족해야 한다.</p>
+<ul>
+<li>작년과 같은 선생님의 반에 속하는 학생이 없어야 한다.</li>
+<li>반에 속하는 모든 학생은 학생들이 좋아하는 순서에서 상위 T위 안에 있어야 한다.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6
+0 2 3 4 5 6
+0 1 3 4 5 6
+1 6 5 4 2 1
+2 6 5 3 2 1
+1 1 2 3 4 6
+2 1 2 3 4 5
+</pre>
+<pre data-kind="sample-output">4
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3
+0 2 3
+1 1 3
+2 1 2
+</pre>
+<pre data-kind="sample-output">0
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>ICPC &gt; Regionals &gt; Europe &gt; Northwestern European Regional Contest &gt; Nordic Collegiate Programming Contest &gt; NCPC 2012 K번</p><ul><li>문제를 번역한 사람: baekjoon</li></ul></section>
+<section data-kind="translation" lang="en" hidden>
+<h1 data-kind="title">Kindergarten</h1>
+<section data-kind="description"><p>Every year the three friendly teachers at the kindergarten let their classes’ kids change classes to form three new ones. Some kids, of course, are old enough to leave, but those who stay for another year are rearranged among the three teachers.</p>
+<p>The teachers even let the kids have their say in the process. As friendship both comes and goes hastily in young years, each kid X ranks every other kid Y according to how glad X would be to have Y in her new class. In fact, X produces a preference list giving a total order of the other kids, i.e. there are no such things as ties - kids she would be equally glad to have as class mates.</p>
+<p>The three teachers do not mind if the new classes formed are unbalanced in size, since they ﬁll up their classes with new kids about to start their ﬁrst year at the kindergarten. They do, however, want all the kids in their own new class to be different from last year, since even a teacher needs a break after a whole year with the same kids. They decide that a best partition into three classes under these premises is one where no kid is in the same class as a kid not listed among the top T entries on their preference list, for T as small as possible. Note that the kids in a new class may very well be the same as in an old one, but then with a new teacher!</p></section>
+<section data-kind="input"><p>The ﬁrst line of input contains a positive integer n ≤ 200 giving the number of kids to be rearranged at the kindergarden. The kids are numbered 1 through n.</p>
+<p>Then follow n lines describing the kids. The i-th row ﬁrst contains the identiﬁer of their current class’ teacher (an integer 0, 1, or 2), and next the n − 1 integers {1,2,3, ... , i − 1, i + 1, ... , n} in some order, describing the class mate preference list of the i-th kid, in descending order.</p></section>
+<section data-kind="output"><p>The smallest non-negative integer T, such that there is a partitioning of the kids in three new classes such that</p>
+<ul>
+<li>No kid has the same teacher as in their current class, and</li>
+<li>all kids’ class mates are among the top T places of their preference lists, respectively</li>
+</ul></section>
+</section>
+</article>

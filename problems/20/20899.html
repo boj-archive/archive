@@ -1,0 +1,45 @@
+<article data-problem-id="20899" data-locale="en">
+<h1 data-kind="title">20899. Primärfaktor</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="3" data-unit="s"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>“Vilket är världens högsta berg? Den högsta punkten på Mount Everests topp. OK, men vilket är världens näst högsta berg? Den näst högsta punkten på Mount Everests topp såklart.”</p>
+<p>Med den här logiken blir listan på världens högsta berg väldigt dum. Men det finns en lösning, man introducerar begreppet primärfaktor. Primärfaktorn hos ett berg är det minsta avståndet i höjdled man måste gå ner från berget för att komma till ett strikt högre berg. Det funkar som ett slags mått på hur självständigt ett berg är, och om man rensar bort alla punkter med primärfaktor mindre än 200 m, så blir man av med alla fåniga små berg som egentligen sitter på högre berg. Det här problemet handlar om att hitta alla primärfaktorer i en graf.</p>
+<p>Vi har en graf med $n$ noder och $m$ kanter, där varje nod $i$ har ett icke-negativt heltal $h(i)$, nodens höjd. En nods primärfaktor $P(i)$ är den minsta höjden man måste gå ner från noden för att komma till en nod med strikt högre höjd. Här kommer en lite mer matematisk definition: Låt $G(i)$ vara mängden av alla vägar från noden $i$ till någon annan nod $j$ sådan att $h(j) &gt; h(i)$. Primärfaktorn hos $i$ definieras som </p>
+<p>$$P(i) =  \min_{\gamma \in G(i)}  \left\{   h(i) - \min_{k\in \gamma}(h(k))  \right\}$$</p>
+<p>Om $G(i) = \emptyset$, dvs om det överhuvudtaget inte går att ta sig till en nod med högre höjd, så säger vi att primärfaktorn är $h(i)$.</p>
+<p>Givet en graf, hitta alla noders primärfaktorer.</p></section>
+<section data-kind="input"><p>En rad med två heltal, $n$ och $m$. En rad med $n$ heltal $0 \leq h(i) \leq 10^9$, nodernas höjder. $m$ rader med två heltal, $a$ och $b$ ($1 \leq a,b \leq n$), vilket betyder att en kant går mellan noderna $a$ och $b$.</p></section>
+<section data-kind="output"><p>En rad med $n$ heltal, nodernas primärfaktorer.</p></section>
+<section data-kind="constraint"><ul>
+<li>$n \le 100\,000$</li>
+<li>$m \le 400\,000$</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">5 4
+3 2 5 1 6
+1 2
+2 3
+3 4
+4 5
+</pre>
+<pre data-kind="sample-output">1 0 4 0 6 
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">6 7
+1 2 3 4 5 6
+1 2
+1 3
+1 6
+2 3
+2 4
+2 5
+3 4
+</pre>
+<pre data-kind="sample-output">0 0 0 2 4 6 
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Swedish Olympiad in Informatics &gt; 2017 &gt; KATT2 B번</p><ul><li>문제를 만든 사람: Nils Gustafsson</li></ul></section>
+</article>

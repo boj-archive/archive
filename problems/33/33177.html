@@ -1,0 +1,107 @@
+<article data-problem-id="33177" data-locale="ja">
+<h1 data-kind="title">33177. 衝突 (Collision)</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="9" data-unit="s"></span><span data-kind="memory-limit" data-value="2048" data-unit="MiB"></span><span data-kind="tag" data-tag="subtask"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>ビ太郎は，大きな円形の湖の周りに住んでいる．湖の周りの長さは L であり，湖の周りのある地点にはビ太郎の家がある．ビ太郎の家から湖の周りを時計回りに x (0 ≦ x &lt; L) 移動した地点を地点 x と呼ぶ．現在，湖の周りで行われるマラソン大会が企画されている．</p>
+<p>ビ太郎はマラソン大会は以下のように行われる予定であることを聞いた．</p>
+<ul>
+<li>0 から L - 1 までの番号が付けられたゼッケンが 1 枚ずつ用意されている．マラソン大会の参加者はいずれかのゼッケンを着用する．ゼッケン l (0 ≦ l ≦ L - 1) を着用する参加者のスタート地点は地点 l となる．</li>
+<li>マラソン大会がスタートした後，T ビョウにわたり，参加者はそれぞれの速度で湖の周りを時計回りに移動する．マラソン大会がスタートしてから，t ビョウ (0 ≦ t ≦ T) 経った時点を時刻 t と呼ぶ．</li>
+</ul>
+<p>ビ太郎はマラソン大会の参加者名簿を持っている．現在は N 人の参加者が参加者名簿に記載されていて，i 番目の参加者 (1 ≦ i ≦ N) はゼッケン A<sub>i</sub> を着用し，1 ビョウあたり S<sub>i</sub> の速度で湖の周りを時計回りに移動する予定である．</p>
+<p>参加者名簿を元に，ビ太郎はマラソン大会中に起こる<b>衝突</b>の回数を求めた．ここで，衝突とは異なる参加者 2 人が同じ地点にいることを指すものとする．厳密には，0 ≦ p &lt; q ≦ L - 1 を満たす整数 p, q と 0 ≦ t ≦ T を満たす<b>実数</b> t からなる組 (p, q, t) で，以下の条件を満たすものの個数を求めた．</p>
+<ul>
+<li>ゼッケン p を着用した参加者がいる．</li>
+<li>ゼッケン q を着用した参加者がいる．</li>
+<li>ゼッケン p を着用した参加者とゼッケン q を着用した参加者が，時刻 t に同じ地点にいる．</li>
+</ul>
+<p>しかし，その後参加者名簿に Q 回の変更が行われた．j 番目 (1 ≦ j ≦ Q) の変更は 2 つの整数 X<sub>j</sub>, Y<sub>j</sub> で表され，以下のようなものである．</p>
+<ul>
+<li>現在，ゼッケン X<sub>j</sub> を着用し，1 ビョウあたり Y<sub>j</sub> の速度で湖の周りを時計回りに移動する人が参加者名簿に記載されている場合，その人を参加者名簿から削除する．そうでない場合，ゼッケン X<sub>j</sub> を着用し，1 ビョウあたり Y<sub>j</sub> の速度で湖の周りを時計回りに移動する人を新たに参加者名簿に追加する．</li>
+</ul>
+<p>ただし，いずれの変更が終了した時点でも，参加者名簿に記載されている参加者は 2 人以上おり，かつ参加者の着用するゼッケンは相異なることが保証される．</p>
+<p>ビ太郎はそれぞれの変更が終了した時点での参加者における，マラソン大会中に起こる衝突の回数を知りたい．問題文の制約より，マラソン大会中に起こる衝突の回数は有限であることが証明できる．</p>
+<p>マラソン大会と参加者名簿への変更の情報が与えられたとき，それぞれの変更が終了した時点での参加者における，マラソン大会中に起こる衝突の回数を 1 000 000 007 で割ったあまりを求めるプログラムを作成せよ．</p></section>
+<section data-kind="input"><p>入力は以下の形式で与えられる．</p>
+<pre>
+N L T
+A<sub>1</sub> A<sub>2</sub> … A<sub>N</sub>
+S<sub>1</sub> S<sub>2</sub> … S<sub>N</sub>
+Q
+X<sub>1</sub> Y<sub>1</sub>
+X<sub>2</sub> Y<sub>2</sub>
+:
+X<sub>Q</sub> Y<sub>Q</sub></pre></section>
+<section data-kind="output"><p>Q 行に出力せよ．j 行目 (1 ≦ j ≦ Q) には j 番目の変更が終了した時点での参加者における，マラソン大会中に起こる衝突の回数を 1 000 000 007 で割ったあまりを出力せよ．</p></section>
+<section data-kind="constraint"><ul>
+<li>2 ≦ N．</li>
+<li>N ≦ L ≦ 10<sup>9</sup>．</li>
+<li>1 ≦ T ≦ 10<sup>9</sup>．</li>
+<li>0 ≦ A<sub>i</sub> ≦ L - 1 (1 ≦ i ≦ N)．</li>
+<li>A<sub>i</sub> ≠ A<sub>j</sub> (1 ≦ i &lt; j ≦ N)．</li>
+<li>1 ≦ S<sub>i</sub> ≦ 10<sup>9</sup> (1 ≦ i ≦ N)．</li>
+<li>1 ≦ Q．</li>
+<li>N + Q ≦ 100 000．</li>
+<li>0 ≦ X<sub>j</sub> ≦ L - 1 (1 ≦ j ≦ Q)．</li>
+<li>1 ≦ Y<sub>j</sub> ≦ 10<sup>9</sup> (1 ≦ j ≦ Q)．</li>
+<li>いずれの変更が終了した時点でも，参加者は 2 人以上いる．</li>
+<li>いずれの変更が終了した時点でも，参加者のスタート地点は相異なる．</li>
+<li>入力される値はすべて整数である．</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">3 7 2
+1 6 3
+4 1 6
+1
+4 2
+</pre>
+<pre data-kind="sample-output">7
+</pre>
+</div>
+<div data-kind="sample" data-index="2">
+<pre data-kind="sample-input">3 6 1
+1 3 4
+1 1 1
+2
+0 2
+1 1
+</pre>
+<pre data-kind="sample-output">1
+0
+</pre>
+</div>
+<div data-kind="sample" data-index="3">
+<pre data-kind="sample-input">2 100000 993754689
+58683 3478
+28489 48682814
+1
+28482 39599461
+</pre>
+<pre data-kind="sample-output">9265409
+</pre>
+</div>
+<div data-kind="sample" data-index="4">
+<pre data-kind="sample-input">7 100 100
+34 12 46 23 57 63 99
+12 34 23 12 34 12 23
+5
+67 34
+99 23
+33 34
+99 12
+23 12
+</pre>
+<pre data-kind="sample-output">330
+264
+341
+440
+341
+</pre>
+</div>
+</section>
+<section data-kind="source"><p></p>
+<p>Olympiad &gt; Japanese Olympiad in Informatics &gt; Japanese Olympiad in Informatics Qualification Round &gt; JOI 2024/2025 예선 2 5번</p></section>
+<section data-kind="judge-info"><ul>
+<li>예제는 채점하지 않는다.</li>
+</ul></section>
+</article>

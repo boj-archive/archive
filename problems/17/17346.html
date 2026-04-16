@@ -1,0 +1,78 @@
+<article data-problem-id="17346" data-locale="en">
+<h1 data-kind="title">17346. Maintaining a Sequence</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="2" data-unit="s"></span><span data-kind="memory-limit" data-value="256" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>Please write a program that maintains a sequence, supporting the following 6 operations:</p>
+<table>
+<tbody>
+<tr>
+<th>Operation</th>
+<th>Input Format</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>1. Insert</td>
+<td><code>INSERT posi tot c<sub>1</sub> c<sub>2</sub> … c<sub>tot</sub></code></td>
+<td>After the posi-th number in the current sequence, insert a total of tot numbers: c<sub>1</sub>, c<sub>2</sub>, …, c<sub>tot</sub>. Insertion to the beginning of the sequence will have posi equal to 0.</td>
+</tr>
+<tr>
+<td>2. Delete</td>
+<td><code>DELETE posi tot</code></td>
+<td>Starting at the posi-th number in the current sequence, delete a total of tot consecutive numbers.</td>
+</tr>
+<tr>
+<td>3. Modify</td>
+<td><code>MAKE-SAME posi tot c</code></td>
+<td>Starting at the posi-th number in the current sequence, change all the values of tot consecutive numbers to c.</td>
+</tr>
+<tr>
+<td>4. Reverse</td>
+<td><code>REVERSE posi tot</code></td>
+<td>Starting at the posi-th number in the current sequence, reverse the order of tot consecutive numbers.</td>
+</tr>
+<tr>
+<td>5. Get Sum</td>
+<td><code>GET-SUM posi tot</code></td>
+<td>Starting at the posi-th number in the current sequence, output the sum of tot consecutive numbers.</td>
+</tr>
+<tr>
+<td>6. Max Sum</td>
+<td><code>MAX-SUM</code></td>
+<td>Output the largest sum of any (non-empty) consecutive subsequence of the current sequence.</td>
+</tr>
+</tbody>
+</table></section>
+<section data-kind="input"><p>The first line of input contains two integers N and M, where N is the initial length of the sequence and M is the number of operations.</p>
+<p>The second line of input contains N integers, describing the initial sequence.</p>
+<p>For the next M lines, each line will contain a command in one of the formats described above.</p></section>
+<section data-kind="output"><p>For each <code>GET-SUM</code> or <code>MAX-SUM</code> operation in the input, output the result of the query on a separate line.</p></section>
+<section data-kind="constraint"><ul>
+<li>You may assume that at any given time, the sequence will contain at least 1 number.</li>
+<li>The data in the input is guaranteed to be valid, and will always refer to existing positions in the sequence.</li>
+<li>The sequence may contain up to 500 000 numbers at any given moment.</li>
+<li>The value of any number in the sequence will be in the range [-1000, 1000].</li>
+<li>M ≤ 20 000</li>
+<li>The sum of all inserted values will not exceed 4 000 000.</li>
+<li>The input will not exceed 20MB.</li>
+</ul></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">9 8
+2 -6 3 5 1 -5 -3 6 3
+GET-SUM 5 4
+MAX-SUM
+INSERT 8 3 -5 7 2
+DELETE 12 1
+MAKE-SAME 3 3 2
+REVERSE 3 6
+GET-SUM 5 4
+MAX-SUM
+</pre>
+<pre data-kind="sample-output">-1
+10
+1
+10
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>Olympiad &gt; National Olympiad in Informatics (China) &gt; NOI 2005 2번</p></section>
+</article>

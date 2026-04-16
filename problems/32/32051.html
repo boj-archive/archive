@@ -1,0 +1,46 @@
+<article data-problem-id="32051" data-locale="en">
+<h1 data-kind="title">32051. Billiards</h1>
+<header data-kind="info"><span data-kind="time-limit" data-value="8" data-unit="s" data-extra="No Bonus Time"></span><span data-kind="memory-limit" data-value="1024" data-unit="MiB"></span><span data-kind="tag" data-tag="multilang"></span></header>
+<section data-kind="description"><p>You are challenging a game with prizes, which is similar to billiards. This game uses a kind of billiard table, several balls of the same size, and a prize coin. The top of the table has a flat rectangular cloth-covered area bounded by elastic bumpers, called <em>cushions.</em> The balls can move on this area. The cushions limit the moves so that the centers of the balls are restricted to stay within a rectangular area of width <i>a</i> and length <i>b,</i> called the <em>movable area.</em></p>
+<p>Let the coordinates of the four corners of the movable area be (0, 0), (<i>a,</i> 0), (<i>a, b</i>), and (0, <i>b</i>). At the start of a game, all the balls and the coin are placed on the table so that their centers are at distinct inner lattice points on the movable area, that is, not on its boundaries. As the balls and the coin are small enough, they do not touch each other unless a ball goes toward the center of another ball or the coin.</p>
+<p>The challenger chooses one of the balls, and strikes it with a cue to the direction with an angle of 45 degrees to the edges of the boundary of the movable area. The direction is such that both <i>x-</i> and <i>y-</i>coordinates increase. The struck ball will move straight until it reaches a boundary of the movable area, hits another ball, or drops into one of the holes placed at four corners. When the ball reaches a boundary, it bounces on the cushion at the reflection angle equal to its incident angle and continues its straight move. When it hits another ball or drops into a corner hole, the game is over. If it hits the coin before hitting another ball or dropping into a hole, the challenger will win the coin.</p>
+<p>Which ball should you strike to win the coin? You want to know all the balls bringing you the coin.</p>
+<p>Figure F-1 depicts the first and the second datasets of Sample Input.</p>
+<p><img alt="" src="./assets/32051/1bc6c9c9-819f-4669-a0d1-df062a5d20b6"/> <img alt="" src="./assets/32051/79672bbb-ec01-42f7-83dd-8dbd88d19126"/></p>
+<p>Figure F-1: The first and the second datasets of Sample Input</p>
+<p>For the first dataset, when the ball No. 2 is struck, it goes directly toward the coin. The ball No. 4 hits the coin after bouncing on the right-side cushion. As the ball No. 1 hits the ball No. 2, and the ball No. 3 drops in the upper right hole, striking them will not be awarded a coin.</p>
+<p>For the second dataset, when the only ball No. 1 is struck, after bouncing on the cushions 5 times, it will pass through its original position, and then after bouncing twice more, it reaches the coin.</p></section>
+<section data-kind="input"><p>The input consists of multiple datasets, each in the following format.</p>
+<blockquote>
+<p><i>a</i> <i>b</i> <i>x</i> <i>y</i> <i>n</i></p>
+<p><i>x</i><sub>1</sub> <i>y</i><sub>1</sub></p>
+<p>⋮</p>
+<p><i>x<sub>n</sub> y<sub>n</sub></i></p>
+</blockquote>
+<p>The first line has five integers. <i>a</i> and <i>b</i> are the width and the length of the movable area, respectively, satisfying 2 ≤ <i>a</i> ≤ 10<sup>6</sup> and 2 ≤ <i>b</i> ≤ 10<sup>6</sup>. <i>x</i> and <i>y</i> give the coordinates (<i>x, y</i>) of the position of the coin, satisfying 1 ≤ <i>x</i> &lt; <i>a</i> and 1 ≤ <i>y</i> &lt; <i>b.</i> <i>n</i> is the number of balls, satisfying 1 ≤ <i>n</i> ≤ 10<sup>5</sup>.</p>
+<p>The balls are numbered from 1 to <i>n,</i> and the <i>i</i>-th line in the following <i>n</i> lines has the coordinates of the ball <i>i.</i> The line contains two integers <i>x<sub>i</sub></i> and <i>y<sub>i</sub></i> meaning that the coordinates of the center of the ball <i>i</i> are (<i>x<sub>i</sub>, y<sub>i</sub></i>). They satisfy 1 ≤ <i>x<sub>i</sub></i> &lt; <i>a</i> and 1 ≤ <i>y<sub>i</sub></i> &lt; <i>b.</i> The positions of the coin and all the balls are mutually different.</p>
+<p>The end of the input is indicated by a line consisting of five zeros. The number of datasets does not exceed 50. The sum of <i>n</i> of all the datasets does not exceed 5×10<sup>5</sup>.</p></section>
+<section data-kind="output"><p>For each dataset, output in a line all the ball numbers that you should strike to win the coin, separated by a single space. The ball numbers should be in ascending order. When there are no such balls, output "No" in one line.</p></section>
+<section data-kind="samples">
+<div data-kind="sample" data-index="1">
+<pre data-kind="sample-input">6 6 4 4 4
+2 2
+3 3
+5 5
+5 1
+4 5 2 2 1
+3 3
+4 5 1 4 3
+1 2
+3 4
+3 2
+0 0 0 0 0
+</pre>
+<pre data-kind="sample-output">2 4
+1
+No
+</pre>
+</div>
+</section>
+<section data-kind="source"><p>ICPC &gt; Regionals &gt; Asia Pacific &gt; Japan &gt; Japan Domestic Contest &gt; 2024 Japan Domestic Contest F번</p></section>
+</article>
